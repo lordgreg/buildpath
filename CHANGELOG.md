@@ -2,6 +2,16 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.83.0 — 2026-11-28
+
+Drop styles across the filter.
+
+- **Every drop category has a marker, sound and background.** Weapons, armour, jewellery, flasks, gems, currency, maps, uniques, quests, veiled items and league drops use the approved category icons, colours and alert sounds.
+- **Exceptional drops get a larger tooltip.** 6-links, top currency, T16+ maps, high-tier cluster jewels, high-quality flasks and gems, high-ilvl build drops and pinnacle-tier uniques stand out.
+- **Map tiers follow the map colour.** White maps use a white border, yellow maps yellow, red maps red, and T16+ adds a dark red background.
+- **Every theme gets the same contrast.** The new backgrounds are computed from each theme's palette; Muted still strips icons and sounds.
+- 813 tests.
+
 ## 0.82.5 — 2026-11-28
 
 Soft jewel coverage.

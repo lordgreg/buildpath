@@ -17,6 +17,20 @@ export const REPO_URL = 'https://github.com/lordgreg/buildpath';
 
 export const RELEASES: Release[] = [
   {
+    version: '0.83.0',
+    date: '2026-11-28',
+    title: 'Drop styles across the filter',
+    notes: [
+      '**Every drop category has a marker, sound and background.** Weapons, armour, jewellery, flasks, gems, currency, maps, uniques, quests, veiled items and league drops use the approved category icons, colours and alert sounds.',
+      '**Exceptional drops get a larger tooltip.** 6-links, top currency, T16+ maps, high-tier cluster jewels, high-quality flasks and gems, high-ilvl build drops and pinnacle-tier uniques stand out.',
+      '**Map tiers follow the map colour.** White maps use a white border, yellow maps yellow, red maps red, and T16+ adds a dark red background.',
+      "**Every theme gets the same contrast.** The new backgrounds are computed from each theme's palette; Muted still strips icons and sounds.",
+      '813 tests.',
+    ],
+    commits: [],
+    compare: 'v0.82.5...v0.83.0',
+  },
+  {
     version: '0.82.5',
     date: '2026-11-28',
     title: 'Soft jewel coverage',
