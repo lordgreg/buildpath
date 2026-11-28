@@ -17,6 +17,19 @@ export const REPO_URL = 'https://github.com/lordgreg/buildpath';
 
 export const RELEASES: Release[] = [
   {
+    version: '0.84.1',
+    date: '2026-11-28',
+    title: 'Spoken alert labels that actually play',
+    notes: [
+      "**The legend's say button now plays a clip.** BuildPath's own synthetic labels ship with the site instead of relying on browser speech, which is silent on Linux Chrome without speech-dispatcher and has no guaranteed voice.",
+      '**Loot clicks can speak.** A new voice toggle speaks the alert label after the cue; the cue stays the primary sound.',
+      '**The labels are original.** Generated with Piper and the public-domain John voice, not game audio or GGG voice work.',
+      '823 tests.',
+    ],
+    commits: [],
+    compare: 'v0.84.0...v0.84.1',
+  },
+  {
     version: '0.84.0',
     date: '2026-11-28',
     title: 'Original alert previews in the loot simulator',
