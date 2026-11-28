@@ -69,20 +69,6 @@ function Backdrop({ build }: { build: BuildIndexEntry }) {
   );
 }
 
-function BuildActions({ build }: { build: BuildIndexEntry }) {
-  const filterHref = `./filter.html#mode=build&build=${build.id}&phase=leveling&strictness=soft`;
-  return (
-    <div className="flex flex-wrap gap-2">
-      <a
-        href={filterHref}
-        className="rounded border border-ink-600 px-3 py-1.5 text-xs text-zinc-300 hover:border-ink-400 hover:text-white"
-      >
-        Get the filter
-      </a>
-    </div>
-  );
-}
-
 function DamagePair({ build, compact = false }: { build: BuildIndexEntry; compact?: boolean }) {
   const red = step(build, 'maps-red');
   const pinnacle = step(build, 'pinnacle');
@@ -144,10 +130,6 @@ function BuildCard({ build }: { build: BuildIndexEntry }) {
         {build.chips && <BuildChips chips={build.chips} />}
 
         <DamagePair build={build} />
-
-        <div className="mt-3">
-          <BuildActions build={build} />
-        </div>
       </div>
     </article>
   );
@@ -176,9 +158,6 @@ function BuildRow({ build }: { build: BuildIndexEntry }) {
             {build.chips && <BuildChips chips={build.chips} bare />}
             <DamagePair build={build} compact />
           </div>
-        </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-2 sm:flex-col sm:items-end">
-          <BuildActions build={build} />
         </div>
       </div>
     </article>
