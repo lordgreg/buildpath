@@ -85,11 +85,11 @@ describe('labyrinth treasure keys', () => {
   });
 });
 
-describe('named currency alerts', () => {
-  it('uses the Sh voice line for each major orb', () => {
+describe('signature currency alerts', () => {
+  it('voices only Divine and Mirror, and gives Exalted and Chaos free ids', () => {
     const expected = {
-      'Chaos Orb': 'ShChaos',
-      'Exalted Orb': 'ShExalted',
+      'Chaos Orb': 8,
+      'Exalted Orb': 7,
       'Divine Orb': 'ShDivine',
       'Mirror of Kalandra': 'ShMirror',
     };

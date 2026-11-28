@@ -1311,7 +1311,7 @@ Show
     SetTextColor 217 178 106 255
     SetBorderColor 217 178 106 255
     SetBackgroundColor 138 106 0 255
-    PlayAlertSound ShExalted
+    PlayAlertSound 7 300
     MinimapIcon 2 Yellow Star
 
 # Chaos Orb - alert
@@ -1321,7 +1321,7 @@ Show
     SetTextColor 217 178 106 255
     SetBorderColor 217 178 106 255
     SetBackgroundColor 0 0 0 255
-    PlayAlertSound ShChaos
+    PlayAlertSound 8 220
     MinimapIcon 1 Yellow Diamond
 
 # Currency - tier 1

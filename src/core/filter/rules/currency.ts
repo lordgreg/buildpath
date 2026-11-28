@@ -3,7 +3,7 @@ import type { Preset } from '../presets.ts';
 import {
   COLORS,
   SLOT_STYLES,
-  type NamedAlertSound,
+  type AlertSound,
   type Rule,
   type Style,
 } from '../types.ts';
@@ -120,9 +120,9 @@ const DIVINATION_TIERS: {
   { tier: 3, names: DIVINATION_3!, style: SLOT_STYLES.card, styleKind: 'card' },
 ];
 
-const NAMED_ALERTS: {
+const SIGNATURE_ALERTS: {
   name: string;
-  sound: NamedAlertSound;
+  sound: AlertSound;
   tier: 1 | 2;
   style: Style;
   styleKind: 's-tier' | 'currency-top' | 'currency-mid' | 'chase';
@@ -142,15 +142,17 @@ const NAMED_ALERTS: {
     styleKind: 'currency-top',
   },
   {
+    // Only Mirror and Divine keep a voice line. FilterBlade already reserves
+    // alert 6 for Divine, so the other two signature orbs take the free ids.
     name: 'Exalted Orb',
-    sound: 'ShExalted',
+    sound: 7,
     tier: 1,
     style: SLOT_STYLES.currencyTop,
     styleKind: 'currency-top',
   },
   {
     name: 'Chaos Orb',
-    sound: 'ShChaos',
+    sound: 8,
     tier: 2,
     style: SLOT_STYLES.currencyMid,
     styleKind: 'currency-mid',
@@ -199,7 +201,7 @@ export function currencyRules(preset: Preset): Rule[] {
     baseTypes: ['Gold'],
   });
 
-  for (const entry of NAMED_ALERTS) {
+  for (const entry of SIGNATURE_ALERTS) {
     if (entry.tier > preset.currency.maxVisibleTier) continue;
     rules.push({
       action: 'Show',
