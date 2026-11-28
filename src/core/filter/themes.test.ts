@@ -174,9 +174,9 @@ describe('rarity theme', () => {
 
   it('uses category backgrounds without changing rarity colours', () => {
     expect(styleOf(sTier)).toMatchObject({
-      textColor: COLORS.gold,
-      borderColor: COLORS.gold,
-      backgroundColor: COLORS.sTier,
+      textColor: COLORS.orange,
+      borderColor: COLORS.orange,
+      backgroundColor: [138, 26, 74, 255],
     });
     expect(styleOf(cardBackground)).toMatchObject({
       textColor: COLORS.card,
@@ -192,7 +192,7 @@ describe('rarity theme', () => {
     });
     expect(styleOf(jewelBest)).toMatchObject({
       textColor: COLORS.orange,
-      backgroundColor: COLORS.jewelBest,
+      backgroundColor: [90, 26, 138, 255],
     });
     expect(styleOf(jewel)).toMatchObject({
       textColor: COLORS.yellow,
@@ -207,8 +207,8 @@ describe('rarity theme', () => {
       backgroundColor: COLORS.goldBg,
     });
     expect(styleOf(league)).toMatchObject({
-      textColor: COLORS.orange,
-      backgroundColor: COLORS.leagueBg,
+      textColor: COLORS.brown,
+      backgroundColor: [42, 26, 10, 255],
     });
   });
 

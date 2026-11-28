@@ -184,7 +184,7 @@ describe('generateFilter', () => {
         expect(
           endgame.ruleCount,
           `${archetype.id}/endgame/${strictness}`,
-        ).toBeLessThan(120);
+        ).toBeLessThan(130);
       }
     }
   });

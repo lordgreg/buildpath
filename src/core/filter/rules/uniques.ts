@@ -44,7 +44,7 @@ export function uniqueRules(preset: Preset): Rule[] {
       baseTypes: TOP_JEWEL_BASES,
       rarity: 'Unique',
       styleKind: 'jewel-best',
-      style: SLOT_STYLES.unique,
+      style: SLOT_STYLES.uniqueJewel,
     });
   }
 
@@ -54,8 +54,8 @@ export function uniqueRules(preset: Preset): Rule[] {
       comment: 'Uniques - high-value bases',
       baseTypes: TOP_BASES,
       rarity: 'Unique',
-      styleKind: 's-tier',
-      style: SLOT_STYLES.currencyTop,
+      styleKind: 'unique-high',
+      style: SLOT_STYLES.uniqueHigh,
     });
   }
 
@@ -66,8 +66,8 @@ export function uniqueRules(preset: Preset): Rule[] {
     comment: 'Uniques - six links',
     rarity: 'Unique',
     linkedSockets: { min: 6 },
-    styleKind: 'unique',
-    style: SLOT_STYLES.unique,
+    styleKind: 'unique-6l',
+    style: SLOT_STYLES.unique6l,
   });
 
   // Runs before the class and generic show rules so cheap bases actually stay
@@ -87,8 +87,8 @@ export function uniqueRules(preset: Preset): Rule[] {
     comment: 'Uniques - jewels',
     classNames: JEWEL_CLASSES,
     rarity: 'Unique',
-    styleKind: 'jewel',
-    style: SLOT_STYLES.unique,
+    styleKind: 'unique-jewel',
+    style: SLOT_STYLES.uniqueJewel,
   });
 
   rules.push({

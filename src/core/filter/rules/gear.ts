@@ -2,7 +2,7 @@ import type { Archetype, ItemSlot, SlotSpec } from '../../archetypes/types.ts';
 import { resolveSlotBases } from '../../data/resolve.ts';
 import { toFilterClass } from '../classes.ts';
 import type { GearStage, Phase, Preset, Strictness } from '../presets.ts';
-import { SLOT_STYLES, type Rule, type Style, type StyleKind } from '../types.ts';
+import { COLORS, SLOT_STYLES, type Rule, type Style, type StyleKind } from '../types.ts';
 
 const WEAPON_SLOTS = new Set<ItemSlot>(['weapon', 'offhand']);
 const ARMOUR_SLOTS = new Set<ItemSlot>(['helmet', 'body', 'gloves', 'boots']);
@@ -51,7 +51,28 @@ const ABYSS_EYE_BASES = [...new Set(Object.values(ABYSS_JEWELS))].sort();
 const JEWEL_COVERAGE_STYLE: Style = {
   textColor: SLOT_STYLES.accessory.textColor,
   borderColor: SLOT_STYLES.accessory.borderColor,
-  fontSize: 38,
+  fontSize: 40,
+};
+
+/** The build's own abyss eye gets the loudest jewel treatment. */
+const JEWEL_BUILD_STYLE: Style = {
+  ...JEWEL_COVERAGE_STYLE,
+  borderColor: COLORS.pink,
+  alertSound: 3,
+  alertVolume: 200,
+  minimapIcon: { size: 2, color: 'Pink', shape: 'Star' },
+};
+
+/** Cluster jewels keep the green hexagon and a larger tooltip. */
+const JEWEL_CLUSTER_STYLE: Style = {
+  ...JEWEL_COVERAGE_STYLE,
+  fontSize: 45,
+  minimapIcon: { size: 1, color: 'Green', shape: 'Hexagon' },
+};
+
+/** Generic cluster jewels keep the hexagon but not the larger tooltip. */
+const JEWEL_CLUSTER_QUIET_STYLE: Style = {
+  ...JEWEL_COVERAGE_STYLE,
   minimapIcon: { size: 1, color: 'Green', shape: 'Hexagon' },
 };
 
@@ -63,10 +84,18 @@ export function jewelCoverageRules(
   const rules: Rule[] = [
     {
       action: 'Show',
+      comment: 'Cluster jewels - high tier',
+      baseTypes: CLUSTER_JEWELS,
+      itemLevel: { min: 84 },
+      styleKind: 'jewel-cluster',
+      style: JEWEL_CLUSTER_STYLE,
+    },
+    {
+      action: 'Show',
       comment: 'Cluster jewels',
       baseTypes: CLUSTER_JEWELS,
-      styleKind: 'jewel',
-      style: JEWEL_COVERAGE_STYLE,
+      styleKind: 'jewel-other',
+      style: JEWEL_CLUSTER_QUIET_STYLE,
     },
   ];
 
@@ -76,8 +105,8 @@ export function jewelCoverageRules(
       action: 'Show',
       comment: `Abyss jewels - ${archetype.familyId}`,
       baseTypes: [abyss],
-      styleKind: 'jewel',
-      style: JEWEL_COVERAGE_STYLE,
+      styleKind: 'jewel-build',
+      style: JEWEL_BUILD_STYLE,
     });
 
     // Soft keeps every family eye visible; Strict and Uber keep only the
@@ -89,7 +118,7 @@ export function jewelCoverageRules(
           action: 'Show',
           comment: 'Abyss jewels - all families',
           baseTypes: others,
-          styleKind: 'jewel',
+          styleKind: 'jewel-other',
           style: JEWEL_COVERAGE_STYLE,
         });
       }
@@ -102,6 +131,8 @@ export function jewelCoverageRules(
 export function slotStyle(slot: ItemSlot): Style {
   if (WEAPON_SLOTS.has(slot)) return SLOT_STYLES.weapon;
   if (ARMOUR_SLOTS.has(slot)) return SLOT_STYLES.armour;
+  if (slot === 'jewel') return SLOT_STYLES.jewel;
+  if (slot === 'flask') return SLOT_STYLES.flask;
   return SLOT_STYLES.accessory;
 }
 
@@ -116,6 +147,16 @@ function quiet(style: Style): Style {
     textColor: style.textColor,
     borderColor: style.borderColor,
     fontSize: 34,
+  };
+}
+
+/** Magic flasks keep their triangle but drop the alert. */
+function quietFlask(style: Style): Style {
+  return {
+    ...style,
+    fontSize: 40,
+    alertSound: undefined,
+    alertVolume: undefined,
   };
 }
 
@@ -255,9 +296,21 @@ export function gearRules(
 
   // Rare floors do not change by area, so they need no band.
   for (const [slot, spec] of slots) {
+    if (slot === 'flask') continue;
     const rareMinItemLevel = ACCESSORY_SLOTS.has(slot)
       ? Math.min(preset.gear.rareMinItemLevel, ACCESSORY_ITEM_LEVEL)
       : preset.gear.rareMinItemLevel;
+
+    // High ilvl build-relevant drops get a larger tooltip.
+    rules.push({
+      action: 'Show',
+      comment: `${slot} - high ilvl rare`,
+      ...slotTarget(spec),
+      rarity: 'Rare',
+      itemLevel: { min: 86 },
+      styleKind: categoryFor(slot) ?? 'gear-high',
+      style: { ...slotStyle(slot), fontSize: 45 },
+    });
 
     rules.push({
       action: 'Show',
@@ -270,6 +323,18 @@ export function gearRules(
     });
   }
 
+  // Unique flasks keep the flask triangle and the unique colour.
+  if (archetype.slots.flask) {
+    rules.push({
+      action: 'Show',
+      comment: 'flask - unique',
+      ...slotTarget(archetype.slots.flask),
+      rarity: 'Unique',
+      styleKind: 'flask',
+      style: SLOT_STYLES.uniqueFlask,
+    });
+  }
+
   for (const band of magicBands) {
     if (band.value === null && !isLeveling) continue;
     for (const [slot, spec] of slots) {
@@ -277,6 +342,19 @@ export function gearRules(
       // With the magic link gate on, only gear that is never a link target
       // (rings, amulets, belts, jewels, flasks) keeps a floor of its own.
       if (band.value === null && !ACCESSORY_SLOTS.has(slot)) continue;
+      if (slot === 'flask') {
+        rules.push({
+          action: 'Show',
+          comment: `flask - high quality${suffixOf(band)}`,
+          ...slotTarget(spec),
+          ...areaOf(band),
+          rarity: 'Magic',
+          quality: { min: 20 },
+          styleKind: 'flask-quality',
+          style: SLOT_STYLES.flaskQuality,
+        });
+      }
+
       rules.push({
         action: 'Show',
         comment: `${slot} - magic${suffixOf(band)}`,
@@ -285,7 +363,7 @@ export function gearRules(
         rarity: 'Magic',
         itemLevel: { min: floor },
         ...(categoryFor(slot) ? { styleKind: categoryFor(slot) } : {}),
-        style: quiet(slotStyle(slot)),
+        style: slot === 'flask' ? quietFlask(slotStyle(slot)) : quiet(slotStyle(slot)),
       });
     }
   }
@@ -302,6 +380,7 @@ export function gearRules(
           ...slotTarget(spec),
           rarity,
           linkedSockets: { min: 4 },
+          styleKind: 'link',
           style: SLOT_STYLES.link,
         });
       }
@@ -318,6 +397,7 @@ export function gearRules(
         ...slotTarget(spec),
         rarity: 'Magic',
         socketGroup: 'RGB',
+        styleKind: 'link',
         style: SLOT_STYLES.link,
       });
     }
@@ -343,6 +423,7 @@ export function gearRules(
       comment: `Six sockets - ${rarity.toLowerCase()}`,
       rarity,
       sockets: { min: 6 },
+      styleKind: 'link',
       style: SLOT_STYLES.link,
     });
   }

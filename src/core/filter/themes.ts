@@ -86,15 +86,33 @@ export function coerceThemeId(value: unknown): ThemeId {
 /** StyleKinds that get a category background. Anything else keeps `base`. */
 const BACKGROUND_KINDS: { kind: StyleKind; accent: AccentKey; weight: number }[] =
   [
-    { kind: 's-tier', accent: 'unique', weight: 0.3 },
-    { kind: 'jewel-best', accent: 'purple', weight: 0.3 },
+    { kind: 's-tier', accent: 'unique', weight: 0.6 },
+    { kind: 'jewel-best', accent: 'purple', weight: 0.6 },
     { kind: 'card', accent: 'card', weight: 0.22 },
+    { kind: 'card-top', accent: 'card', weight: 0.6 },
     { kind: 'flask', accent: 'green', weight: 0.22 },
+    { kind: 'flask-quality', accent: 'green', weight: 0.6 },
     { kind: 'fragment', accent: 'gold', weight: 0.22 },
     { kind: 'gem', accent: 'gem', weight: 0.22 },
+    { kind: 'gem-xp', accent: 'gem', weight: 0.6 },
+    { kind: 'gem-quality', accent: 'gem', weight: 0.6 },
+    { kind: 'awakened-gem', accent: 'gem', weight: 0.6 },
     { kind: 'gold', accent: 'gold', weight: 0.22 },
     { kind: 'jewel', accent: 'magic', weight: 0.22 },
-    { kind: 'league', accent: 'unique', weight: 0.22 },
+    { kind: 'jewel-build', accent: 'purple', weight: 0.6 },
+    { kind: 'jewel-cluster', accent: 'magic', weight: 0.6 },
+    { kind: 'jewel-other', accent: 'magic', weight: 0.22 },
+    { kind: 'league', accent: 'brown', weight: 0.35 },
+    { kind: 'currency-top', accent: 'gold', weight: 0.6 },
+    { kind: 'link', accent: 'gold', weight: 0.6 },
+    { kind: 'gear-high', accent: 'gold', weight: 0.6 },
+    { kind: 'map-t16', accent: 'mapRed', weight: 0.6 },
+    { kind: 'unique-map', accent: 'unique', weight: 0.6 },
+    { kind: 'unique-jewel', accent: 'purple', weight: 0.6 },
+    { kind: 'unique-high', accent: 'unique', weight: 0.6 },
+    { kind: 'unique-6l', accent: 'unique', weight: 0.6 },
+    { kind: 'boss-unique', accent: 'unique', weight: 0.6 },
+    { kind: 'boss-fragment', accent: 'gold', weight: 0.6 },
   ];
 
 interface ThemeColors {
@@ -102,11 +120,17 @@ interface ThemeColors {
   card: Color;
   gem: Color;
   map: Color;
+  mapWhite: Color;
+  mapYellow: Color;
+  mapRed: Color;
+  mapT16: Color;
   unique: Color;
   gold: Color;
   purple: Color;
   green: Color;
   magic: Color;
+  pink: Color;
+  brown: Color;
 }
 
 type AccentKey = keyof ThemeColors;
@@ -140,6 +164,12 @@ interface PaletteSpec {
   card: string;
   gem: string;
   map: string;
+  mapWhite?: string;
+  mapYellow?: string;
+  mapRed?: string;
+  red: string;
+  brown: string;
+  pink: string;
   gold: string;
   purple: string;
   green: string;
@@ -171,11 +201,17 @@ function buildPalette(spec: PaletteSpec): ThemePalette {
     card: hex(spec.card),
     gem: hex(spec.gem),
     map: hex(spec.map),
+    mapWhite: hex(spec.mapWhite ?? spec.normal),
+    mapYellow: hex(spec.mapYellow ?? spec.rare),
+    mapRed: hex(spec.mapRed ?? spec.red),
+    mapT16: hex(spec.mapRed ?? spec.red),
     unique: hex(spec.unique),
     gold: hex(spec.gold),
     purple: hex(spec.purple),
     green: hex(spec.green),
     magic: hex(spec.magic),
+    pink: hex(spec.pink),
+    brown: hex(spec.brown),
   };
 
   const backgrounds: Partial<Record<StyleKind, Color>> = {};
@@ -229,6 +265,12 @@ const RARITY_PALETTE = buildPalette({
   card: '#b0c4de',
   gem: '#1ba29b',
   map: '#e2d6b0',
+  mapWhite: '#ffffff',
+  mapYellow: '#ffe14d',
+  mapRed: '#ff5c5c',
+  red: '#ff5c5c',
+  brown: '#c98a4a',
+  pink: '#ff6ec7',
   gold: '#d9b26a',
   purple: '#be78ff',
   green: '#78e68c',
@@ -236,15 +278,33 @@ const RARITY_PALETTE = buildPalette({
   veiled: { text: '#ffb8f0', border: '#ff5cd6', background: '#2a0a24' },
   chase: { text: '#12000a', background: '#ff2d95' },
   backgrounds: {
-    's-tier': '#3a0b2e',
-    'jewel-best': '#24103a',
+    's-tier': '#8a1a4a',
+    'jewel-best': '#5a1a8a',
     card: '#0a1a33',
+    'card-top': '#1a4a7a',
     flask: '#062a1a',
+    'flask-quality': '#0a6a2a',
     fragment: '#2a1e08',
     gem: '#062a2a',
+    'gem-xp': '#0a6a6a',
+    'gem-quality': '#0a6a6a',
+    'awakened-gem': '#0a6a6a',
     gold: '#3a2a00',
     jewel: '#141a3a',
-    league: '#3a1600',
+    'jewel-build': '#5a1a8a',
+    'jewel-cluster': '#1a3a6a',
+    'jewel-other': '#141a3a',
+    league: '#2a1a0a',
+    'currency-top': '#8a6a00',
+    link: '#8a6a00',
+    'gear-high': '#8a6a00',
+    'map-t16': '#8a0a0a',
+    'unique-map': '#8a4a00',
+    'unique-jewel': '#5a1a8a',
+    'unique-high': '#8a1a4a',
+    'unique-6l': '#8a4a00',
+    'boss-unique': '#8a1a4a',
+    'boss-fragment': '#8a6a00',
   },
 });
 
@@ -258,6 +318,12 @@ const CATPPUCCIN_PALETTE = buildPalette({
   card: '#b4befe',
   gem: '#94e2d5',
   map: '#cdd6f4',
+  mapWhite: '#cdd6f4',
+  mapYellow: '#f9e2af',
+  mapRed: '#f38ba8',
+  red: '#f38ba8',
+  brown: '#fab387',
+  pink: '#f5c2e7',
   gold: '#f9e2af',
   purple: '#cba6f7',
   green: '#a6e3a1',
@@ -276,6 +342,12 @@ const DRACULA_PALETTE = buildPalette({
   card: '#bd93f9',
   gem: '#50fa7b',
   map: '#f8f8f2',
+  mapWhite: '#f8f8f2',
+  mapYellow: '#f1fa8c',
+  mapRed: '#ff5555',
+  red: '#ff5555',
+  brown: '#ffb86c',
+  pink: '#ff79c6',
   gold: '#f1fa8c',
   purple: '#bd93f9',
   green: '#50fa7b',
@@ -294,6 +366,12 @@ const NORD_PALETTE = buildPalette({
   card: '#5e81ac',
   gem: '#8fbcbb',
   map: '#d8dee9',
+  mapWhite: '#d8dee9',
+  mapYellow: '#ebcb8b',
+  mapRed: '#bf616a',
+  red: '#bf616a',
+  brown: '#d08770',
+  pink: '#b48ead',
   gold: '#ebcb8b',
   purple: '#b48ead',
   green: '#a3be8c',
@@ -312,6 +390,12 @@ const SOLARIZED_PALETTE = buildPalette({
   card: '#6c71c4',
   gem: '#2aa198',
   map: '#839496',
+  mapWhite: '#93a1a1',
+  mapYellow: '#b58900',
+  mapRed: '#dc322f',
+  red: '#dc322f',
+  brown: '#cb4b16',
+  pink: '#d33682',
   gold: '#b58900',
   purple: '#d33682',
   green: '#859900',
@@ -330,6 +414,12 @@ const TOKYO_PALETTE = buildPalette({
   card: '#bb9af7',
   gem: '#73daca',
   map: '#c0caf5',
+  mapWhite: '#c0caf5',
+  mapYellow: '#e0af68',
+  mapRed: '#f7768e',
+  red: '#f7768e',
+  brown: '#ff9e64',
+  pink: '#ff5c9e',
   gold: '#e0af68',
   purple: '#bb9af7',
   green: '#9ece6a',
@@ -348,6 +438,9 @@ const CONTRAST_PALETTE = buildPalette({
   card: '#ffffff',
   gem: '#ffffff',
   map: '#ffffff',
+  red: '#ffffff',
+  brown: '#ffffff',
+  pink: '#ffffff',
   gold: '#ffffff',
   purple: '#ffffff',
   green: '#ffffff',
@@ -367,6 +460,9 @@ const MUTED_PALETTE = buildPalette({
   card: '#bebebe',
   gem: '#bebebe',
   map: '#bebebe',
+  red: '#bebebe',
+  brown: '#bebebe',
+  pink: '#bebebe',
   gold: '#bebebe',
   purple: '#bebebe',
   green: '#bebebe',
@@ -425,38 +521,79 @@ function withColors(
 function paintRule(rule: Rule, palette: ThemePalette): Rule {
   if (!rule.style || rule.action === 'Hide') return rule;
 
-  if (rule.styleKind === 'chase') {
-    return withColors(
-      rule,
-      palette.chase.text,
-      palette.chase.text,
-      palette.chase.background,
-    );
-  }
-  if (rule.section === 'quest' || rule.styleKind === 'quest') {
-    return withColors(
-      rule,
-      palette.quest.text,
-      palette.quest.border,
-      palette.quest.background,
-    );
-  }
-  if (rule.section === 'veiled' || rule.styleKind === 'veiled') {
-    return withColors(
-      rule,
-      palette.veiled.text,
-      palette.veiled.border,
-      palette.veiled.background,
-    );
-  }
-  // A rule that asks for unique styling gets it in any section, e.g. unique
-  // maps inside the map rules.
-  if (rule.styleKind === 'unique') {
-    const background = backgroundFor(rule, palette);
-    return withColors(rule, palette.colors.unique, palette.colors.unique, background);
-  }
-
   const background = backgroundFor(rule, palette);
+
+  switch (rule.styleKind) {
+    case 'chase':
+      return withColors(
+        rule,
+        palette.chase.text,
+        palette.chase.text,
+        palette.chase.background,
+      );
+    case 'quest':
+      return withColors(
+        rule,
+        palette.quest.text,
+        palette.quest.border,
+        palette.quest.background,
+      );
+    case 'veiled':
+      return withColors(
+        rule,
+        palette.veiled.text,
+        palette.veiled.border,
+        palette.veiled.background,
+      );
+    case 'map-white':
+      return withColors(rule, palette.rarity.Normal, palette.colors.mapWhite, background);
+    case 'map-yellow':
+      return withColors(rule, palette.rarity.Normal, palette.colors.mapYellow, background);
+    case 'map-red':
+    case 'map-t16':
+      return withColors(rule, palette.rarity.Normal, palette.colors.mapRed, background);
+    case 'unique':
+    case 'unique-map':
+    case 'unique-jewel':
+    case 'unique-high':
+    case 'unique-6l':
+    case 'boss-unique':
+    case 's-tier':
+    case 'jewel-best':
+      return withColors(rule, palette.colors.unique, palette.colors.unique, background);
+    case 'jewel-build':
+      return withColors(rule, palette.rarity.Normal, palette.colors.pink, background);
+    case 'jewel-cluster':
+    case 'jewel-other':
+      return withColors(rule, palette.rarity.Normal, palette.colors.green, background);
+    case 'currency-top':
+    case 'currency-mid':
+      return withColors(rule, palette.colors.currency, palette.colors.currency, background);
+    case 'card':
+    case 'card-top':
+      return withColors(rule, palette.colors.card, palette.colors.card, background);
+    case 'gem':
+    case 'gem-xp':
+    case 'gem-quality':
+    case 'awakened-gem':
+      return withColors(rule, palette.colors.gem, palette.colors.gem, background);
+    case 'fragment':
+    case 'boss-fragment':
+      return withColors(rule, palette.colors.gold, palette.colors.gold, background);
+    case 'gold':
+      return withColors(rule, palette.colors.gold, palette.colors.gold, background);
+    case 'league':
+      return withColors(rule, palette.colors.brown, palette.colors.brown, background);
+    case 'flask':
+    case 'flask-quality':
+    case 'link':
+    case 'gear-high':
+      if (rule.rarity) {
+        const color = palette.rarity[rule.rarity];
+        return withColors(rule, color, color, background);
+      }
+      return { ...rule, style: { ...rule.style, backgroundColor: background } };
+  }
 
   switch (rule.section) {
     case 'currency':

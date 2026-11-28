@@ -21,13 +21,33 @@ export type StyleKind =
   | 'currency-top'
   | 'currency-mid'
   | 'card'
+  | 'card-top'
   | 'gem'
+  | 'gem-xp'
+  | 'gem-quality'
+  | 'awakened-gem'
   | 'map'
+  | 'map-white'
+  | 'map-yellow'
+  | 'map-red'
+  | 'map-t16'
   | 'fragment'
   | 'unique'
+  | 'unique-map'
+  | 'unique-jewel'
+  | 'unique-high'
+  | 'unique-6l'
+  | 'boss-unique'
+  | 'boss-fragment'
   | 'jewel-best'
   | 'jewel'
+  | 'jewel-build'
+  | 'jewel-cluster'
+  | 'jewel-other'
   | 'flask'
+  | 'flask-quality'
+  | 'link'
+  | 'gear-high'
   | 'gold'
   | 'league'
   | 'quest'
@@ -143,6 +163,8 @@ export const COLORS = {
   white: [255, 255, 255, 255],
   grey: [190, 190, 190, 255],
   gold: [217, 178, 106, 255],
+  pink: [255, 110, 199, 255],
+  brown: [201, 138, 74, 255],
   orange: [255, 166, 0, 255],
   red: [240, 90, 90, 255],
   purple: [190, 120, 255, 255],
@@ -179,7 +201,7 @@ export const SLOT_STYLES = {
     fontSize: 45,
     alertSound: 1,
     alertVolume: 300,
-    minimapIcon: { size: 1, color: 'Yellow', shape: 'Star' },
+    minimapIcon: { size: 1, color: 'Yellow', shape: 'Kite' },
   },
   armour: {
     textColor: COLORS.white,
@@ -188,7 +210,7 @@ export const SLOT_STYLES = {
     fontSize: 40,
     alertSound: 2,
     alertVolume: 220,
-    minimapIcon: { size: 1, color: 'Cyan', shape: 'Diamond' },
+    minimapIcon: { size: 1, color: 'Yellow', shape: 'Square' },
   },
   accessory: {
     textColor: COLORS.white,
@@ -197,43 +219,123 @@ export const SLOT_STYLES = {
     fontSize: 40,
     alertSound: 3,
     alertVolume: 150,
-    minimapIcon: { size: 1, color: 'Green', shape: 'Hexagon' },
+    minimapIcon: { size: 1, color: 'Yellow', shape: 'Circle' },
+  },
+  jewel: {
+    textColor: COLORS.white,
+    borderColor: COLORS.green,
+    backgroundColor: COLORS.jewelBg,
+    fontSize: 40,
+  },
+  flask: {
+    textColor: COLORS.white,
+    borderColor: COLORS.green,
+    backgroundColor: COLORS.flaskBg,
+    fontSize: 40,
+    alertSound: 3,
+    alertVolume: 150,
+    minimapIcon: { size: 1, color: 'Blue', shape: 'Triangle' },
+  },
+  uniqueFlask: {
+    textColor: COLORS.orange,
+    borderColor: COLORS.orange,
+    backgroundColor: COLORS.flaskBg,
+    fontSize: 40,
+    alertSound: 4,
+    alertVolume: 200,
+    minimapIcon: { size: 2, color: 'Orange', shape: 'Triangle' },
+  },
+  flaskQuality: {
+    textColor: COLORS.blue,
+    borderColor: COLORS.blue,
+    backgroundColor: COLORS.flaskBg,
+    fontSize: 45,
+    alertSound: 3,
+    alertVolume: 200,
+    minimapIcon: { size: 2, color: 'Cyan', shape: 'Triangle' },
   },
   link: {
     textColor: COLORS.white,
     borderColor: COLORS.green,
-    fontSize: 38,
+    backgroundColor: COLORS.darkGreen,
+    fontSize: 45,
+    alertSound: 2,
+    alertVolume: 220,
+    minimapIcon: { size: 2, color: 'Green', shape: 'Star' },
   },
   currencyTop: {
     textColor: COLORS.white,
-    borderColor: COLORS.red,
-    backgroundColor: COLORS.darkRed,
+    borderColor: COLORS.gold,
+    backgroundColor: COLORS.goldBg,
     fontSize: 45,
     alertSound: 6,
     alertVolume: 300,
-    minimapIcon: { size: 1, color: 'Red', shape: 'Star' },
+    minimapIcon: { size: 2, color: 'Yellow', shape: 'Star' },
   },
   currencyMid: {
     textColor: COLORS.white,
-    borderColor: COLORS.purple,
-    backgroundColor: COLORS.darkPurple,
+    borderColor: COLORS.gold,
+    backgroundColor: COLORS.goldBg,
     fontSize: 40,
     alertSound: 5,
     alertVolume: 220,
-    minimapIcon: { size: 1, color: 'Purple', shape: 'Diamond' },
+    minimapIcon: { size: 1, color: 'Yellow', shape: 'Diamond' },
   },
   currencyLow: {
     textColor: COLORS.grey,
     borderColor: COLORS.gold,
-    fontSize: 34,
+    fontSize: 40,
+    minimapIcon: { size: 0, color: 'Yellow', shape: 'Diamond' },
+  },
+  cardTop: {
+    textColor: COLORS.card,
+    borderColor: COLORS.card,
+    backgroundColor: COLORS.cardBg,
+    fontSize: 45,
+    alertSound: 6,
+    alertVolume: 300,
+    minimapIcon: { size: 2, color: 'Blue', shape: 'Star' },
+  },
+  card: {
+    textColor: COLORS.card,
+    borderColor: COLORS.card,
+    backgroundColor: COLORS.cardBg,
+    fontSize: 40,
+    minimapIcon: { size: 0, color: 'Blue', shape: 'Hexagon' },
+  },
+  chase: {
+    textColor: COLORS.white,
+    borderColor: COLORS.white,
+    backgroundColor: COLORS.black,
+    fontSize: 45,
+    minimapIcon: { size: 2, color: 'Pink', shape: 'Star' },
   },
   gem: {
     textColor: COLORS.cyan,
     borderColor: COLORS.blue,
+    backgroundColor: COLORS.gemBg,
     fontSize: 40,
     alertSound: 8,
     alertVolume: 180,
-    minimapIcon: { size: 0, color: 'Blue', shape: 'Circle' },
+    minimapIcon: { size: 0, color: 'Cyan', shape: 'Hexagon' },
+  },
+  gemXp: {
+    textColor: COLORS.cyan,
+    borderColor: COLORS.blue,
+    backgroundColor: COLORS.gemBg,
+    fontSize: 45,
+    alertSound: 8,
+    alertVolume: 220,
+    minimapIcon: { size: 2, color: 'Cyan', shape: 'Star' },
+  },
+  gemQuality: {
+    textColor: COLORS.cyan,
+    borderColor: COLORS.blue,
+    backgroundColor: COLORS.gemBg,
+    fontSize: 45,
+    alertSound: 8,
+    alertVolume: 200,
+    minimapIcon: { size: 1, color: 'Cyan', shape: 'Hexagon' },
   },
   unique: {
     textColor: COLORS.orange,
@@ -242,11 +344,105 @@ export const SLOT_STYLES = {
     fontSize: 40,
     alertSound: 4,
     alertVolume: 200,
-    minimapIcon: { size: 1, color: 'Red', shape: 'Star' },
+    minimapIcon: { size: 1, color: 'Orange', shape: 'Star' },
   },
   map: {
     textColor: COLORS.white,
     borderColor: COLORS.blue,
-    fontSize: 38,
+    fontSize: 40,
+    minimapIcon: { size: 1, color: 'White', shape: 'Moon' },
+  },
+  mapWhite: {
+    textColor: COLORS.white,
+    borderColor: COLORS.white,
+    fontSize: 40,
+    minimapIcon: { size: 1, color: 'White', shape: 'Moon' },
+  },
+  mapYellow: {
+    textColor: COLORS.white,
+    borderColor: COLORS.yellow,
+    fontSize: 40,
+    minimapIcon: { size: 1, color: 'Yellow', shape: 'Moon' },
+  },
+  mapRed: {
+    textColor: COLORS.white,
+    borderColor: COLORS.red,
+    fontSize: 40,
+    minimapIcon: { size: 1, color: 'Red', shape: 'Moon' },
+  },
+  mapT16: {
+    textColor: COLORS.white,
+    borderColor: COLORS.red,
+    backgroundColor: COLORS.darkRed,
+    fontSize: 45,
+    minimapIcon: { size: 2, color: 'Red', shape: 'Moon' },
+  },
+  fragment: {
+    textColor: COLORS.gold,
+    borderColor: COLORS.gold,
+    backgroundColor: COLORS.fragmentBg,
+    fontSize: 40,
+    minimapIcon: { size: 1, color: 'Yellow', shape: 'Moon' },
+  },
+  uniqueMap: {
+    textColor: COLORS.orange,
+    borderColor: COLORS.orange,
+    backgroundColor: COLORS.darkBrown,
+    fontSize: 45,
+    alertSound: 4,
+    alertVolume: 200,
+    minimapIcon: { size: 2, color: 'Orange', shape: 'Star' },
+  },
+  uniqueJewel: {
+    textColor: COLORS.orange,
+    borderColor: COLORS.orange,
+    backgroundColor: COLORS.jewelBest,
+    fontSize: 45,
+    alertSound: 4,
+    alertVolume: 200,
+    minimapIcon: { size: 2, color: 'Orange', shape: 'Star' },
+  },
+  uniqueHigh: {
+    textColor: COLORS.orange,
+    borderColor: COLORS.orange,
+    backgroundColor: COLORS.sTier,
+    fontSize: 45,
+    alertSound: 6,
+    alertVolume: 300,
+    minimapIcon: { size: 2, color: 'Orange', shape: 'Star' },
+  },
+  unique6l: {
+    textColor: COLORS.orange,
+    borderColor: COLORS.orange,
+    backgroundColor: COLORS.darkBrown,
+    fontSize: 45,
+    alertSound: 4,
+    alertVolume: 200,
+    minimapIcon: { size: 2, color: 'Orange', shape: 'Star' },
+  },
+  awakenedGem: {
+    textColor: COLORS.cyan,
+    borderColor: COLORS.blue,
+    backgroundColor: COLORS.gemBg,
+    fontSize: 45,
+    alertSound: 8,
+    alertVolume: 220,
+    minimapIcon: { size: 2, color: 'Cyan', shape: 'Star' },
+  },
+  bossUnique: {
+    textColor: COLORS.orange,
+    borderColor: COLORS.orange,
+    backgroundColor: COLORS.sTier,
+    fontSize: 45,
+    alertSound: 6,
+    alertVolume: 300,
+    minimapIcon: { size: 2, color: 'Orange', shape: 'Star' },
+  },
+  bossFragment: {
+    textColor: COLORS.gold,
+    borderColor: COLORS.gold,
+    backgroundColor: COLORS.fragmentBg,
+    fontSize: 45,
+    minimapIcon: { size: 1, color: 'Yellow', shape: 'Moon' },
   },
 } satisfies Record<string, Style>;

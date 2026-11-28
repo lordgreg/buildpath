@@ -1,42 +1,48 @@
 import { ECONOMY_TIERS } from '../../data/economy.ts';
 import known from '../../data/known-base-types.json';
 import type { Phase, Preset } from '../presets.ts';
-import { COLORS, SLOT_STYLES, type Rule, type Style } from '../types.ts';
+import { SLOT_STYLES, type Rule, type Style, type StyleKind } from '../types.ts';
 
 const knownNames = new Set(known.names);
 const FRAGMENT_TIERS = ECONOMY_TIERS.fragment as Record<string, number>;
 
 /** Graded map bands, loudest first. Lower bands are only added at or below the cutoff. */
-const MAP_BANDS: { min: number; max?: number; style: Style; label: string }[] = [
+const MAP_BANDS: {
+  min: number;
+  max?: number;
+  style: Style;
+  styleKind: StyleKind;
+  label: string;
+}[] = [
+  {
+    min: 16,
+    label: 'Maps - tier 16+',
+    styleKind: 'map-t16',
+    style: SLOT_STYLES.mapT16,
+  },
   {
     min: 15,
     label: 'Maps - tier 15+',
-    style: {
-      textColor: COLORS.white,
-      borderColor: COLORS.blue,
-      fontSize: 45,
-      minimapIcon: { size: 1, color: 'Blue', shape: 'Circle' },
-    },
+    styleKind: 'map-red',
+    style: SLOT_STYLES.mapRed,
   },
   {
     min: 14,
     max: 14,
     label: 'Maps - tier 14',
-    style: { textColor: COLORS.white, borderColor: COLORS.blue, fontSize: 38 },
+    styleKind: 'map-red',
+    style: SLOT_STYLES.mapRed,
   },
   {
     min: 11,
     max: 13,
     label: 'Maps - tier 11-13',
-    style: { textColor: COLORS.grey, borderColor: COLORS.blue, fontSize: 34 },
+    styleKind: 'map-red',
+    style: SLOT_STYLES.mapRed,
   },
 ];
 
-const FRAGMENT_STYLE: Style = {
-  textColor: SLOT_STYLES.map.textColor,
-  borderColor: SLOT_STYLES.map.borderColor,
-  fontSize: 36,
-};
+const FRAGMENT_STYLE: Style = SLOT_STYLES.fragment;
 
 /** Fragment names the game accepts as BaseTypes; the rest fall to the class rule. */
 function knownFragmentsAt(tier: number): string[] {
@@ -57,8 +63,8 @@ export function mapRules(preset: Preset, phase: Phase): Rule[] {
     comment: 'Unique maps',
     classNames: ['Maps'],
     rarity: 'Unique',
-    styleKind: 'unique',
-    style: SLOT_STYLES.unique,
+    styleKind: 'unique-map',
+    style: SLOT_STYLES.uniqueMap,
   });
 
   if (phase === 'endgame' && preset.maps.minTier !== null) {
@@ -80,20 +86,31 @@ export function mapRules(preset: Preset, phase: Phase): Rule[] {
           min: band.min,
           ...(band.max !== undefined ? { max: band.max } : {}),
         },
-        styleKind: 'map',
+        styleKind: band.styleKind,
         style: band.style,
       });
     }
 
-    if (minTier < 11 || cutoff !== null) {
+    if (minTier <= 5) {
       rules.push({
         action: 'Show',
-        comment: `Maps - tier ${minTier}-10`,
+        comment: `Maps - tier ${minTier}-5`,
         classNames: ['Maps'],
         ...(cutoff !== null ? lowArea : {}),
-        mapTier: { min: minTier, max: 10 },
-        styleKind: 'map',
-        style: { textColor: COLORS.grey, borderColor: COLORS.blue, fontSize: 30 },
+        mapTier: { min: minTier, max: 5 },
+        styleKind: 'map-white',
+        style: SLOT_STYLES.mapWhite,
+      });
+    }
+    if (minTier <= 10) {
+      rules.push({
+        action: 'Show',
+        comment: `Maps - tier ${Math.max(minTier, 6)}-10`,
+        classNames: ['Maps'],
+        ...(cutoff !== null ? lowArea : {}),
+        mapTier: { min: Math.max(minTier, 6), max: 10 },
+        styleKind: 'map-yellow',
+        style: SLOT_STYLES.mapYellow,
       });
     }
 

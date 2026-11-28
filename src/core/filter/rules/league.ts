@@ -16,9 +16,10 @@ export function leagueRules(): Rule[] {
       classNames: [...LEAGUE_CLASSES],
       styleKind: 'league',
       style: {
-        textColor: COLORS.orange,
-        borderColor: COLORS.orange,
-        fontSize: 38,
+        textColor: COLORS.brown,
+        borderColor: COLORS.brown,
+        fontSize: 40,
+        minimapIcon: { size: 1, color: 'Brown', shape: 'Moon' },
       },
     },
   ];

@@ -114,7 +114,7 @@ const QUEST_RULE: Rule = {
     fontSize: 40,
     alertSound: 1,
     alertVolume: 300,
-    minimapIcon: { size: 1, color: 'Green', shape: 'Circle' },
+    minimapIcon: { size: 1, color: 'Green', shape: 'Pentagon' },
   },
 };
 
@@ -137,7 +137,7 @@ const TREASURE_KEY_RULE: Rule = {
     fontSize: 40,
     alertSound: 1,
     alertVolume: 300,
-    minimapIcon: { size: 1, color: 'Green', shape: 'Circle' },
+    minimapIcon: { size: 1, color: 'Green', shape: 'Pentagon' },
   },
 };
 
@@ -155,6 +155,9 @@ const VEILED_RULE: Rule = {
   styleKind: 'veiled',
   style: {
     fontSize: 45,
+    alertSound: 3,
+    alertVolume: 180,
+    minimapIcon: { size: 1, color: 'Pink', shape: 'Kite' },
   },
 };
 

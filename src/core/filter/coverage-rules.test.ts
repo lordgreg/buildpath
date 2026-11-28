@@ -31,7 +31,7 @@ describe('unique maps', () => {
         action: 'Show',
         classNames: ['Maps'],
         rarity: 'Unique',
-        styleKind: 'unique',
+        styleKind: 'unique-map',
       });
     }
   });

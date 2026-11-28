@@ -109,23 +109,15 @@ const [DIVINATION_1, DIVINATION_2, DIVINATION_3] = tiersOrFallback(
   ],
 );
 
-const DIVINATION_TIERS: { tier: 1 | 2 | 3; names: string[]; style: Style }[] = [
-  { tier: 1, names: DIVINATION_1!, style: SLOT_STYLES.currencyTop },
-  {
-    tier: 2,
-    names: DIVINATION_2!,
-    style: {
-      textColor: COLORS.white,
-      borderColor: COLORS.gold,
-      fontSize: 34,
-      minimapIcon: { size: 0, color: 'Yellow', shape: 'Circle' },
-    },
-  },
-  {
-    tier: 3,
-    names: DIVINATION_3!,
-    style: { textColor: COLORS.card, borderColor: COLORS.card, fontSize: 34 },
-  },
+const DIVINATION_TIERS: {
+  tier: 1 | 2 | 3;
+  names: string[];
+  style: Style;
+  styleKind: 'card-top' | 'card';
+}[] = [
+  { tier: 1, names: DIVINATION_1!, style: SLOT_STYLES.cardTop, styleKind: 'card-top' },
+  { tier: 2, names: DIVINATION_2!, style: SLOT_STYLES.card, styleKind: 'card' },
+  { tier: 3, names: DIVINATION_3!, style: SLOT_STYLES.card, styleKind: 'card' },
 ];
 
 const NAMED_ALERTS: {
@@ -139,15 +131,15 @@ const NAMED_ALERTS: {
     name: 'Mirror of Kalandra',
     sound: 'ShMirror',
     tier: 1,
-    style: { ...SLOT_STYLES.currencyTop, playEffect: 'Red' },
+    style: { ...SLOT_STYLES.chase, playEffect: 'Pink' },
     styleKind: 'chase',
   },
   {
     name: 'Divine Orb',
     sound: 'ShDivine',
     tier: 1,
-    style: { ...SLOT_STYLES.currencyTop, playEffect: 'Red' },
-    styleKind: 'chase',
+    style: SLOT_STYLES.currencyTop,
+    styleKind: 'currency-top',
   },
   {
     name: 'Exalted Orb',
@@ -250,14 +242,14 @@ export function currencyRules(preset: Preset): Rule[] {
     });
   }
 
-  for (const { tier, names, style } of DIVINATION_TIERS) {
+  for (const { tier, names, style, styleKind } of DIVINATION_TIERS) {
     if (names.length === 0) continue;
     if (tier <= preset.currency.divinationMaxTier) {
       rules.push({
         action: 'Show',
         comment: `Divination cards - tier ${tier}`,
         baseTypes: [...names],
-        styleKind: 'card',
+        styleKind,
         style,
       });
     } else {
@@ -276,11 +268,7 @@ export function currencyRules(preset: Preset): Rule[] {
     comment: 'Divination cards',
     classNames: ['Divination Cards'],
     styleKind: 'card',
-    style: {
-      textColor: COLORS.card,
-      borderColor: COLORS.card,
-      fontSize: 34,
-    },
+    style: SLOT_STYLES.card,
   });
 
   return rules;

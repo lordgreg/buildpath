@@ -25,14 +25,14 @@ describe('leveling mana flasks', () => {
       strictness: 'strict',
     }).rules;
 
-    const mana = evaluateRules(rules, flask('Colossal Mana Flask', 'Rare'));
+    const mana = evaluateRules(rules, flask('Colossal Mana Flask', 'Magic'));
     const life = evaluateRules(
       rules,
-      { ...flask('Colossal Life Flask', 'Rare'), itemClass: 'Life Flasks' },
+      { ...flask('Colossal Life Flask', 'Magic'), itemClass: 'Life Flasks' },
     );
     expect(mana.shown).toBe(true);
     expect(life.shown).toBe(true);
-    expect(mana.rule?.comment).toMatch(/^flask - rare$/);
+    expect(mana.rule?.comment).toMatch(/^flask - magic/);
     expect(mana.rule?.comment).toBe(life.rule?.comment);
 
     for (const rarity of ['Normal', 'Magic'] as const) {
