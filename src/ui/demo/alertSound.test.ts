@@ -1,10 +1,16 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   alertCue,
   alertSoundName,
+  alertVoiceFile,
   playAlertCue,
+  playAlertFeedback,
+  playAlertVoice,
   speakAlert,
   spokenAlertLabel,
+  stopAlertVoice,
 } from './alertSound.ts';
 import type { NamedAlertSound } from '../../core/filter/types.ts';
 
@@ -20,6 +26,18 @@ const NAMED: readonly NamedAlertSound[] = [
   'ShRegal',
   'ShVaal',
 ];
+
+const VOICE_DIR = fileURLToPath(
+  new URL('../../../public/sounds/voice/', import.meta.url),
+);
+
+function isMp3File(path: string): boolean {
+  const bytes = readFileSync(path);
+  return (
+    bytes.subarray(0, 3).toString('latin1') === 'ID3' ||
+    (bytes[0] === 0xff && (bytes[1]! & 0xe0) === 0xe0)
+  );
+}
 
 describe('demo alert cues', () => {
   it('has no cue for silence or an unknown id', () => {
@@ -61,15 +79,55 @@ describe('demo alert cues', () => {
     expect(alertSoundName(8)).toBe('Alert 8');
     expect(alertSoundName('ShMirror')).toBe('ShMirror');
     expect(spokenAlertLabel(8)).toBe('Alert 8');
-    expect(spokenAlertLabel('ShMirror')).toBe('Mirror');
-    expect(spokenAlertLabel('ShDivine')).toBe('Divine');
-    expect(spokenAlertLabel('ShExalted')).toBe('Exalted');
-    expect(spokenAlertLabel('ShChaos')).toBe('Chaos');
+    expect(spokenAlertLabel('ShMirror')).toBe('Mirror of Kalandra');
+    expect(spokenAlertLabel('ShDivine')).toBe('Divine Orb');
+    expect(spokenAlertLabel('ShExalted')).toBe('Exalted Orb');
+    expect(spokenAlertLabel('ShChaos')).toBe('Chaos Orb');
   });
 
   it('does not throw without an audio context or speech engine', () => {
     expect(() => playAlertCue(6)).not.toThrow();
     expect(() => playAlertCue('ShMirror')).not.toThrow();
+    expect(() => playAlertFeedback(6, 200, true)).not.toThrow();
+    expect(() => playAlertVoice(6)).not.toThrow();
     expect(() => speakAlert(6)).not.toThrow();
+    expect(() => stopAlertVoice()).not.toThrow();
+  });
+});
+
+describe('demo voice clips', () => {
+  it('maps every numeric and named alert to its clip', () => {
+    for (let id = 1; id <= 16; id += 1) {
+      expect(alertVoiceFile(id)).toBe(
+        `/sounds/voice/Alert_${String(id).padStart(2, '0')}.mp3`,
+      );
+    }
+    for (const sound of NAMED) {
+      expect(alertVoiceFile(sound)).toBe(`/sounds/voice/${sound}.mp3`);
+    }
+  });
+
+  it('has no clip for silence or an unknown id', () => {
+    expect(alertVoiceFile(undefined)).toBeNull();
+    expect(alertVoiceFile('None')).toBeNull();
+    expect(alertVoiceFile(0)).toBeNull();
+    expect(alertVoiceFile(17)).toBeNull();
+    expect(alertVoiceFile(2.5)).toBeNull();
+  });
+
+  it('ships every clip as a playable MP3', () => {
+    const files = [
+      ...Array.from(
+        { length: 16 },
+        (_, index) => alertVoiceFile(index + 1),
+      ),
+      ...NAMED.map((sound) => alertVoiceFile(sound)),
+    ].map((url) => url!.replace('/sounds/voice/', ''));
+
+    for (const file of files) {
+      const path = `${VOICE_DIR}${file}`;
+      expect(existsSync(path), `${file} is missing`).toBe(true);
+      expect(isMp3File(path), `${file} is not an MP3`).toBe(true);
+    }
   });
 });

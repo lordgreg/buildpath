@@ -2,7 +2,7 @@ import type { MinimapColor } from '../../core/filter/types.ts';
 import {
   alertSoundName,
   playAlertCue,
-  speakAlert,
+  playAlertVoice,
   spokenAlertLabel,
 } from './alertSound.ts';
 import { SOUND_LEGEND, type LegendIcon } from './soundLegend.ts';
@@ -103,8 +103,8 @@ export default function SoundLegend() {
           Legend
         </h2>
         <p className="text-[11px] text-zinc-500">
-          Which minimap icon and alert each drop gets. Click a cue to hear it;
-          the speaker reads the alert name.
+          Which minimap icon and alert each drop gets. Click a cue for the
+          tone; say speaks the alert.
         </p>
       </div>
 
@@ -142,12 +142,13 @@ export default function SoundLegend() {
                         {spoken !== null && (
                           <button
                             type="button"
-                            onClick={() => speakAlert(spoken)}
-                            title={`Say "${spokenAlertLabel(spoken)}" with your browser voice`}
+                            onClick={() => playAlertVoice(spoken)}
+                            title={`Say "${spokenAlertLabel(spoken)}"`}
                             aria-label={`Say ${spokenAlertLabel(spoken)}`}
-                            className="mt-0.5 shrink-0 rounded p-0.5 text-zinc-500 hover:bg-ink-700 hover:text-zinc-200"
+                            className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded px-1 py-0.5 text-[10px] text-zinc-500 hover:bg-ink-700 hover:text-zinc-200"
                           >
                             <SpeakerIcon />
+                            say
                           </button>
                         )}
                       </div>
@@ -183,10 +184,10 @@ export default function SoundLegend() {
       </div>
 
       <p className="mt-3 text-[11px] leading-relaxed text-zinc-600">
-        Preview cues are original BuildPath tones, not the game's audio files.
-        The downloaded filter stores only <code>PlayAlertSound</code> ids; Path
-        of Exile plays its own sounds, which are copyright Grinding Gear Games.
-        Spoken labels use your browser's voice. Ids, names and icon values are
+        Preview cues and spoken labels are BuildPath's own sounds, not the
+        game's audio files. The downloaded filter stores only{' '}
+        <code>PlayAlertSound</code> ids; Path of Exile plays its own sounds,
+        which are copyright Grinding Gear Games. Ids, names and icon values are
         documented in the{' '}
         <a
           href="https://www.poewiki.net/wiki/Item_filter_guide"

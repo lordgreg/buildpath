@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { generateFilter } from '../../core/filter/generate.ts';
 import type { Phase, Strictness } from '../../core/filter/presets.ts';
 import type { Rule } from '../../core/filter/types.ts';
-import { alertCue } from './alertSound.ts';
+import { alertCue, alertVoiceFile } from './alertSound.ts';
 import { SOUND_LEGEND, type LegendIcon } from './soundLegend.ts';
 
 const PHASES: readonly Phase[] = ['leveling', 'endgame'];
@@ -73,10 +73,11 @@ describe('loot simulator legend', () => {
     }
   });
 
-  it('has an original cue for every alert it names', () => {
+  it('has an original cue and voice clip for every alert it names', () => {
     for (const row of rows) {
       for (const sound of row.sounds) {
         expect(alertCue(sound)?.notes.length, `${row.id}: ${sound}`).toBeGreaterThan(0);
+        expect(alertVoiceFile(sound), `${row.id}: ${sound}`).not.toBeNull();
       }
     }
   });

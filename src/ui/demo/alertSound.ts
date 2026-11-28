@@ -175,15 +175,40 @@ export function alertSoundName(sound: AlertSound): string {
   return typeof sound === 'number' ? `Alert ${sound}` : sound;
 }
 
+const VOICE_DIR = `${import.meta.env.BASE_URL}sounds/voice/`;
+
+const NAMED_VOICE_FILES: Record<NamedAlertSound, string> = {
+  ShAlchemy: 'ShAlchemy.mp3',
+  ShBlessed: 'ShBlessed.mp3',
+  ShChaos: 'ShChaos.mp3',
+  ShDivine: 'ShDivine.mp3',
+  ShExalted: 'ShExalted.mp3',
+  ShFusing: 'ShFusing.mp3',
+  ShGeneral: 'ShGeneral.mp3',
+  ShMirror: 'ShMirror.mp3',
+  ShRegal: 'ShRegal.mp3',
+  ShVaal: 'ShVaal.mp3',
+};
+
+/** URL of BuildPath's spoken label for an alert, or null when it is silent. */
+export function alertVoiceFile(sound: AlertSound | undefined): string | null {
+  if (sound === undefined || sound === 'None') return null;
+  if (typeof sound === 'number') {
+    if (!Number.isInteger(sound) || sound < 1 || sound > 16) return null;
+    return `${VOICE_DIR}Alert_${String(sound).padStart(2, '0')}.mp3`;
+  }
+  return `${VOICE_DIR}${NAMED_VOICE_FILES[sound]}`;
+}
+
 const SPOKEN_NAMES: Record<NamedAlertSound, string> = {
   ShAlchemy: 'Alchemy',
   ShBlessed: 'Blessed',
-  ShChaos: 'Chaos',
-  ShDivine: 'Divine',
-  ShExalted: 'Exalted',
+  ShChaos: 'Chaos Orb',
+  ShDivine: 'Divine Orb',
+  ShExalted: 'Exalted Orb',
   ShFusing: 'Fusing',
   ShGeneral: 'General',
-  ShMirror: 'Mirror',
+  ShMirror: 'Mirror of Kalandra',
   ShRegal: 'Regal',
   ShVaal: 'Vaal',
 };
@@ -273,6 +298,85 @@ export function playAlertCue(
     },
     (end + 0.2) * 1000,
   );
+}
+
+const voicePlayers = new Map<string, HTMLAudioElement>();
+let playingVoice: HTMLAudioElement | null = null;
+let voiceTimer: number | null = null;
+
+function clearVoiceTimer(): void {
+  if (voiceTimer === null || typeof window === 'undefined') return;
+  window.clearTimeout(voiceTimer);
+  voiceTimer = null;
+}
+
+/** Stops a spoken label, e.g. when the voice toggle is turned off. */
+export function stopAlertVoice(): void {
+  clearVoiceTimer();
+  if (!playingVoice) return;
+  playingVoice.pause();
+  try {
+    playingVoice.currentTime = 0;
+  } catch {
+    // A clip that never loaded has no seekable position.
+  }
+  playingVoice = null;
+}
+
+/** Plays BuildPath's spoken label for an alert. */
+export function playAlertVoice(
+  sound: AlertSound | undefined,
+  volume = 100,
+): void {
+  const url = alertVoiceFile(sound);
+  if (!url || sound === undefined || sound === 'None') return;
+  if (typeof Audio === 'undefined') {
+    speakAlert(sound);
+    return;
+  }
+
+  let audio = voicePlayers.get(url);
+  if (!audio) {
+    audio = new Audio(url);
+    audio.preload = 'auto';
+    voicePlayers.set(url, audio);
+  }
+
+  stopAlertVoice();
+  audio.volume = Math.min(1, Math.max(0.35, volume / 250));
+  try {
+    audio.currentTime = 0;
+  } catch {
+    // Ignore a clip that is still loading; play() will start it anyway.
+  }
+  playingVoice = audio;
+  void audio.play().catch(() => {
+    if (playingVoice === audio) playingVoice = null;
+    speakAlert(sound);
+  });
+}
+
+/**
+ * Plays the cue and, when voice is on, the spoken label a moment later so the
+ * two do not mask each other.
+ */
+export function playAlertFeedback(
+  sound: AlertSound | undefined,
+  volume = 100,
+  voice = false,
+): void {
+  playAlertCue(sound, volume);
+  if (!voice || sound === undefined || sound === 'None') return;
+
+  clearVoiceTimer();
+  if (typeof window === 'undefined') {
+    playAlertVoice(sound, volume);
+    return;
+  }
+  voiceTimer = window.setTimeout(() => {
+    voiceTimer = null;
+    playAlertVoice(sound, volume);
+  }, 180);
 }
 
 const SPOKEN_TEXT = new Map<AlertSound, string>();

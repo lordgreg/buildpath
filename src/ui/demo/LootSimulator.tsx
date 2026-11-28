@@ -7,7 +7,10 @@ import {
   type PreviewItem,
 } from '../../core/preview/match.ts';
 import { SAMPLE_ITEMS } from '../../core/preview/samples.ts';
-import { playAlertCue } from './alertSound.ts';
+import {
+  playAlertFeedback,
+  stopAlertVoice,
+} from './alertSound.ts';
 import { lootLabelStyle, RARITY_COLOR } from './lootLabel.ts';
 import SoundLegend from './SoundLegend.tsx';
 import SiteHeader from '../SiteHeader.tsx';
@@ -88,10 +91,29 @@ export default function LootSimulator({
     }
   });
 
+  const [voiceOn, setVoiceOn] = useState(() => {
+    try {
+      return localStorage.getItem('filterpath.demo-voice.v1') !== 'off';
+    } catch {
+      return true;
+    }
+  });
+
   const toggleSound = (value: boolean) => {
     setSoundOn(value);
+    if (!value) stopAlertVoice();
     try {
       localStorage.setItem('filterpath.demo-sound.v1', value ? 'on' : 'off');
+    } catch {
+      // Ignore blocked storage.
+    }
+  };
+
+  const toggleVoice = (value: boolean) => {
+    setVoiceOn(value);
+    if (!value) stopAlertVoice();
+    try {
+      localStorage.setItem('filterpath.demo-voice.v1', value ? 'on' : 'off');
     } catch {
       // Ignore blocked storage.
     }
@@ -195,7 +217,7 @@ export default function LootSimulator({
           <p className="mt-2 max-w-xl text-sm text-zinc-400">
             Simulating <span className="text-zinc-200">{label}</span>. Drops are
             scattered like in-game labels; paste one from the game to see it
-            here. Audio previews are original BuildPath cues.
+            here. Audio previews and voice labels are BuildPath's own.
           </p>
           <p className="mt-2 max-w-xl text-[11px] text-zinc-600">
             Editing{' '}
@@ -242,6 +264,18 @@ export default function LootSimulator({
             />
             sound
           </label>
+          <label
+            className="flex items-center gap-2 rounded-lg border border-ink-600 px-3 py-2 text-xs text-zinc-400"
+            title="Speak the alert label after the cue"
+          >
+            <input
+              type="checkbox"
+              className="size-4 accent-gold-400"
+              checked={voiceOn}
+              onChange={(event) => toggleVoice(event.target.checked)}
+            />
+            voice
+          </label>
           <label className="flex items-center gap-2 rounded-lg border border-ink-600 px-3 py-2 text-xs text-zinc-400">
             <input
               type="checkbox"
@@ -264,7 +298,7 @@ export default function LootSimulator({
           <span className="text-zinc-500">{hidden} hidden</span>
         </p>
         <p className="text-zinc-600">
-          Click a label to inspect the rule and play its preview cue.
+          Click a label to inspect the rule, its cue and its voice label.
         </p>
       </div>
 
@@ -292,9 +326,10 @@ export default function LootSimulator({
               onClick={(event) => {
                 event.stopPropagation();
                 if (soundOn) {
-                  playAlertCue(
+                  playAlertFeedback(
                     result.rule?.style?.alertSound,
                     result.rule?.style?.alertVolume,
+                    voiceOn,
                   );
                 }
                 setPinnedId((previous) =>
@@ -477,8 +512,8 @@ export default function LootSimulator({
         <p>
           Simulation only. Background is original BuildPath art. Labels
           approximate the in-game filter and do not imply real stat rolls.
-          Preview cues are original BuildPath tones; the game plays its own
-          alert sounds.
+          Preview cues and voice labels are BuildPath's own; the game plays
+          its own alert sounds.
         </p>
         <p className="mt-1">
           This product isn't affiliated with or endorsed by Grinding Gear Games
