@@ -7,8 +7,9 @@ import {
   type PreviewItem,
 } from '../../core/preview/match.ts';
 import { SAMPLE_ITEMS } from '../../core/preview/samples.ts';
-import { playAlertSound } from './alertSound.ts';
+import { playAlertCue } from './alertSound.ts';
 import { lootLabelStyle, RARITY_COLOR } from './lootLabel.ts';
+import SoundLegend from './SoundLegend.tsx';
 import SiteHeader from '../SiteHeader.tsx';
 
 function cx(...parts: (string | false | undefined)[]): string {
@@ -194,7 +195,7 @@ export default function LootSimulator({
           <p className="mt-2 max-w-xl text-sm text-zinc-400">
             Simulating <span className="text-zinc-200">{label}</span>. Drops are
             scattered like in-game labels; paste one from the game to see it
-            here.
+            here. Audio previews are original BuildPath cues.
           </p>
           <p className="mt-2 max-w-xl text-[11px] text-zinc-600">
             Editing{' '}
@@ -231,7 +232,7 @@ export default function LootSimulator({
           </button>
           <label
             className="flex items-center gap-2 rounded-lg border border-ink-600 px-3 py-2 text-xs text-zinc-400"
-            title="Play the alert sound from the matching filter rule"
+            title="Play the BuildPath preview cue, not the in-game sound"
           >
             <input
               type="checkbox"
@@ -263,7 +264,7 @@ export default function LootSimulator({
           <span className="text-zinc-500">{hidden} hidden</span>
         </p>
         <p className="text-zinc-600">
-          Click a label to inspect the rule and play its alert.
+          Click a label to inspect the rule and play its preview cue.
         </p>
       </div>
 
@@ -291,7 +292,7 @@ export default function LootSimulator({
               onClick={(event) => {
                 event.stopPropagation();
                 if (soundOn) {
-                  playAlertSound(
+                  playAlertCue(
                     result.rule?.style?.alertSound,
                     result.rule?.style?.alertVolume,
                   );
@@ -305,7 +306,7 @@ export default function LootSimulator({
               onFocus={() => setHoveredId(item.id)}
               onBlur={() => setHoveredId(null)}
               style={labelStyle}
-              title={`${item.name} - ${result.shown ? 'shown' : 'hidden'}: ${result.reason} - click for the alert`}
+              title={`${item.name} - ${result.shown ? 'shown' : 'hidden'}: ${result.reason} - click for the preview cue`}
               className={cx(
                 'demo-label absolute max-w-[min(18rem,70vw)] -translate-x-1/2 -translate-y-1/2 truncate rounded-sm border px-3 py-1 font-serif leading-tight shadow-[0_2px_8px_rgba(0,0,0,0.65)]',
                 result.shown ? 'opacity-100' : 'border-dashed opacity-35 grayscale',
@@ -470,10 +471,14 @@ export default function LootSimulator({
         })()}
       </section>
 
+      <SoundLegend />
+
       <footer className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-500">
         <p>
           Simulation only. Background is original BuildPath art. Labels
           approximate the in-game filter and do not imply real stat rolls.
+          Preview cues are original BuildPath tones; the game plays its own
+          alert sounds.
         </p>
         <p className="mt-1">
           This product isn't affiliated with or endorsed by Grinding Gear Games
