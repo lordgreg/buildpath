@@ -17,6 +17,19 @@ export const REPO_URL = 'https://github.com/lordgreg/buildpath';
 
 export const RELEASES: Release[] = [
   {
+    version: '0.84.0',
+    date: '2026-11-28',
+    title: 'Original alert previews in the loot simulator',
+    notes: [
+      "**The simulator plays BuildPath's own cues.** Every numeric alert and every named alert has a short oscillator motif; no game audio is copied, stored or redistributed, and clicking a label stops the previous cue.",
+      "**The legend explains the sound scheme.** It shows each category's minimap glyph, condition and alert, plays the cue on click and can speak the alert name with the browser's voice.",
+      '**Exalted and Chaos use numeric alerts.** Only Mirror and Divine keep a voice line; Exalted plays alert 7 and Chaos alert 8, so neither reuses the id FilterBlade uses for Divine.',
+      '820 tests.',
+    ],
+    commits: [],
+    compare: 'v0.83.0...v0.84.0',
+  },
+  {
     version: '0.83.0',
     date: '2026-11-28',
     title: 'Drop styles across the filter',

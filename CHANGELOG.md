@@ -2,6 +2,15 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.84.0 — 2026-11-28
+
+Original alert previews in the loot simulator.
+
+- **The simulator plays BuildPath's own cues.** Every numeric alert and every named alert has a short oscillator motif; no game audio is copied, stored or redistributed, and clicking a label stops the previous cue.
+- **The legend explains the sound scheme.** It shows each category's minimap glyph, condition and alert, plays the cue on click and can speak the alert name with the browser's voice.
+- **Exalted and Chaos use numeric alerts.** Only Mirror and Divine keep a voice line; Exalted plays alert 7 and Chaos alert 8, so neither reuses the id FilterBlade uses for Divine.
+- 820 tests.
+
 ## 0.83.0 — 2026-11-28
 
 Drop styles across the filter.
