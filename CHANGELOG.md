@@ -2,6 +2,17 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.87.0 — 2026-11-29
+
+Storm Burst of Repulsion follows the source progression.
+
+- **The Crit Totems guide levels like the source.** Rolling Magma and Holy Flame Totem start the campaign, Firestorm bridges 28 to 31, base Storm Burst goes on Spell Totem at 31, and the transfigured gem takes over after the campaign.
+- **A league-start gate profile.** The campaign damage floors follow the source's own loadout (225 at 28, 5,500 at 68); the defensive gates are unchanged and the page labels the profile.
+- **The 28–38 step is measured against its own loadout.** The source's four-link base Storm Burst measures 236 DPS, so the floor moved from 350 to 225 rather than the step being pushed onto a skill the source does not use.
+- **Guide text matches the measured loadout.** "Both totems" claims are gone, damage is labelled per totem, the Shaper shield lists a rare fallback, and the endgame minmax step is described from the ladder loadouts.
+- **The Dad variant is retired.** The low-APM Storm Burst of Repulsion seed is removed; the META crit build is the only Storm Burst guide.
+- 830 tests.
+
 ## 0.86.0 — 2026-11-29
 
 Two more META ladder guides.
