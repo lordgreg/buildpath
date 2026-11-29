@@ -1,5 +1,5 @@
 {
-  "version": "995ab64c80d9",
+  "version": "867004f3d966",
   "builds": [
     {
       "id": "absolution-guardian",
@@ -12,7 +12,7 @@
       "status": "verified",
       "seedHash": "a5db9f36d817",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:25:38.088Z",
+      "verifiedAt": "2026-11-29T19:42:54.255Z",
       "ratings": {
         "tankiness": 7,
         "singleTarget": 8,
@@ -180,7 +180,7 @@
       "status": "verified",
       "seedHash": "d559ace42264",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:25:53.375Z",
+      "verifiedAt": "2026-11-29T19:43:09.694Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 9,
@@ -353,7 +353,7 @@
       "status": "verified",
       "seedHash": "b027806071cb",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:26:08.651Z",
+      "verifiedAt": "2026-11-29T19:43:25.212Z",
       "ratings": {
         "tankiness": 10,
         "singleTarget": 10,
@@ -530,7 +530,7 @@
       "status": "verified",
       "seedHash": "859242008df0",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:26:23.758Z",
+      "verifiedAt": "2026-11-29T19:43:40.596Z",
       "ratings": {
         "tankiness": 10,
         "singleTarget": 8,
@@ -714,9 +714,9 @@
       "mainSkill": "Boneshatter",
       "summary": "League-start melee build. Boneshatter trades a little life for stacks, so the gear is armour and resistances, the axe is a rare with attack speed, and the ascendancy makes the trauma survivable. Herald of Purity and Vulnerability turn the axe into damage, and no unique is required, which is what a strength build needs on day one of a solo league.",
       "status": "verified",
-      "seedHash": "1832260884c1",
+      "seedHash": "0e445e67ae38",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T13:50:39.552Z",
+      "verifiedAt": "2026-11-29T19:54:54.616Z",
       "ratings": {
         "tankiness": 10,
         "singleTarget": 10,
@@ -790,28 +790,28 @@
           "id": "leveling-38-68",
           "pass": true,
           "level": 68,
-          "dps": 123986,
+          "dps": 129688,
           "band": "until-68"
         },
         {
           "id": "maps-white",
           "pass": true,
           "level": 80,
-          "dps": 165252,
+          "dps": 165954,
           "band": "maps-early"
         },
         {
           "id": "maps-red",
           "pass": true,
           "level": 90,
-          "dps": 433996,
+          "dps": 392751,
           "band": "maps-red"
         },
         {
           "id": "endgame-pinnacle",
           "pass": true,
           "level": 96,
-          "dps": 620771,
+          "dps": 570538,
           "band": "pinnacle"
         }
       ],
@@ -892,7 +892,7 @@
       "status": "verified",
       "seedHash": "bec13f0ebc6a",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:26:54.182Z",
+      "verifiedAt": "2026-11-29T19:44:11.641Z",
       "ratings": {
         "tankiness": 8,
         "singleTarget": 9,
@@ -1063,7 +1063,7 @@
       "status": "verified",
       "seedHash": "09379df34b95",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:27:09.418Z",
+      "verifiedAt": "2026-11-29T19:44:27.037Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 6,
@@ -1232,7 +1232,7 @@
       "status": "verified",
       "seedHash": "e6c03bf4f43d",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:27:24.575Z",
+      "verifiedAt": "2026-11-29T19:44:42.473Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 7,
@@ -1393,7 +1393,7 @@
       "status": "verified",
       "seedHash": "64051ce6bfba",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:27:39.763Z",
+      "verifiedAt": "2026-11-29T19:44:57.851Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 7,
@@ -1562,7 +1562,7 @@
       "status": "verified",
       "seedHash": "94a48ab8cedc",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:27:54.961Z",
+      "verifiedAt": "2026-11-29T19:45:13.268Z",
       "ratings": {
         "tankiness": 4,
         "singleTarget": 7,
@@ -1727,7 +1727,7 @@
       "status": "verified",
       "seedHash": "0e088d84b0aa",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:28:10.164Z",
+      "verifiedAt": "2026-11-29T19:45:28.845Z",
       "ratings": {
         "tankiness": 4,
         "singleTarget": 7,
@@ -1892,7 +1892,7 @@
       "status": "verified",
       "seedHash": "a275e2d6b8fc",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T12:07:49.661Z",
+      "verifiedAt": "2026-11-29T19:45:44.455Z",
       "ratings": {
         "tankiness": 9,
         "singleTarget": 9,
@@ -2068,7 +2068,7 @@
       "status": "verified",
       "seedHash": "e70557da48fa",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T12:09:10.762Z",
+      "verifiedAt": "2026-11-29T19:46:48.869Z",
       "ratings": {
         "tankiness": 8,
         "singleTarget": 9,
@@ -2246,7 +2246,7 @@
       "status": "verified",
       "seedHash": "17f607235c31",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T12:10:32.831Z",
+      "verifiedAt": "2026-11-29T19:51:47.009Z",
       "ratings": {
         "tankiness": 8,
         "singleTarget": 9,
@@ -2431,7 +2431,7 @@
       "status": "verified",
       "seedHash": "1cb772f2f50c",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:28:25.339Z",
+      "verifiedAt": "2026-11-29T19:48:10.695Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 8,
@@ -2594,7 +2594,7 @@
       "status": "verified",
       "seedHash": "646764db429c",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:28:40.603Z",
+      "verifiedAt": "2026-11-29T19:48:26.268Z",
       "ratings": {
         "tankiness": 6,
         "singleTarget": 8,
@@ -2759,7 +2759,7 @@
       "status": "verified",
       "seedHash": "3bc018fdb8c6",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:28:55.862Z",
+      "verifiedAt": "2026-11-29T19:48:41.880Z",
       "ratings": {
         "tankiness": 9,
         "singleTarget": 7,
@@ -2933,7 +2933,7 @@
       "status": "verified",
       "seedHash": "067c78bac5ec",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:29:11.086Z",
+      "verifiedAt": "2026-11-29T19:48:57.532Z",
       "ratings": {
         "tankiness": 7,
         "singleTarget": 8,
@@ -3094,7 +3094,7 @@
       "status": "verified",
       "seedHash": "afffaf477389",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:29:26.234Z",
+      "verifiedAt": "2026-11-29T19:49:12.943Z",
       "ratings": {
         "tankiness": 6,
         "singleTarget": 6,
@@ -3267,7 +3267,7 @@
       "status": "verified",
       "seedHash": "9f44672bb2dc",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:29:56.521Z",
+      "verifiedAt": "2026-11-29T19:49:28.497Z",
       "ratings": {
         "tankiness": 6,
         "singleTarget": 6,
@@ -3440,7 +3440,7 @@
       "status": "verified",
       "seedHash": "5eb595bcdafa",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:30:11.732Z",
+      "verifiedAt": "2026-11-29T19:49:44.080Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 8,
@@ -3613,7 +3613,7 @@
       "status": "verified",
       "seedHash": "4e4426401083",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:30:27.038Z",
+      "verifiedAt": "2026-11-29T19:49:59.681Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 9,
@@ -3791,7 +3791,7 @@
       "status": "verified",
       "seedHash": "3c3d3d8172c1",
       "calibrated": true,
-      "verifiedAt": "2026-11-28T08:30:42.287Z",
+      "verifiedAt": "2026-11-29T19:50:15.298Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 7,

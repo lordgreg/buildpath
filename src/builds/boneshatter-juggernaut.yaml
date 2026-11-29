@@ -80,7 +80,7 @@ guide:
       the damage aura; Vulnerability is self-cast and Cast when Damage Taken
       carries Immortal Call only, because the mana pool cannot pay both. The
       axe's mana leech keeps the quarter-full mana bar up. Cap the
-      elemental resistances, keep the axe current, and swap Close Combat for
+      elemental resistances, keep the axe current, and swap Ruthless for
       Melee Splash when you want faster packs.
     facts: [gates.maps-red.metrics.dps, gates.maps-red.metrics.ehp, gates.maps-red.metrics.maxHit]
   bossing:
@@ -278,7 +278,7 @@ steps:
               - Melee Physical Damage
               - Brutality
               - Pulverise
-              - Faster Attacks
+              - Ruthless
           - slot: Weapon 1
             gems:
               - Leap Slam
@@ -322,7 +322,7 @@ steps:
               - Melee Physical Damage
               - Brutality
               - Pulverise
-              - Faster Attacks
+              - Ruthless
           - slot: Weapon 1
             gems:
               - Leap Slam
@@ -352,8 +352,8 @@ steps:
         trigger: { from: 80, link: 6 }
         watch: >-
           The six-link is the only change here and red maps measure it, so do not
-          buy a bad chest to get it early. Keep Close Combat for bosses and swap
-          it for Melee Splash when the map is pack-heavy.
+          buy a bad chest to get it early. Keep Fortify for bosses and swap
+          Ruthless for Melee Splash when the map is pack-heavy.
         reason: >-
           Same gear and gems as the white-map step; the six-link is measured at
           red maps, where it is the gate.
@@ -364,8 +364,8 @@ steps:
               - Melee Physical Damage
               - Brutality
               - Pulverise
-              - Close Combat
-              - Faster Attacks
+              - Fortify
+              - Ruthless
           - slot: Weapon 1
             gems:
               - Leap Slam
@@ -395,8 +395,8 @@ steps:
         trigger: { from: 85, budget: ssf-week1 }
         watch: >-
           The six-link, 20% quality gems and capped resistances are the red-map
-          gate. Swap Close Combat for Melee Splash on pack-heavy layouts and keep
-          it for bosses; Herald of Purity stays the damage aura, and
+          gate. Swap Ruthless for Melee Splash on pack-heavy layouts and keep
+          Fortify for bosses; Herald of Purity stays the damage aura, and
           Vulnerability is self-cast because CWDT carries Immortal Call only.
         measure: true
         gems:
@@ -406,8 +406,8 @@ steps:
               - Melee Physical Damage
               - Brutality
               - Pulverise
-              - Close Combat
-              - Faster Attacks
+              - Fortify
+              - Ruthless
           - slot: Weapon 1
             gems:
               - Leap Slam
@@ -450,8 +450,8 @@ steps:
               - Melee Physical Damage
               - Brutality
               - Pulverise
-              - Close Combat
-              - Faster Attacks
+              - Fortify
+              - Ruthless
           - slot: Weapon 1
             gems:
               - Leap Slam
@@ -522,3 +522,8 @@ changelog:
       - "Cast when Damage Taken carries Immortal Call only; Vulnerability is self-cast because the 38 mana pool cannot pay both."
       - "The early and 68 checkpoints use level-legal gear, and the axe carries a Dexterity roll it can equip."
       - "The 28-38 step runs Mana Leech instead of Faster Attacks and drops the mana flask; the Karui Chopper's leech covers the 39-68 step."
+  - season: covens
+    date: "2026-11-29"
+    notes:
+      - "The six-link runs Fortify and Ruthless instead of Close Combat and Faster Attacks: at 49 dexterity neither dex support could be equipped."
+      - "The five-link runs Ruthless instead of Faster Attacks for the same reason."

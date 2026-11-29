@@ -47,6 +47,10 @@ gems:
     siosa: true
   Generosity:
     siosa: true
+  # RePoE's only entry is A Fixture of Fate, which is Siosa's unlock in Act 3,
+  # not a class reward; without this the Marauder would be told it is free.
+  Fortify:
+    siosa: true
   Cast when Damage Taken:
     vendor:
       act: 4

@@ -972,7 +972,7 @@
                 "Melee Physical Damage",
                 "Brutality",
                 "Pulverise",
-                "Faster Attacks"
+                "Ruthless"
               ]
             },
             {
@@ -1069,7 +1069,7 @@
                 "Melee Physical Damage",
                 "Brutality",
                 "Pulverise",
-                "Faster Attacks"
+                "Ruthless"
               ]
             },
             {
@@ -1151,7 +1151,7 @@
             "from": 80,
             "link": 6
           },
-          "watch": "The six-link is the only change here and red maps measure it, so do not buy a bad chest to get it early. Keep Close Combat for bosses and swap it for Melee Splash when the map is pack-heavy.",
+          "watch": "The six-link is the only change here and red maps measure it, so do not buy a bad chest to get it early. Keep Fortify for bosses and swap Ruthless for Melee Splash when the map is pack-heavy.",
           "reason": "Same gear and gems as the white-map step; the six-link is measured at red maps, where it is the gate.",
           "gems": [
             {
@@ -1161,8 +1161,8 @@
                 "Melee Physical Damage",
                 "Brutality",
                 "Pulverise",
-                "Close Combat",
-                "Faster Attacks"
+                "Fortify",
+                "Ruthless"
               ]
             },
             {
@@ -1245,7 +1245,7 @@
             "from": 85,
             "budget": "ssf-week1"
           },
-          "watch": "The six-link, 20% quality gems and capped resistances are the red-map gate. Swap Close Combat for Melee Splash on pack-heavy layouts and keep it for bosses; Herald of Purity stays the damage aura, and Vulnerability is self-cast because CWDT carries Immortal Call only.",
+          "watch": "The six-link, 20% quality gems and capped resistances are the red-map gate. Swap Ruthless for Melee Splash on pack-heavy layouts and keep Fortify for bosses; Herald of Purity stays the damage aura, and Vulnerability is self-cast because CWDT carries Immortal Call only.",
           "measure": true,
           "gems": [
             {
@@ -1255,8 +1255,8 @@
                 "Melee Physical Damage",
                 "Brutality",
                 "Pulverise",
-                "Close Combat",
-                "Faster Attacks"
+                "Fortify",
+                "Ruthless"
               ]
             },
             {
@@ -1353,8 +1353,8 @@
                 "Melee Physical Damage",
                 "Brutality",
                 "Pulverise",
-                "Close Combat",
-                "Faster Attacks"
+                "Fortify",
+                "Ruthless"
               ]
             },
             {
@@ -1475,14 +1475,14 @@
         "dps": 35,
         "minionCount": 1,
         "dpsSource": "player",
-        "life": 425,
+        "life": 450,
         "energyShield": 0,
-        "ehp": 292,
-        "maxHit": 470,
+        "ehp": 303,
+        "maxHit": 495,
         "resists": [
           -60,
           -48,
-          -48
+          -60
         ],
         "chaosResist": -60,
         "manaUnreserved": 101,
@@ -1691,9 +1691,9 @@
         },
         {
           "slot": "Amulet",
-          "base": "Onyx Amulet",
+          "base": "Coral Amulet",
           "mods": [
-            "+12% to Lightning Resistance"
+            "+25 to maximum Life"
           ],
           "budget": "starting",
           "ilvl": 12,
@@ -1701,7 +1701,7 @@
         },
         {
           "slot": "Ring 1",
-          "base": "Opal Ring",
+          "base": "Iron Ring",
           "mods": [
             "+25 to maximum Life"
           ],
@@ -1711,7 +1711,7 @@
         },
         {
           "slot": "Ring 2",
-          "base": "Opal Ring",
+          "base": "Iron Ring",
           "mods": [
             "+12% to Cold Resistance"
           ],
@@ -2251,7 +2251,7 @@
         },
         {
           "slot": "Ring 1",
-          "base": "Opal Ring",
+          "base": "Two-Stone Ring",
           "mods": [
             "+60 to maximum Life",
             "+30% to Lightning Resistance"
@@ -2262,7 +2262,7 @@
         },
         {
           "slot": "Ring 2",
-          "base": "Opal Ring",
+          "base": "Two-Stone Ring",
           "mods": [
             "+30% to Cold Resistance"
           ],
@@ -2979,7 +2979,7 @@
         },
         {
           "slot": "Ring 1",
-          "base": "Opal Ring",
+          "base": "Two-Stone Ring",
           "mods": [
             "+60 to maximum Life",
             "+30% to Lightning Resistance"
@@ -2990,7 +2990,7 @@
         },
         {
           "slot": "Ring 2",
-          "base": "Opal Ring",
+          "base": "Two-Stone Ring",
           "mods": [
             "+30% to Cold Resistance"
           ],
@@ -3126,7 +3126,7 @@
         "dps": 8000
       },
       "metrics": {
-        "dps": 123986,
+        "dps": 129688,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 3373,
@@ -3140,7 +3140,7 @@
         ],
         "chaosResist": 66,
         "manaUnreserved": 116,
-        "manaCost": 31,
+        "manaCost": 34,
         "nodes": 77,
         "sockets": 2,
         "ascendancy": 7,
@@ -3150,13 +3150,6 @@
           "int": 44
         },
         "unmetAttributes": [
-          {
-            "gem": "Faster Attacks",
-            "slot": "Body Armour",
-            "level": 19,
-            "attribute": "dex",
-            "required": 106
-          },
           {
             "gem": "Herald of Purity",
             "slot": "Helmet",
@@ -4146,7 +4139,7 @@
         },
         {
           "slot": "Ring 1",
-          "base": "Opal Ring",
+          "base": "Two-Stone Ring",
           "mods": [
             "+80 to maximum Life",
             "+40% to Fire Resistance",
@@ -4159,7 +4152,7 @@
         },
         {
           "slot": "Ring 2",
-          "base": "Opal Ring",
+          "base": "Two-Stone Ring",
           "mods": [
             "+80 to maximum Life",
             "+40% to Cold Resistance",
@@ -4216,7 +4209,7 @@
               "level": 19
             },
             {
-              "name": "Faster Attacks",
+              "name": "Ruthless",
               "level": 19
             }
           ]
@@ -4326,7 +4319,7 @@
         "dps": 20000
       },
       "metrics": {
-        "dps": 165252,
+        "dps": 165954,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 4234,
@@ -4340,7 +4333,7 @@
         ],
         "chaosResist": 74,
         "manaUnreserved": 135,
-        "manaCost": 31,
+        "manaCost": 34,
         "nodes": 89,
         "sockets": 2,
         "ascendancy": 7,
@@ -4350,13 +4343,6 @@
           "int": 54
         },
         "unmetAttributes": [
-          {
-            "gem": "Faster Attacks",
-            "slot": "Body Armour",
-            "level": 20,
-            "attribute": "dex",
-            "required": 111
-          },
           {
             "gem": "Herald of Purity",
             "slot": "Helmet",
@@ -5483,7 +5469,7 @@
         },
         {
           "slot": "Ring 1",
-          "base": "Opal Ring",
+          "base": "Two-Stone Ring",
           "mods": [
             "+80 to maximum Life",
             "+40% to Fire Resistance",
@@ -5496,7 +5482,7 @@
         },
         {
           "slot": "Ring 2",
-          "base": "Opal Ring",
+          "base": "Two-Stone Ring",
           "mods": [
             "+80 to maximum Life",
             "+40% to Cold Resistance",
@@ -5553,7 +5539,7 @@
               "level": 20
             },
             {
-              "name": "Faster Attacks",
+              "name": "Ruthless",
               "level": 20
             }
           ]
@@ -5663,7 +5649,7 @@
         "dps": 80000
       },
       "metrics": {
-        "dps": 433996,
+        "dps": 392751,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 5511,
@@ -5686,22 +5672,7 @@
           "dex": 49,
           "int": 94
         },
-        "unmetAttributes": [
-          {
-            "gem": "Close Combat",
-            "slot": "Body Armour",
-            "level": 20,
-            "attribute": "dex",
-            "required": 70
-          },
-          {
-            "gem": "Faster Attacks",
-            "slot": "Body Armour",
-            "level": 20,
-            "attribute": "dex",
-            "required": 111
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -7164,12 +7135,12 @@
               "quality": 20
             },
             {
-              "name": "Close Combat",
+              "name": "Fortify",
               "level": 20,
               "quality": 20
             },
             {
-              "name": "Faster Attacks",
+              "name": "Ruthless",
               "level": 20,
               "quality": 20
             }
@@ -7289,7 +7260,7 @@
         "dps": 125000
       },
       "metrics": {
-        "dps": 620771,
+        "dps": 570538,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 6933,
@@ -7312,22 +7283,7 @@
           "dex": 64,
           "int": 134
         },
-        "unmetAttributes": [
-          {
-            "gem": "Close Combat",
-            "slot": "Body Armour",
-            "level": 21,
-            "attribute": "dex",
-            "required": 72
-          },
-          {
-            "gem": "Faster Attacks",
-            "slot": "Body Armour",
-            "level": 21,
-            "attribute": "dex",
-            "required": 114
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -8870,12 +8826,12 @@
               "quality": 20
             },
             {
-              "name": "Close Combat",
+              "name": "Fortify",
               "level": 21,
               "quality": 20
             },
             {
-              "name": "Faster Attacks",
+              "name": "Ruthless",
               "level": 21,
               "quality": 20
             }
@@ -8987,7 +8943,7 @@
   "pob": {
     "ref": "v2.69.0",
     "checkpoint": "maps-red",
-    "code": "eJztXdty2sjWvh6eoouqqb13BWypW8fEyV8Y2ziOTzF2nORmqkENyBYSVrfA-GreYd5wnuSvbkkgYSGEzSHJzI0LS93qdfzW-nTc-7_HvgOGxKe2574vyztSGRC37Vm2231fvrk-qhrl__tQ2rvErHfR2Q9sh-_5UNoTP4FDhsR5XzalMmDY7xL2JT4S-kMqg7aDKT3HffK-fIZ9HFjELwNM28S16tNdJ0G3S3wXB6wM-th2m177nrCG7wWD92W5DFrYtWz2vnzuuaQMBthlPeK5Z_jO8xue9b7sBC72bZrYZbvRrq4fsN594JTB0CajM88i78v12mm9Wf5Q-u23vUsHj4nfZJgByjB7X657_ZbtEuvgslkGQ-wE5H1ZQcg01R1DhaYkKVp5N3vqtcew84J5p3aHTOaoqizPG3joEr87bvZs4liTCVKuOIfHl5ORSIKSumNAGWqaZCjz5l32xtRuY-cMP9r9oH9ss2t8T9zJYWQIkT5v8pHtkytCbcom4_W5itc9x5odrM63UrfHXNvtFp5R72GPzo6eq_YZdnHdSwxFKG_ojesTSvwhmXpCVueK0hyQxEC4I6kIKeHovV2RSB9Ke9c-IQC3mT0kzQFpvy9r5Q-lPf4TMJ-QRGKhOLM-WiI_EgnFt0hl4HoWoe_LmmnIFVOV5Yqs65pagcgw5ArUVIgqSNagUUGaqqCKImkqqii6rKsVxVRkWFElU1IqqqEoZhkwmznkffl0COSqDEXm_LZ3c3UqfvzWY2xA3-7ujkajnQFmPa9DHm2H7LS9_u4AU2oPSZXe245T5Wrs1mq12n73sFbvsaOTpmU1b0mLKOOLoaqfjz5fN-DF1VWtVnsvFtmNVtnb5XZ4rTmgoioVTVG0SsIwEoRyRVYVZMRGklRVTpkKGjo3lQRVuYJkyZBi46kK0iITIkPX9diQ0JCkioKQrkyMKuvGxLQK5H9VXaqokqGljF3RZNk0KppiyFrK8KgKjRVZ_rjWv200ldZV88Y9qUrGtbN__PXGcfuoplg2U_FxcGb3uUcs1aXQPfvkBKN9f3__7Bo-fvMbPm19U4-OhwdDabQmT8k6UirCXUjW9ITPdEWRUo5TNEnj7pPU2ImarmrzXanLilSBOpLkCjQUXY2cC02koiwXI12RijlagRKcupvvXdbpCBrwueuhWUWrcv2nbqtR__7t7OvjfdCQbqzDuggB9eBuxC4P1X3rKAoF6B3ihy_DC1RT2g8O_IQcjyjjg6ePA3rnV7-S7_r54Kk-aD2MH0a141qDHh4-XraObIqDR3Z3f0OMC_Pp1Dyr1WrrDw-kKUpFhQhVNKSaUbToMswPGUlHWYGj6bo6CR9JNuIgkhUZVSCSoB4HlKoZsAI12dQqUIO6FIeYpkOV_xWBViDcJCTCLRF0sqnJFQRlWa0gpOhmBSENyXEwKrIuV5ACJT0dmJqpmIvCU4GmXlE0Q_w1ZWluwCqmqsvzw1Y2TaOiIlnmfw1Zq6iqYqgVVdV0LQpq1USSVlFNExoVTVJ0GIc5lKBc0aACzTjkkQ6570xdq2gKlKUwCSqaKiElmQrIrGqrSoWbOBVGinF0fPhN5ilx121dXUmfT5ptV7--v7gIDo3T68eLz1-v9nuSMr45tK4HX9ynrzfO_U3_-833ger2Yc_Bx1cP-40Hp_XERhfHnwaWzaB_zFPm0YBf5acuJQdflcuz3tfgyFVECn3-8n2Krv6nB1ZvtR_Zk16rtWt49Pl63zOmaDt-1C877KMCT9H3zsXVlar5D42LkaKP9PFV59Iyn04V7Q_Xq7JT8-xS-fQMlX_bC3tqGpos-k-kE88sEcRlYDPS5__GjUzWQB2qiYFRb8fTenr8Nee4qiuIh1LBbJcUU6rIUJdgnPmKiaRt579h6MuhADT0YligmqqxCkQw-IorxgXV5IigmyqqqAbkY9aFFIa0Ipj4moaJ29Zjp9c4b38_7XlKooJ61bsGufisaDd3fu-yLhnX90fS52_WxZmzf3yjffluyPLJ96OT_pcGJt9V5n2_7Um4e_UwuDX09kFv9ORmwEaX1B-V807XGB8R5bZj98dnlqf9cX90m6rA_uc-Omu1q8OTPxbDx_nAVvrHdzhYO4zockEY0eFmYURBPNhNRXoGKBBJFQ0aZja0IMNI4IvJgzANMoqkvxBqZN2A8gzgICTNwI6EjI2Bj6GrK4EgDSkpIEKmphjLw5HO5dweKCFzZdBkrgqaWp-n0HTYlK6v968ej_rGV-Wqd9s4SXY0T-3jq5pzMm4pIVTto7PvinpwN2imO5xb6_ru5POVfN4MIcut5nc6BxchOcCU3Pb0u-PxQefcMdvKx-NnHc8xvhgqBg6hy-8-73w05V4fd2IyMcKXhya9_fT4oDfgGSVPSG9enNsm_PqEvwUnPQX69zeEPGi9O18PVgdhHAGmwGTo8xEsBXWGURDqDHPuQJ6h04GmNG-gSL7EwLkoK3IvMXCdKCshfo5pDVCrm8iYh7eyAteKujLHsddhL5TQ-hEY6aq6DRw2kAZ_ejTWVoTGVu3z8T79duJ0HzsHd6Or06vzs0nDePTt2_3V3ddGU8EX--zo-HxkHe4b9ZNmu1-td9inS4-6B4VQ-cuj4z7ddlSreXvV_O5c9d0-aeHGF89qeIf4_nxuQ9lFT987Xy_q-8rpcVeuHjx9vGwti87DC_8FDeYw0A_uhgfDkyPDROhseOdXyZ0mDaXRH12PA_QrEFqWikK0LBXFaFkqCtKyXBSlZbkoTMtyPk7v8usEHK95CNL4ggH_p0lYfNEg-hfYIW4_O4EfjgDExS2HWO_LzA9IGVDHY-_L-541BjW_7wV-eDmuNl2CHy2UrUH6oBtKfEYYtjDDux8Z6dPdBv8jRjdIn1_Ec62mg_tlIJJmmQku7keXQsKtINwcXXNUy-AhwI7NxqISRb_58Q9IBwcOK8_ql6HM7lLaNIPBwPPZVcB6DqF0kUrh6AbpTydMVZpu27o-NcsiFr90d4D7uEsKq_Vs3lQ7sQvwfSDeGakJV6bmXqhHfjTfEjzwXCC_PpRPCR4sEcjT4VOr8G3pIJY37_RD1wp82-3W_XFBVVIzptrEm4HYvnKFCrn3mDh9wl7v3APS9sbXHiNF3ZucMDWJ2AqizZFFlM1aZN_zGH29QfYdz7NqrtXErlXQJOkpU6OI7QBz_BZ71ggEu3Hlmy2CMOti6saqYDNwxZ0vhcwYD54aMN6y9UJxRhxC4htEliwWmXOnOordIN4_WzTQP6M2altT8whTRvwaY7h9X7yvSc5KahhuB5PDrVy9X6H0byGN11v6V6fQr1L6jc27eP11e3VYvMl-5oAw4vdtFzPbcws7OjUn6evUju0wm4bjDckKLPMlcFzi45bNpS1omXMympk2Nc7Mjm10eyjr_qmftNvbAoZsu9vT_xndnrk9z2IXnxLS7hX353RGwovYxSDauh2y-4O3eFvI3fW2eKtTaKMt3jHxsWNddGp0YcRnzZgaJdwMvA4QO7aHVxtoZzbczq-qnYkwq44pu-0RN8Tc6BGWgmDH516kZ06NxXeCUY-4EZyDaMT2Tuh-7Pc9n2Gnjh2nYCikp0yVi7eDcMdP3vGvjdfJ0ua9vJk2fR1JP7dNz7y3e2Nt-r7nEtrDjBXu1VMzEjw5uTmOkC02d9tq27eo874fMFwkMSaaJmYkPDndGOu0Pfp1GThD4tu0uPcSM6Y6JTZu308bOc28Qv1-BRKyDXev-Rrzhh28ahpyGfjFa_jspCwyEu_bosc3QEg27fZfhJFs4TrT2hnJ6hj3r8JItpDym2Eka8n6uZREffYQ2a_BR-AWGOu2-cgWdV4bH9miTmvjI1vUaSN8ZIX6_Qp8ZBvuXi8f2bSDfzY-sg2Pb-J-jw27_V8-8i8f-Vn4yDZSfkM3Mq0j6-fyEe3Zk-O_IB-B_0RCsmGlN8NINqzUZijJhpWqOx4l_D2kmBWvx8k5iUrMN4N4-w-g2-b51isV_OUI16YcvkHGtQkX_9SUa1M-3zTn2oTjf0HStalw2Cjr2kQs_GS0a1N-3gLvWpm35xIv_dlLYn4R4iX_E4nXFpVeH_HaolLrI15bVGrtxGuLum2GeK1QwV-CeG3D4WsmXpt28U9HvLbh800Qr007_l_i9S_x-omI1zbSfkPEay2ZnyRe4W8afQPpi01G4Mnz-l_F9TX-69vk12n8RJr4dFI8_ENpT6gavQ2R_56-DJH_F70I8UPpCnO0fgvOao2P9VJzzL8XRm1KLDASvUSpyTyXgNojKYl5Yr23QIalz6HWb4FU-tgfOHbbZpT_U7MsCgzAPCBrswSkpP4ObLftE8xXCNslID4GJWzBV0gKCHMF7IlKWKpz-cKqWFTEN1Dl8vXDL3oB_sGxzPVR7votzxqX6j1C2cDBLM8-0Wsr34L96n51_2WyKLmydEVxKF1yQSzQwIHLHMLoqg2iLjCIx2ipyQhxQMMnmEv0CgHkVLCceUPSJy7LCRctXzrisNIpwaxHfLDP_1mxcfTc5XE_cAgrXbjjR1ALfxddX4a_cwEmX3wD4UfcsNvOFsTIFYS3sHLpYoAdcGW73VVbwVy4OHzB4pEJ-BfyFmkvS7kSOHaHgI6D6X3pjFh2pAo4ElsKipO5bD6a9vmrIcJlm33sOEC8K-L1q-ZDZMBE6YoW_hzY7Xtq81MMK1g5Hxyj6tGwHf62j9nyoaj55QNK3NuK9Kx-mEvVDzkfNOMCIs5NZFSQHCnfaFKhbJAXIaY1Lh0FjgMun5WQ9OrpEvKsiBQVJx8ioyqy73vuE5lTRVZhlHykDMtIXMoy6siSIkBpyToi5wNofiFZhX3yMXRBJVlSgDeywPUD8sgIXzG7EcvH1LySsqw4SFqu2MF83M0rOHmiRWIUKTgwH4MTBadhY5fNqzc50mSumo-_iXrDU4ifnZxTcZZdNx9T0xWn4WPXZqvQNh9H06vuY4odtoJF89EyvWitT1hvTFexbD48_hCVFeZD5AYqK8wHyU1XVpSPkBuqrCgfDLdeWVE-VK69sqJ80NxCZUX5cLrNyoryMXcDlRXlA_CaKivKx9807Dfn0allF80H1DWVVZQPouspq0o-VK6rrKrJcL6qXR2mVr0jI-IAuVT37T71XHDC_08tp8P0GloS-1KZpswtpXJq12wJzpRaWyw1_OGkVuQ8qaMO5hP2AxvUe95gQPxZoSeelWdcKytSnjSiyUEC_bTnTY6M5iop7aDfxeXLeEq0N7qIJd7qyUsEFX10ttYwT-uoJ7ryxtgB-4Hf9dyZ-pKn9hsjA9GhJDaG91mV3ighsopXqyaQNd5eBHEVlKeCaKoajufbXkAzGqsZBWY7q2e9VXGdMovWUoopeYpF7dkXjJ05zdnSvjGSauTE3Twl5nkzU7lcaAu7vmubYTez6ctTDeadg1-s9yLlCvciSi4M5veNr3Pd3KyCkWo97NGF4ut54i9oO5eWv0jOFFYnOu-f38UqRp5-eU3sS5WbB3LZSi_lK3ORLvO63pfqslR2LKWLWvhayIE9tF0yr4PO0yxz3XweWrCFXnrVZS6GzO-hl142n1QWbKKXXnWZ83A5XfSy6-q5rd2P2kbrua3Zj9pGq7ll41dto9XcYvJTtNFqbg35idtoTfqF22gtF9p-hTZay4XBH76N1nLZ6c_fRmu5JPXnaqO1XE76c7XRWuHz0Ktto7WVnIleetXVnIpeetmVnIteup1d0cnoZdc1clu7xW20sZWG1MhtzRa30VuSOrcbC6VGP5zUZm6rFUqt_HhSF6CH6o8ndQF6qP1wUuu57dBCemgkIAv-PPRQz22Spg8FPATE9_z_0Kz7T-arDkv_RXIVwf-lGnZ-51Tdowwcdjp22yZue1z6L0RVqP4vQ9XIDBvimvqCk__WuHRKurbnZjDNGTs8Z5pprglL_4VKFWoppRuO18LOsyBIPTUHepiC_0KjiqS0wQIfc5uSNtsojdVzLyfED1P4pB341PPncNm8IJLlnBRQ0ynwPPaT_Gl7dFjPbVFCOrzPIVE8IXTtE2wVN5CRQ4ih8jto97hcQtmhZ1vg0BEjOGLYDv9FfxhSrec2RfmkOg-DN0Sq9dzuaAGpXlr-zZNqI7ePyiPVL1VufaTayO2u8kj1S3VZH6k2Ct82nU-q8zTLXHeZyzVzSfXSq67mtumll13JfdNLr7qiG6eXXVeWXsuqtfQi-tw-fv6DrLK2bB8vS6-l1VsS-7W8ejtiy68l1lsS-7XMektiv5Zab0Vs85XUWsuh1vpiaq2IgmxkUGs9h1cor6XWZhFqLW61pg4eEz-TWs9VnVNrtYq0ItTaqEIzj1rLUuYN7unmWJ3TjamFeaK5mFuHF6IzqLW2NLU2Z-lxcWqNlFnDpqj1Euaa05kvYbMi3PqUDG3MevxSaja3zomi3NNLejFunWkQOXxgI2bX81NtnjnmhVymmQqw64SVMi4459oo78kc_gRGAX6N8o5RxIKLzFSYYZuvYdg5ULyMEs9gBC3BdcxXceylNSiSyoX1eRMWo3ySLUsvZ9kvVW8esGervYy7ZOnlPPul2iyVJEtqsyqmnaNb9sKrodpLL7sirr30uqsh20svuyq2XXzh-KXAcvKlwHJVhmUQUNIkbc-1wndRitdOdbBDSfRqsqbjMfGKreTbKm0Wvtxr8sKvxKj4hYfxGJgxJvW64XggyhgYv0QvHqNkHky8XC0eomYNIU5CIi1jRIjj0zF6xhgOHkntjXlj4HSMmTFGuDJlRqkcvfkrev_YvDmJA8tywTkoMQdmzQkjJXyTWTJYYCpYUBUar42WLA_Phouc7eKMeJGzPD0bMHKWs2ciRs5ydjpk5Cxfz8aMnOXs2aCBUoGogVmJ9SxsYKY788MGouXDBioF5yiJOWrBOWpijrZMeKJkeHIu9trwhFlh8AzNsgIhMzxhVjTMhifKioaZ8ERZwZAOT5QFsrPhibLSbzY8UVb6zYYnysq8Z-GJMt2ZH55IXz48ueOXDU9kLh-eSiZKzwtPJRmeyKxqrw1PpUixVQpXW6VQuS1Qb5XFBVcpUnGVIiVXKVJzlUJFV31B0VVfUHTVoiidCE-1KEonwlPNROl54Tn7nfDXxaZaBDrVwtCpFoFOrQB0aouhUysCnVoR6NSKQKdWCDq1F0Cn9gLo1F4AndoLoFNfCjpnvxn5utjUi3SdeuGuUy_SdeoFuk59cdepF-k69SJdp1Gk6zQKdZ3GC7pO4wVdp_GCrtN4QddpLNV1zn5W53WxaRaJTbNwbJpFYtMsEJvm4tg0i8SmWSQ2-bnIxcHJz_EVotIvCE9-4mt5Mi29IED5OaelI5SfMVoQouGb0j-U9uqe27G7YvdHdxDExyQu6Y_FeaMycIN-i_giKXezBx4OMQ0_qhAN1Y2o2u7txgvsnXuM0A-JTzSBk6DbJb6LAwaqoO4NiUsB2kHSjlQqzRlnU4ABG3nVHnb56_H64jNIrcB2LMB6mIE-wTTwCQUKUnake4AZ8MWF5AEF2LWABqUdQ2we2K6L2w7ZAdc9AnzsE4AfSQVgkSTA9xwnnDL76QvQxr4_BqxHgCUuP1XEb0zbxLWw2x6DPr4nVGxkPg76GNDAH9pD_sb4ijik64HAtR8CwhXyyUNg-8TaKZWExfkpZ_EDjGzWAw3fC1xLfGhFzL0KWM8hlILAZbYDmoFrER8EruO176kQxQWU4THw3Hhnx_OFNJFxLECZT1i7tyO-3ZBeIZT7DPs44FN9MsK-VQGtYDxdGXfE-yaJ3x6DM5ty34d6YcsCNYs7Rpy8F1-JsFks3A6YfNRJONLht5SOQUC5YUCLdDyfiNXpCA_eiV_dwLYI6HNE4ufDk1GBmRjhkkcGKCODCmiRNg5oeIhI83aPtO8Hnu2K0Bn1okldzCbWoDugBlpEHDMRWfhROAe7IBh0fWyRCnA9BrCYG8ZMx_YpSy4xDT6ohqfduVGQGsVJqBIV6D8dK--g-9DTGFDidKpt_oGN1KcJwuWmr_wEbW9I_NBTBPvOOHbou_B6u7gcCpiIQj4S2O7UVk4UY5HRuIR8X-pmB-5IGt0GARxxNOFLPjBMNu6iWZfslEpneEBLtUTOTWfMZmacO0iCkgaIuJJtD8nUbjKESAeD-FJvHz-Cns12nuejTRPJCHDg43dp-_ERU9PyY2d_xERktk0oSH0FBHiuM05Hl3DFwPMc0MYuD4sBHoOWx3qhp_Aj-Q8NB4XGuyckssVDgH1G_GqHv7pSjGhhHwSDHVDHg9Chkyu1_uS6D62IQ4Q480hAO_B94rLQe9wVIPkBLpHv4QfimgMH08h5Yy8AI_4avU74NasB_5bVDodaSjnmXEaAOPVUBJaRYUWMIhMaeqa3VCjJGd66oQQkv6yUzPNW4FMWqZZ2WBBF5kTrGEjFB7iAH7jiktmoZztEKMYhAngB42EhDm13u4QyQB3c50pe-h4tvQFfCEdu7N6PS2_AuTfB3giOS2_ElXgGuEEcAhj2u4SV3oB6j3_sinmgS7DP__f6HR4hHLgc3BICEb_En0uhpSq4DqXtBT6jXLxSNfKHj90uKVXBOSEWBTi86YCKK-5V0HS8EWg7fIVqmMg2pQGhkZpx4pZKV5jZbpe-FZrYLodkWaqkhRZbxMGAWQFtfgeOuVPiX28YgNZYJH-Jn6f_-8-_ZPg2VQOEo6dg76YwPcqXOFNwm1EgV-G6SwlmwNgBn3g44AQSTtOSiiXDD7QBXsz5oGovcLvTmBPJGB7e8gSc0wFxrSid2qJk4kkrAMaE7Qgbob___AsabydFhVuVhvkjDtazGU1bn4Ie9vnY6O6OiVUqgHq8JMb247Hb8b0-kOFOqrxFNZMrDg3QClgCRCjuE9DhXYpju5EMmN6HR2MezxKOC4x_Xyj8xcMsTKFYAJtG9SzK7rugP4hailSVjkoHXygJvTXaS4ooa-_CXLV5BnaiA_GJ0JipzjavDpT4vKTjGA8naYt9IXFkaZvOdeOzmmhTAdRRs8MRP6yJb5M1MSEyksPa96xK8seYQqF3QDPdSCUip2M_hr4IVwmTJg4kETbQ_PvPvxAPm_RBWM_3gm4P8F2RoNxwNNm3RBDcFyAf-ikZHKFwed0UV9CoiLiZ9lFh0ea7zGk9nzRQwBsQl0atTTq4RM2zRZmYpgcWHR7vuXnmJ00OOvwTMS1siWALc8z1WI9PZ54wnR3WYYqHZNKe4keys3xlfhvqKo4QuFFoWWF1tinQdBEkYdanZw-cgM7UnZEXOFaIlrJkhuJPGge-An9ijMwmAj90-qY9HFU43oxQ0CM-2UmGoU8GDm4TCtIflhQHGuAxnZok3CEEmcaK5ZEwe13CO9VEFrwLuwEuFD_Es1Yp4ftp9EykSeJtZltIg8HAsSNuE6ZhSVyu-PvPvzTj7UyMYl79xIqVMD1ml-Tx8Ky0hAGYXjdKDh51ifQmg7eAI2-i0coxHvFJCHoJc8V9fIf1RLTzAZNvtAob2AyMMF-EH1QzMrrPBc5_B-q3B9c58ftuXtfPIYMnWxgWLY9SzlWuw2QTbQeNauw4wrW34MbtOLbbFpkWEyTP72OHD6-AG7flE3wfI4QIaD8gYq_wpCG9jUwyJFVhkajYjXr8Jhre0idymk1IkOj1vRBQItoQR1Cqi-VBGw1r8y9rvcSez8LyPwtDYGeRE4RSGX2oaAj62A0wb_Vp2Fo_c4qwnBpajtqP1TiUuASiJvG7MbtE4ICYN6FHEc4DmwkJotrCOyRODKzQSGHfyXgsCrYX9UHPWv5QmiknsOcxgZDCiJrDm5hqj-BhWLNMKa1FBfBHvqIP4PFP9IWHb-PBgN8oN3XtxEk-sar82CFNbi7mJp6bEAI4eOwFjE6bfzup27vn4cJPdTzjfyHa53DAuBlZEBahTbS3gpy1xc14U51XSVDyKdK7wqGZYFUT6RK5kc7QREcWBasjbGN3wSDw2z1Myc7ebnjerrS3e4lZ76Kzz8m87XY_lP4fRay_-Q==",
+    "code": "eJztXdty2sjWvh6eoouqqb13BWypW8fEyV_4hOP4FGPHSW6mGtSAbCFhdQuMr-Yd5g3nSf7qlgQSCCFsDklmbiiQutXr-K31SULa-7-nngMGxKe2574vyztSGRC35Vm223lfvr05rhrl__tQ2rvCrHvZ3g9sh-_5UNoTX4FDBsR5XzalMmDY7xD2JT4S-kMqg5aDKb3APfK-fI59HFjELwNMW8S1Dia7ToNOh_guDlgZ9LDtNrzWA2F13wv678tyGTSxa9nsffnCc0kZ9LHLusRzz_G959c9633ZCVzs2zSxy3ajXR0_YN2HwCmDgU2G555F3pcPamcHjfKH0m-_7V05eET8BsMMUIbZ-_KB12vaLrEOrxplMMBOQN6XkQl1Vd6RENQMWYPl3eypNx7DzgvmndltMp6jqrI8b-CRS_zOqNG1iWONJ0i54hydXE3EkaCk7hhQhpomGcq8eVfdEbVb2DnHT3Yv6J3Y7AY_EHd8GBlCpM-bfGz75JpQm7LxeF2bN_jAc6zpwep8K3W6zLXdTuEZB13s0enRc9U-xy4-8BJDEcobeuv6hBJ_QCaekNW5ojT6JDlwR4OGKoej93ZFIn0o7d34hADcYvaANPqk9b6slT-U9vhXwHxCEomF4sz6aIn8SCQU3yKVgetZhL4va6YhV0xVliuyrmtqBSLDkCtQUyGqIFmDRgVpqoIqiqSpqKLosq5WFFORYUWVTEmpqIaimGXAbOaQ9-WzAZCrMhSZ89ve7fWZ-PJbl7E-fbu7OxwOd_qYdb02ebIdstPyert9TKk9IFX6YDtOlauxW6vVavudo9pBlx2fNiyrcUeaRBldDlT9Yvj5pg4vr69rtdp7schutMreLrfDa80BFVWpaIqiVRKGkSCUK7KqICM2kqSqcspU0NC5qSSoyhUkS4YUG09VkBaZEBm6rseGhIYkVRSEdGVsVFk3xqZVIP9UdamiSoaWMnZFk2XTqGiKIWspw6MqNFZk-ZNa767eUJrXjVv3tCoZN87-yddbx-2hmmLZTMUnwbnd4x6xVJdC9_yTEwz3_f398xv49M2v-7T5TT0-GRwOpOGaPCXrSKkIdyFZ0xM-0xVFSjlO0SSNu09SYydquqrNd6UuK1IF6kiSK9BQdDVyLjSRirJcjHRFKuZoBUpw4m6-d1mnI2jAWddDs4pW5fpPnWb94Pu3869PD0FdurWODkQIqIf3Q3Z1pO5bx1EoQO8IP34ZXKKa0np04CfkeEQZHT5_7NN7v_qVfNcv-s8H_ebj6HFYO6nV6dHR01Xz2KY4eGL3D7fEuDSfz8zzWq22_vBAmqJUVIhQRUOqGUWLLsP8kJF0lBU4mq6r4_CRZCMOIlmRUQUiCepxQKmaAStQk02tAjWoS3GIaTpU-acItALhJiERbomgk01NriAoy2oFIUU3KwhpSI6DUZF1uYIUKOnpwNRMxVwUngo09YqiGeLTlKW5AauYqi7PD1vZNI2KimSZfxqyVlFVxVArqqrpWhTUqokkraKaJjQqmqToMA5zKEG5okEFmnHIIx1y35m6VtEUKEthElQ0VUJKMhWQWdVWlQq3cSoMFeP45OibzFPivtO8vpY-nzZarn7zcHkZHBlnN0-Xn79e73clZXR7ZN30v7jPX2-dh9ve99vvfdXtwa6DT64f9-uPTvOZDS9PPvUtm0H_hKfMkwG_ys8dSg6_Klfn3a_BsauIFPr85fsEXf1Pj-yg2Xpiz3qt1qrh4eebfc-YoO3oSb9qs48KPEPf25fX16rmP9Yvh4o-1EfX7SvLfD5TtD9cr8rOzPMr5dMMKv-2F_bUNDRZ9EukE88sEcRlYDPS4z_jRiZroA7VxMCot-NpPTn-mnNc1RXEQ6lgtkuKKVVkqEswznzFRNK2898w9OVQABp6MSxQTdVYBSIYfMUV44JqckTQTRVVVAPyMetCCkNaEUx8TcPEXfOp3a1ftL6fdT0lUUG96n2dXH5WtNt7v3t1IBk3D8fS52_W5bmzf3KrffluyPLp9-PT3pc6Jt9V5n2_60q4c_3YvzP01mF3-OxmwEaHHDwpF-2OMTomyl3b7o3OLU_74-H4LlWB_c89dN5sVQenfyyGj4u-rfRO7nGwdhjR5YIwosPNwoiCeLCbijQDKBBJFQ0aZja0IMNI4IvJgzANMoqkvxBqZN2A8hTgICRNwY6EjI2Bj6GrK4EgDSkpIEKmphjLw5HO5dweKCFzZdBkrgqamp8n0HTUkG5u9q-fjnvGV-W6e1c_TXY0z62T65pzOmoqIVTto_Pvinp432-kO5w76-b-9PO1fNEIIcut5nc6h5chOcCU3HX1-5PRYfvCMVvKx5OZjucEXw4UA4fQ5XdmOx9NedBH7ZhMDPHVkUnvPj096nV4Tskz0huXF7YJvz7jb8FpV4H-wy0hj1r33teD1UEYR4AJMBn6fARLQZ1hFIQ6w5w7kGfoZKApzRsoki8xcC7KitxLDFwnykqIn2NaA9TqJjLm4a2swLWirsxx7HXYCyW0fgRGuqpuA4cNpMGfHo21FaGxVft8sk-_nTqdp_bh_fD67PrifNwwHn_79nB9_7XeUPDlPjs-uRhaR_vGwWmj1asetNmnK4-6h4VQ-cuT4z7ftVWrcXfd-O5c99weaeL6F8-qe0f44WJuQ9lBz9_bXy8P9pWzk45cPXz-eNVcFp0Hl_4LGsxBoB_eDw4Hp8eGidD54N6vkntNGkjDPzoeB-hXILQsFYVoWSqK0bJUFKRluShKy3JRmJblfJze5dcJOF7zEKTxBQP-o0FYfNEg-gnsELdnTuCHIwBxcdMh1vsy8wNSBtTx2PvyvmeNQM3veYEfXo6rTZbgRwtlq5Me6IQSnxOGLczw7kdGenS3zj_E6Drp8Yt4rtVwcK8MRNIsM8HFvehSSLgVhJuja45qGTwG2LHZSFSi6Ds__iFp48Bh5Wn9MpTZXUqbRtDvez67DljXIZQuUikcXSe9yYSJSpNtW9enZlnE4pfuDnEPd0hhtWbmTbQTuwDfB-KdkZpwZWruhXrkR_MdwX3PBfLrQ_mM4P4SgTwZPrEK35YOYnnzTj9yrcC33c6BPyqoSmrGRJt4MxDbV65QIfeeEKdH2Oude0ha3ujGY6Soe5MTJiYRW0G0ObKIslmL7Hseo683yL7jeVbNtRrYtQqaJD1lYhSxHWCO32LPGoFgN65800UQZl1M3VgVbASuuPOlkBnjwRMDxlu2XijOiUNIfIPIksUic-5ER7EbxPuniwb6Z9RGbWtqHmPKiF9jDLceivc1yVlJDcPtYHy4lav3K5T-LaTxekv_6hT6VUq_sXkXr79urw6LN9nPHBJG_J7tYmZ7bmFHp-YkfZ3asR1mU3e8AVmBZb4Ejkt83LS5tAUtc0GGU9MmxpnasY1uD2XdP_WTdntbwJBtd3v6P6PbM7fnWeziM0Ja3eL-nMxIeBG7GERbt0N2f_AWbwu5u94Wb3UKbbTFOyE-dqzLdo0ujPisGROjhJuB1wZix_bwagPtzIbb-VW1MxFmHWDK7rrEDTE3-gtLQbDjcy_TMyfG4jvBsEvcCM5BNGJ7J3Q_9nqez7BzgB2nYCikp0yUi7eDcMdP3vGvjdfJ0ua9vJk2fR1JP7dNz7y3e2Nt-r7nEtrFjBXu1VMzEjw5uTmOkC02d9tq27eo874fMFwkMcaaJmYkPDnZGOu0Pfp1FTgD4tu0uPcSMyY6JTZu30_ruXK-QoV-BdaxDf-u-aLyhh28at5xFfjFi_b0pCz2Ee_bosc3wEA27fZfhIJs4cLS2inI6ij2r0JBtpDym6Ega8n6uRxEnfnX2K9BQOAWKOq2CcgWdV4bAdmiTmsjIFvUaT0EZIUK_QoEZBv-XS8B2bSDfzYCsg2Pb-KOjg27_V8C8i8B-VkIyDZSfkO3Kq0j6-cSEG3mv-G_IAGB_0QGsmGlN0NBNqzUZjjIhpU69nxmt4v7aTw-cYd9vOkHUGcDnOqVGv1ypGpTHt4gq9qEi39qWrUpn2-aV23C8b8gsdpUOGyUWW0iFn4yarUpP2-BW63M23PJlT7zqJdfhFzJ_0RytUWl10eutqjU-sjVFpVaB7naojprIlcr1OiXIFfb8PCaydWmXfzTkatt-HwT5GrTjv-XXP1Lrn4icrWNtN8QuVpL5ifJVfidRm8r-mKTIXj2vN5XcZ2Mf_s2_nYW_3dMvOQoHv6htCdUjZ5byL9PHlvIf0WPLPxQusYcrd-C81r940GpMeJv9qI2JRYYil6i1GCeS0DtiZTEPLHeWyDD0udQ67dAKn3s9R27ZTPKf9QsiwIDMA_I2jTJKKm_A9tt-QTzFcIH1wDx2iZhC75CUkCYK2BXVMLSAZcvrIpFRXwDVS5fL3z3FuCvBstcH-Wu3_SsUemgSyjrO5jl2Sd6wORbsF_dr-6_TBYlV5aOKA6lKy6IBeo4cJlDGF21QdQFBvEYLTUYIQ6o-wRziV4hgJwKlnNvQHrEZTnhouVLRxxWOiOYdYkP9vmPFRtHz10e9wJHRKuPHVALf6xYACNXAN66yqWPvueCa9vtrHpxc-Hi8AWLy_B3vjp_hx0IXzKH3Va2ALKUK4FjtwloO5g-lM6JZUeqgGOxpaA4mcvmo2iPP7whXLbRw44DxNMcXr9qPjQGTJSsaOHPgd16oDY_fbCClfNBMaoaddvhz-OYLhuKml82oMS9rUgzdcNcqm7I-WAZFw7Ho5mVI0fKN5pUKBvkRUhpjUrHgeOAq5nSkV49XTpmikdRcfKhMaoe-77nPpM51WMVRslHyLB8xCUso34sKQKUlqwfcj6A5heQVdgnH0OjCnLpjp6yCsiSAryRBa4fkidG-IrZDVg-poYl5WboVcMucQbal5UJSQLux28hXYT5MB98w6rzQvkiWYqUHpiPxonSU7exy-ZVnhxpMlfNR-JE5eHJxJ8UOaf2LLtuPrqma0_dx67NVqFtPqKmV93HFDtsBYvm42Z60VqPsO6IrmLZfKD8IWoszAfLDdRYmA-Xm66xKB8rN1RjUT4ibr3GonyoXHuNRfmguYUai_LhdOs1FuUD76ZqLMqH4jXVWJSPxOkC0JhHsZZdNB9a11RgUT6crqfAKvmgua4CqyZj-rp2fZRa9Z4MiQPk0oFv96jnglP-O7WcDtNraEkUTKWbMreoyqld08U4U2ptsdTwh5NakfOkjnqZT9gPbHDQ9fp94k8LPfasPOVaWZHypBHtDhIQqM22OzKaq6S0g34XlzLjKdHe6IKWeBYnLxZUdNTZWsM8raPu6NobYQfsB37Hc6cqTZ7ab4wMWIeS2BjeV1V6o4TIKh6ImkDWeHsRxFVQngqivao7nm97Ac1osaYUmO6xZrqs4jplVq6lFFPyFIsatS8YO3PatKV9YyTVyIm7eUrM82amcrnQFvZ_NzbDbmb7l6cazDsfv1jvRcoVbkiUXBjM7yBf57q5WQUj1brYowvF1_PEX9CALi1_kZwprE50LSC_n1WMPP0WtrMv1XAe0mVrvpTDzEUK5fa_L1VoqTxZSiG18JWSQ3tgu2ReL52nWea6-dy0YDO99KrLXCqZ300vvWw-0SzYTi-96jLn5nL66WXX1XObvB-1odZzm7QftaFWcwvIr9pQq7ll5adoqNXcQvITN9Sa9As31FoutP0KDbWWC4M_fEOt5fLUn7-h1nLp6k_YUGu5FPUnbKi1wuemV9tQays5O730qqs5Pb30sis5P710Y7uiE9TLrmvkNnmLG2pjK62pkdukLW6otyR1bl8WSo1-OKnN3KYrlFr58aQuQBTVH0_qAkRR--Gk1nMbo4VE0UhAFvx5iKKe2y5N_jTwGBDf8_9Ds-5Oma86LP0XyVUE_5dq3fl9VQceZeCo3bZbNnFbo9J_IapC9X8ZqkZm2BDr1BdcELBGpTPSsT03g3NO2WGWc6ZZJyz9FypVqKWUrjteEzszQZD6Vx3oYgr-C40qktIGC3zMbUpabKOEVs-9xBD_2cInrcCnnj-H1eYFkSznpICaToHZ2E8yqe0RYz23RQmJ8T6HRNHG3_gEW8UNZORQY6j8DlpdLpdQduDZFjhyxAiOGLbDv9Efhl7ruU1RPr3Ow-AN0Ws9tztaQK-Xln_z9NrI7aNCen3Zx84sEX2pcutj1kZudxUy69Xqsj5SbRS-qTqfVOdplrnuMhdu5pLqpVddzU3VSy-7kruql151RbdVL7uuLL2WVWvpRfS5ffz8P7rK2rJ9vCy9llZvSezX8urtiC2_llhvSezXMustif1aar0Vsc1XUmsth1rri6m1IgqykUGt9RxeobyWWptFqLW4_Zo6eET8TGo9V3VOrdUq0opQa6MKzTxqLUuZd76nm2N1TjemFuaJ5mJuHV6SzqDW2tLU2pymx8WpNVKmDZui1kuYa05nvoTNinDrMzKwMevyi6rZ3DoninJPL-nFuHWmQeTw7xwxu56favPMMS_kMs1UgF0nrJRx6TnXRnn_2-H_yijAr1HeMYpYcJGZCjNs8zUMOweKl1FiBkbQElzHfBXHXlqDIqlcWJ83YTHKJ9my9HKW_VL15gF7ttrLuEuWXs6zX6rNUkmypDarYto5umUvvBqqvfSyK-LaS6-7GrK99LKrYtvFF44fDCwnHwwsV2VYBgElDdLyXCt8VqV4LFUbO5REjy5rOB4Tj-BKPs3SZuHDv8YPBEuMih-IGI-BGWNSjxyOB6KMgfFD9uIxSubBxMPX4iFq1hDiJCTSMkaEOD4Zo2eM4eCR1N6YNwZOxpgZY4QrU2aUytGTwaLnk82bkziwLBecgxJzYNacMFLCJ50lgwWmggVVofHaaMny8HS4yNkuzogXOcvT0wEjZzl7KmLkLGenQ0bO8vV0zMhZzp4OGigViBqYlVgzYQMz3ZkfNhAtHzZQKThHScxRC85RE3O0ZcITJcOTc7HXhifMCoMZNMsKhMzwhFnRMB2eKCsapsITZQVDOjxRFshOhyfKSr_p8ERZ6Tcdnigr82bCE2W6Mz88kb58eHLHLxueyFw-PJVMlJ4XnkoyPJFZ1V4bnkqRYqsUrrZKoXJboN4qiwuuUqTiKkVKrlKk5iqFiq76gqKrvqDoqkVROhGealGUToSnmonS88Jz-gXgr4tNtQh0qoWhUy0CnVoB6NQWQ6dWBDq1ItCpFYFOrRB0ai-ATu0F0Km9ADq1F0CnvhR0Tr8b8nWxqRfpOvXCXadepOvUC3Sd-uKuUy_SdepFuk6jSNdpFOo6jRd0ncYLuk7jBV2n8YKu01iq65x-tc7rYtMsEptm4dg0i8SmWSA2zcWxaRaJTbNIbPJzkYuDk5_jK0SlXxCe_MTX8mRaekGA8nNOS0coP2O0IETDJ6l_KO0deG7b7ojdH91-EB-TuKQ3EueNysANek3ii6TczR54NMA0fOlCNFQ3omq7txsvsHfhMUI_JF7TBE6DTof4Lg4YqIIDb0BcCtAOknakUmnOOJsCDNjQq3axyx-e1xOvQmoGtmMB1sUM9AimgU8oQCbcMR4AZsAXF5L7FGDXAqou7ahic992XdxyyA646RLgY58A_EQqAIskAb7nOOGU6VdjgBb2_RFgXQIscfmpIr5j2iKuhd3WCPTwA6FiI_Nx0MOABv7AHvAnylfEIV0PBK79GBCukE8eA9sn1k6pJCzOTzmLL2Bosy6o-17gWuJFLGJu_JYaELjMdkAjcC3ig8B1vNYDFaK4gDI8Ap4b72x7vpAmMo4FKPMJa3V3xLsd0iuEcp9jHwd8qk-G2LcqoBmMJivjtngaJfFbI3BuU-77UC9sWaBmcceIk_fiLRI2i4XbAeMXOwlHOvyW0hEIKDcMaJK25xOxOh3i_jvxrRPYFgE9jkj8fHgyKjATI1zyxABlpF8BTdLCAQ0PEWne6pLWQ9-zXRE6w240qYPZ2Bp0B9RAk4hjJiILPwnnYBcE_Y6PLVIBrscAFnPDmGnbPmXJJcbBp6hSeNqdGwWpUZyEKlGB_pOx8g56CD2NASVOu9riL-BIvbogXG7yQFDQ8gbEDz1FsO-MYoe-C6-3i8uhgIko5COB7U5s5UQxFhmNS8j3pW524I6k0W0QwBFHE77kA8Nk4y6adslOqXSO-7RUS-TcZMZ0Zsa5gyQoaYCIK9n2gEzsJkOIdNCPL_X28BPo2mxnNh9tmkhGgAMfv0vbj4-YmJYfO_slJyKzbUJB6i0hwHOdUTq6hCv6nueAFnZ5WPTxCDQ91g09hZ_If2g4KDTeAyGRLR4D7DPiV9v8wZZiRBP7IOjvgAPcDx06vlLrj6_70Io4RIgzTwS0At8nLgu9x10xyU2e6-EL4hp9B9PIcSMvAEP-WL02pjzQ-5jnI4dZSjneXEVgOPFSBJSRUUV8IhMaeqanVCjJGZ66pQQk37qUzPFm4FMWqZV2VhBF5VjjGET5FXoK_MAVl8uGXdshQjEOD8ALGA8JcWi70yGUAergHlfyyvdo6Q34QjhqY_dhVHoDLrwx7kZQXHojrsIzwA3iEMCw3yGs9AYcdPmLsJgHOgT7_LfXa_Po4KDl4KYQiPgl_p8UWqqCm1DabuAzysUrVSN_-NjtkFIVXBBiUYDDGw6ouNpeBQ3HG4KWw1eohklsUxoQGqkZJ22pdI2Z7XboW6GJ7XKXy1IlLbTYIg4GzApo8btvzJ0Sf7NDHzRHIvFL_Bz933_-JcO3KfwXjp4AvZvC8yhX4izBLUaBXIXrLiOYAWMHfOLhgBMoOElJKpZkYXzwQs4HVbuB25nEnEjE8PCWJ6Cc9olrRanUEuUSj9sAMCJsR9gI_f3nX9B4Oy4o3Ko0zB9xsK7NaNr6FHSxz8dGd3aMrVIB1OPlMLYfj9227_WADHdSpS2ql1xxaIBmwBIAQnGPgDbvUBzbjWTA9CE8GvN4lnBMYPzdQ-E3HmZhCsUC2DSqZVF23we9ftROpCp0VDb4QknYrdFuUkRZexfmqs0zsB0diE-ExlRltnlloMTn5RzHWDhOW-wLiSNL23SuG2fqoU0FSEeNDkf7sB6-TdbDhMhIDuveTIXkf2EKhd4BjXQTlYictv0U-iJcJUyaOJBE2EDz7z__Qjxs0gdhXd8LOl3Ad0WCcsPRZM8SQXBPAHzop2RwhMLldVJcQaMi4mbSQ4UFm-8yJ7V83DwBr09cGrU16eAS9c4WZWKSHlh0d7zf5pmfNDlo89fHNLElgi3MMddjXT6decJ0dliDKR6QcWuKn8jO8lX5bairOELgRqFlhZXZpkDTRZCEWZ-e3XcCOlV3hl7gWCFaypIZij9uGvgK_N9iZDoR-KHTN-zhqMLxRoSCLvHJTjIMfdJ3cItQcByW4lqMW67F2wg6MUm4QwgyiRXLI2H2uoR3qYkseBd2AlwofoiZNinh-0n0jKVJ4m1mS0iDft-xI14TpmFJXKr4-8-_NOPtVIxiXv3EipUwPaaX5PEwU1rCAEyvGyUHj7pEepP-W8CRN9Fk5RiP-CQEvYS54h6-zboi2vmA8TtahQ1sBoaYL8IPqhkZnecC578DB3eHNznx-25ex88hgydbGBZNj1LOU27CZBNtB41q7CjCtbfg1m07ttsSmRaTI8_vYYcPr4Bbt-kT_BAjhAhoPyBir_CkIb2NTDIgVWGRqNgNu_wGGt7OJ3KajQmQ6PO9EFAiyhBHUKqD5UEbDWvxt269xJ4zYfmfhSGws8gJQqmMPlQ0BD3sBpi3-ZSJA884RVhODS1H7adqHEpcAlGT-J2YHSJwQMwbU6MI54HNhARRbeEdEicFVmiksO9kPBYF04v6oOjdu0KkUJDCVCDkL6Lo8C6m2iV4EBYtU0qrUQH8_17R2_H4-_vCRVq43-d3yU18O_aST6wqP3bIkRv50nhuQgDg4JEXMDrp_GdVfDcbMPxExwz7C_E-hwHG7ciCwAiNor0V1KwlbsWbKL1KipJPkt4VDs4ErxpLl8iOdI4merIoXB1hG7sD-oHf6mJKdvZ2w7N2pb3dK8y6l-19TuVtt_Oh9P9jDK-E",
     "steps": [
       "leveling-1-12",
       "leveling-12-28",
@@ -9003,7 +8959,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T19:42:30.739Z"
+    "checkedAt": "2026-11-29T19:54:54.616Z"
   },
   "season": {
     "id": "covens",
@@ -9042,6 +8998,15 @@
         "Cast when Damage Taken carries Immortal Call only; Vulnerability is self-cast because the 38 mana pool cannot pay both.",
         "The early and 68 checkpoints use level-legal gear, and the axe carries a Dexterity roll it can equip.",
         "The 28-38 step runs Mana Leech instead of Faster Attacks and drops the mana flask; the Karui Chopper's leech covers the 39-68 step."
+      ],
+      "seasonName": "Covens"
+    },
+    {
+      "season": "covens",
+      "date": "2026-11-29",
+      "notes": [
+        "The six-link runs Fortify and Ruthless instead of Close Combat and Faster Attacks: at 49 dexterity neither dex support could be equipped.",
+        "The five-link runs Ruthless instead of Faster Attacks for the same reason."
       ],
       "seasonName": "Covens"
     }
@@ -9630,30 +9595,6 @@
       "qualityEffect": "Supported Skills require % reduced amount of Damage taken to Trigger",
       "qualityWorth": "recommended"
     },
-    "Close Combat": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "reward",
-        "act": 2,
-        "quest": "Sharp and Cruel"
-      },
-      "color": "g",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills grant Combat Rush on Hit\nCombat Rush lasts 2 seconds or until you use a Travel Skill",
-        "Combat Rush grants 20% more Attack Speed to Travel Skills not Supported by Close Combat",
-        "Supported Skills can only be used with Axes or Swords",
-        "Supported Skills deal up to 39% more Melee Damage to Enemies, based on proximity"
-      ],
-      "tags": [
-        "attack",
-        "duration",
-        "melee"
-      ],
-      "qualityEffect": "% increased Damage with Hits to Close Range Enemies",
-      "qualityWorth": "recommended"
-    },
     "Decoy Totem": {
       "requiredLevel": 4,
       "source": {
@@ -9743,6 +9684,28 @@
         "attack"
       ],
       "qualityEffect": "Supported Skills have % increased Attack Speed",
+      "qualityWorth": "recommended"
+    },
+    "Fortify": {
+      "requiredLevel": 31,
+      "source": {
+        "kind": "siosa",
+        "act": 3,
+        "quest": "A Fixture of Fate"
+      },
+      "color": "r",
+      "support": true,
+      "description": null,
+      "effect": [
+        "Melee Hits from Supported Skills Fortify",
+        "Supported Skills deal 19% more Melee Damage",
+        "Supported Skills deal 19% more Damage with Ailments caused by Melee Hits"
+      ],
+      "tags": [
+        "attack",
+        "melee"
+      ],
+      "qualityEffect": "Supported Skills have % increased Fortification Duration",
       "qualityWorth": "recommended"
     },
     "Ground Slam": {
@@ -10019,10 +9982,10 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "1832260884c1",
+  "seedHash": "0e445e67ae38",
   "guide": {
     "summary": {
-      "text": "Boneshatter Juggernaut is a two-handed melee build that measures 434.0k at red maps and 620.8k at pinnacle. The rare axe, armour rolls and Herald of Purity carry the damage, the ascendancy makes the trauma survivable, and no unique is required.",
+      "text": "Boneshatter Juggernaut is a two-handed melee build that measures 392.8k at red maps and 570.5k at pinnacle. The rare axe, armour rolls and Herald of Purity carry the damage, the ascendancy makes the trauma survivable, and no unique is required.",
       "status": "signed",
       "signed": {
         "by": "maintainer",
@@ -10034,10 +9997,10 @@
         "gates.maps-red.metrics.dps",
         "gates.endgame-pinnacle.metrics.dps"
       ],
-      "factsHash": "4377898638df40b4"
+      "factsHash": "c2fe50b04a276259"
     },
     "leveling": {
-      "text": "Level with Ground Slam and Ruthless until Sunder unlocks, then stay on Sunder for the measured stretch. Take Ground Slam as the Marauder reward, buy Ruthless after Mercy Mission, and add Added Fire when it unlocks. Brutality is already usable before the swap; the guide moves to Boneshatter at the next step, because the Sunder checkpoint is what the gate measures. A better two-handed axe is an upgrade, not a gate. The first checkpoint measures 425 life and 35 damage; the second measures 1.3k with a self-cast Vulnerability. The mana flask covers the early stretch; Mana Leech takes over in the next leveling step, and the Karui Chopper adds weapon leech when the build swaps to Boneshatter.",
+      "text": "Level with Ground Slam and Ruthless until Sunder unlocks, then stay on Sunder for the measured stretch. Take Ground Slam as the Marauder reward, buy Ruthless after Mercy Mission, and add Added Fire when it unlocks. Brutality is already usable before the swap; the guide moves to Boneshatter at the next step, because the Sunder checkpoint is what the gate measures. A better two-handed axe is an upgrade, not a gate. The first checkpoint measures 450 life and 35 damage; the second measures 1.3k with a self-cast Vulnerability. The mana flask covers the early stretch; Mana Leech takes over in the next leveling step, and the Karui Chopper adds weapon leech when the build swaps to Boneshatter.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -10045,10 +10008,10 @@
         "gates.leveling-1-12.metrics.dps",
         "gates.leveling-12-28.metrics.dps"
       ],
-      "factsHash": "19fa82da4a191b8b"
+      "factsHash": "52f96b0da92e8147"
     },
     "maps": {
-      "text": "At red maps the build measures 434.0k damage, 30206 effective life and 12237 physical max hit. Herald of Purity is the damage aura; Vulnerability is self-cast and Cast when Damage Taken carries Immortal Call only, because the mana pool cannot pay both. The axe's mana leech keeps the quarter-full mana bar up. Cap the elemental resistances, keep the axe current, and swap Close Combat for Melee Splash when you want faster packs.",
+      "text": "At red maps the build measures 392.8k damage, 30206 effective life and 12237 physical max hit. Herald of Purity is the damage aura; Vulnerability is self-cast and Cast when Damage Taken carries Immortal Call only, because the mana pool cannot pay both. The axe's mana leech keeps the quarter-full mana bar up. Cap the elemental resistances, keep the axe current, and swap Ruthless for Melee Splash when you want faster packs.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -10056,10 +10019,10 @@
         "gates.maps-red.metrics.ehp",
         "gates.maps-red.metrics.maxHit"
       ],
-      "factsHash": "378de79918a45ca5"
+      "factsHash": "f5b5cecc3c0cc8d2"
     },
     "bossing": {
-      "text": "Pinnacle measures 620.8k damage with 39287 effective life and 15201 physical max hit. Use Enduring Cry before the burst, keep Vulnerability up, and keep the trauma stacks running while you move out of the biggest slams.",
+      "text": "Pinnacle measures 570.5k damage with 39287 effective life and 15201 physical max hit. Use Enduring Cry before the burst, keep Vulnerability up, and keep the trauma stacks running while you move out of the biggest slams.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -10067,7 +10030,7 @@
         "gates.endgame-pinnacle.metrics.ehp",
         "gates.endgame-pinnacle.metrics.maxHit"
       ],
-      "factsHash": "602f69e03fc32fe0"
+      "factsHash": "04a1c2b5ec3762ba"
     }
   },
   "medal": "S+"

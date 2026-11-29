@@ -261,6 +261,9 @@ profiles:
   # leech pays for the attacks.
   melee-boneshatter:
     starting:
+      # Level-12-legal bases: the shared budget carries an Opal Ring (level 80)
+      # and an Onyx Amulet (level 20), which a level-12 character cannot wear.
+      # The profile suppresses base implicits, so only the base name moves.
       slots:
         weapon: { base: "Stone Axe", affixes: [added-phys, attack-speed] }
         body: { base: "Chestplate", affixes: [life] }
@@ -268,11 +271,16 @@ profiles:
         gloves: { base: "Plated Gauntlets", affixes: [life] }
         boots: { base: "Steel Greaves", affixes: [life, movement-speed] }
         belt: { base: "Leather Belt", affixes: [life] }
+        amulet: { base: "Coral Amulet", affixes: [life] }
+        ring1: { base: "Iron Ring", affixes: [life] }
+        ring2: { base: "Iron Ring", affixes: [resist-cold] }
     early:
       # Level-28-legal bases: the 28 and 38 checkpoints both read this set, and
       # a level-45 axe or body armour measured a character that cannot equip it.
       # The Gilded Axe needs 37 Dexterity; the Onyx Amulet's explicit roll
-      # supplies it because the synthesised item carries no base implicit.
+      # supplies it because the synthesised item carries no base implicit. The
+      # shared budget's Opal Ring needs level 80, so the rings are Two-Stone
+      # (level 20) here instead.
       slots:
         weapon: { base: "Gilded Axe", affixes: [added-phys, attack-speed] }
         body: { base: "Full Plate", affixes: [life] }
@@ -281,6 +289,8 @@ profiles:
         boots: { base: "Plated Greaves", affixes: [life, movement-speed] }
         belt: { base: "Leather Belt", affixes: [life] }
         amulet: { base: "Onyx Amulet", affixes: [life, attribute-dex] }
+        ring1: { base: "Two-Stone Ring", affixes: [life, resist-lightning] }
+        ring2: { base: "Two-Stone Ring", affixes: [resist-cold] }
     ssf-start:
       slots:
         weapon: { base: "Karui Chopper", affixes: [phys-pct, added-phys, attack-speed, mana-leech] }
@@ -292,8 +302,8 @@ profiles:
         boots: { base: "Titan Greaves", affixes: [movement-speed, life, armour-small, resist-cold, resist-lightning] }
         belt: { base: "Leather Belt", affixes: [life, armour-small, resist-fire, resist-chaos] }
         amulet: { base: "Onyx Amulet", affixes: [life, resist-lightning, resist-fire, resist-chaos, attribute-dex] }
-        ring1: { base: "Opal Ring", affixes: [life, resist-fire, resist-lightning, resist-chaos] }
-        ring2: { base: "Opal Ring", affixes: [life, resist-cold, resist-lightning, resist-chaos] }
+        ring1: { base: "Two-Stone Ring", affixes: [life, resist-fire, resist-lightning, resist-chaos] }
+        ring2: { base: "Two-Stone Ring", affixes: [life, resist-cold, resist-lightning, resist-chaos] }
       jewels: { count: 2, base: "Crimson Jewel", affixes: [life-jewel, attack-speed-jewel, phys-damage-jewel] }
     ssf-week1:
       slots:
