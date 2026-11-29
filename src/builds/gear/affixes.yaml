@@ -169,3 +169,14 @@ dot-multi:
 mana:
   mod: "+{v} to maximum Mana"
   tiers: { 1: 80, 2: 60, 3: 40, 4: 20 }
+# Shaper-style shield mods used by the crit totem META build. The values are
+# the measured top-ladder range, not a normal affix tier table.
+totem-limit:
+  mod: "+{v} to maximum number of Summoned Totems"
+  tiers: { 1: 1, 2: 1, 3: 1, 4: 1 }
+block:
+  mod: "{v}% increased Chance to Block"
+  tiers: { 1: 78, 2: 70, 3: 60, 4: 45 }
+spell-block:
+  mod: "+{v}% Chance to Block Spell Damage"
+  tiers: { 1: 15, 2: 12, 3: 8, 4: 5 }

@@ -524,7 +524,11 @@ export function buildCheckpointSpec(seed, checkpointId, options = {}) {
     options.checkpoint ?? measuredCheckpointsFor(seed).find((entry) => entry.id === checkpointId);
   if (!checkpoint) throw new Error(`unknown step "${checkpointId}"`);
   const profileId = options.profileId ?? seed.gearProfile ?? 'caster';
-  const budgetId = options.budgetId ?? checkpoint.budget;
+  const budgetId =
+    options.budgetId ??
+    seed.budgetOverrides?.[checkpoint.band] ??
+    seed.budgetOverrides?.[checkpoint.id] ??
+    checkpoint.budget;
   const level = options.level ?? checkpoint.level;
   const gemCap = options.gemLevelCap ?? checkpoint.gemLevelCap ?? 20;
   const points = options.points ?? checkpoint.points;
@@ -546,7 +550,7 @@ export function buildCheckpointSpec(seed, checkpointId, options = {}) {
   });
   // A core unique replaces the synthesised rare in its slot; the synthesised
   // rare is still what an ablation run measures.
-  const uniques = uniqueSpecsFor(seed, budgetId, gear.budget.links, options.uniques);
+  const uniques = uniqueSpecsFor(seed, budgetId, gear.budget.links, options.uniques, checkpoint.band);
   if (uniques.length > 0) {
     const uniqueSlots = new Set(uniques.map((unique) => unique.slot));
     gear.items = gear.items.filter((item) => !uniqueSlots.has(item.slot));
@@ -573,6 +577,10 @@ export function buildCheckpointSpec(seed, checkpointId, options = {}) {
             name,
             level: gemLevel,
             quality: gemQuality,
+            ...(typeof gem === 'object' && gem.variant ? { variant: gem.variant } : {}),
+            ...(typeof gem === 'object' && gem.skillPart !== undefined
+              ? { skillPart: gem.skillPart }
+              : {}),
             ...(maxLevel ? { maxLevel } : {}),
             ...(note ? { note } : {}),
           };
@@ -651,15 +659,17 @@ export function budgetAllowsUniques(budgetId) {
  * Seed uniques use the guide's slot names; PoB uses its own. A ring is Ring 1
  * unless the build says otherwise, and a weapon is always Weapon 1.
  */
-export function uniqueSpecsFor(seed, budgetId, links, overrides) {
+export function uniqueSpecsFor(seed, budgetId, links, overrides, band) {
   if (overrides !== undefined) return overrides;
   if (!budgetAllowsUniques(budgetId)) return [];
-  return (seed.uniques?.core ?? []).map((unique) => ({
-    name: unique.displayName,
-    slot: POB_SLOT[unique.slot] ?? unique.slot,
-    kind: unique.slot,
-    links: links ?? 0,
-  }));
+  return (seed.uniques?.core ?? [])
+    .filter((unique) => unique.from === undefined || unique.from === band)
+    .map((unique) => ({
+      name: unique.displayName,
+      slot: POB_SLOT[unique.slot] ?? unique.slot,
+      kind: unique.slot,
+      links: links ?? 0,
+    }));
 }
 
 /** Minion-reported DPS is one minion; the build fights with all of them. */

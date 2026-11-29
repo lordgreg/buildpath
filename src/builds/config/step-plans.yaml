@@ -1856,6 +1856,121 @@ profiles:
           mods: ["Chaos resistance", "Life"]
           note: "Bench chaos resistance."
 
+  # Crit Storm Burst totems from the poe.ninja ladder. The trade budget starts
+  # at red maps, so the goals can talk about the Shaper shield, Ashes/Anathema
+  # and the crit swap instead of the SSF rare-only path.
+  meta-storm-burst-totems:
+    until-12:
+      goals:
+        - "Level with Rolling Magma; life and a 3-link come first."
+        - "Make the Ranger mule for Momentum only if you want the extra support."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Spell damage", "Cast speed"]
+          note: "Any magic wand."
+        - slot: "Body Armour"
+          mods: ["Life", "Elemental resistances"]
+          note: "A 3-link is enough."
+        - slot: "Boots"
+          mods: ["Movement speed", "Life"]
+          note: "Movement speed is defence."
+    until-28:
+      goals:
+        - "Level Rolling Magma, then Holy Flame Totem before the first lab."
+        - "Storm Burst totems wait for maps; do not buy the Shaper shield early."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Spell damage", "Cast speed"]
+          note: "A rare wand is enough."
+        - slot: "Shield"
+          mods: ["Life", "Elemental resistances"]
+          note: "Defensive shield."
+        - slot: "Body Armour"
+          mods: ["4-link", "Life"]
+          note: "Four links carry the campaign."
+      crafting:
+        - slot: "Weapon"
+          mods: ["Cast speed"]
+          note: "Bench cast speed on a free suffix."
+    until-68:
+      goals:
+        - "Holy Flame Totem carries the campaign; the Storm Burst of Repulsion swap waits for the transfigured gem."
+        - "Five-link the totem, add Wrath/Eternal Blessing and keep a mana flask."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Spell damage", "Cast speed", "Fire or Lightning damage"]
+          note: "The sceptre is the damage slot."
+        - slot: "Body Armour"
+          mods: ["5-link", "Life", "Elemental resistances"]
+          note: "Five links."
+        - slot: "Jewels"
+          mods: ["Life", "Cast speed"]
+          note: "Life before damage."
+      crafting:
+        - slot: "Body Armour"
+          mods: ["Life", "Elemental resistances"]
+          note: "Craft the missing resistance."
+    maps-early:
+      goals:
+        - "Swap to Storm Burst of Repulsion after the campaign or from the Divine Font."
+        - "Reach 3,000 life, cap resistances and start the crit swap."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Spell damage", "Cast speed", "Lightning damage", "Critical Strike Multiplier"]
+          note: "Crit multi is the first META affix."
+        - slot: "Body Armour"
+          mods: ["5-link", "Life", "Elemental resistances"]
+          note: "Six-link next."
+        - slot: "Rings"
+          mods: ["Life", "Elemental resistances"]
+          note: "Resistances before damage."
+      crafting:
+        - slot: "Rings"
+          mods: ["Elemental resistances"]
+          note: "Bench the resistance the gear is missing."
+    maps-red:
+      goals:
+        - "Six-link, 20% quality gems and the Shaper shield with +1 totem and block."
+        - "Swap to crit: Increased Critical Strikes, Infused Channelling, More Duration."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["+1 to Level of all Lightning Skill Gems", "Spell damage", "Cast speed", "Critical Strike Multiplier"]
+          note: "+1 lightning gems or crit multi."
+        - slot: "Shield"
+          mods: ["+1 to maximum number of Summoned Totems", "Chance to Block", "Life", "Resistances"]
+          note: "The Shaper shield is the fourth totem and the block package."
+        - slot: "Body Armour"
+          mods: ["6-link", "Life", "Elemental resistances"]
+          note: "Six-link."
+        - slot: "Jewels"
+          mods: ["Life", "Cast speed", "Critical Strike Multiplier"]
+          note: "Life first, then crit."
+      crafting:
+        - slot: "Weapon"
+          mods: ["Cast speed", "Lightning damage"]
+          note: "Bench cast speed until the +1 gem sceptre."
+    pinnacle:
+      goals:
+        - "Equip Ashes of the Stars and Anathema; cap chaos resistance at 75% and reach 5,000 life."
+        - "Use 21/20 gems and keep both totems refreshed for the burst window."
+      lookFor:
+        - slot: "Amulet"
+          mods: ["Ashes of the Stars", "Life", "Attributes"]
+          note: "Ashes adds duration, which is damage."
+        - slot: "Ring"
+          mods: ["Anathema", "Life", "Resistances"]
+          note: "Anathema opens the extra curses."
+        - slot: "Shield"
+          mods: ["+1 to maximum number of Summoned Totems", "Chance to Block", "Spell Block", "Life"]
+          note: "The canonical Shaper shield."
+        - slot: "Jewels"
+          mods: ["Life", "Cast speed", "Critical Strike Multiplier"]
+          note: "Keep life."
+      crafting:
+        - slot: "Amulet"
+          mods: ["Chaos resistance", "Life"]
+          note: "Bench chaos resistance."
+
   # Self-cast crit Ice Nova. The nova wants you close, so the goals pair the
   # damage links with freeze and a life floor instead of pure glass-cannon.
   ice-nova:

@@ -127,6 +127,17 @@
       "type": "boolean",
       "description": "A flagship requires a signed summary. A non-flagship breadth page may publish with auto-breadth."
     },
+    "meta": {
+      "type": "boolean",
+      "description": "A META build mirrors a current poe.ninja ladder build. It uses the trade budget, gets a META chip and never claims SSF."
+    },
+    "budgetOverrides": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": ["starting", "early", "leveling", "ssf-start", "ssf-week1", "trade"]
+      },
+      "description": "Checkpoint-band budget overrides, e.g. { maps-red: trade, pinnacle: trade } for a META build."
+    },
     "gateProfile": {
       "enum": ["standard", "dad"],
       "description": "The gate profile; dad lowers the damage floor but keeps the defensive gates."
@@ -571,6 +582,17 @@
                 "properties": {
                   "name": { "type": "string", "minLength": 2 },
                   "maxLevel": { "type": "integer", "minimum": 1, "maximum": 40 },
+                  "variant": {
+                    "type": "string",
+                    "minLength": 2,
+                    "description": "PoB granted-effect id for a transfigured gem, e.g. StormBurstAltX."
+                  },
+                  "skillPart": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 20,
+                    "description": "PoB skill part for a multi-part skill, e.g. 2 for the Storm Burst explosion."
+                  },
                   "note": { "type": "string", "minLength": 4 }
                 }
               }
@@ -681,6 +703,10 @@
         },
         "ssfSource": {
           "type": "string"
+        },
+        "from": {
+          "enum": ["pinnacle"],
+          "description": "Only equip this unique at the named checkpoint band; earlier checked steps use the synthesised rare."
         }
       }
     },

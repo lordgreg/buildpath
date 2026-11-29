@@ -713,10 +713,12 @@ for (const file of files) {
 }
 
 // One build per (main skill, ascendancy): a second seed for the same pair is
-// rejected rather than published as a near-duplicate (D26).
+// rejected rather than published as a near-duplicate (D26). META is the one
+// deliberate exception: the SSF guide and the trade-ladder version are
+// different builds even when they share a skill and ascendancy.
 const pairs = new Map();
 for (const build of builds) {
-  const key = `${build.mainSkill.toLowerCase()}|${build.ascendancyId}`;
+  const key = `${build.mainSkill.toLowerCase()}|${build.ascendancyId}|${build.meta ? 'meta' : 'ssf'}`;
   if (pairs.has(key)) {
     console.error(
       `build seed invalid: ${build.id}\n  ${build.mainSkill} / ${build.ascendancyId} is already ${pairs.get(key)} (D26)`,
@@ -786,7 +788,15 @@ function gateForBand(build, band) {
 
 function chipsFor(build) {
   const chips = [];
-  if (build.status === 'verified') {
+  if (build.meta) {
+    chips.push({
+      label: 'META',
+      kind: 'meta',
+      title:
+        'Built from the current poe.ninja ladder. Uses the trade budget and does not claim SSF.',
+    });
+  }
+  if (build.status === 'verified' && !build.meta) {
     chips.push({
       label: 'SSF',
       kind: 'ssf',
@@ -887,6 +897,7 @@ const index = {
     ...(build.ratings ? { ratings: build.ratings } : {}),
     ...(build.medal ? { medal: build.medal } : {}),
     ...(build.season ? { season: build.season } : {}),
+    ...(build.meta ? { meta: true } : {}),
     chips: chipsFor(build),
     // The catalogue page reads the index only (no per-build fetch), so each
     // checkpoint's pass flag and damage travel with it.

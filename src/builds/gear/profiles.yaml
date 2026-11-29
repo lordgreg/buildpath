@@ -261,6 +261,34 @@ profiles:
         offhand: { base: "Chiming Spirit Shield", affixes: [energy-shield-pct, life, resist-cold] }
       jewels: { count: 6, base: "Cobalt Jewel", affixes: [life-jewel, energy-shield-jewel, spell-damage-jewel, cast-speed-jewel] }
 
+  # Crit spell totems: the Lightning Arrow of the caster META builds. The
+  # Shaper shield is the fourth totem and the block package; the sceptre adds
+  # crit multi on top of the normal spell damage rolls.
+  spell-crit-totem:
+    starting:
+      slots:
+        weapon: { base: "Driftwood Wand", affixes: [spell-damage] }
+        offhand: { base: "Twig Spirit Shield", affixes: [life] }
+    early:
+      slots:
+        weapon: { base: "Driftwood Wand", affixes: [spell-damage, cast-speed] }
+        offhand: { base: "Yew Spirit Shield", affixes: [life] }
+    ssf-start:
+      slots:
+        weapon: { base: "Opal Sceptre", affixes: [spell-damage, cast-speed, lightning-damage, added-lightning, crit-multi] }
+        offhand: { base: "Chiming Spirit Shield", affixes: [life, resist-fire, resist-cold] }
+      jewels: { count: 2, base: "Cobalt Jewel", affixes: [life-jewel, energy-shield-jewel, spell-damage-jewel, cast-speed-jewel] }
+    ssf-week1:
+      slots:
+        weapon: { base: "Opal Sceptre", affixes: [spell-damage, cast-speed, lightning-damage, added-lightning, crit-multi] }
+        offhand: { base: "Titanium Spirit Shield", affixes: [life, resist-fire, resist-cold, totem-limit, block, spell-block] }
+      jewels: { count: 6, base: "Cobalt Jewel", affixes: [life-jewel, energy-shield-jewel, spell-damage-jewel, cast-speed-jewel, crit-multi-jewel] }
+    trade:
+      slots:
+        weapon: { base: "Void Sceptre", affixes: [spell-damage, cast-speed, lightning-damage, added-lightning, crit-multi] }
+        offhand: { base: "Titanium Spirit Shield", affixes: [life, resist-fire, resist-cold, totem-limit, block, spell-block] }
+      jewels: { count: 6, base: "Cobalt Jewel", affixes: [life-jewel, energy-shield-jewel, spell-damage-jewel, cast-speed-jewel, crit-multi-jewel] }
+
   # Chaos damage over time shares the spell shell but rolls chaos and DoT.
   chaos:
     starting:

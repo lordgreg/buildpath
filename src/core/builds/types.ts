@@ -25,7 +25,7 @@ export interface BuildStepSummary {
 /** A short catalogue badge, e.g. SSF, Minion, HC-ready. */
 export interface BuildChip {
   label: string;
-  kind: 'ssf' | 'defence' | 'playstyle' | 'note' | 'season';
+  kind: 'ssf' | 'defence' | 'playstyle' | 'note' | 'season' | 'meta';
   title?: string;
 }
 
@@ -121,6 +121,10 @@ export interface BuildIndexEntry {
   season?: BuildSeason;
   /** True when the committed calibration report covers the current gates. */
   calibrated?: boolean;
+  /** A META build mirrors a current poe.ninja ladder build. */
+  meta?: boolean;
+  /** Checkpoint-band gear budget overrides, e.g. maps-red -> trade. */
+  budgetOverrides?: Record<string, string>;
   /**
    * When Path of Building last verified this build. The catalogue's "newest"
    * sort uses it: a build is new to the reader when its numbers were re-proven,
@@ -218,6 +222,8 @@ export interface UniqueRef {
   /** The base the filter highlights. A unique name is never a valid BaseType. */
   baseType: string;
   ssfSource?: string;
+  /** Only equip this unique at the named checkpoint band. */
+  from?: 'pinnacle';
 }
 
 export type BuildBandit = 'kill-all' | 'oak' | 'kraityn' | 'alira';

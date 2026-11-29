@@ -345,7 +345,8 @@ describe('compiled build seeds', () => {
 
   it('rejects a second seed for the same skill and ascendancy', () => {
     const pairs = BUILDS.map(
-      (build) => `${build.mainSkill.toLowerCase()}|${build.ascendancyId}`,
+      (build) =>
+        `${build.mainSkill.toLowerCase()}|${build.ascendancyId}|${build.meta ? 'meta' : 'ssf'}`,
     );
     expect(new Set(pairs).size).toBe(pairs.length);
   });
@@ -1037,7 +1038,12 @@ describe('catalogue chips', () => {
   for (const entry of BUILDS) {
     it(`${entry.id} chips describe the build, not the same ladder`, () => {
       expect(entry.chips?.length, entry.id).toBeGreaterThanOrEqual(2);
-      expect(entry.chips?.some((chip) => chip.kind === 'ssf'), entry.id).toBe(true);
+      expect(entry.chips?.some((chip) => chip.kind === 'ssf'), entry.id).toBe(
+        !entry.meta,
+      );
+      expect(entry.chips?.some((chip) => chip.kind === 'meta'), entry.id).toBe(
+        Boolean(entry.meta),
+      );
       expect(entry.chips?.some((chip) => chip.kind === 'playstyle'), entry.id).toBe(true);
       const labels = entry.chips?.map((chip) => chip.label) ?? [];
       expect(new Set(labels).size, entry.id).toBe(labels.length);
@@ -1324,6 +1330,33 @@ describe('published PoB code', () => {
       expect(build.pob!.code, build.id).toMatch(/^[A-Za-z0-9_-]+={0,2}$/);
       expect(build.pob!.steps?.length, build.id).toBeGreaterThan(0);
     }
+  });
+
+  it('applies META budget overrides and pinnacle-only uniques', () => {
+    const build = compiled.find(
+      (entry) => entry.id === 'meta-storm-burst-repulsion-hierophant',
+    )!;
+    const item = (step: string, slot: string) =>
+      (
+        build.gates![step].gear as {
+          slot: string;
+          base?: string;
+          mods?: string[];
+          rarity?: string;
+        }[]
+      ).find((entry) => entry.slot === slot);
+
+    expect(item('maps-red', 'Weapon 2')?.base).toBe('Titanium Spirit Shield');
+    expect(item('maps-red', 'Weapon 2')?.mods).toContain(
+      '+1 to maximum number of Summoned Totems',
+    );
+    expect(item('maps-red', 'Amulet')?.rarity).toBe('RARE');
+    expect(item('endgame-pinnacle', 'Amulet')?.rarity).toBe('UNIQUE');
+    expect(item('endgame-pinnacle', 'ring')?.rarity).toBe('UNIQUE');
+
+    const xml = decode(build.pob!.code);
+    expect(xml).toContain('variantId="StormBurstAltX"');
+    expect(xml).toContain('skillPart="2"');
   });
 
   it('publishes a plain .pob asset that matches the code', () => {

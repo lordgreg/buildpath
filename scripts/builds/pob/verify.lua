@@ -599,15 +599,20 @@ do
 end
 
 local function gemXml(group, gem, level, quality, main)
-  local data = gemData[gem]
+  local data = gemData[gem.name]
   if not data then
     -- PoB silently drops a gem it does not know, and the gate then measures a
     -- different build from the one the page lists. Fail instead.
-    error("PoB has no gem data for \"" .. tostring(gem) .. "\"")
+    error("PoB has no gem data for \"" .. tostring(gem.name) .. "\"")
   end
+  local skillId = gem.variant or data.effectId or ""
+  local variant = gem.variant and string.format(' variantId="%s"', gem.variant) or ""
+  local part = gem.skillPart ~= nil
+    and string.format(' skillPart="%d" skillPartCalcs="%d"', gem.skillPart, gem.skillPart)
+    or ""
   return string.format(
-    '\t\t\t<Gem gemId="%s" skillId="%s" nameSpec="%s" level="%d" quality="%d" qualityId="Default" enabled="true"%s/>\n',
-    data.path, data.effectId or "", gem, level, quality, main and ' mainActiveSkill="1"' or ""
+    '\t\t\t<Gem gemId="%s" skillId="%s" nameSpec="%s" level="%d" quality="%d" qualityId="Default" enabled="true"%s%s%s/>\n',
+    data.path, skillId, gem.name, level, quality, main and ' mainActiveSkill="1"' or "", variant, part
   )
 end
 
@@ -667,7 +672,7 @@ add('\t<Skills>\n')
 for _, group in ipairs(spec.skillGroups or {}) do
   add(string.format('\t\t<Skill enabled="true" slot="%s" mainActiveSkill="1">\n', group.slot or "Body Armour"))
   for _, gem in ipairs(group.gems or {}) do
-    local line = gemXml(group, gem.name, gem.level or 20, gem.quality or 0, true)
+    local line = gemXml(group, gem, gem.level or 20, gem.quality or 0, true)
     if line then add(line) end
   end
   add('\t\t</Skill>\n')
