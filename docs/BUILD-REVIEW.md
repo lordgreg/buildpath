@@ -9,26 +9,33 @@ per review · **Companion docs:** [PLAN-BUILDS.md](../PLAN-BUILDS.md),
 
 ## How to use this document
 
-- **Reviewer:** read §1–§3, run the baseline in §4/P0, and ask any Part B
-  questions immediately. Do not save them for the end. If you cannot run the
-  pinned oracle, review from the committed JSON and ask for measurements (B4.5);
-  the review is still valid, but say which evidence you generated yourself.
+- **Reviewer:** read §1–§3 and the evidence pack, then deliver the initial
+  document review (§3.3). Ask Part B only after that review is recorded, then
+  run the baseline in §4/P0 and work the audit. If you cannot run the pinned
+  oracle, review from the committed JSON and ask for measurements (B4.5) in the
+  question round; the review is still valid, but say which evidence you
+  generated yourself.
 - **Maintainer:** answer Part B in the question log, not in chat. Do not
-  pre-empt findings; the reviewer must be able to reach their own conclusion.
+  pre-empt findings or answer questions before the document review is delivered;
+  the reviewer must be able to reach their own conclusion.
 - **Anyone reviewing the review:** the acceptance checklist is §6.6. A review
   without a verdict, a proof and a better version is incomplete.
 
-**Output:** one Markdown report (`.md`) in the structure of §6. No PDFs, slide
-decks, chat summaries or screenshot-only reports.
+**Output:** one plain-text report (`.txt`) in the structure of §6, containing the
+review and either the embedded patch or the no-change/no-ship proof. No HTML,
+Markdown, PDFs, slide decks, chat summaries, separate patch files or
+screenshot-only reports. This brief is Markdown because it lives in the repo; the
+deliverable is not.
 
 **Quick start**
 
 1. Fill the answer-sheet header (§6.1) and the review target (§2).
-2. Run the baseline (§3.1) and paste the output into P0.
-3. Ask B1 now; fill the question log (§5.5) as answers arrive.
-4. Work P0 → P9 (Part A), asking Part B questions when the repo cannot answer.
+2. Read the evidence pack and write the initial document review (§3.3). Run no
+   commands and ask no questions yet.
+3. Send the consolidated B1–B8 question log (§5.5); fill it as answers arrive.
+4. Run the baseline (§3.1), paste the output into P0 and work P0 → P9.
 5. Build the better version package (§6.5) and run the acceptance checklist.
-6. Hand over the Markdown report and the patch together.
+6. Hand over one `.txt` report with the patch or no-change proof embedded.
 
 ---
 
@@ -53,8 +60,11 @@ The reviewer may ask us anything (Part B). The review is a conversation, not an
 exam. A good question is as valuable as a good finding.
 
 The document has three parts: **Part A** is the audit of the build, **Part B** is
-the reviewer's questions to us, and **Part C** is the deliverable. Run A and B in
-parallel; do not wait until the audit is finished to ask what the build is for.
+the reviewer's questions to us, and **Part C** is the deliverable. Read first,
+ask second, audit third. The reviewer delivers the initial document review
+(§3.3), then opens Part B, then starts the audit. After the question round,
+auditing and follow-up questions can overlap; do not start measuring before B1 is
+answered.
 
 ### Candour clause
 
@@ -224,6 +234,10 @@ walking that chain to the artifact that produced it.
 
 ### 3.1 Reproduce the baseline
 
+Do not run these commands until the initial document review (§3.3) is delivered
+and B1 is answered. The baseline is a measurement of the build the owner says
+they want, not a substitute for reading the evidence pack.
+
 ```bash
 # 1. Compile the YAML seeds into committed JSON.
 npm run builds:build
@@ -269,6 +283,34 @@ npm run builds:publish-pobs
 - Treating an editorial step as measured.
 - Changing `src/generated/*.json` by hand and calling it a proof.
 
+### 3.3 Initial document review (before questions)
+
+The reviewer's first pass is read-only. Read the evidence pack in §3; do not run
+`npm` commands, do not open PoB and do not ask the owners anything. The goal is
+to separate what the documents prove from what only an owner or a measurement can
+answer.
+
+Record this block in plain text:
+
+```text
+DOCUMENT REVIEW
+Commit:
+Documents read:
+Claims checked:
+Contradictions / gaps:
+Ambiguities:
+Draft questions (not yet sent):
+Measurements run: none
+```
+
+A sufficient review names every artifact it read and maps each claim to one. A
+question is ready to send only when the review says which decision it unblocks
+and why the evidence pack cannot answer it.
+
+**Gate:** no Part B question is asked until this block is delivered. It may be a
+standalone `.txt` note or a section of the final report, but it must exist before
+the first question. The question log (§5.5) records the delivery date and commit.
+
 ---
 
 ## 4. Part A — audit the build
@@ -281,6 +323,7 @@ properties, it is not evidence.
 
 | # | Question | The answer must prove |
 |---|---|---|
+| P0.0 | Was the initial document review delivered before any question was asked? | The review date and commit, and the first question date in the question log |
 | P0.1 | Which commit are you reviewing, and is the worktree clean? | `git rev-parse HEAD` and `git status --short`; any local change named |
 | P0.2 | Does `npm run builds:build` pass? | Tail of the output; no schema or registry failure |
 | P0.3 | Does `builds:verify --build=<id>` pass every checkpoint? | Per-step pass/fail, not just the final `verified` line |
@@ -492,22 +535,24 @@ number, no cost, no reason and no regression check.
 The reviewer may ask us anything about the build, including the blunt version:
 "Did you have any issues while playing?" Some questions cannot be answered from
 the repo: what it felt like to play, what was tried, what the budget really was,
-and what "better" means. Ask those early. A review that guesses at intent will
-optimise the wrong thing.
+and what "better" means. Ask those after the initial document review, not before
+it. A review that guesses at intent will optimise the wrong thing.
 
-### 5.1 Kickoff
+### 5.1 Question round
 
-Before the audit, hold a 30-minute kickoff (or fill in the written equivalent).
-It is not a presentation; it is the reviewer's chance to calibrate.
+After the initial document review (§3.3), hold a 30-minute question round (or
+fill in the written equivalent). It is not a presentation; it is where the
+reviewer resolves what the documents cannot answer.
 
 - Confirm the review target in §2 and the commit range.
-- Fill B1 (intent, constraints, what "better" means).
-- Skim B2 and B5: what was played, what was tried, what is unknown.
+- Confirm B1 against the document review; ask only what the review could not
+  establish.
+- Cover B2 and B5: what was played, what was tried, what is unknown.
 - Agree what evidence the reviewer can generate themselves and what they need
   from us (oracle runs, recordings, character imports).
 - Agree the deadline and who signs off.
-- End with the first question log and the first three audit passes the reviewer
-  will run.
+- End with the question log and the audit plan (the first three passes the
+  reviewer will run).
 
 If there is no call, the owner answers B1–B8 in writing in the question log. The
 reviewer should not start measuring before B1 is answered; a build measured
@@ -515,15 +560,21 @@ against the wrong goal will produce confident, useless findings.
 
 ### 5.2 How to ask
 
+- Deliver the initial document review first. Do not ask during the document
+  review; record the gap and raise it in the question round.
 - Put each question in the **question log** (§5.5), one per row. Do not bundle
   three questions into one.
+- Ask only what the evidence pack cannot answer; cite the document review rather
+  than asking the owner to repeat it.
 - State the decision the answer unblocks. If no decision depends on it, it is
   curiosity, not a review question.
 - Ask in the review PR/issue, not in a DM, so the answer is part of the record.
 - Prefix the question with its ID (`B2.3`) and use the same ID in findings that
   depend on it.
-- Ask early. A question asked after the report is written is a dispute, not a
-  question.
+- Ask the initial round after the document review and before measurement. A
+  question asked after the report is written is a dispute, not a question.
+- Follow-ups are allowed after an answer or a measurement. Record them with
+  `Round: follow-up` and keep the original question ID.
 - The reviewer may ask follow-ups; the owner may answer "unknown".
 - If an answer contradicts a finding, the reviewer must either revise the finding
   or show the artifact that disproves the answer.
@@ -643,11 +694,15 @@ A useful answer is specific, sourced and honest about uncertainty.
 
 ### 5.5 Question log
 
-Copy this table into the review issue/PR. One row per question.
+The initial document review was delivered at `<path>` on `<date>` (commit
+`<sha>`). All questions below were asked after it.
 
-| ID | Asked by | Date | Question | Decision it unblocks | Answer | Evidence | Confidence | Status | Findings affected |
-|---|---|---|---|---|---|---|---|---|---|
-| B2.3 | reviewer | 2026-11-27 | Did you hit mana problems while leveling? | Whether the mana flask is a hard requirement | Yes, at 38–68 on single target; rotation spends ~X mana/s vs ~Y regen; no-regen maps fail mid-rotation | Recording 00:42, character sheet, PoB mana cost | high | answered | F-02 |
+Copy this table into the review issue/PR. One row per question. `Round` is
+`initial` or `follow-up`.
+
+| ID | Round | Asked by | Date | Question | Decision it unblocks | Answer | Evidence | Confidence | Status | Findings affected |
+|---|---|---|---|---|---|---|---|---|---|---|
+| B2.3 | initial | reviewer | 2026-11-27 | Did you hit mana problems while leveling? | Whether the mana flask is a hard requirement | Yes, at 38–68 on single target; rotation spends ~X mana/s vs ~Y regen; no-regen maps fail mid-rotation | Recording 00:42, character sheet, PoB mana cost | high | answered | F-02 |
 
 **Status values:** `open`, `answered`, `needs-evidence`, `disputed`, `closed`.
 A disputed answer is not a dead end: the reviewer must show the artifact that
@@ -671,14 +726,18 @@ than a paragraph. It is the E4 evidence the repo cannot generate.
 
 ## 6. Part C — the deliverable
 
-**Output format: Markdown.** The deliverable is one `.md` report plus the
-patch/diff. Chat summaries, PDFs, slide decks and screenshot-only reports are not
-accepted. Use tables for the verdict, baseline and findings; fenced code blocks
-for commands and diffs; links for recordings and screenshots. A number that
-exists only in an image does not exist.
+**Output format: plain text (`.txt`).** The deliverable is one `.txt` file
+containing the report and either the embedded patch or the no-change/no-ship
+proof. No HTML, Markdown, PDFs, slide
+decks, chat summaries, separate `.patch`/`.diff` files or screenshot-only reports
+are accepted. Use plain-text tables; indent commands and diffs; refer to
+recordings and screenshots by bare URL or path. The brief itself is Markdown
+because it lives in the repo; the report must not contain Markdown syntax. A
+number that exists only in an image does not exist.
 
-Name the report `build-review-<build-id>-<YYYY-MM-DD>.md` and keep the section
-order below so two reviews can be compared.
+Name the report `build-review-<build-id>-<YYYY-MM-DD>.txt` and keep the section
+order below so two reviews can be compared. Appendix E defines the plain-text
+layout.
 
 ### 6.1 Answer sheet header
 
@@ -689,13 +748,14 @@ Every review starts with this block.
 | Reviewer |  |
 | Date |  |
 | Commit |  |
+| Initial document review | `<path>` / date / commit |
 | Build id |  |
 | Patch / PoB ref / tree |  |
 | Patch hash / gates hash |  |
 | Calibration verified |  |
 | Time spent |  |
 | Tools (PoB, LuaJIT, OS) |  |
-| Output format | Markdown (`.md`) |
+| Output format | Plain text (`.txt`) |
 | Conflicts of interest |  |
 | Scope / out of scope |  |
 
@@ -737,27 +797,28 @@ Severity is about consequence, not confidence:
 - **minor** — a small efficiency, cost or clarity gain.
 - **nit** — wording, naming or structure; no number moves.
 
-Then one detail block per finding:
+Then one detail block per finding. The report uses this plain-text layout; the
+fence here only displays it.
 
-```markdown
-### F-03 — <title>
+```text
+F-03 — <title>
 
-**Status:** proposed / proven / predicted / rejected / candidate / needs-answer
-**Type:** legality | failure-risk | measurement | improvement | candidate | question
-**Area:** tree | gems | gear | config | steps | output
-**Severity:** blocker | major | minor | nit
+Status: proposed / proven / predicted / rejected / candidate / needs-answer
+Type: legality | failure-risk | measurement | improvement | candidate | question
+Area: tree | gems | gear | config | steps | output
+Severity: blocker | major | minor | nit
 
-**Observed:** what the build does now, with the artifact.
-**Why it matters:** the consequence for a player, a gate or a claim.
-**Evidence:** file:line, node ids, gem names, PoB field, command output.
-**Baseline measurement:** the number at the same checkpoint and config.
-**Proposed change:** one change, stated as a diff.
-**Expected result:** the measured or calculated delta.
-**Verification:** the command and the result that proves the change.
-**Falsification:** the result that would prove this finding wrong.
-**If this is a candidate:** the mechanism, and the test that would prove it.
-**Risks / costs / dependencies:** respec, currency, leveling, patch risk.
-**Open questions:** B-x, if the finding depends on an owner answer.
+Observed: what the build does now, with the artifact.
+Why it matters: the consequence for a player, a gate or a claim.
+Evidence: file:line, node ids, gem names, PoB field, command output.
+Baseline measurement: the number at the same checkpoint and config.
+Proposed change: one change, stated as a diff.
+Expected result: the measured or calculated delta.
+Verification: the command and the result that proves the change.
+Falsification: the result that would prove this finding wrong.
+If this is a candidate: the mechanism, and the test that would prove it.
+Risks / costs / dependencies: respec, currency, leveling, patch risk.
+Open questions: B-x, if the finding depends on an owner answer.
 ```
 
 A finding without a verification command is an opinion. A finding that changes
@@ -765,12 +826,17 @@ three things at once cannot attribute the delta; split it.
 
 ### 6.5 The better version package
 
-The reviewer must deliver a package, not a paragraph. It contains:
+The reviewer must deliver a package, not a paragraph. It is a set of sections
+inside the same `.txt` report. If the verdict is "change nothing" or "do not
+ship", item 12 replaces the items that do not apply. It contains:
 
-1. **A patch** — `git diff` of the seed YAML and any config/gear/step-plan
-   change. Do not hand-edit generated JSON.
+1. **An embedded patch** — a unified diff of the seed YAML and any
+   config/gear/step-plan change, between `----- BEGIN PATCH -----` and
+   `----- END PATCH -----`. Do not hand-edit generated JSON and do not deliver a
+   separate `.patch`/`.diff` file.
 2. **Regenerated evidence** — `npm run builds:build` and
-   `POB_DIR=.cache/pob/src npm run builds:verify -- --build=<id>` output.
+   `POB_DIR=.cache/pob/src npm run builds:verify -- --build=<id>` output,
+   embedded as plain text.
 3. **A before/after table** — every checkpoint, same config, same enemy level,
    same budget band. Include gate margins, not just the headline number.
 4. **A tree diff** — nodes added and removed with ids and names, point delta,
@@ -797,9 +863,12 @@ The reviewer must deliver a package, not a paragraph. It contains:
 
 A review is complete only when every line is true.
 
-- [ ] The report is one Markdown file with the required section order.
-- [ ] Tables and fenced code blocks are used; no required number is only in an image.
-- [ ] Evidence links (recordings, screenshots) are linked from the Markdown.
+- [ ] The initial document review was recorded before the first owner question.
+- [ ] The question log dates and rounds show questions after the document review.
+- [ ] The report is one plain-text `.txt` file with the required section order and either the embedded patch or the no-change/no-ship proof.
+- [ ] Plain-text tables and indented command/diff blocks are used; no required number is only in an image.
+- [ ] Evidence is referenced by bare paths or URLs, not rendered links.
+- [ ] The report contains no HTML or Markdown syntax.
 - [ ] The baseline was reproduced from the stated commit.
 - [ ] The verdict says whether the build works, works with caveats, or does not work.
 - [ ] The first failure is named, with the step, act, map tier or boss.
@@ -817,7 +886,7 @@ A review is complete only when every line is true.
 - [ ] The filter, guide and aliases still work.
 - [ ] Every finding has evidence, a verification command and a falsification test.
 - [ ] Candidate improvements, including tree paths, are listed with their reasons.
-- [ ] The better version has a patch, a before/after table and a cost delta.
+- [ ] The better version has an embedded patch, a before/after table and a cost delta, or a proven no-change/no-ship case.
 - [ ] The negative results are reported.
 - [ ] The review names what it did not test.
 - [ ] No unrelated change is bundled in.
@@ -827,8 +896,10 @@ A review is complete only when every line is true.
 
 The review is rejected if any of these is true:
 
+- a question was asked before the initial document review was recorded;
 - the baseline was not reproduced;
-- the report is not Markdown, or required numbers/evidence exist only in screenshots or chat;
+- the report is not plain text, uses HTML or Markdown, or required numbers/evidence exist only in screenshots or chat;
+- the patch is a separate file rather than embedded in the report;
 - the verdict is missing, or says "works" while the findings name a blocker;
 - a known failure is softened into a suggestion instead of being named;
 - a candidate tree path or gem/gear change is omitted because it was not measured;
@@ -851,98 +922,99 @@ The review is rejected if any of these is true:
   X" is a valid outcome.
 - A negative verdict is not buried. If the build does not work, it is fixed,
   replaced or pulled, and the reason is recorded.
-- The review is linked from the build's PR or changelog so the next reviewer can
-  see what was already tried.
+- The review is attached or linked from the build's PR or changelog so the next
+  reviewer can see what was already tried.
 
 ---
 
 ## 7. Worked examples
 
 These are illustrative. They show the depth expected, not findings against the
-current build.
+current build. Each example uses the report's plain-text layout; the fence here
+only displays it in this brief.
 
 ### 7.1 A legality finding
 
-> **F-01 — The level-28 step lists a gem the character cannot hold.**
->
-> **Observed:** `leveling-12-28` lists `<Gem>` in the body link. The step is
-> measured at level 28.
->
-> **Evidence:** `src/generated/gem-levels.json` gives `<Gem>` a required level
-> of 31; `src/builds/arc-elementalist.yaml` lists it under `leveling-12-28`.
->
-> **Why it matters:** the step is illegal in game; the measurement is of a
-> character the player cannot build.
->
-> **Proposed change:** move `<Gem>` to `leveling-28-38`; use `<Gem2>` at 28.
->
-> **Verification:** `npm run builds:build` rejects the old step; `builds:verify
-> --build=arc-elementalist` passes with the new link at 28 and 38.
->
-> **Falsification:** if `gem-levels.json` says the gem is usable at 28, the
-> finding is wrong.
->
-> **Open questions:** B3.3 (why this gem cap was chosen).
+```text
+F-01 — The level-28 step lists a gem the character cannot hold.
+
+Status: proven
+Type: legality
+Area: gems
+Severity: blocker
+
+Observed: leveling-12-28 lists <Gem> in the body link. The step is measured at
+level 28.
+Why it matters: the step is illegal in game; the measurement is of a character
+the player cannot build.
+Evidence: src/generated/gem-levels.json gives <Gem> a required level of 31;
+src/builds/arc-elementalist.yaml lists it under leveling-12-28.
+Proposed change: move <Gem> to leveling-28-38; use <Gem2> at 28.
+Verification: npm run builds:build rejects the old step; builds:verify
+--build=arc-elementalist passes with the new link at 28 and 38.
+Falsification: if gem-levels.json says the gem is usable at 28, the finding is
+wrong.
+Open questions: B3.3 (why this gem cap was chosen).
+```
 
 A good answer names the artifact, the level, the consequence and the command.
 It does not say "this looks wrong".
 
 ### 7.2 A playtest answer
 
-> **B2.3 — Did you hit mana problems while leveling?**
->
-> **Answer:** Yes, at levels 38–68 on single target. The main link spends about
-> X mana per second against Y regeneration, so the mana flask covers roughly Z
-> seconds. On a no-regen map the next cast fails. I did not see the problem on
-> clear because the pack dies before the bar empties.
->
-> **Evidence:** recording at 00:42 (level 54, no-regen map); character sheet
-> mana regen; PoB `manaCost` and `manaUnreserved` at `leveling-38-68`.
->
-> **Confidence:** high for the level range; medium for the exact seconds.
->
-> **Consequence for the review:** treat the mana flask as a hard requirement,
-> not a preference. Any proposal that removes it needs a measured sustain fix.
->
-> **Findings affected:** F-02.
+```text
+B2.3 — Did you hit mana problems while leveling?
+
+Answer: Yes, at levels 38–68 on single target. The main link spends about X
+mana per second against Y regeneration, so the mana flask covers roughly Z
+seconds. On a no-regen map the next cast fails. I did not see the problem on
+clear because the pack dies before the bar empties.
+Evidence: recording at 00:42 (level 54, no-regen map); character sheet mana
+regen; PoB manaCost and manaUnreserved at leveling-38-68.
+Confidence: high for the level range; medium for the exact seconds.
+Consequence for the review: treat the mana flask as a hard requirement, not a
+preference. Any proposal that removes it needs a measured sustain fix.
+Findings affected: F-02.
+```
 
 A good answer gives the level, the content, the failure, the evidence and what
 it means for the review. It does not say "mana was fine".
 
 ### 7.3 A negative verdict
 
-> **Verdict: does not work as written.**
->
-> **Why:** the level-28 step lists `<Gem>` (required level 31), and the level-38
-> step assumes a 5-link while the `early` budget caps links at 4. A player
-> following the guide hits the first wall at 28 and the second at 38.
->
-> **First failure:** level 28; the gem cannot be equipped.
-> **Second failure:** level 38; the body armour has four sockets but the guide
-> shows five.
-> **Leveling pace:** acceptable to 28; the 28–38 stretch is slow because the
-> main link loses its damage support before the replacement is available.
-> **What would change the verdict:** move `<Gem>` to 38 and either lower the
-> link or raise the budget; re-measure both steps.
-> **Confidence:** high — both are static legality facts (E1).
+```text
+Verdict: does not work as written.
+
+Why: the level-28 step lists <Gem> (required level 31), and the level-38 step
+assumes a 5-link while the early budget caps links at 4. A player following the
+guide hits the first wall at 28 and the second at 38.
+First failure: level 28; the gem cannot be equipped.
+Second failure: level 38; the body armour has four sockets but the guide shows
+five.
+Leveling pace: acceptable to 28; the 28–38 stretch is slow because the main link
+loses its damage support before the replacement is available.
+What would change the verdict: move <Gem> to 38 and either lower the link or
+raise the budget; re-measure both steps.
+Confidence: high — both are static legality facts (E1).
+```
 
 A negative verdict is not rude. It is the most useful thing a reviewer can
 return, provided it names the failure and the fix.
 
 ### 7.4 A candidate tree path
 
-> **Candidate (not yet measured):** the level-90 tree takes `<A>` → `<B>` → `<C>`
-> (5 travel nodes). The alternative `<A>` → `<D>` → `<C>` is 3 travel nodes and
-> reaches the same notable, at the cost of `<X>` life.
->
-> **Why it may be better:** the 2 saved points buy `<notable>` or a jewel socket;
-> the lost life is above the maps-red margin (5,396 measured vs 4,500 floor).
->
-> **What would prove it:** reallocate the 2 points, run maps-red and pinnacle,
-> and compare DPS, EHP and max hit. If EHP stays above the floor and DPS rises,
-> it is a proven improvement. If not, it is a rejected candidate.
->
-> **Status:** candidate — E1 reasoning, E2 pending.
+```text
+Candidate (not yet measured): the level-90 tree takes <A> -> <B> -> <C>
+(5 travel nodes). The alternative <A> -> <D> -> <C> is 3 travel nodes and
+reaches the same notable, at the cost of <X> life.
+
+Why it may be better: the 2 saved points buy <notable> or a jewel socket; the
+lost life is above the maps-red margin (5,396 measured vs 4,500 floor).
+What would prove it: reallocate the 2 points, run maps-red and pinnacle, and
+compare DPS, EHP and max hit. If EHP stays above the floor and DPS rises, it is
+a proven improvement. If not, it is a rejected candidate.
+Status: candidate — E1 reasoning, E2 pending.
+```
 
 The reviewer should report this even if they cannot run the measurement. A
 candidate with a mechanism and a test is useful; a silent observation is not.
@@ -1042,5 +1114,65 @@ Boneshatter Juggernaut clears all seven steps without flasks.
 | **Verdict** | Works / works with caveats / does not work / not enough evidence |
 | **Candidate** | A reasoned improvement that has not been measured yet; it must name its test |
 | **Predicted** | A failure or gain reasoned from mechanics, not yet measured; it must name the mechanism |
+| **Document review** | The reviewer's read-only pass over the evidence pack, delivered before any question |
 | **EHP** | Effective life pool; not the same as maximum life |
 | **Max hit** | The largest physical hit the build can survive |
+
+## Appendix E — plain-text report format
+
+The deliverable is one UTF-8 `.txt` file with LF line endings. It contains the
+whole review and either the embedded patch or the no-change/no-ship proof. There
+are no separate report, patch or Markdown files.
+
+Rules:
+
+- Section headings are plain text, for example `=== 6.2 VERDICT ===`. Keep the
+  §6 order.
+- Tables are pipe-delimited rows with a header row. Do not add a `|---|`
+  separator; wrap long cells or use one record block per item.
+- Commands, command output and diffs are indented two spaces.
+- Findings use label lines (`Status:`, `Evidence:`, `Verification:`) as shown in
+  §6.4. Do not use bold, backticks or heading markers inside the report.
+- Evidence is a bare path or URL, optionally followed by a line, timestamp or
+  character level. Do not use `[text](url)`.
+- The patch is embedded between `----- BEGIN PATCH -----` and
+  `----- END PATCH -----`.
+- No HTML, Markdown, PDF, slide deck, chat summary, ANSI escapes, embedded
+  images or screenshot-only sections. A number that exists only in an image does
+  not exist.
+
+Minimal skeleton:
+
+```text
+=== BUILD REVIEW: <build-id> ===
+Reviewer: <name>
+Date: <YYYY-MM-DD>
+Commit: <sha>
+Initial document review: <path> / <date> / <commit>
+Output format: plain text (.txt)
+
+=== 6.1 ANSWER SHEET ===
+<field: value rows>
+
+=== 6.2 VERDICT ===
+Overall verdict: <works | works with caveats | does not work | not enough evidence>
+First thing that breaks: <step, act, map tier or boss, and why>
+...
+
+=== 6.3 BASELINE ===
+<pipe-delimited table with measured, floor and margin>
+
+=== 6.4 FINDINGS ===
+F-01 — <title>
+Status: ...
+...
+
+=== 6.5 BETTER VERSION ===
+----- BEGIN PATCH -----
+<unified diff>
+----- END PATCH -----
+
+<before/after table, cost delta, rejected alternatives>
+
+If there is no change: <no-change/no-ship proof and rejected alternatives>
+```
