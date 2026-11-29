@@ -168,6 +168,60 @@ and republish that build's paste: the tree changes the PoB code.
   profile may also key a plan by step id; the step-id key wins when two steps
   share a band and need different advice.
 
+## Route: which direction first
+
+A step rarely adds one connected path. Measured on the committed checkpoints,
+every one of the 137 step-to-step transitions grows two to twelve separate limbs
+off the tree the reader already has, and the median step grows six. Telling the
+reader *which way first* is therefore part of the step, not a flourish.
+
+The page says it twice, from the same data:
+
+- **numbers on the tree** — one badge on the first node of each direction, on the
+  entry (the node that touches what you already have), never on the payoff;
+- **a list under the tree** — rank, notable, direction, points to reach it, and
+  the size of the limb. Hover isolates a limb on the map; click pins it. The rows
+  are one joined list with no gap, so the pointer never crosses a band where
+  nothing is selected.
+
+It is hidden when there is no choice to make: the step that opens the character
+(no `previous`), a step whose tree did not change, and a step with fewer than two
+directions that reach a notable. Loose points that reach nothing are not a
+direction; they are named in one muted line instead of being given a rank.
+
+### Where the order comes from
+
+`src/core/builds/tree-route.ts` derives it at compile time, called from
+`scripts/builds/compile-builds.mjs`, and the result is committed inside the build
+JSON as `tree.route`, keyed by gate id — the page draws a *gate's* tree, so the
+route has to describe the same points, repair included.
+
+The rule, in order:
+
+1. a limb that reaches a **keystone** comes first — it changes the character,
+   not a number;
+2. then the seed's `tree.targets`, in the order the seed lists them (the same
+   patterns the planner weights with `notableTargetPriorities`);
+3. then the fewest points to the notable;
+4. then the smallest limb;
+5. limbs that reach nothing last, unranked.
+
+The order is derived rather than authored because every build gets it today
+without 140 hand-written routes. The cost is that it is a reading of the
+planner's intent, not a statement of it: where a seed genuinely wants a different
+order, the honest fix is to change the seed's `targets` (which also moves the
+planner) or to add an authored override then — not to hand-edit generated JSON.
+
+A geometry whose `version` does not match the pipeline's `treeVersion` drops the
+route instead of describing a tree the page is not drawing.
+
+### What keeps it honest
+
+`src/core/builds/tree-route.test.ts` pins the rule on a synthetic tree and then
+checks the committed data: every point a step adds belongs to exactly one limb,
+ranks are 1..n with no holes and only on limbs that reach a notable, `points`
+equals the node count, and `cost <= points`.
+
 ## Rules the compiler enforces
 
 `src/core/builds/steps.ts`, `resolveSteps`:

@@ -21,6 +21,7 @@ import {
   leagueWindowOpen,
 } from '../../src/core/builds/staleness.ts';
 import { bandFor, resolveSteps } from '../../src/core/builds/steps.ts';
+import { withRoute } from './route.mjs';
 import { holdPipelineLock } from './lock.mjs';
 
 holdPipelineLock('builds:build');
@@ -67,6 +68,20 @@ const league = parse(
 const viscera = parse(
   readFileSync(resolve(seedsDir, 'config/viscera.yaml'), 'utf8'),
 );
+/**
+ * The passive tree geometry, for the step routes. Committed data, so this never
+ * reaches the network; absent or stale geometry simply means no route rather
+ * than a route that describes a different tree.
+ */
+const treeGeometry = (() => {
+  try {
+    return JSON.parse(
+      readFileSync(resolve(root, 'src/generated/tree-geometry.json'), 'utf8'),
+    );
+  } catch {
+    return null;
+  }
+})();
 const stepPlanConfig = parse(
   readFileSync(resolve(seedsDir, 'config/step-plans.yaml'), 'utf8'),
 );
@@ -695,7 +710,9 @@ for (const file of files) {
         status: previous.status ?? 'draft',
         gates: previous.gates,
         ...(previous.patch ? { patch: previous.patch } : {}),
-        ...(previous.tree ? { tree: previous.tree } : {}),
+        ...(previous.tree
+          ? { tree: withRoute({ tree: previous.tree, gates: previous.gates, seed, geometry: treeGeometry, treeVersion: previous.pipeline?.treeVersion }) }
+          : {}),
         ...(previous.pob ? { pob: previous.pob } : {}),
         ...(previous.pipeline ? { pipeline: previous.pipeline } : {}),
       };

@@ -78,7 +78,10 @@ export default function StepPicker({
                 </span>
               </button>
               {open && (
-                <div className="mt-1 space-y-0.5 border-l border-ink-700 pl-2">
+                // No gap between the rows: a gap is a band where nothing is
+                // hovered, and the pointer crosses it on the way from one step
+                // to the next.
+                <div className="mt-1 space-y-0 border-l border-ink-700 pl-2">
                   {root.steps.map((entry) => (
                     <StepRow
                       key={entry.id}

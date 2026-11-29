@@ -184,6 +184,7 @@ Related workflows:
 | Gate thresholds, checkpoints, leveling budgets | `scripts/builds/gates.yaml`, `src/builds/config/checkpoints.yaml` |
 | Where a leveling gem comes from (quest, vendor, Siosa, Divine Font) | `src/builds/config/gem-sources.yaml` |
 | Guide steps: roots, sub-steps, triggers | `src/core/builds/steps.ts`, `docs/STEPS.md` |
+| Which direction a step spends points in | `src/core/builds/tree-route.ts` |
 | Review a build: document review, owner questions, audit, proof, better version | `docs/BUILD-REVIEW.md` |
 | Pantheon and bandit data | `src/builds/config/pantheon.yaml` |
 | Build header art and one-click PoB assets | `public/builds/` |

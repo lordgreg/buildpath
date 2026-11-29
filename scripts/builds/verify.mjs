@@ -23,6 +23,7 @@ import {
 } from '../../src/core/builds/repair.ts';
 import { resolveGuide } from './guide.mjs';
 import { holdPipelineLock } from './lock.mjs';
+import { withRoute } from './route.mjs';
 import { mergePobXml } from './pob/merge.mjs';
 import {
   checkAttributeRequirements,
@@ -422,6 +423,18 @@ async function verifySeed(seed, attributeExceptions = []) {
   };
 }
 
+/**
+ * The committed tree geometry, for the step routes. Absent or stale geometry
+ * drops the route rather than describing a tree the page is not drawing.
+ */
+const treeGeometry = (() => {
+  try {
+    return JSON.parse(readFileSync(resolve(root, 'src/generated/tree-geometry.json'), 'utf8'));
+  } catch {
+    return null;
+  }
+})();
+
 const calibrationPath = resolve(outDir, 'calibration.json');
 const calibration = existsSync(calibrationPath)
   ? JSON.parse(readFileSync(calibrationPath, 'utf8'))
@@ -509,7 +522,13 @@ for (const file of files) {
   // nightly re-run that proves the same numbers produces no diff and no PR.
   const unchanged = JSON.stringify(build.gates) === JSON.stringify(report);
   build.gates = report;
-  build.tree = tree;
+  build.tree = withRoute({
+    tree,
+    gates: report,
+    seed,
+    geometry: treeGeometry,
+    treeVersion: checkpoints.treeVersion,
+  });
   build.patch = patchFacts.patch;
   build.status = status;
   const { guide, errors: guideErrors } = resolveGuide(build, seed.guide, {

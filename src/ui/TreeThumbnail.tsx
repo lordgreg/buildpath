@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react';
 import type { TreeView } from '../core/builds/types.ts';
+import type { StepRoute } from '../core/builds/tree-route.ts';
 import { boundsOf, fitView, focalPoint, focusPoint, panView, zoomView } from './treeView.ts';
 import type { View } from './treeView.ts';
+import TreeRouteList, { limbColour } from './build/TreeRouteList.tsx';
 
 interface GeometryNode {
   id: number;
@@ -71,9 +73,11 @@ function useElementSize(element: SVGSVGElement | null) {
  * The allocated tree drawn over the full constellation, the way the game does.
  *
  * It opens on the whole tree so the constellation is recognisable, then zooms
- * to whatever you ask for. Node radius is a fixed number of CSS pixels, so
- * nodes stay readable at every zoom instead of turning into blobs when the
- * view fits six nodes.
+ * to whatever you ask for — except on a step that grows points in more than one
+ * direction, which opens framed on the points it adds, because that is what the
+ * numbering is about. Node radius is a fixed number of CSS pixels, so nodes stay
+ * readable at every zoom instead of turning into blobs when the view fits six
+ * nodes.
  *
  * Hovering a node shows its name and stats; clicking pins the tooltip for
  * touch. Hit targets are delegated to the SVG so 2,500 nodes do not each need
@@ -85,20 +89,27 @@ function useElementSize(element: SVGSVGElement | null) {
 export default function TreeThumbnail({
   tree,
   label,
+  route,
 }: {
   tree: TreeView;
   label: string;
+  /** Which direction this step's points go in, and in what order (docs/STEPS.md). */
+  route?: StepRoute;
 }) {
   const [geometry, setGeometry] = useState<Geometry | null>(null);
   const [view, setView] = useState<View | null>(null);
   const [tooltip, setTooltip] = useState<Tooltip | null>(null);
   const [pulseNode, setPulseNode] = useState<number | null>(null);
   const [svg, setSvg] = useState<SVGSVGElement | null>(null);
+  const [hoveredLimb, setHoveredLimb] = useState<number | null>(null);
+  const [pinnedLimb, setPinnedLimb] = useState<number | null>(null);
   const size = useElementSize(svg);
   const drag = useRef<{ x: number; y: number } | null>(null);
   const down = useRef<{ x: number; y: number } | null>(null);
   /** A clicked node keeps its tooltip until the page moves or it is dismissed. */
   const pinned = useRef(false);
+  /** The step's directions are framed once, never again over a manual zoom. */
+  const framed = useRef(false);
 
   const hideTooltip = useCallback(() => {
     pinned.current = false;
@@ -146,6 +157,7 @@ export default function TreeThumbnail({
   }, []);
 
   const full = useMemo(() => (geometry ? boundsOf(geometry.nodes) : null), [geometry]);
+
   const taken = useMemo(() => new Set(tree.nodes.map((node) => node.id)), [tree]);
   const takenNotable = useMemo(
     () => new Set(tree.nodes.filter((node) => node.notable).map((node) => node.id)),
@@ -165,6 +177,24 @@ export default function TreeThumbnail({
     for (const node of geometry?.nodes ?? []) map.set(node.id, { x: node.x, y: node.y });
     return map;
   }, [geometry]);
+
+  const namedLimbs = route?.limbs.filter((limb) => limb.payoff !== null) ?? [];
+
+  /**
+   * A step with more than one direction opens framed on the points it adds: the
+   * whole constellation is the default view, but numbers scattered across it
+   * answer nothing. The `all` button still shows the whole tree.
+   */
+  useEffect(() => {
+    if (framed.current || !full || !route || namedLimbs.length < 2) return;
+    const added = route.limbs
+      .flatMap((limb) => limb.nodes)
+      .map((id) => points.get(id))
+      .filter((point): point is { x: number; y: number } => Boolean(point));
+    if (added.length === 0) return;
+    framed.current = true;
+    setView(fitView(added, full));
+  }, [full, namedLimbs.length, points, route]);
 
   const focusJewel = useCallback(
     (nodeId: number) => {
@@ -341,6 +371,169 @@ export default function TreeThumbnail({
     />
   ) : null;
 
+  // A new step is a new set of directions; a limb index from the last one means
+  // nothing here.
+  useEffect(() => {
+    setHoveredLimb(null);
+    setPinnedLimb(null);
+  }, [route]);
+
+  /**
+   * Numbers on the first node of each direction, and — while one direction is
+   * hovered or pinned — that limb drawn over the tree in its own colour.
+   *
+   * Not a scrim: covering the constellation to isolate one limb leaves a few
+   * dots of highlight on a dark page, which reads as "the map broke". The map
+   * stays readable; the chosen direction gets thick coloured edges and a ring on
+   * every node, and the other badges step back.
+   *
+   * Sizes are in tree units derived from the view, so a badge stays the same
+   * number of pixels at every zoom — the nodes themselves shrink to dots when
+   * the whole constellation is in frame.
+   */
+  const routeLayer = useMemo(() => {
+    if (!geometry || !view || !route) return null;
+    const named = route.limbs.filter((limb) => limb.payoff !== null);
+    if (named.length < 2) return null;
+    const focusIndex = hoveredLimb ?? pinnedLimb;
+    const focused = focusIndex === null ? undefined : route.limbs[focusIndex];
+    const focusedSet = focused ? new Set(focused.nodes) : null;
+    // `scale` is the component's own CSS pixels per tree unit, which already
+    // accounts for the axis the view is letterboxed on. Deriving this from the
+    // element width instead made every badge half size on a portrait view.
+    const unitsPerPx = scale > 0 ? 1 / scale : 0;
+    if (unitsPerPx <= 0) return null;
+    const badgeRadius = 11 * unitsPerPx;
+    /**
+     * A node is a couple of pixels wide at whole-tree zoom, so the ring has to
+     * be a pixel count too — but only just bigger than the node, or the rings
+     * dwarf the badge that carries the number.
+     */
+    const ringOf = (id: number) =>
+      Math.max((byId.get(id)?.notable ? notableRadius : radius) * 1.7, 4 * unitsPerPx);
+
+    return (
+      <>
+        {focused && focusedSet && (
+          <g pointerEvents="none">
+            <g
+              stroke={limbColour(route.limbs.indexOf(focused))}
+              strokeWidth={strokeWidth * 3.2}
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+              opacity={0.95}
+            >
+              {tree.edges
+                .filter(([from, to]) => focusedSet.has(from) && focusedSet.has(to))
+                .map(([from, to]) => {
+                  const a = points.get(from);
+                  const b = points.get(to);
+                  if (!a || !b) return null;
+                  return <line key={`r${from}-${to}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />;
+                })}
+            </g>
+            <g
+              fill="none"
+              stroke={limbColour(route.limbs.indexOf(focused))}
+              strokeWidth={strokeWidth * 1.8}
+              vectorEffect="non-scaling-stroke"
+            >
+              {focused.nodes.map((id) => {
+                const point = points.get(id);
+                if (!point) return null;
+                return (
+                  <circle key={`rr${id}`} cx={point.x} cy={point.y} r={ringOf(id)} />
+                );
+              })}
+            </g>
+            <g>
+              {focused.nodes.map((id) => {
+                const point = points.get(id);
+                const node = byId.get(id);
+                if (!point) return null;
+                return (
+                  <circle
+                    key={`rn${id}`}
+                    cx={point.x}
+                    cy={point.y}
+                    r={Math.max((node?.notable ? notableRadius : radius) * TAKEN_SCALE, 2.4 * unitsPerPx)}
+                    fill={limbColour(route.limbs.indexOf(focused))}
+                  />
+                );
+              })}
+            </g>
+            {focused.payoff && points.get(focused.payoff.id) && (
+              <circle
+                cx={points.get(focused.payoff.id)!.x}
+                cy={points.get(focused.payoff.id)!.y}
+                r={13 * unitsPerPx}
+                fill="none"
+                stroke={limbColour(route.limbs.indexOf(focused))}
+                strokeWidth={strokeWidth * 2}
+                vectorEffect="non-scaling-stroke"
+                opacity={0.9}
+              />
+            )}
+          </g>
+        )}
+        <g pointerEvents="none">
+          {named.map((limb) => {
+            const at = points.get(limb.entry);
+            if (!at) return null;
+            const to = limb.payoff ? points.get(limb.payoff.id) : undefined;
+            // Sit the badge outside the limb so it never covers the path it labels.
+            const awayX = to && (to.x !== at.x || to.y !== at.y) ? at.x - to.x : 0;
+            const awayY = to && (to.x !== at.x || to.y !== at.y) ? at.y - to.y : -1;
+            const length = Math.hypot(awayX, awayY) || 1;
+            const x = at.x + (awayX / length) * badgeRadius * 1.9;
+            const y = at.y + (awayY / length) * badgeRadius * 1.9;
+            const colour = limbColour(route.limbs.indexOf(limb));
+            const faded = Boolean(focused) && focused !== limb;
+            return (
+              <g key={`badge-${limb.entry}-${limb.rank}`} opacity={faded ? 0.3 : 1}>
+                {/* Solid, like the list's colour dots: an outline badge is a
+                    smudge at the scale a whole-tree view actually draws. */}
+                <circle
+                  cx={x}
+                  cy={y}
+                  r={badgeRadius}
+                  fill={colour}
+                  stroke="#0b0d12"
+                  strokeWidth={strokeWidth * 1.5}
+                  vectorEffect="non-scaling-stroke"
+                />
+                <text
+                  x={x}
+                  y={y + badgeRadius * 0.36}
+                  textAnchor="middle"
+                  fill="#0b0d12"
+                  fontSize={badgeRadius * 1.2}
+                  fontWeight={700}
+                  fontFamily="inherit"
+                >
+                  {limb.rank}
+                </text>
+              </g>
+            );
+          })}
+        </g>
+      </>
+    );
+  }, [
+    byId,
+    geometry,
+    hoveredLimb,
+    notableRadius,
+    pinnedLimb,
+    points,
+    radius,
+    route,
+    scale,
+    strokeWidth,
+    tree,
+    view,
+  ]);
+
   const hitLayer = useMemo(() => {
     if (!geometry) return null;
     return (
@@ -469,6 +662,7 @@ export default function TreeThumbnail({
         {jewelLayer}
         {pulseLayer}
         {hoverLayer}
+        {routeLayer}
         {hitLayer}
       </svg>
 
@@ -580,7 +774,8 @@ export default function TreeThumbnail({
       <figcaption className="mt-2 text-xs text-zinc-500">
         {tree.nodes.length} points and {tree.notables.length} notables at {label}. Hover a
         node to read it; click to pin it, and scrolling or Escape dismisses it. Scroll
-        to zoom; drag pans once you are zoomed in.{' '}
+        to zoom; drag pans once you are zoomed in.
+        {namedLimbs.length >= 2 ? ' This step grows points in more than one direction, so it opens on those points.' : ''}{' '}
         <span className="text-zinc-300">fit</span> frames the points you took,{' '}
         <span className="text-zinc-300">all</span> shows the whole tree.
       </figcaption>
@@ -604,6 +799,17 @@ export default function TreeThumbnail({
             ))}
           </ul>
         </div>
+      )}
+
+      {route && (
+        <TreeRouteList
+          limbs={route.limbs}
+          added={route.limbs.reduce((sum, limb) => sum + limb.points, 0)}
+          hovered={hoveredLimb}
+          pinned={pinnedLimb}
+          onHover={setHoveredLimb}
+          onPin={(index) => setPinnedLimb((current) => (current === index ? null : index))}
+        />
       )}
     </figure>
   );

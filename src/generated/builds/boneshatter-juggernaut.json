@@ -716,6 +716,555 @@
         64816,
         65034
       ]
+    },
+    "route": {
+      "leveling-12-28": {
+        "limbs": [
+          {
+            "rank": 1,
+            "nodes": [
+              20551,
+              61198
+            ],
+            "entry": 20551,
+            "payoff": {
+              "id": 61198,
+              "name": "Heart of the Warrior"
+            },
+            "points": 2,
+            "cost": 2,
+            "direction": "south"
+          },
+          {
+            "rank": 2,
+            "nodes": [
+              15438,
+              28728,
+              35436
+            ],
+            "entry": 15438,
+            "payoff": {
+              "id": 35436,
+              "name": "Kinetic Impacts"
+            },
+            "points": 3,
+            "cost": 3,
+            "direction": "south-east"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              2454,
+              38777
+            ],
+            "entry": 38777,
+            "payoff": null,
+            "points": 2,
+            "cost": 2,
+            "direction": "west"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              30251,
+              42800
+            ],
+            "entry": 42800,
+            "payoff": null,
+            "points": 2,
+            "cost": 2,
+            "direction": "south-east"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              31080,
+              43374,
+              49178,
+              64816
+            ],
+            "entry": 31080,
+            "payoff": null,
+            "points": 4,
+            "cost": 4,
+            "direction": "east"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              6446,
+              10221,
+              50422,
+              50570,
+              50862
+            ],
+            "entry": 6446,
+            "payoff": null,
+            "points": 5,
+            "cost": 5,
+            "direction": "west"
+          }
+        ]
+      },
+      "leveling-28-38": {
+        "limbs": [
+          {
+            "rank": 1,
+            "nodes": [
+              7440,
+              16756
+            ],
+            "entry": 16756,
+            "payoff": {
+              "id": 7440,
+              "name": "Harvester of Foes"
+            },
+            "points": 2,
+            "cost": 2,
+            "direction": "west"
+          },
+          {
+            "rank": 2,
+            "nodes": [
+              14606
+            ],
+            "entry": 14606,
+            "payoff": {
+              "id": 14606,
+              "name": "Butchery"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 3,
+            "nodes": [
+              27140,
+              27301
+            ],
+            "entry": 27140,
+            "payoff": {
+              "id": 27301,
+              "name": "Martial Experience"
+            },
+            "points": 2,
+            "cost": 2,
+            "direction": "north"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              3167
+            ],
+            "entry": 3167,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              28475
+            ],
+            "entry": 28475,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              15405,
+              33740
+            ],
+            "entry": 15405,
+            "payoff": null,
+            "points": 2,
+            "cost": 2,
+            "direction": "east"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              29353,
+              44202,
+              63282
+            ],
+            "entry": 29353,
+            "payoff": null,
+            "points": 3,
+            "cost": 3,
+            "direction": "west"
+          }
+        ]
+      },
+      "leveling-38-68": {
+        "limbs": [
+          {
+            "rank": 1,
+            "nodes": [
+              31961
+            ],
+            "entry": 31961,
+            "payoff": {
+              "id": 31961,
+              "name": "Resolute Technique"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 2,
+            "nodes": [
+              6359,
+              21413
+            ],
+            "entry": 6359,
+            "payoff": {
+              "id": 21413,
+              "name": "Combat Stamina"
+            },
+            "points": 2,
+            "cost": 2,
+            "direction": "north-west"
+          },
+          {
+            "rank": 3,
+            "nodes": [
+              6712,
+              23027,
+              26196,
+              26270,
+              34171,
+              36949,
+              46897,
+              60472,
+              64210
+            ],
+            "entry": 23027,
+            "payoff": {
+              "id": 36949,
+              "name": "Devotion"
+            },
+            "points": 9,
+            "cost": 3,
+            "direction": "north-east"
+          },
+          {
+            "rank": 4,
+            "nodes": [
+              15073,
+              16775,
+              26740,
+              33479,
+              34207,
+              46910,
+              55485,
+              59306,
+              62021,
+              63976,
+              65034
+            ],
+            "entry": 46910,
+            "payoff": {
+              "id": 55485,
+              "name": "Constitution"
+            },
+            "points": 11,
+            "cost": 3,
+            "direction": "south-east"
+          },
+          {
+            "rank": 5,
+            "nodes": [
+              3644,
+              5233,
+              20018,
+              25682,
+              26725,
+              30380,
+              49571,
+              53118,
+              55676,
+              59928,
+              62429,
+              63723
+            ],
+            "entry": 59928,
+            "payoff": {
+              "id": 53118,
+              "name": "Barbarism"
+            },
+            "points": 12,
+            "cost": 3,
+            "direction": "south-east"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              33631
+            ],
+            "entry": 33631,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          }
+        ]
+      },
+      "maps-white": {
+        "limbs": [
+          {
+            "rank": 1,
+            "nodes": [
+              33287
+            ],
+            "entry": 33287,
+            "payoff": {
+              "id": 33287,
+              "name": "Juggernaut"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 2,
+            "nodes": [
+              5743,
+              58218
+            ],
+            "entry": 5743,
+            "payoff": {
+              "id": 58218,
+              "name": "Purity of Flesh"
+            },
+            "points": 2,
+            "cost": 2,
+            "direction": "south-east"
+          },
+          {
+            "rank": 3,
+            "nodes": [
+              12702
+            ],
+            "entry": 12702,
+            "payoff": {
+              "id": 12702,
+              "name": "Path of the Warrior"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 4,
+            "nodes": [
+              28878
+            ],
+            "entry": 28878,
+            "payoff": {
+              "id": 28878,
+              "name": "Relentless"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 5,
+            "nodes": [
+              35958
+            ],
+            "entry": 35958,
+            "payoff": {
+              "id": 35958,
+              "name": "Faith and Steel"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              6113
+            ],
+            "entry": 6113,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              10490
+            ],
+            "entry": 10490,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              55906
+            ],
+            "entry": 55906,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              57953
+            ],
+            "entry": 57953,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              14930,
+              48287
+            ],
+            "entry": 14930,
+            "payoff": null,
+            "points": 2,
+            "cost": 2,
+            "direction": "south-east"
+          }
+        ]
+      },
+      "maps-red": {
+        "limbs": [
+          {
+            "rank": 1,
+            "nodes": [
+              4940,
+              9976
+            ],
+            "entry": 9976,
+            "payoff": {
+              "id": 4940,
+              "name": "Cleaving"
+            },
+            "points": 2,
+            "cost": 2,
+            "direction": "west"
+          },
+          {
+            "rank": 2,
+            "nodes": [
+              12407,
+              23038
+            ],
+            "entry": 12407,
+            "payoff": {
+              "id": 23038,
+              "name": "Slaughter"
+            },
+            "points": 2,
+            "cost": 2,
+            "direction": "west"
+          },
+          {
+            "rank": 3,
+            "nodes": [
+              6289
+            ],
+            "entry": 6289,
+            "payoff": {
+              "id": 6289,
+              "name": "Bloodless"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 4,
+            "nodes": [
+              4397,
+              7388,
+              17821,
+              21330,
+              31875,
+              36634,
+              39648,
+              47251,
+              60398
+            ],
+            "entry": 47251,
+            "payoff": {
+              "id": 21330,
+              "name": "Quick Recovery"
+            },
+            "points": 9,
+            "cost": 6,
+            "direction": "north-west"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              6230
+            ],
+            "entry": 6230,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          }
+        ]
+      },
+      "endgame-pinnacle": {
+        "limbs": [
+          {
+            "rank": 1,
+            "nodes": [
+              11420,
+              27203,
+              48362
+            ],
+            "entry": 11420,
+            "payoff": {
+              "id": 27203,
+              "name": "Heart and Soul"
+            },
+            "points": 3,
+            "cost": 3,
+            "direction": "east"
+          },
+          {
+            "rank": 2,
+            "nodes": [
+              1031,
+              7938,
+              21958,
+              33755
+            ],
+            "entry": 7938,
+            "payoff": {
+              "id": 21958,
+              "name": "Cruel Preparation"
+            },
+            "points": 4,
+            "cost": 4,
+            "direction": "north"
+          }
+        ]
+      }
     }
   },
   "steps": [

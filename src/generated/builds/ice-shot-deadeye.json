@@ -651,6 +651,672 @@
         65210,
         65224
       ]
+    },
+    "route": {
+      "leveling-12-28": {
+        "limbs": [
+          {
+            "rank": 1,
+            "nodes": [
+              42964,
+              50338,
+              65224
+            ],
+            "entry": 50338,
+            "payoff": {
+              "id": 65224,
+              "name": "Aspect of the Eagle"
+            },
+            "points": 3,
+            "cost": 3,
+            "direction": "south-east"
+          },
+          {
+            "rank": 2,
+            "nodes": [
+              37504,
+              41866,
+              63843
+            ],
+            "entry": 41866,
+            "payoff": {
+              "id": 37504,
+              "name": "Intuition"
+            },
+            "points": 3,
+            "cost": 2,
+            "direction": "north"
+          },
+          {
+            "rank": 3,
+            "nodes": [
+              15842,
+              30894,
+              32117,
+              54142,
+              65210
+            ],
+            "entry": 54142,
+            "payoff": {
+              "id": 65210,
+              "name": "Heart of Oak"
+            },
+            "points": 5,
+            "cost": 3,
+            "direction": "north"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              5408,
+              56589
+            ],
+            "entry": 5408,
+            "payoff": null,
+            "points": 2,
+            "cost": 2,
+            "direction": "west"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              13202,
+              33196
+            ],
+            "entry": 33196,
+            "payoff": null,
+            "points": 2,
+            "cost": 2,
+            "direction": "east"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              6538,
+              39861,
+              49978
+            ],
+            "entry": 6538,
+            "payoff": null,
+            "points": 3,
+            "cost": 3,
+            "direction": "north"
+          }
+        ]
+      },
+      "leveling-28-38": {
+        "limbs": [
+          {
+            "rank": 1,
+            "nodes": [
+              9206,
+              19858
+            ],
+            "entry": 9206,
+            "payoff": {
+              "id": 19858,
+              "name": "Herbalism"
+            },
+            "points": 2,
+            "cost": 2,
+            "direction": "south-east"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              9355
+            ],
+            "entry": 9355,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              11651
+            ],
+            "entry": 11651,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              23471
+            ],
+            "entry": 23471,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              33989
+            ],
+            "entry": 33989,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              38348
+            ],
+            "entry": 38348,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              45491
+            ],
+            "entry": 45491,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              930,
+              29089
+            ],
+            "entry": 930,
+            "payoff": null,
+            "points": 2,
+            "cost": 2,
+            "direction": "north"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              11497,
+              34483
+            ],
+            "entry": 11497,
+            "payoff": null,
+            "points": 2,
+            "cost": 2,
+            "direction": "north-west"
+          }
+        ]
+      },
+      "leveling-38-68": {
+        "limbs": [
+          {
+            "rank": 1,
+            "nodes": [
+              17171
+            ],
+            "entry": 17171,
+            "payoff": {
+              "id": 17171,
+              "name": "Flash Freeze"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 2,
+            "nodes": [
+              36687,
+              46344
+            ],
+            "entry": 46344,
+            "payoff": {
+              "id": 36687,
+              "name": "Avatar of the Hunt"
+            },
+            "points": 2,
+            "cost": 2,
+            "direction": "north-east"
+          },
+          {
+            "rank": 3,
+            "nodes": [
+              6580,
+              17201,
+              19711,
+              24641,
+              25933,
+              30155,
+              48438,
+              48807,
+              56001,
+              60002
+            ],
+            "entry": 6580,
+            "payoff": {
+              "id": 60002,
+              "name": "Fury Bolts"
+            },
+            "points": 10,
+            "cost": 4,
+            "direction": "south-west"
+          },
+          {
+            "rank": 4,
+            "nodes": [
+              1201,
+              7085,
+              31508
+            ],
+            "entry": 7085,
+            "payoff": {
+              "id": 7085,
+              "name": "Weapon Artistry"
+            },
+            "points": 3,
+            "cost": 1,
+            "direction": "north-west"
+          },
+          {
+            "rank": 5,
+            "nodes": [
+              4011,
+              5823,
+              9877,
+              13885,
+              28012,
+              30205,
+              40362,
+              47362
+            ],
+            "entry": 4011,
+            "payoff": {
+              "id": 5823,
+              "name": "Coordination"
+            },
+            "points": 8,
+            "cost": 2,
+            "direction": "north"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              60735
+            ],
+            "entry": 60735,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              3469,
+              16851,
+              34678
+            ],
+            "entry": 3469,
+            "payoff": null,
+            "points": 3,
+            "cost": 3,
+            "direction": "north-east"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              5237,
+              51404,
+              61327
+            ],
+            "entry": 5237,
+            "payoff": null,
+            "points": 3,
+            "cost": 3,
+            "direction": "south-east"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              238,
+              10829,
+              16167,
+              18402,
+              32091
+            ],
+            "entry": 238,
+            "payoff": null,
+            "points": 5,
+            "cost": 5,
+            "direction": "north-west"
+          }
+        ]
+      },
+      "maps-white": {
+        "limbs": [
+          {
+            "rank": 1,
+            "nodes": [
+              57199
+            ],
+            "entry": 57199,
+            "payoff": {
+              "id": 57199,
+              "name": "Fangs of Frost"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 2,
+            "nodes": [
+              19069
+            ],
+            "entry": 19069,
+            "payoff": {
+              "id": 19069,
+              "name": "Thick Skin"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 3,
+            "nodes": [
+              25058
+            ],
+            "entry": 25058,
+            "payoff": {
+              "id": 25058,
+              "name": "Blood Siphon"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 4,
+            "nodes": [
+              25456
+            ],
+            "entry": 25456,
+            "payoff": {
+              "id": 25456,
+              "name": "Dervish"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 5,
+            "nodes": [
+              33903
+            ],
+            "entry": 33903,
+            "payoff": {
+              "id": 33903,
+              "name": "Will of Blades"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 6,
+            "nodes": [
+              19144
+            ],
+            "entry": 19144,
+            "payoff": {
+              "id": 19144,
+              "name": "Sentinel"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              8930
+            ],
+            "entry": 8930,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              12068
+            ],
+            "entry": 12068,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              7112,
+              58244
+            ],
+            "entry": 7112,
+            "payoff": null,
+            "points": 2,
+            "cost": 2,
+            "direction": "north"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              17814,
+              60204
+            ],
+            "entry": 17814,
+            "payoff": null,
+            "points": 2,
+            "cost": 2,
+            "direction": "west"
+          }
+        ]
+      },
+      "maps-red": {
+        "limbs": [
+          {
+            "rank": 1,
+            "nodes": [
+              47743
+            ],
+            "entry": 47743,
+            "payoff": {
+              "id": 47743,
+              "name": "Farsight"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 2,
+            "nodes": [
+              19506
+            ],
+            "entry": 19506,
+            "payoff": {
+              "id": 19506,
+              "name": "Path of the Hunter"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 3,
+            "nodes": [
+              27788
+            ],
+            "entry": 27788,
+            "payoff": {
+              "id": 27788,
+              "name": "Blood Drinker"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 4,
+            "nodes": [
+              41989
+            ],
+            "entry": 41989,
+            "payoff": {
+              "id": 41989,
+              "name": "Resourcefulness"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 5,
+            "nodes": [
+              42041
+            ],
+            "entry": 42041,
+            "payoff": {
+              "id": 42041,
+              "name": "Profane Chemistry"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              3656
+            ],
+            "entry": 3656,
+            "payoff": null,
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": null,
+            "nodes": [
+              11859,
+              54127
+            ],
+            "entry": 11859,
+            "payoff": null,
+            "points": 2,
+            "cost": 2,
+            "direction": "south"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              29933,
+              34031
+            ],
+            "entry": 34031,
+            "payoff": null,
+            "points": 2,
+            "cost": 2,
+            "direction": "south-west"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              53213,
+              61834
+            ],
+            "entry": 53213,
+            "payoff": null,
+            "points": 2,
+            "cost": 2,
+            "direction": "east"
+          },
+          {
+            "rank": null,
+            "nodes": [
+              23122,
+              31683,
+              43162
+            ],
+            "entry": 23122,
+            "payoff": null,
+            "points": 3,
+            "cost": 3,
+            "direction": "north"
+          }
+        ]
+      },
+      "endgame-pinnacle": {
+        "limbs": [
+          {
+            "rank": 1,
+            "nodes": [
+              4502,
+              20852,
+              33783,
+              36585,
+              42649
+            ],
+            "entry": 33783,
+            "payoff": {
+              "id": 42649,
+              "name": "Snowforged"
+            },
+            "points": 5,
+            "cost": 5,
+            "direction": "north-west"
+          },
+          {
+            "rank": 2,
+            "nodes": [
+              1325
+            ],
+            "entry": 1325,
+            "payoff": {
+              "id": 1325,
+              "name": "Golem's Blood"
+            },
+            "points": 1,
+            "cost": 1,
+            "direction": null
+          },
+          {
+            "rank": 3,
+            "nodes": [
+              20546,
+              35894
+            ],
+            "entry": 20546,
+            "payoff": {
+              "id": 35894,
+              "name": "Trickery"
+            },
+            "points": 2,
+            "cost": 2,
+            "direction": "west"
+          }
+        ]
+      }
     }
   },
   "steps": [

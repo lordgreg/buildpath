@@ -3,6 +3,7 @@ import type { BuildGuide } from './guide.ts';
 import type { BuildMedal, BuildRatings } from './ratings.ts';
 import type { Staleness } from './staleness.ts';
 import type { BuildStepRoot } from './steps.ts';
+import type { StepRoute } from './tree-route.ts';
 import type { FamilyId } from '../../meta/types.ts';
 
 /** What a build seed compiles to on the site. */
@@ -381,6 +382,12 @@ export interface BuildTree {
   checkpoints: Record<string, number[]>;
   /** Initial tree before bounded repair, when repair touched a checkpoint. */
   seed?: Record<string, number[]>;
+  /**
+   * Which direction each step spends its points in, keyed by gate id
+   * (`docs/STEPS.md`). Derived at compile time from the gate trees, so the page
+   * can say "go this way first" without the tree's stats or full geometry.
+   */
+  route?: Record<string, StepRoute>;
 }
 
 export interface Build extends BuildIndexEntry {

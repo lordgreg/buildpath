@@ -531,7 +531,11 @@ export default function BuildPage() {
                     Passive Tree at level {gate.level}
                   </h3>
                   <div className="mt-3">
-                    <TreeThumbnail tree={gate.tree} label={step} />
+                    <TreeThumbnail
+                      tree={gate.tree}
+                      label={step}
+                      route={build.tree?.route?.[gateKey]}
+                    />
                   </div>
                 </section>
               )}
