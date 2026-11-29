@@ -291,7 +291,8 @@ export interface GemGroup {
 
 /**
  * What bounded repair changed at one checkpoint (PLAN-BUILDS.md §7.5, R12).
- * `seedTree` is the tree before repair, so the page can show both.
+ * `seedTree` is the tree before repair. It stays in the data as provenance;
+ * the page draws only the tree the gate measured (R12 was narrowed).
  */
 export interface GateRepair {
   added: number[];

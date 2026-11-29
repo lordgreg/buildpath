@@ -522,31 +522,6 @@ export default function BuildPage() {
                 />
               )}
 
-              {gate?.repair && gate.repair.nodeDelta > 0 && (
-                <section aria-labelledby="repair">
-                  <h3
-                    id="repair"
-                    className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-                  >
-                    Seed vs repaired
-                  </h3>
-                  <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
-                    Bounded repair changed {gate.repair.nodeDelta} node
-                    {gate.repair.nodeDelta === 1 ? '' : 's'} at this step in{' '}
-                    {gate.repair.evals} Path of Building evaluation
-                    {gate.repair.evals === 1 ? '' : 's'} ({gate.repair.status}). The
-                    seed tree is shown next to the tree the gate measured, so nothing is
-                    passed off as the original.
-                  </p>
-                  <div className="mt-3 grid gap-3 md:grid-cols-2">
-                    {gate.repair.seedTree && (
-                      <TreeThumbnail tree={gate.repair.seedTree} label={`${step} seed`} />
-                    )}
-                    {gate.tree && <TreeThumbnail tree={gate.tree} label={`${step} repaired`} />}
-                  </div>
-                </section>
-              )}
-
               {gate?.tree && (
                 <section aria-labelledby="tree">
                   <h3

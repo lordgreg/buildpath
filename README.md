@@ -53,7 +53,7 @@ builds API.
 - Per-phase, build-specific filters at every strictness, generated from the
   same build JSON
 - Bounded repair: a failing step may swap one tree node, with a published
-  `nodeDelta` and seed-vs-repaired view
+  `nodeDelta` and the seed tree kept in the data
 - Lab timing is explicit: normal ~33, cruel ~55, merciless ~68, eternal ~75
 - One shared header across the filter builder, builds, simulator, audit and
   changelog

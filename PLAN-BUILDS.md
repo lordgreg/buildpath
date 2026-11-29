@@ -140,8 +140,10 @@ Hard rules — a PR that violates one of these is rejected, same as the existing
 - **R11** No request to `pathofexile.com` or `api.pathofexile.com` from this
   project, in any form, at build time or run time (D31).
 - **R12** A repaired build never passes itself off as the seed it started from:
-  the seed and the repaired tree are both shown, and repair beyond its bound
-  rejects the build (§7.5).
+  every move is recorded in `repair.added/removed` and the seed tree stays in
+  the data, and repair beyond its bound rejects the build (§7.5). The page draws
+  the tree the gate measured; the record is read from the data, not from a
+  second tree on the page.
 
 ## 6. Non-goals
 
@@ -425,8 +427,9 @@ and a change of candidate base within the same budget line (never a
 hand-written item — D23). Every move is recorded in `repair.added/removed`.
 Candidate destinations are **unallocated nodes only**. Bound:
 `nodeDelta ≤ 10` and `≤ 8%` of allocated points. Status `within-bound` publishes;
-`exceeded` rejects the build (R12). The page always shows seed vs repaired, so
-a reader can see what the optimiser changed.
+`exceeded` rejects the build (R12). The page draws the tree the gate measured;
+what repair moved stays in `repair.added/removed` and `repair.seedTree` for
+anyone reading the data.
 
 Stop rule: repair halts at the first evaluation where every checkpoint passes,
 or at 200 evaluations per checkpoint, whichever comes first. `repair.evals`
@@ -784,7 +787,7 @@ rounding rule:
 | Character → PoB mapping lossy | S4 spike; round-trip assertion |
 | Model prose drifts from facts | placeholders + `factsHash` (R1) |
 | Gates too strict / too loose | calibration in both directions |
-| Optimiser overfits or drifts | bounded repair, `nodeDelta`, seed-vs-repaired view (R12) |
+| Optimiser overfits or drifts | bounded repair, `nodeDelta` and the seed tree kept in the data (R12) |
 | "Best build" expectation | gate report + reproduction steps on every page |
 | Seeds reflect the maintainer's taste, not the meta | gates decide publication; no page claims popularity (D1); breadth only where a build passes |
 | League launch breaks everything | 72h gate (R4), delist on patch bump, keep-last-good |
