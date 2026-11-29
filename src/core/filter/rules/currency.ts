@@ -1,5 +1,6 @@
 import { ECONOMY_TIERS } from '../../data/economy.ts';
 import type { Preset } from '../presets.ts';
+import { emittableNames } from '../rule-lists.ts';
 import {
   COLORS,
   SLOT_STYLES,
@@ -86,10 +87,11 @@ const FALLBACK_DIVINATION_MID = ['Stacked Deck'];
 type TierMap = Record<string, number>;
 
 function namesAt(map: TierMap, tier: number): string[] {
-  return Object.entries(map)
-    .filter(([, value]) => value === tier)
-    .map(([name]) => name)
-    .sort();
+  return emittableNames(
+    Object.entries(map)
+      .filter(([, value]) => value === tier)
+      .map(([name]) => name),
+  ).sort();
 }
 
 function tiersOrFallback(

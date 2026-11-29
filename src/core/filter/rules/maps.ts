@@ -1,6 +1,7 @@
 import { ECONOMY_TIERS } from '../../data/economy.ts';
 import known from '../../data/known-base-types.json';
 import type { Phase, Preset } from '../presets.ts';
+import { emittableNames } from '../rule-lists.ts';
 import { SLOT_STYLES, type Rule, type Style, type StyleKind } from '../types.ts';
 
 const knownNames = new Set(known.names);
@@ -52,11 +53,12 @@ const MAP_T16_RARE_STYLE: Style = {
 
 /** Fragment names the game accepts as BaseTypes; the rest fall to the class rule. */
 function knownFragmentsAt(tier: number): string[] {
-  return Object.entries(FRAGMENT_TIERS)
-    .filter(([, value]) => value === tier)
-    .map(([name]) => name)
-    .filter((name) => knownNames.has(name))
-    .sort();
+  return emittableNames(
+    Object.entries(FRAGMENT_TIERS)
+      .filter(([, value]) => value === tier)
+      .map(([name]) => name)
+      .filter((name) => knownNames.has(name)),
+  ).sort();
 }
 
 export function mapRules(preset: Preset, phase: Phase): Rule[] {

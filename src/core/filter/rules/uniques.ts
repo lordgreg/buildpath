@@ -1,4 +1,5 @@
 import { ECONOMY_TIERS } from '../../data/economy.ts';
+import { emittableNames } from '../rule-lists.ts';
 import type { Preset } from '../presets.ts';
 import { SLOT_STYLES, type Rule } from '../types.ts';
 
@@ -7,17 +8,19 @@ type TierMap = Record<string, number>;
 const UNIQUE_BASES = ECONOMY_TIERS.uniqueBase as TierMap;
 
 function basesAtTier(tier: number): string[] {
-  return Object.entries(UNIQUE_BASES)
-    .filter(([, value]) => value === tier)
-    .map(([baseType]) => baseType)
-    .sort();
+  return emittableNames(
+    Object.entries(UNIQUE_BASES)
+      .filter(([, value]) => value === tier)
+      .map(([baseType]) => baseType),
+  ).sort();
 }
 
 function basesAboveTier(tier: number): string[] {
-  return Object.entries(UNIQUE_BASES)
-    .filter(([, value]) => value > tier)
-    .map(([baseType]) => baseType)
-    .sort();
+  return emittableNames(
+    Object.entries(UNIQUE_BASES)
+      .filter(([, value]) => value > tier)
+      .map(([baseType]) => baseType),
+  ).sort();
 }
 
 const TOP_BASES = basesAtTier(1);
