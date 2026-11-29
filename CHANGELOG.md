@@ -2,6 +2,15 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.86.0 — 2026-11-29
+
+Two more META ladder guides.
+
+- **Ranged Animate Weapons Necromancer.** Absolution leveling, Bone Offering, spectres and the transfigured bow swap; The Covenant and Darkness Enthroned are the trade shell, with Ashes of the Stars at pinnacle.
+- **Cyclone of Tumult Slayer.** Staff crit Cyclone with Unwavering Stance, Versatile Combatant and The Stampede; Mageblood and Headhunter stay optional min-max items.
+- **META tooling grows.** Trade budget overrides, pinnacle-only uniques, modeled spectres and explicit transfigured-gem variants are now shared by all three META seeds.
+- 833 tests.
+
 ## 0.85.0 — 2026-11-29
 
 META Storm Burst of Repulsion totems.

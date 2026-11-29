@@ -17,6 +17,19 @@ export const REPO_URL = 'https://github.com/lordgreg/buildpath';
 
 export const RELEASES: Release[] = [
   {
+    version: '0.86.0',
+    date: '2026-11-29',
+    title: 'Two more META ladder guides',
+    notes: [
+      '**Ranged Animate Weapons Necromancer.** Absolution leveling, Bone Offering, spectres and the transfigured bow swap; The Covenant and Darkness Enthroned are the trade shell, with Ashes of the Stars at pinnacle.',
+      '**Cyclone of Tumult Slayer.** Staff crit Cyclone with Unwavering Stance, Versatile Combatant and The Stampede; Mageblood and Headhunter stay optional min-max items.',
+      '**META tooling grows.** Trade budget overrides, pinnacle-only uniques, modeled spectres and explicit transfigured-gem variants are now shared by all three META seeds.',
+      '833 tests.',
+    ],
+    commits: [],
+    compare: 'v0.85.0...v0.86.0',
+  },
+  {
     version: '0.85.0',
     date: '2026-11-29',
     title: 'META Storm Burst of Repulsion totems',
