@@ -2,6 +2,14 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.87.1 — 2026-11-29
+
+Every rare jewel base shows.
+
+- **Off-attribute rare jewels no longer disappear.** A rare Viridian Jewel was hidden in a caster build because the jewel slot only targeted Cobalt Jewels. Every rare jewel base now shows at every strictness, since the universal mods are not tied to one base colour.
+- **Label size follows item level.** Rare jewels at ilvl 86+ keep the larger label, 75-85 use the normal size, and lower item levels use the quiet size. Magic and normal jewels keep their existing floors and the build's attribute base.
+- 832 tests.
+
 ## 0.87.0 — 2026-11-29
 
 Storm Burst of Repulsion follows the source progression.
