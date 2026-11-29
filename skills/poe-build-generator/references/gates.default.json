@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "status": "PROPOSED",
+  "note": "Calibrated from the repository's verified builds. Standard and Dad floors come from the builds' own gates.json thresholds; elemental and chaos resistance floors are the measured p10. CI, minion and mana-stacker pools remain PROPOSED: the corpus is life-based. Review, then freeze per step with `gates.py --freeze`.",
+  "steps": {
+    "1": 33,
+    "2": 68,
+    "3": 80,
+    "4": 90,
+    "5": 95
+  },
+  "profiles": {
+    "standard": {},
+    "dad": {
+      "note": "PROPOSED: Dad overrides apply to life-based pool profiles (LIFE_STANDARD, LOW_LIFE); a pool gate's own profile thresholds win for CI, minion and mana pools.",
+      "life-pool": {
+        "by_step": {
+          "1": 600,
+          "2": 1800,
+          "3": 2400,
+          "4": 3500,
+          "5": 3500
+        }
+      },
+      "max-hit": {
+        "by_step": {
+          "2": 1800,
+          "3": 3500,
+          "4": 4500,
+          "5": 4500
+        }
+      },
+      "dps": {
+        "by_step": {
+          "1": 75,
+          "2": 3500,
+          "3": 4500,
+          "4": 6000,
+          "5": 8000
+        }
+      },
+      "ehp": {
+        "by_step": {
+          "3": 8000,
+          "4": 9000,
+          "5": 12000
+        }
+      },
+      "chaos-resist": {
+        "by_step": {
+          "5": 0
+        }
+      }
+    }
+  },
+  "gates": {
+    "resists": {
+      "category": "resists",
+      "kind": "hard",
+      "direction": "at-least",
+      "metric": "fireResist",
+      "by_step": {
+        "1": -60,
+        "2": 75,
+        "3": 75,
+        "4": 75,
+        "5": 75
+      },
+      "rationale": "PROPOSED: the campaign resistance penalty lifts at Act 5 and Act 10; 75 is the cap before overcap.",
+      "calibration": {
+        "source": "measured p10",
+        "builds": 23
+      }
+    },
+    "chaos-resist": {
+      "category": "resists",
+      "kind": "soft",
+      "direction": "at-least",
+      "metric": "chaosResist",
+      "by_step": {
+        "1": -60,
+        "2": -5,
+        "3": -5,
+        "4": 0,
+        "5": 75
+      },
+      "rationale": "PROPOSED: chaos resistance is a late mapping/pinnacle target, not a leveling requirement.",
+      "calibration": {
+        "source": "measured p10",
+        "builds": 23
+      }
+    },
+    "life-pool": {
+      "category": "pool",
+      "kind": "hard",
+      "direction": "at-least",
+      "metric": "life",
+      "by_step": {
+        "1": 700,
+        "2": 2000,
+        "3": 3000,
+        "4": 4500,
+        "5": 5000
+      },
+      "pool_profiles": {
+        "LIFE_STANDARD": {
+          "metric": "life",
+          "by_step": {
+            "1": 700,
+            "2": 2000,
+            "3": 3000,
+            "4": 4500,
+            "5": 5000
+          }
+        },
+        "CI_ES": {
+          "metric": "energyShield",
+          "by_step": {
+            "1": 300,
+            "2": 1500,
+            "3": 3000,
+            "4": 5000,
+            "5": 7000
+          }
+        },
+        "LOW_LIFE": {
+          "metric": "life",
+          "by_step": {
+            "1": 700,
+            "2": 2000,
+            "3": 3000,
+            "4": 4500,
+            "5": 5000
+          }
+        },
+        "MINION_OR_PROXY": {
+          "metric": "minionLife",
+          "by_step": {
+            "1": 500,
+            "2": 2000,
+            "3": 4000,
+            "4": 6000,
+            "5": 8000
+          }
+        },
+        "MANA_STACKER": {
+          "metric": "manaUnreserved",
+          "by_step": {
+            "1": 300,
+            "2": 1000,
+            "3": 2000,
+            "4": 3000,
+            "5": 4000
+          }
+        }
+      },
+      "rationale": "PROPOSED: a pool floor per step, read from the stat the pool profile actually defends with. A CI build is never measured against life.",
+      "calibration": {
+        "source": "verified builds' gates.json",
+        "builds": 23
+      }
+    },
+    "max-hit": {
+      "category": "max-hit",
+      "kind": "soft",
+      "direction": "at-least",
+      "metric": "physicalMaxHit",
+      "by_step": {
+        "2": 2000,
+        "3": 4000,
+        "4": 6000,
+        "5": 7000
+      },
+      "rationale": "PROPOSED: physical max hit taken, scaled to the content of each step.",
+      "calibration": {
+        "source": "verified builds' gates.json",
+        "builds": 23
+      }
+    },
+    "dps": {
+      "category": "primary-key",
+      "kind": "soft",
+      "direction": "at-least",
+      "metric": "dps",
+      "by_step": {
+        "1": 350,
+        "2": 8000,
+        "3": 20000,
+        "4": 80000,
+        "5": 125000
+      },
+      "rationale": "PROPOSED: a floor for the main skill's measured DPS per step; soft because clear speed and boss damage differ.",
+      "calibration": {
+        "source": "verified builds' gates.json",
+        "builds": 23
+      }
+    },
+    "crit-chance": {
+      "category": "crit-chance",
+      "kind": "soft",
+      "direction": "at-least",
+      "metric": "critChance",
+      "by_step": {
+        "1": 0,
+        "2": 0,
+        "3": 25,
+        "4": 25,
+        "5": 25
+      },
+      "rationale": "PROPOSED: only a crit build should be measured against this gate."
+    },
+    "ehp": {
+      "category": "ehp",
+      "kind": "soft",
+      "direction": "at-least",
+      "metric": "ehp",
+      "rationale": "PROPOSED: calibrated effective hit pool per step.",
+      "by_step": {
+        "3": 8000,
+        "4": 12000,
+        "5": 14000
+      },
+      "calibration": {
+        "source": "verified builds' gates.json",
+        "builds": 23
+      }
+    }
+  },
+  "calibration": {
+    "source": "src/generated/builds (verified builds)",
+    "builds": 23,
+    "percentile": 10,
+    "note": "Standard/Dad floors from the builds' own gates; resist floors from the measured p10. Profile overrides for a pool gate apply only to life-based pool profiles."
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Occultist",
+    "class": "Witch",
+    "text": "Profane Bloom: cursed enemies explode."
+  },
+  {
+    "name": "Juggernaut",
+    "class": "Marauder",
+    "text": "Unbreakable: armour also applies to elemental damage."
+  }
+]

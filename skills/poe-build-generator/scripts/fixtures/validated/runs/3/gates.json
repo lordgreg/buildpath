@@ -1,0 +1,11 @@
+[
+  {
+    "id": "lightning-resist",
+    "category": "resists",
+    "kind": "hard",
+    "metric": "lightningResist",
+    "threshold": 75,
+    "expected": 75,
+    "actual": 75
+  }
+]

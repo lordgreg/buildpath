@@ -7,3 +7,10 @@ coverage
 
 # Pinned Path of Building checkout for the gate oracle (never committed)
 .cache/
+
+# Python bytecode from the build-generator scripts
+__pycache__/
+*.pyc
+
+# Generated calibration reports from the build-generator skill
+skills/poe-build-generator/reports/
