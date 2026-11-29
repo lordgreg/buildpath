@@ -2,6 +2,15 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.89.0 — 2026-11-29
+
+High-contrast Divine and Mirror labels.
+
+- **Mirror of Kalandra is white on deep pink.** The hot-pink border keeps the pink identity without the dark text; the pink star and beam stay.
+- **Divine Orb is near-black on bright gold.** It gets its own style kind, dark text and border, a yellow beam and the Divine voice line, so it reads as the second most important drop.
+- **Tier 1 is readable again.** The shared tier-1 fill drops from mid gold to dark gold, raising contrast from 2.54:1 to 7.22:1 in the Rarity theme; the other themes get a darker mix of their own gold.
+- 842 tests.
+
 ## 0.88.0 — 2026-11-29
 
 Eldritch currency and louder tier 16 maps.
