@@ -1,5 +1,5 @@
 {
-  "version": "314bb9f531ea",
+  "version": "0bbed5a9438f",
   "builds": [
     {
       "id": "absolution-guardian",
@@ -1890,9 +1890,9 @@
       "mainSkill": "Storm Burst of Repulsion",
       "summary": "Storm Burst of Repulsion on Spell Totem, built for the trade ladder: crit, block, Mind over Matter and four totems. The totems channel the bouncing orbs while you reposition, and resummoning them detonates the remaining duration for burst damage. Ashes of the Stars and Anathema are the pinnacle uniques; the Shaper shield is the fourth totem and the block package.",
       "status": "verified",
-      "seedHash": "33ed45807ce7",
+      "seedHash": "3f911d8fb7ab",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T00:45:26.617Z",
+      "verifiedAt": "2026-11-29T01:11:05.237Z",
       "ratings": {
         "tankiness": 8,
         "singleTarget": 9,
@@ -1957,7 +1957,7 @@
           "id": "leveling-38-68",
           "pass": true,
           "level": 68,
-          "dps": 8065,
+          "dps": 13769,
           "band": "until-68"
         },
         {

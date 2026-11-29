@@ -2,6 +2,16 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.85.0 — 2026-11-29
+
+META Storm Burst of Repulsion totems.
+
+- **First META trade guide.** Storm Burst of Repulsion Crit Totems mirrors the Covens ladder: trade budget at red maps and pinnacle, a META chip and no SSF claim.
+- **Pinnacle uniques.** Ashes of the Stars and Anathema are measured only at pinnacle; red maps use rares.
+- **Canonical Shaper shield.** The Titanium Spirit Shield carries the fourth totem, block and spell block.
+- **Transfigured gems measure correctly.** The PoB oracle now takes an explicit variant and skill part, so Storm Burst of Repulsion is measured as the transfigured skill.
+- 827 tests.
+
 ## 0.84.1 — 2026-11-28
 
 Spoken alert labels that actually play.

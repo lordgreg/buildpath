@@ -297,13 +297,14 @@
         20228,
         21262,
         21330,
+        21413,
+        26196,
         26270,
         27134,
         27203,
         27564,
         29199,
         30225,
-        31520,
         31875,
         32455,
         33435,
@@ -325,11 +326,11 @@
         44799,
         44908,
         44955,
-        45317,
         47251,
         47312,
         48362,
         50862,
+        53279,
         54694,
         55866,
         58218,
@@ -340,7 +341,6 @@
         60472,
         61525,
         61950,
-        63635,
         63963,
         63965,
         63976,
@@ -855,7 +855,7 @@
         {
           "id": "leveling-38-68",
           "level": 68,
-          "main": "Holy Flame Totem",
+          "main": "Storm Burst of Repulsion",
           "trigger": {
             "from": 38,
             "link": 5
@@ -865,11 +865,15 @@
             {
               "slot": "Body Armour",
               "gems": [
-                "Holy Flame Totem",
-                "Added Fire Damage",
-                "Infused Channelling",
-                "Controlled Destruction",
-                "Elemental Focus"
+                {
+                  "name": "Storm Burst of Repulsion",
+                  "variant": "StormBurstAltX",
+                  "skillPart": 2
+                },
+                "Spell Totem",
+                "Increased Critical Strikes",
+                "Increased Critical Damage",
+                "Lightning Penetration"
               ]
             },
             {
@@ -930,7 +934,7 @@
               "note": "Chaos resistance until it is capped."
             }
           ],
-          "watch": "Holy Flame Totem is the measured leveling skill. The Storm Burst of Repulsion swap waits for the Divine Font or trade after the campaign.",
+          "watch": "The trade META assumes the transfigured gem is bought by the last leveling checkpoint. SSF players stay on Holy Flame Totem until the Divine Font.",
           "root": "leveling",
           "from": 39,
           "band": "until-68"
@@ -2944,21 +2948,21 @@
         "dps": 8000
       },
       "metrics": {
-        "dps": 8065,
+        "dps": 13769,
         "minionCount": 1,
         "dpsSource": "player",
-        "life": 2924,
-        "energyShield": 948,
-        "ehp": 13830,
-        "maxHit": 6052,
+        "life": 3003,
+        "energyShield": 954,
+        "ehp": 14271,
+        "maxHit": 6230,
         "resists": [
           75,
           75,
           75
         ],
         "chaosResist": 23,
-        "manaUnreserved": 551,
-        "manaCost": 107,
+        "manaUnreserved": 558,
+        "manaCost": 16,
         "nodes": 77,
         "sockets": 2,
         "ascendancy": 7
@@ -3005,6 +3009,10 @@
           [
             5743,
             58218
+          ],
+          [
+            6359,
+            21413
           ],
           [
             6764,
@@ -3103,6 +3111,10 @@
             21330
           ],
           [
+            26196,
+            37999
+          ],
+          [
             27134,
             61950
           ],
@@ -3117,10 +3129,6 @@
           [
             4184,
             30225
-          ],
-          [
-            31520,
-            63635
           ],
           [
             4397,
@@ -3195,10 +3203,6 @@
             44955
           ],
           [
-            45317,
-            55866
-          ],
-          [
             7388,
             47251
           ],
@@ -3221,6 +3225,10 @@
           [
             3167,
             50862
+          ],
+          [
+            19635,
+            53279
           ],
           [
             10575,
@@ -3269,10 +3277,6 @@
           [
             4300,
             64210
-          ],
-          [
-            31520,
-            65159
           ]
         ],
         "nodes": [
@@ -3473,6 +3477,20 @@
             "y": -3592
           },
           {
+            "id": 21413,
+            "name": "Combat Stamina",
+            "notable": true,
+            "x": -4818,
+            "y": -470
+          },
+          {
+            "id": 26196,
+            "name": "Basic Jewel Socket",
+            "notable": false,
+            "x": -6902,
+            "y": -2419
+          },
+          {
             "id": 26270,
             "name": "Intelligence",
             "notable": false,
@@ -3513,13 +3531,6 @@
             "notable": true,
             "x": -1073,
             "y": -5361
-          },
-          {
-            "id": 31520,
-            "name": "Totem Attack and Cast Speed",
-            "notable": false,
-            "x": -7116,
-            "y": -4724
           },
           {
             "id": 31875,
@@ -3669,13 +3680,6 @@
             "y": -5361
           },
           {
-            "id": 45317,
-            "name": "Ash, Frost and Storm",
-            "notable": true,
-            "x": -1476,
-            "y": -1079
-          },
-          {
             "id": 47251,
             "name": "Intelligence",
             "notable": false,
@@ -3702,6 +3706,13 @@
             "notable": false,
             "x": -4436,
             "y": 7
+          },
+          {
+            "id": 53279,
+            "name": "Intelligence",
+            "notable": false,
+            "x": 77,
+            "y": -6627
           },
           {
             "id": 54694,
@@ -3774,13 +3785,6 @@
             "y": -5285
           },
           {
-            "id": 63635,
-            "name": "Primal Manifestation",
-            "notable": true,
-            "x": -7278,
-            "y": -4724
-          },
-          {
             "id": 63963,
             "name": "Cold Damage",
             "notable": false,
@@ -3819,6 +3823,7 @@
         "notables": [
           "Arcanist's Dominion",
           "Quick Recovery",
+          "Combat Stamina",
           "Heart and Soul",
           "Lightning Walker",
           "Storm Weaver",
@@ -3827,10 +3832,8 @@
           "Discipline and Training",
           "Shaman's Dominion",
           "Frost Walker",
-          "Ash, Frost and Storm",
           "Light of Divinity",
           "Purity of Flesh",
-          "Primal Manifestation",
           "Shaper"
         ],
         "start": 61525,
@@ -3838,12 +3841,12 @@
           {
             "base": "Cobalt Jewel",
             "label": "Jewel 1",
-            "node": 33631
+            "node": 26196
           },
           {
             "base": "Cobalt Jewel",
             "label": "Jewel 2",
-            "node": 36634
+            "node": 33631
           }
         ]
       },
@@ -4003,23 +4006,23 @@
           "slot": "Body Armour",
           "gems": [
             {
-              "name": "Holy Flame Totem",
+              "name": "Storm Burst of Repulsion",
               "level": 19
             },
             {
-              "name": "Added Fire Damage",
+              "name": "Spell Totem",
               "level": 19
             },
             {
-              "name": "Infused Channelling",
+              "name": "Increased Critical Strikes",
               "level": 19
             },
             {
-              "name": "Controlled Destruction",
+              "name": "Increased Critical Damage",
               "level": 19
             },
             {
-              "name": "Elemental Focus",
+              "name": "Lightning Penetration",
               "level": 19
             }
           ]
@@ -4113,901 +4116,11 @@
         }
       ],
       "repair": {
-        "added": [
-          31520,
-          45317,
-          63635
-        ],
-        "removed": [
-          21413,
-          26196,
-          53279
-        ],
-        "evals": 73,
-        "nodeDelta": 6,
-        "status": "within-bound",
-        "seedTree": {
-          "edges": [
-            [
-              1031,
-              19635
-            ],
-            [
-              2913,
-              50862
-            ],
-            [
-              3167,
-              6359
-            ],
-            [
-              4184,
-              34661
-            ],
-            [
-              4184,
-              11420
-            ],
-            [
-              4300,
-              65159
-            ],
-            [
-              4397,
-              11420
-            ],
-            [
-              4397,
-              7938
-            ],
-            [
-              5743,
-              64210
-            ],
-            [
-              5743,
-              58218
-            ],
-            [
-              6359,
-              21413
-            ],
-            [
-              6764,
-              40366
-            ],
-            [
-              7388,
-              60398
-            ],
-            [
-              7388,
-              36634
-            ],
-            [
-              1031,
-              7938
-            ],
-            [
-              7938,
-              33779
-            ],
-            [
-              5743,
-              9386
-            ],
-            [
-              10490,
-              47251
-            ],
-            [
-              10575,
-              29199
-            ],
-            [
-              11420,
-              48362
-            ],
-            [
-              12379,
-              14021
-            ],
-            [
-              13009,
-              60398
-            ],
-            [
-              7938,
-              14021
-            ],
-            [
-              9386,
-              14057
-            ],
-            [
-              6764,
-              14057
-            ],
-            [
-              14151,
-              27564
-            ],
-            [
-              15405,
-              33631
-            ],
-            [
-              17569,
-              44562
-            ],
-            [
-              13009,
-              17735
-            ],
-            [
-              17735,
-              58402
-            ],
-            [
-              17821,
-              39648
-            ],
-            [
-              20228,
-              61525
-            ],
-            [
-              21262,
-              54694
-            ],
-            [
-              10575,
-              21262
-            ],
-            [
-              17821,
-              21330
-            ],
-            [
-              26196,
-              37999
-            ],
-            [
-              27134,
-              61950
-            ],
-            [
-              27134,
-              64210
-            ],
-            [
-              17735,
-              27564
-            ],
-            [
-              4184,
-              30225
-            ],
-            [
-              4397,
-              31875
-            ],
-            [
-              31875,
-              60398
-            ],
-            [
-              32455,
-              63963
-            ],
-            [
-              21262,
-              33435
-            ],
-            [
-              10490,
-              33479
-            ],
-            [
-              1031,
-              33755
-            ],
-            [
-              17569,
-              33779
-            ],
-            [
-              34098,
-              60398
-            ],
-            [
-              35556,
-              44908
-            ],
-            [
-              29199,
-              37999
-            ],
-            [
-              35556,
-              39916
-            ],
-            [
-              20228,
-              39916
-            ],
-            [
-              40366,
-              58763
-            ],
-            [
-              41472,
-              44799
-            ],
-            [
-              44799,
-              54694
-            ],
-            [
-              33435,
-              44799
-            ],
-            [
-              2913,
-              44908
-            ],
-            [
-              4184,
-              44955
-            ],
-            [
-              7388,
-              47251
-            ],
-            [
-              47312,
-              55866
-            ],
-            [
-              33479,
-              47312
-            ],
-            [
-              27203,
-              48362
-            ],
-            [
-              15405,
-              50862
-            ],
-            [
-              3167,
-              50862
-            ],
-            [
-              19635,
-              53279
-            ],
-            [
-              10575,
-              58402
-            ],
-            [
-              6764,
-              58402
-            ],
-            [
-              58763,
-              63963
-            ],
-            [
-              1031,
-              60388
-            ],
-            [
-              39648,
-              60398
-            ],
-            [
-              26270,
-              60472
-            ],
-            [
-              61525,
-              63965
-            ],
-            [
-              14151,
-              63965
-            ],
-            [
-              33479,
-              63976
-            ],
-            [
-              26270,
-              64210
-            ],
-            [
-              41970,
-              64210
-            ],
-            [
-              4300,
-              64210
-            ]
-          ],
-          "nodes": [
-            {
-              "id": 1031,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -1072,
-              "y": -6041
-            },
-            {
-              "id": 2913,
-              "name": "Dexterity",
-              "notable": false,
-              "x": -4436,
-              "y": -709
-            },
-            {
-              "id": 3167,
-              "name": "Life Regeneration",
-              "notable": false,
-              "x": -4656,
-              "y": -189
-            },
-            {
-              "id": 4184,
-              "name": "Elemental Damage",
-              "notable": false,
-              "x": -1073,
-              "y": -5026
-            },
-            {
-              "id": 4300,
-              "name": "Totem Damage and Placement Speed",
-              "notable": false,
-              "x": -7116,
-              "y": -5005
-            },
-            {
-              "id": 4397,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -1378,
-              "y": -4501
-            },
-            {
-              "id": 5743,
-              "name": "Life and Energy Shield",
-              "notable": false,
-              "x": -6327,
-              "y": -4783
-            },
-            {
-              "id": 6359,
-              "name": "Armour and Life",
-              "notable": false,
-              "x": -4656,
-              "y": -470
-            },
-            {
-              "id": 6764,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -5255,
-              "y": -4615
-            },
-            {
-              "id": 7388,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -2202,
-              "y": -3694
-            },
-            {
-              "id": 7938,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -1830,
-              "y": -6039
-            },
-            {
-              "id": 9386,
-              "name": "Life and Energy Shield",
-              "notable": false,
-              "x": -6267,
-              "y": -5004
-            },
-            {
-              "id": 10490,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -1117,
-              "y": -1815
-            },
-            {
-              "id": 10575,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -6144,
-              "y": -2950
-            },
-            {
-              "id": 11420,
-              "name": "Arcanist's Dominion",
-              "notable": true,
-              "x": -850,
-              "y": -4501
-            },
-            {
-              "id": 12379,
-              "name": "Lightning Damage and Cast Speed",
-              "notable": false,
-              "x": -2283,
-              "y": -6535
-            },
-            {
-              "id": 13009,
-              "name": "Dexterity",
-              "notable": false,
-              "x": -3446,
-              "y": -3777
-            },
-            {
-              "id": 14021,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -2563,
-              "y": -6462
-            },
-            {
-              "id": 14057,
-              "name": "Life and Energy Shield",
-              "notable": false,
-              "x": -6046,
-              "y": -4945
-            },
-            {
-              "id": 14151,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -3005,
-              "y": -2950
-            },
-            {
-              "id": 15405,
-              "name": "Strength",
-              "notable": false,
-              "x": -3936,
-              "y": 7
-            },
-            {
-              "id": 17569,
-              "name": "Totem Critical Strike Chance",
-              "notable": false,
-              "x": -2147,
-              "y": -5815
-            },
-            {
-              "id": 17735,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -4436,
-              "y": -3443
-            },
-            {
-              "id": 17821,
-              "name": "Mana Regeneration and Life",
-              "notable": false,
-              "x": -2791,
-              "y": -3732
-            },
-            {
-              "id": 19635,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -4,
-              "y": -6040
-            },
-            {
-              "id": 20228,
-              "name": "Mana Regeneration and Life",
-              "notable": false,
-              "x": -3172,
-              "y": -1629
-            },
-            {
-              "id": 21262,
-              "name": "Elemental Damage",
-              "notable": false,
-              "x": -5536,
-              "y": -2586
-            },
-            {
-              "id": 21330,
-              "name": "Quick Recovery",
-              "notable": true,
-              "x": -2548,
-              "y": -3592
-            },
-            {
-              "id": 21413,
-              "name": "Combat Stamina",
-              "notable": true,
-              "x": -4818,
-              "y": -470
-            },
-            {
-              "id": 26196,
-              "name": "Basic Jewel Socket",
-              "notable": false,
-              "x": -6902,
-              "y": -2419
-            },
-            {
-              "id": 26270,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -7672,
-              "y": -3404
-            },
-            {
-              "id": 27134,
-              "name": "Mace Damage",
-              "notable": false,
-              "x": -7096,
-              "y": -5199
-            },
-            {
-              "id": 27203,
-              "name": "Heart and Soul",
-              "notable": true,
-              "x": -4,
-              "y": -4663
-            },
-            {
-              "id": 27564,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -3498,
-              "y": -3443
-            },
-            {
-              "id": 29199,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -6144,
-              "y": -2419
-            },
-            {
-              "id": 30225,
-              "name": "Lightning Walker",
-              "notable": true,
-              "x": -1073,
-              "y": -5361
-            },
-            {
-              "id": 31875,
-              "name": "Strength",
-              "notable": false,
-              "x": -1780,
-              "y": -4359
-            },
-            {
-              "id": 32455,
-              "name": "Storm Weaver",
-              "notable": true,
-              "x": -4274,
-              "y": -4675
-            },
-            {
-              "id": 33435,
-              "name": "Holy Dominion",
-              "notable": true,
-              "x": -5245,
-              "y": -2419
-            },
-            {
-              "id": 33479,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -1117,
-              "y": -1322
-            },
-            {
-              "id": 33631,
-              "name": "Basic Jewel Socket",
-              "notable": false,
-              "x": -3876,
-              "y": -214
-            },
-            {
-              "id": 33755,
-              "name": "Life",
-              "notable": false,
-              "x": -1352,
-              "y": -6605
-            },
-            {
-              "id": 33779,
-              "name": "Totem Critical Strike Chance",
-              "notable": false,
-              "x": -1985,
-              "y": -5815
-            },
-            {
-              "id": 34098,
-              "name": "Mind Over Matter",
-              "notable": false,
-              "x": -2804,
-              "y": -4229
-            },
-            {
-              "id": 34661,
-              "name": "Fire Walker",
-              "notable": true,
-              "x": -1408,
-              "y": -5361
-            },
-            {
-              "id": 35556,
-              "name": "Strength",
-              "notable": false,
-              "x": -3705,
-              "y": -1405
-            },
-            {
-              "id": 36634,
-              "name": "Basic Jewel Socket",
-              "notable": false,
-              "x": -1981,
-              "y": -3754
-            },
-            {
-              "id": 37999,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -6567,
-              "y": -2419
-            },
-            {
-              "id": 39648,
-              "name": "Mana Regeneration and Life",
-              "notable": false,
-              "x": -2548,
-              "y": -3873
-            },
-            {
-              "id": 39916,
-              "name": "Strength",
-              "notable": false,
-              "x": -3458,
-              "y": -1471
-            },
-            {
-              "id": 40366,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -5016,
-              "y": -4956
-            },
-            {
-              "id": 41472,
-              "name": "Discipline and Training",
-              "notable": true,
-              "x": -4771,
-              "y": -2419
-            },
-            {
-              "id": 41970,
-              "name": "Ancestral Bond",
-              "notable": false,
-              "x": -6747,
-              "y": -5354
-            },
-            {
-              "id": 44562,
-              "name": "Shaman's Dominion",
-              "notable": true,
-              "x": -2228,
-              "y": -5675
-            },
-            {
-              "id": 44799,
-              "name": "Elemental Damage",
-              "notable": false,
-              "x": -4955,
-              "y": -2586
-            },
-            {
-              "id": 44908,
-              "name": "Strength",
-              "notable": false,
-              "x": -4436,
-              "y": -1405
-            },
-            {
-              "id": 44955,
-              "name": "Frost Walker",
-              "notable": true,
-              "x": -738,
-              "y": -5361
-            },
-            {
-              "id": 47251,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -2062,
-              "y": -3451
-            },
-            {
-              "id": 47312,
-              "name": "Elemental Damage and Resistances",
-              "notable": false,
-              "x": -1336,
-              "y": -1322
-            },
-            {
-              "id": 48362,
-              "name": "Mana and Life",
-              "notable": false,
-              "x": -144,
-              "y": -4582
-            },
-            {
-              "id": 50862,
-              "name": "Strength",
-              "notable": false,
-              "x": -4436,
-              "y": 7
-            },
-            {
-              "id": 53279,
-              "name": "Intelligence",
-              "notable": false,
-              "x": 77,
-              "y": -6627
-            },
-            {
-              "id": 54694,
-              "name": "Light of Divinity",
-              "notable": true,
-              "x": -5245,
-              "y": -2754
-            },
-            {
-              "id": 55866,
-              "name": "Elemental Damage and Resistances",
-              "notable": false,
-              "x": -1616,
-              "y": -1322
-            },
-            {
-              "id": 58218,
-              "name": "Purity of Flesh",
-              "notable": true,
-              "x": -6105,
-              "y": -4724
-            },
-            {
-              "id": 58402,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -5651,
-              "y": -3443
-            },
-            {
-              "id": 58763,
-              "name": "Cold and Lightning Damage",
-              "notable": false,
-              "x": -4436,
-              "y": -4956
-            },
-            {
-              "id": 60388,
-              "name": "Mana",
-              "notable": false,
-              "x": -812,
-              "y": -6605
-            },
-            {
-              "id": 60398,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -2452,
-              "y": -4127
-            },
-            {
-              "id": 60472,
-              "name": "Strength",
-              "notable": false,
-              "x": -7672,
-              "y": -2419
-            },
-            {
-              "id": 61525,
-              "name": "TEMPLAR",
-              "notable": false,
-              "x": -2837,
-              "y": -1629
-            },
-            {
-              "id": 61950,
-              "name": "Mace Elemental Damage and Accuracy",
-              "notable": false,
-              "x": -7246,
-              "y": -5285
-            },
-            {
-              "id": 63963,
-              "name": "Cold Damage",
-              "notable": false,
-              "x": -4517,
-              "y": -4816
-            },
-            {
-              "id": 63965,
-              "name": "Damage and Mana",
-              "notable": false,
-              "x": -3005,
-              "y": -1919
-            },
-            {
-              "id": 63976,
-              "name": "Shaper",
-              "notable": true,
-              "x": -1359,
-              "y": -780
-            },
-            {
-              "id": 64210,
-              "name": "Intelligence",
-              "notable": false,
-              "x": -6747,
-              "y": -5005
-            },
-            {
-              "id": 65159,
-              "name": "Totem Attack and Cast Speed",
-              "notable": false,
-              "x": -7035,
-              "y": -4865
-            }
-          ],
-          "notables": [
-            "Arcanist's Dominion",
-            "Quick Recovery",
-            "Combat Stamina",
-            "Heart and Soul",
-            "Lightning Walker",
-            "Storm Weaver",
-            "Holy Dominion",
-            "Fire Walker",
-            "Discipline and Training",
-            "Shaman's Dominion",
-            "Frost Walker",
-            "Light of Divinity",
-            "Purity of Flesh",
-            "Shaper"
-          ],
-          "start": 61525,
-          "jewels": [
-            {
-              "base": "Cobalt Jewel",
-              "label": "Jewel 1",
-              "node": 26196
-            },
-            {
-              "base": "Cobalt Jewel",
-              "label": "Jewel 2",
-              "node": 33631
-            }
-          ]
-        }
+        "added": [],
+        "removed": [],
+        "evals": 1,
+        "nodeDelta": 0,
+        "status": "within-bound"
       }
     },
     "maps-white": {
@@ -9726,7 +8839,7 @@
   "pob": {
     "ref": "v2.69.0",
     "checkpoint": "maps-red",
-    "code": "eJztXelu2zjX_j2-CsLAC3RQOxGpvZP0Q-Kszdqsbf8UtE3bSmTJoSgnzosB5h7mDudKPlCLLds0LTdekszbH4UjcTvnPHx4zqFEbfzfU9sFXUIDx_c2i3BNKQLi1fy64zU3i9dXe2Wr-H-fCxvnmLXOGtuh4_I7nwsb0U_gki5xN4u2UgQM0yZhN2lL6k-lCGouDoJT3CabxSvS7riYFgEOasSrVwZ3DhxC_U4Le6wI2tjxLv3aPWH71A87m0VYBFXs1R22WTz1PVIEHeyxFvG9E3zn032_vll0Qw9TJ8jccrzkVpOGrHUfukXQdcjjiV8nm8XK1nHlsvi58NtvG-cu7hF6yTADAcNss1jx21XHI_Wd88si6GI3JJtFiBRV19c03dCQYpjFdXHVK59h9xfqHTsN0q-jK9CaVHDXI7TZu2w5xK0POtE0XTqi3YPzfmFVg8he022kaRaEcFK981YvcGrYPcFPTjtsHzjsCt8Tr9-MbesT6-45lFyQwAlYv7g5cYAV363nLnzsNFvMc7xm_uZb2A9ylz7BHq74maJoopC86LVHSUBolwxsYaOJRr7skExBc80yBv_iShvr0YT6XNi4ooQAXGNOl1x2SG2zaBQ_Fzb4T8AoIZkJpqYz7LC-WdSHZha_ohSB59dJsFmEqqLYJahBHZagaap6CSkIWSVk6oZWUhVbU0qqrutGSbVtaJQ0zVaskm5pCioZUEd6yVBtQy8C5jCXbBaPuwCWIYom0W8b1xfH0Y_fWox1gk_r64-Pj2sdzFp-gzw5Llmr-e31Dg4Cp0vKwb3jumUuyPrW1tbWdvN6q3J3fHGq1PcuFGsXG70j_Us3oOj5_rDr1be2tjajTtaTXjbWuSZeqhBkQ7WkQsMsGaahlUzVskpQ0U29lKpK0c1UYbqm6MNqg8hAifKQDW07VSG0TL2kaopt9dVpaFaqVEU1UtVqJtJhSVcsA5V0zbC1RNm6ZRpqyVBU25qoeLWMrDlp_mCLtXb2LFzdfq4dXVs95araOVVq1vH1zcHV48XVTjsMak3bamrXPSe8xNqXbuBho1s9dq6eHsybTvjV0b93qbkMS2mqbZYMVbczNrNVy8hlOGhaCA6bD2pQLSED2sZkU6qayv83VDhsVsNQtZJq2ry8wMSmbf-SodVxcyO7rM7L3EexuS-OL-6-7bcfa2rl8mHU7Bc_4Pn23snZtXHTvtlPzX9UbcLy3olP7--eHq6rOm22y706fTB_UtTT7i0cQly9Pwxvj42yqaOfC4MDVFRYglDRSxlgQEsraaqixBDRTU0dxYlpq32waLaSQgZqSClBpJr2AD4ICkGkG_YQlKBtjPIBVFWlhJChmiWkGzosIQOZSgkZJtRKyIQq_x8p6gjcENL7oNNRH3pI0wcA1Ew7haFqRtdNfiWGpGYYMB8wFR0qJQ1qJipp0DaVkqbpBooAaw7DVrN1vaTpKjQTCGumClFJs1QO5CycdcswSrqFoDUKbctKAa7wHhOYQ1tXSobKtZeBPP_fNEqGhqBSMnSo29lJoNplY16T4Lr59WB7b_f4-9enxu5e8-vz9i7ba1vf4VMnODh9bGw5lw9H537nqternewFfHLsnYb36sXzI7s42tu7UG7rV8en8SSBX75Xb78-_-jo_m3bK-P7U0oPDs_rrT3z8KC30whIpa0dHzRheQdp58-tq6ODH99HJlFHK_vNyp31oF3SLgp_GnZA9fBpu-pchacVywiiyYXPwtMHvXLsOuXuvVE2g7Pzg3L5y3k02crkzlC6xsHYpPttI3amg1hlyV_RZOLzKoJUETiMtKOJl_gvgoIcV5mCiZPKJ_Wg_dXOcF3XXzLNNctUZp_s8RoCbd1KJ76qILOEND5NkGaYAyqI1pksIRimpghpQTHgHMlB44TwIoqAlvoyolCRaQ_ThW4reUlDg_YIdeQkDUuZE2N835IyRr35ZFW-HPl-2XHPj788Pt4-H1-cBtfIuKofnLW-W8fXl62L6_qed917jrwq9_Ty2ri5eXJb7LZx2jhqb7s_dk7bN_uY4L2OX99PmWR_r9a00e63oNk4PC0_8WU4IDvftPNq8-fZ3omPKy10e6QfWtjdL6feGTl_ONzyfx4FrjGZUZTtnzcd5huofXyHEy9OP-uG5s5d1_h5UC7Xu7ra8PwyOy63Hre2ZmGVCOsDsjC1iawyTD9pbLZSVkGqklILRL_MLyo0tNfCMkjPxTXIVnV1kYxj2Jo9lXciBhGwD1LQYjhIt21VwES6bSNLxEeKEfHRGCshDdklQ0UW6js3JlLzs5U9L7aqPorZ6qZ1923_rhnFegffTwR-zmnwEtb6cdtScEN_-IrCoPb9prejHnUkftB-06-7Tnh5vt_Zvhlmr9272B_qfaNHD-Hug2nTbrlbPSpXg6-32r1597V7Rvcp22pEfhHrOIh6KYs97J8l_tHZ87FZ7j797J7X7edj7f7nHX0Jq3FmGHCVDSeR2gj72WhyQRPpmYJqTpq0J_PpsJdm65MKRvjNFDRWS7xIVV_MvlDj_ayAg6G-WCZWLUXCx8gy3zQrQ867MTerpm72GdowjVfK08aceLou4umD3dvqU-t2_7SGz7aF3mXQed6unrDd5-pOGpf6t-cVuOvHyZuTQLF2rx_1q2v3zL2p_fhevfGev7kwL18jepB6m4cHzU5YedJOG0073LG0617L78evX29-XHTbYaVqfkGhd2e0Do3U6-w90NZR-BNHyaFu29zdC7-cacrx88PTg3neYFsNpaHedJhroTuKv7MHXUM0Th617lIvNOiVf1KrYT6rjVqv_OVcM3561XJd1Y1zevnTr_FQd6ZYd5i_IZxItyMEDuFEvh1hcAgnEu4IhUNo5ORwCCfG5CMkDqE8KF_n-wqczTkUg3SDgf9xSVi6yZD8CZx6tPM2lu6PSwDi4apL6ptFRkNSBIHrs83itl_vgS3a9kMa7-NtDbrgrcVj2ydt0IxHfEIYrmOG1w8ZaQfr-_y_qPQ-aV_4rut4zRPcbOMiiKbPtCpR2TNaLQIPt5Otk6QZkLST7FbqRfAQYtdhvWilSn7z9ndIA4cuK45KKBBnfSZ5LsNOx6dsq14n9f5O1g5u4yaZJl5cc5-0xZUHwkb3Qb8ASEskUqPVSU1r2COXIZ1F2GydjIzRZZBcn7s9N-Khy4F-S3DH9wB8Ocr3XNwmOzho5YR4pvxAJdFFEF9NFAKXq5AD4rYJe7k6Ki6mDuvlVEa_9EAV_UsL1MN6SpKjfIlEu3TvgzDtfyVhGiuTeg8HjNAKDpjjNXOLO6g1RA_RVdBvLBFOXZlwFd9j1HddUt8hAaNhjTm-l1vICbUzHNAvAIZKzF3ud7JWrNAZWrBbMD_WymXq9Mmslxr6gFDs1s8aV63QqxOa09xjtQbKiW8BvwH6NxMNacu3fTrOw9pUo4tqiKSKbsxdorft-SzCJZ7o-aiiB1aW5vkc-G4v4rUrn5H2LOyYVMhgynd7IObI5F7qSCqr9YD4Y5W_4vxk6436PfzeqMuzOkfv0GuEAalXWtjzSOSD5pb0kvm0vY0pdYZ5L2kSDLW5eoPyZ4zDYDanp4W9GrnyD5uew8iwtzNobDXL3uv3cKx36-HAJQf683Jxbilmea2clB1oIrmwcvd1lxHqYXfbJUEwC12N1RuIltwCg3tzT2TMDmHqNzn75JZv2_X9-gluOrVh_Pbb-Z-rNuSqzY-eculh3_W7JJjDHMZdctao-F7XyRXBJ9XOR4mNt8O9-GxLiWbM5aN-j_oBq7qOd593EcpUyKxCmavz9zhyuOSa6PHZ9-WSrzgpuSyXfIVyLtsnX52kq81JrlDwXZe0icewu-fXwiC_DzNSLePCpHdAcmv-Mr6TsGSVBLbouOSNpl7nGJesck4vMzBZZXC9qMhk2fB9taHJshUxr9gkJqWK6-O8bvxQjTF2S66vcGpvhcxv4xnirGyFjDyZqyuUZofU_N4ssUG2wkCa6OrrCQtOQpc5HTeOYfL7UlG1MdnSxkDa2vwJN0cYqY-9ULW0GDKOIEIasC2Xfctoc_TGQGfRHRDd4hmFC9IJ3SCLdTSXGBx0MXWwx0SDiUZ5jimLngfq_1XBbo2_zP5rwLrsENfNNV0G8VemSkZB_OrIhJmPTn4xvqxRgnmESR3GTxy5ZNS5J_mnzuQGshFnUgakhUC_1CtUwYwphYn1pQoYfTJ0dfL3H746Jx5hNNcK1xdeXHkg-eDJrqEC85f6nUSkK8TBoiPSZRv7FUakK7TuMiPSlYJ4URHpsuH7aiPSVVh3gdHKCsG6lGhl2bh9GwmEVVh9cQmEVUgT7a-ma2z-fdq0xshGLUivLxK1E2NsY-wYgPcTY6P_BdnzVMr7ibJXrYOVh9lLVsCJT8lOOGN83RdpUDOz5Pv8WYVQFlQvWcbXkkt4odjvMZmwZCQsNZuwDHO_9nTCku27snzC0nG8lITCMhD8NjIKy7LvslIKy_Yylp5TWAZ032BSYVl2X1JWYVniLDGtMDfgTswrmGPHVr3tvAKci_beWV5hPkp523mF16SDleQVVqiApeUVVijjKvMKcxT7veQVVoiEhecVlm3u15hXWKF9l5pXWCmOF5ZXWDaCX29eYRX2XWReYZVexlLyCsuG7hvJK6zC7gvMK6xCnAXnFRYC3GxeIf4dJB8nvHHII3j2_fa36OkI_ut7_9dxesxe9E3DtPjnwkYkZHLsMP89OHWY_5WcOPy5cBGx6CdwsrV_WClc9vgXPQOHhz-PkWta2KFOgz36fh3cYq9eiCpHnX4CEBW-xqJ_AkrhsN1xnZrDAv6HqvwHOP1IKg6l4zAqEpq3kh0Jko6kFa05hYOwSp0AVBxacwnLO5KPSAfMB-3445qAf_5TOARVOoSqX-8VbjB2wQVpYtfBku6T06A_ge3ydnn710ajSUfTjJiscOnTGqGEgpjZcmsEov_wQURvv8ff6-Q-hXAc-hSt-CwzjO3ozxfYBepZ1Jz43ejdZhB9zVM4PEM-POKyQqWFHQ9s859zRowp7Ry3Q47SM6_3BLbi3zPaZxCqTjGSJR0IdbwmLJx1OHYdrzlvLdhTO0e_0HmiAv7F2mnSQ0U6Ar_RaHHiunp0muCy41AnJfR5awLK-dR1GgQ0XBzcF05I3Ula4mdtBPd5hyLsVk6ebezhpNvLNnZdwL-mO4de5XwZMoc3lXT8NXRq94HjdgmdQ89ybpy-bGn6xP70ycuWnb3DT_eV0BKU0-b09UwyxI-GMobGj3y5zcnocApnShe64XENL3RjS51goGiI4OMvbKezUThYOcfmWAdn1KRwEHJ-nboIzjgEpMy4CEI5BctWwTloB8npd8oyOI8ByGlXtvz94jTLvTAjOTXLFkfZ0JJh5FkckZym08XxO3mUrI3zMJKctDNr4z7fLZy0NEpGIuxVzsOZpXGfEsyPbZ-wOM7ar5xjhxfHrTZhrV7A5tCtnC1nWZNn7VlOka9hTUZyllzpmqzKOfR1rcmqnG-XsyarcmZd-ZqsTkknLHZNVuVsu_g1WZUT7yrXZFXOzUtYk1U5TS9tTVblpL2gNVmV8_DC1mRNzrGLWpM1OVsucE3WszC72LrYHer4jjwSF8BCxa9il4Ev_M-h3kw03IWRZcAhbJmiO8PrCIQT13B1hjVct6aLhN6WSBqSiZQ4ThEdXdZIh1EyKlEfEnAEE4Y-cYA8uyYcoTa0zo1-qamwVa8HACLOLtBSxu9_5L4EZ8HhZ8dAsgXoECrWgSrTQcqHlZbT5n1N5kSZNj5agrVDE7to6fU8ZK5psrFP9ypXMmZdNma5tzky3lF3c8zhFIgwDLLhWZWKkXs51wyZLDmc0ZUYQErNU51X2ZCRbAvlI0rG2MJ-IBp8frVLmVjm3s5N35NkEQ7Xlg13ij8sHXG8N3DoMX64cpNEI5NIIVTwLNDRFZkkMsd63kDPjRUdThvyJIf7V4c8qsjZhywPLzOu8Y7TdTwyyTeWCSDsVx42ZpzjA-y6_iOf4mLveOae5SHjsJ-6TzH_MM48upUHiqPuMabseR69zik_N2u_ptRZeJMuuSn1Jd6kS65LF4t_h0tuSJeZ1-2SG9L15nW65IY0DHxbLrkhDedeqUtuSKn5Lbjkhjyqe20uuSEN3N6SS25Io7lX6ZIb0vDtVbrkhjxvvDCX3JTnjTMuefrqyZw8cnOWzPH8PHJTHvosyCM3Z3mcbI4euS31FaZ65JYx3IXQSY3mgZXDfUUTvUNtgnOYPie57_IRzurk2VKnY6rv_saFl3opsfDquxU-RyCqvVvhc4Ss-rsVXup2xcIb71V4Uyp8Etnf-E5dGNlbxmBtQSNrizX5IaXhlxoysuh5IvvIl0W6KLJXfymyN6Xeav9peYdhjz-jPjm0l6njI1RErqA-wXvVxS4izDbhhe0qofysksuw3fY9Uk9eKCyYQ1CLv93Na267fu2-8JHrf-Ti9BeSTKmDPD2HMFk5qHDieI7vBaDFv8T6AVllZP8-cRoNz5HItbwgAaHd6DU7sNtoODWHeLVepJnotbH5aF-oFWlmTJ6lGNHIeJZiOE-BCh-QWkbakGZIo0Fq0Xk1Z40G4WFKUPj4AeplaPweCcHfbxh8EXEgzQSdGNK0hz7jWzjSlFmOtEcezNQJdkWYSTkBKv8BtT7Y-au5lATBMN4XBg9L6kxPzaHI5IeyB_CG50gU912QJvFIfLoHoJiRkTcSR7Mw6sQszKwokCfyJFmY-fHpJGGE45W6wVPSMNIha8p4GkYmhjgPM5MsUq9WloiZ-1o2B2GkXqosRfPLwoznaOYmjHzDLXfyRiaasF_5o5b5kzczdyx_tjJv8mbmbuVJspzJm1l7tef0aOWs_UKYI4Z_t9kbCHME8e82fQNhjij-3eZvIMwRxr_bBA6EOR5tfrcZHAhzPAX9blM4ttT0_44Uji0FwP9SOImWpMmKf2sKByrSNMW_PIcDFWkK49-QxIHKlEeR_g1ZHKhII4vXl8aBynvKfUDlPSU_oJJ11q9PD79e7xa2ghYJOAuyFgGXDNNgcpZt6Hycm_g89U_gnBKgriF1LXOtElJKPFa49ENaI5_ADvU7AWhQvw1Cz3kIyX-vWgTsRq9V-g1w61O3HvwJPlxXCf29cEEeQoeSIO4YGEPqg4X_MtwMPmHGqFMNGfnz4weocNZOSXsrvRMUPuhlqAxx2-5Th1C-yhGwz-eN3wD8AL7Cf5Pz4T_BP3lzaLhWjnUyslE0Xr8RDSM-ATJq_OMHpJRVJV5XEh0Kik2wmimwmodZi7Rx4cT3vYD5HhEgcMhcIzrVbJFOazhghJYCzmJ_fjBHdZdxOMdtoCplTfl9LNUqapibS5_Ucl_7g5WnyQ2Fwbn_SCiHOm0S8NgiHuj5YVwVc8QFJF6aCt_9kCYXjp22w4ATAMIPR-SN9fjNdOZlm5yo_9yvJ883ZwiV3G8ozzlpCKccZbaorCGccnLZgtKGcMrJZYvIG6Yf64DZj3XAMkRFEAbkktR8rx6fyR6dl9nAbkCS02EvXZ9FR4NmT213WHwaaf-E0kyp9KjktAwSlBn6DEhaUBUUTA-vTctowsZ8limii4oQNzMiQ1AiXoAGZUxBGc55WemtSWXQoIwtKJPoMVMKKoJikcWHtA2Lycmmyfmqk-pkW0Y566iZOqqoTgyo-KTWLKbQEKbUMrJeCiqRkUdRBYVmFsEKisw9iisosvcIsKDI3sPIgiJzj0ILiYw9ii0kmlqj4EKiuTWOLiSaWWPoQtrs6EL67OhCRs46WqaOOQsi1SwikV1WX4pIJLL8GM-JbC8mOhEARhGpigAwgkhVyK1DiFRFth9FpCqacaOIVEUzbhSRqmiyjSNSFU23MURyu82KSNWeHZGaMjsiNSEXT0KklkWkapeNlyJSyzfzNZH1R4GriRdVAXA1EQTGlmgRBEaAqwnpdgi4mmjOjQJXE825UeDqE_k2oyldNN3GEKnnXU2zLQtXUzki9bxcnEGknpeL9UwdIRdPQrGeRbGlvBDCej7XyBBZbxTChpgsBRA2RBNnFMKGaNqMQNgQzpphP1M0XUYhbIimyyiEjYnuaFZTohkzBmEjL0FmWjbzEmQGwmZeZzUDYTPv9MpA2JzJWTWGvlb4Ugib-VY7U2S9UQibQu9SBGFTNHFGIWyJps0IhC3hrBmCsCWaLqMQtkTTZSxYmuhjZDRliWbMGIStvB5ktmWhBymHsJXX_8hA2Mo7vTIQtoXTaxKERz-4-TII2yJsjkPYzuMB27k9YL4dlyMoU3L4wHzjZmpYpuRBKN9MmA5RnqSfPiV48nu8FI2-zDUok8sL5hnB2cN-5Rf8YJ6ImxnwMHdWQs9WEjJ9FvLx52o-FzYqvtdwmtHtQ68Tpm0Sj7R7USasmOywD4hovOBuF8efeU2LmlbiWGyspx1snPqMBJ8nfSI2elwh2bkHZVDxu8QLgLqmKmtKoZCrVpvgIORZcYiUNe0eYAZolFrtBAB7dYBUY02NLnccz8M1l6yBPZ5AZnF9nqP2iBttnlT90KtxbPq0GoDHluOSKEFNSccPHL51UIrapCSInjrgRXkSH9QJ8z3MSBA1Qwn_Rg-_WU8-hrkG-GYJo7hOQNDie6-YP89Row4rgWr0EAJv98Tx6sDvRgdVMkboH2B8bycqmG4eAExJdCuVLdmbCdYKhciOfEch3i54dFgLXPguvwROcLONS7ymBw58twfirzVGKv0D4Abf1OHN1nC7g52mF_3BKPaChtMMuX4n2obhez7iLqGx0A2HF6m1SO2-4zseGxhMNVGceucSaTaoR9vRf0R9BRH5DspqmrFWKJzgTlDYyhg4MlrouPUxGMSNlYCqQVVJnhRwumTQoW3rEHRavSB6WqaNn0DLYWvgiJAOaGTwUfcfvVLf4rG5Gz5NuqYBiyFxz-tFRmrhDqEgiB4b4HsWTqdD6muFwrYffUWwcJ6aqj_kBKLxkGNDqaZiWaJhQ8WAhmDcMVCGsFHz2wT4nss3NFqEkj9Ax8U1jnLWSqWrkoafQCgSBjw6Xt1_TFDeoCRoxSLHmCBdQnvAabdDj6fTOy0ckLVC4Zz6QeHj0LTiDQSM-l4TdHDtHtQ4IqKnDeLZG9SwS4Kxjnkz0UM5JXDin8TyZD5tBuqkET_-D059QOMNsXoC-lSYdC7wrloEd4BLcDMk5YBhyuLpVyhUfC8olGPEg7DDnDYZndqFMjjxq5wDqn4QEA6FejPWFecHXnvM3k4AMKD8oYyaHzBehO_5xhs9GV0fOIT6nRY_Cpdrh-ulnOjlEXeAR0g9iL8RFmuySTAtFC4w48-4fAIMe_eOxx_ksEqAg8olgPENMAbsEqi5BFNglqIhAG2NEynpgGoPBIx0Cjyj_M9ff0P0aZgOohvqP3_9jSzBHWT_89ffqvVpjC5ADVPqJKZM-WItDz_EG4BjzNLkezoBwF3suPzDZwI6WitEKZ9__vrbEI3IiQeTzK96rEguTfT9tpiWJo4vMsAjdljQn-bJpuCe7zHAL0U0PmFUlvJpYtuFKD6act-YfH9jPV5NCxvr55i1zhrbnPocr_m58P_Wszat",
+    "code": "eJztXdty4rjWvh6eQkXVruqphsSSzz1J_0XIsXPskKSn56ZLgAAnxiayTEJ2TdW8w7zhPMlf8iEYEMJ0OCSZ3RddxNZprfXp01pLtrz1f49dF_QJDRzf2y7CDaUIiNfwm47X3i5eX-2XreL_fS5sXWDWOW_thI7L73wubEU_gUv6xN0u2koRMEzbhN2kLak_lCJouDgIznCXbBevSLfnYloEOGgQr1kd3jl0CPV7HeyxIuhix6v5jTvCDqgf9raLsAjq2Gs6bLt45nukCHrYYx3ie6f41qcHfnO76IYepk6QueV4ya02DVnnLnSLoO-Qh1O_SbaL1cpJtVb8XPjll60LFw8IrTHMQMAw2y5W_W7d8Uhz96JWBH3shmS7CJGi6vqGphsaUgyzuCmueuUz7P5EvROnRZ7r6Aq0phXc8whtD2odh7jNYSeapktHtHd48VxY1SCyN3QbaZoFIZxW76IzCJwGdk_xo9MNu4cOu8J3xHtuxrb1qXX3HUouSeAE7Lm4OXWAVd9t5i584rQ7zHO8dv7mO9gPcpc-xR6u-pmiaKqQvOi1R0lAaJ8MbWGjqUau9UimoLlhGcN_caWtzWhCfS5sXVFCAG4wp09qPdLYLhrFz4Ut_hMwSkhmgqnpDDtqbhf1kZnFryhF4PlNEmwXoaoodglqUIclaJqqXkIKQlYJmbqhlVTF1pSSquu6UVJtGxolTbMVq6RbmoJKBtSRXjJU29CLgDnMJdvFkz6AZYiiSfTL1vXlSfTjlw5jveDT5ubDw8NGD7OO3yKPjks2Gn53s4eDwOmTcnDnuG6ZC7JZqVQqO-3rSvX25PJMae5fKtYeNgbH-pd-QNHT3VHfa1Yqle2ok82kl61NromXKgTZUC2p0DBLhmloJVO1rBJUdFMvpapSdDNVmK4p-qjaIDJQojxkQ9tOVQgtUy-pmmJbz-o0NCtVqqIaqWo1E-mwpCuWgUq6ZthaomzdMg21ZCiqbU1VvFpG1oI0f1hhnd19C9d3nhrH19ZAuar3zpSGdXJ9c3j1cHm12w2DRtu22tr1wAlrWPvSDzxs9OsnztXjvXnTC786-vc-NVdhKU21zZKh6nbGZrZqGbkMB00LwVHzQQ2qJWRA25huSlVT-f-GCkfNahiqVlJNm5cXmNi07Z8ytDppbmSX1UWZ-zg29-XJ5e3vB92Hhlqt3Y-b_fIPeLGzf3p-bdx0bw5S8x_X27C8f-rTu9vH--u6Ttvd8qBJ780fFA20OwuHENfvjsJvJ0bZ1NGPpcEBKiosQajopQwwoKWVNFVRYojopqaO48S01WewaLaSQgZqSClBpJr2ED4ICkGkG_YIlKBtjPMBVFUlhRUyVLOEdEOHKcQMZColZJhQKyETqvx_pKhj0ENIHwUg0vQhDDXTTsGomtF1k1-JgakZBswHT0WHSkmDmolKGrRNpaRpuoEi2Jqj4NVsXU8grJkqRCXNUjmQYziryLRTUOuWYZR0C0FrHOCWlcJc4T0mYIe2rmQhz_83jZKhIaiUDB3qdnYSqHbZWNQkuG5_PdzZ3zv5_vWxtbff_vq0s8f2u9Z3-NgLDs8eWhWndn984feuBoPG6X7AJ8f-WXinXj49sMvj_f1L5Vvz6uQsniTwy1XvpsP-2D3r3hxggvd7vR_d3i42Hge76vfL1tFZ-ZFPnoDs_q5d1Ns_zvdP_abrhLWLg95lvxtW6-YXFHq3hlM5vhjQznH4A0eTqt81navwrGoZAQ6VnR83PeYbGqLJJLuiZvigWa14spXJraH0jcOJSffLVuxMB7HKkr-iycTnVQTNInAY6UYTL_FfJgtGqMsUTJxUPqmH7a93huu6_pJprlmm8rOTHdq6lU55VUFmCWl8miDNMCUkYJiaIqQCxYBCQtDRz9CCxqngReQALXUWRegqNOchCt1W8tKFBu2fIw1LWRBjfK9IGaPZfrSqX459v-y4FydfHh6-PZ1cngXXyLhqHp53vlsn17XO5XVz37sePEVelXtWuzZubh7dDvvWOmsdd3fcDIP4zQOvjO_OKD082G-0bbT3e9AWMwmudtC3Y_3Iwu5BOfXOyMX9UcX_cRy4hlajfRT-MOyA6uHjTn2SUVD35BYnXpx-3g_N3du-8eOwXG72dbXl-WV2Uu48VCovYBVTy8kqaWy2VlZBqpJSC0Q_zS8qNLTXwjJIz8U1yFZ1dZmMY9iaPZN3IgYRsA9S0HI4SLdtVcBEum0jS8RHihHx0QQrIQ3ZJUNFFioZKrejoZpIzc9W9qLYqv4gZqubzu3vB7ftKNY7_H4q8HPOgpew1h_fOgpu6fdfURg0vt8MdtXjXrOzbx4dDnZbAal2tZPDNizvIu3iqXN1fNB-9oN2bkbZa-_Wb1dvrfvB7_T4Pty7N23aL_frx-V68PWbdmfefu2f0wPKKi2I6_ic9RxEvZTF7g_O-3dG2QzOz59OzHL_8Uf_omk_nWh3P27pS1iNM8OQq2w4jdTG2M9G0wuaSM8UVHPSpD2dT_lEyxTUpxWM8JspaKyXeJGqvph9ocb7WQMHQ325TKxaioSPkWW-aVaGnHdjblZN3XxmaMM0XilPGwvi6aaIpw_3vtUfO98Ozhr4fEfoXQa9p536Kdt7qu-mcan_7aIK9_w4eXMaKNbe9YN-de2euzeNP77Xb7yn312Yl68RPUy9zaPDdi-sPmpnrbYd7lra9aDjHx_-8T1KAn29-WMkfu0cGanXObgfjWP39sMv55py8nT_eG9etFilpbTUmx5zLXRL8Xd2rz_HtZ3b1AsNBuUf1GqZT2qrMSh_udCMH1693FR144LWfvgNHurOFeuO8jeEU-l2jMAhnMq3YwwO4VTCHaNwCI2cHA7h1Jh8jMQhlAflm3xfgbM5h2KQbjDwP2qEpZsMyZ_AaUY7bxPp_rgEIB6uu6S5XWQ0JEUQuD7bLu74zQGo0K4f0ngfrzLsgrcWj-2AdEE7HvEpYbiJGd48YqQbbB7w_6LSB6R76buu47VPcbuLiyCaPrOqRGXPab0IPNxNtk6SZkDSTrJbqRfBfYhdhw2ilSr5zdvfJS0cuqw4LqFAnM255KmFvZ5PWaXZJM3nnaxd3MVtMku8uOYB6YorD4WN7oPnAiAtkUiN1ic1bWCP1EI6j7DZOhkZo8sgub5we27FQ5cD_RvBPd8D8OUo33dxl-zioJMT4pnyQ5VEF0F8NVEIXK1CDonbJezl6qi6mDpskFMZz6WHqni-tEQ9bKYkOc6XSLRL9z4I0_5XEqaxNqn3ccAIreKAOV47t7jDWiP0EF0Fz40lwqlrE67qe4z6rkuauyRgNGwwx_dyCzmldoYDnguAkRILl_udrBVrdIaW7BYsjrVymTp9Muulhj4kFLvN89ZVJ_SahOY090StoXLiW8BvgeebiYa01ds-HedRY6bRRTVEUkU3Fi7R2_Z8luEST_V8VNEDKyvzfA59dxDx2pXPSHcedkwqZDDluwMQc2RyL3UklfV6QPyxyp9xfrL1xv0efm_c5Vmfo3fktcKANKsd7Hkk8kFzS1pjPu3uYEqdUd5LmgQjba7foPwZ4zCYz-npYK9BrvyjtucwMurtDBtbz7L3-j0c6916OHDFgf6iXJxvFLO8Vk7KDjWRXFi7-7rHCPWwu-OSIJiHribqDUVLboHhvYUnMuaHMPXbnH1yy7fj-n7zFLedxih-n9v5n6s24qotjp5y6eHA9fskWMAcxn1y3qr6Xt_JFcEn1S7GiY23w734bEuJZszVo36f-gGru453l3cRylTIrEKZq4v3OHK45Jro8dmVueSxRxbSgFVc9ntGk-M3hhqL7oDoFkfDJemFbpAFA1yIXwP6mDrYY6LBRKO8wJRFudznv6rYbfAXEX6OP2s94rq5IpOhP5upklEQvzoelqzTX29QgrnHTh3G3xarMerccWLJKeX0BrIefFIGpIXAc6lXqII5I7Sp9aUKGIvY1ij_c-L8gniEUTxXSCOuPJR8mJUfKbB4qd9JkLNGHCw9ynmjidwFRjlrtO5Kw5x1hurLinNWDd9XG-isWhGLinRiUqq6Ps4bFIzUmGC35Poap3YlZH4313otqJCRJ3N1jdLskoY_mCf5n60wlCa6-noc7NPQZU7PjTcp8rvVUbUJ2dLGQNra4gk3R1CqT7ye9aYjUrSQiP59RaSL0cmbjkhfkwrWEZGuUf41RqQLlPqdRKRrxMGyI9JVG_sVRqRrtO4qI9K1gnhZEemq4ftqI9J1WHeJ0coawbqSaGXVuH0bCYR1WH15CYR1SBPt1qZrbP5d37TG2LYvSK8vE7VTY2xj4lCB9xNjo_8F2YtUyvuJstetg7WH2StWwKlPyW44Z3z9LNKwZmbJ9_nDyKEsqF6xjK8ll_BCsd9jMmHFSFhpNmEV5n7t6YQV23dt-YSV43glCYVVIPhtZBRWZd9VpRRW7WWsPKewCui-waTCquy-oqzCqsRZYVphYcCdmlcwJw7Bett5BbgQ7b2zvMJilPK28wqvSQdrySusUQEryyusUcZ15hUWKPZ7ySusEQlLzyus2tyvMa-wRvuuNK-wVhwvLa-wagS_3rzCOuy7zLzCOr2MleQVVg3dN5JXWIfdl5hXWIc4S84rLAW42bxC_DtIPnV445AH8OT73d-jpyP4r-_Pv07SQ_uiLySmxT8XtiIhk0OM-e_hGcb8r-T84s-Fy4hFP4HTysFRtVAb8O-DBg4Pfx4i17SwS50We_D9JviGvWYhqhx1-glAVPgai_4JKIWjbs91Gg4L-B-q8h_gPEdScSgdh1GR0LyV7EiQdCSdaM0pHIZ16gSg6tCGS1jekXxEOmA-6Maf6gT8Y6LCIajSIdT95qBwg7ELLkkbuw6WdJ-cLf0J7JR3yjs_NxpNOpp2xGSFmk8bhBIKYmbLrRGI_sMHER1vFX_9k_sUwnHoM7Tis8wwdqI_X2AXqGdRc-r3SZd4DETfBhUOz5APj7isUO1gxwM7_OeCEWNKO8fdkKP03Bs8gkr8e077DEPVGUaypAOhjteGhfMex67jtRetBXtm5-gnOk9UwL9_O0t6qEhH4LdaHU5cVw9OG9R6DnVSQl-0JqCcT12nRUDLxcFd4ZQ0naQlfphecJd3KMJu5eTZxR5Ouq11sesC_m3eBfQq58uQObyppOOvodO4Cxy3T-gCepZz4-xlS9On9qdPX7bs7B1-VrCElqCcNmevZ5IhfjSUCTR-5MttTkaHMzhTutCNjmt0oZtY6gQDRSMEH3-vO52NwsHKOTbHOjinJoWDkPPrzEVwziEgZc5FEMopWLYKLkA7SE6_M5bBRQxATruy5e8np1nuhRnJqVm2OMqGlgwjz-KI5DSdLo7fyYNkbVyEkeSknVkbD_hu4bSlUTISYa9yHs4sjQeUYH4I_JTFcd5-5Rw7ujhWuoR1BgFbQLdytpxnTZ63ZzlFvoY1GclZcq1rsirn0Ne1Jqtyvl3NmqzKmXXta7I6I52w3DVZlbPt8tdkVU6861yTVTk3r2BNVuU0vbI1WZWT9pLWZFXOw0tbkzU5xy5rTdbkbLnENVnPwuyycrk30vEteSAugIWqX8cuA1_4nyO9mWi0CyPLgCPYMkV3RtcRCKeu4eoca7huzRYJvS2RNCQTKXGcIjqqNUiPUTIu0TMk4BgmDH3qAHl2TThCbWSdG__uU6HSbAYAIs4u0FIm73_kvgRnwdFnx0CyBegQKtaBKtNByofVjtPlfU3nRJk2PlqCtUMTu2jp9Txkrmmysc_2KtcyZl02Zrm3OTbecXdzwuEUiDAKstFZlYqReznXDJksOZzRtRhASs0znVfZkJFsC-UjSsbYwX4gGnx-tUuZWObeLkzf02QRDteWDXeGPywdcbw3cOQx_vmUNolGJpFCqOB5oKMrMklkjvWigZ4bKzqcNeRpDvfPDnlckfMPWR5eZlzjXafveGSabywTQNivPGzMOMeH2HX9Bz7Fxd7x3D3LQ8ZRP_WAYv6ZnUV0Kw8Ux91jTNnTInpdUH5u3n5NqbPwJl1yU-pLvEmXXJcuFv8Ol9yQLjOv2yU3pOvN63TJDWkY-LZcckMazr1Sl9yQUvNbcMkNeVT32lxyQxq4vSWX3JBGc6_SJTek4durdMkNed54aS65Kc8bZ1zy9NWTBXnk5jyZ48V55KY89FmSR27O8zjZAj1yW-orzPTILWO0C6GTGs0DK4f7iqZ6h9oU5zB9TvLA5SOc18mzpU7HTN_9jQsv9VJi4dV3K3yOQFR7t8LnCFn1dyu81O2KhTfeq_CmVPgksr_xnaYwsreM4dqCxtYWa_pDSqMvNWRk0fNE9pEvi3RRZK_-VGRvSr3V56flHYY9_oz69NBepo6PUBG5gvoU71UXu4gw24QXduuE8rNKamG363ukmbxQWDBHoBZ_CZzX3HH9xl3hI9f_2MXZLySZUgd5dg5hunJQ4dTxHN8LQId_1_UDssrI_nXqNBqdI5FreUkCQvvRa3Zgr9VyGg7xGoNIM9FrY4vRvlAr0syYPEsxppHJLMVongIVPiC1jLQRzZBWizSi82rOWy3Cw5Sg8PED1MvQ-DUSgr_fsOdG8XU0jFSaKToxpGkPfc63cKQpsxxpjzyYaRLsijCTcgJU_gMaz2Dnr-ZSEgSjeF8aPCypMz0zhyKTH8oewBudI1Hcd0naxCPx6R6AYkbG3kgcz8KoU7Mw86JAnsiTZGEWx6fThBGOV-oGz0jDSIesKZNpGJkY4jzMXLJIvVpZImbha9kChJF6qbIUzU8LM5mjWZgw8g233MkbmWjCfuWPWuZP3szdsfzZyrzJm7m7lSfJciZv5u3VXtCjlfP2C2GOGP7dZm8gzBHEv9v0DYQ5ovh3m7-BMEcY_24TOBDmeLT53WZwIMzxFPS7TeHYUtP_O1I4thQA_0vhJFqSJiv-rSkcqEjTFP_yHA5UpCmMf0MSByozHkX6N2RxoCKNLF5fGgcq7yn3AZX3lPyAStZZvz47-nq9V6gEHRJwFmQdAmoM02B6lm3kfJyb-Dz1T-CCEqBuIHUjc60aUko8Vqj5IW2QT2CX-r0AtKjfBaHn3Ifkv1cdAvai1yr9FvjmU7cZ_Ak-XNcJ_bVwSe5Dh5Ig7hgYI-qDhf8y3A4-YcaoUw8Z-fPjB6hw1k5Ju5LeCQof9DJURrht77FHKF_lCDjg88ZvAX4AX-G_yfnwn-CfvDk0WivHOhnZKBqv34qGEZ8AGTX-8QNSyqoSryuJDgXFpljNFFjNw6xDurhw6vtewHyPCBA4Yq4xnWq2SKcNHDBCSwFnsT8_mOO6yzickzZQlbKm_DqRahU1zM2lT2v5WfvDlafNDYXBhf9AKIc6bRPw0CEeGPhhXBVzxAUkXpoK3_2QJhdOnK7DgBMAwg9H5I0N-M105mWbnKr_3K8nLzZnCJXcbygvOGkIZxxltqysIZxxctmS0oZwxslly8gbph_rgNmPdcAyREUQBqRGGr7XjM9kj87LbGE3IMnpsDXXZ9HRoNlT2x0Wn0b6fEJpplR6VHJaBgnKjHwGJC2oCgqmh9emZTRhYz7LFNFFRYibGZEhKBEvQMMypqAM57ys9Na0MmhYxhaUSfSYKQUVQbHI4iPahsXkZNPkfNVpdbIto5x11EwdVVQnBlR8UmsWU2gEU2oZWS8FlcjI46iCQjOLYAVF5h7HFRTZewxYUGTvUWRBkbnHoYVExh7HFhJNrXFwIdHcmkQXEs2sCXQhbX50IX1-dCEjZx0tU8ecB5FqFpHILqsvRSQSWX6C50S2FxOdCADjiFRFABhDpCrk1hFEqiLbjyNSFc24cUSqohk3jkhVNNkmEamKptsEIrnd5kWkas-PSE2ZH5GakIunIVLLIlK1y8ZLEanlm_mayPrjwNXEi6oAuJoIAhNLtAgCY8DVhHQ7AlxNNOfGgauJ5tw4cPWpfJvRlC6abhOI1POuptmWhaupHJF6Xi7OIFLPy8V6po6Qi6ehWM-i2FJeCGE9n2tkiKw3DmFDTJYCCBuiiTMOYUM0bcYgbAhnzaifKZou4xA2RNNlHMLGVHc0qynRjJmAsJGXIDMtm3kJMgNhM6-zmoGwmXd6ZSBszuWsGiNfK3wphM18q50pst44hE2hdymCsCmaOOMQtkTTZgzClnDWjEDYEk2XcQhboukyESxN9TEymrJEM2YCwlZeDzLbstCDlEPYyut_ZCBs5Z1eGQjbwuk1DcLjH9x8GYRtETYnIWzn8YDt3B4w347LEZQpOXxgvnEzMyxT8iCUbybMhihP0s-eEjz5PVmKRl_mGpbJ5QXzjOD8Yb_yE34wT8TNDXiYOyuhZysJmT4L-fhzNZ8LW1Xfaznt6PaR1wvTNolHuoMoE1ZMdtiHRDRZcK-P48-8pkVNK3EstjbTDrbOfEaCz9M-ERs9rpDs3IMyqPp94gVA3VCVDaVQyFWrS3AQ8qw4RMqGdgcwAzRKrfYCgL0mQKqxoUaXe47n4YZLNsA-TyCzuD7PUXvEjTZP6n7oNTg2fVoPwEPHcUmUoKak5wcO3zooRW1SEkRPHfCiPIkPmoT5HmYkiJqhhH-jh99sJh_D3AB8s4RR3CQg6PC9V8yf52hQh5VAPXoIgbd76nhN4PejgyoZI_Q3MLm3ExVMNw8ApiS6lcqW7M0EG4VCZEe-oxBvFzw4rAMufZdfAqe43cUlXtMDh747APHXGiOVZsfaJzRSePDA1cn8qC9GsRe0nHbI9TzVRn6U-e8Q_pElnr2v-2G7w34Dtdo-6Ll4QGgAHrDDQMunUbkk9b7veyweQsvhjTY6pHHX8x2PDU2tmihO2nNdaDZoRhvZv0XNBBFtD8tqmrFRKJziXlCoZKARmTt03OYEgOLGSkDVoKokzxg4fTLs0LZ1CHqdQRA9Z9PFj6DjsA1wTEgPtDLIavoPXukZKzFQUmHrXGExmO54vci8HdwjFATRAwd8t8Pp9Uhzo1DY8aPvDxYuUiM_DzkBdzzk2MSqqViWaNhQMaAhGHcMsRFUNfwuAb7ncnt0CCW_cYs1-PxgnVS6Omn5CfgiYcCD4zX9h2R-tCgJOrHIuMW3CEmf0AFwut3Q44n4XgcHZKNQuKB-UPg4MiF5AwGjvtcGPdy4Aw0-IaLnFOJ5HzSwS4KJjnkz0eM8JXDqn8byZD6KBpqkFb84AM58QOOttGYyXVJh0lnEu-oQ3AMuwe2QlAOGKYsnbqFQ9b2gUI7nCgh7zOmScVIolMGpX-fsUfeDgHAoNNuxrjiz8NoT9nYCgAHlj3M0_IDxIny3ON4iyuj60CHU73X4IbpcO1wv5UQvD7gHPEKaQfx1sViTbYJpoXCJGX865hNg2LtzPP4IiFUCHFQuAYxvnTFgl0DDJZgCsxQNAWgbnIJJD9QHIGCkV-C56H_--huiT6NEEt1Q__nrb2QJ7iD7n7_-Vq1PE0QDGphSJzFlA3d72Gl7G9MZheE7zoWcHqOtwwkuSpgG97Hj8k-mJdAbab4QJYv--etvw_qUIbrTvasKwEEQdpPxiBqOKYyrg5dw-a6lm5BshqY2RiguYHgA_EmWBaHHHHeC-ApRFuDTVCUUohBrxn1j-v2tzXhBLmxtXmDWOW_tcA50vPbnwv8DD4hsLw==",
     "steps": [
       "leveling-1-12",
       "leveling-12-28",
@@ -9742,7 +8855,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T00:45:26.617Z"
+    "checkedAt": "2026-11-29T01:11:05.237Z"
   },
   "season": {
     "id": "covens",
@@ -10398,24 +9511,6 @@
       "qualityEffect": "% more Totem Life",
       "qualityWorth": "recommended"
     },
-    "Elemental Focus": {
-      "requiredLevel": 18,
-      "source": {
-        "kind": "reward",
-        "act": 2,
-        "quest": "Sharp and Cruel"
-      },
-      "color": "b",
-      "support": true,
-      "description": null,
-      "effect": [
-        "Supported Skills cannot inflict Elemental Ailments",
-        "Supported Skills deal 34% more Elemental Damage"
-      ],
-      "tags": [],
-      "qualityEffect": "Supported Skills deal % increased Elemental Damage",
-      "qualityWorth": "recommended"
-    },
     "Eternal Blessing": {
       "requiredLevel": 38,
       "source": {
@@ -10880,7 +9975,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "33ed45807ce7",
+  "seedHash": "3f911d8fb7ab",
   "guide": {
     "summary": {
       "text": "Storm Burst of Repulsion Crit Totems measures 120.4k at red maps and 236.3k at pinnacle. Four totems channel the bouncing orbs while you reposition, and resummoning them detonates the remaining duration. The trade shell adds crit, block and Mind over Matter; Ashes of the Stars and Anathema are the pinnacle uniques.",
@@ -10895,7 +9990,7 @@
       "factsHash": "47cd2927059cf011"
     },
     "leveling": {
-      "text": "Level with Rolling Magma, then Holy Flame Totem; after the campaign the transfigured Storm Burst of Repulsion takes over. The first checkpoint measures 372 life and 49 damage; the second measures 446.",
+      "text": "Level with Rolling Magma, then Holy Flame Totem. The trade version swaps to the transfigured Storm Burst of Repulsion once the gem is bought; SSF players wait for the Divine Font. The first checkpoint measures 372 life and 49 damage; the second measures 446.",
       "status": "auto-retry",
       "signed": null,
       "facts": [

@@ -1589,10 +1589,10 @@
       "seed": "meta-storm-burst-repulsion-hierophant",
       "step": "leveling-38-68",
       "metrics": {
-        "dps": 8065,
-        "life": 2924,
-        "ehp": 11712,
-        "maxHit": 5680,
+        "dps": 13769,
+        "life": 3003,
+        "ehp": 11948,
+        "maxHit": 5794,
         "chaosResist": -12
       },
       "thresholds": {

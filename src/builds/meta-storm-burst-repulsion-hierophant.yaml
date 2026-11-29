@@ -170,7 +170,7 @@ steps:
             note: Movement, not damage.
       - id: leveling-38-68
         level: 68
-        main: Holy Flame Totem
+        main: Storm Burst of Repulsion
         trigger:
           from: 38
           link: 5
@@ -178,11 +178,13 @@ steps:
         gems:
           - slot: Body Armour
             gems:
-              - Holy Flame Totem
-              - Added Fire Damage
-              - Infused Channelling
-              - Controlled Destruction
-              - Elemental Focus
+              - name: Storm Burst of Repulsion
+                variant: StormBurstAltX
+                skillPart: 2
+              - Spell Totem
+              - Increased Critical Strikes
+              - Increased Critical Damage
+              - Lightning Penetration
           - slot: Weapon 1
             gems:
               - Flame Dash
@@ -217,7 +219,7 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance until it is capped.
-        watch: Holy Flame Totem is the measured leveling skill. The Storm Burst of Repulsion swap waits for the Divine Font or trade after the campaign.
+        watch: The trade META assumes the transfigured gem is bought by the last leveling checkpoint. SSF players stay on Holy Flame Totem until the Divine Font.
   maps:
     sub:
       - id: maps-white
@@ -424,7 +426,7 @@ guide:
       - gates.maps-red.metrics.dps
       - gates.endgame-pinnacle.metrics.dps
   leveling:
-    text: Level with Rolling Magma, then Holy Flame Totem; after the campaign the transfigured Storm Burst of Repulsion takes over. The first checkpoint measures {{gates.leveling-1-12.metrics.life|int}} life and {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures {{gates.leveling-12-28.metrics.dps|dps}}.
+    text: Level with Rolling Magma, then Holy Flame Totem. The trade version swaps to the transfigured Storm Burst of Repulsion once the gem is bought; SSF players wait for the Divine Font. The first checkpoint measures {{gates.leveling-1-12.metrics.life|int}} life and {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures {{gates.leveling-12-28.metrics.dps|dps}}.
     facts:
       - gates.leveling-1-12.metrics.life
       - gates.leveling-1-12.metrics.dps
