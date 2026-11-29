@@ -2,6 +2,23 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.91.2 — 2026-11-29
+
+The Gladiator wears its own eldritch implicits.
+
+- **A new gear profile must name its implicits.** The eldritch lookup falls back
+  to the caster set when a profile has no entry, so the Crushing Fist Gladiator
+  wore "Minions have (23-25)% increased maximum Life" on its helmet and "Minions
+  deal (23-25)% increased Damage" on its gloves - two wasted implicit slots on a
+  one-handed physical slam. It now wears the physical melee set: global physical
+  damage, Determination aura effect, attack damage, attack speed, physical life
+  leech and elemental ailment avoidance.
+- **The measured numbers move with it.** Red maps measure 122,834 damage and
+  13,129 physical max hit, pinnacle 194,043 damage with 75,106 effective life and
+  15,713 max hit. No gate changed and the guide text is regenerated from the new
+  numbers.
+- 864 tests.
+
 ## 0.91.1 — 2026-11-29
 
 A green release check.
