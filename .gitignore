@@ -12,5 +12,7 @@ coverage
 __pycache__/
 *.pyc
 
-# Generated calibration reports from the build-generator skill
+# Generated calibration reports and run directories from the build-generator skill:
+# both are reproducible output (and a run directory is rewritten by the next run)
 agents/skills/poe-build-generator/reports/
+agents/skills/poe-build-generator/generated-build/
