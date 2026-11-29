@@ -1,5 +1,5 @@
 {
-  "version": "12fa0db140b7",
+  "version": "5fecddb53e96",
   "builds": [
     {
       "id": "absolution-guardian",
@@ -9,10 +9,12 @@
       "family": "minion",
       "mainSkill": "Absolution",
       "summary": "Absolution turns a single cast into a squad of lightning sentinels that keep attacking while you move. The Guardian shell supplies the defences and the relic army, so the build is a relaxed mapper that still has a real boss rotation, and it needs no unique.",
-      "status": "verified",
-      "seedHash": "21489d214482",
-      "calibrated": true,
-      "verifiedAt": "2026-11-29T20:36:54.230Z",
+      "status": "stale",
+      "seedHash": "f94347249570",
+      "stale": {
+        "status": "waiting-for-pob",
+        "reason": "This build has not been verified against a patch fact set."
+      },
       "ratings": {
         "tankiness": 7,
         "singleTarget": 8,
@@ -26,11 +28,6 @@
       },
       "chips": [
         {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets with no required unique."
-        },
-        {
           "label": "Covens",
           "kind": "season",
           "title": "Created for, or last updated for, the Covens league."
@@ -38,62 +35,6 @@
         {
           "label": "Minion",
           "kind": "playstyle"
-        },
-        {
-          "label": "Hardcore",
-          "kind": "defence",
-          "title": "Passes the published defensive thresholds at red maps and pinnacle. Still a guide, not a guarantee."
-        }
-      ],
-      "gateSteps": [
-        {
-          "id": "leveling-1-12",
-          "pass": true,
-          "level": 12,
-          "dps": 39,
-          "band": "until-12"
-        },
-        {
-          "id": "leveling-12-28",
-          "pass": true,
-          "level": 28,
-          "dps": 149,
-          "band": "until-28"
-        },
-        {
-          "id": "leveling-28-38",
-          "pass": true,
-          "level": 38,
-          "dps": 311,
-          "band": "until-28"
-        },
-        {
-          "id": "leveling-38-68",
-          "pass": true,
-          "level": 68,
-          "dps": 4847,
-          "band": "until-68"
-        },
-        {
-          "id": "maps-white",
-          "pass": true,
-          "level": 80,
-          "dps": 8399,
-          "band": "maps-early"
-        },
-        {
-          "id": "maps-red",
-          "pass": true,
-          "level": 90,
-          "dps": 91571,
-          "band": "maps-red"
-        },
-        {
-          "id": "endgame-pinnacle",
-          "pass": true,
-          "level": 96,
-          "dps": 59216,
-          "band": "pinnacle"
         }
       ],
       "filter": {
@@ -177,10 +118,12 @@
       "family": "minion",
       "mainSkill": "Animate Weapon",
       "summary": "Animate Weapon turns the weapons a map drops into a temporary melee army. Each cast adds another animated blade, so the build snowballs through a map and then carries the same swarm into the boss room. It needs no unique, only weapons on the ground and a Necromancer shell to keep them alive.",
-      "status": "verified",
-      "seedHash": "c1ced1bf3afb",
-      "calibrated": true,
-      "verifiedAt": "2026-11-29T20:36:51.796Z",
+      "status": "stale",
+      "seedHash": "6aa9c3e02563",
+      "stale": {
+        "status": "waiting-for-pob",
+        "reason": "This build has not been verified against a patch fact set."
+      },
       "ratings": {
         "tankiness": 5,
         "singleTarget": 9,
@@ -194,11 +137,6 @@
       },
       "chips": [
         {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets with no required unique."
-        },
-        {
           "label": "Covens",
           "kind": "season",
           "title": "Created for, or last updated for, the Covens league."
@@ -208,65 +146,9 @@
           "kind": "playstyle"
         },
         {
-          "label": "Hardcore",
-          "kind": "defence",
-          "title": "Passes the published defensive thresholds at red maps and pinnacle. Still a guide, not a guarantee."
-        },
-        {
           "label": "Boss killer",
           "kind": "note",
           "title": "Single-target damage is the build’s defining strength."
-        }
-      ],
-      "gateSteps": [
-        {
-          "id": "leveling-1-12",
-          "pass": true,
-          "level": 12,
-          "dps": 131,
-          "band": "until-12"
-        },
-        {
-          "id": "leveling-12-28",
-          "pass": true,
-          "level": 28,
-          "dps": 507,
-          "band": "until-28"
-        },
-        {
-          "id": "leveling-28-38",
-          "pass": true,
-          "level": 38,
-          "dps": 502,
-          "band": "until-28"
-        },
-        {
-          "id": "leveling-38-68",
-          "pass": true,
-          "level": 68,
-          "dps": 7532,
-          "band": "until-68"
-        },
-        {
-          "id": "maps-white",
-          "pass": true,
-          "level": 80,
-          "dps": 8227,
-          "band": "maps-early"
-        },
-        {
-          "id": "maps-red",
-          "pass": true,
-          "level": 90,
-          "dps": 31323,
-          "band": "maps-red"
-        },
-        {
-          "id": "endgame-pinnacle",
-          "pass": true,
-          "level": 96,
-          "dps": 48354,
-          "band": "pinnacle"
         }
       ],
       "filter": {
@@ -893,7 +775,7 @@
       "status": "verified",
       "seedHash": "584b0902c298",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T22:22:15.120Z",
+      "verifiedAt": "2026-11-29T22:43:02.668Z",
       "ratings": {
         "tankiness": 10,
         "singleTarget": 8,
@@ -976,14 +858,14 @@
           "id": "maps-red",
           "pass": true,
           "level": 90,
-          "dps": 108291,
+          "dps": 122834,
           "band": "maps-red"
         },
         {
           "id": "endgame-pinnacle",
           "pass": true,
           "level": 96,
-          "dps": 169788,
+          "dps": 194043,
           "band": "pinnacle"
         }
       ],
@@ -1068,10 +950,12 @@
       "family": "melee",
       "mainSkill": "Cyclone",
       "summary": "Two-handed Cyclone on the Juggernaut shell. The axe and the budget armour are the damage and defence; the ascendancy supplies endurance charges, recovery and stun immunity. No required unique.",
-      "status": "verified",
-      "seedHash": "a47202b0ada1",
-      "calibrated": true,
-      "verifiedAt": "2026-11-29T20:36:52.261Z",
+      "status": "stale",
+      "seedHash": "dbbb932fef7b",
+      "stale": {
+        "status": "waiting-for-pob",
+        "reason": "This build has not been verified against a patch fact set."
+      },
       "ratings": {
         "tankiness": 8,
         "singleTarget": 9,
@@ -1085,11 +969,6 @@
       },
       "chips": [
         {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets with no required unique."
-        },
-        {
           "label": "Covens",
           "kind": "season",
           "title": "Created for, or last updated for, the Covens league."
@@ -1097,11 +976,6 @@
         {
           "label": "Melee",
           "kind": "playstyle"
-        },
-        {
-          "label": "Hardcore",
-          "kind": "defence",
-          "title": "Passes the published defensive thresholds at red maps and pinnacle. Still a guide, not a guarantee."
         },
         {
           "label": "Boss killer",
@@ -1112,57 +986,6 @@
           "label": "Tanky",
           "kind": "note",
           "title": "Armour, life and ascendancy defences carry the tank."
-        }
-      ],
-      "gateSteps": [
-        {
-          "id": "leveling-1-12",
-          "pass": true,
-          "level": 12,
-          "dps": 26,
-          "band": "until-12"
-        },
-        {
-          "id": "leveling-12-28",
-          "pass": true,
-          "level": 28,
-          "dps": 614,
-          "band": "until-28"
-        },
-        {
-          "id": "leveling-28-38",
-          "pass": true,
-          "level": 38,
-          "dps": 1034,
-          "band": "until-28"
-        },
-        {
-          "id": "leveling-38-68",
-          "pass": true,
-          "level": 68,
-          "dps": 66048,
-          "band": "until-68"
-        },
-        {
-          "id": "maps-white",
-          "pass": true,
-          "level": 80,
-          "dps": 104171,
-          "band": "maps-early"
-        },
-        {
-          "id": "maps-red",
-          "pass": true,
-          "level": 90,
-          "dps": 232256,
-          "band": "maps-red"
-        },
-        {
-          "id": "endgame-pinnacle",
-          "pass": true,
-          "level": 96,
-          "dps": 451506,
-          "band": "pinnacle"
         }
       ],
       "filter": {
@@ -1408,10 +1231,12 @@
       "family": "melee",
       "mainSkill": "Flicker Strike",
       "summary": "Flicker Strike on the Slayer shell. The build spends frenzy charges to teleport-strike through a pack, and Blood Rage plus Slayer leech keep the charges and life coming back. No required unique.",
-      "status": "verified",
-      "seedHash": "b74eb883ea15",
-      "calibrated": true,
-      "verifiedAt": "2026-11-29T20:36:52.997Z",
+      "status": "stale",
+      "seedHash": "c1766d3f877d",
+      "stale": {
+        "status": "waiting-for-pob",
+        "reason": "This build has not been verified against a patch fact set."
+      },
       "ratings": {
         "tankiness": 5,
         "singleTarget": 7,
@@ -1425,11 +1250,6 @@
       },
       "chips": [
         {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets with no required unique."
-        },
-        {
           "label": "Covens",
           "kind": "season",
           "title": "Created for, or last updated for, the Covens league."
@@ -1442,57 +1262,6 @@
           "label": "Fast clear",
           "kind": "note",
           "title": "Flicker teleports through the pack."
-        }
-      ],
-      "gateSteps": [
-        {
-          "id": "leveling-1-12",
-          "pass": true,
-          "level": 12,
-          "dps": 115,
-          "band": "until-12"
-        },
-        {
-          "id": "leveling-12-28",
-          "pass": true,
-          "level": 28,
-          "dps": 549,
-          "band": "until-28"
-        },
-        {
-          "id": "leveling-28-38",
-          "pass": true,
-          "level": 38,
-          "dps": 728,
-          "band": "until-28"
-        },
-        {
-          "id": "leveling-38-68",
-          "pass": true,
-          "level": 68,
-          "dps": 120957,
-          "band": "until-68"
-        },
-        {
-          "id": "maps-white",
-          "pass": true,
-          "level": 80,
-          "dps": 220459,
-          "band": "maps-early"
-        },
-        {
-          "id": "maps-red",
-          "pass": true,
-          "level": 90,
-          "dps": 422353,
-          "band": "maps-red"
-        },
-        {
-          "id": "endgame-pinnacle",
-          "pass": true,
-          "level": 96,
-          "dps": 731716,
-          "band": "pinnacle"
         }
       ],
       "filter": {
@@ -3102,6 +2871,120 @@
       }
     },
     {
+      "id": "skeletons-of-mages-necromancer",
+      "name": "Skeletons of Mages Necromancer",
+      "class": "Witch",
+      "ascendancyId": "necromancer",
+      "family": "minion",
+      "mainSkill": "Summon Skeletons of Mages",
+      "summary": "The mage skeletons cast projectile spells from range, so clear starts where the melee skeleton build is still walking to the pack. Bone Offering and Mistress of Sacrifice turn the offering into a defensive layer for the character, and the Covens bodyguard viscera puts hits on the minions first. Level on plain skeletons, take the transfigured gem from the Divine Font, and no unique is required.",
+      "status": "stale",
+      "seedHash": "6df4cb7b07f8",
+      "stale": {
+        "status": "waiting-for-pob",
+        "reason": "This build has not been verified against a patch fact set."
+      },
+      "ratings": {
+        "tankiness": 8,
+        "singleTarget": 8,
+        "clear": 9,
+        "cost": 8
+      },
+      "medal": "S",
+      "season": {
+        "id": "covens",
+        "name": "Covens"
+      },
+      "chips": [
+        {
+          "label": "Covens",
+          "kind": "season",
+          "title": "Created for, or last updated for, the Covens league."
+        },
+        {
+          "label": "Minion",
+          "kind": "playstyle"
+        },
+        {
+          "label": "Dad",
+          "kind": "note",
+          "title": "Easy to play: low-APM, forgiving and a good build to learn the league with."
+        }
+      ],
+      "filter": {
+        "slots": {
+          "weapon": {
+            "itemClasses": [
+              "Wand"
+            ]
+          },
+          "helmet": {
+            "itemClasses": [
+              "Helmet"
+            ],
+            "tags": [
+              "int_armour"
+            ]
+          },
+          "body": {
+            "itemClasses": [
+              "Body Armour"
+            ],
+            "tags": [
+              "int_armour"
+            ]
+          },
+          "gloves": {
+            "itemClasses": [
+              "Gloves"
+            ],
+            "tags": [
+              "int_armour"
+            ]
+          },
+          "boots": {
+            "itemClasses": [
+              "Boots"
+            ],
+            "tags": [
+              "int_armour"
+            ]
+          },
+          "belt": {
+            "itemClasses": [
+              "Belt"
+            ]
+          },
+          "amulet": {
+            "itemClasses": [
+              "Amulet"
+            ]
+          },
+          "ring": {
+            "itemClasses": [
+              "Ring"
+            ]
+          },
+          "offhand": {
+            "itemClasses": [
+              "Shield"
+            ],
+            "tags": [
+              "int_armour"
+            ]
+          },
+          "jewel": {
+            "itemClasses": [
+              "AbyssJewel"
+            ],
+            "tags": [
+              "abyss_jewel_summoner"
+            ]
+          }
+        }
+      }
+    },
+    {
       "id": "smite-divine-judgement-inquisitor",
       "name": "Smite of Divine Judgement Inquisitor",
       "class": "Templar",
@@ -3270,10 +3153,12 @@
       "family": "minion",
       "mainSkill": "Raise Spectre",
       "summary": "Necromancer with a specific spectre: four Slave Drivers from the Templar Courts. The spectres do the damage, the gear is the same caster shell as the skeleton build, and no unique is required. A deliberately low-APM Dad build.",
-      "status": "verified",
-      "seedHash": "3f9d81d0e520",
-      "calibrated": true,
-      "verifiedAt": "2026-11-29T20:40:39.678Z",
+      "status": "stale",
+      "seedHash": "4856a950996d",
+      "stale": {
+        "status": "waiting-for-pob",
+        "reason": "This build has not been verified against a patch fact set."
+      },
       "ratings": {
         "tankiness": 6,
         "singleTarget": 6,
@@ -3287,11 +3172,6 @@
       },
       "chips": [
         {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets with no required unique."
-        },
-        {
           "label": "Covens",
           "kind": "season",
           "title": "Created for, or last updated for, the Covens league."
@@ -3301,65 +3181,9 @@
           "kind": "playstyle"
         },
         {
-          "label": "Hardcore",
-          "kind": "defence",
-          "title": "Passes the published defensive thresholds at red maps and pinnacle. Still a guide, not a guarantee."
-        },
-        {
           "label": "Dad",
           "kind": "note",
           "title": "Easy to play: low-APM, forgiving and a good build to learn the league with."
-        }
-      ],
-      "gateSteps": [
-        {
-          "id": "leveling-1-12",
-          "pass": true,
-          "level": 12,
-          "dps": 66,
-          "band": "until-12"
-        },
-        {
-          "id": "leveling-12-28",
-          "pass": true,
-          "level": 28,
-          "dps": 125,
-          "band": "until-28"
-        },
-        {
-          "id": "leveling-28-38",
-          "pass": true,
-          "level": 38,
-          "dps": 255,
-          "band": "until-28"
-        },
-        {
-          "id": "leveling-38-68",
-          "pass": true,
-          "level": 68,
-          "dps": 4148,
-          "band": "until-68"
-        },
-        {
-          "id": "maps-white",
-          "pass": true,
-          "level": 80,
-          "dps": 5021,
-          "band": "maps-early"
-        },
-        {
-          "id": "maps-red",
-          "pass": true,
-          "level": 90,
-          "dps": 19504,
-          "band": "maps-red"
-        },
-        {
-          "id": "endgame-pinnacle",
-          "pass": true,
-          "level": 96,
-          "dps": 30129,
-          "band": "pinnacle"
         }
       ],
       "filter": {
@@ -3443,10 +3267,12 @@
       "family": "minion",
       "mainSkill": "Summon Stone Golem",
       "summary": "Golem Elementalist with a small Stone Golem pack. The golems are permanent, aggressive and easy to keep alive; the same caster gear as the Witch minion builds carries them. No required unique, low APM and a good Dad build.",
-      "status": "verified",
-      "seedHash": "bdaff1e91a30",
-      "calibrated": true,
-      "verifiedAt": "2026-11-29T20:40:41.129Z",
+      "status": "stale",
+      "seedHash": "0176e9e55ba9",
+      "stale": {
+        "status": "waiting-for-pob",
+        "reason": "This build has not been verified against a patch fact set."
+      },
       "ratings": {
         "tankiness": 6,
         "singleTarget": 6,
@@ -3460,11 +3286,6 @@
       },
       "chips": [
         {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets with no required unique."
-        },
-        {
           "label": "Covens",
           "kind": "season",
           "title": "Created for, or last updated for, the Covens league."
@@ -3474,65 +3295,9 @@
           "kind": "playstyle"
         },
         {
-          "label": "Hardcore",
-          "kind": "defence",
-          "title": "Passes the published defensive thresholds at red maps and pinnacle. Still a guide, not a guarantee."
-        },
-        {
           "label": "Dad",
           "kind": "note",
           "title": "Easy to play: low-APM, forgiving and a good build to learn the league with."
-        }
-      ],
-      "gateSteps": [
-        {
-          "id": "leveling-1-12",
-          "pass": true,
-          "level": 12,
-          "dps": 50,
-          "band": "until-12"
-        },
-        {
-          "id": "leveling-12-28",
-          "pass": true,
-          "level": 28,
-          "dps": 126,
-          "band": "until-28"
-        },
-        {
-          "id": "leveling-28-38",
-          "pass": true,
-          "level": 38,
-          "dps": 327,
-          "band": "until-28"
-        },
-        {
-          "id": "leveling-38-68",
-          "pass": true,
-          "level": 68,
-          "dps": 4050,
-          "band": "until-68"
-        },
-        {
-          "id": "maps-white",
-          "pass": true,
-          "level": 80,
-          "dps": 4793,
-          "band": "maps-early"
-        },
-        {
-          "id": "maps-red",
-          "pass": true,
-          "level": 90,
-          "dps": 22654,
-          "band": "maps-red"
-        },
-        {
-          "id": "endgame-pinnacle",
-          "pass": true,
-          "level": 96,
-          "dps": 40244,
-          "band": "pinnacle"
         }
       ],
       "filter": {
@@ -3616,10 +3381,12 @@
       "family": "minion",
       "mainSkill": "Summon Raging Spirit",
       "summary": "League-start minion build that trades skeletons for a swarm of raging spirits. The spirits are temporary, aggressive and scale with minion damage, so the same budget caster gear that proves the skeleton build proves this one. No required unique.",
-      "status": "verified",
-      "seedHash": "517f6ef4d8ce",
-      "calibrated": true,
-      "verifiedAt": "2026-11-29T20:40:42.002Z",
+      "status": "stale",
+      "seedHash": "0f2ca5ae4778",
+      "stale": {
+        "status": "waiting-for-pob",
+        "reason": "This build has not been verified against a patch fact set."
+      },
       "ratings": {
         "tankiness": 5,
         "singleTarget": 8,
@@ -3633,11 +3400,6 @@
       },
       "chips": [
         {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets with no required unique."
-        },
-        {
           "label": "Covens",
           "kind": "season",
           "title": "Created for, or last updated for, the Covens league."
@@ -3647,65 +3409,9 @@
           "kind": "playstyle"
         },
         {
-          "label": "Hardcore",
-          "kind": "defence",
-          "title": "Passes the published defensive thresholds at red maps and pinnacle. Still a guide, not a guarantee."
-        },
-        {
           "label": "Dad",
           "kind": "note",
           "title": "Easy to play: low-APM, forgiving and a good build to learn the league with."
-        }
-      ],
-      "gateSteps": [
-        {
-          "id": "leveling-1-12",
-          "pass": true,
-          "level": 12,
-          "dps": 337,
-          "band": "until-12"
-        },
-        {
-          "id": "leveling-12-28",
-          "pass": true,
-          "level": 28,
-          "dps": 1205,
-          "band": "until-28"
-        },
-        {
-          "id": "leveling-28-38",
-          "pass": true,
-          "level": 38,
-          "dps": 2652,
-          "band": "until-28"
-        },
-        {
-          "id": "leveling-38-68",
-          "pass": true,
-          "level": 68,
-          "dps": 47478,
-          "band": "until-68"
-        },
-        {
-          "id": "maps-white",
-          "pass": true,
-          "level": 80,
-          "dps": 56181,
-          "band": "maps-early"
-        },
-        {
-          "id": "maps-red",
-          "pass": true,
-          "level": 90,
-          "dps": 142182,
-          "band": "maps-red"
-        },
-        {
-          "id": "endgame-pinnacle",
-          "pass": true,
-          "level": 96,
-          "dps": 207643,
-          "band": "pinnacle"
         }
       ],
       "filter": {
@@ -3789,10 +3495,12 @@
       "family": "minion",
       "mainSkill": "Summon Skeletons",
       "summary": "League-start minion build. Skeletons do the damage, so a bad weapon is not a brick: cap your resistances, keep your minions alive, and the damage arrives with the gem levels. No required uniques, which is why it is the first build the pipeline proves.",
-      "status": "verified",
-      "seedHash": "33564c1bfc30",
-      "calibrated": true,
-      "verifiedAt": "2026-11-29T20:40:43.593Z",
+      "status": "stale",
+      "seedHash": "73a1e5333a48",
+      "stale": {
+        "status": "waiting-for-pob",
+        "reason": "This build has not been verified against a patch fact set."
+      },
       "ratings": {
         "tankiness": 5,
         "singleTarget": 9,
@@ -3806,11 +3514,6 @@
       },
       "chips": [
         {
-          "label": "SSF",
-          "kind": "ssf",
-          "title": "Verified against self-found budgets with no required unique."
-        },
-        {
           "label": "Covens",
           "kind": "season",
           "title": "Created for, or last updated for, the Covens league."
@@ -3818,11 +3521,6 @@
         {
           "label": "Minion",
           "kind": "playstyle"
-        },
-        {
-          "label": "Hardcore",
-          "kind": "defence",
-          "title": "Passes the published defensive thresholds at red maps and pinnacle. Still a guide, not a guarantee."
         },
         {
           "label": "Dad",
@@ -3833,57 +3531,6 @@
           "label": "Boss killer",
           "kind": "note",
           "title": "Single-target damage is the build’s defining strength."
-        }
-      ],
-      "gateSteps": [
-        {
-          "id": "leveling-1-12",
-          "pass": true,
-          "level": 12,
-          "dps": 75,
-          "band": "until-12"
-        },
-        {
-          "id": "leveling-12-28",
-          "pass": true,
-          "level": 28,
-          "dps": 367,
-          "band": "until-28"
-        },
-        {
-          "id": "leveling-28-38",
-          "pass": true,
-          "level": 38,
-          "dps": 775,
-          "band": "until-28"
-        },
-        {
-          "id": "leveling-38-68",
-          "pass": true,
-          "level": 68,
-          "dps": 40768,
-          "band": "until-68"
-        },
-        {
-          "id": "maps-white",
-          "pass": true,
-          "level": 80,
-          "dps": 55160,
-          "band": "maps-early"
-        },
-        {
-          "id": "maps-red",
-          "pass": true,
-          "level": 90,
-          "dps": 218505,
-          "band": "maps-red"
-        },
-        {
-          "id": "endgame-pinnacle",
-          "pass": true,
-          "level": 96,
-          "dps": 419191,
-          "band": "pinnacle"
         }
       ],
       "filter": {
