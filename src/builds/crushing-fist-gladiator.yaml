@@ -59,7 +59,7 @@ guide:
       a rare tower shield and the Gladiator block nodes carry it; no unique is
       required.
     facts: [mainSkill, ascendancyId, gates.maps-red.metrics.dps, gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.life, gates.endgame-pinnacle.metrics.maxHit]
-    signed: { by: "maintainer", at: "2026-11-29T00:00:00Z" }
+    signed: { by: "maintainer", at: "2026-11-29T22:46:46.430Z" }
   leveling:
     text: >-
       Level with Cleave, because retaliation skills cannot be used until you
@@ -434,3 +434,4 @@ changelog:
       - "First guide for the Covens league: a Gladiator block tank built around the 3.30 retaliation skills."
       - "Crushing Fist is the measured main skill from the fifth link; Cleave and Double Strike carry acts 1-4 because retaliation needs a block first."
       - "Determined Survivor, More Than Skill, Measured Retaliation and War of Attrition are the four labs."
+

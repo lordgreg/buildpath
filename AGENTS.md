@@ -160,7 +160,10 @@ scripts/       YAML compiler and data extractors
 3. Run `builds:patch-facts`, `builds:calibrate`, `builds:verify` and then
    `builds:publish-pobs` (network: it creates a public pobb.in paste per build).
    Commit the updated `patch-facts.json` and `builds/pob-links.json`; tests fail
-   if a link's code hash or a build's patch hash is stale.
+   if a link's code hash or a build's patch hash is stale. When a change moves a
+   measured value, re-sign the affected guide section first
+   (`npm run builds:sign -- --build <id> --section summary --by <name>`): a
+   signed summary whose facts moved is compiled back to `draft`.
 4. Commit, tag `v<version>`, then push the commit **and the tag**
    (`git push origin master --follow-tags`). An unpushed tag is invisible to
    GitHub.
