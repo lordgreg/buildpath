@@ -26,6 +26,22 @@ SCRIPTS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIXTURES = os.path.join(SCRIPTS, "fixtures")
 
 
+def repo_root(start=SCRIPTS):
+    """The BuildPath checkout the skill is being validated against.
+
+    Found by walking up to `package.json` instead of counting directories, so
+    the skill keeps working wherever it is installed in the agent's config.
+    """
+    current = os.path.abspath(start)
+    while True:
+        if os.path.exists(os.path.join(current, "package.json")):
+            return current
+        parent = os.path.dirname(current)
+        if parent == current:
+            raise RuntimeError("not inside the BuildPath repository")
+        current = parent
+
+
 def run(script, *args):
     return subprocess.run([sys.executable, os.path.join(SCRIPTS, script)] + list(args),
                           capture_output=True, text=True)
@@ -543,7 +559,7 @@ class PobCalcTest(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.root, True)
-        self.repo = os.path.dirname(os.path.dirname(os.path.dirname(SCRIPTS)))
+        self.repo = repo_root()
         self.pob_code = os.path.join(self.repo, "public", "builds",
                                      "boneshatter-juggernaut.pob")
 
@@ -630,7 +646,7 @@ class PobStatsTest(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.root, True)
-        self.repo = os.path.dirname(os.path.dirname(os.path.dirname(SCRIPTS)))
+        self.repo = repo_root()
         code = os.path.join(self.repo, "public", "builds", "boneshatter-juggernaut.pob")
         self.xml = os.path.join(self.root, "build.xml")
         result = run("pob_calc.py", "decode", "--code-file", code, "--out", self.xml)
@@ -1217,7 +1233,7 @@ class BatchTest(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.root, True)
-        self.repo = os.path.dirname(os.path.dirname(os.path.dirname(SCRIPTS)))
+        self.repo = repo_root()
         self.builds = os.path.join(self.repo, "public", "builds")
 
     def test_offline_batch_checks_every_published_guide(self):
@@ -1254,7 +1270,7 @@ class BatchPobTest(unittest.TestCase):
     def test_batch_measures_published_guides(self):
         root = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, root, True)
-        repo = os.path.dirname(os.path.dirname(os.path.dirname(SCRIPTS)))
+        repo = repo_root()
         result = run("pob_calc.py", "batch", "--dir", os.path.join(repo, "public", "builds"),
                      "--limit", "2", "--out", os.path.join(root, "report.json"))
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -1272,7 +1288,7 @@ class CalibrateTest(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.root, True)
-        self.repo = os.path.dirname(os.path.dirname(os.path.dirname(SCRIPTS)))
+        self.repo = repo_root()
         self.builds = os.path.join(self.repo, "src", "generated", "builds")
         self.defaults = os.path.join(os.path.dirname(SCRIPTS), "references",
                                      "gates.default.json")
@@ -1331,7 +1347,7 @@ class BridgeTest(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, self.root, True)
-        self.repo = os.path.dirname(os.path.dirname(os.path.dirname(SCRIPTS)))
+        self.repo = repo_root()
         self.builds = os.path.join(self.repo, "src", "generated", "builds")
 
     def test_maps_and_validates_every_build(self):

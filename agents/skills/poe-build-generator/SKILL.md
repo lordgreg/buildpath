@@ -444,7 +444,7 @@ manual, with a command for every scenario, is [`README.md`](./README.md).
   rules. Fields the repository does not carry stay `UNMEASURED`.
 
 `.github/workflows/validate-skill.yml` runs the tests, the offline guide audit, the bridge and the
-calibration sync check on every change under `skills/poe-build-generator/`; the PoB job is
+calibration sync check on every change under `agents/skills/poe-build-generator/`; the PoB job is
 manual (`workflow_dispatch`).
 
 `references/gates.default.json` ships thresholds calibrated from the repository's 23 verified

@@ -13,4 +13,4 @@ __pycache__/
 *.pyc
 
 # Generated calibration reports from the build-generator skill
-skills/poe-build-generator/reports/
+agents/skills/poe-build-generator/reports/

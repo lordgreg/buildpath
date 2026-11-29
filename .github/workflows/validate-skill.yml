@@ -10,14 +10,14 @@ name: Validate skill
 on:
   pull_request:
     paths:
-      - 'skills/poe-build-generator/**'
+      - 'agents/skills/poe-build-generator/**'
       - 'src/generated/builds/**'
       - 'public/builds/**'
       - '.github/workflows/validate-skill.yml'
   push:
     branches: [master]
     paths:
-      - 'skills/poe-build-generator/**'
+      - 'agents/skills/poe-build-generator/**'
       - 'src/generated/builds/**'
       - 'public/builds/**'
       - '.github/workflows/validate-skill.yml'
@@ -37,23 +37,23 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Script acceptance tests
-        run: python3 -m unittest discover -s skills/poe-build-generator/scripts/tests -v
+        run: python3 -m unittest discover -s agents/skills/poe-build-generator/scripts/tests -v
       - name: Every published guide decodes
         run: |
-          python3 skills/poe-build-generator/scripts/pob_calc.py batch --offline \
+          python3 agents/skills/poe-build-generator/scripts/pob_calc.py batch --offline \
             --dir public/builds --out .cache/skill-batch.json
       - name: Every compiled guide maps and validates
         run: |
-          python3 skills/poe-build-generator/scripts/bridge.py \
+          python3 agents/skills/poe-build-generator/scripts/bridge.py \
             --builds src/generated/builds --out-dir .cache/skill-bridge \
             --validate --strict
       - name: Gate defaults are calibrated
         # A build change that moves a threshold must update the committed
         # defaults in the same change. The writer is deterministic.
         run: |
-          python3 skills/poe-build-generator/scripts/calibrate.py \
+          python3 agents/skills/poe-build-generator/scripts/calibrate.py \
             --out .cache/gate-calibration.json --write
-          git diff --exit-code -- skills/poe-build-generator/references/gates.default.json
+          git diff --exit-code -- agents/skills/poe-build-generator/references/gates.default.json
 
   pob:
     if: github.event_name == 'workflow_dispatch'
@@ -92,8 +92,8 @@ jobs:
       - name: Acceptance tests with PoB
         run: |
           POB_TESTS=1 python3 -m unittest discover \
-            -s skills/poe-build-generator/scripts/tests -v
+            -s agents/skills/poe-build-generator/scripts/tests -v
       - name: Every published guide loads in PoB
         run: |
-          python3 skills/poe-build-generator/scripts/pob_calc.py batch \
+          python3 agents/skills/poe-build-generator/scripts/pob_calc.py batch \
             --dir public/builds --out .cache/skill-batch-live.json

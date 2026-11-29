@@ -21,7 +21,7 @@ an estimate.
 | Network | only for live RePoE / wiki / poe.ninja fetches | use local JSON/HTML sources |
 
 ```bash
-export SKILL=skills/poe-build-generator          # this directory
+export SKILL=agents/skills/poe-build-generator          # this directory
 export POB_SRC=.cache/pob/src                    # pinned PoB checkout
 export LUAJIT_PATH=$(command -v luajit)
 ```
@@ -35,7 +35,7 @@ is missing and exits 1. It does not estimate.
 ## 2. Layout
 
 ```
-skills/poe-build-generator/
+agents/skills/poe-build-generator/
   SKILL.md                              the contract
   README.md                              this file
   references/
@@ -79,7 +79,7 @@ Every script writes JSON to `--out` and a one-line summary to stdout. Exit codes
 ## 3. Quick start
 
 ```bash
-cd skills/poe-build-generator
+cd agents/skills/poe-build-generator
 mkdir -p generated-build/runs/1
 
 # 1. Parse the request (fails on a real conflict)
