@@ -2,6 +2,20 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.91.4 — 2026-11-29
+
+The index matches the committed seeds.
+
+- **The catalogue index is the compiler output for the committed seeds.** Two
+  parallel runs in one checkout had written index entries for a guide that is
+  not in the repository, and 0.91.3 shipped an index that also missed this
+  build's re-measured damage figures, so the deploy check found src/generated
+  dirty after a compile and refused to publish.
+- The index is rebuilt in a clean worktree from the twenty-four committed seeds
+  and proves the deploy condition: builds:build leaves src/generated unchanged
+  and all 864 tests pass. No guide content changed.
+- 864 tests.
+
 ## 0.91.3 — 2026-11-29
 
 The Gladiator publishes as verified again.

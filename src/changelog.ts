@@ -17,6 +17,18 @@ export const REPO_URL = 'https://github.com/lordgreg/buildpath';
 
 export const RELEASES: Release[] = [
   {
+    version: '0.91.4',
+    date: '2026-11-29',
+    title: 'The index matches the committed seeds',
+    notes: [
+      '**The catalogue index is the compiler output for the committed seeds.** Two parallel runs in one checkout had written index entries for a guide that is not in the repository, and 0.91.3 shipped an index that also missed this build\'s re-measured damage figures, so the deploy check found src/generated dirty after a compile and refused to publish.',
+      'The index is rebuilt in a clean worktree from the twenty-four committed seeds and proves the deploy condition: builds:build leaves src/generated unchanged and all 864 tests pass. No guide content changed.',
+      '864 tests.',
+    ],
+    commits: [],
+    compare: 'v0.91.3...v0.91.4',
+  },
+  {
     version: '0.91.3',
     date: '2026-11-29',
     title: 'The Gladiator publishes as verified again',
