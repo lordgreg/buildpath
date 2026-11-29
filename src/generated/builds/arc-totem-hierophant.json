@@ -1361,7 +1361,13 @@
         "manaCost": 9,
         "nodes": 11,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 63,
+          "dex": 14,
+          "int": 73
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -1685,7 +1691,13 @@
         "manaCost": 6,
         "nodes": 29,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 103,
+          "dex": 34,
+          "int": 143
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -2221,7 +2233,13 @@
         "manaCost": 12,
         "nodes": 41,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 133,
+          "dex": 34,
+          "int": 163
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -2916,7 +2934,13 @@
         "manaCost": 24,
         "nodes": 77,
         "sockets": 2,
-        "ascendancy": 7
+        "ascendancy": 7,
+        "attributes": {
+          "str": 193,
+          "dex": 34,
+          "int": 268
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -4084,7 +4108,13 @@
         "manaCost": 19,
         "nodes": 89,
         "sockets": 2,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 223,
+          "dex": 34,
+          "int": 288
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -5388,7 +5418,13 @@
         "manaCost": 31,
         "nodes": 104,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 263,
+          "dex": 34,
+          "int": 288
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -7025,7 +7061,13 @@
         "manaCost": 34,
         "nodes": 112,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 303,
+          "dex": 34,
+          "int": 288
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -8748,7 +8790,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-28T08:26:23.758Z"
+    "checkedAt": "2026-11-29T19:43:40.596Z"
   },
   "season": {
     "id": "covens",

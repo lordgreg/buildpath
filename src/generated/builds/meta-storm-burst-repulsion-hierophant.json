@@ -1672,7 +1672,13 @@
         "manaCost": 8,
         "nodes": 11,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 53,
+          "dex": 24,
+          "int": 63
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -2036,7 +2042,28 @@
         "manaCost": 15,
         "nodes": 29,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 93,
+          "dex": 34,
+          "int": 143
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Faster Attacks",
+            "slot": "Weapon 2",
+            "level": 6,
+            "attribute": "dex",
+            "required": 43
+          },
+          {
+            "gem": "Herald of Ice",
+            "slot": "Gloves",
+            "level": 4,
+            "attribute": "dex",
+            "required": 42
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2625,7 +2652,21 @@
         "manaCost": 6,
         "nodes": 41,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 93,
+          "dex": 34,
+          "int": 183
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Automation",
+            "slot": "Helmet",
+            "level": 5,
+            "attribute": "dex",
+            "required": 37
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -3822,7 +3863,56 @@
         "manaCost": 14,
         "nodes": 77,
         "sockets": 2,
-        "ascendancy": 7
+        "ascendancy": 7,
+        "attributes": {
+          "str": 103,
+          "dex": 34,
+          "int": 298
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Eternal Blessing",
+            "slot": "Weapon 2",
+            "level": 18,
+            "attribute": "str",
+            "required": 108
+          },
+          {
+            "gem": "Automation",
+            "slot": "Helmet",
+            "level": 19,
+            "attribute": "dex",
+            "required": 66
+          },
+          {
+            "gem": "More Duration",
+            "slot": "Helmet",
+            "level": 19,
+            "attribute": "str",
+            "required": 108
+          },
+          {
+            "gem": "High-Impact Mine",
+            "slot": "Gloves",
+            "level": 19,
+            "attribute": "dex",
+            "required": 47
+          },
+          {
+            "gem": "Charged Mines",
+            "slot": "Gloves",
+            "level": 19,
+            "attribute": "dex",
+            "required": 47
+          },
+          {
+            "gem": "Decoy Totem",
+            "slot": "Boots",
+            "level": 19,
+            "attribute": "str",
+            "required": 148
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -5026,7 +5116,42 @@
         "manaCost": 16,
         "nodes": 89,
         "sockets": 2,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 113,
+          "dex": 34,
+          "int": 318
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Automation",
+            "slot": "Helmet",
+            "level": 20,
+            "attribute": "dex",
+            "required": 68
+          },
+          {
+            "gem": "High-Impact Mine",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "dex",
+            "required": 48
+          },
+          {
+            "gem": "Charged Mines",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "dex",
+            "required": 48
+          },
+          {
+            "gem": "Decoy Totem",
+            "slot": "Boots",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -6366,7 +6491,35 @@
         "manaCost": 21,
         "nodes": 104,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 173,
+          "dex": 34,
+          "int": 333
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Automation",
+            "slot": "Helmet",
+            "level": 20,
+            "attribute": "dex",
+            "required": 68
+          },
+          {
+            "gem": "High-Impact Mine",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "dex",
+            "required": 48
+          },
+          {
+            "gem": "Charged Mines",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "dex",
+            "required": 48
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -8022,7 +8175,28 @@
         "manaCost": 26,
         "nodes": 112,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 196,
+          "dex": 47,
+          "int": 306
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Automation",
+            "slot": "Helmet",
+            "level": 21,
+            "attribute": "dex",
+            "required": 70
+          },
+          {
+            "gem": "Assassin's Mark",
+            "slot": "Gloves",
+            "level": 21,
+            "attribute": "dex",
+            "required": 70
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -9786,7 +9960,35 @@
         "manaCost": 26,
         "nodes": 112,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 196,
+          "dex": 47,
+          "int": 306
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Frost Shield",
+            "slot": "Weapon 1",
+            "level": 21,
+            "attribute": "dex",
+            "required": 70
+          },
+          {
+            "gem": "Automation",
+            "slot": "Helmet",
+            "level": 21,
+            "attribute": "dex",
+            "required": 70
+          },
+          {
+            "gem": "Assassin's Mark",
+            "slot": "Gloves",
+            "level": 21,
+            "attribute": "dex",
+            "required": 70
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -11557,7 +11759,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T12:10:32.831Z"
+    "checkedAt": "2026-11-29T19:51:47.009Z"
   },
   "season": {
     "id": "covens",

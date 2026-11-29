@@ -718,6 +718,26 @@ loadBuildFromXML(buildXml, spec.name or "verification")
 local output = build.calcsTab.mainOutput
 assert(output, "PoB produced no calculation output: " .. tostring(__mainObject__ and __mainObject__.promptMsg))
 
+-- Attribute requirements: the game refuses a gem whose Str/Dex/Int the
+-- character does not meet, but PoB keeps calculating with it. Report both sides
+-- so the verifier can refuse a build the reader cannot actually equip, instead
+-- of publishing a number that assumes unusable gems.
+local gemRequirements = {}
+for _, group in ipairs(build.skillsTab and build.skillsTab.socketGroupList or {}) do
+  for _, gem in ipairs(group.gemList or {}) do
+    if gem.gemData and gem.enabled ~= false then
+      gemRequirements[#gemRequirements + 1] = {
+        slot = tostring(group.slot or ""),
+        name = tostring(gem.nameSpec or ""),
+        level = tonumber(gem.level) or 0,
+        str = tonumber(gem.reqStr) or 0,
+        dex = tonumber(gem.reqDex) or 0,
+        int = tonumber(gem.reqInt) or 0,
+      }
+    end
+  end
+end
+
 -- Minion damage lives on the minion's own output, not the player's. Report the
 -- better of the two and say which, so a gate never compares against a zero that
 -- just means "the damage is not yours".
@@ -911,6 +931,10 @@ local result = {
   life = output.Life,
   energyShield = output.EnergyShield,
   ward = output.Ward,
+  str = output.Str,
+  dex = output.Dex,
+  int = output.Int,
+  gemRequirements = gemRequirements,
   ehp = output.TotalEHP,
   physicalMaxHit = output.PhysicalMaximumHitTaken,
   dps = dps,

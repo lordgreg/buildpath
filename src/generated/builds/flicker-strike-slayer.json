@@ -1272,7 +1272,13 @@
         "manaCost": 11,
         "nodes": 11,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 73,
+          "dex": 73,
+          "int": 14
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -1592,7 +1598,13 @@
         "manaCost": 14,
         "nodes": 29,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 133,
+          "dex": 103,
+          "int": 24
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -2127,7 +2139,21 @@
         "manaCost": 17,
         "nodes": 41,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 193,
+          "dex": 123,
+          "int": 24
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Cast when Damage Taken",
+            "slot": "Gloves",
+            "level": 1,
+            "attribute": "int",
+            "required": 27
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2812,7 +2838,35 @@
         "manaCost": 28,
         "nodes": 77,
         "sockets": 2,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 293,
+          "dex": 123,
+          "int": 24
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Flicker Strike",
+            "slot": "Body Armour",
+            "level": 19,
+            "attribute": "dex",
+            "required": 151
+          },
+          {
+            "gem": "Blood Rage",
+            "slot": "Weapon 1",
+            "level": 19,
+            "attribute": "dex",
+            "required": 151
+          },
+          {
+            "gem": "Cast when Damage Taken",
+            "slot": "Gloves",
+            "level": 5,
+            "attribute": "int",
+            "required": 33
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -3961,7 +4015,35 @@
         "manaCost": 28,
         "nodes": 89,
         "sockets": 2,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 343,
+          "dex": 123,
+          "int": 24
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Flicker Strike",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 155
+          },
+          {
+            "gem": "Blood Rage",
+            "slot": "Weapon 1",
+            "level": 20,
+            "attribute": "dex",
+            "required": 155
+          },
+          {
+            "gem": "Cast when Damage Taken",
+            "slot": "Gloves",
+            "level": 5,
+            "attribute": "int",
+            "required": 33
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -5244,7 +5326,28 @@
         "manaCost": 23,
         "nodes": 104,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 393,
+          "dex": 123,
+          "int": 34
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Flicker Strike",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 155
+          },
+          {
+            "gem": "Blood Rage",
+            "slot": "Weapon 1",
+            "level": 20,
+            "attribute": "dex",
+            "required": 155
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -6819,7 +6922,28 @@
         "manaCost": 23,
         "nodes": 112,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 443,
+          "dex": 123,
+          "int": 34
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Flicker Strike",
+            "slot": "Body Armour",
+            "level": 21,
+            "attribute": "dex",
+            "required": 159
+          },
+          {
+            "gem": "Blood Rage",
+            "slot": "Weapon 1",
+            "level": 21,
+            "attribute": "dex",
+            "required": 159
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -8478,7 +8602,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-28T08:27:24.575Z"
+    "checkedAt": "2026-11-29T19:44:42.473Z"
   },
   "season": {
     "id": "covens",

@@ -1489,7 +1489,13 @@
         "manaCost": 10,
         "nodes": 11,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 122,
+          "dex": 14,
+          "int": 14
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -1817,7 +1823,28 @@
         "manaCost": 17,
         "nodes": 29,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 212,
+          "dex": 39,
+          "int": 14
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Faster Attacks",
+            "slot": "Body Armour",
+            "level": 6,
+            "attribute": "dex",
+            "required": 43
+          },
+          {
+            "gem": "Vulnerability",
+            "slot": "Gloves",
+            "level": 2,
+            "attribute": "int",
+            "required": 28
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2375,7 +2402,42 @@
         "manaCost": 17,
         "nodes": 41,
         "sockets": 0,
-        "ascendancy": 3
+        "ascendancy": 3,
+        "attributes": {
+          "str": 282,
+          "dex": 39,
+          "int": 14
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Mana Leech",
+            "slot": "Body Armour",
+            "level": 4,
+            "attribute": "dex",
+            "required": 63
+          },
+          {
+            "gem": "Herald of Ash",
+            "slot": "Helmet",
+            "level": 7,
+            "attribute": "int",
+            "required": 37
+          },
+          {
+            "gem": "Cast when Damage Taken",
+            "slot": "Gloves",
+            "level": 1,
+            "attribute": "int",
+            "required": 27
+          },
+          {
+            "gem": "Vulnerability",
+            "slot": "Boots",
+            "level": 5,
+            "attribute": "int",
+            "required": 37
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -3081,7 +3143,35 @@
         "manaCost": 31,
         "nodes": 77,
         "sockets": 2,
-        "ascendancy": 7
+        "ascendancy": 7,
+        "attributes": {
+          "str": 382,
+          "dex": 49,
+          "int": 44
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Faster Attacks",
+            "slot": "Body Armour",
+            "level": 19,
+            "attribute": "dex",
+            "required": 106
+          },
+          {
+            "gem": "Herald of Purity",
+            "slot": "Helmet",
+            "level": 19,
+            "attribute": "int",
+            "required": 66
+          },
+          {
+            "gem": "Vulnerability",
+            "slot": "Boots",
+            "level": 19,
+            "attribute": "int",
+            "required": 66
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -4253,7 +4343,35 @@
         "manaCost": 31,
         "nodes": 89,
         "sockets": 2,
-        "ascendancy": 7
+        "ascendancy": 7,
+        "attributes": {
+          "str": 412,
+          "dex": 49,
+          "int": 54
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Faster Attacks",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 111
+          },
+          {
+            "gem": "Herald of Purity",
+            "slot": "Helmet",
+            "level": 20,
+            "attribute": "int",
+            "required": 68
+          },
+          {
+            "gem": "Vulnerability",
+            "slot": "Boots",
+            "level": 20,
+            "attribute": "int",
+            "required": 68
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -5562,7 +5680,28 @@
         "manaCost": 33,
         "nodes": 104,
         "sockets": 6,
-        "ascendancy": 7
+        "ascendancy": 7,
+        "attributes": {
+          "str": 422,
+          "dex": 49,
+          "int": 94
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Close Combat",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 70
+          },
+          {
+            "gem": "Faster Attacks",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 111
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -7167,7 +7306,28 @@
         "manaCost": 32,
         "nodes": 111,
         "sockets": 6,
-        "ascendancy": 7
+        "ascendancy": 7,
+        "attributes": {
+          "str": 422,
+          "dex": 64,
+          "int": 134
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Close Combat",
+            "slot": "Body Armour",
+            "level": 21,
+            "attribute": "dex",
+            "required": 72
+          },
+          {
+            "gem": "Faster Attacks",
+            "slot": "Body Armour",
+            "level": 21,
+            "attribute": "dex",
+            "required": 114
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -8843,7 +9003,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-28T13:50:39.552Z"
+    "checkedAt": "2026-11-29T19:42:30.739Z"
   },
   "season": {
     "id": "covens",

@@ -40,6 +40,12 @@ export const profileDefs = readYaml(resolve(seedsDir, 'gear/profiles.yaml'));
 export const eldritchDefs = readYaml(resolve(seedsDir, 'gear/eldritch.yaml'));
 export const checkpoints = readYaml(resolve(seedsDir, 'config/checkpoints.yaml'));
 export const gates = readYaml(resolve(root, 'scripts/builds/gates.yaml'));
+// Gems the published level-90 builds cannot equip. The verifier fails on any
+// unmet requirement that is not listed here, and on a listed gem that is no
+// longer short, so the list can only shrink. See the file's own comment.
+export const gemAttributeExceptions = readYaml(
+  resolve(seedsDir, 'config/gem-attribute-exceptions.yaml'),
+);
 
 /**
  * Hash only the thresholds, never the `calibrated` flag: flipping the flag is

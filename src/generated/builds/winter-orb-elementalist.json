@@ -1304,7 +1304,13 @@
         "manaCost": 8,
         "nodes": 11,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 24,
+          "dex": 24,
+          "int": 92
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -1635,7 +1641,35 @@
         "manaCost": 4,
         "nodes": 29,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 34,
+          "dex": 34,
+          "int": 172
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Added Cold Damage",
+            "slot": "Body Armour",
+            "level": 6,
+            "attribute": "dex",
+            "required": 43
+          },
+          {
+            "gem": "Hatred",
+            "slot": "Shield",
+            "level": 2,
+            "attribute": "dex",
+            "required": 41
+          },
+          {
+            "gem": "Herald of Ice",
+            "slot": "Helmet",
+            "level": 4,
+            "attribute": "dex",
+            "required": 42
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2204,7 +2238,56 @@
         "manaCost": 6,
         "nodes": 41,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 34,
+          "dex": 34,
+          "int": 232
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Added Cold Damage",
+            "slot": "Body Armour",
+            "level": 9,
+            "attribute": "dex",
+            "required": 61
+          },
+          {
+            "gem": "Hatred",
+            "slot": "Shield",
+            "level": 5,
+            "attribute": "dex",
+            "required": 53
+          },
+          {
+            "gem": "Determination",
+            "slot": "Shield",
+            "level": 5,
+            "attribute": "str",
+            "required": 83
+          },
+          {
+            "gem": "Herald of Ice",
+            "slot": "Helmet",
+            "level": 7,
+            "attribute": "dex",
+            "required": 54
+          },
+          {
+            "gem": "Cast when Damage Taken",
+            "slot": "Gloves",
+            "level": 1,
+            "attribute": "str",
+            "required": 39
+          },
+          {
+            "gem": "Immortal Call",
+            "slot": "Gloves",
+            "level": 3,
+            "attribute": "str",
+            "required": 88
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2925,7 +3008,56 @@
         "manaCost": 11,
         "nodes": 77,
         "sockets": 2,
-        "ascendancy": 7
+        "ascendancy": 7,
+        "attributes": {
+          "str": 84,
+          "dex": 74,
+          "int": 397
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Added Cold Damage",
+            "slot": "Body Armour",
+            "level": 19,
+            "attribute": "dex",
+            "required": 106
+          },
+          {
+            "gem": "Cold Penetration",
+            "slot": "Body Armour",
+            "level": 19,
+            "attribute": "dex",
+            "required": 108
+          },
+          {
+            "gem": "Hatred",
+            "slot": "Shield",
+            "level": 19,
+            "attribute": "dex",
+            "required": 95
+          },
+          {
+            "gem": "Determination",
+            "slot": "Shield",
+            "level": 19,
+            "attribute": "str",
+            "required": 151
+          },
+          {
+            "gem": "Herald of Ice",
+            "slot": "Helmet",
+            "level": 19,
+            "attribute": "dex",
+            "required": 95
+          },
+          {
+            "gem": "Immortal Call",
+            "slot": "Gloves",
+            "level": 18,
+            "attribute": "str",
+            "required": 151
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -4114,7 +4246,56 @@
         "manaCost": 11,
         "nodes": 89,
         "sockets": 2,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 104,
+          "dex": 74,
+          "int": 407
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Added Cold Damage",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 111
+          },
+          {
+            "gem": "Cold Penetration",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 111
+          },
+          {
+            "gem": "Hatred",
+            "slot": "Shield",
+            "level": 20,
+            "attribute": "dex",
+            "required": 98
+          },
+          {
+            "gem": "Determination",
+            "slot": "Shield",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          },
+          {
+            "gem": "Herald of Ice",
+            "slot": "Helmet",
+            "level": 20,
+            "attribute": "dex",
+            "required": 98
+          },
+          {
+            "gem": "Immortal Call",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -5437,7 +5618,63 @@
         "manaCost": 14,
         "nodes": 104,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 114,
+          "dex": 84,
+          "int": 417
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Added Cold Damage",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 111
+          },
+          {
+            "gem": "Cold Penetration",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 111
+          },
+          {
+            "gem": "Hypothermia",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 111
+          },
+          {
+            "gem": "Hatred",
+            "slot": "Shield",
+            "level": 20,
+            "attribute": "dex",
+            "required": 98
+          },
+          {
+            "gem": "Determination",
+            "slot": "Shield",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          },
+          {
+            "gem": "Herald of Ice",
+            "slot": "Helmet",
+            "level": 20,
+            "attribute": "dex",
+            "required": 98
+          },
+          {
+            "gem": "Immortal Call",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -7065,7 +7302,63 @@
         "manaCost": 14,
         "nodes": 111,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 144,
+          "dex": 84,
+          "int": 432
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Added Cold Damage",
+            "slot": "Body Armour",
+            "level": 21,
+            "attribute": "dex",
+            "required": 114
+          },
+          {
+            "gem": "Cold Penetration",
+            "slot": "Body Armour",
+            "level": 21,
+            "attribute": "dex",
+            "required": 114
+          },
+          {
+            "gem": "Hypothermia",
+            "slot": "Body Armour",
+            "level": 21,
+            "attribute": "dex",
+            "required": 114
+          },
+          {
+            "gem": "Hatred",
+            "slot": "Shield",
+            "level": 21,
+            "attribute": "dex",
+            "required": 100
+          },
+          {
+            "gem": "Determination",
+            "slot": "Shield",
+            "level": 21,
+            "attribute": "str",
+            "required": 159
+          },
+          {
+            "gem": "Herald of Ice",
+            "slot": "Helmet",
+            "level": 21,
+            "attribute": "dex",
+            "required": 100
+          },
+          {
+            "gem": "Immortal Call",
+            "slot": "Gloves",
+            "level": 21,
+            "attribute": "str",
+            "required": 159
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -8766,7 +9059,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-28T08:30:42.287Z"
+    "checkedAt": "2026-11-29T19:50:15.298Z"
   },
   "filter": {
     "slots": {

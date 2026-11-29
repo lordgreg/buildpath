@@ -1259,7 +1259,28 @@
         "manaCost": 10,
         "nodes": 11,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 24,
+          "dex": 14,
+          "int": 112
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Animate Weapon",
+            "slot": "Body Armour",
+            "level": 4,
+            "attribute": "dex",
+            "required": 21
+          },
+          {
+            "gem": "Chance to Poison",
+            "slot": "Body Armour",
+            "level": 5,
+            "attribute": "dex",
+            "required": 22
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -1597,7 +1618,42 @@
         "manaCost": 16,
         "nodes": 29,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 34,
+          "dex": 34,
+          "int": 182
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Animate Weapon",
+            "slot": "Body Armour",
+            "level": 8,
+            "attribute": "dex",
+            "required": 42
+          },
+          {
+            "gem": "Chance to Poison",
+            "slot": "Body Armour",
+            "level": 9,
+            "attribute": "dex",
+            "required": 48
+          },
+          {
+            "gem": "Desecrate",
+            "slot": "Weapon 1",
+            "level": 4,
+            "attribute": "dex",
+            "required": 42
+          },
+          {
+            "gem": "Determination",
+            "slot": "Shield",
+            "level": 2,
+            "attribute": "str",
+            "required": 64
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2152,7 +2208,63 @@
         "manaCost": 21,
         "nodes": 41,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 34,
+          "dex": 34,
+          "int": 232
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Animate Weapon",
+            "slot": "Body Armour",
+            "level": 10,
+            "attribute": "dex",
+            "required": 53
+          },
+          {
+            "gem": "Chance to Poison",
+            "slot": "Body Armour",
+            "level": 11,
+            "attribute": "dex",
+            "required": 60
+          },
+          {
+            "gem": "Vile Toxins",
+            "slot": "Body Armour",
+            "level": 1,
+            "attribute": "dex",
+            "required": 63
+          },
+          {
+            "gem": "Desecrate",
+            "slot": "Weapon 1",
+            "level": 7,
+            "attribute": "dex",
+            "required": 54
+          },
+          {
+            "gem": "Determination",
+            "slot": "Shield",
+            "level": 5,
+            "attribute": "str",
+            "required": 83
+          },
+          {
+            "gem": "Cast when Damage Taken",
+            "slot": "Gloves",
+            "level": 1,
+            "attribute": "str",
+            "required": 39
+          },
+          {
+            "gem": "Immortal Call",
+            "slot": "Gloves",
+            "level": 3,
+            "attribute": "str",
+            "required": 88
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2857,7 +2969,56 @@
         "manaCost": 45,
         "nodes": 77,
         "sockets": 2,
-        "ascendancy": 7
+        "ascendancy": 7,
+        "attributes": {
+          "str": 94,
+          "dex": 84,
+          "int": 322
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Animate Weapon",
+            "slot": "Body Armour",
+            "level": 19,
+            "attribute": "dex",
+            "required": 94
+          },
+          {
+            "gem": "Chance to Poison",
+            "slot": "Body Armour",
+            "level": 19,
+            "attribute": "dex",
+            "required": 106
+          },
+          {
+            "gem": "Vile Toxins",
+            "slot": "Body Armour",
+            "level": 18,
+            "attribute": "dex",
+            "required": 108
+          },
+          {
+            "gem": "Desecrate",
+            "slot": "Weapon 1",
+            "level": 19,
+            "attribute": "dex",
+            "required": 95
+          },
+          {
+            "gem": "Determination",
+            "slot": "Shield",
+            "level": 19,
+            "attribute": "str",
+            "required": 151
+          },
+          {
+            "gem": "Immortal Call",
+            "slot": "Gloves",
+            "level": 18,
+            "attribute": "str",
+            "required": 151
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -4039,7 +4200,28 @@
         "manaCost": 48,
         "nodes": 89,
         "sockets": 2,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 114,
+          "dex": 124,
+          "int": 322
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Determination",
+            "slot": "Shield",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          },
+          {
+            "gem": "Immortal Call",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -5361,7 +5543,28 @@
         "manaCost": 55,
         "nodes": 104,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 114,
+          "dex": 134,
+          "int": 342
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Determination",
+            "slot": "Shield",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          },
+          {
+            "gem": "Immortal Call",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -6979,7 +7182,28 @@
         "manaCost": 57,
         "nodes": 108,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 114,
+          "dex": 134,
+          "int": 342
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Determination",
+            "slot": "Shield",
+            "level": 21,
+            "attribute": "str",
+            "required": 159
+          },
+          {
+            "gem": "Immortal Call",
+            "slot": "Gloves",
+            "level": 21,
+            "attribute": "str",
+            "required": 159
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -8635,7 +8859,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-28T08:28:40.603Z"
+    "checkedAt": "2026-11-29T19:48:26.268Z"
   },
   "filter": {
     "slots": {

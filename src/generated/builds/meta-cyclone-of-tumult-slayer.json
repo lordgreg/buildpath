@@ -1365,7 +1365,21 @@
         "manaCost": 10,
         "nodes": 11,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 73,
+          "dex": 73,
+          "int": 14
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Frostblink",
+            "slot": "Gloves",
+            "level": 4,
+            "attribute": "int",
+            "required": 33
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -1682,7 +1696,21 @@
         "manaCost": 14,
         "nodes": 29,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 113,
+          "dex": 103,
+          "int": 34
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Frostblink",
+            "slot": "Gloves",
+            "level": 8,
+            "attribute": "int",
+            "required": 67
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2221,7 +2249,35 @@
         "manaCost": 7,
         "nodes": 41,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 143,
+          "dex": 143,
+          "int": 34
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Desecrate",
+            "slot": "Boots",
+            "level": 7,
+            "attribute": "int",
+            "required": 37
+          },
+          {
+            "gem": "Frostblink",
+            "slot": "Gloves",
+            "level": 10,
+            "attribute": "int",
+            "required": 83
+          },
+          {
+            "gem": "Purity of Elements",
+            "slot": "Helmet",
+            "level": 5,
+            "attribute": "int",
+            "required": 53
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -3392,7 +3448,49 @@
         "manaCost": 9,
         "nodes": 77,
         "sockets": 2,
-        "ascendancy": 7
+        "ascendancy": 7,
+        "attributes": {
+          "str": 243,
+          "dex": 143,
+          "int": 34
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Assassin's Mark",
+            "slot": "Boots",
+            "level": 19,
+            "attribute": "int",
+            "required": 95
+          },
+          {
+            "gem": "Frostblink",
+            "slot": "Gloves",
+            "level": 19,
+            "attribute": "int",
+            "required": 148
+          },
+          {
+            "gem": "Blood Rage",
+            "slot": "Gloves",
+            "level": 19,
+            "attribute": "dex",
+            "required": 151
+          },
+          {
+            "gem": "Automation",
+            "slot": "Gloves",
+            "level": 19,
+            "attribute": "int",
+            "required": 95
+          },
+          {
+            "gem": "Purity of Elements",
+            "slot": "Helmet",
+            "level": 19,
+            "attribute": "int",
+            "required": 95
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -4585,7 +4683,56 @@
         "manaCost": 8,
         "nodes": 89,
         "sockets": 2,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 293,
+          "dex": 153,
+          "int": 34
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Increased Critical Strikes",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "int",
+            "required": 111
+          },
+          {
+            "gem": "Assassin's Mark",
+            "slot": "Boots",
+            "level": 20,
+            "attribute": "int",
+            "required": 98
+          },
+          {
+            "gem": "Frostblink",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "int",
+            "required": 155
+          },
+          {
+            "gem": "Blood Rage",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "dex",
+            "required": 155
+          },
+          {
+            "gem": "Automation",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "int",
+            "required": 98
+          },
+          {
+            "gem": "Purity of Elements",
+            "slot": "Helmet",
+            "level": 20,
+            "attribute": "int",
+            "required": 98
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -5908,7 +6055,70 @@
         "manaCost": 23,
         "nodes": 104,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 333,
+          "dex": 163,
+          "int": 44
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Infused Channelling",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "int",
+            "required": 70
+          },
+          {
+            "gem": "Purity of Elements",
+            "slot": "Weapon 1",
+            "level": 20,
+            "attribute": "int",
+            "required": 98
+          },
+          {
+            "gem": "Herald of Purity",
+            "slot": "Weapon 1",
+            "level": 20,
+            "attribute": "int",
+            "required": 68
+          },
+          {
+            "gem": "Assassin's Mark",
+            "slot": "Boots",
+            "level": 20,
+            "attribute": "int",
+            "required": 98
+          },
+          {
+            "gem": "Frostblink",
+            "slot": "Boots",
+            "level": 20,
+            "attribute": "int",
+            "required": 155
+          },
+          {
+            "gem": "Automation",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "int",
+            "required": 98
+          },
+          {
+            "gem": "Cooldown Recovery",
+            "slot": "Gloves",
+            "level": 10,
+            "attribute": "int",
+            "required": 89
+          },
+          {
+            "gem": "Vulnerability",
+            "slot": "Ring 2",
+            "level": 20,
+            "attribute": "int",
+            "required": 68
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -7529,7 +7739,70 @@
         "manaCost": 23,
         "nodes": 112,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 393,
+          "dex": 163,
+          "int": 44
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Infused Channelling",
+            "slot": "Body Armour",
+            "level": 21,
+            "attribute": "int",
+            "required": 72
+          },
+          {
+            "gem": "Purity of Elements",
+            "slot": "Weapon 1",
+            "level": 21,
+            "attribute": "int",
+            "required": 100
+          },
+          {
+            "gem": "Herald of Purity",
+            "slot": "Weapon 1",
+            "level": 21,
+            "attribute": "int",
+            "required": 70
+          },
+          {
+            "gem": "Assassin's Mark",
+            "slot": "Boots",
+            "level": 21,
+            "attribute": "int",
+            "required": 100
+          },
+          {
+            "gem": "Frostblink",
+            "slot": "Boots",
+            "level": 21,
+            "attribute": "int",
+            "required": 159
+          },
+          {
+            "gem": "Automation",
+            "slot": "Gloves",
+            "level": 21,
+            "attribute": "int",
+            "required": 100
+          },
+          {
+            "gem": "Cooldown Recovery",
+            "slot": "Gloves",
+            "level": 15,
+            "attribute": "int",
+            "required": 93
+          },
+          {
+            "gem": "Vulnerability",
+            "slot": "Ring 2",
+            "level": 21,
+            "attribute": "int",
+            "required": 70
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -9233,7 +9506,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T12:09:10.762Z"
+    "checkedAt": "2026-11-29T19:46:48.869Z"
   },
   "season": {
     "id": "covens",

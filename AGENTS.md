@@ -90,6 +90,11 @@ scripts/       YAML compiler and data extractors
 - **Guide steps are authored, never generated from their trigger** (D32). A step
   id is stable; moving a trigger must not rename a URL, a PoB set or a
   calibration key. There are no step-id aliases or URL fallbacks.
+- **A gem the character cannot equip fails the build.** The oracle reports every
+  enabled gem's Str/Dex/Int requirement and the character's attributes;
+  `builds:verify` fails a checkpoint when one is unmet. Known shortfalls live in
+  `src/builds/config/gem-attribute-exceptions.yaml`, which can only shrink: a
+  listed gem that is no longer short fails the run.
 - "My rules" are keyed by selection; presets always regenerate from the latest
   preset version.
 - Conventional Commits (`feat:`, `fix:`, `chore:`, `refactor:`, `docs:`,

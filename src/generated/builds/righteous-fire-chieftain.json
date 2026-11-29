@@ -1225,7 +1225,28 @@
         "manaCost": 9,
         "nodes": 11,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 112,
+          "dex": 14,
+          "int": 24
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Rolling Magma",
+            "slot": "Body Armour",
+            "level": 5,
+            "attribute": "int",
+            "required": 31
+          },
+          {
+            "gem": "Flame Dash",
+            "slot": "Weapon 1",
+            "level": 1,
+            "attribute": "int",
+            "required": 29
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -1553,7 +1574,70 @@
         "manaCost": 23,
         "nodes": 29,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 222,
+          "dex": 34,
+          "int": 34
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Fire Trap",
+            "slot": "Body Armour",
+            "level": 5,
+            "attribute": "dex",
+            "required": 41
+          },
+          {
+            "gem": "Elemental Focus",
+            "slot": "Body Armour",
+            "level": 3,
+            "attribute": "int",
+            "required": 45
+          },
+          {
+            "gem": "Efficacy",
+            "slot": "Body Armour",
+            "level": 6,
+            "attribute": "int",
+            "required": 43
+          },
+          {
+            "gem": "Concentrated Effect",
+            "slot": "Body Armour",
+            "level": 3,
+            "attribute": "int",
+            "required": 45
+          },
+          {
+            "gem": "Flame Dash",
+            "slot": "Weapon 1",
+            "level": 5,
+            "attribute": "int",
+            "required": 60
+          },
+          {
+            "gem": "Arcane Surge",
+            "slot": "Weapon 1",
+            "level": 9,
+            "attribute": "int",
+            "required": 48
+          },
+          {
+            "gem": "Malevolence",
+            "slot": "Helmet",
+            "level": 2,
+            "attribute": "int",
+            "required": 41
+          },
+          {
+            "gem": "Flammability",
+            "slot": "Gloves",
+            "level": 2,
+            "attribute": "int",
+            "required": 41
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2107,7 +2191,70 @@
         "manaCost": 28,
         "nodes": 41,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 302,
+          "dex": 34,
+          "int": 44
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Fire Trap",
+            "slot": "Body Armour",
+            "level": 8,
+            "attribute": "dex",
+            "required": 55
+          },
+          {
+            "gem": "Elemental Focus",
+            "slot": "Body Armour",
+            "level": 7,
+            "attribute": "int",
+            "required": 63
+          },
+          {
+            "gem": "Swift Affliction",
+            "slot": "Body Armour",
+            "level": 4,
+            "attribute": "dex",
+            "required": 63
+          },
+          {
+            "gem": "Flame Dash",
+            "slot": "Weapon 1",
+            "level": 8,
+            "attribute": "int",
+            "required": 83
+          },
+          {
+            "gem": "Arcane Surge",
+            "slot": "Weapon 1",
+            "level": 11,
+            "attribute": "int",
+            "required": 60
+          },
+          {
+            "gem": "Malevolence",
+            "slot": "Helmet",
+            "level": 5,
+            "attribute": "dex",
+            "required": 37
+          },
+          {
+            "gem": "Malevolence",
+            "slot": "Helmet",
+            "level": 5,
+            "attribute": "int",
+            "required": 53
+          },
+          {
+            "gem": "Flammability",
+            "slot": "Gloves",
+            "level": 5,
+            "attribute": "int",
+            "required": 53
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2795,7 +2942,42 @@
         "manaCost": 62,
         "nodes": 77,
         "sockets": 2,
-        "ascendancy": 7
+        "ascendancy": 7,
+        "attributes": {
+          "str": 450,
+          "dex": 34,
+          "int": 129
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Fire Trap",
+            "slot": "Body Armour",
+            "level": 19,
+            "attribute": "dex",
+            "required": 95
+          },
+          {
+            "gem": "Swift Affliction",
+            "slot": "Body Armour",
+            "level": 19,
+            "attribute": "dex",
+            "required": 108
+          },
+          {
+            "gem": "Flame Dash",
+            "slot": "Weapon 1",
+            "level": 19,
+            "attribute": "int",
+            "required": 151
+          },
+          {
+            "gem": "Malevolence",
+            "slot": "Helmet",
+            "level": 19,
+            "attribute": "dex",
+            "required": 66
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -3953,7 +4135,42 @@
         "manaCost": 66,
         "nodes": 89,
         "sockets": 2,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 450,
+          "dex": 44,
+          "int": 149
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Fire Trap",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 98
+          },
+          {
+            "gem": "Swift Affliction",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 111
+          },
+          {
+            "gem": "Flame Dash",
+            "slot": "Weapon 1",
+            "level": 20,
+            "attribute": "int",
+            "required": 155
+          },
+          {
+            "gem": "Malevolence",
+            "slot": "Helmet",
+            "level": 20,
+            "attribute": "dex",
+            "required": 68
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -5244,7 +5461,28 @@
         "manaCost": 0,
         "nodes": 104,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 620,
+          "dex": 44,
+          "int": 199
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Swift Affliction",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 111
+          },
+          {
+            "gem": "Malevolence",
+            "slot": "Helmet",
+            "level": 20,
+            "attribute": "dex",
+            "required": 68
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -6851,7 +7089,28 @@
         "manaCost": 0,
         "nodes": 112,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 620,
+          "dex": 44,
+          "int": 224
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Swift Affliction",
+            "slot": "Body Armour",
+            "level": 21,
+            "attribute": "dex",
+            "required": 114
+          },
+          {
+            "gem": "Malevolence",
+            "slot": "Helmet",
+            "level": 21,
+            "attribute": "dex",
+            "required": 70
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -8542,7 +8801,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-28T08:28:55.862Z"
+    "checkedAt": "2026-11-29T19:48:41.880Z"
   },
   "filter": {
     "slots": {

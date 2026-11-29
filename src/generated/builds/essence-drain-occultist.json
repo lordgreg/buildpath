@@ -1163,7 +1163,13 @@
         "manaCost": 13,
         "nodes": 11,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 24,
+          "dex": 14,
+          "int": 102
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -1489,7 +1495,35 @@
         "manaCost": 24,
         "nodes": 29,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 24,
+          "dex": 24,
+          "int": 192
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Essence Drain",
+            "slot": "Body Armour",
+            "level": 5,
+            "attribute": "dex",
+            "required": 28
+          },
+          {
+            "gem": "Contagion",
+            "slot": "Weapon 1",
+            "level": 8,
+            "attribute": "dex",
+            "required": 29
+          },
+          {
+            "gem": "Despair",
+            "slot": "Helmet",
+            "level": 2,
+            "attribute": "dex",
+            "required": 28
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2029,7 +2063,42 @@
         "manaCost": 38,
         "nodes": 41,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 34,
+          "dex": 34,
+          "int": 242
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Essence Drain",
+            "slot": "Body Armour",
+            "level": 8,
+            "attribute": "dex",
+            "required": 38
+          },
+          {
+            "gem": "Swift Affliction",
+            "slot": "Body Armour",
+            "level": 4,
+            "attribute": "dex",
+            "required": 63
+          },
+          {
+            "gem": "Contagion",
+            "slot": "Weapon 1",
+            "level": 10,
+            "attribute": "dex",
+            "required": 37
+          },
+          {
+            "gem": "Despair",
+            "slot": "Helmet",
+            "level": 5,
+            "attribute": "dex",
+            "required": 37
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2716,7 +2785,42 @@
         "manaCost": 56,
         "nodes": 77,
         "sockets": 2,
-        "ascendancy": 7
+        "ascendancy": 7,
+        "attributes": {
+          "str": 54,
+          "dex": 64,
+          "int": 397
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Essence Drain",
+            "slot": "Body Armour",
+            "level": 19,
+            "attribute": "dex",
+            "required": 66
+          },
+          {
+            "gem": "Swift Affliction",
+            "slot": "Body Armour",
+            "level": 19,
+            "attribute": "dex",
+            "required": 108
+          },
+          {
+            "gem": "Contagion",
+            "slot": "Weapon 1",
+            "level": 19,
+            "attribute": "dex",
+            "required": 65
+          },
+          {
+            "gem": "Despair",
+            "slot": "Helmet",
+            "level": 19,
+            "attribute": "dex",
+            "required": 66
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -3871,7 +3975,21 @@
         "manaCost": 58,
         "nodes": 89,
         "sockets": 2,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 54,
+          "dex": 104,
+          "int": 397
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Swift Affliction",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 111
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -5162,7 +5280,13 @@
         "manaCost": 64,
         "nodes": 104,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 64,
+          "dex": 144,
+          "int": 407
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -6750,7 +6874,13 @@
         "manaCost": 67,
         "nodes": 112,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 84,
+          "dex": 144,
+          "int": 422
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -8424,7 +8554,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-28T08:27:09.418Z"
+    "checkedAt": "2026-11-29T19:44:27.037Z"
   },
   "filter": {
     "slots": {

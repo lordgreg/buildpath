@@ -1367,7 +1367,13 @@
         "manaCost": 9,
         "nodes": 11,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 24,
+          "dex": 24,
+          "int": 92
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -1691,7 +1697,21 @@
         "manaCost": 25,
         "nodes": 29,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 24,
+          "dex": 24,
+          "int": 182
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Wave of Conviction",
+            "slot": "Gloves",
+            "level": 4,
+            "attribute": "str",
+            "required": 29
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2245,7 +2265,28 @@
         "manaCost": 38,
         "nodes": 41,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 54,
+          "dex": 44,
+          "int": 232
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Determination",
+            "slot": "Boots",
+            "level": 5,
+            "attribute": "str",
+            "required": 83
+          },
+          {
+            "gem": "Enduring Cry",
+            "slot": "Gloves",
+            "level": 8,
+            "attribute": "str",
+            "required": 83
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2949,7 +2990,28 @@
         "manaCost": 45,
         "nodes": 77,
         "sockets": 2,
-        "ascendancy": 7
+        "ascendancy": 7,
+        "attributes": {
+          "str": 94,
+          "dex": 54,
+          "int": 347
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Determination",
+            "slot": "Boots",
+            "level": 19,
+            "attribute": "str",
+            "required": 151
+          },
+          {
+            "gem": "Enduring Cry",
+            "slot": "Gloves",
+            "level": 19,
+            "attribute": "str",
+            "required": 151
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -4122,7 +4184,35 @@
         "manaCost": 47,
         "nodes": 89,
         "sockets": 2,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 124,
+          "dex": 64,
+          "int": 397
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Arctic Armour",
+            "slot": "Helmet",
+            "level": 20,
+            "attribute": "dex",
+            "required": 98
+          },
+          {
+            "gem": "Enduring Cry",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          },
+          {
+            "gem": "Determination",
+            "slot": "Boots",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -5430,7 +5520,35 @@
         "manaCost": 60,
         "nodes": 104,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 144,
+          "dex": 74,
+          "int": 407
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Arctic Armour",
+            "slot": "Helmet",
+            "level": 20,
+            "attribute": "dex",
+            "required": 98
+          },
+          {
+            "gem": "Enduring Cry",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          },
+          {
+            "gem": "Determination",
+            "slot": "Boots",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -7051,7 +7169,21 @@
         "manaCost": 62,
         "nodes": 112,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 184,
+          "dex": 74,
+          "int": 422
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Arctic Armour",
+            "slot": "Helmet",
+            "level": 21,
+            "attribute": "dex",
+            "required": 100
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -8757,7 +8889,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-28T08:26:08.651Z"
+    "checkedAt": "2026-11-29T19:43:25.212Z"
   },
   "season": {
     "id": "covens",

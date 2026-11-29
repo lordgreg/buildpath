@@ -1381,7 +1381,21 @@
         "manaCost": 10,
         "nodes": 11,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 24,
+          "dex": 24,
+          "int": 92
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Shield Charge",
+            "slot": "Weapon 1",
+            "level": 4,
+            "attribute": "str",
+            "required": 33
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -1724,7 +1738,35 @@
         "manaCost": 18,
         "nodes": 29,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 34,
+          "dex": 34,
+          "int": 192
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Chance to Poison",
+            "slot": "Body Armour",
+            "level": 9,
+            "attribute": "dex",
+            "required": 48
+          },
+          {
+            "gem": "Desecrate",
+            "slot": "Boots",
+            "level": 4,
+            "attribute": "dex",
+            "required": 42
+          },
+          {
+            "gem": "Herald of Purity",
+            "slot": "Weapon 1",
+            "level": 4,
+            "attribute": "str",
+            "required": 42
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2305,7 +2347,42 @@
         "manaCost": 42,
         "nodes": 29,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 34,
+          "dex": 34,
+          "int": 192
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Absolution",
+            "slot": "Body Armour",
+            "level": 8,
+            "attribute": "str",
+            "required": 55
+          },
+          {
+            "gem": "Desecrate",
+            "slot": "Boots",
+            "level": 7,
+            "attribute": "dex",
+            "required": 54
+          },
+          {
+            "gem": "Purity of Elements",
+            "slot": "Shield",
+            "level": 5,
+            "attribute": "str",
+            "required": 37
+          },
+          {
+            "gem": "Herald of Purity",
+            "slot": "Weapon 1",
+            "level": 7,
+            "attribute": "str",
+            "required": 54
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2882,7 +2959,35 @@
         "manaCost": 85,
         "nodes": 77,
         "sockets": 2,
-        "ascendancy": 7
+        "ascendancy": 7,
+        "attributes": {
+          "str": 84,
+          "dex": 74,
+          "int": 402
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Absolution",
+            "slot": "Body Armour",
+            "level": 19,
+            "attribute": "str",
+            "required": 95
+          },
+          {
+            "gem": "Desecrate",
+            "slot": "Boots",
+            "level": 19,
+            "attribute": "dex",
+            "required": 95
+          },
+          {
+            "gem": "Herald of Purity",
+            "slot": "Weapon 1",
+            "level": 19,
+            "attribute": "str",
+            "required": 95
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -4057,7 +4162,63 @@
         "manaCost": 55,
         "nodes": 89,
         "sockets": 2,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 94,
+          "dex": 74,
+          "int": 402
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Animate Weapon of Ranged Arms",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 98
+          },
+          {
+            "gem": "Chance to Poison",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 111
+          },
+          {
+            "gem": "Desecrate",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "dex",
+            "required": 98
+          },
+          {
+            "gem": "Animate Guardian",
+            "slot": "Boots",
+            "level": 20,
+            "attribute": "str",
+            "required": 98
+          },
+          {
+            "gem": "Determination",
+            "slot": "Shield",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          },
+          {
+            "gem": "Shield Charge",
+            "slot": "Weapon 1",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          },
+          {
+            "gem": "Faster Attacks",
+            "slot": "Weapon 1",
+            "level": 20,
+            "attribute": "dex",
+            "required": 111
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -5367,7 +5528,49 @@
         "manaCost": 123,
         "nodes": 104,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 184,
+          "dex": 74,
+          "int": 427
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Animate Weapon of Ranged Arms",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 98
+          },
+          {
+            "gem": "Pierce",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 111
+          },
+          {
+            "gem": "Greater Multiple Projectiles",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "dex",
+            "required": 111
+          },
+          {
+            "gem": "Desecrate",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "dex",
+            "required": 98
+          },
+          {
+            "gem": "Faster Attacks",
+            "slot": "Weapon 1",
+            "level": 20,
+            "attribute": "dex",
+            "required": 111
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -6983,7 +7186,49 @@
         "manaCost": 129,
         "nodes": 112,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 227,
+          "dex": 87,
+          "int": 400
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Animate Weapon of Ranged Arms",
+            "slot": "Body Armour",
+            "level": 21,
+            "attribute": "dex",
+            "required": 100
+          },
+          {
+            "gem": "Pierce",
+            "slot": "Body Armour",
+            "level": 21,
+            "attribute": "dex",
+            "required": 114
+          },
+          {
+            "gem": "Greater Multiple Projectiles",
+            "slot": "Body Armour",
+            "level": 21,
+            "attribute": "dex",
+            "required": 114
+          },
+          {
+            "gem": "Desecrate",
+            "slot": "Gloves",
+            "level": 21,
+            "attribute": "dex",
+            "required": 100
+          },
+          {
+            "gem": "Faster Attacks",
+            "slot": "Weapon 1",
+            "level": 21,
+            "attribute": "dex",
+            "required": 114
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -8681,7 +8926,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T12:07:49.661Z"
+    "checkedAt": "2026-11-29T19:45:44.455Z"
   },
   "season": {
     "id": "covens",

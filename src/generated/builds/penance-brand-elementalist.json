@@ -1159,7 +1159,13 @@
         "manaCost": 9,
         "nodes": 11,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 24,
+          "dex": 24,
+          "int": 92
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -1481,7 +1487,21 @@
         "manaCost": 15,
         "nodes": 29,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 34,
+          "dex": 34,
+          "int": 172
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Added Fire Damage",
+            "slot": "Body Armour",
+            "level": 6,
+            "attribute": "str",
+            "required": 43
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2011,7 +2031,28 @@
         "manaCost": 24,
         "nodes": 41,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 34,
+          "dex": 34,
+          "int": 232
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Added Fire Damage",
+            "slot": "Body Armour",
+            "level": 9,
+            "attribute": "str",
+            "required": 61
+          },
+          {
+            "gem": "Determination",
+            "slot": "Shield",
+            "level": 5,
+            "attribute": "str",
+            "required": 83
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2696,7 +2737,21 @@
         "manaCost": 82,
         "nodes": 77,
         "sockets": 2,
-        "ascendancy": 7
+        "ascendancy": 7,
+        "attributes": {
+          "str": 84,
+          "dex": 74,
+          "int": 387
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Determination",
+            "slot": "Shield",
+            "level": 19,
+            "attribute": "str",
+            "required": 151
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -3843,7 +3898,21 @@
         "manaCost": 83,
         "nodes": 89,
         "sockets": 2,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 94,
+          "dex": 84,
+          "int": 397
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Determination",
+            "slot": "Shield",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -5123,7 +5192,21 @@
         "manaCost": 99,
         "nodes": 104,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 144,
+          "dex": 84,
+          "int": 407
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Determination",
+            "slot": "Shield",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -6702,7 +6785,13 @@
         "manaCost": 103,
         "nodes": 112,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 194,
+          "dex": 84,
+          "int": 422
+        },
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -8366,7 +8455,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-28T08:28:25.339Z"
+    "checkedAt": "2026-11-29T19:48:10.695Z"
   },
   "filter": {
     "slots": {

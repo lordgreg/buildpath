@@ -1267,7 +1267,28 @@
         "manaCost": 7,
         "nodes": 11,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 24,
+          "dex": 102,
+          "int": 14
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Flame Dash",
+            "slot": "Weapon 1",
+            "level": 1,
+            "attribute": "int",
+            "required": 29
+          },
+          {
+            "gem": "Clarity",
+            "slot": "Boots",
+            "level": 1,
+            "attribute": "int",
+            "required": 22
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -1603,7 +1624,35 @@
         "manaCost": 11,
         "nodes": 29,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 24,
+          "dex": 202,
+          "int": 24
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Increased Critical Strikes",
+            "slot": "Body Armour",
+            "level": 6,
+            "attribute": "int",
+            "required": 43
+          },
+          {
+            "gem": "Herald of Ice",
+            "slot": "Weapon 1",
+            "level": 4,
+            "attribute": "int",
+            "required": 29
+          },
+          {
+            "gem": "Hatred",
+            "slot": "Helmet",
+            "level": 2,
+            "attribute": "int",
+            "required": 28
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2163,7 +2212,56 @@
         "manaCost": 14,
         "nodes": 41,
         "sockets": 0,
-        "ascendancy": 1
+        "ascendancy": 1,
+        "attributes": {
+          "str": 34,
+          "dex": 232,
+          "int": 34
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Elemental Damage with Attacks",
+            "slot": "Body Armour",
+            "level": 7,
+            "attribute": "str",
+            "required": 39
+          },
+          {
+            "gem": "Increased Critical Strikes",
+            "slot": "Body Armour",
+            "level": 9,
+            "attribute": "int",
+            "required": 61
+          },
+          {
+            "gem": "Herald of Ice",
+            "slot": "Weapon 1",
+            "level": 7,
+            "attribute": "int",
+            "required": 37
+          },
+          {
+            "gem": "Cast when Damage Taken",
+            "slot": "Gloves",
+            "level": 1,
+            "attribute": "str",
+            "required": 39
+          },
+          {
+            "gem": "Immortal Call",
+            "slot": "Gloves",
+            "level": 3,
+            "attribute": "str",
+            "required": 88
+          },
+          {
+            "gem": "Flame Dash",
+            "slot": "Boots",
+            "level": 8,
+            "attribute": "int",
+            "required": 83
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -2871,7 +2969,56 @@
         "manaCost": 20,
         "nodes": 77,
         "sockets": 2,
-        "ascendancy": 7
+        "ascendancy": 7,
+        "attributes": {
+          "str": 64,
+          "dex": 372,
+          "int": 44
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Elemental Damage with Attacks",
+            "slot": "Body Armour",
+            "level": 19,
+            "attribute": "str",
+            "required": 68
+          },
+          {
+            "gem": "Elemental Damage with Attacks",
+            "slot": "Body Armour",
+            "level": 19,
+            "attribute": "int",
+            "required": 47
+          },
+          {
+            "gem": "Increased Critical Strikes",
+            "slot": "Body Armour",
+            "level": 19,
+            "attribute": "int",
+            "required": 106
+          },
+          {
+            "gem": "Herald of Ice",
+            "slot": "Weapon 1",
+            "level": 19,
+            "attribute": "int",
+            "required": 66
+          },
+          {
+            "gem": "Immortal Call",
+            "slot": "Gloves",
+            "level": 18,
+            "attribute": "str",
+            "required": 151
+          },
+          {
+            "gem": "Flame Dash",
+            "slot": "Boots",
+            "level": 19,
+            "attribute": "int",
+            "required": 151
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -4050,7 +4197,49 @@
         "manaCost": 24,
         "nodes": 89,
         "sockets": 2,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 84,
+          "dex": 382,
+          "int": 54
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Increased Critical Strikes",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "int",
+            "required": 111
+          },
+          {
+            "gem": "Increased Critical Damage",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "int",
+            "required": 111
+          },
+          {
+            "gem": "Herald of Ice",
+            "slot": "Weapon 1",
+            "level": 20,
+            "attribute": "int",
+            "required": 68
+          },
+          {
+            "gem": "Immortal Call",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          },
+          {
+            "gem": "Flame Dash",
+            "slot": "Boots",
+            "level": 20,
+            "attribute": "int",
+            "required": 155
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -5367,7 +5556,49 @@
         "manaCost": 20,
         "nodes": 104,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 104,
+          "dex": 412,
+          "int": 64
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Increased Critical Strikes",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "int",
+            "required": 111
+          },
+          {
+            "gem": "Increased Critical Damage",
+            "slot": "Body Armour",
+            "level": 20,
+            "attribute": "int",
+            "required": 111
+          },
+          {
+            "gem": "Herald of Ice",
+            "slot": "Weapon 1",
+            "level": 20,
+            "attribute": "int",
+            "required": 68
+          },
+          {
+            "gem": "Immortal Call",
+            "slot": "Gloves",
+            "level": 20,
+            "attribute": "str",
+            "required": 155
+          },
+          {
+            "gem": "Flame Dash",
+            "slot": "Boots",
+            "level": 20,
+            "attribute": "int",
+            "required": 155
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -6980,7 +7211,42 @@
         "manaCost": 19,
         "nodes": 112,
         "sockets": 6,
-        "ascendancy": 9
+        "ascendancy": 9,
+        "attributes": {
+          "str": 104,
+          "dex": 422,
+          "int": 104
+        },
+        "unmetAttributes": [
+          {
+            "gem": "Increased Critical Strikes",
+            "slot": "Body Armour",
+            "level": 21,
+            "attribute": "int",
+            "required": 114
+          },
+          {
+            "gem": "Increased Critical Damage",
+            "slot": "Body Armour",
+            "level": 21,
+            "attribute": "int",
+            "required": 114
+          },
+          {
+            "gem": "Immortal Call",
+            "slot": "Gloves",
+            "level": 21,
+            "attribute": "str",
+            "required": 159
+          },
+          {
+            "gem": "Flame Dash",
+            "slot": "Boots",
+            "level": 21,
+            "attribute": "int",
+            "required": 159
+          }
+        ]
       },
       "failures": [],
       "tree": {
@@ -8675,7 +8941,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-28T08:27:54.961Z"
+    "checkedAt": "2026-11-29T19:45:13.268Z"
   },
   "filter": {
     "slots": {
