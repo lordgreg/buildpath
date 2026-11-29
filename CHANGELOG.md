@@ -2,6 +2,37 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.91.0 — 2026-11-29
+
+Retaliation: the Crushing Fist Gladiator.
+
+- **A tank that hits back.** Crushing Fist Gladiator is the first guide built on
+  the 3.30 retaliation skills, which cannot be used until you block a hit.
+  Determined Survivor turns any shield into fifty percent block, More Than Skill
+  makes the roll lucky, and Crushing Fist - 2193% damage effectiveness at gem
+  level twenty - is the payoff. Every checkpoint clears the Standard floors with
+  no required unique: 108,291 damage at red maps, 169,788 at pinnacle, 6,418 life
+  and 14,573 physical max hit.
+- **Flat reflect was rejected, with the numbers.** The reflect uniques cap at 15
+  to 300 damage per hit, and Reckoning, Vengeance and Riposte are gone from the
+  3.30 gem data. The guide records both findings instead of building around a
+  mechanic that no longer scales.
+- **Every step says which way to spend its points.** A step rarely adds one
+  connected path - measured on the committed checkpoints, each transition grows
+  two to twelve limbs - so the compile derives each limb, its notable and the
+  order to take them, and the page draws one badge on the entry node plus a
+  ranked list under the tree. The order is derived, not authored: a keystone
+  first, then the seed's tree targets, then the fewest points, then the smallest
+  limb. Loose points that reach nothing are named in one muted line rather than
+  given a rank.
+- **The Gladiator ascendancy graph is on the site.** Its four labs, three block
+  passives and eight notables are read from the 3.30 tree, so the circle matches
+  the class the guide plays.
+- **The melee Tanky chip no longer claims Juggernaut.** The note said "Armour,
+  endurance charges and Juggernaut defences" on every melee guide; it now
+  describes the tank the build actually has.
+- 864 tests.
+
 ## 0.90.0 — 2026-11-29
 
 One tree per step.
