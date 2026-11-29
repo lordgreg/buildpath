@@ -5341,7 +5341,7 @@
     "maps-red": {
       "pass": true,
       "level": 90,
-      "budget": "ssf-week1 (6-link)",
+      "budget": "trade (6-link)",
       "gateProfile": "standard",
       "thresholds": {
         "life": 4500,
@@ -6582,7 +6582,7 @@
             "Minions deal 70% increased Damage",
             "Minions have 40% increased maximum Life"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -6595,7 +6595,7 @@
             "+45% to Cold Resistance",
             "+30% to Chaos Resistance"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -6617,7 +6617,7 @@
               "mod": "12% increased Mana Reservation Efficiency of Skills"
             }
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -6639,7 +6639,7 @@
               "mod": "+10% chance to Suppress Spell Damage"
             }
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -6661,7 +6661,7 @@
               "mod": "12% increased Life Regeneration rate"
             }
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -6674,7 +6674,7 @@
             "+45% to Lightning Resistance",
             "+30% to Chaos Resistance"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -6687,7 +6687,7 @@
             "+45% to Lightning Resistance",
             "+30% to Chaos Resistance"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -6700,7 +6700,7 @@
             "+45% to Lightning Resistance",
             "+30% to Chaos Resistance"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -6721,7 +6721,7 @@
             "Skills gain a Base Life Cost equal to 100% of Base Mana Cost",
             "Blood Magic"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "UNIQUE"
         },
@@ -6734,7 +6734,7 @@
             "75% increased Effect of Socketed Abyss Jewels",
             "(50-100)% increased Effect of Socketed Abyss Jewels"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "UNIQUE"
         },
@@ -6746,7 +6746,7 @@
             "Minions have 18% increased Attack Speed",
             "Minions have 40% increased maximum Life"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -6758,7 +6758,7 @@
             "Minions have 18% increased Attack Speed",
             "Minions have 40% increased maximum Life"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -6770,7 +6770,7 @@
             "Minions have 18% increased Attack Speed",
             "Minions have 40% increased maximum Life"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -6782,7 +6782,7 @@
             "Minions have 18% increased Attack Speed",
             "Minions have 40% increased maximum Life"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -6794,7 +6794,7 @@
             "Minions have 18% increased Attack Speed",
             "Minions have 40% increased maximum Life"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -6806,7 +6806,7 @@
             "Minions have 18% increased Attack Speed",
             "Minions have 40% increased maximum Life"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         }
@@ -8681,7 +8681,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T02:02:05.883Z"
+    "checkedAt": "2026-11-29T12:07:49.661Z"
   },
   "season": {
     "id": "covens",

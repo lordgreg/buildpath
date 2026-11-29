@@ -69,8 +69,8 @@ function makeReport({ seed, checkpointId, checkpoint, metrics, scaled, gate, gea
     pass: gate.pass,
     level: checkpoint.level,
     budget: gear.budget.links
-      ? `${checkpoint.budget} (${gear.budget.links}-link)`
-      : checkpoint.budget,
+      ? `${gear.budgetId ?? checkpoint.budget} (${gear.budget.links}-link)`
+      : (gear.budgetId ?? checkpoint.budget),
     gateProfile: seed.gateProfile ?? 'standard',
     thresholds: gateThresholds(checkpoint, seed.gateProfile ?? 'standard'),
     metrics: {
@@ -117,7 +117,7 @@ function makeReport({ seed, checkpointId, checkpoint, metrics, scaled, gate, gea
                   })),
                 }
               : {}),
-            budget: checkpoint.budget,
+            budget: gear.budgetId ?? checkpoint.budget,
             ilvl: gear.budget.ilvl,
             rarity: item.text?.match(/^Rarity: (\w+)/)?.[1] ?? gear.budget.rarity ?? 'RARE',
           };

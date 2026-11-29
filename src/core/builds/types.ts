@@ -306,7 +306,7 @@ export interface GateResult {
   pass: boolean;
   level: number;
   budget: string;
-  /** The gate profile used, e.g. standard or dad. */
+  /** The gate profile used, e.g. standard, dad or league-start. */
   gateProfile?: string;
   /** The thresholds this checkpoint was evaluated against. */
   thresholds?: Record<string, number | boolean>;
@@ -430,7 +430,7 @@ export interface Build extends BuildIndexEntry {
   /** A flagship requires a signed summary; breadth pages may auto-publish. */
   flagship?: boolean;
   /** The gate profile this seed is judged against. Defaults to standard. */
-  gateProfile?: 'standard' | 'dad';
+  gateProfile?: 'standard' | 'dad' | 'league-start';
   /** Tanky, low-APM, forgiving build; tagged Dad in the catalogue. */
   dad?: boolean;
   /** PoB spectre metadata ids, for a Raise Spectre build. */

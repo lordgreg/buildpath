@@ -5882,7 +5882,7 @@
     "maps-red": {
       "pass": true,
       "level": 90,
-      "budget": "ssf-week1 (6-link)",
+      "budget": "trade (6-link)",
       "gateProfile": "standard",
       "thresholds": {
         "life": 4500,
@@ -7123,7 +7123,7 @@
             "17% increased Attack Speed",
             "+35% to Critical Strike Multiplier"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -7145,7 +7145,7 @@
               "mod": "12% increased Mana Reservation Efficiency of Skills"
             }
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -7167,7 +7167,7 @@
               "mod": "+(15-16)% to all Elemental Resistances"
             }
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -7190,7 +7190,7 @@
               "mod": "+10% chance to Suppress Spell Damage"
             }
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -7202,7 +7202,7 @@
             "+45% to Fire Resistance",
             "+30% to Chaos Resistance"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -7215,7 +7215,7 @@
             "+45% to Fire Resistance",
             "+30% to Chaos Resistance"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -7228,7 +7228,7 @@
             "+45% to Lightning Resistance",
             "+30% to Chaos Resistance"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -7241,7 +7241,7 @@
             "+45% to Lightning Resistance",
             "+30% to Chaos Resistance"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -7255,7 +7255,7 @@
             "(30-40)% increased Mana Regeneration Rate while moving",
             "Your Movement Speed is 150% of its base value"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "UNIQUE"
         },
@@ -7267,7 +7267,7 @@
             "5% increased Attack Speed",
             "16% increased Physical Damage"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -7279,7 +7279,7 @@
             "5% increased Attack Speed",
             "16% increased Physical Damage"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -7291,7 +7291,7 @@
             "5% increased Attack Speed",
             "16% increased Physical Damage"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -7303,7 +7303,7 @@
             "5% increased Attack Speed",
             "16% increased Physical Damage"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -7315,7 +7315,7 @@
             "5% increased Attack Speed",
             "16% increased Physical Damage"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         },
@@ -7327,7 +7327,7 @@
             "5% increased Attack Speed",
             "16% increased Physical Damage"
           ],
-          "budget": "ssf-week1",
+          "budget": "trade",
           "ilvl": 86,
           "rarity": "RARE"
         }
@@ -9233,7 +9233,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T02:03:10.267Z"
+    "checkedAt": "2026-11-29T12:09:10.762Z"
   },
   "season": {
     "id": "covens",

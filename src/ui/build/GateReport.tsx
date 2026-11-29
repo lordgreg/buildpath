@@ -13,6 +13,18 @@ function dps(value: number): string {
   return String(value);
 }
 
+/** How a non-standard gate profile is labelled and explained on the page. */
+const PROFILE_LABELS: Record<string, string> = {
+  dad: 'Dad profile',
+  'league-start': 'League-start profile',
+};
+
+const PROFILE_TITLES: Record<string, string> = {
+  dad: 'Dad profile: the defensive gates are unchanged, but the damage floor is lower for a low-APM/DoT/totem build.',
+  'league-start':
+    'League-start profile: the defensive gates are unchanged, but the campaign damage floors follow the source guide\u2019s own loadout, which comes online with the transfigured gem.',
+};
+
 function gateRows(gate: GateResult): { label: string; value: string; rule: string }[] {
   const t = gate.thresholds ?? {};
   const resists =
@@ -137,12 +149,15 @@ export default function GateReport({
             level {gate.level} - {gate.budget}
           </p>
           <div className="flex flex-wrap items-center gap-1.5">
-            {gate.gateProfile === 'dad' && (
+            {gate.gateProfile && gate.gateProfile !== 'standard' && (
               <span
-                title="Dad profile: the defensive gates are unchanged, but the damage floor is lower for a low-APM/DoT/totem build."
+                title={
+                  PROFILE_TITLES[gate.gateProfile] ??
+                  'The defensive gates are unchanged; only the damage floor is lower.'
+                }
                 className="rounded border border-fuchsia-500/40 bg-fuchsia-500/10 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-fuchsia-300"
               >
-                Dad profile
+                {PROFILE_LABELS[gate.gateProfile] ?? `${gate.gateProfile} profile`}
               </span>
             )}
             <span

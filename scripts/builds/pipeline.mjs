@@ -261,7 +261,7 @@ export function synthesizeGear(budgetId, profileId = 'caster', options = {}) {
       expectedMods: lines.length,
     });
   }
-  return { items, jewels, budget, jewelBase };
+  return { items, jewels, budget, jewelBase, budgetId };
 }
 
 /**
@@ -317,7 +317,7 @@ export function gateThresholds(checkpoint, profile = 'standard') {
   // in, so adding a step never invents a bar of its own (D37).
   const band = typeof checkpoint === 'string' ? checkpoint : (checkpoint.band ?? checkpoint.id);
   const base = gates.checkpoints[band];
-  const overlay = profile === 'dad' ? gates.profiles?.dad?.[band] : undefined;
+  const overlay = profile === 'standard' ? undefined : gates.profiles?.[profile]?.[band];
   return overlay ? { ...base, ...overlay } : base;
 }
 

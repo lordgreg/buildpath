@@ -10,26 +10,26 @@ ascendancyId: hierophant
 family: caster
 mainSkill: Storm Burst of Repulsion
 flagship: false
-gateProfile: standard
+gateProfile: league-start
 meta: true
 budgetOverrides:
   maps-red: trade
   pinnacle: trade
-summary: "Storm Burst of Repulsion on Spell Totem, built for the trade ladder: crit, block, Mind over Matter and four totems. The totems channel the bouncing orbs while you reposition, and resummoning them detonates the remaining duration for burst damage. Ashes of the Stars and Anathema are the pinnacle uniques; the Shaper shield is the fourth totem and the block package."
+summary: "Storm Burst of Repulsion Crit Totems is a league starter first: Rolling Magma and Holy Flame Totem carry the campaign, Firestorm bridges the gap before the totem swap, and Storm Burst goes on Spell Totem from Act 4. After the campaign the transfigured gem takes over and the trade build adds crit, block, Mind over Matter and four totems. Ashes of the Stars and Anathema are the pinnacle uniques; the Shaper shield is the fourth totem and the block package."
 pros:
+  - weight: 3
+    text: League-start friendly; no required unique before pinnacle
   - weight: 3
     text: Four totems and strong pack coverage
   - weight: 3
     text: Crit scales the burst windows
   - weight: 2
     text: Block, MoM and Arcane Cloak defence
-  - weight: 2
-    text: No required unique before pinnacle
   - weight: 1
-    text: Cheap league-start shell
+    text: Rolling Magma and Holy Flame Totem smooth the early acts
 cons:
   - weight: 3
-    text: Totem uptime and resummoning
+    text: Totem uptime and resummoning decide boss damage
   - weight: 3
     text: Mobile bosses dodge the orbs
   - weight: 2
@@ -37,7 +37,9 @@ cons:
   - weight: 2
     text: Tight mana before the Hierophant package
   - weight: 1
-    text: Crit swap needs levels and gear
+    text: The crit swap needs levels and gear
+  - weight: 1
+    text: Low-APM totem leveling is slower than a self-cast starter
 ratings:
   tankiness: 8
   singleTarget: 9
@@ -65,16 +67,29 @@ steps:
         level: 12
         main: Rolling Magma
         measure: true
+        watch: Rolling Magma and Holy Flame Totem carry the first acts. Flame Wall adds a fire DoT, and Shield Charge sits beside Frostblink for two mobility skills.
         gems:
           - slot: Body Armour
             gems:
               - Rolling Magma
-              - Added Lightning Damage
-              - Arcane Surge
+              - Elemental Proliferation
+              - Combustion
+          - slot: Helmet
+            gems:
+              - Holy Flame Totem
+              - Added Fire Damage
+              - Infused Channelling
           - slot: Weapon 1
             gems:
-              - Flame Dash
-          - slot: Helmet
+              - Flame Wall
+              - Frostblink
+              - Arcane Surge
+          - slot: Weapon 2
+            gems:
+              - Shield Charge
+              - Faster Attacks
+              - Momentum
+          - slot: Gloves
             gems:
               - Clarity
         flasks:
@@ -93,23 +108,34 @@ steps:
         trigger:
           from: 12
         measure: true
+        watch: Add Faster Casting to Rolling Magma and switch on the Heralds. At 28 Firestorm replaces Rolling Magma until the totem swap.
         gems:
           - slot: Body Armour
             gems:
               - Rolling Magma
-              - Added Lightning Damage
+              - Elemental Proliferation
+              - Combustion
               - Faster Casting
-              - Controlled Destruction
+          - slot: Helmet
+            gems:
+              - Holy Flame Totem
+              - Added Fire Damage
+              - Infused Channelling
+              - Faster Casting
           - slot: Weapon 1
             gems:
-              - Flame Dash
+              - Flame Wall
+              - Frostblink
               - Arcane Surge
-          - slot: Shield
+          - slot: Weapon 2
+            gems:
+              - Shield Charge
+              - Faster Attacks
+              - Momentum
+          - slot: Gloves
             gems:
               - Herald of Thunder
               - Herald of Ice
-          - slot: Helmet
-            gems:
               - Clarity
         flasks:
           - slot: life
@@ -126,35 +152,41 @@ steps:
             note: Movement, not damage.
       - id: leveling-28-38
         level: 38
-        main: Holy Flame Totem
+        main: Storm Burst
         trigger:
           from: 28
         points: 42
         measure: true
-        watch: Holy Flame Totem carries the campaign. Storm Burst of Repulsion takes over when the transfigured gem is available after the campaign.
+        watch: Firestorm self-cast covers 28 to 31. At 31 Storm Burst goes on Spell Totem with Physical to Lightning and Lightning Penetration, and Arcane Cloak plus Wave of Conviction mines come online.
         gems:
           - slot: Body Armour
             gems:
-              - Holy Flame Totem
-              - Added Fire Damage
-              - Infused Channelling
-              - Combustion
+              - Storm Burst
+              - Spell Totem
+              - Physical to Lightning
+              - Lightning Penetration
           - slot: Weapon 1
             gems:
               - Flame Dash
               - Arcane Surge
-          - slot: Shield
+          - slot: Weapon 2
             gems:
               - Wrath
               - Eternal Blessing
-              - Arrogance
           - slot: Helmet
             gems:
-              - Clarity
+              - Arcane Cloak
+              - Automation
+              - More Duration
           - slot: Gloves
             gems:
               - Wave of Conviction
+              - High-Impact Mine
+              - Charged Mines
+          - slot: Boots
+            gems:
               - Frostblink
+              - Clarity
         flasks:
           - slot: life
             name: Giant Life Flask
@@ -170,39 +202,43 @@ steps:
             note: Movement, not damage.
       - id: leveling-38-68
         level: 68
-        main: Storm Burst of Repulsion
+        main: Storm Burst
         trigger:
           from: 38
           link: 5
         measure: true
+        watch: Add Added Lightning Damage as the fifth link. The base Storm Burst totem stays until the campaign ends; the transfigured gem is bought or fonted afterwards.
         gems:
           - slot: Body Armour
             gems:
-              - name: Storm Burst of Repulsion
-                variant: StormBurstAltX
-                skillPart: 2
+              - Storm Burst
               - Spell Totem
-              - Increased Critical Strikes
-              - Increased Critical Damage
+              - Physical to Lightning
               - Lightning Penetration
+              - Added Lightning Damage
           - slot: Weapon 1
             gems:
               - Flame Dash
               - Arcane Surge
-          - slot: Shield
+          - slot: Weapon 2
             gems:
               - Wrath
               - Eternal Blessing
-              - Arrogance
           - slot: Helmet
-            gems:
-              - Clarity
-          - slot: Gloves
             gems:
               - Arcane Cloak
               - Automation
+              - More Duration
+          - slot: Gloves
+            gems:
+              - Wave of Conviction
+              - High-Impact Mine
+              - Charged Mines
+          - slot: Boots
+            gems:
               - Decoy Totem
               - Multiple Totems
+              - Clarity
         flasks:
           - slot: life
             name: Divine Life Flask
@@ -219,7 +255,6 @@ steps:
           - slot: utility
             name: Amethyst Flask
             note: Chaos resistance until it is capped.
-        watch: The trade META assumes the transfigured gem is bought by the last leveling checkpoint. SSF players stay on Holy Flame Totem until the Divine Font.
   maps:
     sub:
       - id: maps-white
@@ -229,11 +264,11 @@ steps:
           from: 68
           skill: Storm Burst of Repulsion
         measure: true
+        watch: The transfigured gem takes over and the crit supports go in. White maps are where the build starts to feel like the ladder version.
         gems:
           - slot: Body Armour
             gems:
-              - &a1
-                name: Storm Burst of Repulsion
+              - name: Storm Burst of Repulsion
                 variant: StormBurstAltX
                 skillPart: 2
               - Spell Totem
@@ -244,21 +279,25 @@ steps:
             gems:
               - Flame Dash
               - Arcane Surge
-          - slot: Shield
+          - slot: Weapon 2
             gems:
               - Wrath
               - Eternal Blessing
-              - Arrogance
           - slot: Helmet
-            gems:
-              - Clarity
-              - Decoy Totem
-              - Multiple Totems
-          - slot: Gloves
             gems:
               - Arcane Cloak
               - Automation
-              - Frost Shield
+              - More Duration
+          - slot: Gloves
+            gems:
+              - Wave of Conviction
+              - High-Impact Mine
+              - Charged Mines
+          - slot: Boots
+            gems:
+              - Decoy Totem
+              - Multiple Totems
+              - Clarity
         flasks:
           - slot: life
             name: Divine Life Flask
@@ -281,10 +320,13 @@ steps:
         trigger:
           from: 80
         measure: true
+        watch: The sixth link is More Duration. The Shaper shield with the extra totem and the block package is the red-map goal; a rare shield with life and resistances is the fallback.
         gems:
           - slot: Body Armour
             gems:
-              - *a1
+              - name: Storm Burst of Repulsion
+                variant: StormBurstAltX
+                skillPart: 2
               - Spell Totem
               - Increased Critical Strikes
               - Increased Critical Damage
@@ -294,21 +336,25 @@ steps:
             gems:
               - Flame Dash
               - Arcane Surge
-          - slot: Shield
+          - slot: Weapon 2
             gems:
               - Wrath
               - Eternal Blessing
-              - Arrogance
           - slot: Helmet
-            gems:
-              - Clarity
-              - Decoy Totem
-              - Multiple Totems
-          - slot: Gloves
             gems:
               - Arcane Cloak
               - Automation
-              - Frost Shield
+              - Efficacy
+          - slot: Gloves
+            gems:
+              - Wave of Conviction
+              - High-Impact Mine
+              - Charged Mines
+          - slot: Boots
+            gems:
+              - Decoy Totem
+              - Multiple Totems
+              - Clarity
         flasks:
           - slot: life
             name: Divine Life Flask
@@ -333,10 +379,13 @@ steps:
         trigger:
           from: 90
         measure: true
+        watch: Ashes of the Stars and Anathema come online. Add the curse package and keep the totems refreshed after every immunity phase.
         gems:
           - slot: Body Armour
             gems:
-              - *a1
+              - name: Storm Burst of Repulsion
+                variant: StormBurstAltX
+                skillPart: 2
               - Spell Totem
               - Increased Critical Strikes
               - Increased Critical Damage
@@ -346,21 +395,26 @@ steps:
             gems:
               - Flame Dash
               - Arcane Surge
-          - slot: Shield
+          - slot: Weapon 2
             gems:
               - Wrath
               - Eternal Blessing
-              - Arrogance
           - slot: Helmet
-            gems:
-              - Clarity
-              - Decoy Totem
-              - Multiple Totems
-          - slot: Gloves
             gems:
               - Arcane Cloak
               - Automation
-              - Frost Shield
+              - Efficacy
+          - slot: Gloves
+            gems:
+              - Arcanist Brand
+              - Assassin's Mark
+              - Elemental Weakness
+              - Conductivity
+          - slot: Boots
+            gems:
+              - Decoy Totem
+              - Multiple Totems
+              - Clarity
         flasks:
           - slot: life
             name: Divine Life Flask
@@ -376,7 +430,68 @@ steps:
             note: Phasing out of a pack.
           - slot: utility
             name: Amethyst Flask
-            note: Chaos resistance for pinnacle bosses.
+            note: Chaos resistance capped for pinnacle bosses.
+      - id: endgame-minmax
+        level: 100
+        main: Storm Burst of Repulsion
+        trigger:
+          from: 96
+        measure: true
+        watch: The ladder minmax. Empower lifts the utility totems, the curse brand keeps three curses up, and Frost Shield covers the burst window.
+        gems:
+          - slot: Body Armour
+            gems:
+              - name: Storm Burst of Repulsion
+                variant: StormBurstAltX
+                skillPart: 2
+              - Spell Totem
+              - Increased Critical Strikes
+              - Increased Critical Damage
+              - More Duration
+              - Lightning Penetration
+          - slot: Weapon 1
+            gems:
+              - Flame Dash
+              - Arcane Surge
+              - Frost Shield
+          - slot: Weapon 2
+            gems:
+              - Wrath
+              - Eternal Blessing
+          - slot: Helmet
+            gems:
+              - Arcane Cloak
+              - Automation
+              - Efficacy
+              - Arcane Surge
+          - slot: Gloves
+            gems:
+              - Arcanist Brand
+              - Assassin's Mark
+              - Elemental Weakness
+              - Conductivity
+          - slot: Boots
+            gems:
+              - Decoy Totem
+              - Multiple Totems
+              - Empower
+              - Clarity
+        flasks:
+          - slot: life
+            name: Divine Life Flask
+            note: Keep the instant prefix.
+          - slot: mana
+            name: Eternal Mana Flask
+            note: Drops from level 65.
+          - slot: utility
+            name: Granite Flask
+            note: Armour against physical hits.
+          - slot: utility
+            name: Quartz Flask
+            note: Phasing out of a pack.
+          - slot: utility
+            name: Amethyst Flask
+            note: Chaos resistance capped for pinnacle bosses.
 ascendancyOrder:
   - node: pursuit-of-faith
     lab: 1
@@ -419,26 +534,27 @@ uniques:
       baseType: Prismatic Jewel
 guide:
   summary:
-    text: Storm Burst of Repulsion Crit Totems measures {{gates.maps-red.metrics.dps|dps}} at red maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. Four totems channel the bouncing orbs while you reposition, and resummoning them detonates the remaining duration. The trade shell adds crit, block and Mind over Matter; Ashes of the Stars and Anathema are the pinnacle uniques.
+    text: Storm Burst of Repulsion Crit Totems measures {{gates.maps-red.metrics.dps|dps}} per totem at red maps and {{gates.endgame-pinnacle.metrics.dps|dps}} per totem at pinnacle. Four totems channel the bouncing orbs while you reposition, and resummoning them detonates the remaining duration. The trade shell adds crit, block and Mind over Matter; Ashes of the Stars and Anathema are the pinnacle uniques.
     facts:
       - mainSkill
       - ascendancyId
       - gates.maps-red.metrics.dps
       - gates.endgame-pinnacle.metrics.dps
   leveling:
-    text: Level with Rolling Magma, then Holy Flame Totem. The trade version swaps to the transfigured Storm Burst of Repulsion once the gem is bought; SSF players wait for the Divine Font. The first checkpoint measures {{gates.leveling-1-12.metrics.life|int}} life and {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures {{gates.leveling-12-28.metrics.dps|dps}}.
+    text: Rolling Magma and Holy Flame Totem carry the early acts. Firestorm bridges the gap before the totem swap, then Storm Burst goes on Spell Totem with Physical to Lightning and Lightning Penetration. The transfigured gem takes over after the campaign. The first checkpoint measures {{gates.leveling-1-12.metrics.life|int}} life and {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures {{gates.leveling-12-28.metrics.dps|dps}}.
     facts:
       - gates.leveling-1-12.metrics.life
       - gates.leveling-1-12.metrics.dps
       - gates.leveling-12-28.metrics.dps
   maps:
-    text: At red maps the build measures {{gates.maps-red.metrics.dps|dps}} damage, {{gates.maps-red.metrics.ehp|int}} effective life and {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep four totems down, resummon them for the burst, and keep the Shaper shield equipped.
+    text: At white maps the crit swap lands and the build measures {{gates.maps-white.metrics.dps|dps}} per totem. At red maps it measures {{gates.maps-red.metrics.dps|dps}} per totem with {{gates.maps-red.metrics.ehp|int}} effective life and {{gates.maps-red.metrics.maxHit|int}} physical max hit. Keep four totems down and resummon them for the burst.
     facts:
+      - gates.maps-white.metrics.dps
       - gates.maps-red.metrics.dps
       - gates.maps-red.metrics.ehp
       - gates.maps-red.metrics.maxHit
   bossing:
-    text: Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Ashes and Anathema come online here; place both totems before the burst window and refresh them after every immunity phase.
+    text: Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage per totem with {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Ashes and Anathema come online here; place your totems before the burst window and refresh them after every immunity phase.
     facts:
       - gates.endgame-pinnacle.metrics.dps
       - gates.endgame-pinnacle.metrics.ehp
@@ -448,6 +564,8 @@ changelog:
     date: 2026-11-29
     notes:
       - "First META guide: crit Storm Burst of Repulsion totems."
+      - "Reworked to follow the source progression: Rolling Magma and Holy Flame Totem, Firestorm at 28, base Storm Burst totem at 31, transfigured gem after the campaign."
+      - "Added an endgame minmax step from the ladder loadouts."
 filter:
   slots:
     offhand:

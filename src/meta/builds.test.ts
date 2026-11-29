@@ -1581,7 +1581,8 @@ describe('leveling availability', () => {
   it('never sells a transfigured gem as a quest reward', () => {
     for (const id of [
       'smite-divine-judgement-inquisitor',
-      'storm-burst-repulsion-hierophant',
+      'arc-totem-hierophant',
+      'meta-storm-burst-repulsion-hierophant',
       'poison-ranged-animate-weapon-necromancer',
     ]) {
       const build = compiled.find((entry) => entry.id === id);

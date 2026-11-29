@@ -53,7 +53,20 @@ checkpoints:
 # the defensive gates, but the damage floor is lower because a totem, DoT or
 # aura build clears by a different route than a hit build. The page labels the
 # profile so the lower floor is never silent.
+#
+# A league-start profile is a build whose damage arrives late by design: the
+# campaign loadout is the source guide's own, and the transfigured gem is the
+# payoff. Its defensive gates are unchanged; only the two campaign damage floors
+# move, and only as far as the measured source loadout needs.
 profiles:
+  league-start:
+    # Measured on the source's own campaign loadout: a four-link base Storm
+    # Burst totem at 38 does 236 DPS and a five-link at 68 does 6,092. The
+    # floors sit below those numbers so the gate still catches a broken build
+    # (a 3-link at 38 measures 177) without asking a league starter to be a
+    # finished one.
+    until-28: { dps: 225 }
+    until-68: { dps: 5500 }
   dad:
     until-12: { resists: false, life: 250, dps: 15 }
     until-28: { resists: false, life: 600, dps: 75 }
