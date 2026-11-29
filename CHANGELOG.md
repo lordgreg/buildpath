@@ -2,6 +2,38 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.91.5 — 2026-11-30
+
+Every summoner is measured on jewels that exist.
+
+- **The shared budget handed jewels a weapon roll.** `minion-damage` (70% at
+  trade) and `minion-attack-speed` (18%) were applied to jewel affixes, but a
+  Ghastly Eye Jewel caps at 16% and 5%. Seven summoner guides were measured on
+  items no player can own, and the error was large: ranged animate weapons
+  565,061 to 207,878 pinnacle damage, skeletons 419,191 to 226,699, raging
+  spirits 207,643 to 164,125, animate weapon 48,354 to 23,305, absolution
+  59,216 to 42,741, stone golems 40,244 to 14,145, spectres 30,129 to 12,969.
+  The budget now uses jewel-scoped affixes, and every guide was re-measured.
+- **Four guides were repaired, not waived.** Spectres and golems get a third
+  self-found jewel socket and a rare wand carrying +1 to minion gems and minion
+  damage; ranged animate weapons keep fire, cold, lightning and chaos capped on
+  legal rings and shield; raging spirits trade Minion Life for Added Fire
+  Damage, because the spirits expire on a timer anyway. No gate threshold moved,
+  and calibration is green at 150 must-pass and ten must-fail observations.
+- **Feeding Frenzy was measuring as nothing.** Its damage is gated behind PoB's
+  "Is Feeding Frenzy active?" condition, which the gate never set, so a link
+  that carried the support measured exactly the same as one without it. The gate
+  now enables the condition whenever the support is linked, which is what
+  sustained combat means.
+- **New guide: Skeletons of Mages Necromancer.** Ranged mage skeletons with a
+  Bone Offering block shell: 131,937 pinnacle damage, 6,405 life, 57,522
+  effective life pool, chaos capped at 75%, and all seven checkpoints clear the
+  Standard profile. It also passes every step with all flasks disabled.
+- This release re-baselines numbers on seven published guides and adds one. If
+  you were comparing your build against a summoner guide from before today, the
+  old figure included jewel rolls the game does not allow.
+- 867 tests.
+
 ## 0.91.4 — 2026-11-29
 
 The index matches the committed seeds.
