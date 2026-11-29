@@ -2,6 +2,14 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.89.1 — 2026-11-29
+
+High-value unique bases stay in the filter.
+
+- **One unprintable name no longer costs a rule.** The base registry carries Maelström Staff, which the game spells that way; when the economy snapshot rated it a top-tier base, the high-value unique rule could not be written as ASCII and the whole block was left out. Only that base is left out now, and every other high-value base keeps its rule.
+- The same guard covers the currency, divination and map fragment tiers.
+- 850 tests.
+
 ## 0.89.0 — 2026-11-29
 
 High-contrast Divine and Mirror labels.

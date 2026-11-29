@@ -17,6 +17,18 @@ export const REPO_URL = 'https://github.com/lordgreg/buildpath';
 
 export const RELEASES: Release[] = [
   {
+    version: '0.89.1',
+    date: '2026-11-29',
+    title: 'High-value unique bases stay in the filter',
+    notes: [
+      '**One unprintable name no longer costs a rule.** The base registry carries Maelström Staff, which the game spells that way; when the economy snapshot rated it a top-tier base, the high-value unique rule could not be written as ASCII and the whole block was left out. Only that base is left out now, and every other high-value base keeps its rule.',
+      'The same guard covers the currency, divination and map fragment tiers.',
+      '850 tests.',
+    ],
+    commits: [],
+    compare: 'v0.89.0...v0.89.1',
+  },
+  {
     version: '0.89.0',
     date: '2026-11-29',
     title: 'High-contrast Divine and Mirror labels',
