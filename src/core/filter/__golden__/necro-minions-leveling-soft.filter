@@ -6,7 +6,7 @@
 # Leveling stages: area 1-9 all, 10-19 4-socket whites, 20-67 4-links/RGB, 68+ crafting bases
 # League: Covens
 # Presets: 53dde30dc424
-# Rules: 143 - Base types: 129
+# Rules: 144 - Base types: 129
 # Base data: RePoE 1d825f53356023dee0fbb3ec23d94057da8fe0ac (4f01123d)
 # Generated at https://lordgreg.github.io/buildpath/
 # Not affiliated with or endorsed by Grinding Gear Games.
@@ -60,6 +60,35 @@ Show
     SetBorderColor 120 230 140 255
     SetBackgroundColor 20 26 58 255
     MinimapIcon 1 Green Hexagon
+
+# Jewels - high item level rare
+Show
+    Class == "Jewels"
+    Rarity Rare
+    ItemLevel >= 86
+    SetFontSize 45
+    SetTextColor 255 255 119 255
+    SetBorderColor 255 255 119 255
+    SetBackgroundColor 20 26 58 255
+
+# Jewels - rare
+Show
+    Class == "Jewels"
+    Rarity Rare
+    ItemLevel >= 75
+    SetFontSize 40
+    SetTextColor 255 255 119 255
+    SetBorderColor 255 255 119 255
+    SetBackgroundColor 20 26 58 255
+
+# Jewels - low item level rare
+Show
+    Class == "Jewels"
+    Rarity Rare
+    SetFontSize 34
+    SetTextColor 255 255 119 255
+    SetBorderColor 255 255 119 255
+    SetBackgroundColor 20 26 58 255
 
 # Gold Ring (normal) - excluded base
 Hide
@@ -303,26 +332,6 @@ Show
     SetBackgroundColor 0 0 0 255
     PlayAlertSound 3 150
     MinimapIcon 1 Yellow Circle
-
-# jewel - high ilvl rare
-Show
-    BaseType == "Cobalt Jewel"
-    Rarity Rare
-    ItemLevel >= 86
-    SetFontSize 45
-    SetTextColor 255 255 119 255
-    SetBorderColor 255 255 119 255
-    SetBackgroundColor 20 26 58 255
-
-# jewel - rare
-Show
-    BaseType == "Cobalt Jewel"
-    Rarity Rare
-    ItemLevel >= 1
-    SetFontSize 40
-    SetTextColor 255 255 119 255
-    SetBorderColor 255 255 119 255
-    SetBackgroundColor 20 26 58 255
 
 # weapon - high ilvl rare
 Show

@@ -368,6 +368,19 @@ export const AUDIT_CASES: AuditCase[] = [
     }),
   },
   {
+    id: 'jewel-viridian-rare',
+    label: 'Viridian Jewel (rare)',
+    category: 'jewel',
+    note: 'off-attribute base, ilvl 83',
+    item: item('jewel-viridian-rare', 'Jewels', 'Viridian Jewel', 'Rare', {
+      itemLevel: 83,
+      identified: false,
+    }),
+    // Any rare jewel base can roll the universal mods, so this must show for
+    // every build, phase and strictness, whatever the build's attribute.
+    expect: () => true,
+  },
+  {
     id: 'gear-weapon-minion',
     label: 'Convoking Wand (rare)',
     category: 'gear-rare',

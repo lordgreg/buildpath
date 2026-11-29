@@ -75,7 +75,7 @@ builds API.
 - Live loot preview in the builder that restyles as you change theme, phase or strictness; click it to open the full simulator
 - Build-specific base exclusions, e.g. Necromancer hides Cloth Belt and shows only Leather Belt, and Caster hides Iron Ring
 - Always shown: quest items, Labyrinth treasure keys and veiled items
-- Cluster jewels at every rarity and one abyss jewel per family; unique maps above the tier cutoff
+- Every rare jewel base at every strictness, with the label sized by item level; cluster jewels at every rarity and one abyss jewel per family; unique maps above the tier cutoff
 - Saved builds with Update; one global strictness
 - Economy-aware currency, divination and unique tiers refreshed daily
 - Chromium folder writing with OS-aware path hints, a read/write check and `.bak` backups

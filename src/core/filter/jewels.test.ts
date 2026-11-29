@@ -14,6 +14,26 @@ const ABYSS_EYE: Record<string, string> = {
 
 const ABYSS_EYES = [...new Set(Object.values(ABYSS_EYE))].sort();
 
+/** Regular jewel bases; the build's attribute does not decide the mod pool alone. */
+const REGULAR_JEWELS = [
+  'Cobalt Jewel',
+  'Crimson Jewel',
+  'Viridian Jewel',
+  'Prismatic Jewel',
+];
+
+function regularJewel(baseType: string, itemLevel: number): PreviewItem {
+  return {
+    id: `${baseType}-${itemLevel}`,
+    name: baseType,
+    itemClass: 'Jewels',
+    baseType,
+    rarity: 'Rare',
+    itemLevel,
+    identified: false,
+  };
+}
+
 describe('jewel coverage', () => {
   for (const family of FAMILIES) {
     it(`shows cluster jewels and the ${family.id} abyss eye`, () => {
@@ -69,6 +89,43 @@ describe('jewel coverage', () => {
     expect(all?.baseTypes).toEqual(
       ABYSS_EYES.filter((base) => base !== 'Ghastly Eye Jewel'),
     );
+  });
+
+  it('shows every rare jewel base at every phase and strictness', () => {
+    for (const family of FAMILIES) {
+      for (const phase of ['leveling', 'endgame'] as const) {
+        for (const strictness of STRICTNESS_ORDER) {
+          const { rules } = compileFilter({
+            selection: { mode: 'family', familyId: family.id },
+            phase,
+            strictness,
+          });
+          for (const base of REGULAR_JEWELS) {
+            const result = evaluateRules(rules, regularJewel(base, 83));
+            expect(
+              result.shown,
+              `${family.id} ${phase}/${strictness} ${base}`,
+            ).toBe(true);
+          }
+        }
+      }
+    }
+  });
+
+  it('sizes rare jewels by item level', () => {
+    const { rules } = compileFilter({
+      selection: { mode: 'family', familyId: 'caster' },
+      phase: 'endgame',
+      strictness: 'uber',
+    });
+    const sizeAt = (itemLevel: number) =>
+      evaluateRules(rules, regularJewel('Viridian Jewel', itemLevel)).rule
+        ?.style?.fontSize;
+
+    expect(sizeAt(86)).toBe(45);
+    expect(sizeAt(83)).toBe(40);
+    expect(sizeAt(75)).toBe(40);
+    expect(sizeAt(74)).toBe(34);
   });
 
   it('shows every abyss eye in soft and only the family eye in strict', () => {

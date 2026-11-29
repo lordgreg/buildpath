@@ -216,6 +216,13 @@ export const SOUND_LEGEND: readonly LegendGroup[] = [
     title: 'Jewels and flasks',
     rows: [
       {
+        id: 'jewel-rare',
+        title: 'Rare jewels',
+        detail: 'No icon or alert; the label grows with item level.',
+        icons: [],
+        sounds: [],
+      },
+      {
         id: 'jewel-build',
         title: "The build's abyss jewel",
         detail: 'Pink star and alert 3.',

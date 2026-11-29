@@ -787,6 +787,11 @@ All previously open product decisions are settled:
   in 0.33.2.
 - Abyss jewels per family: caster Hypnotic, minion Ghastly, melee Murderous,
   bow and hybrid Searching: done in 0.36.0.
+- Regular jewels are class-wide at rare: the universal mods (life, resistances)
+  are not limited to the build's attribute colour, so every rare jewel base is
+  worth identifying at every strictness. Label size follows item level (86+,
+  75-85, below 75). Magic and normal jewels keep the build's attribute base
+  and the preset floors.
 
 ### Manual validation
 

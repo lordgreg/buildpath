@@ -27,6 +27,13 @@ const MAGIC_ALWAYS = new Set<string>([
   ...FLASK_CLASSES,
 ]);
 
+/**
+ * Classes whose rare items are shown by a class-wide rule, so an off-attribute
+ * base is intentional rather than a coverage failure. Magic and normal jewels
+ * still follow the build's attribute base.
+ */
+const ANY_BASE_RARE = new Set<string>(['Jewels']);
+
 const SOCKETABLE = new Set([
   'Bows',
   'Claws',
@@ -306,7 +313,11 @@ describe('preset coverage audit', () => {
               }
             }
             if (wrong) {
-              check(item(wrong, 'Rare'), false, `${className} wrong rare`);
+              check(
+                item(wrong, 'Rare'),
+                ANY_BASE_RARE.has(className),
+                `${className} wrong rare`,
+              );
               check(item(wrong, 'Magic'), false, `${className} wrong magic`);
               check(item(wrong, 'Normal'), false, `${className} wrong normal`);
               if (SOCKETABLE.has(className)) {

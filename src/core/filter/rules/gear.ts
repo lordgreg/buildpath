@@ -76,6 +76,22 @@ const JEWEL_CLUSTER_QUIET_STYLE: Style = {
   minimapIcon: { size: 1, color: 'Green', shape: 'Hexagon' },
 };
 
+/**
+ * Rare jewels are worth an identification whatever the build's attribute: the
+ * universal mods do not belong to one base colour alone. The label grows with
+ * item level; 75 is the top affix level in the jewel pool and 86 matches the
+ * high-tier gear cutoff.
+ */
+const JEWEL_RARE_BANDS: readonly {
+  minItemLevel?: number;
+  fontSize: number;
+  comment: string;
+}[] = [
+  { minItemLevel: 86, fontSize: 45, comment: 'Jewels - high item level rare' },
+  { minItemLevel: 75, fontSize: 40, comment: 'Jewels - rare' },
+  { fontSize: 34, comment: 'Jewels - low item level rare' },
+];
+
 /** Jewels every build should see, whatever its slot targeting. */
 export function jewelCoverageRules(
   archetype: Archetype,
@@ -123,6 +139,23 @@ export function jewelCoverageRules(
         });
       }
     }
+  }
+
+  // Rare jewels are class-wide, not slot-targeted: any base can roll the
+  // universal mods the build wants. Cluster and abyss rules above keep their
+  // own styling because they are matched first.
+  for (const band of JEWEL_RARE_BANDS) {
+    rules.push({
+      action: 'Show',
+      comment: band.comment,
+      classNames: ['Jewels'],
+      rarity: 'Rare',
+      ...(band.minItemLevel !== undefined
+        ? { itemLevel: { min: band.minItemLevel } }
+        : {}),
+      styleKind: 'jewel',
+      style: { ...SLOT_STYLES.jewel, fontSize: band.fontSize },
+    });
   }
 
   return rules;
@@ -294,9 +327,11 @@ export function gearRules(
 
   const slots = Object.entries(archetype.slots) as [ItemSlot, SlotSpec][];
 
-  // Rare floors do not change by area, so they need no band.
+  // Rare floors do not change by area, so they need no band. Rare jewels are
+  // handled class-wide in jewelCoverageRules; magic and normal jewels below
+  // keep the build's attribute base.
   for (const [slot, spec] of slots) {
-    if (slot === 'flask') continue;
+    if (slot === 'flask' || slot === 'jewel') continue;
     const rareMinItemLevel = ACCESSORY_SLOTS.has(slot)
       ? Math.min(preset.gear.rareMinItemLevel, ACCESSORY_ITEM_LEVEL)
       : preset.gear.rareMinItemLevel;
