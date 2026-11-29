@@ -6,7 +6,7 @@
 # Selection: mode=build&build=summon-skeletons-necromancer&phase=endgame&strictness=strict&theme=rarity
 # League: Covens
 # Presets: 53dde30dc424
-# Rules: 108 - Base types: 83
+# Rules: 112 - Base types: 83
 # Base data: RePoE 1d825f53356023dee0fbb3ec23d94057da8fe0ac (4f01123d)
 # Generated at https://lordgreg.github.io/buildpath/
 # Not affiliated with or endorsed by Grinding Gear Games.
@@ -760,6 +760,24 @@ Show
     PlayAlertSound 8 220
     MinimapIcon 1 Yellow Diamond
 
+# Eldritch Embers
+Show
+    BaseType == "Exceptional Eldritch Ember" "Grand Eldritch Ember" "Greater Eldritch Ember" "Lesser Eldritch Ember"
+    SetFontSize 40
+    SetTextColor 217 178 106 255
+    SetBorderColor 217 178 106 255
+    SetBackgroundColor 0 0 0 255
+    MinimapIcon 1 Orange Diamond
+
+# Eldritch Ichors
+Show
+    BaseType == "Exceptional Eldritch Ichor" "Grand Eldritch Ichor" "Greater Eldritch Ichor" "Lesser Eldritch Ichor"
+    SetFontSize 40
+    SetTextColor 217 178 106 255
+    SetBorderColor 217 178 106 255
+    SetBackgroundColor 0 0 0 255
+    MinimapIcon 1 Cyan Diamond
+
 # Currency - tier 1
 Show
     BaseType == "Divine Orb" "Eldritch Chaos Orb" "Eldritch Exalted Orb" "Eldritch Orb of Annulment" "Exalted Orb" "Fracturing Orb" "Hinekora's Lock" "Maven's Chisel of Avarice" "Maven's Chisel of Divination" "Maven's Chisel of Procurement" "Mirror of Kalandra" "Orb of Conflict" "Orb of Intention" "Sacred Orb"
@@ -827,6 +845,29 @@ Show
     PlayAlertSound 4 200
     MinimapIcon 2 Orange Star
 
+# Nightmare Map
+Show
+    Class == "Maps"
+    BaseType == "Nightmare Map"
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 92 92 255
+    SetBackgroundColor 138 10 10 255
+    PlayEffect Red
+    MinimapIcon 2 Red Star
+
+# Maps - tier 16+ rare
+Show
+    Class == "Maps"
+    Rarity Rare
+    MapTier >= 16
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 92 92 255
+    SetBackgroundColor 138 10 10 255
+    PlayEffect Red
+    MinimapIcon 2 Red Star
+
 # Maps - tier 16+
 Show
     Class == "Maps"
@@ -835,7 +876,7 @@ Show
     SetTextColor 255 255 255 255
     SetBorderColor 255 92 92 255
     SetBackgroundColor 138 10 10 255
-    MinimapIcon 2 Red Moon
+    MinimapIcon 2 Red Star
 
 # Maps - tier 15+
 Show

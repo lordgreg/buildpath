@@ -44,6 +44,12 @@ const MAP_BANDS: {
 
 const FRAGMENT_STYLE: Style = SLOT_STYLES.fragment;
 
+/** Rare T16 maps and Nightmare Maps earn a beam on top of the largest label. */
+const MAP_T16_RARE_STYLE: Style = {
+  ...SLOT_STYLES.mapT16,
+  playEffect: 'Red',
+};
+
 /** Fragment names the game accepts as BaseTypes; the rest fall to the class rule. */
 function knownFragmentsAt(tier: number): string[] {
   return Object.entries(FRAGMENT_TIERS)
@@ -67,6 +73,18 @@ export function mapRules(preset: Preset, phase: Phase): Rule[] {
     style: SLOT_STYLES.uniqueMap,
   });
 
+  // Nightmare Maps are a special endgame base with no MapTier, so the graded
+  // bands never match them and the cutoff would hide them. Give them the
+  // loudest map treatment explicitly.
+  rules.push({
+    action: 'Show',
+    comment: 'Nightmare Map',
+    classNames: ['Maps'],
+    baseTypes: ['Nightmare Map'],
+    styleKind: 'map-t16',
+    style: MAP_T16_RARE_STYLE,
+  });
+
   if (phase === 'endgame' && preset.maps.minTier !== null) {
     const minTier = preset.maps.minTier;
     const cutoff = preset.maps.cutoffAreaLevel;
@@ -75,6 +93,20 @@ export function mapRules(preset: Preset, phase: Phase): Rule[] {
     const lowArea =
       cutoff === null ? {} : { areaLevel: { max: cutoff - 1 } };
     const cutoffArea = cutoff === null ? {} : { areaLevel: { min: cutoff } };
+
+    // A rare T16 is the map worth running; the beam tells it apart from the
+    // white and blue maps without beaming every tier 16 drop.
+    if (minTier <= 16) {
+      rules.push({
+        action: 'Show',
+        comment: 'Maps - tier 16+ rare',
+        classNames: ['Maps'],
+        rarity: 'Rare',
+        mapTier: { min: 16 },
+        styleKind: 'map-t16',
+        style: MAP_T16_RARE_STYLE,
+      });
+    }
 
     for (const band of MAP_BANDS) {
       if (minTier > band.min) continue;

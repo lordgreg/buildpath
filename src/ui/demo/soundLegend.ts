@@ -98,6 +98,16 @@ export const SOUND_LEGEND: readonly LegendGroup[] = [
         sounds: [8],
       },
       {
+        id: 'eldritch-currency',
+        title: 'Eldritch Embers and Ichors',
+        detail: 'Orange and cyan diamonds, no alert.',
+        icons: [
+          { size: 1, color: 'Orange', shape: 'Diamond' },
+          { size: 1, color: 'Cyan', shape: 'Diamond' },
+        ],
+        sounds: [],
+      },
+      {
         id: 'quiet-currency',
         title: 'Low currency, gold and cards',
         detail: 'No icon and no alert, so they never interrupt.',
@@ -151,15 +161,16 @@ export const SOUND_LEGEND: readonly LegendGroup[] = [
       },
       {
         id: 'maps-red',
-        title: 'Tier 11-16 maps',
+        title: 'Tier 11-15 maps',
         detail: 'Red moon, no alert.',
         icons: iconsOf(SLOT_STYLES.mapRed),
         sounds: [],
       },
       {
         id: 'maps-t16',
-        title: 'Tier 16 maps',
-        detail: 'Red star, larger label and a dark red background.',
+        title: 'Tier 16 and Nightmare maps',
+        detail:
+          'Red star, largest label and a dark red background; rare tiers also get a red beam.',
         icons: iconsOf(SLOT_STYLES.mapT16),
         sounds: [],
       },

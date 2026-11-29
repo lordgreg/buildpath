@@ -792,6 +792,12 @@ All previously open product decisions are settled:
   worth identifying at every strictness. Label size follows item level (86+,
   75-85, below 75). Magic and normal jewels keep the build's attribute base
   and the preset floors.
+- Eldritch Embers and Ichors always show, whatever the economy tier: they are
+  the entry point to eldritch implicits. Embers use an orange diamond, ichors a
+  cyan diamond, and neither gets an alert.
+- Tier 16 maps use the largest label (45 is the game's maximum) and a red star;
+  rare tier 16 and Nightmare Maps also get a red beam. Nightmare Maps have no
+  MapTier, so they need an explicit BaseType rule before the cutoff.
 
 ### Manual validation
 

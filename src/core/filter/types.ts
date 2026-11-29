@@ -375,7 +375,7 @@ export const SLOT_STYLES = {
     borderColor: COLORS.red,
     backgroundColor: COLORS.darkRed,
     fontSize: 45,
-    minimapIcon: { size: 2, color: 'Red', shape: 'Moon' },
+    minimapIcon: { size: 2, color: 'Red', shape: 'Star' },
   },
   fragment: {
     textColor: COLORS.gold,

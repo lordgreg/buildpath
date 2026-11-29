@@ -134,6 +134,36 @@ export const AUDIT_CASES: AuditCase[] = [
   currency('currency-chaos', 'Chaos Orb', 'Chaos Orb'),
   currency('currency-regal', 'Regal Orb', 'Regal Orb'),
   currency('currency-fusing', 'Orb of Fusing', 'Orb of Fusing'),
+  {
+    id: 'currency-eldritch-ember',
+    label: 'Lesser Eldritch Ember',
+    category: 'currency',
+    note: 'always shown',
+    item: item(
+      'currency-eldritch-ember',
+      'Stackable Currency',
+      'Lesser Eldritch Ember',
+      'Currency',
+      { itemLevel: 1, stackSize: 1 },
+    ),
+    // Eldritch currency is the entry point to eldritch implicits, so the
+    // economy tier cutoff does not hide it.
+    expect: () => true,
+  },
+  {
+    id: 'currency-eldritch-ichor',
+    label: 'Lesser Eldritch Ichor',
+    category: 'currency',
+    note: 'always shown',
+    item: item(
+      'currency-eldritch-ichor',
+      'Stackable Currency',
+      'Lesser Eldritch Ichor',
+      'Currency',
+      { itemLevel: 1, stackSize: 1 },
+    ),
+    expect: () => true,
+  },
   currency('currency-transmute', 'Orb of Transmutation', 'Orb of Transmutation'),
   currency('currency-wisdom', 'Scroll of Wisdom', 'Scroll of Wisdom'),
   currency('currency-portal', 'Portal Scroll', 'Portal Scroll'),
@@ -256,6 +286,17 @@ export const AUDIT_CASES: AuditCase[] = [
       mapTier: 5,
     }),
     // The tier cutoff waits for the area it gates (T11 areas are 78).
+    expect: () => true,
+  },
+  {
+    id: 'map-nightmare',
+    label: 'Nightmare Map',
+    category: 'map',
+    note: 'no map tier',
+    item: item('map-nightmare', 'Maps', 'Nightmare Map', 'Rare', {
+      itemLevel: 84,
+    }),
+    // Special endgame base with no MapTier; the graded bands cannot match it.
     expect: () => true,
   },
 

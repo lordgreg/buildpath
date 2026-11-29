@@ -58,6 +58,21 @@ const FALLBACK_TIER_3 = [
   'Scroll of Wisdom',
 ];
 
+/** Every grade the game ships, sorted for deterministic emission. */
+const ELDRITCH_EMBERS = [
+  'Exceptional Eldritch Ember',
+  'Grand Eldritch Ember',
+  'Greater Eldritch Ember',
+  'Lesser Eldritch Ember',
+];
+
+const ELDRITCH_ICHORS = [
+  'Exceptional Eldritch Ichor',
+  'Grand Eldritch Ichor',
+  'Greater Eldritch Ichor',
+  'Lesser Eldritch Ichor',
+];
+
 const FALLBACK_DIVINATION_TOP = [
   'House of Mirrors',
   'The Apothecary',
@@ -211,6 +226,37 @@ export function currencyRules(preset: Preset): Rule[] {
       style: { ...entry.style, alertSound: entry.sound },
     });
   }
+
+  // Eldritch currency is the entry point to eldritch implicits. The economy
+  // snapshot files the lower grades as tier 3, but they stay worth picking up
+  // at every strictness. Distinct minimap colours split the two influences
+  // without an alert; the text and border keep the normal currency treatment.
+  rules.push(
+    {
+      action: 'Show',
+      comment: 'Eldritch Embers',
+      baseTypes: [...ELDRITCH_EMBERS],
+      styleKind: 'currency-mid',
+      style: {
+        ...SLOT_STYLES.currencyMid,
+        alertSound: undefined,
+        alertVolume: undefined,
+        minimapIcon: { size: 1, color: 'Orange', shape: 'Diamond' },
+      },
+    },
+    {
+      action: 'Show',
+      comment: 'Eldritch Ichors',
+      baseTypes: [...ELDRITCH_ICHORS],
+      styleKind: 'currency-mid',
+      style: {
+        ...SLOT_STYLES.currencyMid,
+        alertSound: undefined,
+        alertVolume: undefined,
+        minimapIcon: { size: 1, color: 'Cyan', shape: 'Diamond' },
+      },
+    },
+  );
 
   const allTiers = [TIER_1, TIER_2, TIER_3];
 

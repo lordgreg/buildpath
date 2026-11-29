@@ -78,6 +78,8 @@ builds API.
 - Every rare jewel base at every strictness, with the label sized by item level; cluster jewels at every rarity and one abyss jewel per family; unique maps above the tier cutoff
 - Saved builds with Update; one global strictness
 - Economy-aware currency, divination and unique tiers refreshed daily
+- Eldritch Embers and Ichors always show, with orange and cyan minimap diamonds
+- Tier 16 maps keep the largest label and a red star; rare tier 16 and Nightmare maps add a red beam
 - Chromium folder writing with OS-aware path hints, a read/write check and `.bak` backups
 - Brave users get the `brave://flags/#file-system-access-api` step directly in the panel
 - Stable file name and version/preset hash in the header, e.g.
