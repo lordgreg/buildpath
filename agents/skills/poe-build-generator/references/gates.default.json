@@ -69,7 +69,7 @@
       "rationale": "PROPOSED: the campaign resistance penalty lifts at Act 5 and Act 10; 75 is the cap before overcap.",
       "calibration": {
         "source": "measured p10",
-        "builds": 24
+        "builds": 25
       }
     },
     "chaos-resist": {
@@ -87,7 +87,7 @@
       "rationale": "PROPOSED: chaos resistance is a late mapping/pinnacle target, not a leveling requirement.",
       "calibration": {
         "source": "measured p10",
-        "builds": 24
+        "builds": 25
       }
     },
     "life-pool": {
@@ -157,7 +157,7 @@
       "rationale": "PROPOSED: a pool floor per step, read from the stat the pool profile actually defends with. A CI build is never measured against life.",
       "calibration": {
         "source": "verified builds' gates.json",
-        "builds": 24
+        "builds": 25
       }
     },
     "max-hit": {
@@ -174,7 +174,7 @@
       "rationale": "PROPOSED: physical max hit taken, scaled to the content of each step.",
       "calibration": {
         "source": "verified builds' gates.json",
-        "builds": 24
+        "builds": 25
       }
     },
     "dps": {
@@ -192,7 +192,7 @@
       "rationale": "PROPOSED: a floor for the main skill's measured DPS per step; soft because clear speed and boss damage differ.",
       "calibration": {
         "source": "verified builds' gates.json",
-        "builds": 24
+        "builds": 25
       }
     },
     "crit-chance": {
@@ -222,13 +222,13 @@
       },
       "calibration": {
         "source": "verified builds' gates.json",
-        "builds": 24
+        "builds": 25
       }
     }
   },
   "calibration": {
     "source": "src/generated/builds (verified builds)",
-    "builds": 24,
+    "builds": 25,
     "percentile": 10,
     "note": "Standard/Dad floors from the builds' own gates; resist floors from the measured p10. Profile overrides for a pool gate apply only to life-based pool profiles."
   }
