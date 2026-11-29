@@ -52,7 +52,8 @@ export type StyleKind =
   | 'league'
   | 'quest'
   | 'veiled'
-  | 'chase';
+  | 'chase'
+  | 'divine';
 
 /** Built-in Shaper voice lines that Path of Exile accepts as alert sounds. */
 export type NamedAlertSound =
@@ -172,6 +173,8 @@ export const COLORS = {
   cyan: [90, 220, 220, 255],
   green: [120, 230, 140, 255],
   yellow: [255, 255, 119, 255],
+  nearBlack: [26, 18, 0, 255],
+  divineGold: [224, 180, 60, 255],
   gem: [27, 162, 155, 255],
   map: [226, 214, 176, 255],
   card: [176, 196, 222, 255],
@@ -181,6 +184,7 @@ export const COLORS = {
   darkPurple: [40, 10, 55, 255],
   darkRed: [55, 8, 8, 255],
   // Category backgrounds for the rarity theme. Dark enough for white text.
+  chaseBg: [138, 10, 74, 255],
   sTier: [58, 11, 46, 255],
   jewelBest: [36, 16, 58, 255],
   cardBg: [10, 26, 51, 255],
@@ -305,10 +309,19 @@ export const SLOT_STYLES = {
   },
   chase: {
     textColor: COLORS.white,
-    borderColor: COLORS.white,
-    backgroundColor: COLORS.black,
+    borderColor: COLORS.pink,
+    backgroundColor: COLORS.chaseBg,
     fontSize: 45,
     minimapIcon: { size: 2, color: 'Pink', shape: 'Star' },
+  },
+  divine: {
+    textColor: COLORS.nearBlack,
+    borderColor: COLORS.nearBlack,
+    backgroundColor: COLORS.divineGold,
+    fontSize: 45,
+    alertSound: 6,
+    alertVolume: 300,
+    minimapIcon: { size: 2, color: 'Yellow', shape: 'Star' },
   },
   gem: {
     textColor: COLORS.cyan,

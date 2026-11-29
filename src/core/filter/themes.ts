@@ -103,7 +103,7 @@ const BACKGROUND_KINDS: { kind: StyleKind; accent: AccentKey; weight: number }[]
     { kind: 'jewel-cluster', accent: 'magic', weight: 0.6 },
     { kind: 'jewel-other', accent: 'magic', weight: 0.22 },
     { kind: 'league', accent: 'brown', weight: 0.35 },
-    { kind: 'currency-top', accent: 'gold', weight: 0.6 },
+    { kind: 'currency-top', accent: 'gold', weight: 0.22 },
     { kind: 'link', accent: 'gold', weight: 0.6 },
     { kind: 'gear-high', accent: 'gold', weight: 0.6 },
     { kind: 'map-t16', accent: 'mapRed', weight: 0.6 },
@@ -142,7 +142,8 @@ interface ThemePalette {
   colors: ThemeColors;
   quest: { text: Color; border: Color; background: Color };
   veiled: { text: Color; border: Color; background: Color };
-  chase: { text: Color; background: Color };
+  chase: { text: Color; border: Color; background: Color };
+  divine: { text: Color; border: Color; background: Color };
   backgrounds: Partial<Record<StyleKind, Color>>;
 }
 
@@ -175,7 +176,9 @@ interface PaletteSpec {
   green: string;
   quest: TintSpec;
   veiled: TintSpec;
-  chase: { text: string; background: string };
+  chase: { text: string; border?: string; background: string };
+  /** Divine defaults to the theme gold fill with the base colour as text. */
+  divine?: { text?: string; border?: string; background?: string };
   /** Force every category background to one colour (contrast, muted). */
   flatBackgrounds?: string;
   /** Exact category backgrounds, preserving the Rarity look. */
@@ -249,7 +252,13 @@ function buildPalette(spec: PaletteSpec): ThemePalette {
     },
     chase: {
       text: hex(spec.chase.text),
+      border: hex(spec.chase.border ?? spec.chase.text),
       background: hex(spec.chase.background),
+    },
+    divine: {
+      text: hex(spec.divine?.text ?? spec.base),
+      border: hex(spec.divine?.border ?? spec.divine?.text ?? spec.base),
+      background: hex(spec.divine?.background ?? spec.gold),
     },
     backgrounds,
   };
@@ -276,7 +285,16 @@ const RARITY_PALETTE = buildPalette({
   green: '#78e68c',
   quest: { text: '#ffffff', border: '#d9b26a', background: '#3a2600' },
   veiled: { text: '#ffb8f0', border: '#ff5cd6', background: '#2a0a24' },
-  chase: { text: '#12000a', background: '#ff2d95' },
+  chase: {
+    text: '#ffffff',
+    border: '#ff6ec7',
+    background: '#8a0a4a',
+  },
+  divine: {
+    text: '#1a1200',
+    border: '#1a1200',
+    background: '#e0b43c',
+  },
   backgrounds: {
     's-tier': '#8a1a4a',
     'jewel-best': '#5a1a8a',
@@ -295,7 +313,7 @@ const RARITY_PALETTE = buildPalette({
     'jewel-cluster': '#1a3a6a',
     'jewel-other': '#141a3a',
     league: '#2a1a0a',
-    'currency-top': '#8a6a00',
+    'currency-top': '#3a2600',
     link: '#8a6a00',
     'gear-high': '#8a6a00',
     'map-t16': '#8a0a0a',
@@ -329,7 +347,7 @@ const CATPPUCCIN_PALETTE = buildPalette({
   green: '#a6e3a1',
   quest: { text: '#cdd6f4', border: '#fab387' },
   veiled: { text: '#f5c2e7', border: '#f5a9e0' },
-  chase: { text: '#1a0a18', background: '#ea76cb' },
+  chase: { text: '#ffffff', border: '#ea76cb', background: '#6a1a52' },
 });
 
 const DRACULA_PALETTE = buildPalette({
@@ -353,7 +371,7 @@ const DRACULA_PALETTE = buildPalette({
   green: '#50fa7b',
   quest: { text: '#f8f8f2', border: '#ffb86c' },
   veiled: { text: '#ffb8de', border: '#ff79c6' },
-  chase: { text: '#12001a', background: '#ff79c6' },
+  chase: { text: '#ffffff', border: '#ff79c6', background: '#6a1a4a' },
 });
 
 const NORD_PALETTE = buildPalette({
@@ -377,7 +395,7 @@ const NORD_PALETTE = buildPalette({
   green: '#a3be8c',
   quest: { text: '#eceff4', border: '#d08770' },
   veiled: { text: '#e3c2dc', border: '#b48ead' },
-  chase: { text: '#191d24', background: '#bf616a' },
+  chase: { text: '#ffffff', border: '#b48ead', background: '#4a2a3a' },
 });
 
 const SOLARIZED_PALETTE = buildPalette({
@@ -401,7 +419,8 @@ const SOLARIZED_PALETTE = buildPalette({
   green: '#859900',
   quest: { text: '#eee8d5', border: '#cb4b16' },
   veiled: { text: '#e8a0c8', border: '#d33682' },
-  chase: { text: '#001b22', background: '#d33682' },
+  chase: { text: '#ffffff', border: '#d33682', background: '#6a1a42' },
+  divine: { text: '#002b36', border: '#002b36', background: '#e0b43c' },
 });
 
 const TOKYO_PALETTE = buildPalette({
@@ -425,7 +444,7 @@ const TOKYO_PALETTE = buildPalette({
   green: '#9ece6a',
   quest: { text: '#c0caf5', border: '#ff9e64' },
   veiled: { text: '#f5b8e0', border: '#ff5c9e' },
-  chase: { text: '#1a0010', background: '#ff007c' },
+  chase: { text: '#ffffff', border: '#ff007c', background: '#6a0a3a' },
 });
 
 const CONTRAST_PALETTE = buildPalette({
@@ -446,7 +465,7 @@ const CONTRAST_PALETTE = buildPalette({
   green: '#ffffff',
   quest: { text: '#ffffff', border: '#ffffff', background: '#000000' },
   veiled: { text: '#ffffff', border: '#ffffff', background: '#000000' },
-  chase: { text: '#ffffff', background: '#000000' },
+  chase: { text: '#ffffff', border: '#ffffff', background: '#000000' },
   flatBackgrounds: '#000000',
 });
 
@@ -468,7 +487,8 @@ const MUTED_PALETTE = buildPalette({
   green: '#bebebe',
   quest: { text: '#bebebe', border: '#bebebe', background: '#000000' },
   veiled: { text: '#bebebe', border: '#bebebe', background: '#000000' },
-  chase: { text: '#bebebe', background: '#000000' },
+  chase: { text: '#bebebe', border: '#bebebe', background: '#000000' },
+  divine: { text: '#bebebe', border: '#bebebe', background: '#000000' },
   flatBackgrounds: '#000000',
 });
 
@@ -524,13 +544,6 @@ function paintRule(rule: Rule, palette: ThemePalette): Rule {
   const background = backgroundFor(rule, palette);
 
   switch (rule.styleKind) {
-    case 'chase':
-      return withColors(
-        rule,
-        palette.chase.text,
-        palette.chase.text,
-        palette.chase.background,
-      );
     case 'quest':
       return withColors(
         rule,
@@ -563,6 +576,20 @@ function paintRule(rule: Rule, palette: ThemePalette): Rule {
       return withColors(rule, palette.colors.unique, palette.colors.unique, background);
     case 'jewel-build':
       return withColors(rule, palette.rarity.Normal, palette.colors.pink, background);
+    case 'chase':
+      return withColors(
+        rule,
+        palette.chase.text,
+        palette.chase.border,
+        palette.chase.background,
+      );
+    case 'divine':
+      return withColors(
+        rule,
+        palette.divine.text,
+        palette.divine.border,
+        palette.divine.background,
+      );
     case 'jewel-cluster':
     case 'jewel-other':
       return withColors(rule, palette.rarity.Normal, palette.colors.green, background);

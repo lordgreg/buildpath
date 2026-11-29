@@ -267,6 +267,12 @@ describe('rarity theme', () => {
     styleKind: 'chase',
     style: { ...baseStyle, alertSound: 'ShMirror' },
   };
+  const divine: Rule = {
+    action: 'Show',
+    section: 'currency',
+    styleKind: 'divine',
+    style: baseStyle,
+  };
   const quest: Rule = {
     action: 'Show',
     section: 'quest',
@@ -280,10 +286,19 @@ describe('rarity theme', () => {
     style: baseStyle,
   };
 
-  it('gives Mirror and Divine a vivid chase background', () => {
+  it('gives Mirror white text on a deep pink fill', () => {
     expect(styleOf(chase)).toMatchObject({
-      textColor: [18, 0, 10, 255],
-      backgroundColor: [255, 45, 149, 255],
+      textColor: COLORS.white,
+      borderColor: COLORS.pink,
+      backgroundColor: COLORS.chaseBg,
+    });
+  });
+
+  it('gives Divine a bright gold fill with dark text', () => {
+    expect(styleOf(divine)).toMatchObject({
+      textColor: COLORS.nearBlack,
+      borderColor: COLORS.nearBlack,
+      backgroundColor: COLORS.divineGold,
     });
   });
 
@@ -303,16 +318,21 @@ describe('rarity theme', () => {
     });
   });
 
-  it('resolves chase, quest and veiled colours for every theme', () => {
+  it('resolves chase, divine, quest and veiled colours for every theme', () => {
     for (const theme of THEMES) {
       const chaseStyle = applyTheme([chase], theme.id)[0]!.style!;
+      const divineStyle = applyTheme([divine], theme.id)[0]!.style!;
       const questStyle = applyTheme([quest], theme.id)[0]!.style!;
       const veiledStyle = applyTheme([veiled], theme.id)[0]!.style!;
       expect(chaseStyle.backgroundColor, theme.id).toBeDefined();
+      expect(divineStyle.backgroundColor, theme.id).toBeDefined();
       expect(questStyle.backgroundColor, theme.id).toBeDefined();
       expect(veiledStyle.backgroundColor, theme.id).toBeDefined();
       expect(chaseStyle.textColor, theme.id).not.toEqual(
         chaseStyle.backgroundColor,
+      );
+      expect(divineStyle.textColor, theme.id).not.toEqual(
+        divineStyle.backgroundColor,
       );
     }
   });

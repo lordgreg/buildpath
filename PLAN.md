@@ -798,6 +798,10 @@ All previously open product decisions are settled:
 - Tier 16 maps use the largest label (45 is the game's maximum) and a red star;
   rare tier 16 and Nightmare Maps also get a red beam. Nightmare Maps have no
   MapTier, so they need an explicit BaseType rule before the cutoff.
+- Mirror and Divine get dedicated labels: Mirror is white on deep pink with a
+  pink border and beam; Divine is near-black on bright gold with a yellow beam.
+  The rest of tier 1 uses a darker gold fill so every orb stays readable without
+  competing with the two signature drops.
 
 ### Manual validation
 

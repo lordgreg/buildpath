@@ -51,28 +51,31 @@ export const SOUND_LEGEND: readonly LegendGroup[] = [
       {
         id: 'mirror',
         title: 'Mirror of Kalandra',
-        detail: 'Pink star, spoken alert and a pink beam of light.',
+        detail:
+          'White text on deep pink, pink star, spoken alert and a pink beam of light.',
         icons: iconsOf(SLOT_STYLES.chase),
         sounds: ['ShMirror'],
       },
       {
         id: 'divine',
         title: 'Divine Orb',
-        detail: 'Yellow star and the Divine voice line.',
-        icons: iconsOf(SLOT_STYLES.currencyTop),
+        detail:
+          'Bright gold label with dark text, yellow star, yellow beam and the Divine voice line.',
+        icons: iconsOf(SLOT_STYLES.divine),
         sounds: ['ShDivine'],
       },
       {
         id: 'exalted',
         title: 'Exalted Orb',
-        detail: 'Yellow star and alert 7.',
+        detail: 'Dark gold label, yellow star and alert 7.',
         icons: iconsOf(SLOT_STYLES.currencyTop),
         sounds: [7],
       },
       {
         id: 'tier-1',
         title: 'Tier 1 currency',
-        detail: 'The rest of the top tier keeps the yellow star and alert 6.',
+        detail:
+          'The rest of the top tier keeps the dark gold label, yellow star and alert 6.',
         icons: iconsOf(SLOT_STYLES.currencyTop),
         sounds: [6],
       },

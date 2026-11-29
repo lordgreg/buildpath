@@ -140,7 +140,7 @@ const SIGNATURE_ALERTS: {
   sound: AlertSound;
   tier: 1 | 2;
   style: Style;
-  styleKind: 's-tier' | 'currency-top' | 'currency-mid' | 'chase';
+  styleKind: 's-tier' | 'currency-top' | 'currency-mid' | 'chase' | 'divine';
 }[] = [
   {
     name: 'Mirror of Kalandra',
@@ -153,8 +153,8 @@ const SIGNATURE_ALERTS: {
     name: 'Divine Orb',
     sound: 'ShDivine',
     tier: 1,
-    style: SLOT_STYLES.currencyTop,
-    styleKind: 'currency-top',
+    style: { ...SLOT_STYLES.divine, playEffect: 'Yellow' },
+    styleKind: 'divine',
   },
   {
     // Only Mirror and Divine keep a voice line. FilterBlade already reserves
