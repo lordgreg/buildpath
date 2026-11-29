@@ -1,0 +1,13 @@
+{
+  "resists": -60,
+  "chaos-resist": -60,
+  "life-pool": 975,
+  "max-hit": 1386,
+  "ehp": 851,
+  "dps": 615,
+  "coldResist": -30,
+  "lightningResist": -30,
+  "manaUnreserved": 197,
+  "manaCost": 15,
+  "passiveNodes": 29
+}

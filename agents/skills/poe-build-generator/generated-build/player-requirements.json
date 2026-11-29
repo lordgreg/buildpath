@@ -1,0 +1,25 @@
+{
+  "game": "poe1",
+  "archetype": "melee",
+  "archetypes": [
+    "melee"
+  ],
+  "class": "Duelist",
+  "ascendancy": "Gladiator",
+  "damage_type": "physical hit (slam)",
+  "playstyle": "tank / retaliation (thorns); low APM",
+  "budget": "league start, scaling to established trade",
+  "content": "campaign, maps, pinnacle bosses",
+  "league": "Covens (3.30)",
+  "hardcore": false,
+  "ssf": false,
+  "status": "OK",
+  "forced": false,
+  "conflicts": [],
+  "assumptions": [
+    "thorns is read as Retaliation skills (3.30), not flat reflect: the reflect uniques cap at 200-300 per hit",
+    "standard gate profile, LIFE_STANDARD pool profile",
+    "softcore trade, league start budget",
+    "Cleave/Double Strike leveling until the normal lab, Crushing Fist from 39"
+  ]
+}

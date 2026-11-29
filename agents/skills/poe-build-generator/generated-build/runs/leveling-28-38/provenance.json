@@ -1,0 +1,18 @@
+{
+  "step": "leveling-28-38",
+  "level": 38,
+  "band": "early (4-link)",
+  "game_version": "3.30.0",
+  "pob_ref": "v2.69.0",
+  "pob_checkpoint": "maps-red",
+  "seed_hash": "584b0902c298",
+  "pipeline": {
+    "pobRef": "v2.69.0",
+    "treeVersion": "3_30",
+    "patchHash": "c7a4330850eb17ef",
+    "calibrated": true,
+    "checkedAt": "2026-11-29T22:22:15.120Z"
+  },
+  "measured_by": "npm run builds:verify --build=crushing-fist-gladiator",
+  "note": "PoB values come from the repository oracle; this run does not re-measure with pob_calc.py"
+}

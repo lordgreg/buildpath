@@ -1,0 +1,49 @@
+{
+  "script": "gates.py",
+  "step": "leveling-12-28",
+  "ok": true,
+  "status": "PASS",
+  "gates": [
+    {
+      "id": "life-pool",
+      "category": "pool",
+      "kind": "hard",
+      "direction": "at-least",
+      "threshold": 700,
+      "expected": 700,
+      "actual": 975,
+      "pass": true,
+      "status": "PASS",
+      "margin": 275.0,
+      "score": 1.0,
+      "stat": "life",
+      "explanation": "life-pool: actual 975 vs threshold 700 (at-least), margin +275"
+    },
+    {
+      "id": "dps",
+      "category": "primary-key",
+      "kind": "soft",
+      "direction": "at-least",
+      "threshold": 350,
+      "expected": 350,
+      "actual": 615,
+      "pass": true,
+      "status": "PASS",
+      "margin": 265.0,
+      "score": 1.0,
+      "stat": "",
+      "explanation": "dps: actual 615 vs threshold 350 (at-least), margin +265"
+    }
+  ],
+  "hard_failures": [],
+  "unmeasured_hard_gates": [],
+  "soft_failures": [],
+  "revisions": [],
+  "revision_problems": [],
+  "provenance": {
+    "definitions_file": "/home/gregor/Projects/github/buildpath/.opencode/skills/poe-build-generator/generated-build/runs/leveling-12-28/gates.json",
+    "measurements_file": "/home/gregor/Projects/github/buildpath/.opencode/skills/poe-build-generator/generated-build/runs/leveling-12-28/measurements.json",
+    "frozen_file": "/home/gregor/Projects/github/buildpath/.opencode/skills/poe-build-generator/generated-build/runs/leveling-12-28/gates.frozen.json",
+    "weights": "thresholds from the frozen gate definitions"
+  }
+}

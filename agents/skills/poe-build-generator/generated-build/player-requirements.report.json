@@ -1,0 +1,67 @@
+{
+  "script": "intake.py",
+  "ok": true,
+  "status": "OK",
+  "forced": false,
+  "game": "poe1",
+  "request": {
+    "game": "poe1",
+    "archetype": "melee",
+    "archetypes": [
+      "melee"
+    ],
+    "inferred_archetype": null,
+    "class": "Duelist",
+    "ascendancy": "Gladiator",
+    "unparsed": [
+      "tank",
+      "thorns"
+    ],
+    "raw": "melee + tank + thorns + gladiator"
+  },
+  "inferred_archetype": null,
+  "conflicts": [],
+  "alternatives": {},
+  "checks": [
+    {
+      "id": "archetype",
+      "status": "VERIFIED",
+      "description": "the archetype is recognised",
+      "expected": [
+        "bow",
+        "brand",
+        "caster",
+        "dot",
+        "melee",
+        "minion",
+        "totem",
+        "trap"
+      ],
+      "actual": [
+        "melee"
+      ]
+    },
+    {
+      "id": "ascendancy_class",
+      "status": "VERIFIED",
+      "description": "the ascendancy belongs to the class",
+      "expected": "Duelist",
+      "actual": "Duelist"
+    },
+    {
+      "id": "archetype_compatible",
+      "status": "VERIFIED",
+      "description": "the ascendancy supports the archetype",
+      "expected": [
+        "melee"
+      ],
+      "actual": [
+        "melee"
+      ]
+    }
+  ],
+  "provenance": {
+    "source": "request",
+    "force": false
+  }
+}

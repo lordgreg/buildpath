@@ -1,0 +1,79 @@
+{
+  "script": "gates.py",
+  "step": "maps-red",
+  "ok": true,
+  "status": "PASS",
+  "gates": [
+    {
+      "id": "life-pool",
+      "category": "pool",
+      "kind": "hard",
+      "direction": "at-least",
+      "threshold": 4500,
+      "expected": 4500,
+      "actual": 5261,
+      "pass": true,
+      "status": "PASS",
+      "margin": 761.0,
+      "score": 1.0,
+      "stat": "life",
+      "explanation": "life-pool: actual 5261 vs threshold 4500 (at-least), margin +761"
+    },
+    {
+      "id": "max-hit",
+      "category": "max-hit",
+      "kind": "soft",
+      "direction": "at-least",
+      "threshold": 6000,
+      "expected": 6000,
+      "actual": 12278,
+      "pass": true,
+      "status": "PASS",
+      "margin": 6278.0,
+      "score": 1.0,
+      "stat": "",
+      "explanation": "max-hit: actual 12278 vs threshold 6000 (at-least), margin +6278"
+    },
+    {
+      "id": "ehp",
+      "category": "ehp",
+      "kind": "soft",
+      "direction": "at-least",
+      "threshold": 12000,
+      "expected": 12000,
+      "actual": 51055,
+      "pass": true,
+      "status": "PASS",
+      "margin": 39055.0,
+      "score": 1.0,
+      "stat": "",
+      "explanation": "ehp: actual 51055 vs threshold 12000 (at-least), margin +39055"
+    },
+    {
+      "id": "dps",
+      "category": "primary-key",
+      "kind": "soft",
+      "direction": "at-least",
+      "threshold": 80000,
+      "expected": 80000,
+      "actual": 108291,
+      "pass": true,
+      "status": "PASS",
+      "margin": 28291.0,
+      "score": 1.0,
+      "stat": "",
+      "explanation": "dps: actual 108291 vs threshold 80000 (at-least), margin +28291"
+    }
+  ],
+  "hard_failures": [],
+  "unmeasured_hard_gates": [],
+  "soft_failures": [],
+  "revisions": [],
+  "revision_problems": [],
+  "provenance": {
+    "definitions_file": "/home/gregor/Projects/github/buildpath/.opencode/skills/poe-build-generator/generated-build/runs/maps-red/gates.json",
+    "measurements_file": "/home/gregor/Projects/github/buildpath/.opencode/skills/poe-build-generator/generated-build/runs/maps-red/measurements.json",
+    "frozen_file": "/home/gregor/Projects/github/buildpath/.opencode/skills/poe-build-generator/generated-build/runs/maps-red/gates.frozen.json",
+    "weights": "thresholds from the frozen gate definitions"
+  }
+}

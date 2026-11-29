@@ -1271,6 +1271,137 @@
           ]
         }
       ]
+    },
+    "gladiator": {
+      "name": "Gladiator",
+      "class": "Duelist",
+      "nodes": [
+        {
+          "id": "attack-speed-and-block-chance-a",
+          "name": "Attack Speed, Block Chance",
+          "notable": false,
+          "effect": [
+            "5% increased Attack Speed",
+            "+3% Chance to Block Attack Damage"
+          ]
+        },
+        {
+          "id": "attack-speed-and-block-chance-b",
+          "name": "Attack Speed, Block Chance",
+          "notable": false,
+          "effect": [
+            "5% increased Attack Speed",
+            "+3% Chance to Block Attack Damage"
+          ]
+        },
+        {
+          "id": "attack-speed-and-block-chance-c",
+          "name": "Attack Speed, Block Chance",
+          "notable": false,
+          "effect": [
+            "5% increased Attack Speed",
+            "+3% Chance to Block Attack Damage"
+          ]
+        },
+        {
+          "id": "attack-speed-and-bleed-chance-a",
+          "name": "Attack Speed, Bleed Chance",
+          "notable": false,
+          "effect": [
+            "5% increased Attack Speed",
+            "Attacks have 15% chance to cause Bleeding"
+          ]
+        },
+        {
+          "id": "attack-speed-and-bleed-chance-b",
+          "name": "Attack Speed, Bleed Chance",
+          "notable": false,
+          "effect": [
+            "5% increased Attack Speed",
+            "Attacks have 15% chance to cause Bleeding"
+          ]
+        },
+        {
+          "id": "attack-speed-and-attack-damage",
+          "name": "Attack Speed, Attack Damage",
+          "notable": false,
+          "effect": [
+            "10% increased Attack Damage",
+            "5% increased Attack Speed"
+          ]
+        },
+        {
+          "id": "attack-speed-and-one-handed-damage",
+          "name": "Attack Speed and One Handed Damage",
+          "notable": false,
+          "effect": [
+            "5% increased Attack Speed",
+            "10% increased Damage with One Handed Weapons"
+          ]
+        },
+        {
+          "id": "determined-survivor",
+          "name": "Determined Survivor",
+          "notable": true,
+          "effect": [
+            "Gain 50% Chance to Block from Equipped Shield instead of the Shield's value",
+            "Inherent Bonuses from Dual Wielding are doubled"
+          ]
+        },
+        {
+          "id": "more-than-skill",
+          "name": "More Than Skill",
+          "notable": true,
+          "effect": [
+            "Chance to Block Attack or Spell Damage is Lucky if you've Blocked Recently"
+          ]
+        },
+        {
+          "id": "measured-retaliation",
+          "name": "Measured Retaliation",
+          "notable": true,
+          "effect": [
+            "Retaliation Skills become Usable for an additional 2 seconds",
+            "50% chance for used Retaliation Skills to remain Usable and not consume a Cooldown Use"
+          ]
+        },
+        {
+          "id": "war-of-attrition",
+          "name": "War of Attrition",
+          "notable": true,
+          "effect": [
+            "Deal 1% more Damage with Hits and Ailments to Rare and Unique Enemies for each second they've ever been in your Presence, up to a maximum of 100%"
+          ]
+        },
+        {
+          "id": "jagged-technique",
+          "name": "Jagged Technique",
+          "notable": true,
+          "effect": [
+            "Bleeding you inflict is Aggravated"
+          ]
+        },
+        {
+          "id": "gratuitous-violence",
+          "name": "Gratuitous Violence",
+          "notable": true,
+          "effect": [
+            "Bleeding Enemies you Kill Explode, dealing 20% of their Maximum Life as Physical Damage"
+          ]
+        },
+        {
+          "id": "weapon-master",
+          "name": "Weapon Master",
+          "notable": true,
+          "effect": [
+            "25% more Accuracy Rating while wielding a Sword",
+            "20% more Area of Effect while wielding a Mace or Sceptre",
+            "20% more Critical Strike Chance while wielding a Dagger",
+            "20% of Leech is Instant while wielding a Claw",
+            "30% more Damage with Hits and Ailments against Enemies that are on Low Life while you are wielding an Axe"
+          ]
+        }
+      ]
     }
   }
 }

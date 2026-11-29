@@ -2507,3 +2507,120 @@ profiles:
         - slot: "Amulet"
           mods: ["Chaos resistance", "Life"]
           note: "Bench chaos resistance."
+
+  # Gladiator retaliation: Cleave carries the campaign because a retaliation
+  # skill cannot be used until you block, and the 50% shield block only exists
+  # after the normal lab. Every goal after 33 is about keeping block up.
+  retaliation:
+    until-12:
+      goals:
+        - "Level with Cleave: retaliation skills do nothing until you block, so the swap waits for Determined Survivor."
+        - "Take Crushing Fist as the act 1 reward and let it level in the stash; it is the 33 swap, not the leveling skill."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Highest physical DPS", "Attack speed"]
+          note: "Any one-handed axe is fine; do not buy a rare yet."
+        - slot: "Shield"
+          mods: ["Armour", "Life"]
+          note: "A tower shield is armour and life now and 50% block after the lab."
+        - slot: "Boots"
+          mods: ["Movement speed", "Life"]
+          note: "Movement speed is defence while leveling."
+      crafting:
+        - slot: "Weapon"
+          mods: ["Attack speed"]
+          note: "Bench attack speed only if the axe has a free suffix."
+    until-28:
+      goals:
+        - "Four-link Cleave and keep the shield current; the normal lab is the step that changes the build."
+        - "Fix elemental resistances on rings before spending on damage."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Physical damage %", "Added physical damage", "Attack speed"]
+          note: "The weapon is the last thing to fix, not the first."
+        - slot: "Shield"
+          mods: ["Armour", "Life", "Elemental resistances"]
+          note: "The shield is the build; a better base is worth more than an axe."
+        - slot: "Rings"
+          mods: ["Life", "Elemental resistances"]
+          note: "Resists before damage."
+      crafting:
+        - slot: "Shield"
+          mods: ["Life"]
+          note: "Bench life on a free prefix."
+    until-68:
+      goals:
+        - "Take Determined Survivor at the normal lab; the swap to Crushing Fist waits for Brutality and the fifth link."
+        - "Five links from 38: Fist of War and Brutality both unlock there."
+        - "Cast when Damage Taken carries Molten Shell only; the mana pool cannot pay a curse as well."
+        - "Take More Than Skill at the cruel lab and Measured Retaliation at the merciless lab."
+      lookFor:
+        - slot: "Body Armour"
+          mods: ["5-link", "Life", "Armour", "Elemental resistances"]
+          note: "The fifth link is Fist of War; the six-link is the maps-red step."
+        - slot: "Shield"
+          mods: ["Armour", "Life", "Elemental resistances"]
+          note: "Armour on the shield is damage reduction and nothing else here."
+        - slot: "Jewels"
+          mods: ["Life", "Attack speed", "Physical damage"]
+          note: "Life is the defence; armour is the mitigation."
+      crafting:
+        - slot: "Body Armour"
+          mods: ["Life", "Elemental resistances"]
+          note: "Craft the missing resistance."
+    maps-early:
+      goals:
+        - "A five-link clears white maps; start the six-link and keep the shield current."
+        - "Reach 3,000 life, cap resistances and fit Determination with Herald of Purity."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Physical damage %", "Added physical damage", "Attack speed"]
+          note: "One-handed axe damage is the ceiling; upgrade it before jewellery."
+        - slot: "Shield"
+          mods: ["Armour", "Life", "Elemental resistances"]
+          note: "Determined Survivor ignores the shield's own block value, so buy armour and life."
+        - slot: "Jewels"
+          mods: ["Life", "Attack speed", "Physical damage"]
+          note: "Life is the defence; armour is the mitigation."
+      crafting:
+        - slot: "Weapon"
+          mods: ["Attack speed"]
+          note: "Bench attack speed if the weapon has a free suffix."
+    maps-red:
+      goals:
+        - "Six-link, 20% quality gems, 4,500 life and 12,000 effective life."
+        - "Expert Retaliation is the sixth link: cooldown recovery and a longer window."
+        - "Hold position in packs. Blocking is the trigger, so kiting turns the build off."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Physical damage %", "Added physical damage", "Attack speed"]
+          note: "Upgrade the weapon before the jewellery."
+        - slot: "Body Armour"
+          mods: ["6-link", "Life", "Armour", "Elemental resistances"]
+          note: "The six-link is the red-map gate; armour is the other half of max hit."
+        - slot: "Shield"
+          mods: ["Armour", "Life", "Spell block", "Elemental resistances"]
+          note: "Spell block is the only shield roll that still matters to a Determined Survivor."
+      crafting:
+        - slot: "Weapon"
+          mods: ["Physical damage %"]
+          note: "Bench physical damage %."
+    pinnacle:
+      goals:
+        - "Cap chaos resistance at 75% and reach 5,000 life."
+        - "War of Attrition is the last lab: the longer the boss stays in your presence, the harder the slam hits."
+        - "Keep Enduring Cry up and stand still; the retaliation window is two seconds, four with Measured Retaliation."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Physical damage %", "Added physical damage", "Attack speed"]
+          note: "The endgame axe is the last big purchase."
+        - slot: "Amulet"
+          mods: ["Life", "Chaos resistance", "Physical damage"]
+          note: "Fix chaos resistance on the amulet."
+        - slot: "Jewels"
+          mods: ["Life", "Attack speed", "Physical damage"]
+          note: "Life is the defence; armour is the mitigation."
+      crafting:
+        - slot: "Amulet"
+          mods: ["Chaos resistance", "Life"]
+          note: "Bench chaos resistance."

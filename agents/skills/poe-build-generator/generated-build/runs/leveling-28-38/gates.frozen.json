@@ -1,0 +1,31 @@
+{
+  "frozen_at": "2026-11-29T22:20:56+00:00",
+  "gates": [
+    {
+      "id": "life-pool",
+      "category": "pool",
+      "kind": "hard",
+      "direction": "at-least",
+      "metric": "life",
+      "stat": "life",
+      "provenance": "VERIFIED",
+      "threshold_source": "BuildPath scripts/builds/gates.yaml, standard profile, calibrated in src/generated/builds/calibration.json",
+      "rationale": "BuildPath: life floor for this band.",
+      "threshold": 700,
+      "expected": 700
+    },
+    {
+      "id": "dps",
+      "category": "primary-key",
+      "kind": "soft",
+      "direction": "at-least",
+      "metric": "dps",
+      "stat": "",
+      "provenance": "VERIFIED",
+      "threshold_source": "BuildPath scripts/builds/gates.yaml, standard profile, calibrated in src/generated/builds/calibration.json",
+      "rationale": "BuildPath: main-skill damage floor for this band.",
+      "threshold": 350,
+      "expected": 350
+    }
+  ]
+}

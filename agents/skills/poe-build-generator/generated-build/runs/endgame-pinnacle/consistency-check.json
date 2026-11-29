@@ -1,0 +1,355 @@
+{
+  "script": "consistency-checker.py",
+  "step": "endgame-pinnacle",
+  "ok": true,
+  "consistent": true,
+  "checks": [
+    {
+      "id": "build_md_vs_build_json",
+      "status": "VERIFIED",
+      "description": "BUILD.md mirrors build.json value for value",
+      "expected": "17 blueprint keys",
+      "actual": "missing []; extra []; mismatched []",
+      "evidence": {
+        "build_json": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/build.json",
+        "build_md": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/BUILD.md"
+      }
+    },
+    {
+      "id": "numbers_marked",
+      "status": "VERIFIED",
+      "description": "every numeric guide row carries a provenance marker",
+      "expected": "VERIFIED, PROPOSED, UNMEASURED, UNCALIBRATED or FAILED",
+      "actual": [],
+      "evidence": {
+        "build_md": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/BUILD.md"
+      }
+    },
+    {
+      "id": "marker_checkpoint_12",
+      "status": "VERIFIED",
+      "description": "marker 'VERIFIED' agrees with the recomputed value for checkpoint_12",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "evidence": {
+        "build_md": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/BUILD.md"
+      }
+    },
+    {
+      "id": "marker_checkpoint_28",
+      "status": "VERIFIED",
+      "description": "marker 'VERIFIED' agrees with the recomputed value for checkpoint_28",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "evidence": {
+        "build_md": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/BUILD.md"
+      }
+    },
+    {
+      "id": "marker_checkpoint_38",
+      "status": "VERIFIED",
+      "description": "marker 'VERIFIED' agrees with the recomputed value for checkpoint_38",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "evidence": {
+        "build_md": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/BUILD.md"
+      }
+    },
+    {
+      "id": "marker_checkpoint_68",
+      "status": "VERIFIED",
+      "description": "marker 'VERIFIED' agrees with the recomputed value for checkpoint_68",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "evidence": {
+        "build_md": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/BUILD.md"
+      }
+    },
+    {
+      "id": "marker_checkpoint_80",
+      "status": "VERIFIED",
+      "description": "marker 'VERIFIED' agrees with the recomputed value for checkpoint_80",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "evidence": {
+        "build_md": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/BUILD.md"
+      }
+    },
+    {
+      "id": "marker_checkpoint_90",
+      "status": "VERIFIED",
+      "description": "marker 'VERIFIED' agrees with the recomputed value for checkpoint_90",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "evidence": {
+        "build_md": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/BUILD.md"
+      }
+    },
+    {
+      "id": "marker_checkpoint_96",
+      "status": "VERIFIED",
+      "description": "marker 'VERIFIED' agrees with the recomputed value for checkpoint_96",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "evidence": {
+        "build_md": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/BUILD.md"
+      }
+    },
+    {
+      "id": "marker_gem_leveling_main",
+      "status": "VERIFIED",
+      "description": "marker 'VERIFIED' agrees with the recomputed value for gem_leveling_main",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "evidence": {
+        "build_md": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/BUILD.md"
+      }
+    },
+    {
+      "id": "marker_gem_map_supports",
+      "status": "VERIFIED",
+      "description": "marker 'VERIFIED' agrees with the recomputed value for gem_map_supports",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "evidence": {
+        "build_md": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/BUILD.md"
+      }
+    },
+    {
+      "id": "marker_gem_pinnacle_supports",
+      "status": "VERIFIED",
+      "description": "marker 'VERIFIED' agrees with the recomputed value for gem_pinnacle_supports",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "evidence": {
+        "build_md": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/BUILD.md"
+      }
+    },
+    {
+      "id": "marker_gear_mandatory_count",
+      "status": "VERIFIED",
+      "description": "marker 'VERIFIED' agrees with the recomputed value for gear_mandatory_count",
+      "expected": "VERIFIED",
+      "actual": "VERIFIED",
+      "evidence": {
+        "build_md": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/BUILD.md"
+      }
+    },
+    {
+      "id": "checkpoint_12",
+      "status": "VERIFIED",
+      "description": "passive node count at level 12 matches tree-data.json",
+      "expected": 11,
+      "actual": 11,
+      "evidence": {
+        "tree_data": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle/tree-data.json"
+      }
+    },
+    {
+      "id": "checkpoint_28",
+      "status": "VERIFIED",
+      "description": "passive node count at level 28 matches tree-data.json",
+      "expected": 29,
+      "actual": 29,
+      "evidence": {
+        "tree_data": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle/tree-data.json"
+      }
+    },
+    {
+      "id": "checkpoint_38",
+      "status": "VERIFIED",
+      "description": "passive node count at level 38 matches tree-data.json",
+      "expected": 41,
+      "actual": 41,
+      "evidence": {
+        "tree_data": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle/tree-data.json"
+      }
+    },
+    {
+      "id": "checkpoint_68",
+      "status": "VERIFIED",
+      "description": "passive node count at level 68 matches tree-data.json",
+      "expected": 77,
+      "actual": 77,
+      "evidence": {
+        "tree_data": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle/tree-data.json"
+      }
+    },
+    {
+      "id": "checkpoint_80",
+      "status": "VERIFIED",
+      "description": "passive node count at level 80 matches tree-data.json",
+      "expected": 89,
+      "actual": 89,
+      "evidence": {
+        "tree_data": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle/tree-data.json"
+      }
+    },
+    {
+      "id": "checkpoint_90",
+      "status": "VERIFIED",
+      "description": "passive node count at level 90 matches tree-data.json",
+      "expected": 104,
+      "actual": 104,
+      "evidence": {
+        "tree_data": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle/tree-data.json"
+      }
+    },
+    {
+      "id": "checkpoint_96",
+      "status": "VERIFIED",
+      "description": "passive node count at level 96 matches tree-data.json",
+      "expected": 111,
+      "actual": 111,
+      "evidence": {
+        "tree_data": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle/tree-data.json"
+      }
+    },
+    {
+      "id": "fact_gear_mandatory_count",
+      "status": "VERIFIED",
+      "description": "documented value for gear_mandatory_count matches build.json",
+      "expected": 0,
+      "actual": 0,
+      "evidence": {
+        "facts": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle/facts.json"
+      }
+    },
+    {
+      "id": "fact_gem_leveling_main",
+      "status": "VERIFIED",
+      "description": "documented value for gem_leveling_main matches build.json",
+      "expected": 11,
+      "actual": 11,
+      "evidence": {
+        "facts": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle/facts.json"
+      }
+    },
+    {
+      "id": "fact_gem_map_supports",
+      "status": "VERIFIED",
+      "description": "documented value for gem_map_supports matches build.json",
+      "expected": 20,
+      "actual": 20,
+      "evidence": {
+        "facts": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle/facts.json"
+      }
+    },
+    {
+      "id": "fact_gem_pinnacle_supports",
+      "status": "VERIFIED",
+      "description": "documented value for gem_pinnacle_supports matches build.json",
+      "expected": 21,
+      "actual": 21,
+      "evidence": {
+        "facts": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle/facts.json"
+      }
+    },
+    {
+      "id": "gate_consistency",
+      "status": "VERIFIED",
+      "description": "build.json grade and status match the step's gate results",
+      "expected": {
+        "grade": 10.0,
+        "status": "PASS"
+      },
+      "actual": {
+        "grade": 10.0,
+        "status": "PASS"
+      },
+      "evidence": {
+        "source": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle/grade.json"
+      }
+    },
+    {
+      "id": "tree_routes",
+      "status": "VERIFIED",
+      "description": "tree-search.json has three connected routes within budget",
+      "expected": [
+        "recommended",
+        "damage",
+        "defensive"
+      ],
+      "actual": "ok",
+      "evidence": {
+        "tree_search": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle/tree-search.json"
+      }
+    },
+    {
+      "id": "xml_validation",
+      "status": "UNMEASURED",
+      "description": "step build XML validation",
+      "expected": "accepted",
+      "actual": "no xml-patch.json",
+      "evidence": {
+        "run_dir": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle"
+      }
+    },
+    {
+      "id": "pob_pob_combined_dps",
+      "status": "UNMEASURED",
+      "description": "pob_combined_dps comes from an external PoB paste",
+      "expected": 169788,
+      "actual": null,
+      "evidence": {
+        "run_dir": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle"
+      }
+    },
+    {
+      "id": "pob_pob_total_ehp",
+      "status": "UNMEASURED",
+      "description": "pob_total_ehp comes from an external PoB paste",
+      "expected": 70902,
+      "actual": null,
+      "evidence": {
+        "run_dir": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle"
+      }
+    }
+  ],
+  "failed_checks": [],
+  "unmeasured_checks": [
+    {
+      "id": "xml_validation",
+      "status": "UNMEASURED",
+      "description": "step build XML validation",
+      "expected": "accepted",
+      "actual": "no xml-patch.json",
+      "evidence": {
+        "run_dir": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle"
+      }
+    },
+    {
+      "id": "pob_pob_combined_dps",
+      "status": "UNMEASURED",
+      "description": "pob_combined_dps comes from an external PoB paste",
+      "expected": 169788,
+      "actual": null,
+      "evidence": {
+        "run_dir": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle"
+      }
+    },
+    {
+      "id": "pob_pob_total_ehp",
+      "status": "UNMEASURED",
+      "description": "pob_total_ehp comes from an external PoB paste",
+      "expected": 70902,
+      "actual": null,
+      "evidence": {
+        "run_dir": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle"
+      }
+    }
+  ],
+  "verified_count": 26,
+  "provenance_markers": {
+    "VERIFIED": "recomputed from runs/<step> data",
+    "PROPOSED": "authored by the LLM step, not measured",
+    "UNMEASURED": "input missing; no value can be derived",
+    "UNCALIBRATED": "gate thresholds are placeholders",
+    "FAILED": "contradicts its source data"
+  },
+  "provenance": {
+    "build_json": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/build.json",
+    "build_md": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/BUILD.md",
+    "run_dir": "/home/gregor/Projects/github/buildpath/agents/skills/poe-build-generator/generated-build/runs/endgame-pinnacle"
+  }
+}

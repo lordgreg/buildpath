@@ -601,3 +601,74 @@ profiles:
         boots: { base: "Leviathan Greaves", affixes: [movement-speed, life, resist-cold, resist-lightning] }
         belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }
       jewels: { count: 6, base: "Crimson Jewel", affixes: [life-jewel, fire-damage-jewel, dot-multi-jewel, resist-fire-jewel] }
+
+  # Gladiator retaliation: the melee shell with a shield, because the whole
+  # build is block. Determined Survivor replaces the shield's block value with a
+  # flat 50%, so the shield is an armour and life slot rather than a block roll,
+  # and the tree only has to find the last 25 points of the cap. The axe stays
+  # one-handed: Crushing Fist is a slam, so a two-hander would gain damage and
+  # lose the shield the ascendancy is built around.
+  melee-block:
+    starting:
+      slots:
+        weapon: { base: "Jade Hatchet", affixes: [added-phys, attack-speed] }
+        offhand: { base: "Rawhide Tower Shield", affixes: [life] }
+        body: { base: "Chestplate", affixes: [life] }
+        helmet: { base: "Cone Helmet", affixes: [life] }
+        gloves: { base: "Plated Gauntlets", affixes: [life] }
+        boots: { base: "Steel Greaves", affixes: [life, movement-speed] }
+        belt: { base: "Leather Belt", affixes: [life] }
+        amulet: { base: "Coral Amulet", affixes: [life] }
+        ring1: { base: "Iron Ring", affixes: [life] }
+        ring2: { base: "Iron Ring", affixes: [resist-cold] }
+    early:
+      slots:
+        weapon: { base: "Arming Axe", affixes: [added-phys, attack-speed] }
+        offhand: { base: "Copper Tower Shield", affixes: [life] }
+        body: { base: "Full Plate", affixes: [life] }
+        helmet: { base: "Close Helmet", affixes: [life] }
+        gloves: { base: "Bronze Gauntlets", affixes: [life] }
+        boots: { base: "Plated Greaves", affixes: [life, movement-speed] }
+        belt: { base: "Leather Belt", affixes: [life] }
+        amulet: { base: "Onyx Amulet", affixes: [life, attribute-dex] }
+        ring1: { base: "Two-Stone Ring", affixes: [life, resist-lightning] }
+        ring2: { base: "Two-Stone Ring", affixes: [resist-cold] }
+    ssf-start:
+      slots:
+        weapon: { base: "Ceremonial Axe", affixes: [phys-pct, added-phys, attack-speed] }
+        offhand: { base: "Ezomyte Tower Shield", affixes: [life, resist-fire, resist-cold] }
+        body: { base: "Glorious Plate", affixes: [life, armour, resist-lightning, resist-cold] }
+        helmet: { base: "Royal Burgonet", affixes: [life, armour, resist-fire, resist-cold] }
+        gloves: { base: "Vaal Gauntlets", affixes: [life, armour-small, attack-speed, resist-cold, resist-fire] }
+        boots: { base: "Titan Greaves", affixes: [movement-speed, life, armour-small, resist-cold, resist-lightning] }
+        belt: { base: "Leather Belt", affixes: [life, armour-small, resist-fire, resist-chaos] }
+        amulet: { base: "Onyx Amulet", affixes: [life, resist-lightning, resist-fire, resist-chaos, attribute-dex] }
+        ring1: { base: "Two-Stone Ring", affixes: [life, resist-fire, resist-lightning, resist-chaos] }
+        ring2: { base: "Two-Stone Ring", affixes: [life, resist-cold, resist-lightning, resist-chaos] }
+      jewels: { count: 2, base: "Crimson Jewel", affixes: [life-jewel, attack-speed-jewel, phys-damage-jewel] }
+    ssf-week1:
+      slots:
+        weapon: { base: "Reaver Axe", affixes: [phys-pct, added-phys, attack-speed] }
+        offhand: { base: "Pinnacle Tower Shield", affixes: [life, armour, resist-fire, resist-cold, spell-block] }
+        body: { base: "Legion Plate", affixes: [life, armour, resist-lightning, resist-cold] }
+        helmet: { base: "Conqueror's Helmet", affixes: [life, armour, resist-fire, resist-cold] }
+        gloves: { base: "Precursor Gauntlets", affixes: [life, armour-small, attack-speed, resist-cold, resist-fire] }
+        boots: { base: "Brimstone Treads", affixes: [movement-speed, life, armour-small, resist-cold, resist-lightning] }
+        belt: { base: "Leather Belt", affixes: [life, armour-small, resist-fire, resist-chaos] }
+        amulet: { base: "Onyx Amulet", affixes: [life, resist-lightning, resist-fire, resist-chaos, attribute-dex] }
+        ring1: { base: "Opal Ring", affixes: [life, resist-fire, resist-lightning, resist-chaos] }
+        ring2: { base: "Opal Ring", affixes: [life, resist-cold, resist-lightning, resist-chaos] }
+      jewels: { count: 6, base: "Crimson Jewel", affixes: [life-jewel, attack-speed-jewel, phys-damage-jewel] }
+    trade:
+      slots:
+        weapon: { base: "Royal Axe", affixes: [phys-pct, added-phys, attack-speed] }
+        offhand: { base: "Pinnacle Tower Shield", affixes: [life, armour, resist-fire, resist-cold, spell-block] }
+        body: { base: "Royal Plate", affixes: [life, armour, resist-lightning, resist-cold] }
+        helmet: { base: "Giantslayer Helmet", affixes: [life, armour, resist-fire, resist-cold] }
+        gloves: { base: "Leviathan Gauntlets", affixes: [life, armour-small, attack-speed, resist-cold, resist-fire] }
+        boots: { base: "Leviathan Greaves", affixes: [movement-speed, life, armour-small, resist-cold, resist-lightning] }
+        belt: { base: "Leather Belt", affixes: [life, armour-small, resist-fire, resist-chaos] }
+        amulet: { base: "Onyx Amulet", affixes: [life, resist-lightning, resist-fire, resist-chaos, attribute-dex] }
+        ring1: { base: "Opal Ring", affixes: [life, resist-fire, resist-lightning, resist-chaos] }
+        ring2: { base: "Opal Ring", affixes: [life, resist-cold, resist-lightning, resist-chaos] }
+      jewels: { count: 6, base: "Crimson Jewel", affixes: [life-jewel, attack-speed-jewel, phys-damage-jewel] }

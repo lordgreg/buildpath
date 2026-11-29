@@ -1,0 +1,251 @@
+{
+  "build_name": "Crushing Fist Gladiator",
+  "status": "PASS",
+  "source_build": "crushing-fist-gladiator",
+  "patch": "3.30.0",
+  "steps": {
+    "1": {
+      "level": 28,
+      "skills": {
+        "main": {
+          "name": "Double Strike",
+          "gems": [
+            "Double Strike",
+            "Added Fire Damage",
+            "Faster Attacks",
+            "Melee Physical Damage",
+            "Leap Slam",
+            "Enduring Cry",
+            "War Banner",
+            "Blood and Sand",
+            "Shield Charge"
+          ],
+          "links": 4
+        },
+        "supports": [
+          "Added Fire Damage",
+          "Faster Attacks",
+          "Melee Physical Damage"
+        ]
+      },
+      "gem_sources": {
+        "Double Strike": "vendor:Enemy at the Gate",
+        "Added Fire Damage": "quest:The Caged Brute",
+        "Faster Attacks": "quest:The Caged Brute",
+        "Melee Physical Damage": "quest:Sharp and Cruel",
+        "Leap Slam": "quest:The Caged Brute",
+        "Enduring Cry": "quest:The Caged Brute",
+        "War Banner": "quest:Breaking Some Eggs",
+        "Blood and Sand": "quest:Breaking Some Eggs",
+        "Shield Charge": "quest:Breaking Some Eggs"
+      },
+      "labs_completed": 4,
+      "ascendancy_points": 8,
+      "passive_budget": 51
+    },
+    "2": {
+      "level": 68,
+      "skills": {
+        "main": {
+          "name": "Crushing Fist",
+          "gems": [
+            "Crushing Fist",
+            "Melee Physical Damage",
+            "Pulverise",
+            "Fist of War",
+            "Brutality",
+            "Leap Slam",
+            "Enduring Cry",
+            "Determination",
+            "War Banner",
+            "Cast when Damage Taken",
+            "Molten Shell",
+            "Shield Charge"
+          ],
+          "links": 5
+        },
+        "supports": [
+          "Melee Physical Damage",
+          "Pulverise",
+          "Fist of War",
+          "Brutality",
+          "Cast when Damage Taken"
+        ]
+      },
+      "gem_sources": {
+        "Crushing Fist": "quest:Breaking Some Eggs",
+        "Melee Physical Damage": "quest:Sharp and Cruel",
+        "Pulverise": "quest:A Fixture of Fate",
+        "Fist of War": "quest:The Eternal Nightmare",
+        "Brutality": "vendor:The Eternal Nightmare",
+        "Leap Slam": "quest:The Caged Brute",
+        "Enduring Cry": "quest:The Caged Brute",
+        "Determination": "vendor:Lost in Love",
+        "War Banner": "quest:Breaking Some Eggs",
+        "Cast when Damage Taken": "vendor:The Eternal Nightmare",
+        "Molten Shell": "vendor:Intruders in Black",
+        "Shield Charge": "quest:Breaking Some Eggs"
+      },
+      "labs_completed": 4,
+      "ascendancy_points": 8,
+      "passive_budget": 91
+    },
+    "3": {
+      "level": 80,
+      "skills": {
+        "main": {
+          "name": "Crushing Fist",
+          "gems": [
+            "Crushing Fist",
+            "Melee Physical Damage",
+            "Pulverise",
+            "Fist of War",
+            "Brutality",
+            "Leap Slam",
+            "Enduring Cry",
+            "Determination",
+            "War Banner",
+            "Cast when Damage Taken",
+            "Molten Shell",
+            "Shield Charge"
+          ],
+          "links": 5
+        },
+        "supports": [
+          "Melee Physical Damage",
+          "Pulverise",
+          "Fist of War",
+          "Brutality",
+          "Cast when Damage Taken"
+        ]
+      },
+      "gem_sources": {
+        "Crushing Fist": "quest:Breaking Some Eggs",
+        "Melee Physical Damage": "quest:Sharp and Cruel",
+        "Pulverise": "quest:A Fixture of Fate",
+        "Fist of War": "quest:The Eternal Nightmare",
+        "Brutality": "vendor:The Eternal Nightmare",
+        "Leap Slam": "quest:The Caged Brute",
+        "Enduring Cry": "quest:The Caged Brute",
+        "Determination": "vendor:Lost in Love",
+        "War Banner": "quest:Breaking Some Eggs",
+        "Cast when Damage Taken": "vendor:The Eternal Nightmare",
+        "Molten Shell": "vendor:Intruders in Black",
+        "Shield Charge": "quest:Breaking Some Eggs"
+      },
+      "labs_completed": 4,
+      "ascendancy_points": 8,
+      "passive_budget": 103
+    },
+    "4": {
+      "level": 90,
+      "skills": {
+        "main": {
+          "name": "Crushing Fist",
+          "gems": [
+            "Crushing Fist",
+            "Melee Physical Damage",
+            "Pulverise",
+            "Fist of War",
+            "Brutality",
+            "Expert Retaliation",
+            "Leap Slam",
+            "Enduring Cry",
+            "Determination",
+            "War Banner",
+            "Cast when Damage Taken",
+            "Molten Shell",
+            "Shield Charge"
+          ],
+          "links": 6
+        },
+        "supports": [
+          "Melee Physical Damage",
+          "Pulverise",
+          "Fist of War",
+          "Brutality",
+          "Expert Retaliation",
+          "Cast when Damage Taken"
+        ]
+      },
+      "gem_sources": {
+        "Crushing Fist": "quest:Breaking Some Eggs",
+        "Melee Physical Damage": "quest:Sharp and Cruel",
+        "Pulverise": "quest:A Fixture of Fate",
+        "Fist of War": "quest:The Eternal Nightmare",
+        "Brutality": "vendor:The Eternal Nightmare",
+        "Expert Retaliation": "quest:A Fixture of Fate",
+        "Leap Slam": "quest:The Caged Brute",
+        "Enduring Cry": "quest:The Caged Brute",
+        "Determination": "vendor:Lost in Love",
+        "War Banner": "quest:Breaking Some Eggs",
+        "Cast when Damage Taken": "vendor:The Eternal Nightmare",
+        "Molten Shell": "vendor:Intruders in Black",
+        "Shield Charge": "quest:Breaking Some Eggs"
+      },
+      "labs_completed": 4,
+      "ascendancy_points": 8,
+      "passive_budget": 113
+    },
+    "5": {
+      "level": 96,
+      "skills": {
+        "main": {
+          "name": "Crushing Fist",
+          "gems": [
+            "Crushing Fist",
+            "Melee Physical Damage",
+            "Pulverise",
+            "Fist of War",
+            "Brutality",
+            "Expert Retaliation",
+            "Leap Slam",
+            "Enduring Cry",
+            "Determination",
+            "War Banner",
+            "Cast when Damage Taken",
+            "Molten Shell",
+            "Shield Charge"
+          ],
+          "links": 6
+        },
+        "supports": [
+          "Melee Physical Damage",
+          "Pulverise",
+          "Fist of War",
+          "Brutality",
+          "Expert Retaliation",
+          "Cast when Damage Taken"
+        ]
+      },
+      "gem_sources": {
+        "Crushing Fist": "quest:Breaking Some Eggs",
+        "Melee Physical Damage": "quest:Sharp and Cruel",
+        "Pulverise": "quest:A Fixture of Fate",
+        "Fist of War": "quest:The Eternal Nightmare",
+        "Brutality": "vendor:The Eternal Nightmare",
+        "Expert Retaliation": "quest:A Fixture of Fate",
+        "Leap Slam": "quest:The Caged Brute",
+        "Enduring Cry": "quest:The Caged Brute",
+        "Determination": "vendor:Lost in Love",
+        "War Banner": "quest:Breaking Some Eggs",
+        "Cast when Damage Taken": "vendor:The Eternal Nightmare",
+        "Molten Shell": "vendor:Intruders in Black",
+        "Shield Charge": "quest:Breaking Some Eggs"
+      },
+      "labs_completed": 4,
+      "ascendancy_points": 8,
+      "passive_budget": 119
+    }
+  },
+  "gear": {
+    "items": [
+      {
+        "name": "Bitter Instinct",
+        "base": "Spiny Round Shield",
+        "slot": "offhand",
+        "tag": "Optional"
+      }
+    ]
+  }
+}

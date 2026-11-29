@@ -1,0 +1,19 @@
+{
+  "build_name": "Crushing Fist Gladiator",
+  "status": "PASS",
+  "grade": 10.0,
+  "step": "endgame-pinnacle",
+  "checkpoint_12": 11,
+  "checkpoint_28": 29,
+  "checkpoint_38": 41,
+  "checkpoint_68": 77,
+  "checkpoint_80": 89,
+  "checkpoint_90": 104,
+  "checkpoint_96": 111,
+  "gem_leveling_main": 11,
+  "gem_map_supports": 20,
+  "gem_pinnacle_supports": 21,
+  "gear_mandatory_count": 0,
+  "pob_combined_dps": 169788,
+  "pob_total_ehp": 70902
+}
