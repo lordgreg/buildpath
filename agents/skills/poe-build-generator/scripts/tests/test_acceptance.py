@@ -1284,6 +1284,17 @@ class BatchPobTest(unittest.TestCase):
             self.assertGreater(build["ascendancyNodes"], 0, build["name"])
 
 
+def compiled_build_count(directory):
+    """How many guides the repository ships, read from the directory.
+
+    The corpus grows with every guide, so a pinned number turns adding one
+    into a test failure that says nothing about the code under test.
+    """
+    skipped = {"index.json", "calibration.json", "pob-links.json"}
+    return len([name for name in os.listdir(directory)
+                if name.endswith(".json") and name not in skipped])
+
+
 class CalibrateTest(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp()
@@ -1299,7 +1310,7 @@ class CalibrateTest(unittest.TestCase):
                      "--defaults", self.defaults, "--out", out)
         self.assertEqual(result.returncode, 0, result.stdout)
         report = read_json(out)
-        self.assertEqual(report["builds"], 23)
+        self.assertEqual(report["builds"], compiled_build_count(self.builds))
         self.assertEqual(report["inconsistent"], [])
         self.assertEqual(report["suggested"]["life-pool"],
                          {"1": 700, "2": 2000, "3": 3000, "4": 4500, "5": 5000})
@@ -1318,7 +1329,8 @@ class CalibrateTest(unittest.TestCase):
         self.assertEqual(updated["gates"]["ehp"]["by_step"]["4"], 12000)
         self.assertEqual(updated["profiles"]["dad"]["life-pool"]["by_step"]["5"], 3500)
         self.assertIn("calibration", updated)
-        self.assertEqual(updated["calibration"]["builds"], 23)
+        self.assertEqual(updated["calibration"]["builds"],
+                         compiled_build_count(self.builds))
 
         # The template honours the calibrated Dad and pool-profile rules.
         template = os.path.join(self.root, "gates.json")
@@ -1356,8 +1368,8 @@ class BridgeTest(unittest.TestCase):
                      "--validate")
         self.assertEqual(result.returncode, 0, result.stdout)
         report = read_json(os.path.join(out, "bridge-report.json"))
-        self.assertEqual(report["builds"], 23)
-        self.assertEqual(report["blueprints"], 23)
+        self.assertEqual(report["builds"], compiled_build_count(self.builds))
+        self.assertEqual(report["blueprints"], compiled_build_count(self.builds))
         self.assertTrue(report["validated"])
         self.assertEqual(report["totals"]["failed"], 0)
         self.assertGreater(report["totals"]["verified"], 0)

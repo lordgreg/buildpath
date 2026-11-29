@@ -296,7 +296,7 @@ skill, missing supports, passive budget or unresolved ids exit 2.
 
 ### 4.9 Check the skill against the existing build guides
 
-The repository ships 23 published guides in `../../public/builds/*.pob`. The batch audit checks every
+The repository ships 24 published guides in `../../public/builds/*.pob`. The batch audit checks every
 one of them:
 
 ```bash
@@ -310,7 +310,7 @@ python3 scripts/pob_calc.py batch --dir ../../public/builds
 python3 scripts/pob_calc.py batch --offline --dir ../../public/builds --limit 3
 ```
 
-Current result: **23/23 decode and load**, with class, ascendancy, level, passive count, DPS and
+Current result: **24/24 decode and load**, with class, ascendancy, level, passive count, DPS and
 life. The driver infers the ascendancy from the allocated ascendancy nodes when PoB's selector is
 `"None"` (the published codes leave the selector at 0), and reports `ascendancySource` and
 `ascendancyNodes` so the difference is visible rather than hidden.
@@ -318,7 +318,7 @@ life. The driver infers the ascendancy from the allocated ascendancy nodes when 
 ### 4.10 Calibrate the gate defaults
 
 `references/gates.default.json` ships `PROPOSED` thresholds. They are calibrated from the
-repository's 23 verified builds, which already carry their own Standard and Dad gates:
+repository's 24 verified builds, which already carry their own Standard and Dad gates:
 
 ```bash
 python3 scripts/calibrate.py   --builds ../../src/generated/builds   --defaults references/gates.default.json   --out reports/gate-calibration.json          # report only
@@ -339,7 +339,7 @@ mapped step with the build's own measured metrics:
 python3 scripts/bridge.py   --builds ../../src/generated/builds   --out-dir .cache/skill-bridge   --validate --strict
 ```
 
-Current result: **23 blueprints, 1495 checks, 0 failed** (550 `UNMEASURED` because the repository
+Current result: **24 blueprints, 1560 checks, 0 failed** (570 `UNMEASURED` because the repository
 does not record attribute requirements or item price tiers). This is the guide-text and gear
 check; the PoB batch in 4.9 is the load and measurement check.
 

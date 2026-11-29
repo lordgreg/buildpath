@@ -6,18 +6,39 @@
   "game": "poe1",
   "request": {
     "game": "poe1",
-    "archetype": "melee",
+    "archetype": "minion",
     "archetypes": [
-      "melee"
+      "minion"
     ],
     "inferred_archetype": null,
-    "class": "Duelist",
-    "ascendancy": "Gladiator",
-    "unparsed": [
-      "tank",
-      "thorns"
-    ],
-    "raw": "melee + tank + thorns + gladiator"
+    "class": "Witch",
+    "ascendancy": "Necromancer",
+    "damage_type": "physical",
+    "playstyle": "tanky, top clear, low APM",
+    "budget": "trade, league start scaling to endgame",
+    "content": "campaign, maps, pinnacle bosses",
+    "league": "covens",
+    "hardcore": false,
+    "ssf": false,
+    "unparsed": [],
+    "raw": {
+      "game": "poe1",
+      "archetype": "minion",
+      "archetypes": [
+        "minion"
+      ],
+      "class": "Witch",
+      "ascendancy": "Necromancer",
+      "damage_type": "physical",
+      "playstyle": "tanky, top clear, low APM",
+      "budget": "trade, league start scaling to endgame",
+      "content": "campaign, maps, pinnacle bosses",
+      "league": "covens",
+      "hardcore": false,
+      "ssf": false,
+      "gateProfile": "standard",
+      "poolProfile": "MINION_OR_PROXY"
+    }
   },
   "inferred_archetype": null,
   "conflicts": [],
@@ -38,30 +59,31 @@
         "trap"
       ],
       "actual": [
-        "melee"
+        "minion"
       ]
     },
     {
       "id": "ascendancy_class",
       "status": "VERIFIED",
       "description": "the ascendancy belongs to the class",
-      "expected": "Duelist",
-      "actual": "Duelist"
+      "expected": "Witch",
+      "actual": "Witch"
     },
     {
       "id": "archetype_compatible",
       "status": "VERIFIED",
       "description": "the ascendancy supports the archetype",
       "expected": [
-        "melee"
+        "caster",
+        "minion"
       ],
       "actual": [
-        "melee"
+        "minion"
       ]
     }
   ],
   "provenance": {
-    "source": "request",
+    "source": "/home/gregor/Projects/github/buildpath/.opencode/skills/poe-build-generator/generated-build/player-requirements.json",
     "force": false
   }
 }

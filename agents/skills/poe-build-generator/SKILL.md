@@ -447,7 +447,7 @@ manual, with a command for every scenario, is [`README.md`](./README.md).
 calibration sync check on every change under `agents/skills/poe-build-generator/`; the PoB job is
 manual (`workflow_dispatch`).
 
-`references/gates.default.json` ships thresholds calibrated from the repository's 23 verified
+`references/gates.default.json` ships thresholds calibrated from the repository's 24 verified
 builds (`scripts/calibrate.py`), and `references/step-template.md` is the per-step authoring
 template that names the run artifact each script writes. `scripts/bridge.py` checks the existing
 compiled guides with the same Phase 7 rules. The remaining work is new build content, not tooling.
