@@ -455,6 +455,7 @@ end
 -- A notable is only allocatable through the ascendancy's own small passives, and
 -- PoB drops an unconnected notable without saying so, so the path is bought too.
 local ascendNodes = {}
+local ascendancySkipped = {}
 if spec.ascendancyClass then
   local bySlug = {}
   for id, node in pairs(nodes) do
@@ -474,6 +475,10 @@ if spec.ascendancyClass then
       if target and not taken[target] then
         -- Breadth-first inside the ascendancy subtree, starting from what is
         -- already allocated, so the notable is reached through its own chain.
+        -- Walk the symmetric adjacency, not `node.out`: a first-ring ascendancy
+        -- node can have no `in` edge in the tree data (Juggernaut's Unrelenting,
+        -- Necromancer's Bone Barrier), so an out-only walk never finds the
+        -- notable and the point is dropped without an error.
         local parent, queue, head, seen, found = {}, {}, 1, {}, nil
         for id in pairs(taken) do
           seen[id] = true
@@ -483,8 +488,7 @@ if spec.ascendancyClass then
           local current = queue[head]
           head = head + 1
           if current == target then found = current break end
-          local node = nodes[current] or nodes[tostring(current)]
-          for _, other in ipairs(node and node.out or {}) do
+          for _, other in ipairs(neighbours[current] or {}) do
             other = tonumber(other)
             local nextNode = other and (nodes[other] or nodes[tostring(other)])
             if other and not seen[other] and nextNode
@@ -501,6 +505,11 @@ if spec.ascendancyClass then
             taken[cursor] = true
             cursor = parent[cursor]
           end
+        else
+          -- The seed asked for this point and the lab that grants it is open.
+          -- A silent drop would publish a build with fewer ascendancy points
+          -- than the guide promises, so the verifier has to see it.
+          ascendancySkipped[#ascendancySkipped + 1] = point.node
         end
       end
     end
@@ -951,6 +960,7 @@ local result = {
   specNodes = (function() local n = 0 for _ in pairs(build.spec.allocNodes or {}) do n = n + 1 end return n end)(),
   sockets = #socketIds,
   ascendancy = #ascendNodes,
+  ascendancySkipped = ascendancySkipped,
   notables = #planned,
   skipped = skipped,
 }

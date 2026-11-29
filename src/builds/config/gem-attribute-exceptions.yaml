@@ -26,9 +26,7 @@ builds:
   absolution-guardian:
     - Desecrate
   animate-weapon-necromancer:
-    - Animate Weapon
     - Cast when Damage Taken
-    - Desecrate
     - Determination
     - Immortal Call
     - Melee Physical Damage
@@ -46,10 +44,7 @@ builds:
     - Mana Leech
     - Vulnerability
   cyclone-juggernaut:
-    - Blood and Sand
     - Cast when Damage Taken
-    - Close Combat
-    - Cyclone
     - Faster Attacks
   essence-drain-occultist:
     - Contagion
@@ -57,9 +52,7 @@ builds:
     - Essence Drain
     - Swift Affliction
   flicker-strike-slayer:
-    - Blood Rage
     - Cast when Damage Taken
-    - Flicker Strike
   ice-nova-elementalist:
     - Added Cold Damage
     - Cast when Damage Taken
@@ -91,14 +84,11 @@ builds:
   meta-animate-weapon-ranged-arms-necromancer:
     - Absolution
     - Animate Guardian
-    - Animate Weapon of Ranged Arms
     - Chance to Poison
     - Desecrate
     - Determination
     - Faster Attacks
-    - Greater Multiple Projectiles
     - Herald of Purity
-    - Pierce
     - Purity of Elements
     - Shield Charge
   meta-cyclone-of-tumult-slayer:
@@ -150,18 +140,15 @@ builds:
     - Multistrike
   spectre-necromancer:
     - Cast when Damage Taken
-    - Desecrate
     - Generosity
     - Immortal Call
   summon-golem-elementalist:
     - Cast when Damage Taken
-    - Desecrate
     - Generosity
     - Immortal Call
     - Summon Stone Golem
   summon-raging-spirit-necromancer:
     - Cast when Damage Taken
-    - Desecrate
     - Generosity
     - Immortal Call
     - Melee Physical Damage
@@ -169,7 +156,6 @@ builds:
   summon-skeletons-necromancer:
     - Brutality
     - Cast when Damage Taken
-    - Desecrate
     - Generosity
     - Immortal Call
     - Melee Physical Damage

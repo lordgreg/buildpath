@@ -357,6 +357,12 @@ function verifySeed(seed, attributeExceptions = []) {
       gate.pass = false;
       gate.failures.push(...unmet.map(formatAttributeShortfall));
     }
+    // A requested ascendancy point the planner could not reach is a guide that
+    // promises a node the build does not have. Fail rather than publish it.
+    for (const name of metrics.ascendancySkipped ?? []) {
+      gate.pass = false;
+      gate.failures.push(`ascendancy: ${name} could not be allocated`);
+    }
     allPass = allPass && gate.pass;
     checkpointTrees[id] = repaired.nodes;
     const entry = makeReport({

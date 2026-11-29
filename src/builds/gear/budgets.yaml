@@ -25,9 +25,11 @@ starting:
     # Boots always carry movement speed; walking speed is a defensive stat.
     boots: { base: "Sorcerer Boots", affixes: [life, movement-speed] }
     belt: { base: "Chain Belt", affixes: [life] }
-    amulet: { base: "Onyx Amulet", affixes: [resist-lightning] }
-    ring1: { base: "Opal Ring", affixes: [life] }
-    ring2: { base: "Opal Ring", affixes: [resist-cold] }
+    amulet: { base: "Coral Amulet", affixes: [resist-lightning] }
+    # A level-12 character cannot wear a Two-Stone Ring (level 20); Iron Ring
+    # has no level requirement and the profile suppresses base implicits.
+    ring1: { base: "Iron Ring", affixes: [life] }
+    ring2: { base: "Iron Ring", affixes: [resist-cold] }
 # Acts 5-10: a few rares, still mostly one or two mods.
 early:
   tier: 3
@@ -44,8 +46,8 @@ early:
     boots: { base: "Sorcerer Boots", affixes: [life, movement-speed] }
     belt: { base: "Chain Belt", affixes: [life] }
     amulet: { base: "Onyx Amulet", affixes: [life] }
-    ring1: { base: "Opal Ring", affixes: [life, resist-lightning] }
-    ring2: { base: "Opal Ring", affixes: [resist-cold] }
+    ring1: { base: "Two-Stone Ring", affixes: [life, resist-lightning] }
+    ring2: { base: "Two-Stone Ring", affixes: [resist-cold] }
 leveling:
   tier: 3
   ilvl: 45
@@ -60,8 +62,8 @@ leveling:
     boots: { base: "Sorcerer Boots", affixes: [life, resist-cold, resist-lightning] }
     belt: { base: "Chain Belt", affixes: [life, resist-fire, resist-lightning] }
     amulet: { base: "Onyx Amulet", affixes: [resist-lightning, resist-fire, life] }
-    ring1: { base: "Opal Ring", affixes: [life, resist-cold, resist-lightning] }
-    ring2: { base: "Opal Ring", affixes: [life, resist-lightning, resist-fire] }
+    ring1: { base: "Two-Stone Ring", affixes: [life, resist-cold, resist-lightning] }
+    ring2: { base: "Two-Stone Ring", affixes: [life, resist-lightning, resist-fire] }
 ssf-start:
   tier: 2
   ilvl: 72
@@ -77,8 +79,8 @@ ssf-start:
     boots: { base: "Sorcerer Boots", affixes: [movement-speed, resist-chaos, resist-lightning] }
     belt: { base: "Chain Belt", affixes: [life, resist-fire, resist-chaos] }
     amulet: { base: "Onyx Amulet", affixes: [attribute-int, life, resist-lightning, resist-cold] }
-    ring1: { base: "Opal Ring", affixes: [life, resist-fire, resist-lightning] }
-    ring2: { base: "Opal Ring", affixes: [life, resist-cold, resist-lightning] }
+    ring1: { base: "Two-Stone Ring", affixes: [life, resist-fire, resist-lightning] }
+    ring2: { base: "Two-Stone Ring", affixes: [life, resist-cold, resist-lightning] }
 ssf-week1:
   tier: 2
   ilvl: 82

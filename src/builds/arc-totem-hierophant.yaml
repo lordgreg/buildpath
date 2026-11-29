@@ -434,7 +434,7 @@ filter:
   slots:
     amulet:
       itemClasses: ["Amulet"]
-      bases: ["Lapis Amulet", "Onyx Amulet"]
+      bases: ["Lapis Amulet", "Coral Amulet", "Onyx Amulet"]
     offhand:
       itemClasses: ["Shield"]
       bases:

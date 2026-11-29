@@ -1,5 +1,5 @@
 {
-  "version": "867004f3d966",
+  "version": "4fc8537683a3",
   "builds": [
     {
       "id": "absolution-guardian",
@@ -10,9 +10,9 @@
       "mainSkill": "Absolution",
       "summary": "Absolution turns a single cast into a squad of lightning sentinels that keep attacking while you move. The Guardian shell supplies the defences and the relic army, so the build is a relaxed mapper that still has a real boss rotation, and it needs no unique.",
       "status": "verified",
-      "seedHash": "a5db9f36d817",
+      "seedHash": "21489d214482",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:42:54.255Z",
+      "verifiedAt": "2026-11-29T20:36:54.230Z",
       "ratings": {
         "tankiness": 7,
         "singleTarget": 8,
@@ -178,9 +178,9 @@
       "mainSkill": "Animate Weapon",
       "summary": "Animate Weapon turns the weapons a map drops into a temporary melee army. Each cast adds another animated blade, so the build snowballs through a map and then carries the same swarm into the boss room. It needs no unique, only weapons on the ground and a Necromancer shell to keep them alive.",
       "status": "verified",
-      "seedHash": "d559ace42264",
+      "seedHash": "c1ced1bf3afb",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:43:09.694Z",
+      "verifiedAt": "2026-11-29T20:36:51.796Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 9,
@@ -251,21 +251,21 @@
           "id": "maps-white",
           "pass": true,
           "level": 80,
-          "dps": 8008,
+          "dps": 8227,
           "band": "maps-early"
         },
         {
           "id": "maps-red",
           "pass": true,
           "level": 90,
-          "dps": 30847,
+          "dps": 31323,
           "band": "maps-red"
         },
         {
           "id": "endgame-pinnacle",
           "pass": true,
           "level": 96,
-          "dps": 47388,
+          "dps": 48354,
           "band": "pinnacle"
         }
       ],
@@ -351,9 +351,9 @@
       "mainSkill": "Arc",
       "summary": "Arc Elementalist casts one lightning spell and lets the chains do the aiming, then pays for the single target with the tools the ascendancy already owns. Shaper of Storms guarantees the shock, Mastermind of Discord makes the Wave of Conviction exposure stronger, and Elemental Overload keeps its damage bonus up from Arc's own critical strikes. The defence is a large life pool, capped resistances, Saffell's Frame's maximum resistances, Determination armour, Arctic Armour while stationary and the endurance charges from Enduring Cry. Cerberus Limb and Saffell's Frame are the only required uniques, both cheap.",
       "status": "verified",
-      "seedHash": "b027806071cb",
+      "seedHash": "e2ccb5d00d3d",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:43:25.212Z",
+      "verifiedAt": "2026-11-29T20:36:52.358Z",
       "ratings": {
         "tankiness": 10,
         "singleTarget": 10,
@@ -528,9 +528,9 @@
       "mainSkill": "Lightning Tendrils of Eccentricity",
       "summary": "The Tendrils totem is the default link: Lightning Tendrils of Eccentricity channels a semicircle in front of the totem, and every fifth pulse is stronger (a much larger area and an automatic critical strike). Marylene's Fallacy multiplies that guaranteed critical strike into the boss hit and Lioneye's Remorse is the armour and life behind the flasks; Arc sits in the four-link helmet for open layouts. The measured damage is per totem. Both required uniques are cheap common drops; there is no expensive required unique.",
       "status": "verified",
-      "seedHash": "859242008df0",
+      "seedHash": "46186f10b361",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:43:40.596Z",
+      "verifiedAt": "2026-11-29T20:48:17.039Z",
       "ratings": {
         "tankiness": 10,
         "singleTarget": 8,
@@ -675,6 +675,7 @@
             ],
             "bases": [
               "Lapis Amulet",
+              "Coral Amulet",
               "Onyx Amulet"
             ]
           },
@@ -714,9 +715,9 @@
       "mainSkill": "Boneshatter",
       "summary": "League-start melee build. Boneshatter trades a little life for stacks, so the gear is armour and resistances, the axe is a rare with attack speed, and the ascendancy makes the trauma survivable. Herald of Purity and Vulnerability turn the axe into damage, and no unique is required, which is what a strength build needs on day one of a solo league.",
       "status": "verified",
-      "seedHash": "0e445e67ae38",
+      "seedHash": "2028279ec594",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:54:54.616Z",
+      "verifiedAt": "2026-11-29T20:36:52.863Z",
       "ratings": {
         "tankiness": 10,
         "singleTarget": 10,
@@ -890,9 +891,9 @@
       "mainSkill": "Cyclone",
       "summary": "Two-handed Cyclone on the Juggernaut shell. The axe and the budget armour are the damage and defence; the ascendancy supplies endurance charges, recovery and stun immunity. No required unique.",
       "status": "verified",
-      "seedHash": "bec13f0ebc6a",
+      "seedHash": "a47202b0ada1",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:44:11.641Z",
+      "verifiedAt": "2026-11-29T20:36:52.261Z",
       "ratings": {
         "tankiness": 8,
         "singleTarget": 9,
@@ -947,42 +948,42 @@
           "id": "leveling-12-28",
           "pass": true,
           "level": 28,
-          "dps": 498,
+          "dps": 614,
           "band": "until-28"
         },
         {
           "id": "leveling-28-38",
           "pass": true,
           "level": 38,
-          "dps": 874,
+          "dps": 1034,
           "band": "until-28"
         },
         {
           "id": "leveling-38-68",
           "pass": true,
           "level": 68,
-          "dps": 65289,
+          "dps": 66048,
           "band": "until-68"
         },
         {
           "id": "maps-white",
           "pass": true,
           "level": 80,
-          "dps": 103477,
+          "dps": 104171,
           "band": "maps-early"
         },
         {
           "id": "maps-red",
           "pass": true,
           "level": 90,
-          "dps": 231185,
+          "dps": 232256,
           "band": "maps-red"
         },
         {
           "id": "endgame-pinnacle",
           "pass": true,
           "level": 96,
-          "dps": 449593,
+          "dps": 451506,
           "band": "pinnacle"
         }
       ],
@@ -1061,9 +1062,9 @@
       "mainSkill": "Essence Drain",
       "summary": "Chaos damage over time on the Occultist shell. Essence Drain and Contagion spread through a pack, Wither and Despair amplify the damage, and the build spends most of its time moving. No required unique.",
       "status": "verified",
-      "seedHash": "09379df34b95",
+      "seedHash": "7d3488d92b29",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:44:27.037Z",
+      "verifiedAt": "2026-11-29T20:36:52.432Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 6,
@@ -1230,9 +1231,9 @@
       "mainSkill": "Flicker Strike",
       "summary": "Flicker Strike on the Slayer shell. The build spends frenzy charges to teleport-strike through a pack, and Blood Rage plus Slayer leech keep the charges and life coming back. No required unique.",
       "status": "verified",
-      "seedHash": "e6c03bf4f43d",
+      "seedHash": "b74eb883ea15",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:44:42.473Z",
+      "verifiedAt": "2026-11-29T20:36:52.997Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 7,
@@ -1277,7 +1278,7 @@
           "id": "leveling-12-28",
           "pass": true,
           "level": 28,
-          "dps": 520,
+          "dps": 549,
           "band": "until-28"
         },
         {
@@ -1291,7 +1292,7 @@
           "id": "leveling-38-68",
           "pass": true,
           "level": 68,
-          "dps": 100158,
+          "dps": 120957,
           "band": "until-68"
         },
         {
@@ -1391,9 +1392,9 @@
       "mainSkill": "Ice Nova",
       "summary": "Ice Nova is a self-cast cold nova: the Elementalist shell turns every hit into chill and freeze, so packs stop moving before they reach you. The build is a straightforward crit caster with no required unique, and the same sceptre and spirit shield carry it from white maps to pinnacle.",
       "status": "verified",
-      "seedHash": "64051ce6bfba",
+      "seedHash": "1a40e2c96d40",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:44:57.851Z",
+      "verifiedAt": "2026-11-29T20:37:11.581Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 7,
@@ -1560,9 +1561,9 @@
       "mainSkill": "Ice Shot",
       "summary": "Cold bow build with the same league-start shell as Lightning Arrow. Ice Shot converts physical damage to cold, freezes the first pack, and turns a rare bow into the main damage slot. No required unique.",
       "status": "verified",
-      "seedHash": "94a48ab8cedc",
+      "seedHash": "8076ece6189b",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:45:13.268Z",
+      "verifiedAt": "2026-11-29T20:37:12.100Z",
       "ratings": {
         "tankiness": 4,
         "singleTarget": 7,
@@ -1725,9 +1726,9 @@
       "mainSkill": "Lightning Arrow",
       "summary": "League-start bow build. One skill in the body armour, a physical bow with attack speed, and gem levels carry the damage: nothing here needs a unique, so the same gear works on day one of a solo league. It is the second build the pipeline proves, and the first that is not a minion one.",
       "status": "verified",
-      "seedHash": "0e088d84b0aa",
+      "seedHash": "8938de29de4e",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:45:28.845Z",
+      "verifiedAt": "2026-11-29T20:37:14.865Z",
       "ratings": {
         "tankiness": 4,
         "singleTarget": 7,
@@ -1890,9 +1891,9 @@
       "mainSkill": "Animate Weapon of Ranged Arms",
       "summary": "Ranged Animate Weapon of Ranged Arms Necromancer: a poison firing line of animated bows, supported by spectres and an Animate Guardian. The trade version adds The Covenant, Darkness Enthroned and Ashes of the Stars; Ashes is pinnacle-only. Bone Offering and Mistress of Sacrifice provide the block shell, and levels with Absolution until the transfigured weapon gem is available.",
       "status": "verified",
-      "seedHash": "a275e2d6b8fc",
+      "seedHash": "44fd7fac19d6",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:45:44.455Z",
+      "verifiedAt": "2026-11-29T20:34:07.863Z",
       "ratings": {
         "tankiness": 9,
         "singleTarget": 9,
@@ -2066,9 +2067,9 @@
       "mainSkill": "Cyclone of Tumult",
       "summary": "Cyclone of Tumult Slayer: a staff crit cyclone with Unwavering Stance, Versatile Combatant and a block/armour shell. The trade version uses The Stampede as its one core unique; Mageblood and Headhunter are optional min-max items. Level with Splitting Steel and Static Strike, swap to Cyclone after the first lab, and change to the transfigured gem once it is available.",
       "status": "verified",
-      "seedHash": "e70557da48fa",
+      "seedHash": "3798882baf5f",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:46:48.869Z",
+      "verifiedAt": "2026-11-29T20:43:25.042Z",
       "ratings": {
         "tankiness": 8,
         "singleTarget": 9,
@@ -2244,9 +2245,9 @@
       "mainSkill": "Storm Burst of Repulsion",
       "summary": "Storm Burst of Repulsion Crit Totems is a league starter first: Rolling Magma and Holy Flame Totem carry the campaign, Firestorm bridges the gap before the totem swap, and Storm Burst goes on Spell Totem from Act 4. After the campaign the transfigured gem takes over and the trade build adds crit, block, Mind over Matter and four totems. Ashes of the Stars and Anathema are the pinnacle uniques; the Shaper shield is the fourth totem and the block package.",
       "status": "verified",
-      "seedHash": "17f607235c31",
+      "seedHash": "af0f7c1b1ba5",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:51:47.009Z",
+      "verifiedAt": "2026-11-29T20:44:52.784Z",
       "ratings": {
         "tankiness": 8,
         "singleTarget": 9,
@@ -2429,9 +2430,9 @@
       "mainSkill": "Penance Brand",
       "summary": "Penance Brand attaches to a pack, charges up and then detonates for a large ignite. The Elementalist Shaper of Flames node makes every hit able to ignite, so the build is a fire-and-forget brand that keeps burning while you place the next one, and it needs no unique.",
       "status": "verified",
-      "seedHash": "1cb772f2f50c",
+      "seedHash": "73b88b56f1b4",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:48:10.695Z",
+      "verifiedAt": "2026-11-29T20:37:14.625Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 8,
@@ -2592,9 +2593,9 @@
       "mainSkill": "Animate Weapon of Ranged Arms",
       "summary": "Animate Weapon of Ranged Arms turns dropped ranged weapons into a poison firing line: each animated bow keeps shooting while you move, and the Necromancer shell keeps the swarm alive. The build needs no unique, only weapons on the ground and a Necromancer to command them.",
       "status": "verified",
-      "seedHash": "646764db429c",
+      "seedHash": "18dbdee76fab",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:48:26.268Z",
+      "verifiedAt": "2026-11-29T20:37:15.057Z",
       "ratings": {
         "tankiness": 6,
         "singleTarget": 8,
@@ -2757,9 +2758,9 @@
       "mainSkill": "Righteous Fire",
       "summary": "Righteous Fire on the Chieftain shell: a tanky fire aura that burns enemies while you walk, backed by armour, life regeneration and fire resistance. Fire Trap levels the character, then Righteous Fire comes online at red maps with Purity of Fire, Vitality and Enduring Cry making the self-burn net positive. Malevolence and Flammability carry the damage; the legal jewel caps keep the single-target and clear numbers modest, but the build is cheap, forgiving and has no required unique.",
       "status": "verified",
-      "seedHash": "3bc018fdb8c6",
+      "seedHash": "5c62e48b3b30",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:48:41.880Z",
+      "verifiedAt": "2026-11-29T20:40:36.573Z",
       "ratings": {
         "tankiness": 9,
         "singleTarget": 7,
@@ -2931,9 +2932,9 @@
       "mainSkill": "Smite of Divine Judgement",
       "summary": "Smite of Divine Judgement is a lightning melee strike that calls a second bolt down on nearby enemies, so one swing hits the pack and the rare behind it. The Inquisitor critical package ignores elemental resistances, and the build needs no unique.",
       "status": "verified",
-      "seedHash": "067c78bac5ec",
+      "seedHash": "6821b5b7a5bf",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:48:57.532Z",
+      "verifiedAt": "2026-11-29T20:40:36.989Z",
       "ratings": {
         "tankiness": 7,
         "singleTarget": 8,
@@ -3092,9 +3093,9 @@
       "mainSkill": "Raise Spectre",
       "summary": "Necromancer with a specific spectre: four Slave Drivers from the Templar Courts. The spectres do the damage, the gear is the same caster shell as the skeleton build, and no unique is required. A deliberately low-APM Dad build.",
       "status": "verified",
-      "seedHash": "afffaf477389",
+      "seedHash": "3f9d81d0e520",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:49:12.943Z",
+      "verifiedAt": "2026-11-29T20:40:39.678Z",
       "ratings": {
         "tankiness": 6,
         "singleTarget": 6,
@@ -3158,28 +3159,28 @@
           "id": "leveling-38-68",
           "pass": true,
           "level": 68,
-          "dps": 4017,
+          "dps": 4148,
           "band": "until-68"
         },
         {
           "id": "maps-white",
           "pass": true,
           "level": 80,
-          "dps": 4770,
+          "dps": 5021,
           "band": "maps-early"
         },
         {
           "id": "maps-red",
           "pass": true,
           "level": 90,
-          "dps": 19030,
+          "dps": 19504,
           "band": "maps-red"
         },
         {
           "id": "endgame-pinnacle",
           "pass": true,
           "level": 96,
-          "dps": 29521,
+          "dps": 30129,
           "band": "pinnacle"
         }
       ],
@@ -3265,9 +3266,9 @@
       "mainSkill": "Summon Stone Golem",
       "summary": "Golem Elementalist with a small Stone Golem pack. The golems are permanent, aggressive and easy to keep alive; the same caster gear as the Witch minion builds carries them. No required unique, low APM and a good Dad build.",
       "status": "verified",
-      "seedHash": "9f44672bb2dc",
+      "seedHash": "bdaff1e91a30",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:49:28.497Z",
+      "verifiedAt": "2026-11-29T20:40:41.129Z",
       "ratings": {
         "tankiness": 6,
         "singleTarget": 6,
@@ -3438,9 +3439,9 @@
       "mainSkill": "Summon Raging Spirit",
       "summary": "League-start minion build that trades skeletons for a swarm of raging spirits. The spirits are temporary, aggressive and scale with minion damage, so the same budget caster gear that proves the skeleton build proves this one. No required unique.",
       "status": "verified",
-      "seedHash": "5eb595bcdafa",
+      "seedHash": "517f6ef4d8ce",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:49:44.080Z",
+      "verifiedAt": "2026-11-29T20:40:42.002Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 8,
@@ -3511,21 +3512,21 @@
           "id": "maps-white",
           "pass": true,
           "level": 80,
-          "dps": 54667,
+          "dps": 56181,
           "band": "maps-early"
         },
         {
           "id": "maps-red",
           "pass": true,
           "level": 90,
-          "dps": 140154,
+          "dps": 142182,
           "band": "maps-red"
         },
         {
           "id": "endgame-pinnacle",
           "pass": true,
           "level": 96,
-          "dps": 205073,
+          "dps": 207643,
           "band": "pinnacle"
         }
       ],
@@ -3611,9 +3612,9 @@
       "mainSkill": "Summon Skeletons",
       "summary": "League-start minion build. Skeletons do the damage, so a bad weapon is not a brick: cap your resistances, keep your minions alive, and the damage arrives with the gem levels. No required uniques, which is why it is the first build the pipeline proves.",
       "status": "verified",
-      "seedHash": "4e4426401083",
+      "seedHash": "33564c1bfc30",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:49:59.681Z",
+      "verifiedAt": "2026-11-29T20:40:43.593Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 9,
@@ -3689,21 +3690,21 @@
           "id": "maps-white",
           "pass": true,
           "level": 80,
-          "dps": 52821,
+          "dps": 55160,
           "band": "maps-early"
         },
         {
           "id": "maps-red",
           "pass": true,
           "level": 90,
-          "dps": 214263,
+          "dps": 218505,
           "band": "maps-red"
         },
         {
           "id": "endgame-pinnacle",
           "pass": true,
           "level": 96,
-          "dps": 413053,
+          "dps": 419191,
           "band": "pinnacle"
         }
       ],
@@ -3789,9 +3790,9 @@
       "mainSkill": "Winter Orb",
       "summary": "Winter Orb is a channel-and-run cold skill: hold the button until the orb is charged, then move while it keeps firing. The Elementalist shell adds chill, exposure and a lightning-free damage package, so the build maps with almost no aiming and no required unique.",
       "status": "verified",
-      "seedHash": "3c3d3d8172c1",
+      "seedHash": "bb79ea42ca06",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T19:50:15.298Z",
+      "verifiedAt": "2026-11-29T20:38:06.205Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 7,

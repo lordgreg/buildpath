@@ -669,10 +669,14 @@ for (const file of files) {
   // The profile's bases and affixes are part of what PoB measured, so a change
   // to profiles.yaml must invalidate the gates the same way a seed edit does.
   const gearProfileHash = hashOf(gearProfiles[seed.gearProfile ?? 'caster'] ?? {});
+  // The budgets are part of what PoB measured too: a base or affix edit in
+  // budgets.yaml must invalidate the gates the same way a profile edit does.
+  const budgetsHash = hashOf(budgets);
   const seedHash = hashOf({
     ...mechanics,
     leveling: hashedLeveling,
     gearProfileHash,
+    budgetsHash,
   });
   seedById.set(seed.id, seed);
   // Verification writes gates, the published PoB code and the pipeline stamp

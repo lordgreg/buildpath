@@ -193,10 +193,10 @@
       "seed": "animate-weapon-necromancer",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 8008,
+        "dps": 8227,
         "life": 3636,
-        "ehp": 17462,
-        "maxHit": 8023,
+        "ehp": 18331,
+        "maxHit": 8921,
         "chaosResist": 15
       },
       "gear": 10,
@@ -214,10 +214,10 @@
       "seed": "animate-weapon-necromancer",
       "checkpoint": "maps-red",
       "metrics": {
-        "dps": 30847,
+        "dps": 31323,
         "life": 6051,
-        "ehp": 27508,
-        "maxHit": 12058,
+        "ehp": 28866,
+        "maxHit": 13403,
         "chaosResist": 15
       },
       "gear": 10,
@@ -235,10 +235,10 @@
       "seed": "animate-weapon-necromancer",
       "checkpoint": "endgame-pinnacle",
       "metrics": {
-        "dps": 47388,
+        "dps": 48354,
         "life": 5454,
-        "ehp": 32000,
-        "maxHit": 11448,
+        "ehp": 33968,
+        "maxHit": 12726,
         "chaosResist": 75
       },
       "gear": 10,
@@ -506,9 +506,9 @@
       "checkpoint": "leveling-1-12",
       "metrics": {
         "dps": 35,
-        "life": 425,
-        "ehp": 292,
-        "maxHit": 470,
+        "life": 450,
+        "ehp": 303,
+        "maxHit": 495,
         "chaosResist": -60
       },
       "gear": 9,
@@ -545,7 +545,7 @@
       "seed": "boneshatter-juggernaut",
       "checkpoint": "leveling-38-68",
       "metrics": {
-        "dps": 123986,
+        "dps": 129688,
         "life": 3373,
         "ehp": 16486,
         "maxHit": 7441,
@@ -565,10 +565,10 @@
       "seed": "boneshatter-juggernaut",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 165252,
+        "dps": 165954,
         "life": 4234,
-        "ehp": 21868,
-        "maxHit": 9293,
+        "ehp": 22277,
+        "maxHit": 9454,
         "chaosResist": 74
       },
       "gear": 9,
@@ -586,10 +586,10 @@
       "seed": "boneshatter-juggernaut",
       "checkpoint": "maps-red",
       "metrics": {
-        "dps": 433996,
+        "dps": 392751,
         "life": 5511,
-        "ehp": 30206,
-        "maxHit": 12237,
+        "ehp": 30530,
+        "maxHit": 12451,
         "chaosResist": 74
       },
       "gear": 9,
@@ -607,10 +607,10 @@
       "seed": "boneshatter-juggernaut",
       "checkpoint": "endgame-pinnacle",
       "metrics": {
-        "dps": 620771,
+        "dps": 570538,
         "life": 6933,
-        "ehp": 39287,
-        "maxHit": 15201,
+        "ehp": 39708,
+        "maxHit": 15464,
         "chaosResist": 75
       },
       "gear": 9,
@@ -649,7 +649,7 @@
       "seed": "cyclone-juggernaut",
       "checkpoint": "leveling-12-28",
       "metrics": {
-        "dps": 498,
+        "dps": 614,
         "life": 1127,
         "ehp": 888,
         "maxHit": 1749,
@@ -669,7 +669,7 @@
       "seed": "cyclone-juggernaut",
       "checkpoint": "leveling-38-68",
       "metrics": {
-        "dps": 65289,
+        "dps": 66048,
         "life": 3040,
         "ehp": 16000,
         "maxHit": 7415,
@@ -689,10 +689,10 @@
       "seed": "cyclone-juggernaut",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 103477,
+        "dps": 104171,
         "life": 4092,
-        "ehp": 22014,
-        "maxHit": 9382,
+        "ehp": 22217,
+        "maxHit": 9531,
         "chaosResist": 66
       },
       "gear": 9,
@@ -710,10 +710,10 @@
       "seed": "cyclone-juggernaut",
       "checkpoint": "maps-red",
       "metrics": {
-        "dps": 231185,
+        "dps": 232256,
         "life": 4939,
-        "ehp": 28510,
-        "maxHit": 11748,
+        "ehp": 28814,
+        "maxHit": 11945,
         "chaosResist": 66
       },
       "gear": 9,
@@ -731,10 +731,10 @@
       "seed": "cyclone-juggernaut",
       "checkpoint": "endgame-pinnacle",
       "metrics": {
-        "dps": 449593,
+        "dps": 451506,
         "life": 5662,
-        "ehp": 34712,
-        "maxHit": 13525,
+        "ehp": 35083,
+        "maxHit": 13752,
         "chaosResist": 75
       },
       "gear": 9,
@@ -897,7 +897,7 @@
       "seed": "flicker-strike-slayer",
       "checkpoint": "leveling-12-28",
       "metrics": {
-        "dps": 520,
+        "dps": 549,
         "life": 1040,
         "ehp": 807,
         "maxHit": 1481,
@@ -917,7 +917,7 @@
       "seed": "flicker-strike-slayer",
       "checkpoint": "leveling-38-68",
       "metrics": {
-        "dps": 100158,
+        "dps": 120957,
         "life": 3192,
         "ehp": 13016,
         "maxHit": 6313,
@@ -2281,10 +2281,10 @@
       "seed": "spectre-necromancer",
       "checkpoint": "leveling-38-68",
       "metrics": {
-        "dps": 4017,
+        "dps": 4148,
         "life": 3289,
-        "ehp": 14579,
-        "maxHit": 6805,
+        "ehp": 14700,
+        "maxHit": 6943,
         "chaosResist": 15
       },
       "gear": 10,
@@ -2301,10 +2301,10 @@
       "seed": "spectre-necromancer",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 4770,
+        "dps": 5021,
         "life": 4150,
-        "ehp": 17989,
-        "maxHit": 8418,
+        "ehp": 18141,
+        "maxHit": 8590,
         "chaosResist": 15
       },
       "gear": 10,
@@ -2322,10 +2322,10 @@
       "seed": "spectre-necromancer",
       "checkpoint": "maps-red",
       "metrics": {
-        "dps": 19030,
+        "dps": 19504,
         "life": 7125,
-        "ehp": 29949,
-        "maxHit": 13498,
+        "ehp": 30211,
+        "maxHit": 13774,
         "chaosResist": 23
       },
       "gear": 10,
@@ -2343,10 +2343,10 @@
       "seed": "spectre-necromancer",
       "checkpoint": "endgame-pinnacle",
       "metrics": {
-        "dps": 29521,
+        "dps": 30129,
         "life": 6763,
-        "ehp": 34315,
-        "maxHit": 13194,
+        "ehp": 34668,
+        "maxHit": 13463,
         "chaosResist": 75
       },
       "gear": 10,
@@ -2427,7 +2427,7 @@
       "metrics": {
         "dps": 4793,
         "life": 3730,
-        "ehp": 21117,
+        "ehp": 21364,
         "maxHit": 7923,
         "chaosResist": 15
       },
@@ -2448,7 +2448,7 @@
       "metrics": {
         "dps": 22654,
         "life": 6988,
-        "ehp": 36242,
+        "ehp": 36498,
         "maxHit": 13563,
         "chaosResist": 23
       },
@@ -2469,7 +2469,7 @@
       "metrics": {
         "dps": 40244,
         "life": 6640,
-        "ehp": 42698,
+        "ehp": 42998,
         "maxHit": 13302,
         "chaosResist": 75
       },
@@ -2549,10 +2549,10 @@
       "seed": "summon-raging-spirit-necromancer",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 54667,
+        "dps": 56181,
         "life": 3893,
-        "ehp": 16927,
-        "maxHit": 7922,
+        "ehp": 17669,
+        "maxHit": 8802,
         "chaosResist": 15
       },
       "gear": 10,
@@ -2570,10 +2570,10 @@
       "seed": "summon-raging-spirit-necromancer",
       "checkpoint": "maps-red",
       "metrics": {
-        "dps": 140154,
+        "dps": 142182,
         "life": 7096,
-        "ehp": 29822,
-        "maxHit": 13442,
+        "ehp": 31161,
+        "maxHit": 14935,
         "chaosResist": 23
       },
       "gear": 10,
@@ -2591,10 +2591,10 @@
       "seed": "summon-raging-spirit-necromancer",
       "checkpoint": "endgame-pinnacle",
       "metrics": {
-        "dps": 205073,
+        "dps": 207643,
         "life": 6321,
-        "ehp": 32454,
-        "maxHit": 12478,
+        "ehp": 34175,
+        "maxHit": 13865,
         "chaosResist": 75
       },
       "gear": 10,
@@ -2673,10 +2673,10 @@
       "seed": "summon-skeletons-necromancer",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 52821,
+        "dps": 55160,
         "life": 3985,
-        "ehp": 19368,
-        "maxHit": 8317,
+        "ehp": 20191,
+        "maxHit": 9041,
         "chaosResist": 15
       },
       "gear": 10,
@@ -2694,10 +2694,10 @@
       "seed": "summon-skeletons-necromancer",
       "checkpoint": "maps-red",
       "metrics": {
-        "dps": 214263,
+        "dps": 218505,
         "life": 6793,
-        "ehp": 30193,
-        "maxHit": 13117,
+        "ehp": 31614,
+        "maxHit": 14415,
         "chaosResist": 15
       },
       "gear": 10,
@@ -2715,10 +2715,10 @@
       "seed": "summon-skeletons-necromancer",
       "checkpoint": "endgame-pinnacle",
       "metrics": {
-        "dps": 413053,
+        "dps": 419191,
         "life": 6212,
-        "ehp": 35096,
-        "maxHit": 12601,
+        "ehp": 37081,
+        "maxHit": 13848,
         "chaosResist": 75
       },
       "gear": 10,
@@ -2893,10 +2893,10 @@
       "seed": "boneshatter-juggernaut",
       "checkpoint": "maps-red",
       "metrics": {
-        "dps": 433996,
+        "dps": 392751,
         "life": 3783,
-        "ehp": 20730,
-        "maxHit": 9364,
+        "ehp": 20953,
+        "maxHit": 9548,
         "chaosResist": 74
       },
       "gear": 9,
@@ -3160,9 +3160,9 @@
       "checkpoint": "maps-red",
       "unique": "Ryslatha's Coil",
       "parsedMods": 8,
-      "baseDps": 491746,
-      "ablatedDps": 433996,
-      "ablationDrop": 0.117
+      "baseDps": 448511,
+      "ablatedDps": 392751,
+      "ablationDrop": 0.124
     }
   ]
 }

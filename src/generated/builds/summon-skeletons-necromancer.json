@@ -1521,7 +1521,7 @@
         },
         {
           "slot": "Amulet",
-          "base": "Onyx Amulet",
+          "base": "Coral Amulet",
           "mods": [
             "+12% to Lightning Resistance"
           ],
@@ -1531,7 +1531,7 @@
         },
         {
           "slot": "Ring 1",
-          "base": "Opal Ring",
+          "base": "Iron Ring",
           "mods": [
             "+25 to maximum Life"
           ],
@@ -1541,7 +1541,7 @@
         },
         {
           "slot": "Ring 2",
-          "base": "Opal Ring",
+          "base": "Iron Ring",
           "mods": [
             "+12% to Cold Resistance"
           ],
@@ -1680,7 +1680,7 @@
         "ascendancy": 1,
         "attributes": {
           "str": 34,
-          "dex": 34,
+          "dex": 64,
           "int": 172
         },
         "unmetAttributes": [
@@ -1690,13 +1690,6 @@
             "level": 3,
             "attribute": "str",
             "required": 45
-          },
-          {
-            "gem": "Desecrate",
-            "slot": "Weapon 1",
-            "level": 4,
-            "attribute": "dex",
-            "required": 42
           }
         ]
       },
@@ -2096,7 +2089,8 @@
           "slot": "Amulet",
           "base": "Onyx Amulet",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Dexterity"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -2104,7 +2098,7 @@
         },
         {
           "slot": "Ring 1",
-          "base": "Opal Ring",
+          "base": "Two-Stone Ring",
           "mods": [
             "+60 to maximum Life",
             "+30% to Lightning Resistance"
@@ -2115,9 +2109,10 @@
         },
         {
           "slot": "Ring 2",
-          "base": "Opal Ring",
+          "base": "Two-Stone Ring",
           "mods": [
-            "+30% to Cold Resistance"
+            "+30% to Cold Resistance",
+            "+15 to Dexterity"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -2279,7 +2274,7 @@
         "ascendancy": 1,
         "attributes": {
           "str": 34,
-          "dex": 34,
+          "dex": 64,
           "int": 222
         },
         "unmetAttributes": [
@@ -2303,13 +2298,6 @@
             "level": 4,
             "attribute": "str",
             "required": 39
-          },
-          {
-            "gem": "Desecrate",
-            "slot": "Helmet",
-            "level": 7,
-            "attribute": "dex",
-            "required": 54
           },
           {
             "gem": "Cast when Damage Taken",
@@ -2858,7 +2846,8 @@
           "slot": "Amulet",
           "base": "Onyx Amulet",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Dexterity"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -2866,7 +2855,7 @@
         },
         {
           "slot": "Ring 1",
-          "base": "Opal Ring",
+          "base": "Two-Stone Ring",
           "mods": [
             "+60 to maximum Life",
             "+30% to Lightning Resistance"
@@ -2877,9 +2866,10 @@
         },
         {
           "slot": "Ring 2",
-          "base": "Opal Ring",
+          "base": "Two-Stone Ring",
           "mods": [
-            "+30% to Cold Resistance"
+            "+30% to Cold Resistance",
+            "+15 to Dexterity"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -3047,7 +3037,7 @@
         "ascendancy": 7,
         "attributes": {
           "str": 84,
-          "dex": 74,
+          "dex": 99,
           "int": 392
         },
         "unmetAttributes": [
@@ -3064,13 +3054,6 @@
             "level": 18,
             "attribute": "str",
             "required": 108
-          },
-          {
-            "gem": "Desecrate",
-            "slot": "Helmet",
-            "level": 19,
-            "attribute": "dex",
-            "required": 95
           },
           {
             "gem": "Immortal Call",
@@ -4052,7 +4035,8 @@
             "+25 to Intelligence",
             "+80 to maximum Life",
             "+40% to Lightning Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Dexterity"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -4060,7 +4044,7 @@
         },
         {
           "slot": "Ring 1",
-          "base": "Opal Ring",
+          "base": "Two-Stone Ring",
           "mods": [
             "+80 to maximum Life",
             "+40% to Fire Resistance",
@@ -4072,7 +4056,7 @@
         },
         {
           "slot": "Ring 2",
-          "base": "Opal Ring",
+          "base": "Two-Stone Ring",
           "mods": [
             "+80 to maximum Life",
             "+40% to Cold Resistance",
@@ -4246,13 +4230,13 @@
         "dps": 20000
       },
       "metrics": {
-        "dps": 52821,
+        "dps": 55160,
         "minionCount": 6,
         "dpsSource": "minion",
         "life": 3985,
         "energyShield": 1233,
-        "ehp": 19368,
-        "maxHit": 8317,
+        "ehp": 20191,
+        "maxHit": 9041,
         "resists": [
           75,
           75,
@@ -4263,20 +4247,13 @@
         "manaCost": 64,
         "nodes": 89,
         "sockets": 2,
-        "ascendancy": 7,
+        "ascendancy": 9,
         "attributes": {
           "str": 114,
-          "dex": 74,
+          "dex": 99,
           "int": 392
         },
         "unmetAttributes": [
-          {
-            "gem": "Desecrate",
-            "slot": "Helmet",
-            "level": 20,
-            "attribute": "dex",
-            "required": 98
-          },
           {
             "gem": "Immortal Call",
             "slot": "Gloves",
@@ -5390,7 +5367,8 @@
             "+25 to Intelligence",
             "+80 to maximum Life",
             "+40% to Lightning Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Dexterity"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -5398,7 +5376,7 @@
         },
         {
           "slot": "Ring 1",
-          "base": "Opal Ring",
+          "base": "Two-Stone Ring",
           "mods": [
             "+80 to maximum Life",
             "+40% to Fire Resistance",
@@ -5410,7 +5388,7 @@
         },
         {
           "slot": "Ring 2",
-          "base": "Opal Ring",
+          "base": "Two-Stone Ring",
           "mods": [
             "+80 to maximum Life",
             "+40% to Cold Resistance",
@@ -5584,13 +5562,13 @@
         "dps": 80000
       },
       "metrics": {
-        "dps": 214263,
+        "dps": 218505,
         "minionCount": 6,
         "dpsSource": "minion",
         "life": 6793,
         "energyShield": 1524,
-        "ehp": 30193,
-        "maxHit": 13117,
+        "ehp": 31614,
+        "maxHit": 14415,
         "resists": [
           75,
           75,
@@ -5601,20 +5579,13 @@
         "manaCost": 77,
         "nodes": 104,
         "sockets": 6,
-        "ascendancy": 7,
+        "ascendancy": 9,
         "attributes": {
           "str": 154,
-          "dex": 74,
+          "dex": 99,
           "int": 387
         },
         "unmetAttributes": [
-          {
-            "gem": "Desecrate",
-            "slot": "Helmet",
-            "level": 20,
-            "attribute": "dex",
-            "required": 98
-          },
           {
             "gem": "Immortal Call",
             "slot": "Gloves",
@@ -6958,7 +6929,8 @@
             "+25 to Intelligence",
             "+80 to maximum Life",
             "+40% to Lightning Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Dexterity"
           ],
           "budget": "ssf-week1",
           "ilvl": 82,
@@ -7223,13 +7195,13 @@
         "dps": 125000
       },
       "metrics": {
-        "dps": 413053,
+        "dps": 419191,
         "minionCount": 6,
         "dpsSource": "minion",
         "life": 6212,
         "energyShield": 1733,
-        "ehp": 35096,
-        "maxHit": 12601,
+        "ehp": 37081,
+        "maxHit": 13848,
         "resists": [
           75,
           75,
@@ -7240,20 +7212,13 @@
         "manaCost": 77,
         "nodes": 111,
         "sockets": 6,
-        "ascendancy": 7,
+        "ascendancy": 9,
         "attributes": {
           "str": 154,
-          "dex": 74,
+          "dex": 114,
           "int": 402
         },
         "unmetAttributes": [
-          {
-            "gem": "Desecrate",
-            "slot": "Helmet",
-            "level": 21,
-            "attribute": "dex",
-            "required": 100
-          },
           {
             "gem": "Immortal Call",
             "slot": "Gloves",
@@ -8679,7 +8644,8 @@
             "+40 to Intelligence",
             "+100 to maximum Life",
             "+45% to Lightning Resistance",
-            "+30% to Chaos Resistance"
+            "+30% to Chaos Resistance",
+            "+40 to Dexterity"
           ],
           "budget": "trade",
           "ilvl": 86,
@@ -8938,7 +8904,7 @@
   "pob": {
     "ref": "v2.69.0",
     "checkpoint": "maps-red",
-    "code": "eJztXd1y4rjWvR6eQkXVVJ1TDYll2bLdX9KnCElI0vknSXdy06WAAAf_0LaB0FfzDvOG8yRfycZggxAm4a9Tc5MitmRp77320l4y2Hv_e7Ut0KOeb7rOfh7uSHlAnZpbN53mfv7-7rio5__3Jbd3TYLWVeOga1rszJfcXvgRWLRHrf28IeVBQLwmDR7iK6EfUh7ULOL7l8Sm-_lvZlBr5QHxa9Spl8fHL2nNc23i1KiXBzYxnapba9Og4rndzn4e5sEzcepmsJ-_dB2aBx3iBC3qOhfkxfUqbn0_b3Ud4pl-4pTpDE81vW7QanetPOiZtH_h1ul-vlw6L1fzX3J__LF3bZEB9aoBCYAfkGA_X3btZ9Oh9cPrah70iNWl-3mkalDaUZCGNR2qML_L73rnBsR6Q79zs0FHfbBmoFkNjxzqNQfVlkmt-qgDVGVFOKOjk-vxjCRoyDuGLMkSkqWZM7puDXyzRqwL8mraXfvEDO5ImzrjMRGE2qzOx6ZHb6lv-sGovabOalx2rXrmxudmsxU4ptPMfvkWcf2J1nBm6wvikLKbvPBMI1nTe8ejPvV6dBwMTZp58WqHJhqiHYjDlnu7YRZ9ye3deZQCUgvMHq12aG0_j_NfcnvsIwg8ShNZheK0Oq3v51EqodgRKQ8ct079_byCDK2gG4pekCHW9IKsYdUoIKhragHJMpQKCKuKXECaio2CqiiKVlA1WcbsL1YKWNIMmAeBGVh0P3_eA7AI5TBx_ti7vz0PP_zRCoKO_3l3t9_v73RI0HIb9NW06E7NtXc7xPfNHi36bdOyisyM3VKpVDpoXpTKraPgtHd779n988bppSG5uNj2TxpmUOyXSqX9cJDd4Sh7u8wP73UHlBAshD7RDKRHjoFQkaUCRJJkFKAq6bAADYzUggyRBGO3yRKWC7ImS4jnQqSpasqRLOFhARlY0QuKjrBcUHRN0wuKITEHQxVqXGcjQ49cXsAQyVLK8ago60vy_Enp5uSoKjVK5rl0ftYfSHde5-788u7yodp9MNWfN3IckevnFw9X-08Xjt0t69jDX3tq4-y6XvyKtENP6xZPVx8ppOvicGkaUgtQ0-VR6CRVwekAQkOdCiOE84KJMVJ4IYUyRgVFk1U4O7xI1vgZNRHkAoaGLhcw0gwjGXDZKKJlBfxrFPAaOtDLp70b3zk8v73qWse30rf63fnlzY11AR--qg-v1mOXtC89OQ2A60rn_KA9oET5etTrnl0lgFBqIMVr-Fe9rqa8DE56bbRKQEAWOahhrQB1mcVHxRFIFFWSC6oC1YIGoTzEDE4DR1IMqQAlVVMLUDIkJQ0lpOtqDCissTZJWOmItdF1rHIhhpA0ApoeckcCbqrEPmPZYH81ReIAUDagMQlDRTNiMCJNRwWk6LpUQKpuKAWEJailQYoNqKahqhnsmknAQkWTCwo0dKOgYANKkxCGRgrIiiGryhjOEI1ADdURtFU5_GtIOAVzVZcV9leRZC7kFWgUMNSRkoR_ASNDw8kkQEYRLysJ7ps3JwfnFxW1X6OH7ebt-W3l23G19jw4-FU7aTZDNvx67XbuBj8fI1Z8NK661kFLeji5fYInrXv7NU6We3h271kP5w-1p2_n9on55HXceqVzSIzAL6PT6yh5zk-aRvfQUFqll0Ny4T_i4svrz5sLNUym-2fVa7rVoln6enMc_MJKW_v1s9cuFk2v-L1feT67rv2oSwc_7l6MxrVsn4froqLctU-7YbL18I_KV72lqZc_HHcq6f7Yi0poP3LZ8L8wmcJMY6DJAzOgNvtXHZY50w1D5CQa6sOGe7uJ6683w7GMpLWkOfv8xmSHBp6X8pqm66LEV6SJ9IcsqRVZ0t5KBTo0pJgQpDDlt4IW2Og8csAqmkURBaxKDL9jotClJbHEdz5LPD60eqcnl31ajpZQt2ha1187zXApvXyRML6vnNze14-de3pcfT6-sO8Hv-6Pzu4uHy6rbGmtwu-VB1NtKfbTfYot5MFFrWnoTYSqTZ8e_jq9fm7-oMdU-dYwj8oXl-7gNVqCS7_afuXuTL3tWVVMlDP555vZ4_ClZ1798PTL769m75QW7xoqvla-LsoiLBPH3KAps0gkzIdEQ3XNJAKxxmUSVVNQRCcYqUYBa4xTlkAsqiKpAnrR8DtJBkmyFlONipA8JhxNyko7El4l-WBDMd5KQaouoUWISNKxnJGOFF1dJSkpzIdT1GQsi5qebxLUdKxfVQ-OgqOnx4ez16de5fjxEb66SkVv1tCBcnrSPzWN8gv-eq__tMuD2kVwJF_feZ3rMkwUNNatgKqedPnEfOzd2g8VQqco6_lscIgGh4361_Krcn0RFToPWuupeHpz2pdfzitXPVcn7cOrm4enuOC579rdcv3nz6Oe2yy3D57PPQ51VTy_bfwy0M2JcXUN9R-PvXrHjFTG1ZFaPve0bl-JCqDDB_3RC1VHkb5gqfdeCjNgRgoz5FkNJyqreC9vbmVlzGTPEHqJhurshnpqaLwxmoWatg6uVfAbGBeySc_hXQWiLWdfGb-Tg3XGtVvIxFBfOR_jJfFxvTTJxwe3R1Xp1mrdO8e2_vjQevleeWmKBab_iPFdP7h5rIe7MbfKw9n9vf1a7RgpXr7HD2PBaTm_HumZaVSe7p86qt21W1K8a_N8-vrqOwkBqg8OZeUatb53jx2lVTKfB-mS8vhbuL1nVYoP553W5fv4-fKnuMT0qj-aoVZ9B0dDOJN7J0gawpnkO8HSEM5k3wmahlBAvymehhBnJOrRrZQZTL3LbgwwxmYQ9OM7BOyfKg3iuwTDf4FZD2-YTe3YRy0AdcizRev7-cDr0jzwLTfYzx-49QEoebbbHd5-K42HYFeL5lahNmhGM76gAamTgOyeBtT2dyvsT9i6Qu1q17Zdp9qmFg1cx8-DMHMW7uUQe3gXJDoFEueGNxxhHvzsEssMBuHSNPzMRjqkDdK1gvykuRzbdhc0rtNxveDCdEzXOSQ2adJ5BkY9KtROdxrbFx0H8YmhcfLSjNuLZi-GwDdKOq4D4LLif0uaptOsdkzPDBaCQLrjFAqi0yA-P3SWsl5nxTdg3-uqskU8Mxhk9M-o9dgpo0NLz4hMfjihlk2D9_vh2KJ-66rRoJ7pNDN6Y6LP2CfhCTA-sxnXVCy3R_33u-aWmD59Yl9JmEs0vB5jt4SHQXx86BR1vU45cN1gCT45tohND4nfygyVUfskTIhNQXR04-tJyasRh1a73gLLSarP2K7oMBgeX2Gcd-OSY7L6kHm3rT9g-bE8p25h-YE3Zxy1KI2_f7Sojby-CVPZaRCfnzQZbTiew-8HLRTOYZ-paA6PL92yNdeS6ygMNpDGh9SnNY8EWZf0RPuxOYmDm6mCl1X9bUIw6P9Wg9PVoPGvitoUI5Rdp-fWSGC6TlY7xj0uaT9lTvJam9lN2PJCf3OV2zHxA-qViR9kWNBGa_24V8qw8CgYXWzjZcyqVcwq-GmmikG872J-QBWzvJVwC1XM8hCzsHFdKzD9wDPbC9iW7JMwLXl441sVG5Nn2r8iZraI2VwWV6hDPdfPUICNYJDsMrYsefTfbf1UQbqB6K66IF3zzvOytOqKlPuauW1ZcnSY0qwC_daiw1V5-EPBjFzA-l6leyaAQ_wA9Fs0XtfBsMXmFsFT23a9gFhlYlkZIZDuMjYuPg6iE5vZqttyoba5ZW0NQm15Sb9tQg2u4mbrTKWm8H4w9AGVGtygmlm9VNukdSvWahuU2JsSaxuM5oHXDcLBMlua6DG2L3Fw-XH8gAp0gxFfpQRdolm_twbdRHxXLULXHdwtV6HrdscHkaEbuJu0chm67rVuy3XoBhe3NQjRDVq3ciW61nuG6tQv0j-gDJWljyxDN2ndamXoJi3blAzdoM0rk6FLtOkDytANRnyVMnTdQd9aGbqJ-K78y3lrDu6Wy9B1u-NfGbq1MnTdUNhyGbrBxW0NMnSD1q1ahq4ExzNlKJ56-tBHl6Hyx9ah6zZvjUJ03aZthRJds9HrkaJrNuqYUvYSgmOPOr-yGzbRK7EmRSdAfGYFFn50tb1mAKxNbq8j7L-H3l5XhNcquNcR3t9Jca_DHx9Qcq8rN9arudcBht9JdK-7yFmz6l6zeWuV3UuD8kzdrU09ZfIj6m74sXX3Js1bse7epGkb090bNHp1unuDRq1Jdy_Rwo-ouzcIgJXq7nWHfXt19yYivHLdve7wbrvuXrc__tXdW6y71w2Gbdfdmyxy1qC7N2jeynX3SqCc1N3RZ3_40twHk_bBL9e1v4d319mnx9Gn8_iH9eG7duPmX3J7oZnDp-mzz-OH6bP_hg_S_5K7DRfmz-CiVDkt56oD9n5p3_RpHfTDmjF36JmNoO-6dfCNOPVc2Dkc9DOAcu4mMv0zkHKndscya2bgs38-QRC4UTvgNgCxLBA_uzNMWeb-0Hx2veScZOGcWuGKlzvpPnumD8qmV7NokHlOssomZUcvfQbstdTcKSDhFJ7d-iD3QIgFbmmTWCYRDD983cFncFA8KB68bTaKcDbNcMnLVV2vRj3qgWgJzB4l-U82CfZKaxC9Rpq9pZw7D3WOV9wgMY2QfN8TF6j-CUyn5lHCrn7h9qhNnSB68Ct3elg8PWoFuXNKghabHPtnyZjRhMMTu8tweuUMXkEp-rxghEavBp8XJl04ESazYO6qw9BrOs1le8GYO7j8hsGHLmCvUp9nPZSEM3AbjRYjsbu-GT8zFUQaadmegGJutcwGBQ2L-O3cBa2bwyuB4_BIxqlwhxXTp00cMhy2aoeczA68f1QxY3YDk11qOPBN16y1fdPqUW8JI4vZcf4SpqjLX8KgmCrnr2GiSWFpCn-fkJSZxeEcnhQubul5pRe3qeWNM1E5RepHDvWagzj_uJMVs2qGtW9BT3InIWbUuQvfglOQpQUXPigmXfHKtwT_yGLKnbP0LWMCYqoVLXlvTLTMi7EspmPRgiia2nAaWRZEWUzN8YL4SPuC9XAZQRITdWI9rJjECWYth4KZcEcVM3FiOax4lDAdO2NBXHRcMcumF8SSTYPWwA-WMKyYLxdZhxcdWUySm1mHZTEzbnQdRmLW3K51GIkZdj3rMBJz6cbXYTRn22DV6zASM-zq12EkJttNrsNIzMdrWIeRmJrXtg4jMVGvaB1GYiZe2TqsiFl2VeuwIubLFa7DahJmt6Xbo9TAL7RPLQBzlRbxA2sAjgYUnLFjqSE1OT1OtNj6oE6JBdTU0hHdvhq1aJEeBVBJtigFAam1BbSp6vNnLG_VjBVZNONhqRPeH24zapoqdbTEFgd8S60z3IM6dQJqWWaTzuIcBYkmGlNOuWXa41cI8WhHOGGdQ88Kvw6Kj2fhS0URzX1-6baROauiOYtLuon5TtZ0U1UdxwRFml3VxWZkXjEVLLIlQ8W3kQAI2W9uhSiasiy6H_FJHs6xRVyfN_nsbheyobiGXJrHZ1nDnbAhmvCcolM4Yw7JiazgungR8KiSyBJR9bpsqGdGiwrnTXlWVfvWKU86cvEpi1Vcov48NHumQ2cVoCIDuOOK1VmiAj0hluX2WZLzS9CFRxbrsnQxWPGIYwZLMVisxiZrUOIFv5Yx6pI2vhYdVxOWC9tY92rCYmEb615VSPVbVPdiIZNvd92LhZS-nXUvFgqi36vuxULNtKV1Lxay3-9Q92KxdNq-uhcL9dHvVPdioWjayroXC1XSVta9WLwDurK6VxPvgCbq3qOAeg6Z-ZWghQdeZA90eWWvJtYX6WHPSH0pYy7y9aclFr2GsFbIVvTqKysheenEtUJYPWQrhLfACmHdEFmBtt-KDDJK2X4rMkgrdfutEFYYkRV4663QhFbMF416ghPlt4jGBU1GKTEx3zxh8ZRdagrNXJFq0IRV1HypOXvOctqn_5FRUVb_O9OxMP1VC1Z_3FKfer3w55XgqNEwayZ1agMW5eiXMatzinCTQ6xlJxwyrWXTalbO_QcaRVlKOYY2GrQWMEPjX0X7uU__gbAI5f-GRjCUH1mhCgunEVvDd8lStbEu3FfJoI2zICbMUw5ihsn6Sf8T1Fpsimzq7PdbHvV9RkqWNW6zGmzownprrswWWa8LVHY6PUJdcEub7NflUX6w39zO0ek8hyyidnXxDo9Qni-N2haasLAcmyPPhTNetzzXhSWZSJ4ve03JzhPC-kskz9865XfLc1183yKzPBcZwB1X_LWw7PJ84YHF3wPLKs8XHla8DZJJni86prGkL4EtOi6EGZTtXH2OBRW8Js2t4PWZFXyqnbJY2QthBrk7V7RvqWkZNPBcJb-lpmUQxnPl_ZaalkEtz9X8W2pahu90zt0I2ErTDKFlGTYH8DI3B-a7YVHzhAJ7gc0BgZlYJPCgxCuZ1My1pyEUwxl2CGZOfGqHQC_KhmCHQH7DDoHI-ukaN7tXoCTUwXP2CPCiewRMCitZ9gjUIsRz9wh4ThFiaOiYzJU0lIQqOcsuQQbUDHcJplAT7wAwzTx3m2B1AJnzhYh5GwUCB0DRz5LSaTJjpwCJrjD6Scv0Hf2FcSAsEefsGQiJfZGwzbKHP2Vh6Tdv10A0Z0Wa3jUQ2cHfNljMmLkqfObGwdK8v0RrhPWdcE_hrdZMbyoszxqx7M--3SCwjT-wWPYvsN-w8MiLKH_BhsOi4855Iky2HYeFB13kyw-iLYfsA8dP6YbJp3Sz2wZ50PVpldZcpx49BTZ8EFiDWD4dPgmvarlB-Myz5HNizSB63troGWyJVvFzJ-M2MqdN6vnfcUPEaRg_tDFuo3AvFj7LL26i8ppQKzEjzGkRcfa4jcZpw9gjab0-q408bmNw2gz9mGgFJU6zMOIpb8P88JFtwwfHzeqTvLKcsQ9K9EG8PhGgokfQJTElpzCFirL-XlDxgjyJKsgNMw9WkBfuSVxBXrwngAV58U4jC_LCPQktmRfsSWzJvNSaBJfMy61pdMm8zJpCl6wsji5ZXRxdMs7YR0n00RZBJEoiUjaK6L2IlHmRn-I5Xuz5RMcDwCQiEQ8AE4hEXG5NIRLxYj-JSMTLuElEIl7GTSIS8ZJtGpGIl25TiGRxWxSRyFgckYq0OCIVLhfPQqSSRCQyivi9iFSyZb7Ci_4kcBX-osoBrsKDwNQSzYPABHAVLt2mgKvwcm4SuAov5yaBq87k24SnVF66TSFSzbqaJq_MXU3FiFSzcnECkWpWLlYTfbhcPAvFahLFuvROCKvZSiPMi94khDGfLDkQxrzEmYQw5qXNBIQxN2vSdSYvXSYhjHnpMglhPLMcTXqKlzFTEMZZCTJxZS0rQSYgrGUtVhMQ1rKmVwLC2kLF6uTrgd8HYS3baqfxojcJYY1bXfIgrPESZxLCOi9tJiCsc7MmBWGdly6TENZ56TIllmbWGAlP6byMmYKwnrWCTF6ZW0GKIaxnrT8SENazplcCwgY3vWZBePJNW--DsMHD5jSEjSwVsJG5AmZ3STKIMilDDcz20-fKMilLFcx2eOfjmG2dzgcy25LMouilrLBMXTsrLpOaXsoKzASY2f7YwmiG_G2KJJyjp-x_ye2VXadhNsPTp06nG1-TOtQehLtceeB07WfqjUlmuuFRj_jhm1bippo-LBr2duMB9i7dgPpfJt_sBi5pzXNtthfrgSIouz3q-ADtIGlHyuWErU0fEGBR0uzSoh8QLwB2dAf5uWtadRC0SABsSvyuR30gQ2UHtQEJgBdupHZ8QJw6UCDageHhjuk4pGbRHXbrOXqVQNRkeFE_eheBD2rE8wYgaFFQD29UFcLP_miKAWnT8FDLDPxCeAnHBV3H_NmlbM4e_dk1PVrfyeVCB7MN8eg-eN8MWokLsZ4kHj4aK55FOKYD2pR2otH7xLPBMw36lDpg4HbDzuxMh9TaO-CuRUHD9PwA1Fq01u64ppPwDVKUaE-bddLU4Vj_F1055LVEW6ztgFJiJxrU3B71_LAxfe1Qxzd7FFDiWQPgh-Hzd3K5C9Lxc6WE81nzKE6TIYq9iiRooOHNVHbJ0QwhglADnfiVazZ5Za7eAV9H3hi5cJZHCqBGOoCO7sF643uwUcQsGoSNG6bFHnfWMutRTD3qBzu53IHr-yxu10PQjI0YAmoYrjCiSJUMzDVExhLkGHJLGx578dakLQ3Xo0PHeX5QiMKffkcX6HYiA2y3R6N32IQdXN8HQdcLY3HtuX7uE7h0R1AcopMdLbco6QyzCoRZlfsE4tu6KWizxhYlDnvzB_BrJATyJzafV_PZoqBJiRe-68XPsS-J-Lli_A2P0mmuCI490jStyEVuN85d1qpquX1QsyjxcsWxYT4Nup1cEZStrtMeDAFmxQmUuyXs_Sb-ZxAQp2067G6yWgAsSBYFAfGaNABGIbosO1Nz_QAYO7lcNaAd8DwAfkA7ObZ_-s9ff0P5M7glpk_Bk2s_mzQ8jv75629Z_wwmOSkXbnH989ffSP8MEm8-BB7tWKRG_dEXW9gtXGBGEWm4Xa9omU6b8U38JrICGL2lKQwi_0VEEapSr_EBNdemwHUs0xnmbcNsBC3ABgB9YgY-aLgewPooC3zzNWiFB-OU3MmFOyP__PU3nmGlLvGPG7OO4-nje7vROpDb270mQeuqccBIwHSaX3L_DyLajY0=",
+    "code": "eJztXd1y4rjWvR6eQkXVVJ1TDYll-be_pE8RkpB0yC9JupObLgUEOBibtgWEvpp3mDecJ_lK_gkGhDAJYDo1NyliS5a29tpr7yWDvfe_l64NBsTzLdfZz8MdKQ-IU3cbltPaz9_dHheN_P--5PauMG1fNg_6ls3OfMntBR-BTQbE3s-bUh5Q7LUIvY-vhH5IeVC3se9f4C7Zz3-zaL2dB9ivE6dRHh-_IHXP7WKnTrw86GLLqbn1DqEVz-339vMwD56w07Dofv7CdUge9LBD28R1zvGz61Xcxn7e7jvYs_zEKcuJTrW8Pm13-nYeDCwyPHcbZD9fLlXLtfyX3B9_7F3ZeES8GsUU-BTT_XzZ7T5ZDmkcXtXyYIDtPtnPI02B-o6KDEWRDWjkd_ldb12K7Tf0q1pN8tpH0000r-GRQ7zWqNa2iN147QBVWRHO6OjkajwjqEFlB6oqVBCcP9BVe-RbdWyf4xer2--eWPQWd4gzHlNRoDqv87HlkRviWz59ba_PbVx27UbqxlWr1aaO5bTSX76NXX-q9fyZn2MHl93khXVR0zvHIz7xBmTsDF2ae_FajyQaoh2oBS33doMo-pLbu_UIAbhOrQGp9Uh9P6_lv-T22EdAPUISUYXisDpt7OfRRECxI1IeOG6D-Pt5BZl6wTAVoyBDTTcKsq6pZgFBQ1cLSJahVECaqsgFpKuaWVAVRdELqi7LGvurKQVN0k2YB9SiNtnPVwcAFqEcBM4fe3c31eDDH21Ke_7n3d3hcLjTw7TtNsmLZZOdutvd7WHftwak6Hcs2y4yM3ZLpVLpoHVeKreP6Ong5s7rDqvN0wtTcrVixz9pWrQ4LJVK-8Egu9Eoe7tsHd67HFBCsBCsiW4iI1wYCBVZKkAkSWYBqpIBC9DUkFqQIZJgvGyypMkFWZclxFtCpKvqxEIiXdNhAZmaYhQUA2lyQTF03SgopsQWGKpQ5y42Mo1wyQsaRLI0sfCoKBsrWvmT0vXJUU1qlqyqVP06HEm3Xu-2enF7cV_r31vqz2s59sjV07On1YaP5063XzY0TzsbqM2vV43iGdIPPb1fPF2_p5BhiN2l60gtQN2QX10nqYo26UBoqjNuhHCRMzUNKTyXQllDBUWXVTjfvUjW-RE15eSCBk1DLmhIN82kw2WziFbl8LPQ4XV0YJRPB9e-c1i9uezbxzfSt8Zt9eL62j6H92fq_Yv90MedC0-eBMBVpVc96IwIVs6OBv2vlwkglJpI8Zr-5aCvK8-jk0EHrRMQkHkO6ppegIbM_KNqIUgUVZILqgLVgg6hHGFGmwSOpJhSAUqqrhagZErKJJSQYagxoDSdtUnCykCsjWFoKhdiCEmvQDMC7kjATZXYZ0022V9dkTgAlE1oTsNQ0c0YjEg3UAEphiEVkGqYSgFpEtQnQaqZUJ2Eqm6yayYBCxVdLijQNMyCoplQmoYwNCeArJiyqozhDNErqKH6Cm1VDv6akjYBc9WQFfZXkWQu5BVoFjRoICUJ_4KGTF1LBgEyi9qqguCudX1yUD2vqMM6Oey0bqo3lW_HtfrT6OBX_aTVCtjw7Mrt3Y5-PoSs-GBe9u2DtnR_cvMIT9p33Zc4WO7g1zvPvq_e1x-_Vbsn1qPXcxuV3iE2qV9Gp1dh8FRPWmb_0FTapedDfO4_aMXnl5_X52oQTHdPqtdya0WrdHZ9TH9pSkf_9XPQKRYtr_h9WHn6elX_0ZAOftw-m80ruVsN8qKi3HZO-0GwDbQflTOjrasXPxx3Juj-2AtLaD9csui_IJiCSGOgyQOLki77V43KnNmGAXISDaMalgX1-PqbjXBNRtI7w1zR2Cjpgp19fmPIQ1NbFPi6bhii8FekKRKALLQVWdLfSggGNKWYFqQg8NdODpqipaQINgceUWgqmkcXBU2VGJbHpGFIK2KMhxKXMR7u24PTk4shKYfp1C1a9tVZrxWk1YtnSS3_8nrXD40gvd4o91_9u9HjXOawb7r9bluK0-7T6cvoEI0Om42z8otydR4yyL3efiyeXp8O5edq5XLgGrhzeBnUZXaleF_teS0H_2xXtdNSr_QNXXnW7eDyZ_FWD9J06dHvmL9MdH1iXl5B48fjd9qzwrR9eaSWq57eHyohoxzeGw9ekMaL5LlYbpVKy7AKi8wxV-jKPFIJIiPRUN0wqUBN5zKLqisopBcNqWZB0xnHrIxoVEVSBXSja-8kHSTJekw9KkLymIB0KS0NSdo6yUgzFfOtlKQaElqGmCRDk1PSk2Ko6ycpha3kDFWZq6Kqp2GCqo6Ny9rBET16fLj_-vI4qBw_PMAXV6kYrTo6UE5PhqeWWX7Wzu6Mn93yqH5Oj-Sr2071st8xqneVk5u7xrFzR45r98fzqct2fj2Qr5ZZebx77KnTFPbiO4kiyBgdysoVan_vHzszxdDBfcev3H5VbwZ2TcPKV_lnXBT5_T6HynB_dIuuUKPUlJQf33-Zlinf6_iBBpL0uX15bWlF3b-8LJ7qxcEQNsdFUpFW30lpJkxJaaY8r-FU5RVvwS2svMy5bBrAL9FQnd_QmBhay4x2oa5vjnsV7Q0MDFnfBTysQLTlbCxr7-Rkg3Hv1jIzNNbOz9qK-LnRmubng5ujmnRjt--c467xcN9-_l55bonF6LWvvTx7vasyTIhS-6b2dHzmSBM8fdtjW3l3NNjR-da8aCvdqsRKTaeLNXxy8_NaHjw9laj_fFIZ1Vum0UKo1vLJ4a_Tq6fWD3JMlG9N66j8dTBZcl7fP8bi9a7fPZLfzde4LyxBNWmgnC0rbic5G8K5XDxF2hDOJeMp1oZwLhtP0TaEAjqe4G0ItZTEDaEuZO5ddiOBMTiDoR_fUWD_1AiN7ypE_wKrEdxgm9nhD1sA4uAnmzT289TrkzzwbZfu5w_cxgiUvK7bj27XlcZDsKuFc6uQLmiFMz4nFDcwxbunlHT93Qr7E7SukG6t3-26Tq1DbEJdx8-DIHqW7uXgbnTXJDwFEueiG5QwD372sW3RUZCqos9spEPSxH2b5qfN5di2u6RxvZ7r0XPLsVznEHdxiywyMOxRId3JTmP7wuMgPhEZJ6_MuL1w9mIIfCO45zoArsr_N7hlOa1az_IsuhQEJjvOoCA8DeLz0WIpm12s-Ibte5eqbGPPoqOU6_Paerwor4dWHhGp1uGE2F1C378Oxzbx25fNJvEsp5VyNab6jNckOAHGZ7JZmortDoj__qW5wZZPHtlXGBYSDa_HeFmCwyA-Hi2KutlFOXBduoI1ObZxlxxiv50aKq_tkzDBXQLCo5nnk5JXxw6p9b0l0slEn7Fd4WEQHV-jn3fjkmO6-pB5t7k_YPmxukXdwvJDy844YhMSf19pWRt5fROmstMgPj9tMsrYn9H3iZZyZ9RnxpvR8ZVbtuFachOFQQZhfEh8UvcwTZvSE-3H5iQOZlMFr6r6y0IwGP9Wg7PVoPmvisqKEcquM3DrmFquk9aOcY8LMpwwJ3mtbHYTtrzQz65yO8Y-JV4Z-zRFQnvN9eNeE4YFR8HrxTIvY9atYtbBT3NVDOJ9d_MDqpjVZcItVDGrQ8zSxvVtavnUszpL2JbskzAteTjzrYrM5Jn-r4iZL2Kyi-IKcYjn-ikKsFcYJLuMLUse_Xdbf6IgzcC76y5IN7zzvCqtuiblvmFuW5UcjUKaVaDf2iTKytEPC1NyAet7OdkzARzsUzBskzivg6hFdknwtNt1PYrtMrbtlBCY7DI2Lj4OwhPZbNVtuVDLLq1tQKitLui3TajBddxsnavUFN4PjD6gUoMZqpn1S7UsrVuzVstQYmcl1jL05oHXp8FgqS1N9Bjblzi4ej9-QAWaocfXKUFXaNbvrUGz8O-6ReimnbvlKnTTy_FBZGgGd5PWLkM3neu2XIdmmNw2IEQztG7tSnSj9wzVmV-tf0AZKksfWYZmad16ZWiWlmUlQzO0eW0ydIU2fUAZmqHH1ylDN-30rZWhWfh37V_O27Bzt1yGbno5_pWhWytDNw2FLZehGSa3DcjQDK1btwxdC47nylBt5olEH12Gyh9bh27avA0K0U2bthVKdMNGb0aKbtioY0LYSwuOPeL8Sm_YVK9ETgpPgPjMGiz86Gp7wwDYmNzehNt_D729KQ9vVHBvwr2_k-LexHp8QMm9qdjYrObeBBh-J9G96SJnw6p7w-ZtVHavDMpzdbc-86TJj6i74cfW3Vmat2bdnaVpmenuDI1en-7O0KgN6e4VWvgRdXeGAFir7t6027dXd2fh4bXr7k27d9t196bX41_dvcW6e9Ng2HbdnWWRswHdnaF5a9fda4FyUneHn_3oJbv3FhmCX67b_R7cXWefHl4_VeMf1gfv5o2bf8ntBWZGT9Nnn8cP02f_RQ_S_5K7CRLzZ3BeqpyWc7URex-1b_mkAYZBzZg79KwmHbpuA3zDTiMXdA4G_QygnLsOTf8MpNxpt2dbdYv67J9PEFA3bAfcJsC2DeJndwYhy5Y_MJ9dLzknWTindpDxcif9J8_yQdny6jahqeckq2xS3fAl0YC9xpo7BSScwpPbGOXuMbbBDWlh28KC4aPXHXwGB8WD4sHbZqMIZ9MKUl6u5np14hEPhCkwvZfkP9kk2CuwQfjaafZWc-481AWr4tLENALyfY9foPonsJy6RzC7-rk7IF3i0PDBr9zpaeLpEZvmqgTTNpsc-2fFmNGFw-Nun-G07HrYBqXwnyVd9Pou8UV-MoQzYToL5k499uhQy2mtehnMhYPLbxg8WgL27vVF1kNJOAO32WwzFrsdWvFDU0Eokla9ElBMrrbVJKBpY7-TOycNK7oSOA6OpJwKd1gxf3axg6Nha92AlNmB948qpsw-tdilooGv-1a941v2gHgrGFlMj4tzmKKuPodBMVcuTmKiSWnSDP4-ISk1jcMFRCnMbpPzmsxuM_mNM1F5gtWPHOK1RnH8cScrptUUyW_JleROQsyoCzPfklOQpSUzHxSTrjj1rWB9ZDHlRrnv0hm98FLfslCHAf0ekhdK2Ij8GYm5N8yBt0O3WKOuQ2Zz0RvDL3WKlsUkHabJN84vmst0rky3bmIaj5PnAxkKcucqECUm9UTurFjYofNSp2Am3FHFrJ1InRWPYCZ65yTPZccVM_Jk8ix1CW2PfLqCYcXcukzOXnZkMaFmk7NlMYtmmrORmGG3K2cjMfluJmcjMcNmnrPRgj2GdedsJGbYDHI2ErNv5jkbiVk6s5yNxDS-sZyNxKS-ppyNxKy9tpytiBl5XTlbEXPrGnO2moTZTenmaGLgZzIkNoC5Shv71B6BoxEBX9mxiSF1eXKcMDH7oEGwDdSJNBPeF3tt0cYDAqCSbFGiFNc7AopVjcUzlrdqxoosmnFUFgU3njuMsGbKIj2xdQLfUhdFe1unDiW2bbXIPC5UkGiiMeWU21Z3_G4iHu0IJ2xwSFvh10zx8TQbhIoimvviMi-TOauiOYvLv6n5Ttd_MxUgxwRFml8BxmakzqOKJrIlRXWYiQOE7LewmhRNWRbd6PgkR3NsY9fnTT79sgvZUFxvrmzF51nDnbApmvCCAlU4Yw7JiazgLvE88EQXF5dsqiQybWGlu-oASI0hFS6at7ACfuu8Z9Z46XmLxWCiND20BpZD5tWmIgO444pFXqI4PcG27Q5Z_POr06VHFsu7yTqx4mHHoisxWKzhpstT7NFfqxh1Rftny46rCyuJbSyJdWEdsY0lsSrMAltUEmtCTt_uklgT8vp2lsSaUCv9XiWxJpRTW1oSa0L2-x1KYk2sqravJNaE0um3Lok1ocDa3pJYE8qq7S2JNfG-6dpKYl28b5ooiY8o8Rw89wtKSw-8zM7p6ipiXSw9Jof9ihsrGXOZL2OtsB42hWVEunrYWFt1yQsnrhXCwiJdjbwFVghLitAKtP1WpFBYyvZbkUJ1qdtvhbD4CK3Qtt4KXWjFYj1pJDhRfoueXNJkNKEzFpsnLKPSq1ChmWsSFLqwlFqsQufPWZ5c0__IqCir_527sHDyyxys_rghPvEGwa89wVGzadUt4tRHzMvhD3XWtyjC_Q-xzJ1akFmZOyl05dx_oFmUpYmFIc0mqVNmaPwjbT_36T8QFqH838AIhvIjOxBowTRia_hLslLZbAi3XFLI5jSICeKUg5goWD8Zf4J6m02RTZ39nMwjvs9IybbHbdaDDUNYby1U4CLrDYEAnwyPQBfckBb7sXsYH-wnwAskPG9BlhHChnjzR6jcV0ZtS01YWI4tUO7CGWeu3A1hjRYq98se44Zp8bvqJJOeOIQFWSjaVzvld-t1Q3yPI7VeFxnAHVf87bL0en3pgcVfJ0ur15ceVrwvkkqvLzumuaLvki07LoQppO5Cwa4JSnpdWljSG3NL-ol2ynJ1MIQp9O9CFb-lpqUQxQul_ZaalkIpL9T7W2paCvm8cBNgS01L8dXQhTsDW2maKbQsxW6BtsrdgsXLsKx5QsW9xG6BwExNpPigxCuZ1NQKyBSq4xRbBnMnPrNlYBRlU7BlIL9hy0Bk_WyNm35VoCQUxgs2DbRlNw2YNlbSbBqoRagt3DTgLYoQQ9HCpK6koSSUzWm2DVKgJto2mEFNvCXARPTCfYP1AWTBlycW7RwIFgCKfgk1GSZztg6Q6AqvP5WZvfu_NA6EJeKCTQQhsS_jtnn28KcsLP0WbSOI5qxIs9sIIjv4-wjznSMt3kiA0kJZPncnYWXueJN5fGuEBZ9wk-Gt1szuMqzOGvE-QPr9B4Ft_IHF-wBLbEAsPfIyWwGCHYhlx13wBJt0WxBLD7rM1yNEexDpB44fKw6TjxVnNxbyoO-TGqm7TiN8bG3w5LImtn0SPbqvZrs0eEhb8sG2Fg0fEPf60LhEq_hBmXEbmdNm4oHlcUPEaRg_ZTJuo3AvFjx8MG6i8poQOzEjjdMiJPFxG53ThrFH0npjXht53MbktInWMdEKSpxmgccnVhvmo2fMRU-6m9cneWU5ZR-U6IN4fUJAhc_MS2JKnsAUKsrGe0HFc_I0qiDXzTxYQZ67p3EFef6eAhbk-XsSWZDn7mloyTxnT2NL5oXWNLhkXmzNokvmRdYMumRleXTJ6vLokrWUfZREH30ZRKIkImWziN6LSJnn-Rme4_meT3Q8AEwjEvEAMIVIxOXWCUQinu-nEYl4ETeNSMSLuGlEIl6wzSIS8cJtBpHMb8siEpnLI1KRlkekwuXieYhUkohEZlF7LyKVdJGv8Lw_DVyFn1Q5wFV4EJhJ0TwITAFX4dLtBHAVXsxNA1fhxdw0cNW5fJtYKZUXbjOIVNNm0-SVudlUjEg1LRcnEKmm5WI10YfLxfNQrCZRbEjvhLCarjTSeN6bhrDGJ0sOhDVe4ExDWOOFzRSENW7UTNaZvHCZhrDGC5dpCGtzy9HkSvEiZgbCWlqCTFxZT0uQCQjraYvVBIT1tOGVgLC-VLE6_T7j90FYT5ftdJ73piGsc6tLHoR1XuBMQ9jghc0UhA1u1ExA2OCFyzSEDV64zIiluTVGYqUMXsTMQNhIW0Emr8ytIMUQNtLWHwkIG2nDKwFhkxte8yA8_Wqw90HY5GFzFsJmmgrYTF0Bs9smKUSZlKIGZhvsC2WZlKYKZlu-i3HMtk4XA5ltSaZR9FJaWE5cOy0uk5peSgvMBJjZ_tjSaIb8bYoknMPXAnzJ7ZVdp2m1gtOnTq8fX5M4pDsKdrnywOl3n4g3JpnZhkcD7Aevhomb6kZUNOztxgPsXbiU-F-mX0UHLkjdc7tsL9YDRVB2B8TxAdpB0o6UywlbWz7AwCa41SdFn2KPgm54S_mpb9kNQNuYgi7Bft8jPpChsaN2AKbACzZSez7ATgMo0NyRg8M9y3Fw3SY77F50-O6DsEl0UT98eYIP6tjzRoC2CWgEd64KwWf_dYoUd0hwqG1RvxBcwnFB37F-9gmbs0d-9i2PNHZyuWCB2YZ4eGN8aNF24kKsJ46HD8eKZxGM6YAOIb1w9CH2uuCJ0CEhDhi5_aAzO9PD9c4OuG0T0LQ8n4J6m9Q7PddyEmuDFCXc02addDUa6__CKwe8lmir6TuglNiJBnV3QDw_aExeesTxrQEBBHv2CPiB-_ydXO4c9_xcKbH4rHnop2kXxauKoAaV6O4qu-TrDKGiQBX04nfEdfELW-odcPa6Gq9LOG9FCqCOe4C83pT1xjdlQ4_ZhAaNm5bNHqPWthqhTz3i051c7sD1fea3qwg0YyMiQEXuCjyKdMmAXEOQoRgcQ25I02NvCpu2pel6JFo4z6eF0P2TLxUD_V5oQNcdkPClO0EH1_cB7XuBL6481899AhfuKxQjdLKj5TbBvSiqQBBVuU8gvs87AW3W2CbYYa8qAX4dB0D-xObzYj3ZBLQI9oKX0_g59q0RP1eMv_JROs0VwbGHW5YdLpHbj2OXtarZ7hDUbYK9XHFsmE9ov5crgrLddzqjCGB2HEC5G8xeyOJ_BhQ7Hctht5fVAmBOsgmg2GsRCsxCeFl2pu76FJg7uVyNkh54GgGfkl6O7Z_-89ffUP4MbrDlE_Dodp8sEhxH__z1t2x8BtOclAu2uP75629kfAaJVzUCj_RsXCf-6zdd2D1dYIUeabp9r2hbTofxTfzqtAJ4fa1U4ET-m5NCVE28dwjU3S4BrmNbThS3TatJ24ANAIbYoj5ouh7QjNco8K0X2g4OxiG5kwt2Rv75629tjpWGxD9uzjuuzR7f2w3zQG5v9wrT9mXzgJGA5bS-5P4f17rPlQ==",
     "steps": [
       "leveling-1-12",
       "leveling-12-28",
@@ -8954,7 +8920,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T19:49:59.681Z"
+    "checkedAt": "2026-11-29T20:40:43.593Z"
   },
   "filter": {
     "slots": {
@@ -9889,10 +9855,10 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "4e4426401083",
+  "seedHash": "33564c1bfc30",
   "guide": {
     "summary": {
-      "text": "Summon Skeletons Necromancer is a league-start minion build that measures 214.3k at red maps and 413.1k at pinnacle. Gem levels and minion supports carry the damage, the skeletons take the hits, and no unique is required.",
+      "text": "Summon Skeletons Necromancer is a league-start minion build that measures 218.5k at red maps and 419.2k at pinnacle. Gem levels and minion supports carry the damage, the skeletons take the hits, and no unique is required.",
       "status": "signed",
       "signed": {
         "by": "maintainer",
@@ -9904,7 +9870,7 @@
         "gates.maps-red.metrics.dps",
         "gates.endgame-pinnacle.metrics.dps"
       ],
-      "factsHash": "e30ad2cec5330b59"
+      "factsHash": "aed0b27b0e9c5d00"
     },
     "leveling": {
       "text": "Level with skeletons and a minion damage support, then keep the swarm between you and the pack. The first checkpoint measures 344 life and 75 damage; the second measures 367. A mana flask covers the expensive early summons.",
@@ -9918,7 +9884,7 @@
       "factsHash": "248ecbf8ec5f1c78"
     },
     "maps": {
-      "text": "At red maps the build measures 214.3k damage, 30193 effective life and 13117 physical max hit. Keep the skeletons between you and the pack, cap elemental resistances, and let the filter hide the rest.",
+      "text": "At red maps the build measures 218.5k damage, 31614 effective life and 14415 physical max hit. Keep the skeletons between you and the pack, cap elemental resistances, and let the filter hide the rest.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -9926,10 +9892,10 @@
         "gates.maps-red.metrics.ehp",
         "gates.maps-red.metrics.maxHit"
       ],
-      "factsHash": "3f1aada11b330d3a"
+      "factsHash": "0da2fd536b1c9490"
     },
     "bossing": {
-      "text": "Pinnacle measures 413.1k damage with 35096 effective life and 12601 physical max hit. Refresh the skeletons before the burst, keep Flesh Offering up, and move when the boss turns.",
+      "text": "Pinnacle measures 419.2k damage with 37081 effective life and 13848 physical max hit. Refresh the skeletons before the burst, keep Flesh Offering up, and move when the boss turns.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -9937,7 +9903,7 @@
         "gates.endgame-pinnacle.metrics.ehp",
         "gates.endgame-pinnacle.metrics.maxHit"
       ],
-      "factsHash": "4023beb4abf924bc"
+      "factsHash": "7ef080e6bc912925"
     }
   },
   "medal": "A"
