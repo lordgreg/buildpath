@@ -2,6 +2,27 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.90.0 — 2026-11-29
+
+One tree per step.
+
+- **The step page draws one tree.** A checkpoint that bounded repair touched no
+  longer shows a second thumbnail next to the measured tree, so the guide draws
+  only the tree the gate measured. The record is unchanged: `repair.nodeDelta`,
+  `repair.evals`, `repair.status` and the seed tree stay in the build JSON, and
+  this changelog is where the removal is explained.
+- The repair bound still rejects a build that moves too far, so R12 now covers
+  the record in the data rather than a second tree on the page.
+- **The Crit Totems minmax step measures more than the step before it.** Its
+  utility link carried Empower, which lifted Clarity a level and so its
+  reservation; Arcane Cloak turns mana spent into lightning damage, so the old
+  minmax measured 314,075 against pinnacle's 324,651. With the link back to
+  Decoy Totem, Multiple Totems and Clarity the step measures 326,644 damage and
+  37,932 effective life. The helmet carries More Duration instead of the dead
+  Efficacy socket at every step, and Soul Mantle is described as the seventh
+  link it is.
+- 850 tests.
+
 ## 0.89.1 — 2026-11-29
 
 High-value unique bases stay in the filter.
