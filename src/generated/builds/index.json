@@ -1,5 +1,5 @@
 {
-  "version": "4fc8537683a3",
+  "version": "3e7060775e05",
   "builds": [
     {
       "id": "absolution-guardian",
@@ -2245,9 +2245,9 @@
       "mainSkill": "Storm Burst of Repulsion",
       "summary": "Storm Burst of Repulsion Crit Totems is a league starter first: Rolling Magma and Holy Flame Totem carry the campaign, Firestorm bridges the gap before the totem swap, and Storm Burst goes on Spell Totem from Act 4. After the campaign the transfigured gem takes over and the trade build adds crit, block, Mind over Matter and four totems. Ashes of the Stars and Anathema are the pinnacle uniques; the Shaper shield is the fourth totem and the block package.",
       "status": "verified",
-      "seedHash": "af0f7c1b1ba5",
+      "seedHash": "d40ae06f912a",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T20:44:52.784Z",
+      "verifiedAt": "2026-11-29T22:02:17.528Z",
       "ratings": {
         "tankiness": 8,
         "singleTarget": 9,
@@ -2340,7 +2340,7 @@
           "id": "endgame-minmax",
           "pass": true,
           "level": 100,
-          "dps": 314075,
+          "dps": 326644,
           "band": "pinnacle"
         }
       ],

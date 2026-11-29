@@ -344,7 +344,7 @@ steps:
             gems:
               - Arcane Cloak
               - Automation
-              - Efficacy
+              - More Duration
           - slot: Gloves
             gems:
               - Wave of Conviction
@@ -403,7 +403,7 @@ steps:
             gems:
               - Arcane Cloak
               - Automation
-              - Efficacy
+              - More Duration
           - slot: Gloves
             gems:
               - Arcanist Brand
@@ -437,7 +437,7 @@ steps:
         trigger:
           from: 96
         measure: true
-        watch: The ladder minmax. Empower lifts the utility totems, the curse brand keeps three curses up, and Frost Shield covers the burst window.
+        watch: The ladder minmax. The curse brand keeps three curses up, Frost Shield covers the burst window, and the totem group stays as measured at pinnacle.
         gems:
           - slot: Body Armour
             gems:
@@ -462,8 +462,7 @@ steps:
             gems:
               - Arcane Cloak
               - Automation
-              - Efficacy
-              - Arcane Surge
+              - More Duration
           - slot: Gloves
             gems:
               - Arcanist Brand
@@ -474,7 +473,6 @@ steps:
             gems:
               - Decoy Totem
               - Multiple Totems
-              - Empower
               - Clarity
         flasks:
           - slot: life
@@ -522,7 +520,7 @@ uniques:
     - displayName: Soul Mantle
       slot: body
       baseType: Spidersilk Robe
-      ssfSource: "Soul Mantle variant: item Spell Totem and a seventh link."
+      ssfSource: "The seventh link: the body's own Spell Totem support frees the gem slot for another damage support. It costs life and effective life, and inflicts a random Hex on you whenever a totem dies."
     - displayName: Watcher's Eye
       slot: jewel
       baseType: Prismatic Jewel
@@ -554,7 +552,7 @@ guide:
       - gates.maps-red.metrics.ehp
       - gates.maps-red.metrics.maxHit
   bossing:
-    text: Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage per totem with {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Ashes and Anathema come online here; place your totems before the burst window and refresh them after every immunity phase.
+    text: Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage per totem with {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Ashes and Anathema come online here; place your totems before the burst window and refresh them after every immunity phase. Soul Mantle is the one body swap worth making at this step, because it adds a seventh link without dropping a crit support, at the cost of life and a random Hex whenever a totem dies.
     facts:
       - gates.endgame-pinnacle.metrics.dps
       - gates.endgame-pinnacle.metrics.ehp
@@ -566,6 +564,7 @@ changelog:
       - "First META guide: crit Storm Burst of Repulsion totems."
       - "Reworked to follow the source progression: Rolling Magma and Holy Flame Totem, Firestorm at 28, base Storm Burst totem at 31, transfigured gem after the campaign."
       - "Added an endgame minmax step from the ladder loadouts."
+      - "Minmax no longer runs Empower in the utility link; it raised Clarity's reservation and cost damage. The helmet carries More Duration instead of the dead Efficacy socket."
 filter:
   slots:
     offhand:
