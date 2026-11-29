@@ -762,7 +762,7 @@
         {
           "label": "Tanky",
           "kind": "note",
-          "title": "Armour, endurance charges and Juggernaut defences."
+          "title": "Armour, life and ascendancy defences carry the tank."
         }
       ],
       "gateSteps": [
@@ -933,7 +933,7 @@
         {
           "label": "Tanky",
           "kind": "note",
-          "title": "Armour, endurance charges and Juggernaut defences."
+          "title": "Armour, life and ascendancy defences carry the tank."
         }
       ],
       "gateSteps": [
@@ -1111,7 +1111,7 @@
         {
           "label": "Tanky",
           "kind": "note",
-          "title": "Armour, endurance charges and Juggernaut defences."
+          "title": "Armour, life and ascendancy defences carry the tank."
         }
       ],
       "gateSteps": [
@@ -2283,7 +2283,7 @@
         {
           "label": "Tanky",
           "kind": "note",
-          "title": "Armour, endurance charges and Juggernaut defences."
+          "title": "Armour, life and ascendancy defences carry the tank."
         }
       ],
       "gateSteps": [
@@ -3142,7 +3142,7 @@
         {
           "label": "Tanky",
           "kind": "note",
-          "title": "Armour, endurance charges and Juggernaut defences."
+          "title": "Armour, life and ascendancy defences carry the tank."
         }
       ],
       "gateSteps": [

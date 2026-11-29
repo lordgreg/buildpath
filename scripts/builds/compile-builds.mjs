@@ -889,7 +889,7 @@ function chipsFor(build) {
       : build.family === 'melee'
         ? build.mainSkill === 'Flicker Strike'
           ? { label: 'Fast clear', kind: 'note', title: 'Flicker teleports through the pack.' }
-          : { label: 'Tanky', kind: 'note', title: 'Armour, endurance charges and Juggernaut defences.' }
+          : { label: 'Tanky', kind: 'note', title: 'Armour, life and ascendancy defences carry the tank.' }
         : null;
   if (note) chips.push(note);
   return chips;
