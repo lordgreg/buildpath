@@ -2,6 +2,15 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.88.0 — 2026-11-29
+
+Eldritch currency and louder tier 16 maps.
+
+- **Eldritch Embers and Ichors always show.** Every grade, at every strictness, with an orange diamond for embers and a cyan diamond for ichors. No alert; the economy tier no longer hides them.
+- **Tier 16 maps stand out.** The label was already at the game's 45 maximum, so the map now uses a red star instead of a red moon, and rare tier 16 maps get a red beam. Tier 11-15 keep the red moon and the smaller label.
+- **Nightmare Maps show at Strict and Uber.** They have no MapTier, so the graded bands could not match them and the cutoff hid them; an explicit base rule now gives them the tier 16 treatment.
+- 838 tests.
+
 ## 0.87.1 — 2026-11-29
 
 Every rare jewel base shows.

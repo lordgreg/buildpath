@@ -17,6 +17,19 @@ export const REPO_URL = 'https://github.com/lordgreg/buildpath';
 
 export const RELEASES: Release[] = [
   {
+    version: '0.88.0',
+    date: '2026-11-29',
+    title: 'Eldritch currency and louder tier 16 maps',
+    notes: [
+      '**Eldritch Embers and Ichors always show.** Every grade, at every strictness, with an orange diamond for embers and a cyan diamond for ichors. No alert; the economy tier no longer hides them.',
+      "**Tier 16 maps stand out.** The label was already at the game's 45 maximum, so the map now uses a red star instead of a red moon, and rare tier 16 maps get a red beam. Tier 11-15 keep the red moon and the smaller label.",
+      '**Nightmare Maps show at Strict and Uber.** They have no MapTier, so the graded bands could not match them and the cutoff hid them; an explicit base rule now gives them the tier 16 treatment.',
+      '838 tests.',
+    ],
+    commits: [],
+    compare: 'v0.87.1...v0.88.0',
+  },
+  {
     version: '0.87.1',
     date: '2026-11-29',
     title: 'Every rare jewel base shows',
