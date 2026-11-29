@@ -43,11 +43,33 @@ npm run builds:build      # validate src/builds/*.yaml -> src/generated/builds/
 npm run builds:patch-facts # content hashes of the pinned tree and gem data
 npm run builds:sign -- --build <id> --section summary --by "name"
 npm run builds:calibrate  # must-pass + must-fail gates, committed report
+npm run builds:calibrate:pool # same, one must-pass seed per child process
 npm run builds:verify     # PoB gates per checkpoint + the published PoB code
+npm run builds:verify:pool  # same, one seed per child process (BUILD_WORKERS or --workers=N)
 npm run builds:no-flasks  # same trees with all flasks disabled, committed report
+npm run builds:no-flasks:pool # same, measured in parallel and merged in seed order
 npm run builds:publish-pobs # release only: create pobb.in pastes and link map
 npm run builds:check      # every published code loads in PoB with the same counts
+npm run builds:check:pool # same, one build per child process
 ```
+
+Each oracle call costs ~1.9 s cold, of which ~1.6 s is PoB booting, so the
+oracle stays warm: `runOracle` keeps one LuaJIT process per Node process
+(`pob/verify.lua` server mode, one request line per measurement) and `dofile`s
+the measurement body per request, resetting everything it computes. `ORACLE=spawn`
+restores the cold per-call process for debugging.
+
+A seed is an independent measurement, so the `:pool` variants run one seed per
+child process (default `min(8, cores-1)` workers, ~330 MB each; `--workers=N` or
+`BUILD_WORKERS` to override) and merge the shards back in report order
+(`calibrate` adds one shard for the must-fail and probe fixtures). A seed's own
+evaluation order is untouched, so the committed reports are byte-identical to a
+serial run.
+
+`src/generated/builds` has one writer at a time: every pipeline script takes
+`.cache/builds/pipeline.lock` (a pid file), and a second run stops with the
+holder's name instead of silently overwriting its output. A pooled run holds the
+lock once for all its children; a lock left by a killed run is taken over.
 
 `validate-builds.yml` runs the offline chain in CI; `builds:build` is also chained into
 `npm test` and `npm run build`, so committed build JSON can never go stale.

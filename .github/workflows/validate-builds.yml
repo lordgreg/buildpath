@@ -40,7 +40,9 @@ env:
 jobs:
   oracle:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # The warm oracle plus the seed pool finish this in a few minutes; keep the
+    # limit generous enough for a cold PoB checkout and a slow runner.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -78,10 +80,10 @@ jobs:
         run: |
           npm run builds:patch-facts
           npm run builds:build
-          npm run builds:calibrate
-          npm run builds:verify
-          npm run builds:no-flasks
-          npm run builds:check
+          npm run builds:calibrate:pool
+          npm run builds:verify:pool
+          npm run builds:no-flasks:pool
+          npm run builds:check:pool
       - name: Committed build data matches the pipeline
         # A report that only exists on the runner is not evidence (D22, P2).
         run: |
@@ -91,8 +93,8 @@ jobs:
         # When the drift step fails, the runner's own output is what the author
         # needs back. `gh run download <run> -n generated-builds` puts it in
         # place, so the reports come from the oracle instead of being re-run
-        # locally.
-        if: always()
+        # locally. A green run has nothing to hand back.
+        if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: generated-builds

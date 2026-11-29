@@ -18,6 +18,9 @@ import {
   outDir,
   root,
 } from './pipeline.mjs';
+import { holdPipelineLock } from './lock.mjs';
+
+holdPipelineLock('builds:publish-pobs');
 
 const endpoint = process.env.POBB_API ?? 'https://pobb.in/api/internal/paste/';
 const files = readdirSync(outDir)

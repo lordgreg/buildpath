@@ -11,6 +11,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { seedsDir } from './pipeline.mjs';
+import { holdPipelineLock } from './lock.mjs';
+
+holdPipelineLock('builds:sign');
 
 const args = process.argv.slice(2);
 const value = (name) => {

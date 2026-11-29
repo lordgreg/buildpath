@@ -23,6 +23,9 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateSync } from 'node:zlib';
 import { findUtf8Cpath, LUA_PATH } from './pob/lua-env.mjs';
+import { holdPipelineLock } from './lock.mjs';
+
+holdPipelineLock('builds:check');
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const buildsDir = resolve(root, 'src/generated/builds');
@@ -48,6 +51,9 @@ function decode(code) {
   return inflateSync(Buffer.from(standard, 'base64')).toString('utf8');
 }
 
+const onlyBuild = process.argv
+  .find((arg) => arg.startsWith('--build='))
+  ?.slice('--build='.length);
 const files = readdirSync(buildsDir)
   .filter(
     (name) =>
@@ -56,10 +62,15 @@ const files = readdirSync(buildsDir)
       name !== 'calibration.json' &&
       name !== 'pob-links.json',
   )
+  .filter((name) => !onlyBuild || name === `${onlyBuild}.json`)
   .sort();
 
 if (files.length === 0) {
-  console.error('no compiled builds found; run `npm run builds:build` first');
+  console.error(
+    onlyBuild
+      ? `no compiled build for --build=${onlyBuild}`
+      : 'no compiled builds found; run `npm run builds:build` first',
+  );
   process.exit(1);
 }
 

@@ -22,6 +22,7 @@ import {
   seededShuffle,
 } from '../../src/core/builds/repair.ts';
 import { resolveGuide } from './guide.mjs';
+import { holdPipelineLock } from './lock.mjs';
 import { mergePobXml } from './pob/merge.mjs';
 import {
   checkAttributeRequirements,
@@ -50,6 +51,8 @@ import {
   seedsDir,
   ascendancyName,
 } from './pipeline.mjs';
+
+holdPipelineLock('builds:verify');
 
 /**
  * The step whose PoB code is published (D24: the red-map gear set), and the step
@@ -156,14 +159,14 @@ function makeReport({ seed, checkpointId, checkpoint, metrics, scaled, gate, gea
   };
 }
 
-function evaluateTree({ seed, checkpointId, checkpoint, plan, nodes, pruneTo, xmlOut }) {
+async function evaluateTree({ seed, checkpointId, checkpoint, plan, nodes, pruneTo, xmlOut }) {
   const { spec, gear, bracket, groups } = buildCheckpointSpec(seed, checkpointId, {
     endgameNodes: plan.endgame,
     allocatedNodes: nodes,
     pruneTo,
     repairInfo: true,
   });
-  const rawMetrics = runOracle(spec, { xmlOut });
+  const rawMetrics = await runOracle(spec, { xmlOut });
   assertNodeCount(seed.id, checkpointId, rawMetrics);
   // The guide draws the jewels that are actually socketed, pinned to their
   // socket nodes, so "put this one here" is visible on the tree.
@@ -197,7 +200,7 @@ function evaluateTree({ seed, checkpointId, checkpoint, plan, nodes, pruneTo, xm
   };
 }
 
-function evaluateCheckpoint({ seed, checkpointId, checkpoint, plan, xmlOut }) {
+async function evaluateCheckpoint({ seed, checkpointId, checkpoint, plan, xmlOut }) {
   return evaluateTree({
     seed,
     checkpointId,
@@ -217,7 +220,7 @@ function evaluateCheckpoint({ seed, checkpointId, checkpoint, plan, xmlOut }) {
  * so the record is what was actually tried. `nodeDelta` counts distinct nodes
  * touched and must stay inside 10 and 8% of the allocated points.
  */
-function repairCheckpoint({ seed, checkpointId, checkpoint, plan, initial }) {
+async function repairCheckpoint({ seed, checkpointId, checkpoint, plan, initial }) {
   // Repair scores against the band's base thresholds, not the Dad overlay: the
   // climb is about the tree, and changing its scoring rule is a gate decision,
   // not a refactor.
@@ -259,7 +262,7 @@ function repairCheckpoint({ seed, checkpointId, checkpoint, plan, initial }) {
       const trialRemoved = [...removed, removal.id];
       const trialDelta = new Set([...trialAdded, ...trialRemoved]).size;
       if (trialDelta > bound) continue;
-      const trial = evaluateTree({
+      const trial = await evaluateTree({
         seed,
         checkpointId,
         checkpoint,
@@ -294,7 +297,7 @@ function repairCheckpoint({ seed, checkpointId, checkpoint, plan, initial }) {
   return { ...current, repair };
 }
 
-function planEndgame(seed) {
+async function planEndgame(seed) {
   const planStep = planStepFor(seed);
   const { spec } = buildCheckpointSpec(seed, planStep.id, {
     checkpoint: planStep,
@@ -304,8 +307,8 @@ function planEndgame(seed) {
   return runOracle(spec);
 }
 
-function verifySeed(seed, attributeExceptions = []) {
-  const plan = planEndgame(seed);
+async function verifySeed(seed, attributeExceptions = []) {
+  const plan = await planEndgame(seed);
   if (!plan.endgame?.length) {
     throw new Error(`${seed.id}: the planner produced no endgame tree`);
   }
@@ -318,14 +321,14 @@ function verifySeed(seed, attributeExceptions = []) {
   for (const checkpoint of measuredCheckpointsFor(seed)) {
     const id = checkpoint.id;
     const xmlPath = resolve(scratchDir, `${seed.id}-${id}.xml`);
-    const initial = evaluateCheckpoint({
+    const initial = await evaluateCheckpoint({
       seed,
       checkpointId: id,
       checkpoint,
       plan,
       xmlOut: xmlPath,
     });
-    const repaired = repairCheckpoint({
+    const repaired = await repairCheckpoint({
       seed,
       checkpointId: id,
       checkpoint,
@@ -335,7 +338,7 @@ function verifySeed(seed, attributeExceptions = []) {
     // Repair trials do not write XML; re-run the final tree once so the
     // published code for this step is the tree the report measured.
     if (repaired.repair.nodeDelta > 0) {
-      evaluateTree({
+      await evaluateTree({
         seed,
         checkpointId: id,
         checkpoint,
@@ -498,7 +501,7 @@ for (const file of files) {
   seed.ascendancyName = ascendancyName(seed);
   const path = resolve(outDir, `${seed.id}.json`);
   const build = JSON.parse(readFileSync(path, 'utf8'));
-  const { report, tree, status, pob, xmls } = verifySeed(
+  const { report, tree, status, pob, xmls } = await verifySeed(
     seed,
     gemAttributeExceptions.builds?.[seed.id] ?? [],
   );

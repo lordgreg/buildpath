@@ -14,6 +14,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parse } from 'yaml';
 import { checkpoints, pobDir, root, seedsDir } from './pipeline.mjs';
+import { holdPipelineLock } from './lock.mjs';
+
+holdPipelineLock('builds:patch-facts');
 
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex').slice(0, 16);
 const league = parse(readFileSync(resolve(seedsDir, 'config/league.yaml'), 'utf8'));

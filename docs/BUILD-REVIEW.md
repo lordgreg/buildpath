@@ -229,7 +229,7 @@ walking that chain to the artifact that produced it.
 | `src/builds/config/ascendancies-full.yaml` | Ascendancy ladder and node ids |
 | `src/generated/patch-facts.json` | Pinned patch, PoB ref, tree/gem/patch hashes |
 | `src/generated/builds/calibration.json` | Must-pass, must-fail and unique-ablation evidence |
-| `scripts/builds/pob/verify.lua` | The oracle that produces the numbers |
+| `scripts/builds/pob/verify.lua` | The oracle process; `pob/verify-build.lua` is the measurement it runs per request |
 | `src/core/builds/steps.ts`, `docs/STEPS.md` | The step invariants the compiler enforces |
 
 ### 3.1 Reproduce the baseline

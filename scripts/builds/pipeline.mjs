@@ -24,6 +24,7 @@ import {
   weaponTraitsFor,
 } from '../../src/core/builds/tree-targets.ts';
 import { findUtf8Cpath, LUA_PATH } from './pob/lua-env.mjs';
+import { startOracle } from './pob/oracle.mjs';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const seedsDir = resolve(root, 'src/builds');
@@ -289,11 +290,7 @@ export function synthesizeFlasks(flasks, budget) {
   }));
 }
 
-export function runOracle(spec, { xmlOut } = {}) {
-  requireOracle();
-  mkdirSync(scratchDir, { recursive: true });
-  const specPath = resolve(scratchDir, `${spec.name}.spec.json`);
-  writeFileSync(specPath, JSON.stringify(spec, null, 2));
+export function runOracleSpawn(specPath, xmlOut) {
   const result = spawnSync('luajit', [luaScript], {
     cwd: pobDir,
     env: {
@@ -316,6 +313,36 @@ export function runOracle(spec, { xmlOut } = {}) {
     throw new Error('the PoB oracle produced no RESULT line');
   }
   return JSON.parse(line.slice('RESULT '.length));
+}
+
+let oracle;
+/**
+ * One warm PoB process per Node process: headless boot costs ~1.6 s and a
+ * measurement ~0.3 s, so a checkpoint and its repair trials share the boot.
+ * Requests stay serialised, so nothing about a seed's order of evaluation
+ * changes; `ORACLE=spawn` restores the cold per-call process for debugging.
+ */
+function oracleServer() {
+  if (!oracle) {
+    oracle = startOracle({
+      command: 'luajit',
+      args: [luaScript],
+      cwd: pobDir,
+      env: { ...process.env, LUA_PATH, LUA_CPATH },
+      label: 'PoB oracle',
+    });
+    process.on('exit', () => oracle.close());
+  }
+  return oracle;
+}
+
+export async function runOracle(spec, { xmlOut } = {}) {
+  requireOracle();
+  mkdirSync(scratchDir, { recursive: true });
+  const specPath = resolve(scratchDir, `${spec.name}.spec.json`);
+  writeFileSync(specPath, JSON.stringify(spec, null, 2));
+  if (process.env.ORACLE === 'spawn') return runOracleSpawn(specPath, xmlOut);
+  return oracleServer().run(`${specPath}\t${xmlOut ?? '-'}`);
 }
 
 export function gateThresholds(checkpoint, profile = 'standard') {

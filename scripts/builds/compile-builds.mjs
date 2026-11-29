@@ -21,6 +21,9 @@ import {
   leagueWindowOpen,
 } from '../../src/core/builds/staleness.ts';
 import { bandFor, resolveSteps } from '../../src/core/builds/steps.ts';
+import { holdPipelineLock } from './lock.mjs';
+
+holdPipelineLock('builds:build');
 
 const root = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const seedsDir = resolve(root, 'src/builds');
