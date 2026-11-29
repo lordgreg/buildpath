@@ -460,6 +460,9 @@ describe('published build data', () => {
         for (const slot of ['Body Armour', 'Helmet', 'Gloves', 'Boots']) {
           const item = gate.gear.find((entry) => entry.slot === slot);
           expect(item, `${build.class}/${checkpoint}/${slot}`).toBeDefined();
+          // Unique armour carries its own mods; eldritch implicits only exist on
+          // the synthesised rare slots.
+          if ((item as { rarity?: string }).rarity === 'UNIQUE') continue;
           const implicits = (item as { implicits?: { currency: string; mod: string }[] })
             .implicits;
           expect(implicits?.length, `${build.class}/${checkpoint}/${slot}`).toBe(2);

@@ -4,8 +4,8 @@
   "pobRef": "v2.69.0",
   "gatesHash": "083f87c7258f",
   "allPass": false,
-  "failedCount": 9,
-  "stepCount": 154,
+  "failedCount": 11,
+  "stepCount": 168,
   "results": [
     {
       "id": "absolution-guardian/leveling-1-12",
@@ -1525,6 +1525,284 @@
       "failures": [
         "chaos resistance 60% < 75%",
         "damage 110,290 < 125,000"
+      ]
+    },
+    {
+      "id": "meta-animate-weapon-ranged-arms-necromancer/leveling-1-12",
+      "seed": "meta-animate-weapon-ranged-arms-necromancer",
+      "step": "leveling-1-12",
+      "metrics": {
+        "dps": 286,
+        "life": 344,
+        "ehp": 637,
+        "maxHit": 809,
+        "chaosResist": -60
+      },
+      "thresholds": {
+        "resists": false,
+        "life": 250,
+        "dps": 25
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "id": "meta-animate-weapon-ranged-arms-necromancer/leveling-12-28",
+      "seed": "meta-animate-weapon-ranged-arms-necromancer",
+      "step": "leveling-12-28",
+      "metrics": {
+        "dps": 1263,
+        "life": 1124,
+        "ehp": 1727,
+        "maxHit": 1746,
+        "chaosResist": -60
+      },
+      "thresholds": {
+        "resists": false,
+        "life": 700,
+        "dps": 350
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "id": "meta-animate-weapon-ranged-arms-necromancer/leveling-28-38",
+      "seed": "meta-animate-weapon-ranged-arms-necromancer",
+      "step": "leveling-28-38",
+      "metrics": {
+        "dps": 628,
+        "life": 1278,
+        "ehp": 1916,
+        "maxHit": 1900,
+        "chaosResist": -60
+      },
+      "thresholds": {
+        "resists": false,
+        "life": 700,
+        "dps": 350
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "id": "meta-animate-weapon-ranged-arms-necromancer/leveling-38-68",
+      "seed": "meta-animate-weapon-ranged-arms-necromancer",
+      "step": "leveling-38-68",
+      "metrics": {
+        "dps": 10156,
+        "life": 3289,
+        "ehp": 10081,
+        "maxHit": 4491,
+        "chaosResist": -20
+      },
+      "thresholds": {
+        "life": 2000,
+        "maxHit": 2000,
+        "dps": 8000
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "id": "meta-animate-weapon-ranged-arms-necromancer/maps-white",
+      "seed": "meta-animate-weapon-ranged-arms-necromancer",
+      "step": "maps-white",
+      "metrics": {
+        "dps": 136481,
+        "life": 4493,
+        "ehp": 18302,
+        "maxHit": 6185,
+        "chaosResist": -12
+      },
+      "thresholds": {
+        "life": 3000,
+        "ehp": 8000,
+        "maxHit": 4000,
+        "dps": 20000
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "id": "meta-animate-weapon-ranged-arms-necromancer/maps-red",
+      "seed": "meta-animate-weapon-ranged-arms-necromancer",
+      "step": "maps-red",
+      "metrics": {
+        "dps": 497763,
+        "life": 5766,
+        "ehp": 30580,
+        "maxHit": 7973,
+        "chaosResist": 75
+      },
+      "thresholds": {
+        "life": 4500,
+        "ehp": 12000,
+        "maxHit": 6000,
+        "dps": 80000
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "id": "meta-animate-weapon-ranged-arms-necromancer/endgame-pinnacle",
+      "seed": "meta-animate-weapon-ranged-arms-necromancer",
+      "step": "endgame-pinnacle",
+      "metrics": {
+        "dps": 565061,
+        "life": 6537,
+        "ehp": 37087,
+        "maxHit": 8899,
+        "chaosResist": 68
+      },
+      "thresholds": {
+        "chaosResist": 75,
+        "life": 5000,
+        "ehp": 14000,
+        "maxHit": 7000,
+        "dps": 125000
+      },
+      "pass": false,
+      "failures": [
+        "chaos resistance 68% < 75%"
+      ]
+    },
+    {
+      "id": "meta-cyclone-of-tumult-slayer/leveling-1-12",
+      "seed": "meta-cyclone-of-tumult-slayer",
+      "step": "leveling-1-12",
+      "metrics": {
+        "dps": 85,
+        "life": 382,
+        "ehp": 262,
+        "maxHit": 423,
+        "chaosResist": -60
+      },
+      "thresholds": {
+        "resists": false,
+        "life": 250,
+        "dps": 25
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "id": "meta-cyclone-of-tumult-slayer/leveling-12-28",
+      "seed": "meta-cyclone-of-tumult-slayer",
+      "step": "leveling-12-28",
+      "metrics": {
+        "dps": 519,
+        "life": 976,
+        "ehp": 723,
+        "maxHit": 1186,
+        "chaosResist": -60
+      },
+      "thresholds": {
+        "resists": false,
+        "life": 700,
+        "dps": 350
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "id": "meta-cyclone-of-tumult-slayer/leveling-28-38",
+      "seed": "meta-cyclone-of-tumult-slayer",
+      "step": "leveling-28-38",
+      "metrics": {
+        "dps": 636,
+        "life": 1129,
+        "ehp": 949,
+        "maxHit": 1344,
+        "chaosResist": -60
+      },
+      "thresholds": {
+        "resists": false,
+        "life": 700,
+        "dps": 350
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "id": "meta-cyclone-of-tumult-slayer/leveling-38-68",
+      "seed": "meta-cyclone-of-tumult-slayer",
+      "step": "leveling-38-68",
+      "metrics": {
+        "dps": 98269,
+        "life": 3018,
+        "ehp": 8756,
+        "maxHit": 4531,
+        "chaosResist": 20
+      },
+      "thresholds": {
+        "life": 2000,
+        "maxHit": 2000,
+        "dps": 8000
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "id": "meta-cyclone-of-tumult-slayer/maps-white",
+      "seed": "meta-cyclone-of-tumult-slayer",
+      "step": "maps-white",
+      "metrics": {
+        "dps": 190617,
+        "life": 3509,
+        "ehp": 10205,
+        "maxHit": 5189,
+        "chaosResist": 20
+      },
+      "thresholds": {
+        "life": 3000,
+        "ehp": 8000,
+        "maxHit": 4000,
+        "dps": 20000
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "id": "meta-cyclone-of-tumult-slayer/maps-red",
+      "seed": "meta-cyclone-of-tumult-slayer",
+      "step": "maps-red",
+      "metrics": {
+        "dps": 885260,
+        "life": 4863,
+        "ehp": 17044,
+        "maxHit": 7409,
+        "chaosResist": 60
+      },
+      "thresholds": {
+        "life": 4500,
+        "ehp": 12000,
+        "maxHit": 6000,
+        "dps": 80000
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "id": "meta-cyclone-of-tumult-slayer/endgame-pinnacle",
+      "seed": "meta-cyclone-of-tumult-slayer",
+      "step": "endgame-pinnacle",
+      "metrics": {
+        "dps": 1193028,
+        "life": 5478,
+        "ehp": 18937,
+        "maxHit": 8132,
+        "chaosResist": 60
+      },
+      "thresholds": {
+        "chaosResist": 75,
+        "life": 5000,
+        "ehp": 14000,
+        "maxHit": 7000,
+        "dps": 125000
+      },
+      "pass": false,
+      "failures": [
+        "chaos resistance 60% < 75%"
       ]
     },
     {

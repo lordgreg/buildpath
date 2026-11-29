@@ -995,6 +995,115 @@ profiles:
         - slot: "Amulet"
           mods: ["Chaos resistance", "Life"]
           note: "Bench chaos resistance."
+  # META staff Cyclone of Tumult. Splitting Steel and Static Strike carry the
+  # campaign, Cyclone starts after the first lab, and the staff crit swap waits
+  # for the transfigured gem. The trade goals add The Stampede and block.
+  meta-cyclone-tumult:
+    until-12:
+      goals:
+        - "Level with Ground Slam; life and a 3-link come first."
+        - "Upgrade the staff whenever a higher physical-DPS base drops."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Added physical damage", "Attack speed"]
+          note: "A fast staff is the whole build."
+        - slot: "Body Armour"
+          mods: ["Life", "Elemental resistances"]
+          note: "A 3-link is enough."
+        - slot: "Boots"
+          mods: ["Movement speed", "Life"]
+          note: "Movement speed is defence."
+    until-28:
+      goals:
+        - "Switch to Cyclone after the first lab; Ground Slam carries the first acts."
+        - "Keep Blood and Sand and Flesh and Stone up while the links fill out."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Physical damage %", "Added physical damage", "Attack speed"]
+          note: "The staff is the damage slot."
+        - slot: "Body Armour"
+          mods: ["4-link", "Life"]
+          note: "Four links carry the campaign."
+        - slot: "Rings"
+          mods: ["Life", "Elemental resistances"]
+          note: "Fix resists before damage."
+      crafting:
+        - slot: "Weapon"
+          mods: ["Attack speed"]
+          note: "Bench attack speed on a free suffix."
+    until-68:
+      goals:
+        - "Five-link Cyclone and reach 2,000 life; cap elemental resistances."
+        - "Add Brutality, Blood Rage and Molten Shell/Automation."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Physical damage %", "Added physical damage", "Attack speed"]
+          note: "The staff is still the main damage slot."
+        - slot: "Body Armour"
+          mods: ["5-link", "Life", "Elemental resistances"]
+          note: "Five links."
+        - slot: "Jewels"
+          mods: ["Life", "Attack speed"]
+          note: "Life before damage."
+      crafting:
+        - slot: "Body Armour"
+          mods: ["Life", "Elemental resistances"]
+          note: "Craft the missing resistance."
+    maps-early:
+      goals:
+        - "Reach 3,000 life, cap resistances and start the crit swap."
+        - "The Stampede is the first trade unique and carries the movement speed."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Physical damage %", "Attack speed", "Critical strike multiplier"]
+          note: "Crit multi is the first trade affix."
+        - slot: "Body Armour"
+          mods: ["5-link", "Life", "Elemental resistances"]
+          note: "Start the six-link."
+        - slot: "Boots"
+          mods: ["The Stampede", "Movement speed", "Life"]
+          note: "The Stampede is the core unique."
+      crafting:
+        - slot: "Weapon"
+          mods: ["Attack speed"]
+          note: "Bench attack speed until the crit staff."
+    maps-red:
+      goals:
+        - "Six-link, 20% quality gems, 4,500 life and 6,000 max hit."
+        - "Swap to Cyclone of Tumult and keep Unwavering Stance plus block."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Physical damage %", "Added physical damage", "Attack speed", "Critical strike multiplier"]
+          note: "The staff is the damage."
+        - slot: "Body Armour"
+          mods: ["6-link", "Life", "Elemental resistances"]
+          note: "Six-link."
+        - slot: "Jewels"
+          mods: ["Life", "Attack speed", "Physical damage"]
+          note: "Life first."
+      crafting:
+        - slot: "Weapon"
+          mods: ["Critical strike multiplier"]
+          note: "Bench crit multi."
+    pinnacle:
+      goals:
+        - "Cap chaos resistance at 75% and reach 5,000 life."
+        - "Use 21/20 gems and the bossing link; Mageblood/Headhunter are optional."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Physical damage %", "Added physical damage", "Attack speed", "Critical strike multiplier"]
+          note: "The rare staff beats the bridge unique."
+        - slot: "Amulet"
+          mods: ["Critical strike multiplier", "Life", "Chaos resistance"]
+          note: "The amulet fixes chaos resistance."
+        - slot: "Jewels"
+          mods: ["Life", "Physical damage", "Attack speed"]
+          note: "Keep life."
+      crafting:
+        - slot: "Amulet"
+          mods: ["Chaos resistance", "Life"]
+          note: "Bench chaos resistance."
+
   cyclone:
     until-12:
       goals:
@@ -2298,6 +2407,115 @@ profiles:
   # Poison Ranged Animate Weapons. The weapon on the ground is the damage, so
   # the gear goals are about minion damage and keeping the swarm alive rather
   # than about your own spell damage.
+  # META Ranged Animate Weapons. Absolution carries the campaign, then the
+  # transfigured bow gem takes over at maps. The trade shell adds The Covenant,
+  # Darkness Enthroned and Ashes at pinnacle; Bone Offering is the block layer.
+  meta-animate-weapon-ranged:
+    until-12:
+      goals:
+        - "Level with Summon Raging Spirit and Raise Zombie; life and a 3-link first."
+        - "Keep a mana flask until the Absolution swap."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Minion damage", "Minion gem levels"]
+          note: "Any wand; the minions do the damage."
+        - slot: "Body Armour"
+          mods: ["Life", "Elemental resistances"]
+          note: "A 3-link is enough."
+        - slot: "Boots"
+          mods: ["Movement speed", "Life"]
+          note: "Movement speed is defence."
+    until-28:
+      goals:
+        - "Summon Raging Spirit carries the early acts; start Absolution when it unlocks."
+        - "Keep Raise Zombie, spectres and Flesh Offering alive for the Absolution steps."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Minion damage", "Minion gem levels", "Cast speed"]
+          note: "Absolution scales with minion gems and cast speed."
+        - slot: "Shield"
+          mods: ["Life", "Elemental resistances"]
+          note: "Stay defensive; the minions do the damage."
+        - slot: "Body Armour"
+          mods: ["4-link", "Life"]
+          note: "Four links carry the campaign."
+      crafting:
+        - slot: "Weapon"
+          mods: ["Minion damage"]
+          note: "Bench minion damage on a free suffix."
+    until-68:
+      goals:
+        - "Five-link Absolution and reach 2,000 life; cap elemental resistances first."
+        - "Add Physical to Lightning and Spell Echo; keep the spectre package."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Minion damage", "Minion gem levels", "Cast speed"]
+          note: "The wand is the minion slot."
+        - slot: "Body Armour"
+          mods: ["5-link", "Life", "Elemental resistances"]
+          note: "Five links."
+        - slot: "Jewels"
+          mods: ["Minion damage", "Minion life"]
+          note: "Minion damage first."
+      crafting:
+        - slot: "Body Armour"
+          mods: ["Life", "Elemental resistances"]
+          note: "Craft the missing resistance."
+    maps-early:
+      goals:
+        - "Swap to Animate Weapon of Ranged Arms when the transfigured gem is available."
+        - "Reach 3,000 life, cap resistances and add Bone Offering plus Desecrate."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["+1 to Level of all Minion Skill Gems", "Minion damage", "Cast speed"]
+          note: "Gem levels are the minion damage."
+        - slot: "Body Armour"
+          mods: ["5-link", "Life", "Elemental resistances"]
+          note: "Start the six-link."
+        - slot: "Rings"
+          mods: ["Life", "Elemental resistances", "Chaos resistance"]
+          note: "Resistances before damage."
+      crafting:
+        - slot: "Rings"
+          mods: ["Elemental resistances"]
+          note: "Bench the resistance the gear is missing."
+    maps-red:
+      goals:
+        - "Six-link the bows, 20% quality gems, 4,500 life and 6,000 max hit."
+        - "Wear The Covenant and Darkness Enthroned; keep Bone Offering and spectres up."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["+1 to Level of all Minion Skill Gems", "Minion damage", "Minion attack speed"]
+          note: "Gem levels beat everything for minions."
+        - slot: "Body Armour"
+          mods: ["The Covenant", "6-link", "Minion damage"]
+          note: "The Covenant is the trade damage body."
+        - slot: "Jewels"
+          mods: ["Minion damage", "Minion life", "Chaos resistance"]
+          note: "Minion damage first."
+      crafting:
+        - slot: "Weapon"
+          mods: ["Minion damage"]
+          note: "Bench minion damage."
+    pinnacle:
+      goals:
+        - "Equip Ashes of the Stars, cap chaos resistance at 75% and reach 5,000 life."
+        - "Use 21/20 gems and keep the Animate Guardian out of the first slam."
+      lookFor:
+        - slot: "Amulet"
+          mods: ["Ashes of the Stars", "Life", "Attributes"]
+          note: "Ashes adds minion gem levels and reservation."
+        - slot: "Shield"
+          mods: ["Life", "Elemental resistances", "Chaos resistance"]
+          note: "The shield fixes the last chaos resistance."
+        - slot: "Jewels"
+          mods: ["Minion damage", "Minion life", "Chaos resistance"]
+          note: "Keep minion life."
+      crafting:
+        - slot: "Amulet"
+          mods: ["Chaos resistance", "Life"]
+          note: "Bench chaos resistance."
+
   poison-animate-weapon:
     until-12:
       goals:
