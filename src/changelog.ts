@@ -17,6 +17,18 @@ export const REPO_URL = 'https://github.com/lordgreg/buildpath';
 
 export const RELEASES: Release[] = [
   {
+    version: '0.91.3',
+    date: '2026-11-29',
+    title: 'The Gladiator publishes as verified again',
+    notes: [
+      '**A moved fact invalidates the sign-off.** Re-measuring the Crushing Fist Gladiator after the implicit fix changed the numbers its signed summary declares, so the compiler dropped the sign-off and published the guide as a draft. The summary is re-signed and the build is verified again.',
+      'No number changed in this release: red maps still measure 122,834 damage and pinnacle 194,043. The release notes now say that re-signing is part of the recipe whenever a measured value moves, because a stale sign-off is silent - the verify line still prints "verified" while the published status becomes draft.',
+      '864 tests.',
+    ],
+    commits: [],
+    compare: 'v0.91.2...v0.91.3',
+  },
+  {
     version: '0.91.2',
     date: '2026-11-29',
     title: 'The Gladiator wears its own eldritch implicits',

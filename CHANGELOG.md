@@ -2,6 +2,21 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.91.3 — 2026-11-29
+
+The Gladiator publishes as verified again.
+
+- **A moved fact invalidates the sign-off.** Re-measuring the Crushing Fist
+  Gladiator after the implicit fix changed the numbers its signed summary
+  declares, so the compiler dropped the sign-off and published the guide as a
+  draft. The summary is re-signed and the build is verified again.
+- No number changed in this release: red maps still measure 122,834 damage and
+  pinnacle 194,043. The release notes now say that re-signing is part of the
+  recipe whenever a measured value moves, because a stale sign-off is silent -
+  the verify line still prints "verified" while the published status becomes
+  draft.
+- 864 tests.
+
 ## 0.91.2 — 2026-11-29
 
 The Gladiator wears its own eldritch implicits.
