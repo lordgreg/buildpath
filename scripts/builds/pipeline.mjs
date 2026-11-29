@@ -662,6 +662,14 @@ export function buildCheckpointSpec(seed, checkpointId, options = {}) {
           }]
         : []),
       ...(seed.config ?? []),
+      // Feeding Frenzy's damage is gated on PoB's "Is Feeding Frenzy active?"
+      // condition, so a link that carries the support measured exactly zero
+      // damage - the same as not having it. The buff is active while a linked
+      // minion has hit recently, which is what a sustained single-target gate
+      // measures, so the condition is on whenever the support is linked.
+      ...(groups.some((group) => group.gems.some((gem) => gem.name === 'Feeding Frenzy'))
+        ? [{ name: 'feedingFrenzyFeedingFrenzyActive', value: 'boolean="true"' }]
+        : []),
     ],
     ...(options.planOnly ? { planOnly: true } : {}),
     ...(options.endgameNodes ? { endgameNodes: options.endgameNodes } : {}),

@@ -38,15 +38,15 @@ profiles:
     ssf-start:
       slots:
         belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }
-        amulet: { base: "Onyx Amulet", affixes: [attribute-int, life, resist-lightning, resist-cold, attribute-dex] }
+        amulet: { base: "Onyx Amulet", affixes: [minion-gem-level, life, resist-lightning, resist-cold, attribute-dex] }
     ssf-week1:
       slots:
         belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }
-        amulet: { base: "Onyx Amulet", affixes: [attribute-int, life, resist-lightning, resist-cold, attribute-dex] }
+        amulet: { base: "Onyx Amulet", affixes: [minion-gem-level, life, resist-lightning, resist-cold, attribute-dex] }
     trade:
       slots:
         belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }
-        amulet: { base: "Onyx Amulet", affixes: [attribute-int, life, resist-lightning, resist-chaos, attribute-dex] }
+        amulet: { base: "Onyx Amulet", affixes: [minion-gem-level, life, resist-lightning, resist-chaos, attribute-dex] }
 
   # Summoner META shell: the caster wand/shield set, with chaos resistance on
   # the trade shield so the pinnacle uniques (The Covenant/Ashes) do not leave
@@ -72,18 +72,69 @@ profiles:
       slots:
         offhand: { base: "Chiming Spirit Shield", affixes: [life, resist-fire, resist-cold, resist-chaos] }
         belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }
-        amulet: { base: "Onyx Amulet", affixes: [attribute-int, life, resist-lightning, resist-cold, attribute-dex] }
+        amulet: { base: "Onyx Amulet", affixes: [minion-gem-level, life, resist-lightning, resist-cold, attribute-dex] }
     trade:
       slots:
-        offhand: { base: "Chiming Spirit Shield", affixes: [energy-shield-pct, life, resist-cold, resist-chaos] }
+        offhand: { base: "Chiming Spirit Shield", affixes: [energy-shield-pct, life, resist-cold, resist-fire, resist-chaos] }
         belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }
-        amulet: { base: "Onyx Amulet", affixes: [attribute-int, life, resist-lightning, resist-chaos, attribute-dex] }
-        ring1: { base: "Opal Ring", affixes: [life, resist-fire, resist-lightning, resist-chaos, attribute-dex] }
-        ring2: { base: "Opal Ring", affixes: [life, resist-cold, resist-lightning, resist-chaos, attribute-dex] }
+        amulet: { base: "Onyx Amulet", affixes: [minion-gem-level, life, resist-lightning, resist-chaos, attribute-dex] }
+        ring1: { base: "Opal Ring", affixes: [life, resist-lightning, resist-chaos, attribute-dex] }
+        ring2: { base: "Opal Ring", affixes: [life, resist-chaos, resist-lightning, attribute-dex] }
 
   # Bow: evasion bases, a physical bow with attack speed, and a quiver instead
   # of a shield. Attack speed and projectile damage are what turn the same
   # budget into a ranger's gear.
+  # Mage skeletons: same shell as minion-caster. Empower is a strength gem and
+  # Pierce is a dexterity gem, and the summoner tree carries neither, so the
+  # attributes go on jewellery and armour slots that still have a free suffix.
+  # Every rare stays inside the game's 3 prefix / 3 suffix budget - the resist
+  # and attribute lines are all suffixes, which is why they are spread instead
+  # of stacked on the amulet.
+  minion-mages:
+    starting:
+      slots:
+        offhand: { base: "Twig Spirit Shield", affixes: [life] }
+        belt: { base: "Leather Belt", affixes: [life] }
+    early:
+      slots:
+        offhand: { base: "Yew Spirit Shield", affixes: [life] }
+        belt: { base: "Leather Belt", affixes: [life] }
+        amulet: { base: "Onyx Amulet", affixes: [life, attribute-dex, attribute-str] }
+        ring2: { base: "Two-Stone Ring", affixes: [resist-cold, attribute-dex, attribute-str] }
+    leveling:
+      slots:
+        offhand: { base: "Bone Spirit Shield", affixes: [life, resist-fire] }
+        belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-lightning] }
+    ssf-start:
+      jewels: { count: 2, affixes: [minion-damage-jewel, minion-attack-speed-jewel, life-jewel] }
+      slots:
+        offhand: { base: "Chiming Spirit Shield", affixes: [life, resist-fire, resist-cold] }
+        helmet: { base: "Hubris Circlet", affixes: [life, resist-fire, resist-cold, attribute-str] }
+        gloves: { base: "Sorcerer Gloves", affixes: [life, resist-fire, resist-cold, attribute-dex] }
+        belt: { base: "Chain Belt", affixes: [life, resist-fire, resist-chaos, attribute-str] }
+        ring2: { base: "Two-Stone Ring", affixes: [life, resist-cold, resist-lightning, attribute-dex] }
+    ssf-week1:
+      jewels: { count: 6, affixes: [minion-damage-jewel, minion-attack-speed-jewel, life-jewel] }
+      slots:
+        offhand: { base: "Chiming Spirit Shield", affixes: [life, resist-fire, resist-cold] }
+        # +1 to Level of all Minion Skill Gems is a prefix; two prefixes and
+        # three suffixes still fit on a rare amulet.
+        amulet: { base: "Onyx Amulet", affixes: [minion-gem-level, attribute-int, life, resist-lightning, resist-cold] }
+        helmet: { base: "Hubris Circlet", affixes: [life, resist-fire, resist-cold, attribute-str] }
+        gloves: { base: "Sorcerer Gloves", affixes: [life, resist-fire, resist-cold, attribute-dex] }
+        belt: { base: "Chain Belt", affixes: [life, resist-fire, resist-chaos, attribute-str] }
+        ring1: { base: "Opal Ring", affixes: [life, resist-fire, resist-lightning, attribute-dex] }
+    trade:
+      # The shared trade jewel set drops the life line that the week-one set
+      # carries, which would make the pinnacle life pool smaller than the red-map
+      # one. A rare jewel has room for three affixes, so life stays.
+      jewels: { count: 6, affixes: [minion-damage-jewel, minion-attack-speed-jewel, life-jewel] }
+      slots:
+        offhand: { base: "Chiming Spirit Shield", affixes: [energy-shield-pct, life, resist-cold] }
+        amulet: { base: "Onyx Amulet", affixes: [minion-gem-level, attribute-int, life, resist-lightning, resist-chaos] }
+        helmet: { base: "Hubris Circlet", affixes: [life, resist-fire, resist-cold, attribute-str] }
+        gloves: { base: "Sorcerer Gloves", affixes: [life, resist-fire, resist-cold, attribute-dex] }
+
   bow:
     # Magic budgets allow one prefix and one suffix, so the early slots carry a
     # damage roll and life; resists arrive with the rares below.

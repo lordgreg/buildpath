@@ -9318,7 +9318,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T20:40:36.573Z"
+    "checkedAt": "2026-11-29T23:00:05.285Z"
   },
   "filter": {
     "slots": {
@@ -10234,7 +10234,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "5c62e48b3b30",
+  "seedHash": "078272ab4edd",
   "guide": {
     "summary": {
       "text": "Righteous Fire Chieftain is a low-APM fire aura build that levels with Rolling Magma, then Fire Trap, and switches to Righteous Fire at red maps. It measures 122.1k DPS at red maps and 212.0k DPS at pinnacle. Purity of Fire, Vitality, three Enduring Cry charges and the boots' life-regeneration implicit keep the self-burn net positive; Enduring Cry's regeneration adds margin while the warcry buff is up. Malevolence and Flammability carry the bossing damage, and no unique is required.",

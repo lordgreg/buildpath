@@ -9607,7 +9607,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T20:37:12.100Z"
+    "checkedAt": "2026-11-29T23:00:01.713Z"
   },
   "filter": {
     "slots": {
@@ -10450,7 +10450,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "8076ece6189b",
+  "seedHash": "eb77f558ff0a",
   "guide": {
     "summary": {
       "text": "Ice Shot Deadeye is a cold bow build that measures 105.4k at red maps and 168.2k at pinnacle. Freeze is the defensive layer, the rare bow is the damage slot, and no unique is required.",

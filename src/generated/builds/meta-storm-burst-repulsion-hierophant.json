@@ -12336,7 +12336,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T22:02:17.528Z"
+    "checkedAt": "2026-11-29T23:00:06.968Z"
   },
   "season": {
     "id": "covens",
@@ -13771,7 +13771,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "d40ae06f912a",
+  "seedHash": "49f4b900b8bf",
   "guide": {
     "summary": {
       "text": "Storm Burst of Repulsion Crit Totems measures 119.8k per totem at red maps and 324.7k per totem at pinnacle. Four totems channel the bouncing orbs while you reposition, and resummoning them detonates the remaining duration. The trade shell adds crit, block and Mind over Matter; Ashes of the Stars and Anathema are the pinnacle uniques.",

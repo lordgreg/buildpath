@@ -9173,7 +9173,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T20:36:52.432Z"
+    "checkedAt": "2026-11-29T22:59:58.038Z"
   },
   "filter": {
     "slots": {
@@ -9960,7 +9960,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "7d3488d92b29",
+  "seedHash": "472c90c5a45e",
   "guide": {
     "summary": {
       "text": "Essence Drain Occultist is a chaos damage-over-time build that measures 111.4k at red maps and 159.3k at pinnacle. The damage keeps working while you move, and no unique is required.",

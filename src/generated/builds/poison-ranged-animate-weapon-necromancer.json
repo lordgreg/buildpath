@@ -9425,7 +9425,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T20:37:15.057Z"
+    "checkedAt": "2026-11-29T23:00:05.339Z"
   },
   "filter": {
     "slots": {
@@ -10309,7 +10309,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "18dbdee76fab",
+  "seedHash": "e1da1e3203f4",
   "guide": {
     "summary": {
       "text": "Poison Ranged Animate Weapons measure 75.8k at red maps and 108.1k at pinnacle. The animated bows poison from range while you position, and the build needs no unique.",

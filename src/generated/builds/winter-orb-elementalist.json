@@ -9718,7 +9718,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T20:38:06.205Z"
+    "checkedAt": "2026-11-29T23:00:08.716Z"
   },
   "filter": {
     "slots": {
@@ -10623,7 +10623,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "bb79ea42ca06",
+  "seedHash": "afc59d447d33",
   "guide": {
     "summary": {
       "text": "Winter Orb Elementalist channels a floating orb that keeps firing while you move. It measures 60.2k at red maps and 72.4k at pinnacle, and needs no unique.",

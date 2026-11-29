@@ -9410,7 +9410,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T20:36:52.261Z"
+    "checkedAt": "2026-11-29T22:59:58.078Z"
   },
   "season": {
     "id": "covens",
@@ -10197,7 +10197,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "a47202b0ada1",
+  "seedHash": "be2cd44675f4",
   "guide": {
     "summary": {
       "text": "Cyclone Juggernaut is a two-handed melee build that measures 232.3k at red maps and 451.5k at pinnacle. Armour, endurance charges and the ascendancy carry the defence; the rare axe carries the damage, and no unique is required.",

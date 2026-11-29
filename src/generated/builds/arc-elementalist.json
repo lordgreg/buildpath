@@ -9469,7 +9469,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T20:36:52.358Z"
+    "checkedAt": "2026-11-29T22:59:58.078Z"
   },
   "season": {
     "id": "covens",
@@ -10274,7 +10274,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "e2ccb5d00d3d",
+  "seedHash": "12da8baacf99",
   "guide": {
     "summary": {
       "text": "Arc Elementalist casts one lightning spell and lets the chains do the aiming, then pays for the single target with the tools the ascendancy already owns. Shaper of Storms guarantees the shock, Mastermind of Discord makes the Wave of Conviction exposure stronger, and Elemental Overload keeps its damage bonus up from Arc's own critical strikes. The defence is a large life pool, capped resistances, Saffell's Frame's maximum resistances, Determination armour, Arctic Armour while stationary and the endurance charges from Enduring Cry. The build measures 676.2k at pinnacle with 53.4k effective life and 14.0k physical max hit. Two cheap uniques are required. The quoted map and pinnacle numbers assume the declared shock, exposure, Elemental Overload, Convergence, endurance charges, active flasks and stationary Arctic Armour.",

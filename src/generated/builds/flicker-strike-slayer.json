@@ -9035,7 +9035,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T20:36:52.997Z"
+    "checkedAt": "2026-11-29T23:00:01.624Z"
   },
   "season": {
     "id": "covens",
@@ -9780,7 +9780,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "b74eb883ea15",
+  "seedHash": "3a7a6faa03b0",
   "guide": {
     "summary": {
       "text": "Flicker Strike Slayer is a fast melee build that measures 422.4k at red maps and 731.7k at pinnacle. Blood Rage and Slayer leech keep the frenzy chain alive, and no unique is required.",

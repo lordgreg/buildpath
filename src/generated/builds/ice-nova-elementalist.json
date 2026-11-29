@@ -9511,7 +9511,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T20:37:11.581Z"
+    "checkedAt": "2026-11-29T23:00:01.644Z"
   },
   "filter": {
     "slots": {
@@ -10420,7 +10420,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "1a40e2c96d40",
+  "seedHash": "53798c6f54af",
   "guide": {
     "summary": {
       "text": "Ice Nova Elementalist measures 95.2k at red maps and 119.8k at pinnacle. Critical strikes and the Elementalist cold package carry the build, and no unique is required.",

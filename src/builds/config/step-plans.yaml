@@ -632,6 +632,111 @@ profiles:
         - slot: "Amulet"
           mods: ["Chaos resistance", "Life"]
           note: "Bench chaos resistance if the amulet has a free suffix."
+  skeleton-mages:
+    until-12:
+      goals:
+        - "Level with Raise Zombie and plain Summon Skeletons; the mage gem is a Divine Font reward and does not exist yet."
+        - "Life and a 3-link matter more than minion damage in Act 1."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["Minion gem levels", "Cast speed"]
+          note: "A +1 minion wand is the first real upgrade."
+        - slot: "Body Armour"
+          mods: ["Life", "Elemental resistances"]
+          note: "A 3-link is enough."
+        - slot: "Boots"
+          mods: ["Movement speed", "Life"]
+          note: "Movement speed is defence while leveling."
+    until-28:
+      goals:
+        - "Run Summon Skeletons with Minion Damage and take the first Labyrinth for the Divine Font."
+        - "Keep Desecrate in the sockets: the offering shell needs a corpse to stand on."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["+1 to Level of all Minion Skill Gems", "Minion Damage", "Cast speed"]
+          note: "Gem levels beat added damage for minions."
+        - slot: "Shield"
+          mods: ["Life", "Elemental resistances"]
+          note: "Stay defensive; the minions do the damage."
+        - slot: "Jewels"
+          mods: ["Minion Damage", "Minion Life"]
+          note: "Any minion jewel is useful."
+      crafting:
+        - slot: "Weapon"
+          mods: ["Minion Damage"]
+          note: "Bench minion damage on a free suffix."
+    until-68:
+      goals:
+        - "Swap to Summon Skeletons of Mages at the Divine Font and add Elemental Army: the mages cast, so attack-speed supports are dead links."
+        - "Determination and Bone Offering are the defensive pair; reach 2,000 life and cap elemental resistances."
+      lookFor:
+        - slot: "Body Armour"
+          mods: ["5-link", "Life", "Elemental resistances"]
+          note: "The fifth link is the damage step here; the sixth waits for red maps."
+        - slot: "Weapon"
+          mods: ["+1 to Level of all Minion Skill Gems", "Minion Damage", "Cast speed"]
+          note: "Do not replace a +1 wand with a rare without it."
+        - slot: "Jewels"
+          mods: ["Minion Damage", "Minion Life", "Life"]
+          note: "Minion life keeps the mages alive through their twenty-second duration."
+      crafting:
+        - slot: "Body Armour"
+          mods: ["Life", "Elemental resistances"]
+          note: "Craft the missing resistance; do not chase minion mods on the chest."
+    maps-early:
+      goals:
+        - "A 5-link clears white maps on its own; start saving for the 6-link body."
+        - "Reach 3,000 life, cap resistances and wear the Ornate Torso viscera so hits are taken by the minions first."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["+1 to Level of all Minion Skill Gems", "Minion Damage", "Cast speed"]
+          note: "The wand is the stable damage slot."
+        - slot: "Body Armour"
+          mods: ["5-link", "Life", "Elemental resistances"]
+          note: "5-link now, 6-link next."
+        - slot: "Rings"
+          mods: ["Life", "Elemental resistances", "Minion Damage"]
+          note: "Rings fix resists cheaply."
+      crafting:
+        - slot: "Weapon"
+          mods: ["Minion Damage"]
+          note: "Bench minion damage if the wand has a free suffix."
+    maps-red:
+      goals:
+        - "Six-link the mage link and move to 20% quality gems from this step."
+        - "Reach 4,500 life and 6,000 physical max hit; the offerings cover block, not every hit. Pierce replaces Minion Speed if you want pack coverage instead of damage."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["+1 to Level of all Minion Skill Gems", "Minion Damage", "Cast speed"]
+          note: "This is the last slot to downgrade for defence."
+        - slot: "Body Armour"
+          mods: ["6-link", "Life", "Elemental resistances"]
+          note: "The 6-link is the red-map damage gate."
+        - slot: "Jewels"
+          mods: ["Minion Damage", "Minion Life", "Life"]
+          note: "Minion life keeps the mages alive."
+      crafting:
+        - slot: "Weapon"
+          mods: ["Minion Damage"]
+          note: "Bench minion damage; keep a spare before corrupting."
+    pinnacle:
+      goals:
+        - "Cap chaos resistance at 75% and reach 5,000 life before pinnacle bosses."
+        - "Use 21/20 Summon Skeletons of Mages with Awakened Minion Damage and a +1 minion-gems amulet; Minion Speed and Elemental Focus are the measured boss slots."
+      lookFor:
+        - slot: "Weapon"
+          mods: ["+1 to Level of all Minion Skill Gems", "Minion Damage", "Cast speed"]
+          note: "A +2 minion wand is the endgame goal."
+        - slot: "Amulet"
+          mods: ["+1 to Level of all Minion Skill Gems", "Life", "Chaos resistance"]
+          note: "Use the amulet to fix chaos resistance."
+        - slot: "Jewels"
+          mods: ["Minion Damage", "Minion Life", "Life"]
+          note: "Minion life keeps the mages alive."
+      crafting:
+        - slot: "Amulet"
+          mods: ["Chaos resistance", "Life"]
+          note: "Bench chaos resistance if the amulet has a free suffix."
   arc:
     until-12:
       goals:

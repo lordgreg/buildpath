@@ -9079,7 +9079,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T20:40:36.989Z"
+    "checkedAt": "2026-11-29T23:00:05.523Z"
   },
   "filter": {
     "slots": {
@@ -9930,7 +9930,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "6821b5b7a5bf",
+  "seedHash": "c3c9cefe3686",
   "guide": {
     "summary": {
       "text": "Smite of Divine Judgement measures 18.9k at red maps and 36.5k at pinnacle. The Inquisitor critical package ignores elemental resistances, and the build needs no unique.",

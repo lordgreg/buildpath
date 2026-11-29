@@ -9694,7 +9694,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T20:37:14.865Z"
+    "checkedAt": "2026-11-29T23:00:01.926Z"
   },
   "filter": {
     "slots": {
@@ -10539,7 +10539,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "8938de29de4e",
+  "seedHash": "10030dc91614",
   "guide": {
     "summary": {
       "text": "Lightning Arrow Deadeye is a fast bow build that measures 84.6k at red maps and 132.0k at pinnacle. A rare bow, added lightning and critical strikes carry the damage; no unique is required.",

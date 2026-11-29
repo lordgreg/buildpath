@@ -308,7 +308,7 @@ steps:
               - Melee Physical Damage
               - Multistrike
               - Feeding Frenzy
-              - Minion Life
+              - Added Fire Damage
           - slot: Weapon 1
             gems:
               - Flesh Offering
@@ -342,7 +342,7 @@ steps:
               - Melee Physical Damage
               - Multistrike
               - Feeding Frenzy
-              - Minion Life
+              - Added Fire Damage
           - slot: Weapon 1
             gems:
               - Flesh Offering

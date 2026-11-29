@@ -49,10 +49,10 @@
       "seed": "absolution-guardian",
       "checkpoint": "leveling-38-68",
       "metrics": {
-        "dps": 4847,
+        "dps": 5238,
         "life": 3328,
-        "ehp": 24800,
-        "maxHit": 9240,
+        "ehp": 24719,
+        "maxHit": 9206,
         "chaosResist": 15
       },
       "gear": 10,
@@ -69,10 +69,10 @@
       "seed": "absolution-guardian",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 8399,
+        "dps": 9061,
         "life": 3891,
-        "ehp": 28069,
-        "maxHit": 10717,
+        "ehp": 27987,
+        "maxHit": 10682,
         "chaosResist": 15
       },
       "gear": 10,
@@ -90,10 +90,10 @@
       "seed": "absolution-guardian",
       "checkpoint": "maps-red",
       "metrics": {
-        "dps": 91571,
-        "life": 6408,
-        "ehp": 46283,
-        "maxHit": 16069,
+        "dps": 15055,
+        "life": 5941,
+        "ehp": 43954,
+        "maxHit": 15136,
         "chaosResist": 23
       },
       "gear": 10,
@@ -111,10 +111,10 @@
       "seed": "absolution-guardian",
       "checkpoint": "endgame-pinnacle",
       "metrics": {
-        "dps": 59216,
-        "life": 5582,
-        "ehp": 52515,
-        "maxHit": 14803,
+        "dps": 42741,
+        "life": 6512,
+        "ehp": 57891,
+        "maxHit": 16557,
         "chaosResist": 75
       },
       "gear": 10,
@@ -173,10 +173,10 @@
       "seed": "animate-weapon-necromancer",
       "checkpoint": "leveling-38-68",
       "metrics": {
-        "dps": 7532,
+        "dps": 8024,
         "life": 3054,
-        "ehp": 15067,
-        "maxHit": 6966,
+        "ehp": 14994,
+        "maxHit": 6935,
         "chaosResist": 15
       },
       "gear": 10,
@@ -193,10 +193,10 @@
       "seed": "animate-weapon-necromancer",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 8227,
+        "dps": 8802,
         "life": 3636,
-        "ehp": 18331,
-        "maxHit": 8921,
+        "ehp": 18254,
+        "maxHit": 8887,
         "chaosResist": 15
       },
       "gear": 10,
@@ -214,10 +214,10 @@
       "seed": "animate-weapon-necromancer",
       "checkpoint": "maps-red",
       "metrics": {
-        "dps": 31323,
-        "life": 6051,
-        "ehp": 28866,
-        "maxHit": 13403,
+        "dps": 18207,
+        "life": 5575,
+        "ehp": 26849,
+        "maxHit": 12521,
         "chaosResist": 15
       },
       "gear": 10,
@@ -235,10 +235,10 @@
       "seed": "animate-weapon-necromancer",
       "checkpoint": "endgame-pinnacle",
       "metrics": {
-        "dps": 48354,
-        "life": 5454,
-        "ehp": 33968,
-        "maxHit": 12726,
+        "dps": 23305,
+        "life": 6345,
+        "ehp": 38297,
+        "maxHit": 14246,
         "chaosResist": 75
       },
       "gear": 10,
@@ -710,10 +710,10 @@
       "seed": "crushing-fist-gladiator",
       "checkpoint": "maps-red",
       "metrics": {
-        "dps": 108291,
+        "dps": 122834,
         "life": 5261,
-        "ehp": 51055,
-        "maxHit": 12278,
+        "ehp": 53850,
+        "maxHit": 13129,
         "chaosResist": 55
       },
       "gear": 10,
@@ -731,10 +731,10 @@
       "seed": "crushing-fist-gladiator",
       "checkpoint": "endgame-pinnacle",
       "metrics": {
-        "dps": 169788,
+        "dps": 194043,
         "life": 6418,
-        "ehp": 70902,
-        "maxHit": 14573,
+        "ehp": 75106,
+        "maxHit": 15713,
         "chaosResist": 75
       },
       "gear": 10,
@@ -1557,7 +1557,7 @@
       "seed": "meta-animate-weapon-ranged-arms-necromancer",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 136481,
+        "dps": 115518,
         "life": 4493,
         "ehp": 21213,
         "maxHit": 6572,
@@ -1578,10 +1578,10 @@
       "seed": "meta-animate-weapon-ranged-arms-necromancer",
       "checkpoint": "maps-red",
       "metrics": {
-        "dps": 497763,
-        "life": 5766,
-        "ehp": 34103,
-        "maxHit": 8475,
+        "dps": 186503,
+        "life": 6547,
+        "ehp": 37881,
+        "maxHit": 9257,
         "chaosResist": 75
       },
       "gear": 8,
@@ -1599,10 +1599,10 @@
       "seed": "meta-animate-weapon-ranged-arms-necromancer",
       "checkpoint": "endgame-pinnacle",
       "metrics": {
-        "dps": 565061,
-        "life": 6537,
-        "ehp": 42701,
-        "maxHit": 9512,
+        "dps": 207878,
+        "life": 7323,
+        "ehp": 46848,
+        "maxHit": 10334,
         "chaosResist": 75
       },
       "gear": 7,
@@ -2237,6 +2237,130 @@
       "failures": []
     },
     {
+      "id": "skeletons-of-mages-necromancer/leveling-1-12",
+      "seed": "skeletons-of-mages-necromancer",
+      "checkpoint": "leveling-1-12",
+      "metrics": {
+        "dps": 88,
+        "life": 344,
+        "ehp": 662,
+        "maxHit": 840,
+        "chaosResist": -60
+      },
+      "gear": 10,
+      "thresholds": {
+        "resists": false,
+        "life": 250,
+        "dps": 25
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "id": "skeletons-of-mages-necromancer/leveling-12-28",
+      "seed": "skeletons-of-mages-necromancer",
+      "checkpoint": "leveling-12-28",
+      "metrics": {
+        "dps": 498,
+        "life": 1116,
+        "ehp": 1557,
+        "maxHit": 1738,
+        "chaosResist": -25
+      },
+      "gear": 10,
+      "thresholds": {
+        "resists": false,
+        "life": 700,
+        "dps": 350
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "id": "skeletons-of-mages-necromancer/leveling-38-68",
+      "seed": "skeletons-of-mages-necromancer",
+      "checkpoint": "leveling-38-68",
+      "metrics": {
+        "dps": 24777,
+        "life": 3273,
+        "ehp": 16207,
+        "maxHit": 5223,
+        "chaosResist": 15
+      },
+      "gear": 10,
+      "thresholds": {
+        "life": 2000,
+        "maxHit": 2000,
+        "dps": 8000
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "id": "skeletons-of-mages-necromancer/maps-white",
+      "seed": "skeletons-of-mages-necromancer",
+      "checkpoint": "maps-white",
+      "metrics": {
+        "dps": 36723,
+        "life": 3811,
+        "ehp": 21738,
+        "maxHit": 5843,
+        "chaosResist": 15
+      },
+      "gear": 10,
+      "thresholds": {
+        "life": 3000,
+        "ehp": 8000,
+        "maxHit": 4000,
+        "dps": 20000
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "id": "skeletons-of-mages-necromancer/maps-red",
+      "seed": "skeletons-of-mages-necromancer",
+      "checkpoint": "maps-red",
+      "metrics": {
+        "dps": 84005,
+        "life": 5646,
+        "ehp": 36511,
+        "maxHit": 8082,
+        "chaosResist": 15
+      },
+      "gear": 10,
+      "thresholds": {
+        "life": 4500,
+        "ehp": 12000,
+        "maxHit": 6000,
+        "dps": 80000
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "id": "skeletons-of-mages-necromancer/endgame-pinnacle",
+      "seed": "skeletons-of-mages-necromancer",
+      "checkpoint": "endgame-pinnacle",
+      "metrics": {
+        "dps": 131937,
+        "life": 6405,
+        "ehp": 57522,
+        "maxHit": 9350,
+        "chaosResist": 75
+      },
+      "gear": 10,
+      "thresholds": {
+        "chaosResist": 75,
+        "life": 5000,
+        "ehp": 14000,
+        "maxHit": 7000,
+        "dps": 125000
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
       "id": "smite-divine-judgement-inquisitor/leveling-1-12",
       "seed": "smite-divine-judgement-inquisitor",
       "checkpoint": "leveling-1-12",
@@ -2405,10 +2529,10 @@
       "seed": "spectre-necromancer",
       "checkpoint": "leveling-38-68",
       "metrics": {
-        "dps": 4148,
+        "dps": 5022,
         "life": 3289,
-        "ehp": 14700,
-        "maxHit": 6943,
+        "ehp": 14634,
+        "maxHit": 6912,
         "chaosResist": 15
       },
       "gear": 10,
@@ -2425,10 +2549,10 @@
       "seed": "spectre-necromancer",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 5021,
+        "dps": 5859,
         "life": 4150,
-        "ehp": 18141,
-        "maxHit": 8590,
+        "ehp": 18074,
+        "maxHit": 8559,
         "chaosResist": 15
       },
       "gear": 10,
@@ -2446,10 +2570,10 @@
       "seed": "spectre-necromancer",
       "checkpoint": "maps-red",
       "metrics": {
-        "dps": 19504,
-        "life": 7125,
-        "ehp": 30211,
-        "maxHit": 13774,
+        "dps": 9236,
+        "life": 6429,
+        "ehp": 27643,
+        "maxHit": 12601,
         "chaosResist": 23
       },
       "gear": 10,
@@ -2467,10 +2591,10 @@
       "seed": "spectre-necromancer",
       "checkpoint": "endgame-pinnacle",
       "metrics": {
-        "dps": 30129,
-        "life": 6763,
-        "ehp": 34668,
-        "maxHit": 13463,
+        "dps": 12969,
+        "life": 7665,
+        "ehp": 38295,
+        "maxHit": 14871,
         "chaosResist": 75
       },
       "gear": 10,
@@ -2529,10 +2653,10 @@
       "seed": "summon-golem-elementalist",
       "checkpoint": "leveling-38-68",
       "metrics": {
-        "dps": 4050,
+        "dps": 4306,
         "life": 2985,
-        "ehp": 14020,
-        "maxHit": 6544,
+        "ehp": 13955,
+        "maxHit": 6514,
         "chaosResist": 15
       },
       "gear": 10,
@@ -2549,10 +2673,10 @@
       "seed": "summon-golem-elementalist",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 4793,
+        "dps": 5441,
         "life": 3730,
-        "ehp": 21364,
-        "maxHit": 7923,
+        "ehp": 21298,
+        "maxHit": 7892,
         "chaosResist": 15
       },
       "gear": 10,
@@ -2570,10 +2694,10 @@
       "seed": "summon-golem-elementalist",
       "checkpoint": "maps-red",
       "metrics": {
-        "dps": 22654,
-        "life": 6988,
-        "ehp": 36498,
-        "maxHit": 13563,
+        "dps": 9454,
+        "life": 6315,
+        "ehp": 34018,
+        "maxHit": 12446,
         "chaosResist": 23
       },
       "gear": 10,
@@ -2591,10 +2715,10 @@
       "seed": "summon-golem-elementalist",
       "checkpoint": "endgame-pinnacle",
       "metrics": {
-        "dps": 40244,
-        "life": 6640,
-        "ehp": 42998,
-        "maxHit": 13302,
+        "dps": 14145,
+        "life": 7540,
+        "ehp": 46581,
+        "maxHit": 14678,
         "chaosResist": 75
       },
       "gear": 10,
@@ -2653,10 +2777,10 @@
       "seed": "summon-raging-spirit-necromancer",
       "checkpoint": "leveling-38-68",
       "metrics": {
-        "dps": 47478,
+        "dps": 53815,
         "life": 3132,
-        "ehp": 13864,
-        "maxHit": 6471,
+        "ehp": 13799,
+        "maxHit": 6441,
         "chaosResist": 15
       },
       "gear": 10,
@@ -2673,10 +2797,10 @@
       "seed": "summon-raging-spirit-necromancer",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 56181,
+        "dps": 64118,
         "life": 3893,
-        "ehp": 17669,
-        "maxHit": 8802,
+        "ehp": 17601,
+        "maxHit": 8768,
         "chaosResist": 15
       },
       "gear": 10,
@@ -2694,10 +2818,10 @@
       "seed": "summon-raging-spirit-necromancer",
       "checkpoint": "maps-red",
       "metrics": {
-        "dps": 142182,
-        "life": 7096,
-        "ehp": 31161,
-        "maxHit": 14935,
+        "dps": 128123,
+        "life": 6396,
+        "ehp": 28488,
+        "maxHit": 13651,
         "chaosResist": 23
       },
       "gear": 10,
@@ -2715,10 +2839,10 @@
       "seed": "summon-raging-spirit-necromancer",
       "checkpoint": "endgame-pinnacle",
       "metrics": {
-        "dps": 207643,
-        "life": 6321,
-        "ehp": 34175,
-        "maxHit": 13865,
+        "dps": 164125,
+        "life": 7206,
+        "ehp": 37885,
+        "maxHit": 15369,
         "chaosResist": 75
       },
       "gear": 10,
@@ -2777,10 +2901,10 @@
       "seed": "summon-skeletons-necromancer",
       "checkpoint": "leveling-38-68",
       "metrics": {
-        "dps": 40768,
+        "dps": 41184,
         "life": 3132,
-        "ehp": 14599,
-        "maxHit": 6758,
+        "ehp": 14531,
+        "maxHit": 6728,
         "chaosResist": 15
       },
       "gear": 10,
@@ -2797,10 +2921,10 @@
       "seed": "summon-skeletons-necromancer",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 55160,
+        "dps": 55832,
         "life": 3985,
-        "ehp": 20191,
-        "maxHit": 9041,
+        "ehp": 20113,
+        "maxHit": 9007,
         "chaosResist": 15
       },
       "gear": 10,
@@ -2818,10 +2942,10 @@
       "seed": "summon-skeletons-necromancer",
       "checkpoint": "maps-red",
       "metrics": {
-        "dps": 218505,
-        "life": 6793,
-        "ehp": 31614,
-        "maxHit": 14415,
+        "dps": 127210,
+        "life": 6189,
+        "ehp": 29147,
+        "maxHit": 13315,
         "chaosResist": 15
       },
       "gear": 10,
@@ -2839,10 +2963,10 @@
       "seed": "summon-skeletons-necromancer",
       "checkpoint": "endgame-pinnacle",
       "metrics": {
-        "dps": 419191,
-        "life": 6212,
-        "ehp": 37081,
-        "maxHit": 13848,
+        "dps": 226699,
+        "life": 7111,
+        "ehp": 41256,
+        "maxHit": 15361,
         "chaosResist": 75
       },
       "gear": 10,

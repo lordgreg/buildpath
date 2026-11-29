@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "links": {
     "absolution-guardian": {
-      "id": "weyWK20QwKUw",
-      "url": "https://pobb.in/weyWK20QwKUw",
-      "codeHash": "51c96fcf115a2f33"
+      "id": "qzvoop2eUn96",
+      "url": "https://pobb.in/qzvoop2eUn96",
+      "codeHash": "b6518ea36c159f3f"
     },
     "animate-weapon-necromancer": {
-      "id": "7c_sqAWAPrDm",
-      "url": "https://pobb.in/7c_sqAWAPrDm",
-      "codeHash": "48ba6d21fcc68404"
+      "id": "D_LLkZVvY76U",
+      "url": "https://pobb.in/D_LLkZVvY76U",
+      "codeHash": "4d1118c03bc3fc59"
     },
     "arc-elementalist": {
       "id": "b2Cf4pCGtS0K",
@@ -62,9 +62,9 @@
       "codeHash": "7abb5e21ec339ae9"
     },
     "meta-animate-weapon-ranged-arms-necromancer": {
-      "id": "VSX3G703obms",
-      "url": "https://pobb.in/VSX3G703obms",
-      "codeHash": "ecb3e8e17703565b"
+      "id": "7Wn1TWLGV9vK",
+      "url": "https://pobb.in/7Wn1TWLGV9vK",
+      "codeHash": "c9cf1c2c2e101c19"
     },
     "meta-cyclone-of-tumult-slayer": {
       "id": "xOOzx1bDYrlI",
@@ -91,30 +91,35 @@
       "url": "https://pobb.in/ULUFd0ZxHvBu",
       "codeHash": "1a06aac9006ab4be"
     },
+    "skeletons-of-mages-necromancer": {
+      "id": "eauvNPUFA_9S",
+      "url": "https://pobb.in/eauvNPUFA_9S",
+      "codeHash": "7ce412982611d13e"
+    },
     "smite-divine-judgement-inquisitor": {
       "id": "GqUDY6ozrLDK",
       "url": "https://pobb.in/GqUDY6ozrLDK",
       "codeHash": "80cdf11a9004a879"
     },
     "spectre-necromancer": {
-      "id": "eBnPg5YUfZpu",
-      "url": "https://pobb.in/eBnPg5YUfZpu",
-      "codeHash": "5c9ccf542dc4ba98"
+      "id": "XFuhiC3v-oYH",
+      "url": "https://pobb.in/XFuhiC3v-oYH",
+      "codeHash": "ce025504668f9964"
     },
     "summon-golem-elementalist": {
-      "id": "8KVvQgPUDOBe",
-      "url": "https://pobb.in/8KVvQgPUDOBe",
-      "codeHash": "c3e07cfef10aed5f"
+      "id": "QheJU1PCFEzh",
+      "url": "https://pobb.in/QheJU1PCFEzh",
+      "codeHash": "174627258cf110ab"
     },
     "summon-raging-spirit-necromancer": {
-      "id": "61PQMdmHk7gf",
-      "url": "https://pobb.in/61PQMdmHk7gf",
-      "codeHash": "5266aca13bec6934"
+      "id": "gdJbnPmcGqOa",
+      "url": "https://pobb.in/gdJbnPmcGqOa",
+      "codeHash": "a3d9c8b15d76b894"
     },
     "summon-skeletons-necromancer": {
-      "id": "IGzoRzeEq3rG",
-      "url": "https://pobb.in/IGzoRzeEq3rG",
-      "codeHash": "26e97547d691b0fa"
+      "id": "OqXYMzpURkK6",
+      "url": "https://pobb.in/OqXYMzpURkK6",
+      "codeHash": "4fd66fa8b096eaf4"
     },
     "winter-orb-elementalist": {
       "id": "1iWf8PuY9oCd",

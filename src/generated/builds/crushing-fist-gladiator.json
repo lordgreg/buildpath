@@ -9438,7 +9438,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T22:43:02.668Z"
+    "checkedAt": "2026-11-29T22:59:58.160Z"
   },
   "season": {
     "id": "covens",
@@ -10307,7 +10307,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "584b0902c298",
+  "seedHash": "27e7c517699b",
   "guide": {
     "summary": {
       "text": "Crushing Fist Gladiator is a block tank whose damage arrives when it is hit. The measured damage is 122.8k at red maps and 194.0k at pinnacle, with 6418 life and 15713 physical max hit. A rare axe, a rare tower shield and the Gladiator block nodes carry it; no unique is required.",

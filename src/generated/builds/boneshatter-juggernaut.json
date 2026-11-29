@@ -9508,7 +9508,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T20:36:52.863Z"
+    "checkedAt": "2026-11-29T22:59:58.205Z"
   },
   "season": {
     "id": "covens",
@@ -10531,7 +10531,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "2028279ec594",
+  "seedHash": "09131b009b83",
   "guide": {
     "summary": {
       "text": "Boneshatter Juggernaut is a two-handed melee build that measures 392.8k at red maps and 570.5k at pinnacle. The rare axe, armour rolls and Herald of Purity carry the damage, the ascendancy makes the trauma survivable, and no unique is required.",

@@ -69,9 +69,13 @@ ssf-start:
   ilvl: 72
   links: 5
   quality: 10
-  jewels: { count: 2, affixes: [minion-damage, minion-attack-speed] }
+  # Jewel-scoped affixes only: a jewel cannot carry a weapon-scale minion roll.
+  # Three sockets is what a level 68-80 tree actually has.
+  jewels: { count: 3, affixes: [minion-damage-jewel, minion-attack-speed-jewel] }
   slots:
-    weapon: { base: "Convoking Wand", affixes: [minion-gem-level, attribute-int] }
+    # A rare Convoking Wand with +1 minions and minion damage is the normal
+    # first upgrade; the weapon carries two prefixes and one suffix.
+    weapon: { base: "Convoking Wand", affixes: [minion-gem-level, minion-damage, attribute-int] }
     offhand: { base: "Chiming Spirit Shield", affixes: [life, resist-fire, resist-cold] }
     helmet: { base: "Hubris Circlet", affixes: [life, resist-fire, resist-cold] }
     body: { base: "Vaal Regalia", affixes: [life, energy-shield-pct, resist-lightning] }
@@ -86,7 +90,7 @@ ssf-week1:
   ilvl: 82
   links: 6
   quality: 20
-  jewels: { count: 6, affixes: [minion-damage, minion-attack-speed, life] }
+  jewels: { count: 6, affixes: [minion-damage-jewel, minion-attack-speed-jewel, life-jewel] }
   slots:
     weapon: { base: "Convoking Wand", affixes: [minion-gem-level, minion-damage, minion-life] }
     offhand: { base: "Chiming Spirit Shield", affixes: [life, resist-fire, resist-cold] }
@@ -103,7 +107,7 @@ trade:
   ilvl: 86
   links: 6
   quality: 20
-  jewels: { count: 6, affixes: [minion-damage, minion-attack-speed, minion-life] }
+  jewels: { count: 6, affixes: [minion-damage-jewel, minion-attack-speed-jewel, life-jewel] }
   slots:
     weapon: { base: "Convoking Wand", affixes: [minion-gem-level, minion-damage, minion-life] }
     offhand: { base: "Chiming Spirit Shield", affixes: [energy-shield-pct, life, resist-cold] }

@@ -3464,28 +3464,28 @@
         "dps": 3500
       },
       "metrics": {
-        "dps": 4148,
+        "dps": 5022,
         "minionCount": 4,
         "dpsSource": "minion",
         "life": 3289,
-        "energyShield": 1202,
-        "ehp": 14700,
-        "maxHit": 6943,
+        "energyShield": 1182,
+        "ehp": 14634,
+        "maxHit": 6912,
         "resists": [
           75,
           75,
           75
         ],
         "chaosResist": 15,
-        "manaUnreserved": 810,
-        "manaCost": 67,
+        "manaUnreserved": 794,
+        "manaCost": 70,
         "nodes": 77,
-        "sockets": 2,
+        "sockets": 3,
         "ascendancy": 7,
         "attributes": {
           "str": 84,
           "dex": 99,
-          "int": 402
+          "int": 377
         },
         "unmetAttributes": [
           {
@@ -4373,6 +4373,11 @@
             "base": "Ghastly Eye Jewel",
             "label": "Jewel 2",
             "node": 41263
+          },
+          {
+            "base": "Ghastly Eye Jewel",
+            "label": "Jewel 3",
+            "node": 61419
           }
         ]
       },
@@ -4382,6 +4387,7 @@
           "base": "Convoking Wand",
           "mods": [
             "+1 to Level of all Minion Skill Gems",
+            "Minions deal 55% increased Damage",
             "+25 to Intelligence"
           ],
           "budget": "ssf-start",
@@ -4464,7 +4470,7 @@
           "slot": "Amulet",
           "base": "Onyx Amulet",
           "mods": [
-            "+25 to Intelligence",
+            "+1 to Level of all Minion Skill Gems",
             "+80 to maximum Life",
             "+40% to Lightning Resistance",
             "+40% to Cold Resistance",
@@ -4502,8 +4508,8 @@
           "slot": "Jewel 1",
           "base": "Ghastly Eye Jewel",
           "mods": [
-            "Minions deal 55% increased Damage",
-            "Minions have 14% increased Attack Speed"
+            "Minions deal 14% increased Damage",
+            "Minions have 4% increased Attack Speed"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -4513,8 +4519,19 @@
           "slot": "Jewel 2",
           "base": "Ghastly Eye Jewel",
           "mods": [
-            "Minions deal 55% increased Damage",
-            "Minions have 14% increased Attack Speed"
+            "Minions deal 14% increased Damage",
+            "Minions have 4% increased Attack Speed"
+          ],
+          "budget": "ssf-start",
+          "ilvl": 72,
+          "rarity": "RARE"
+        },
+        {
+          "slot": "Jewel 3",
+          "base": "Ghastly Eye Jewel",
+          "mods": [
+            "Minions deal 14% increased Damage",
+            "Minions have 4% increased Attack Speed"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -4640,28 +4657,28 @@
         "dps": 4500
       },
       "metrics": {
-        "dps": 5021,
+        "dps": 5859,
         "minionCount": 4,
         "dpsSource": "minion",
         "life": 4150,
-        "energyShield": 1322,
-        "ehp": 18141,
-        "maxHit": 8590,
+        "energyShield": 1302,
+        "ehp": 18074,
+        "maxHit": 8559,
         "resists": [
           75,
           75,
           75
         ],
         "chaosResist": 15,
-        "manaUnreserved": 896,
+        "manaUnreserved": 881,
         "manaCost": 70,
         "nodes": 89,
-        "sockets": 2,
+        "sockets": 3,
         "ascendancy": 9,
         "attributes": {
           "str": 94,
           "dex": 99,
-          "int": 402
+          "int": 377
         },
         "unmetAttributes": [
           {
@@ -5686,6 +5703,11 @@
             "base": "Ghastly Eye Jewel",
             "label": "Jewel 2",
             "node": 36634
+          },
+          {
+            "base": "Ghastly Eye Jewel",
+            "label": "Jewel 3",
+            "node": 41263
           }
         ]
       },
@@ -5695,6 +5717,7 @@
           "base": "Convoking Wand",
           "mods": [
             "+1 to Level of all Minion Skill Gems",
+            "Minions deal 55% increased Damage",
             "+25 to Intelligence"
           ],
           "budget": "ssf-start",
@@ -5777,7 +5800,7 @@
           "slot": "Amulet",
           "base": "Onyx Amulet",
           "mods": [
-            "+25 to Intelligence",
+            "+1 to Level of all Minion Skill Gems",
             "+80 to maximum Life",
             "+40% to Lightning Resistance",
             "+40% to Cold Resistance",
@@ -5815,8 +5838,8 @@
           "slot": "Jewel 1",
           "base": "Ghastly Eye Jewel",
           "mods": [
-            "Minions deal 55% increased Damage",
-            "Minions have 14% increased Attack Speed"
+            "Minions deal 14% increased Damage",
+            "Minions have 4% increased Attack Speed"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -5826,8 +5849,19 @@
           "slot": "Jewel 2",
           "base": "Ghastly Eye Jewel",
           "mods": [
-            "Minions deal 55% increased Damage",
-            "Minions have 14% increased Attack Speed"
+            "Minions deal 14% increased Damage",
+            "Minions have 4% increased Attack Speed"
+          ],
+          "budget": "ssf-start",
+          "ilvl": 72,
+          "rarity": "RARE"
+        },
+        {
+          "slot": "Jewel 3",
+          "base": "Ghastly Eye Jewel",
+          "mods": [
+            "Minions deal 14% increased Damage",
+            "Minions have 4% increased Attack Speed"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -5953,20 +5987,20 @@
         "dps": 6000
       },
       "metrics": {
-        "dps": 19504,
+        "dps": 9236,
         "minionCount": 4,
         "dpsSource": "minion",
-        "life": 7125,
-        "energyShield": 1649,
-        "ehp": 30211,
-        "maxHit": 13774,
+        "life": 6429,
+        "energyShield": 1598,
+        "ehp": 27643,
+        "maxHit": 12601,
         "resists": [
           75,
           75,
           75
         ],
         "chaosResist": 23,
-        "manaUnreserved": 959,
+        "manaUnreserved": 944,
         "manaCost": 91,
         "nodes": 104,
         "sockets": 6,
@@ -5974,7 +6008,7 @@
         "attributes": {
           "str": 144,
           "dex": 119,
-          "int": 387
+          "int": 362
         },
         "unmetAttributes": [
           {
@@ -7323,7 +7357,7 @@
           "slot": "Amulet",
           "base": "Onyx Amulet",
           "mods": [
-            "+25 to Intelligence",
+            "+1 to Level of all Minion Skill Gems",
             "+80 to maximum Life",
             "+40% to Lightning Resistance",
             "+40% to Cold Resistance",
@@ -7361,9 +7395,9 @@
           "slot": "Jewel 1",
           "base": "Ghastly Eye Jewel",
           "mods": [
-            "Minions deal 55% increased Damage",
-            "Minions have 14% increased Attack Speed",
-            "+80 to maximum Life"
+            "Minions deal 14% increased Damage",
+            "Minions have 4% increased Attack Speed",
+            "6% increased maximum Life"
           ],
           "budget": "ssf-week1",
           "ilvl": 82,
@@ -7373,9 +7407,9 @@
           "slot": "Jewel 2",
           "base": "Ghastly Eye Jewel",
           "mods": [
-            "Minions deal 55% increased Damage",
-            "Minions have 14% increased Attack Speed",
-            "+80 to maximum Life"
+            "Minions deal 14% increased Damage",
+            "Minions have 4% increased Attack Speed",
+            "6% increased maximum Life"
           ],
           "budget": "ssf-week1",
           "ilvl": 82,
@@ -7385,9 +7419,9 @@
           "slot": "Jewel 3",
           "base": "Ghastly Eye Jewel",
           "mods": [
-            "Minions deal 55% increased Damage",
-            "Minions have 14% increased Attack Speed",
-            "+80 to maximum Life"
+            "Minions deal 14% increased Damage",
+            "Minions have 4% increased Attack Speed",
+            "6% increased maximum Life"
           ],
           "budget": "ssf-week1",
           "ilvl": 82,
@@ -7397,9 +7431,9 @@
           "slot": "Jewel 4",
           "base": "Ghastly Eye Jewel",
           "mods": [
-            "Minions deal 55% increased Damage",
-            "Minions have 14% increased Attack Speed",
-            "+80 to maximum Life"
+            "Minions deal 14% increased Damage",
+            "Minions have 4% increased Attack Speed",
+            "6% increased maximum Life"
           ],
           "budget": "ssf-week1",
           "ilvl": 82,
@@ -7409,9 +7443,9 @@
           "slot": "Jewel 5",
           "base": "Ghastly Eye Jewel",
           "mods": [
-            "Minions deal 55% increased Damage",
-            "Minions have 14% increased Attack Speed",
-            "+80 to maximum Life"
+            "Minions deal 14% increased Damage",
+            "Minions have 4% increased Attack Speed",
+            "6% increased maximum Life"
           ],
           "budget": "ssf-week1",
           "ilvl": 82,
@@ -7421,9 +7455,9 @@
           "slot": "Jewel 6",
           "base": "Ghastly Eye Jewel",
           "mods": [
-            "Minions deal 55% increased Damage",
-            "Minions have 14% increased Attack Speed",
-            "+80 to maximum Life"
+            "Minions deal 14% increased Damage",
+            "Minions have 4% increased Attack Speed",
+            "6% increased maximum Life"
           ],
           "budget": "ssf-week1",
           "ilvl": 82,
@@ -7567,28 +7601,28 @@
         "dps": 8000
       },
       "metrics": {
-        "dps": 30129,
+        "dps": 12969,
         "minionCount": 4,
         "dpsSource": "minion",
-        "life": 6763,
-        "energyShield": 1813,
-        "ehp": 34668,
-        "maxHit": 13463,
+        "life": 7665,
+        "energyShield": 1808,
+        "ehp": 38295,
+        "maxHit": 14871,
         "resists": [
           75,
           75,
           75
         ],
         "chaosResist": 75,
-        "manaUnreserved": 1012,
-        "manaCost": 91,
+        "manaUnreserved": 988,
+        "manaCost": 94,
         "nodes": 109,
         "sockets": 6,
         "ascendancy": 9,
         "attributes": {
           "str": 174,
           "dex": 134,
-          "int": 402
+          "int": 362
         },
         "unmetAttributes": []
       },
@@ -8987,7 +9021,7 @@
           "slot": "Amulet",
           "base": "Onyx Amulet",
           "mods": [
-            "+40 to Intelligence",
+            "+1 to Level of all Minion Skill Gems",
             "+100 to maximum Life",
             "+45% to Lightning Resistance",
             "+30% to Chaos Resistance",
@@ -9027,9 +9061,9 @@
           "slot": "Jewel 1",
           "base": "Ghastly Eye Jewel",
           "mods": [
-            "Minions deal 70% increased Damage",
-            "Minions have 18% increased Attack Speed",
-            "Minions have 40% increased maximum Life"
+            "Minions deal 16% increased Damage",
+            "Minions have 5% increased Attack Speed",
+            "7% increased maximum Life"
           ],
           "budget": "trade",
           "ilvl": 86,
@@ -9039,9 +9073,9 @@
           "slot": "Jewel 2",
           "base": "Ghastly Eye Jewel",
           "mods": [
-            "Minions deal 70% increased Damage",
-            "Minions have 18% increased Attack Speed",
-            "Minions have 40% increased maximum Life"
+            "Minions deal 16% increased Damage",
+            "Minions have 5% increased Attack Speed",
+            "7% increased maximum Life"
           ],
           "budget": "trade",
           "ilvl": 86,
@@ -9051,9 +9085,9 @@
           "slot": "Jewel 3",
           "base": "Ghastly Eye Jewel",
           "mods": [
-            "Minions deal 70% increased Damage",
-            "Minions have 18% increased Attack Speed",
-            "Minions have 40% increased maximum Life"
+            "Minions deal 16% increased Damage",
+            "Minions have 5% increased Attack Speed",
+            "7% increased maximum Life"
           ],
           "budget": "trade",
           "ilvl": 86,
@@ -9063,9 +9097,9 @@
           "slot": "Jewel 4",
           "base": "Ghastly Eye Jewel",
           "mods": [
-            "Minions deal 70% increased Damage",
-            "Minions have 18% increased Attack Speed",
-            "Minions have 40% increased maximum Life"
+            "Minions deal 16% increased Damage",
+            "Minions have 5% increased Attack Speed",
+            "7% increased maximum Life"
           ],
           "budget": "trade",
           "ilvl": 86,
@@ -9075,9 +9109,9 @@
           "slot": "Jewel 5",
           "base": "Ghastly Eye Jewel",
           "mods": [
-            "Minions deal 70% increased Damage",
-            "Minions have 18% increased Attack Speed",
-            "Minions have 40% increased maximum Life"
+            "Minions deal 16% increased Damage",
+            "Minions have 5% increased Attack Speed",
+            "7% increased maximum Life"
           ],
           "budget": "trade",
           "ilvl": 86,
@@ -9087,9 +9121,9 @@
           "slot": "Jewel 6",
           "base": "Ghastly Eye Jewel",
           "mods": [
-            "Minions deal 70% increased Damage",
-            "Minions have 18% increased Attack Speed",
-            "Minions have 40% increased maximum Life"
+            "Minions deal 16% increased Damage",
+            "Minions have 5% increased Attack Speed",
+            "7% increased maximum Life"
           ],
           "budget": "trade",
           "ilvl": 86,
@@ -9225,7 +9259,7 @@
   "pob": {
     "ref": "v2.69.0",
     "checkpoint": "maps-red",
-    "code": "eJztXdtym8jWvh6eoktVUzW7gmy6GxrIb2eX7NiOJ7aTsXKYmZtdWGpJRBwUaFlxruYd5g3nSf5qQBKSWi2wkVBcc-OSoKHX4VtrfauxmqP_fvM9cE-j2A2D4wY80BqABp2w6wb948bHD-dNq_HfV8rRe4cN3vVOxq7Hz7xSjpKPwKP31Dtu2FoDMCfqU_Zpeif8P60BOp4TxzeOT48bn13WGTSAE3do0D2dH7-hnSj0naBDowbwHTdoh50hZRdROB4dN2AD3DlB12XHjZswoA0wcgI2oGFw7XwJo4uwe9zwxoETuXHulBtkp_rRmA2GY68B7l06uQ679Lhx2ro6bTdeKT_9dNQe0Q6LKHC7x41rypyuw5zD6zCIGY3iww_UH3lO1Pace_o6cu9pJDjUOOR3-uno4-1V8uGnAWOj-OXh4WQyORg5bBD26DfXowed0D8cOXHs3tNmPHQ9r8kiSg9brVbrpH_dupu8H5-0Omfx5C44-aZf_z4xLs_a2q03-Bic-9Yfnwaj-MLqd_AJar7p93st90r79W0YXD18IW8_Wl_904fONTv7Pvj-h30zHhqn36M_3o2H1tXHize3H7vnwUd63v50_mv88eH7x7NfP9x8uml_emt8asPfLz65xkD3__z4ZzQKfDTQnOFNhNDk6u7y28Nr7Jz2Lm9sLbx607ceXiP9PXbPTq9vwodvXyLy_mLU-j48_9ye_HkdeBfNT1ejqB84XwdX5LI1an0ev48-XbLvRB-aw9P7d1-bH0zydnJxdxHF_evvNv7tjf3uPbT-98d916PIv-q5rDnRUfRl8O43lzTNe_fd_yLr5vdv7v0QN-mX5mm_1UoMfpha_OgwweEr5ehDRClwOsy9p9yvxw3SeKUkLgbc0jlc4ikwL7vHDbwASX5Ea4Ag7NL4uKFj21QtW7dUBIlpqcgkhq1iaJmGihGCmoqJoSMVmwaxVUPXdVM1TIQI_0t0lWimDRuAucyjx42rewCbEKXQO-SCPVU-qGGoJkKa2LJU08ZWKi6EOtJUiDXNVqGhWVCFNsGGiiDW4FQZpBGkIhNpWKQYNg1jQT1sEhOq2Ca6peoWJkjVLdO0hGpj20qVVwnESFMJNm17wRC4iawtWoJsModpYkOFpoVmptEMnSwaCNrGipkg3GQsQrAuMhlEBKu6iQy4aD6MTBF2DEvXkMiUUIf2qkGR3cSVGxRypaFJTBVaiKtmkNTIuqEh1dChoRKT6KoJIZoaHurL1rexRVSo6bamQs0wDRVqtqYvOgVDG6oQW5ahQl0zTBXqhM9taESfuoyY_Nq84yyLGEL3YazNnGgluM-50tD4Z4Js_tfUNYFzkQ3tZRfrpj11NDYtrGLdsjQVG5atq5ho0FwEALGhsQgD0-b3zIMB6iZSdWhbtgAYuo0MncMD4hlIoDGDioGSv0QnS7BBeiHwqATbJslDCNtNkkLop6O0BsdpScu-JdBIcMM1bACXUZ9_NfSsCK4MTNTMDTSm1fIwd_-q8KpxkBUDrWHquARyk7tuBb-YX_skFEOb1IdlC9raFNFagtxVXBMbalN0mym6M4xDuzzSDVt7BN4hMbBKoIX1PPZVYmgcx_MIsLQi8E-MPke1qa2D_1KcmLAO-ENiSmIAYW33gWDomiEJB5NUGRQGwutDwzQtaxogGsaWOEx0rXywEFu3HxsyOtGIqhNds8qEj2YRpBoQQbQxlHTLkAUUtKoNK7tQWHEszoPFIuuiain8LLNg-FlWwTJl2esGJnrPB9prIz8xSm7gvkY-NuwfJfw1w4BLSUCH-N9UsNNUYFi6bi8lBMg_PyotkPJpAWpF8wLUiiYGqBXNDFArmhogLJobIJQnh0O-rsGTBF8ziqcLHPxLm7LpIkf2NVnIEi04pCMADZw7j3aPGywa0waIvZAdN07C7gNoRX44ztbfWvMp-N1S2S6oD_qpxLOVsktG_fjwgv9JRl9Qvz32_TBoD6lHWRjEDZAsdZW-KnD8bBEnPQVy57IVR9gAX8eO57KHJBtmn_lMr2nPGXussayuQLfDksqNRmHErt3ADYPXju_06SYF0ysuqL940Vy_9DiYnsiUQ7Up1-p2affcjWhJ_Vaum6uYnAL83PbUPEr1kCP9M3VGYQDg02F-7jk-fe3Eg4IAz42f2yU5CNKjtYO6FXWcgLbHURmf56_J-Ts5DLLjmWbGbl39hno-ZU939KnnRC57KOjm2ei5MWaHKvdwITuchCGLn26GW8eN6Z-hf-duRIfoirk5ksNgenyL2Dic1sTl8ohEy9A7q4-J_tljpzKWnF2ybMrZidozyA7KIqlZufaI0m5J3bJrVlTLjmea4Zo1u3J7ZZ2WXrKiV3q4crV2XuBpPHjX69HIDfqFi_zCNflCT-MBmJ-pPO0VVus1jWkncljR3JMbP1cndzDTRP-3uNfl0dMwuA87DnPDoKge8ytu6GRBnfy96qHoFfGVbfHzGhy8I35u75KDYdGT6-fDwapLh3vIwaoDyl4xFfPZUsvqNHuGHMyqze0XNKBRGBfgHzOv5y-Za5Y_-mPzsS2x0x0HwIUX3tMKOEzm91MnZp8HNMvPH5wh3Uj0ZoDh175bvDLH9pyYgcmATjM8yEbUt5Bw6fthxBzv1PG8ghBYvGSu3PQ4SE_U047uOZmtL_dtm8zCbayyrmWzuuif6J4Pm4V1M76t0tnatdsSn61dr-0R2hpVO6eU__rlPKLB9-K8bemqXFJOT4DpmeoVfIaUvUb3b5Oz79rpe07ad22OZ8Laa1ig3Dprh9UR1edA22vMf1vn7TtdhTZW_vX_-ZB2pD1n0l67dlsi7bXrtT3SXqNquyHtFSr4DEl7je7fJmnftdP3nLTv2hz_kva9Je27hsKek_Ya89-2SftWPL2WtJOVHxY-U9KOnjdrr0W9XdD2WhTbEW_fsW41EPcda3jmUZ8GzPHOw85446_lZiouXzbXcXYGZKe2oORzb092jIGd9Se7cPuP1KDswh7PsEPZVXjstkXZBRh-pB5lx0lwp01KZb5e26WYK_scPKMuBdbNdrfbpdSu3ra6lNoV22KXUqNuO-pSatRwd11KhUo-xy6lRgxstUvZtdv3vUvZtT3-7VL2uEvZNRj2vUupMQluvUvZiq_zXUr6Oc62S__k0gn4Hob-78mTG_7pj9mnq-lvZpJd1qfDXylHiZrZRmT883wfMv4t24PslXKb_Db-JbhuXVyeKu0Hvjd_7Ma0CyZJ1VVeR26PTcKwCz47QVdJLk4mfQkgUn5LVX8JNOXSH3lux2Ux__ICAham40DYA47ngSklTDDNzZ-oz--XlwlJZRokJUF5M76L3BiculHHo6ywTMjgQvnON9cf-wntFoqApSLchd0H5ZPjeOCW9h3PdSTTZzvFvQQnzZPmyeOk0aXS9JOaoLTDqEMjGoG0RhT3EvqZC5Hs-nXLb8n4Gx6EchgbrBKynBhJdnqKX6DxM3CDTkQdfvfr8D6homk_IRSPyMWjHlOuqMMGXDj-pWLMmNLpHX_McXoaRo4HWumXki66cvsDFvCWY4OfLKkknKlC5TIKA3DrBv2qzWBvnBw9YvLMBKeh192kPdSkEoS93oBnsQ8Ttw_aIzdyGWgPXOoVT2wFLQHlydVzexT0PCceKte062Z3AufJkYKiCKeV50_fCZxs2rafJGV-4OmzylPmmLn8VtnEv43dzjB2vXsaVTCzPD1urmG6UX0Ng_JcubmIyYQi2gr-XmCtcBqHGxKltLotyrVY3Vbqm0BQtJDVzwIa9R-m8ScUVp5WCxS_kpYUCiHPqBsrX0kRkFay8kF50pWXvgrsg-QpN6t974KHb6LSVxbqMEm_r-k3RvmMYonkuTetgR8mYbPNwoCu1qJHhl_hEo3kSTotk4-UL5NluVYWs5s8jU-L5x90IqmdVSBKntRztfPCdQK2rnRKJBHOKs_audJ5EVGH0Whd8Sw7rzwjLxbPlk_Z4CFmFUwrz631VE4kz7W1Vk60Ic_uVeXE8qS8m8qJ5Xm49sqJ5Xl465UTy_NtDZUTyzNv7ZUTy3N0bZUTy3P4zionlif1LVVOLM_aW6ucWJ6Rt1U5jXyQ3LZuzxZm_UIn1ANQuRg4MfMewNkDBb_yYwtTmmhxnrQ8xqBLHQ8YC8k-fYgyGzFw7imAen5EizGnM5QkOsPYLDHaK4l1TSZxRk6SnVCHPG2skBMzt4wAH8NOsnWey4BRz3P7dF1G0qFM0Gngnw5cn8u5PvilAluC1KmLmcv0eJHFMh3JZN9MtmqRGctklpOwJXmXWdgKDxOooGvredhUjcLVTJcmkgIcrRYHSHPJRk4nExnJFv1foEzGgRPGIuGLm51INZCyvsosvk4bocCmTOANNFEqsSDJybQQmngdeLKby4mTbslU28g3qw6A4hiyN8kt5aGPlXvFxmXlNuR9YY4gvnbv3YCuY4gyBYTzylvBHEV843heOOHxL-aIpWeWN3nLzyaciH2vYtYyT0Qk1LTsvKaUN-0jNzWlBGofuakhrR97xE0Nad3Yb25qSAvDfnJTQ1oUfixuSqSJZE-5KZHmkh-BmxJpS7aH3JRI-7EfmpsSaXu2v9yUSDu0_eWmRL6IujVuSuSLpjluesZoFDhr_2um9MTyddMtUVNS0app2XktKW0qRk2trRE9EbKFWkg5VTG6ugdaSNlVqgXefy2kfCvVQt97LewCLZux_1oUaOPI3mthSunX5tbOyuVE9JjWrqTKeIHyb1ZPStaKN4RSNbfE7U0pG9vcEK6XGS3a9BeEm8j4z1rDwsV_M-BU4JbGNLpPXskHzno9t-PSoPPAvZz-kGN7RtmwGC_rOJcMstpxLvacSPkF2k2kLRiG9nq0w7ii059BxsqLXyB_n_1_EiU4yue_I51rIzZJpR2sKeUbBTrYIohJ4lSAmCxYX1g_g86Ai8hF5z83imgc86TkefMxW8KGlKlsbIZl2luSXngxPBKKfkv7_OekaXzw31Bu6KZFBinTk5pSdiNvoitLbaUElhKZDU20VOLam2hLym7SJvrdiOeG5T606iJT_Bc0UiqT9s_Vivzk1tmSP-Qo3DrLFBDOK3_MUbx1Lj2x_B_VCrbOpWeV__tZ4da57LxQq6J3JhJ2bWob2bW1ll0vjNPLUVKoVdFQ76lqVXTZe6paFa33fqoGq-jH91S1Kpr0vVTNfmrjTqps3Deboax6VTXuEjWJrPmCmoi9GIWbEfup3ftawVe6d6uJbEn3jh7Rvcu0X6WbJazylPadlG3feZeqF2nfjSYkG9t3kU2kEMrsUpjT2k_u3wtgJuvfVzAz7c15N7uxgd8aPJ7YwUv0h7LfyizGyJoWHsvuMPsxxeoD8bIoeEovL03qZZy2Th2hxE9q5mUi69pqMy9TQ9zNr3eNtrmdh9rj-_nKvPEo9cTaPL7Vf6w2q71-ddpUtQog0U08cWXLAKVnrmYdoPS0VS0EFJ94umktzG9ayxfaG2Ac0zbthEE33Sgx2emp53gxzfYCa3shSza1ym-l6LJ0Q63ZJlu5UdOd96ZjkGDMwna404FYMHC6bd10jC68WbKb2XSIIRpCvZxERDAiTafzMaZgDI_jvPbWujFoPsYWjMnsmBsFNcGwxOML1oaNbE-ubGewddfk74wKXoNz12DRNSmg0j3G8phCC5jCTWQ9FVQiJy-jCgrdLIIVFLl7GVdQ5O8lYEGRvxeRBUXuXoYWEjl7GVtIFFrL4EKi2FpFFxJF1gq6kF4eXcgojy5EyqAL59GF7CZ-KrqQyNMrOUvoahG6kMjjy-jCIo8voQuLHL6ILixy9zK6sMjZy-jCohBbRhcWhdgqurAovlbQhc3y6OK-LosubJdBl55HF7ab5Kno0kWeXrWZXqRw6oUrp16odBaonfrm4qkXqZ56kfKpF6mfuii-VtBlaOXRZRStpjl0GUWrqZ67plQ1XX5j8dPgaIictQpHo0hONArnRKNITiQFciLZnBNJkZxIiuREUiQnElGArMCRCEucHI6kaILMwZEUTZA5OJJSCXL5XXxPg6NZjK-YInctw9EUpzMBHE2Rz5bhaIoiZQmOppAkLsDRFAXJSm8hio-V5mItS8xZyhIFyAocraJZK39nYdaSw9EqyiBzcLSEDHIdHJdfuvI0ONrF4GgXgaNdGI52ETjaBeBob4ajXQSOdhE48rW7zXjka2JFGlntEYjkC0XlW1ntEZjkKzQbQJluBP5KOToNg57bT05fBqPx9J40oP5Dsk7TAMHYv6NRElKH4oFn907shsF8qGll5fHocDrB0U3IaPwqe1UPuKGdKPT5cl4EmuA0vKdBDPAB1g40RRENcmPgAC-cNFvvr4GfPoK8G7teF7CBw4BPnXgc0RhA-8AYAoeBKFl8G8XACboAawcwOTpyg8DpeBRMXDYAvXAcgbbHn529jly-KWucTh0fgJsQjAP365jyqSP6dexGtHugKIlV-Ipo-lA0uU88pB5l_JnKOGCuBxZeSwTGgRd2hrEKGH8vwB1fWeUfFyaO0xs9hOMD8GFAQc-NYgY6A9oZjkI3yCmIdT1dzeR6EQK6yYOY_0vuGCe5JGcMZBwoyrUzipVWziJ8aGq7JbOl91IB1hCE2RMy957O54PYNHUwGjzEbsfx-CIvGLjsALyldJRKkNkP3FE2oTTgGiVX8pMjpzNUQcdJh9LZs7Vo_mxNTQZ7lCVDeq7Hd0wauF2afI9ozA4U5SSMY-6B91Nnzo2T-DlVI7Uo1gmxxKroBAtUuaW9iL_bZEmbXhjRzHDcM_wOQ6704otQwHh0oCjvozBWXoCrcAI4WvnYXhj1-bpzX3nBkTXFUwYx5QVoDxz-vePEXOM-dSLlBXgbhJNgKkVivuSZG3jP38Jw53GHs_FI4Q_3Y6UJrsdcsk5y65nsShOcR07fzTAfjlkWPvxM2wsnoOPx2ZozvLYu-b2c4IG_dyB55UKsKLcO449IXwLmBEM34A8CiQq4GzwKmBP1KeMHknsBQwWdMGbAPlCUNqMjcPcAYkZHCl9i--evvyF6Cdpj30_-jSALneQc_uevv5H1cjGAlGTp5J-__sbWyzQ4wnHU9NxgyENzHPBnlH3-eIkBbB2A-etbVDB7c0niBPHLOVKcLLzaAnRCn4Iw8Nwgi6ye22MDkMw5cVwWc4cCYs2gHbvfknwSzaLsQEl68n_--puIFLI0wUFbeJAsHTw6THOpcnT43mGDd70THstu0H-l_D-DbT2G",
+    "code": "eJztXdtym8gWfR6-oktVUzWngmy6GxrIsXNKvsYT28lYuUzmZQpLLYkIgQItK87T_MP84XzJqQYkgdRqgYUucc2LS4KG3pe19167sZqj_30beOCBhpEb-Mc1eKDVAPVbQdv1u8e1D-8v6lbtf6-Uo3cO673tnIxcj595pRzFH4FHH6h3XLO1GmBO2KXs4-RO-E-tBlqeE0W3zoAe1z65rNWrASdqUb99Ojt-S1thMHD8Fg1rYOC4fjNo9Sm7DIPR8LgGa-De8dsuO67dBj6tgaHjsx4N_BvnSxBeBu3jmjfyndCNMqdcPz3VDUes1x95NfDg0vFN0KbHtdPG9Wmz9kr56aej5pC2WEiB2z6u3VDmtB3mHN4EfsRoGB2-p4Oh54RNz3mgZ6H7QEPBodohv9NPRx_uruMPP_UYG0YvDw_H4_HB0GG9oEO_uR49aAWDw6ETRe4DrUd91_PqLKT0sNFoNE66N4378bvRSaN1Ho3v_ZNv-s3vY-PqvKndeb0P_sXA-vyxN4wurW4Ln6D6626303CvtV_fBP714xfy5oP1dXD62Lph59973z_bt6O-cfo9_Px21LeuP1y-vvvQvvA_0Ivmx4tfow-P3z-c__r-9uNt8-Mb42MT_n750TV6-uCPD3-EQ3-AeprTvw0RGl_fX317PMPOaefq1taC69dd6_EM6e-we356cxs8fvsSkneXw8b3_sWn5viPG9-7rH-8HoZd3_nauyZXjWHj0-hd-PGKfSd63-yfPrz9Wn9vkjfjy_vLMOrefLfxb6_tt--g9efnh7ZH0eC647L6WEfhl97b31xSNx_ct3-G1u3v39yHPq7TL_XTbqMRG_wwsfjRYYzDV8rR-5BS4LSY-0C5X49rpPZKiV0MuKUzuMQTYF61j2s4B0l-RKsBP2jT6LimY9tULVu3VASJaanIJIatYmiZhooRgpqKiaEjFZsGsVVD13VTNUyECP9LdJVopg1rgLnMo8e16wcA6xAl0Dvkgq0rH9QwVGMhTWxZqmljKxEXQh1pKsSaZqvQ0CyoQptgQ0UQa3CiDNIIUpGJNCxSDJuGkVMPm8SEKraJbqm6hQlSdcs0LaHa2LYS5VUCMdJUgk3bzhkC15G1QUuQVeYwTWyo0LTQ1DSaoZO8gaBtLJgJwlXGIgTrIpNBRLCqm8iAefNhZIqwY1i6hkSmhDq0Fw2K7Dqu3KCQKw1NYqrQQlw1gyRG1g0NqYYODZWYRFdNCNHE8FCft76NLaJCTbc1FWqGaahQszU97xQMbahCbFmGCnXNMFWoEz63oRF94jJi8muzjrMsYgjdh7E2daIV4z7jSkPjnwmy-V9T1wTORTa0512sm_bE0di0sIp1y9JUbFi2rmKiQTMPAGJDIw8D0-b3zIIB6iZSdWhbtgAYuo0MncMD4ilIoDGFioHiv0Qnc7BBeiHwqATbJslCCNt1kkDop6OkBkdJSUu_xdCIccM1rAGX0QH_auhpEVwYGKuZGWgsGxjLlRlIJmX1MCNIVcDWOBqLodswdVwC4vFdNwJ0zK9dC-7QJrsDvQVtbQJ9LYb4YgAQG2qTMDCTMEiDAdrlQ8KwtScEBiQGVgm0sJ4NEpUYGgf8LFQsrUicxEafodqEy-A_F1AmKhhQJt5FnEBiSoIFYW37EWPomiGJG5NUGT0GwstjyDQtaxJJGsaWOJ50rXxUEVu3nxpbOtGIqhNds8rEmWYRpBoQQbQy5nTLkEUetKqNP7tQ_HEszoLFspZF1VycWnbBOLW1gnFqL438ucJnL4382CiZgfsa-diwf5Tw1wwDziUBHeJ_U8FWU4Fh6bo9lxAg__yktEDKpwWoFc0LUCuaGCAsmhkgLJoaICyaGyCUJ4dDvlLCkwRfhYomSyb8S5OyybJJ-jVeGhMtYSQjAPWde4-2j2ssHNEaiLyAHddOgvYjaISDYJSu6DVmU_C7JbJd0gHoJhJP196uGB1Eh5f8Tzz6kg6ao8Eg8Jt96lEW-FENxItnpa_ynUG6LJScAplz6RomrIGvI8dz2WOcDdPPfKYz2nFGHqvNqyvQ7bCkcsNhELIb13cD_8wZOF26SsHkiks6yF800y85DiYnUuXQzpRrtNu0feGGtKR-C9fNVIxPAX5uc2oeJXrIkf6JOsPAB3B9mF94zoCeOVGvIMAz42d2iQ-C5OjOQd0IW45Pm6OwjM-z12T8HR8G6fFUM2O7rn5NvQFl6zv61HNClz0WdPN09MwY00OVe7iQHU6CgEXrm-HOcSP6RzC4d1eiQ3TFzBzxYTA5vkFsHE5q4nx5RKKF7a3Vx1j_9EFWGUtOL5k35fTEzjPIFsoi2bFyzSGl7ZK6pdcsqJYeTzXDO9bs2u2UdVpyyYJeyeHK1dp6gadR722nQ0PX7xYu8rlrsoWeRj0wO1N52ius1hmNaCt0WNHckxk_UydzMNVE_7e478qjp4H_ELQc5gZ-UT1mV9zScU6d7L12Q9Er4iub4uc7cPCW-Lm9TQ6GRc_Cnw8Hqy4d7iEHqw4oe8VUzGdLLavT7BlyMGtnbr-kPg2DqAD_mHo9e8lMs-zRH5uPbYidbjkALr3ggVbAYVK_nzoR-9SjaX5-7_TpSqI3BQy_9m3-ygzbcyIGxj06yfAgHbG7hYSrwSAImeOdOp5XEAL5S2bKTY6D5MRu2tE9J7O7y32bJrNwE6usS9msLvq3vOfDZuGuGd9G6ezOtdsQn925XpsjtDtU7YJS_nuai5D634vztrmrMkk5OQEmZ6pX8BlS9h26f5OcfdtO33PSvm1zPBPWvoMFyo2zdlgdUX0OtH2H-W_jvH2rq9DGwm8Eng9pR9pzJu07125DpH3nem2OtO9Qte2Q9goVfIakfYfu3yRp37bT95y0b9sc_5L2vSXt24bCnpP2Hea_TZP2jXh6KWknCz8sfKakHT1v1r4T9bZB23ei2JZ4-5Z12wFx37KG5x4dUJ853kXQGq38tdxUxfnLZjpOz4D01AaUfO7tyZYxsLX-ZBtu_5EalG3Y4xl2KNsKj-22KNsAw4_Uo2w5CW61SanM10u7FHNhn4Nn1KXAXbPdzXYpO1dvU13KzhXbYJeyQ9221KXsUMPtdSkVKvkcu5QdYmCjXcq23b7vXcq27fFvl7LHXcq2wbDvXcoOk-DGu5SN-DrbpSSfo3QD9o8uHYPvQTD4PX5ywz99nn66nvxmJt63fTL8lXIUq5luRMY_z_Yh49_SPcheKXfxb-NfgpvG5dWp0nzku_1HbkTbYBxXXeUsdDtsHARt8Mnx20p8cTzpSwCR8lui-kugKVeDoee2XBbxLy8gYEEyDgQd4HgemFDCGNPc_LH6_H5ZmZBUpl5cEpTXo_vQjcCpG7Y8ygrLhAwu1MD55g5Gg5h2C0XAUhHug_aj8tFxPHBHu47nOpLp053iXoKT-kn95GnS6FJpunFNUJpB2KIhDUFSI4p7Cf3MhYh3_brjt2T8nRFCOYwVVglYRow4O63jF2j8DFy_FVKH3_0meIipaNJPCMUjcvGox5Rr6rAeF45_qRgzpnR6ZzDiOD0NQscDjeRLSRddu90e83nLscJPllQSzlShchUGPrhz_W7VZrBXTo6eMHlqgtPAa6_SHmpSCYJOp8ez2Pux2wXNoRu6DDR7LvWKJ7aCloDy5Oq5HQo6nhP1lRvadtM7gYv4SEFRhNPK8-fA8Z102uYgTsr8wPqzylPmiLn8VunEv43cVj9yvQcaVjCzPD2urmG6UX0Ng_JcubqIyYQi2gL-XmCtcBqHKxKltLrl5cpXt4X6JhAU5bL6uU_D7uMk_oTCytNqgeJX0pJCIeQZdWXlKykC0kpWPihPuvLSV4F9kDzlprXvrf_4TVT6ykIdxun3jH5jlM8olkiee5Ma-H4c1Jss8OliLXpi-BUu0UiepJMy-UT5Ulnma2Uxu8nT-KR4fqZjSe2sAlHypJ6pnZeu47NlpVMiiXBWedbOlM7LkDqMhsuKZ9l55Rk5XzwbA8p6jxGrYFp5bt1N5UTyXLvTyolW5Nm9qpxYnpS3UzmxPA_vvHJieR7eeOXE8ny7g8qJ5Zl355UTy3P0zionlufwrVVOLE_qG6qcWJ61N1Y5sTwjb6pyGtkguWvcnedm_ULH1ANQuew5EfMewfkjBb_yY7kpTZSfJymPEWhTxwNQzyay5CHKdETPeaAgN6DBmNPqS_KcYawWGO2VwGS1wHifBNY1mcApl4o3bu3zLLfApczMqgd8CpnKaWcYAu3Shasrn1HPc7t0WYrVoUyVSSY77bkDrsnybCZVyRLUAl1MxSbHi6z-6Ugm-2r2uBOZsUxmOauck3eeVi4QS4EKuracWE7UKFyedWlmLEA6d-IAaXZcSVJlIiPZU4wXKJWx5wSRSPjiZpemSzmNrcziy7QRCmzKBF7Be9fOlTK1hDZfhqY0pcqpoW7JdF3JqKuOiOKgslfJLWXaT5V7wcZl5TbknW-GAp-5D65Pl3FgmQLCeeXNboYEv3Y8LxjzhCBmwaVnlrex809fnJB9r2LWMs98JOS77LymlJ_sIfs2paRkD9m3KWUke8i-DWk5-aHYtyGtFvvNvg1pxdhP9k2kjduPxb6JNDPuKfsm0uz4I7BvIm_g9o99E2mX9rzYN5E2d_vLvom0pdtf9k0KL0BXy75J4SXoc0ZD31n6n0-lJy6zBl0Z-TblTc7GyLclpSfFyLe1KWpIsmdWPiqxpGylGC3fE1VsKYkpRtj3RZUC3Z3-g6hSoO8zfhBVCnSE5MdQxZSSn9W9opXJmGgzvWJOb6yVU0_Kd4r3j1I1N9QKmFLOs7p_XC4zytv0F4TryPjPUsPC_D-ScKJwRyMaPsQvXQTnnY7bcqnfeuReTn6qszmjSNc25A3qnEEWG9R8i4qUX6BdR1rOMLTToS3GFZ380DVSXvwCYR2i_8RKcJTPfik800ZskkobXlPKRgo0vEUQE8epADGThR3rZ9DqcRG56PwHZSGNIp6aPG82ZkPYkFKYlb2zTHtL0jrnwyMm8He0y38wnMQH_5XsiuZbZJAyLawlX7aR9tyVpbZSAkt5zYqee-2as92e25ISn6TnfjvkyWK-ba266hT_0ZSU4CTtdrUir91pW4X_SVreacsUEM5b-N-kV3TapScu83_SSzvt0rPKFzQKd9pl54VaFa02kXFusop7Gks5t1mKlEKtil57T3SBVTTb-6JLFd32vuhSRbu9L7pU0W_vhy72uv02qbLfNrWV6wzl-m27qn5boiaR9UxQE3EMo3APYa_bdC8VfKHpturIljTd6AlNt0z7RVJYwirrdN2kbNfNm0u9SNdt1CFZ2XWLbCKFUGqXwszTXrvtLoCZtO1ewMykpeZN6Mq-e2PwWLPxlugPZT9iysfIks4by-4w_ZXL4mPvkiiA2jo9uDSrl_HaMn3EIq_Vha9biaSKidvw5d7SVvfhUHt6I16Zf56knlibp_foT9VmsUmvTpuq2neJbuKJK-vfS89cTQNfetqqOvjiE082GIbZDYb5knkNjCLapK3AbyebWsa7cnUcL6Lpvm1NL2DxBmTZbS9dlmx-Nt0QLTNqskviZAwSjMltXTwZiAUDJ1sMTsbowpvFO89NhhiiIdTLSEQEI5L8OhtjCsbwOM5qby0bg2ZjbMGY1I6ZUVATDIs9nrM2rKX7p6W7uC27JntnVPAanLkGi65JAJXsB5fFFMphCteRtS6oRE6eRxUUulkEKyhy9zyuoMjfc8CCIn_nkQVF7p6HFhI5ex5bSBRa8-BCothaRBcSRdYCupBeHl3IKI8uRMqgC2fRhew6XhddSOTphZwldLUIXUjk8Xl0YZHH59CFRQ7PowuL3D2PLixy9jy6sCjE5tGFRSG2iC4siq8FdGGzPLq4r8uiC9tl0KVn0YXtOlkXXbrI04s204sUTr1w5dQLlc4CtVNfXTz1ItVTL1I-9SL1UxfF1wK6DK08uoyi1TSDLqNoNdUz15SqpvNvl14PjobID4twNESemIejIfKEEI5EFATzcCTCfJeHIxFGQJ7LiaA_D0eyNN1lbEVE2J-HIymU7MgTkh15QrIjwmQnh6MpDJVlcJx_b-J6cDRFfliEoynyxDwcTZEnhHA0RUEwD0dTXPFzcDSFEZCDoyWC_jwcraXcLttciLA_D0erELOznsDsrCcwO0vI7ORwtIShsgyO8y_IWQ-OdjE42kXgaBeGo10EjnYBONqr4cjXRFfjkS9DrgYkX71bjUi-KlakldWegEm-VFS-mdWegEq-RrMClsm27a-Uo9PA77jd-PSVPxxN7kl9OniMV2pqwB8N7mk4C9fFgecPTuQG_myoaU2qaG5wJ_v-l9zLYJLN3Gt8sd-jjp8R--hwIuLRbcBo9Cp9NRO4pa0wGPAlwRDUwWnwQP0I4AOsHWiKIhrkRsABXjCuN97dgEGynnw_cr02YD2HgQF1olFII2AfoD5wGAjj9bthBBy_DSA-0OKjQ9f3nZZHwdhlPdAJRiFoevyJ3Fno8j14o2Tm6ADcBmDku19HlM8c0q8jN6TtA0WJzcoXVZMF7vg-UZ96lPEnNSOfuR7IvYUKjHwvaPUjFTD-Goh7vjjLP-YmjpIbPQajA_C-R0HHDSMGWj3a6g8D18_oh3U9WRDlehEC2vHjnf_Gd4zidDQbC5FxoCg3zjBSGhmL8KGJ6fJWS26lAmQSHaeP3dwHOpsOIqJBMOw9Rm7L8fgyMei57AC8oXSYCJCaD9xTNqbU5wrFV_KTQ6fVV0HLSYbS6QO7cPbATo0He5TFQzqux_fH6rltGn8PacQOFOUkiCLugHcTX870jd2cqJEYFFvINoSq6JYpUuWOdkL-Jps5bTpBSFO7ccfwO_S50vnX3oDR8EBR3oVBpLwA18EYcKzysZ0g7PKV667yggNrAqcUYcoL0Ow5_HvLibjGXeqEygvwxg_G_kSK2Hzxgzzwjr9z497j_majocL_YyBS6uBmxCVrxbeeyq7UwUXodN0U8sGIpcHDzzS9YAxaHp-tPoVr44rfy_Ef-Vsm4hdsRIpy5zD-3PUlYI7fd33-dJGogLvBo4A5YZcyfiC-FzBU0AoiBuwDRWkyOgT3jyBidKjwRbp__vobopegORoM4idCaeTE5_A_f_2NrJf5-FHixZd__vobWy-T2AhGYd1z_T6PzJHPH3x2-RMrBrB1AGYv61HB9D01sRPEr2JJcJJ7kQloBQMKAt9z_TSwOm6H9UA859hxWcQdCog1hXbkfovTSTgNsgMl7ur_-etvIlLI0gQHbeFBMnfw6DDJpMrR4TuH9d52Tngou373lfJ_gzP4rQ==",
     "steps": [
       "leveling-1-12",
       "leveling-12-28",
@@ -9241,7 +9275,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T20:40:39.678Z"
+    "checkedAt": "2026-11-29T22:59:49.415Z"
   },
   "filter": {
     "slots": {
@@ -10146,10 +10180,10 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "3f9d81d0e520",
+  "seedHash": "5b0084091b08",
   "guide": {
     "summary": {
-      "text": "Spectre Necromancer is a low-APM minion build that measures 19.5k at red maps and 30.1k at pinnacle with four Slave Driver spectres. No unique is required.",
+      "text": "Spectre Necromancer is a low-APM minion build that measures 9.2k at red maps and 13.0k at pinnacle with four Slave Driver spectres. No unique is required.",
       "status": "auto-breadth",
       "signed": null,
       "facts": [
@@ -10158,7 +10192,7 @@
         "gates.maps-red.metrics.dps",
         "gates.endgame-pinnacle.metrics.dps"
       ],
-      "factsHash": "594f7fdef75b358c"
+      "factsHash": "c2393245ea42b190"
     },
     "leveling": {
       "text": "Level with skeletons until Raise Spectre unlocks, then bring the Slave Drivers with you. The first checkpoint measures 344 life and 66 damage; the second measures 125.",
@@ -10172,7 +10206,7 @@
       "factsHash": "5c597ff478bd6d38"
     },
     "maps": {
-      "text": "At red maps the build measures 19.5k damage, 30211 effective life and 13774 physical max hit. Keep the spectres between you and the pack, cap the elemental resistances, and let the filter hide the rest.",
+      "text": "At red maps the build measures 9.2k damage, 27643 effective life and 12601 physical max hit. Keep the spectres between you and the pack, cap the elemental resistances, and let the filter hide the rest.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -10180,10 +10214,10 @@
         "gates.maps-red.metrics.ehp",
         "gates.maps-red.metrics.maxHit"
       ],
-      "factsHash": "d7ffa092a815c887"
+      "factsHash": "76ee86db6a75e8e1"
     },
     "bossing": {
-      "text": "Pinnacle measures 30.1k damage with 34668 effective life and 13463 physical max hit. Refresh the spectres before the burst and keep Flesh Offering up.",
+      "text": "Pinnacle measures 13.0k damage with 38295 effective life and 14871 physical max hit. Refresh the spectres before the burst and keep Flesh Offering up.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -10191,7 +10225,7 @@
         "gates.endgame-pinnacle.metrics.ehp",
         "gates.endgame-pinnacle.metrics.maxHit"
       ],
-      "factsHash": "427f9a5fcfba39ba"
+      "factsHash": "bb5facd1e348bab2"
     }
   },
   "medal": "A"
