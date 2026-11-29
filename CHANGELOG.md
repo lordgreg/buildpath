@@ -2,6 +2,21 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.91.1 — 2026-11-29
+
+A green release check.
+
+- **The skill's acceptance tests no longer pin the build corpus.** Three tests
+  asserted twenty-three builds, so adding the Crushing Fist Gladiator turned the
+  Validate skill workflow red on the 0.91.0 release commit. The count now comes
+  from the compiled build directory, the calibration defaults are rewritten
+  against the 24-build corpus with unchanged thresholds, and the skill's run
+  directory is ignored rather than tracked.
+- No guide changed: the build data, the gate reports, the pastes and the page
+  output are identical to 0.91.0. This release exists so the latest tag carries
+  a green check.
+- 864 tests.
+
 ## 0.91.0 — 2026-11-29
 
 Retaliation: the Crushing Fist Gladiator.
