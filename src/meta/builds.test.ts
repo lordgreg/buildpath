@@ -384,7 +384,7 @@ describe('published build data', () => {
           {
             pass: boolean;
             level: number;
-            metrics: { dps: number; life: number; resists: number[] };
+            metrics: { dps: number; life: number; resists: number[]; manaUnreserved: number };
             failures: string[];
             tree?: { nodes: { id: number; x: number; y: number }[]; edges: [number, number][]; notables: string[] };
             gear?: { slot: string; base: string; mods: string[]; ilvl: number }[];
@@ -412,6 +412,14 @@ describe('published build data', () => {
         status: string;
       },
   );
+
+  it('does not overreserve mana at published checkpoints', () => {
+    for (const build of compiled.filter((entry) => entry.status === 'verified')) {
+      for (const [step, gate] of Object.entries(build.gates ?? {})) {
+        expect(gate.metrics.manaUnreserved, `${build.id}/${step}`).toBeGreaterThanOrEqual(0);
+      }
+    }
+  });
 
   it('gives every build at least five weighted pros and cons', () => {
     for (const build of compiled) {

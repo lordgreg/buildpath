@@ -42,13 +42,13 @@ ratingEvidence:
     status: ESTIMATED
     confidence: medium
     rationale: >-
-      A 7.3k-life, 2.2k-ES shell with a 16.5k physical max hit and chaos capped
+      A 7.3k-life, 2.2k-ES shell with a 15.9k physical max hit and chaos capped
       without flasks is a good pool, but the channel roots the character in
       place. Six credits the pool and names the exposure the playstyle adds.
     evidence:
       - >-
         src/generated/builds/winter-orb-elementalist.json gates.endgame-pinnacle.metrics
-        (audit baseline f5cf7aa): 7.3k life, 2.2k ES, 16.5k max hit, chaos
+        (audit baseline f5cf7aa): 7.3k life, 2.2k ES, 15.9k max hit, chaos
         capped.
       - >-
         src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): the
@@ -65,8 +65,8 @@ ratingEvidence:
     rationale: >-
       Sustained channelled damage is the build's authored weakness: the orb
       ramps only while held, and the seed names slow damage against cold bosses.
-      Six is a mechanics estimate, not a reading of the baseline mana fields,
-      which belong to the campaign axis and a revision already being fixed.
+      Six is a mechanics estimate of the sustained channel; campaign mana
+      belongs to the campaign axis and does not move this score.
     evidence:
       - >-
         src/generated/builds/winter-orb-elementalist.json gates.endgame-pinnacle.metrics:
@@ -77,18 +77,14 @@ ratingEvidence:
     limitations:
       - >-
         Ramp time and channel uptime against a boss are not measured.
-      - >-
-        The audit baseline manaUnreserved is a campaign-stage finding and is
-        already fixed in the in-progress generated revision; it is not a reason
-        to move this score.
   clear:
     status: ESTIMATED
     confidence: medium
     rationale: >-
       The orb keeps dealing damage while the player moves between channels and
       freeze adds defence, which gives strong pack coverage. Eight credits that
-      coverage independently of the campaign mana finding; the cost is the
-      stationary channel and aiming.
+      coverage independently of the campaign route; the cost is the stationary
+      channel and aiming.
     evidence:
       - >-
         src/builds/winter-orb-elementalist.yaml pros/cons: "Damage while moving"
@@ -101,9 +97,6 @@ ratingEvidence:
       - >-
         Coverage between channels depends on the orb's remaining duration, which
         is not measured.
-      - >-
-        The estimate is independent of the campaign mana finding and is not
-        lowered by it.
   cost:
     status: ESTIMATED
     confidence: low
@@ -126,9 +119,10 @@ ratingEvidence:
     gap: >-
       The campaign route cannot be scored at this revision. The audit's
       leveling estimate rested on baseline mana fields (negative
-      manaUnreserved from 28-38 onward) that the in-progress generated revision
-      materially fixes, so an old estimate would describe a route the guide no
-      longer measures. Re-review after the revision is integrated.
+      manaUnreserved from 28-38 onward) that the integrated mana and attribute
+      correction materially changes. An old estimate would describe a route the
+      guide no longer measures, so it stays unmeasured until a separate campaign
+      review.
 
 gearProfile: spell
 tree:
@@ -159,7 +153,8 @@ steps:
               - Frost Bomb
           - slot: Helmet
             gems:
-              - Clarity
+              - name: Clarity
+                maxLevel: 1
           - slot: Boots
             gems:
               - Frostblink
@@ -193,7 +188,8 @@ steps:
           - slot: Shield
             gems:
               - Hatred
-              - Clarity
+              - name: Clarity
+                maxLevel: 1
           - slot: Helmet
             gems:
               - Herald of Ice
@@ -221,7 +217,7 @@ steps:
         points: 42
         measure: true
         watch: >-
-          The four-link is unchanged at 38. Determination, Clarity and Cast when Damage Taken with
+          The four-link is unchanged at 38. Keep Clarity at its listed cap; Cast when Damage Taken with
           Immortal Call come online; the fifth link waits for 68 and the sixth for red maps.
         gems:
           - slot: Body Armour
@@ -237,11 +233,11 @@ steps:
           - slot: Shield
             gems:
               - Hatred
-              - Determination
           - slot: Helmet
             gems:
               - Herald of Ice
-              - Clarity
+              - name: Clarity
+                maxLevel: 1
           - slot: Gloves
             gems:
               - name: Cast when Damage Taken
@@ -285,11 +281,11 @@ steps:
           - slot: Shield
             gems:
               - Hatred
-              - Determination
           - slot: Helmet
             gems:
               - Herald of Ice
-              - Clarity
+              - name: Clarity
+                maxLevel: 1
           - slot: Gloves
             gems:
               - name: Cast when Damage Taken
@@ -338,11 +334,11 @@ steps:
           - slot: Shield
             gems:
               - Hatred
-              - Determination
           - slot: Helmet
             gems:
               - Herald of Ice
-              - Clarity
+              - name: Clarity
+                maxLevel: 1
           - slot: Gloves
             gems:
               - name: Cast when Damage Taken
@@ -390,11 +386,11 @@ steps:
           - slot: Shield
             gems:
               - Hatred
-              - Determination
           - slot: Helmet
             gems:
               - Herald of Ice
-              - Clarity
+              - name: Clarity
+                maxLevel: 1
           - slot: Gloves
             gems:
               - name: Cast when Damage Taken
@@ -429,11 +425,11 @@ steps:
           - slot: Shield
             gems:
               - Hatred
-              - Determination
           - slot: Helmet
             gems:
               - Herald of Ice
-              - Clarity
+              - name: Clarity
+                maxLevel: 1
           - slot: Gloves
             gems:
               - name: Cast when Damage Taken
@@ -490,6 +486,7 @@ guide:
       {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Keep the orb
       charged, apply exposure, and move out of the slam instead of holding the
       channel.
+      The measured setup reserves Hatred and Herald of Ice. Release the channel and let the orb fire while you move and recover mana; use the mana flask for longer bursts.
     facts: [gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit]
 changelog:
   - season: covens

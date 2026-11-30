@@ -1331,13 +1331,19 @@
             {
               "slot": "Helmet",
               "gems": [
-                "Precision"
+                {
+                  "name": "Precision",
+                  "maxLevel": 1
+                }
               ]
             },
             {
               "slot": "Boots",
               "gems": [
-                "Clarity"
+                {
+                  "name": "Clarity",
+                  "maxLevel": 1
+                }
               ]
             }
           ],
@@ -1390,7 +1396,10 @@
             {
               "slot": "Helmet",
               "gems": [
-                "Precision",
+                {
+                  "name": "Precision",
+                  "maxLevel": 1
+                },
                 "Flame Dash"
               ]
             },
@@ -1469,7 +1478,10 @@
               "slot": "Helmet",
               "gems": [
                 "Grace",
-                "Precision"
+                {
+                  "name": "Precision",
+                  "maxLevel": 1
+                }
               ]
             },
             {
@@ -1552,7 +1564,10 @@
               "slot": "Helmet",
               "gems": [
                 "Grace",
-                "Precision"
+                {
+                  "name": "Precision",
+                  "maxLevel": 1
+                }
               ]
             },
             {
@@ -1639,7 +1654,10 @@
               "slot": "Helmet",
               "gems": [
                 "Grace",
-                "Precision"
+                {
+                  "name": "Precision",
+                  "maxLevel": 1
+                }
               ]
             },
             {
@@ -1721,7 +1739,6 @@
             {
               "slot": "Helmet",
               "gems": [
-                "Grace",
                 "Precision"
               ]
             },
@@ -1809,7 +1826,6 @@
             {
               "slot": "Helmet",
               "gems": [
-                "Grace",
                 "Precision"
               ]
             },
@@ -2220,7 +2236,8 @@
           "gems": [
             {
               "name": "Precision",
-              "level": 1
+              "level": 1,
+              "maxLevel": 1
             }
           ]
         },
@@ -2229,7 +2246,8 @@
           "gems": [
             {
               "name": "Clarity",
-              "level": 1
+              "level": 1,
+              "maxLevel": 1
             }
           ]
         }
@@ -2270,7 +2288,7 @@
         "dps": 350
       },
       "metrics": {
-        "dps": 542,
+        "dps": 540,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 1030,
@@ -2283,7 +2301,7 @@
           -22
         ],
         "chaosResist": -25,
-        "manaUnreserved": -5,
+        "manaUnreserved": 32,
         "manaCost": 11,
         "nodes": 29,
         "sockets": 0,
@@ -2801,7 +2819,8 @@
           "gems": [
             {
               "name": "Precision",
-              "level": 5
+              "level": 1,
+              "maxLevel": 1
             },
             {
               "name": "Flame Dash",
@@ -2874,7 +2893,7 @@
         "dps": 350
       },
       "metrics": {
-        "dps": 775,
+        "dps": 770,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 1387,
@@ -2887,7 +2906,7 @@
           -22
         ],
         "chaosResist": -25,
-        "manaUnreserved": -17,
+        "manaUnreserved": 47,
         "manaCost": 14,
         "nodes": 41,
         "sockets": 0,
@@ -3563,7 +3582,8 @@
             },
             {
               "name": "Precision",
-              "level": 8
+              "level": 1,
+              "maxLevel": 1
             }
           ]
         },
@@ -3638,7 +3658,7 @@
         "dps": 8000
       },
       "metrics": {
-        "dps": 22766,
+        "dps": 21704,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 3256,
@@ -3651,7 +3671,7 @@
           75
         ],
         "chaosResist": 20,
-        "manaUnreserved": -60,
+        "manaUnreserved": 94,
         "manaCost": 20,
         "nodes": 77,
         "sockets": 2,
@@ -4800,7 +4820,8 @@
             },
             {
               "name": "Precision",
-              "level": 19
+              "level": 1,
+              "maxLevel": 1
             }
           ]
         },
@@ -4876,7 +4897,7 @@
         "dps": 20000
       },
       "metrics": {
-        "dps": 35644,
+        "dps": 31056,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 3921,
@@ -4889,7 +4910,7 @@
           75
         ],
         "chaosResist": 55,
-        "manaUnreserved": -52,
+        "manaUnreserved": 112,
         "manaCost": 24,
         "nodes": 89,
         "sockets": 2,
@@ -6178,7 +6199,8 @@
             },
             {
               "name": "Precision",
-              "level": 20
+              "level": 1,
+              "maxLevel": 1
             }
           ]
         },
@@ -6259,7 +6281,7 @@
         "dpsSource": "player",
         "life": 5206,
         "energyShield": 0,
-        "ehp": 28251,
+        "ehp": 24815,
         "maxHit": 8009,
         "resists": [
           75,
@@ -6267,7 +6289,7 @@
           75
         ],
         "chaosResist": 55,
-        "manaUnreserved": -36,
+        "manaUnreserved": 264,
         "manaCost": 20,
         "nodes": 104,
         "sockets": 6,
@@ -7834,11 +7856,6 @@
           "slot": "Helmet",
           "gems": [
             {
-              "name": "Grace",
-              "level": 20,
-              "quality": 20
-            },
-            {
               "name": "Precision",
               "level": 20,
               "quality": 20
@@ -7926,7 +7943,7 @@
         "dpsSource": "player",
         "life": 7005,
         "energyShield": 0,
-        "ehp": 41636,
+        "ehp": 36803,
         "maxHit": 10791,
         "resists": [
           75,
@@ -7934,7 +7951,7 @@
           75
         ],
         "chaosResist": 75,
-        "manaUnreserved": -36,
+        "manaUnreserved": 282,
         "manaCost": 19,
         "nodes": 112,
         "sockets": 6,
@@ -9593,11 +9610,6 @@
           "slot": "Helmet",
           "gems": [
             {
-              "name": "Grace",
-              "level": 21,
-              "quality": 20
-            },
-            {
               "name": "Precision",
               "level": 21,
               "quality": 20
@@ -9672,7 +9684,7 @@
   "pob": {
     "ref": "v2.69.0",
     "checkpoint": "maps-red",
-    "code": "eJztXdtS47gWfZ58hSpVU2dOtQOW5YvcB_pUuAW6gQ4daJp-oUSsJCKOHWwnEJ7mH-YP50tOyXbutrAht2bOCxVs2dp7a2ntveTbzn-fOjboU89nrrNbhFtyEVCn7lrMae4Wry6PSrj430-FnSoJWl8bez1m8z2fCjvhT2DTPrV3i6ZcBAHxmjT4PjwTupWLoG4T3z8nHbpb_EacJvWKgPh16lj74x0HlFh0QIugQ5hTc-ttGlQ8t9fdLcIiuCOOxYLd4rnr0CLoEidoUdc5I_euV3Gt3eKdxxzaZk5zYidz4p1Nrxe02j27CPqMPp65Ft0t7pdP92vFT4Xfftup2mRAvVpAAuAHJNgt7rudO-ZQ66BaK4I-sXt0t4hVTZO3sAoNKJtYLW4nH3rpBsR-xXGnrEFHx2iKrKc1PHSo1xzUWoza1ugAWWjO4XF11FLBiga3IIayopgGSjuu2hr4rE7sM_LEOr3OMQsuSZs6Y69k2Uw79oh59Bv1mR-MmhtaWuN917YyNz5lzVbgMKeZ_fQt4vozrbXU1mfEIfvuRFMlNbC86ZXjUZ96fToeiBJKHbhal040VLcMFRmmErbe2Q4n0afCzqVHKSD1gPVprUvru0W9-Kmww3-CwKN0YlKh4aw6sXaLytR04lvkInBci_q7RVVVJYR1XZGQiRUoqZqMNEmTVc2UNMWUVUnTsaZLmokMWdJlU1UkHSJZl3QEkSnpyDC1IghYYNPd4mkfwBJUwonz287Vt9Pwx2-tIOj6H7e3Hx8ft7okaLkN-sRsulV3O9td4vusT0t-m9l2ibuxXS6Xy3vNk_J-s4LtR3J3T26954d7R--pXw3kKe5t-7lcLu-GnWzHvexs8zgsIhyaKmNJ1xCWIFRNQ4JQ16AENawqEpKxqUpIgdCQkKHJ08FDJtahpEKs65KqmLoah1M1TQNLmowQng6tClUlS4AlHWEVSbpqyKakawqU-V9FnQo8Kil4QZE_LlfwUa38k7Hn7unNmak6rNf4cV1rfq5XOqpyF5CvX7pmra_jM_3py-nXh_Pzklbyegc9UzcfqtrZrX1_e_aj1OsbJ0scKRPJElJ1c2LIsImwZCqyLplI0xJGEJpYw5JiyticHk1k8i2qihE_p4FH44tUnG2UNdWEqxlrxSyhRY31l3IFl_WT8_tvV83Kjct0VlU-n_i-XlMOqvTzeduptOgXzbRuLo9a3tdjq_ulbNcHP_a6vfOOcX3PHhpXXqn35K8PCwrC0hAPUJFhBApVhjBChoYVFMFD17AsGTLWZoFiYsOQoIwVcxoziqxjCSpYhhJEGGtDFOlQNySoY97G4F1CrMocXbJuStA0IBwiTdVVKCkqVrGkaCZCkqLLuiHxUyqSgk1TG6ERatoQk1CTsYQU2YTp-NR1bLwCpQiiIVY1zUSSqiNVlVSdR0o1DBVJKlZ5RDGWjRGeZRUmoRpBOMK2Gu7VZRlO4VwzMTIkXZZlRdJlA2kvIl9WsBj_yCzpi8L_VfOgV757PHCbtaeDG7n68HTVPPLwT9bqyBVdHs6Hjl3rnp9-bQfNAW6fNQ-V6iVi1YG1J8tnT99Kn780rp5vL39-bl5cH178vIK2rEC_fnX-5P74cUq_aMbRMbxr_Lg-fLohzy1Eqpda8jwq31We_VYH7p9-P-k5JfPc053HZ--A1mvs-eG-SoPzEjw8JY-08aDfoYebnnxrNI0-7ZP70mVVu7l166nz7bedqHT2o5DF_4XziE-pEGRFwALa4f9qcRWX0JDjcNxQjyshPp_H51_R5FZVlDjDDQgVCWu6zue6vPgJb2Cozkx7qKqCyS_zLZqq6esgAhnpyogODEXORQrhsbmpQcb6kCCQAlEumlBkdVFkgeUFMcVNOYEprs6u-0-dL5W7izvvW__k5McNU9npw8ntTZsNyPcvbTnMpKeDi0H58sas0pPbz_Lx5cXz0ZHdbrCaA78MDsfMcUM_39cr389_WufB3fHRQZ0cwQFiPfr0zbxGELbOriu-ain3cqnW_PzjLKyPf_agQx7u2cNdM6zKjMM9_-7roHJ3dRJcMa3sdW_7l6TUxWf6I3IOXV93n6FRpf6tJSPj6iLw9rSS1-3TLtMHz0G1NK6zS9dV_bj6fHTreaVBuVx-A5sYekY2MYx3wyYQa-aiOQVipEkKgoqSjV8MA-MRyyAkv8Q1UOfMMs04MhrxjozgNPto4bF5OQjys6kK544pPkKQt8nCSrpmLJSbFGMRDAUxUl_HU-aieOru8Q08ZZ_1Px-c7J3fy6Z6j50L6_zg7Or6OqpwvJPLqnnetr-fXttzfOXfV6B_99B9ukCVllUPVM_xryg-j3irUjp8urnshwrCfUzhr4uj7kGno35pXD18fpjlMYi99n5SRfTDN_VnE13embOVke8bl7ehEsE3C-AzPjPGNGWiVD6bJj5TzUh8ppbWMITnRMNUKg0ROdHQSG3IgTrREK-QcyFStFUSr8HpNKZfgxPsK0lYk_UpKoamicwFE7Ji8pb_p-VUWtZUrC2VnDke0ihaXxBFWxMUvVeTz-8vSt5Rrfz94oncVm7cn8FeL6jgZstip-yk596brHb6uXv1cFkLF-R6V1yE_lQH5cvrWipVH3w-u5WV2iU9_16D3drN4VHrsHLMbtCefXn94_Lu5Cm4q-gPkUi9DNZI2Td9K7EEfWIzovb-Vtdv_SbXtfmE7TR1Q5hOydPcDWEqJ8-QN4SppDzD3hCms_I0fUOIM_I3hKaQwLf5tQNO5ByL_vAiAv-nRoPhhYT4X8Cs8Kra3KJ-1AJQh9zZ1NotBl6PFoFvu8Fucc-1BqDsddyeF12jK4-74GeLbKvQDmhGFp_RgFgkINsnAe342xX-J2xdoZ3RpZyy57mPRRDOoLwHOaQTXyYZ7QHxrvh6JCyChx6xWTAI01X8m_dzQBukZwfFWV8THNvO5Vmt1-26XlC2LGqNzDogHdKkL7kZHVmhneSDx-6G-8HY6WGL2GtlbV4fET-gXjkISL3tZ3Z38qhJN6PtYHS6hbu3E9kvxv01JV3XAfDtoK85rEs9_4x47YyIr3ruPa0HzKbXlLQd6vuT8YnO9y8fRGeMw6OufvSPbNKhB8RvZXRrov3EaPONINq68OmbaaSPqd2hwdvHuerROuNFdOZRHrUfh2Ni43qisee6gf_2YOzbxGPBIGMoRq3HgRhtWmIYtoeZcTZJKkkXYN9bltT-kVlSf99Zcn3unTh1jxKfWvseC_hdRLXAY22a3dP0E4y9HrUBw0Zg1GrhEXiXdQJePUCOqUds62vjstVzLH4TYCbn5o4aexbtAm4DjHYuvAp6D6XDGhh-WTXh4lzJNLAV2-3TBZRBRx51nrNWQcPGE4GIt6wH3QsqBSseqb-Y3qfbjiMQb1iiBkwtAlHSnVnvrQhcQzrYgCLQXJvXhzbtUIffLR5adM2CVt6KMKo4Zk406fxoV-w2eGRBa65SNP7xleLiUPAuK0Uov-tScXH4X2mpuMBsuobycEmF7uKy2Eqrw5jR9okfXLeoE7F1_MhNRirkx36dPnJiDY34AXhsUWeYCOIW67tMctLpuF5A7H1i2xkhMH3IBMHH20G0I_YJ_ZIl8rJU0zLmRWq9nHgn93url-H6Ssd1FsxrdHtzKuY1BmFTSuY1hmAly-cL9O99aoI1jP8KNcGqh38DRcE6RnhZV85XPJrvRBasQRYuXRbAFSvEDdcFS5kZqcJAm3tq672pAmUNS2UboArW6PbmqII1BmFTVMEmhSDnDEg9XhiA5c2Dd6ka1oGPFaqGVQ__BqqGdYzwklTDqkfz_6phY1XDqqGw4aphKeFIVQ363DPU71o1KP9Q2bBivzdUN6w4ChspHNYdg7UrhxUHYDVP7S3QwfevjVaFgHWJo1UAYNPV0arGeBXyaBXj-Q710aogsFqBtAow_EoKaWHxSJVIxtw7TN6dRIL_UIm0Rr83SCKtMQobI5E2KQZrkUhrDMBqJNICHXyfEmkdCFilRFo1ADZRIq1jjJclkVY9nv-XSBsskVYNhk2XSEuJx6REin778Xd1vjP6CJ5dt_MjvGbFf92Mfp0OHxoKP8czbP6psBM6GL9Nj_8ev0yP_xe_SO9T4Vv4jqKP4KxcOdkv1Ab8E1Q-49XMY5hjC6eu0wR77mMhPCzs7iOASuEicvojkAsnna7N6izw-T9ly_IBAoELVHlOHRS03wEb1UtRGQHCDwyFseBdTBqoCA1shTmgcOmxuus5NKuBHxSNW9eJvhAF-AesEjtHws7vXGtQqAUe6Xa5CqIkaFFPYEL85sOPYK-0V9p7nUWq0KJmSKGFS-a0qQciQl10TLQXYuIGfqHikqDFLArCafwWC-AUWs7cfqi4BHjRxeZROyjEIwX2-D8Ljo4h7J50ejYNCvuuR2xQjv7JagBUfucWjKdT9Gkw4tSTLcFCSzzmNGHhxHMd8I05zUWHwXyxc-UVncch4N9de8l7KAstcBuNFnGsQq1FvHbguly28yUbcNFjfeEkflU4oJhmbdagoGETv104oxaLzwSOwi0ZTUnsVkyeHeKQuNtah9g24B-GW0CvYtbsBYyfKu74osfqbZ_ZfeotoGcxO8bZLJJnc_lM1cT5DPORhjAhoZm5EhoUE2ic0Y57DlfZx65rZbXygy5nA-MLFMmzWsV2Peb2_MSsNm3DdFaby2tZjRITZ5zYwunqt5mTlNsWERoxaUbJbWzEfHbLaYMi58xuUEys4vS2gAApYlqN89tXZ_CUlN4WYYCYSaO0dvnolmqB69D59JLThA9Izpd1FTHlRpnvlfbFtmRJf4qYg4fpb88mz6PLFUm5bxEjJiblidxXYcQJ0lKfwJLEXsUsO5H6Kh4lnGpTkl_efsXkOp38DhjpuI61gF7F7Jkn5ebtWcyY0z2XOzRoDfxgAd2KeXAzMj0Sk-XyMz0Sk-V6Mj0SM-SKMj16SdqvO9MjMW0uPdMjMYEuP9MjMZOuPdMjMeeuKtMjMQGvMtMjMSkvKdOrYpZdWqZXxeS6pEyvitlziZlezSPrF5fptUlQfSt_O5zq9Z4-UhvAwnfmMYsRB3zmG6b6M5TpTvRJIp7CtJqa3SGc3DW--jusCxIXIuWXDVc20XBVFRk-LK26zKFzlZUxsV4DZwYXqlMpsNoa-BM3SsTXDEKi0eXkvVAJCzOcUJhBlKsyUzWRi0POrHqsw9dp0yhT5O0HPM-Z4-LS0OZc4JvjeyoKH9ScuUjVRf7EheYpcx1QnS0V8joxtO2IeXTSrOH2LDlLNUTmhmVp2ff598mcf_mgQrw7kcmzZelcYSrwIjHCuVzBIlfiYrbisfASUUIpmzf8AqCnmZ02YonuCNk2ropt5rQTKmKRK4roMo5ogNKcyTw1NCENi8vohc0NJXamRVz_RYOhyOAX6u71UFI-_xSRfy-W9Uv38G2Dh15yTqgJXgu4rFM-ny-ZF-4OWJ9XAyn1vMipxH4zL90dE9t2HzmhJFf0uXtezOJd7m7zrN7V0sr53L3mWbm76BEveF5Ar4awUtngct4Q1iwbXM7rwnzyLsp5XZhSfr1yXhdmkY0r53WhYPylynldKAx_uXJeF7Ltr1jO62LpuHnlvC4UiL9-Oa8LFeMvXs4bQvH4a5XzRuZ70BZbzhuZb0I7DKjnkNTb0HJ3nGfBenHVvCGWTUuq5g2xaMq8Op-3X1NYqmSo5_GaymJTWLRkqOfXZriwRIkMRxtpeAbpp26k4Rmkn7aRhgtrj8hwfRMNN4SGCzUrniAwZYM1qyGsm4aatewFzLapN0gSrCJXVytYsbBOigVrxWPPz_ZgXrOm-6EU_kCwhJR_T8kNXh7su34ADhsNVmfUqQ8KsRNV6tDAIwH1gfZ7SnW7JBWMhesssQoO-IMfSXdazcRgXgRPy2Cl8OEPRS8pxr8j-6afuwdnPTtgXZtRDzTc4bPaQ6CGj6yCFvHBHwouIXkquOWeR3hcaT1YrtLGwjWbWGkfE687SLsLTASbadKZ1tX4d1Bvcbu4qfyZT4_6Pt9pj-b6GqQ6FhZSsVQPXK_jMSu8p3FWr4vCgQVy_Q9FLSn6vyeDUu67zALjt1uUmc1_-WvU_Vi8xiTU_Xl5ciFyCwvLtBd0_3qYPZ9_wmou0v1fu8SeV8VLd-5t4yYs9iLJvxi_lqr2sfjqTma1L3IqsV_xPYDZ1X7ejk3xbYBZ1X7ubvPcBZiq9nP3mucuQIHaz9svhBlUs1ju69O9GKmKIv0xcf4YaF5FAWEG2SzW-2uzPINuFgv-tVmeQTiLFf_aLM-gnMWSf22WZ7hfVqz512S5KTRcrPl1geY3Xtb8apiccZrmD5_xVrQkzW_k0vxQFurkbKJf4OsHKKeUTzDczneLCygtX1UOZaHojYX_GbmnfsDqCco_1Rmu_LUS0l-j_PU05Z8UnqHP89Jfy_GyAaGYjd4TMnAsVicBTboEPhOHLOofySUE36b-kTob4Cn1L4pWivzPEzKh3o31_3dqu73EF5mIkCNS6lDOoP6TPBdM9TS_06CVHI8XbqLgcj8OR4L2F0VD9ORZCCMlm_hHohMJ0ZIWmBw8I6zeXpD_eRkzlRJQDgEGZWHZ9tICwLpYPqePL4rl1EWAFTj4xvETloDChYDXAi4rgeR0JPNjeS8sBQjcSi5FMz-Z99JaQO6eF_NsXv5-8-jy9NWA3N0u6NG8HB0PX94NJ1_eDUtQKYKeT2u07jpW9IbW8KVzDWL7NH51X812g_DtepPvcGVB9DK_0ZsPJ1oNX_Q5bKMktJl6LfiwIUpoOHzL5LCNmniy8OWDwyZaUhNqT1ikJ7SIWH3cxkhow6lj0nuc1kYZtzET2sRxnGgF5YRm4YhPRRsW49cDxi8pTDtm8sxKxmPQxDEo6ZgIUNHrDicxpUxhCpUU_FZQJQ3yLKpg4jAnwQomDfcsrmDSeM8ACyaN9zSyYNJwz0JLSRrsWWwpSVNrFlxK0tyaR5eSNLPm0KWo-dGlaPnRpegZj1EnjjEyHqNNHIPzoBhNolgxS-itKFaSoDCLYpQEhWRyTMLDLIpRMtdOoRglgWEaxShpAs6iGCVNwFkUo6S5N4tilDT35lGMkqbfHIqRmR_FqpwfxWpWLp5AsZqViydQrObiYnUSxcgs6W9FsZoEhfmxUZPAMAt2NQkMiWBXkxAxVwok0vE02NWkSTgNdi1pCs6CXUtl44lYaUmzbxbsWiYu1l7BxdoruFh7BRdrr-BiLRcXa5MoxvIbIawnjd08hPWk0ZuFsJ5InkkQ1pMmziyE9eQiZgrCeuKsma5nk6bLLIT11Gp1MlZJ82UWwkamYtV4RbFqvKJYNRIJUgxhI-v0moCwkTi90iA8-yHZt0HYSBq7eQgbWUoOnLnkwFlKDpyh5MAvlxw4S8mBs5QcOEvJgZNmzByEcSJriSGMs9YfExA2s9YfExA2s06vCQibidMrDcKzH_p6G4TNrEI4CZ5z4k9Ogmay-pOTADon_-RkYp_Wf3Li6sO0AJSTMDoLZL7a_DKS-Xrty1DmK59Z1g7kVxTGfE0w_-pB5mUKdfKgV9TG8OWFiuirEZ8KO_uu02DNcPeJ0-0Nz0kd2hmE62lF4PQ6d9Qb09V8w8M-ib_EEjc1sB7hdWd72MHOuRtQ_9PMx-XAASUWHVBQAvtunzo-QFtI3pILhbSGzAcENPjHS-7cR3DXY7YFghYJQIcSv-dRH2B1S28DEgAvXJ7t-oA4FoBI2ZLDzV3mOKRu0y1QBh7xKD-RBEj4ETh71Cs_pj68JOlHHwIDdeJ5AxC0KLDC9fr_AMcFPYc99ELDPPrQYx61tgqFMHZ8ST38EX1SbdYl3sVMtxI_ucO3hr2MDYg-6uID4vMdA9BzbLfe3gKXLQoazPMDUG_RervrMmciFAijaGWcd2VoI6v5uf2Qs8ZtNVXZAl8o7QIysagNek7AbGBTWm-FZ_Go1atTC9T5BWwePdexmUO3CoUz0vUL5Ymw816iAZoZm8gMCShY0SCg4ZVa1qdjU7Esm6A7vI2hQ55AiwWxdeFZ3UdQ73kedQIJ1Em0kY4u9nmjawm-FJ7PpkHYpMFs_uq88KMO_H-P-sFWobDn8qe6m4VqjIyxvTFqrIkP46lQR3qS0VA2TCiyukO8Nuh1JT5gFDQ8twPcXuBzY3ybdIBHHB4Vfi7LBY4bgIC_6w_QaHrxsSeg2SMecQLKI171XL_wAfBvmUUHW6BuU-IVPvCL6PxzJzYlzR4FfkC8gIbb68SmPmgRzwLMCS_hdPk5aqRBh-fo2mRQ-AAOiT8II93rNj1iUb9Q2Hcdv1AC8XwHdeKABmF2oQTOKbV8wKNo01JAvCbPlk6f-gEfE37MU5c6Pg8YBzVocjNL41tV7nocw-HHYgql6AoK8_0e9cFji99yYw_nU-EbCZjT9D-CgDhtxr9aBlQp7hnEPRtSFAgAZSlCKt4qFGoB7YK7AfAD2i3wRdm___wLKh9n52W4C_39518KTtynmH__-RfCH4Hww4nAo12b1KkPpj81B5gTQdHteSX-0PoWCG9mkMD4Az0hBJI_0BT1MfV5I1B3O8Np-J8Y5o2gBcIn4h8JC_zwBgodh6cNpz57ClrhxuFc3SqECyN___mXnuw0lhM3mymb9bnNO9tRAijsbFdJ0Pra2OPMwJzmp8L_AF6g_9Y=",
+    "code": "eJztXdtS47jWvp48hSpVU3t2tQOW5YPcP_SucAp0Aw0daJq-oUSiJCKOHWwlEK7mHeYN50n-ku2cbWFDSNLM3FDBlq21lj59a33yaet_jx0H9KkfMM_dLsINtQioW_PqzG1uFy8vDkq4-L9Pha0zwltfGzs95og9nwpb4U_g0D51tou2WgSc-E3Kvw_PhG7UIqg5JAhOSYduF78Rt0n9IiBBjbr13fGOPUrqdECLoEOYW_VqbcorvtfrbhdhEdwSt874dvHUc2kRdInLW9RzT8id51e8-nbx1mcubTO3ObGTufHOpt_jrXbPKYI-ow8nXp1uF3fLx7vV4qfCb79tnTlkQP0qJxwEnPDt4q7XuWUure-dVYugT5we3S5i3TDUDaxDC6o21oubyYdeeJw4LzjumDXo6BhDU820hvsu9ZuDaotRpz46QJWas394Nmqp6RgaGwhbqmbh9F7OWoOA1YhzQh5Zp9c5ZPyCtKk79kpV7bRjD5hPv9GABXzU3DLSGu96Tj1z42PWbHGXuc3sp28RL5hpbaS2PiEu2fUmmmqpgRVNL12fBtTv0_FAaGbqCFe7dKKhvmHpyLK1sPXWZjiJPhW2LnxKAalx1qfVLq1tF83ip8KW-Am4T-nEpELDWXVU3y5qU9NJbFGLwPXqNNgu6rquIGyamoJsrEFFN1RkKIaqG7ZiaLaqK4aJDVMxbGSpiqnauqaYEKmmYiKIbMVElm0UAWfcodvF4z6AJaiFE-e3rctvx-GP31qcd4OPm5sPDw8bXcJbXoM-Modu1LzOZpcEAevTUtBmjlMSbmyWy-XyTvOovNusYOeB3N6RG__p_s41e_pXC_mad9N-KpfL22Enm3EvW5siDosIh6GrWDENhBUIddtSIDQNqEAD65qCVGzrCtIgtBRkGep08JCNTajoEJumomu2qcfh1G3bwoqhIoSnQ6tDXcsSYMVEWEeKqVuqrZiGBlXxV9OnAo9KGl5Q5A_LFXxQLf9k7Kl7fH1i6y7rNX5cVZufa5WOrt1y8vVL1672TXxiPn45_np_eloySn5vr2eb9v2ZcXLj3N2c_Cj1-tbRG46UjVQF6aY9MWTYRlixNdVUbGQYCSMIbWxgRbNVbE-PJrLFFl3HSJzTwqPxRTrONsqGbsPljLVml9CixvpLuYLL5tHp3bfLZuXaYyY70z4fBYFZ1fbO6OfTtltp0S-GXb--OGj5Xw_r3S9lpzb4sdPtnXasqzt237j0S73HYHVY0BBWhniAmgojUOgqhBEyDKyhCB6mgVXFUrExCxQbW5YCVazZ05jRVBMrUMMqVCDC2BiiyISmpUATizaW6BJiXRXoUk1bgbYF4RBpuqlDRdOxjhXNsBFSNFM1LUWcUlM0bNvGCI3QMIaYhIaKFaSpNkzHp2li6wUoRRANsWoYNlJ0E-m6opsiUrpl6UjRsS4iirFqjfCs6jAJ1QjCEbb1cK-pqnAK54aNkaWYqqpqiqlayHgW-aqG5fhHdslcFP4vm3u98u3DntesPu5dq2f3j5fNAx__ZK2OWjHV4XzoONXu6fHXNm8OcPukua-dXSB2NqjvqOrJ47fS5y-Ny6ebi5-fm-dX--c_L6GjajCoXZ4-ej9-HNMvhnVwCG8bP672H6_JUwuRswsjeR6VbytPQasDd4-_H_Xckn3qm-7Dk79Ha1X2dH93RvlpCe4fkwfauDdv0f11T72xmlaf9sld6eLMuL7xaqnz7betqHQOopDF_4XzSEypEGRFwDjtiH-NuIpLaChwOG5oxpWQmM_j8y9pcus6SpzhFoSagg3TFHNdXfyEtzDUZ6Y91HXJ5FfFFkM3zFUQgYpMbUQHlqbmIoXw2NzUoGJzSBBIgygXTWiqviiywOqCmOK6nMAUlydX_cfOl8rt-a3_rX909OOa6ez4_ujmus0G5PuXthpm0uPB-aB8cW2f0aObz-rhxfnTwYHTbrCqC78M9sfMcU0_39Uq309_1k_57eHBXo0cwAFiPfr4zb5CELZOriqBXtfu1FK1-fnHSVgf_-xBl9zfsfvbZliVWfs7we3XQeX28ohfMqPsd2_6F6TUxSfmA3L3vcD0nqB1RoObuoqsy3Pu7xglv9unXWYOnvhZaVxnl67OzMOzp4Mb3y8NyuXyK9jEMjOyiWW9GzaB2LAXzSkQI0PRENS0bPxiWRiPWAYh9TmugaZglmnGUdGId1QEp9nHCI_Ny0FQnE3XBHdM8RGCok0WVjINa6HcpFmLYCiIkf4ynrIXxVO3D6_gKeek_3nvaOf0TrX1O-ye10_3Ti6vrqIKxz-6OLNP28734ytnjq-CuwoMbu-7j-eo0qrXuO67wSXFpxFvVUr7j9cX_VBBeA8p_HV-0N3rdPQvjcv7z_ezPAax395Nqoh-BLb5ZKOLW3u2MgoC6-ImVCL4egF8JmbGmKZslMpn08Rn6xmJzzbSGobwnGiYSqUhIicaWqkNBVAnGuIlci5EmrFM4rUEncb0awmCfSEJG6o5RcXQtpG9YELWbNHyX1pOpWVDx8abkrPAQxpFmwui6PoERe9U1dO785J_UC1_P38kN5Vr7yff6fEKbrbq7Jgd9bw7m1WPP3cv7y-q4YJc71KI0J_6oHxxVU2l6r3PJzeqVr2gp9-rsFu93j9o7VcO2TXacS6uflzcHj3y24p5H4nUC75Cyr7u1xNL0Ec2I2rvbkzzJmgKXZtP2E5TN4TplDzN3RCmcvIMeUOYSsoz7A1hOitP0zeEOCN_Q2hLCXxTXDsQRC6wGAwvIoh_qpQPLyTE_wJWD6-qzS3qRy0AdcmtQ-vbRe73aBEEjse3iztefQDKfsfr-dE1uvK4C3G2yLYK7YBmZPEJ5aROONk84rQTbFbEn7B1hXZGl3LKvu89FEE4g_Ie5JJOfJlktAfEu-LrkbAI7nvEYXwQpqv4t-hnjzZIz-HFWV8THNvM5Vm11-16Pi_X67Q-MmuPdEiTPudmdGSFdpIPHrsb7gdjp4ctYq-1lXl9QAJO_TLnpNYOMrs7edSkm9F2MDrdwt3biuyX4_6Kkq7nAvh60Fdd1qV-cEL8dkbEn_neHa1x5tArStouDYLJ-ETn-08AojPG4dGXP_oHDunQPRK0Mro10X5itMVGEG1d-PTNNNKH1OlQ_vpxPvNpjYkiOvMoj9qPwzGxcTXR2PE8Hrw-GLsO8RkfZAzFqPU4EKNNbxiGzWFmnE2SWtIF2PeWJY1_ZJY033eWXJ17R27NpySg9V2fcXEXUZX7rE2ze5p-grHXozZg2AiMWi08Au-yTsDLB8gh9YlT_9q4aPXcurgJMJNzc0eNPYt2Aa8BRjsXXgX9WzqsVU24uGSVaWArjtenCyiDDnzqPmWtgoaNJwIRb1kNuhdUClZ8Uns2vU-3HUcg3vCGGjC1CERJd2a9tyJwBelgDYpAe2Ve7zu0Q11xt3ho0RXjrbwVYVRxzJxo0vnRrtht8MB4a65StP7xleLiUPAuK0WovutScXH4X2qpuMBsuoIFgLUvdJdaHcaMtksCftWibsTW8SM3GalQHPt1-siJNTQScPDQou4wEcQtVicPjjodz-fE2SWOkxEC04dMEHy8HUQ7Yp_QL1kiv5VqWlx1l6FeTryT-73Vy3B1peMqC-YVur0-FfMKg7AuJfMKQ7CU5fMF-vc-NcEKxn-JmmDZw7-GomAVI_yvKlgjVbACVfjmqgC-RSH868qCN6G5VF1gzD209d5EgbaClbI1EAUrdHt9RMEKg7AuomCdQpBzBqQeLw3A282DdykaVoGPJYqGZQ__GoqGVYzwv6LhX9HwpqJh2fN6zUXDm4QjVTSYc09Qv2vRoP1DVcOS_V5T2bDkKKylblh1DFYuHJYcgOU8s7dAB9-_NFoWAlaljZYBgDW_I3_p8XiH-mJZ02S5AmMZYPiVFMbC4pEqMay5N4C8O4kB_6ESY4V-r5HEWGEU1kZirFMMViIxVhiA5UiMBTr4PiXGKhCwTImxbACsu8RYdjz-lRhrLDGWDYZ1lxhvEo9JiRH9DuKvunxn9AE8eV7nR3jNRPy6Hv06Hj6yEn4MZtj8U2ErdDB-l5v4PX6Vm_gvfo3bp8K38A05H8FJuXK0W6gOxAeQAiaqgYcwRxWOPbcJdryHQnhY2N1HALXCeeT0R6AWjjpdh9UYD8Q_5Xo9AAhwD-jqXHVdMH4HbFRvRGkYhJ-3CWMhupg0UJMa2Ao5tHDhs5rnuzSrgR80Q1jXib5PBMTnkxI7R9LOb736oFDlPul2hYqghLeoLzEhfu_eR7BT2intvMwiXWpRM6TQwgVz29QHEaEuOibGMzHxeFCoeIS3WJ2CcBq_xgI4hZYTrx8qFgleTLl51OGFeKTAjvhnwdGxpN2TTs-hvLDr-cQB5eifrAZA7XdhwXg6RR-mIm4t2RIstcRnbhMWjnzPBd-Y21x0GOxnO9de0HkcAvHVr-e8h6rUAq_RaBG3Xqi2iN_mnidkr1jyAOc91pdO4heFA8pp1mENChoOCdqFE1pn8ZnAQbgloymJ3crJs0NcEndb7RDHAeKzZAvoVc6aPc7EqeKOz3us1g6Y06f-AnqWs2OczSJ5M5fPdEOez7AYaQgTEpqdK6FBOYHGGe2w5wqVeuh59axWfjDVbGB8hiJFVqs4ns-8XpCY1aZtmM5qc3ktq1Fy4owTWzhdgzZzk3LbIkIjJ80ouY2NmM9uOW3Q1JzZDcqJVZ7eFhAgTU6rcX776g4ek9LbIgyQM2mU1i4evFKVey6dTy85TfiA1HxZV5NTbpT5XmhfbEuW9KfJOXiY_nYc8jRa7k_KfYsYMTkpT-S-CiMuT0t9EksSe5Wz7ETqq_iUCKpNSX55-5WT63Ty22Ok47n1BfQqZ888KTdvz3LGnO653KG8NQj4ArqV8-B6ZHokJ8u3z_RITparyfRIzpBLyvToOWm_6kyP5LT55pkeyQn07TM9kjPpyjM9knPusjI9khPwMjM9kpPyG2V6Xc6yb5bpdTm5vlGm1-Xs-YaZXs8j6xeX6Y1JUH0rf9uf6vWOPlAHwMJ35rM6Iy74LDZM9Wdp052Yk0Q8hWk9NbtDOLlrfPV0WBckLkSqzxuuraPhui4zfFhadZlL5yora2K9Bs4MLtSnUuBZaxBM3GgQXzMIicZUk_dCLSzMcEJhBlGuykw3ZC4OOfPMZx2xTptGmTJvP-B5zhwXl5Yx54LYHN-TUPig58xFuinzJy40j5nngrPZUiGvE0PbDphPJ80abs-Ss3RLZm5YlpaDQHwdy_1PACrEv5WZPFuWzhWmEi8SI5zLFSxzJS5mKz4LLxEllLJ5wy8BeprZaSOW6I6UbeOq2GFuO6EilrmiyS7jyAYozZnMU8OQ0rC8jF7Y3NBiZ1rEC541GMoMfqbuXg0l5fNPk_n3bFn_5h6-bvDQc85JNcFLAZd1yufzJfPC3R7ri2ogpZ6XOZXYb-alu0PiON6DIJTkij53z4tZvMvdbZ7Vu2paOZ-71zwrd-c94vOnBfRqSSuVNS7nLWnNssblvCnNJ--inDelKeXXK-dNaRZZu3LelArGX6qcN6XC8Jcr500p2_6K5bwpl47rV86bUoH465fzplQx_uLlvCUVj79WOW9lvgdtseW8lfkmtH1OfZek3oaWu-M8C9aLq-YtuWx6o2rekoumzKvzefu1paVKhnoer6gstqVFS4Z6fmWGS0uUyHC0loZnkH76WhqeQfoZa2m4tPaIDDfX0XBLarhUs-IJAtPWWLNa0rppqFnLPmeOQ_1BkmCVubpcwYqldVIsWCs-e3pyBvOaNd0PrfAHgiWk_XdKbojyYNcLONhvNFiNUbc2KMROnFGXcp9wGgDj95Tq9o1UMJaus8QqmIsHP5LutJqJwbwInpbBWuHDH5pZ0qz_RvZNP7cOTnoOZ12HUR80vOGzzkOghq_cBC0SgD80XELqVHDLPZ-IuNIaf1uljaVrNrHSPiR-d5B2F5gMNtOkM62r8e-g1hJ2CVPFM58-DQKx0xnN9RVIdSwtpGKpzj2_47N6eE_jrF6XhQNL5Pofml7SzP9OBqXc91gdjN8OUWaO-BWsUPdj-RqTVPfn5cmFyC0sLdOe0f2rYfZ8_kmruUj3f-0SZ14Vv7lzrxs3abEXSf7F-PWmah_Lr-5kVvsypxL7ld8DmF3t5-3Ylt8GmFXt5-42z12AqWo_d6957gKUqP28_UKYQTXL5b453YuVqijSHxMXj4HmVRQQZpDNcr2_Mssz6Ga54F-Z5RmEs1zxr8zyDMpZLvlXZnmG-2Xlmn9FlttSw-Wa35Rofut5za-HyRmnaf7wGW_NSNL8Vi7ND1WpTs4m-iW-foBqSvkEw-1it7yAMvJV5VCVit5Y-J-QOxpwVktQ_qnOCOVvlJD5EuVvpin_pPAMfZ6X_kaOlw1IxWz0npCBW2c1wmnSJfCZOGRR_0gtIfg69Y_02QBPqX9ZtFLkf56QSfVurP-_U8frJb7IRIYcmVKHagb1n-S5ZKqn-Z0GreR4PHMThZD7cTgStL8sGrInz0IYadnEP5KdSIqWtMDk4Blp9faM_M_LmKmUgHIIMKhKy7bnFgBWxfI5fXxWLKcuAizBwVeOn7QElC4EvBRwWQkkpyOZH8t7ZilA4lZyKZr5ybzn1gJy97yYZ_Py95tHl6evBuTudkGP5uXoePjyazj58mtYgloR9AJapTXPrUdvOA1fOtcgTkDjV_dVHY-Hb9ebfAcq49HL_EZvPpxoNXxR5rCNltBm6rXaw4YooeHwLZPDNnriycKXDw6bGElNqDNhkZnQImL1cRsroY2gjknvcVobbdzGTmgTx3GiFVQTmoUjPhVtWIxfDxi_pDDtmMkzaxmPQRPHoKRjIkBFrzucxJQ2hSlU0vBrQZU0yLOogonDnAQrmDTcs7iCSeM9AyyYNN7TyIJJwz0LLS1psGexpSVNrVlwaUlzax5dWtLMmkOXpudHl2bkR5dmZjxGnzjGyniMMXEMzoNiNIlizS6h16JYS4LCLIpREhSSyTEJD7MoRslcO4VilASGaRSjpAk4i2KUNAFnUYyS5t4silHS3JtHMUqafnMoRnZ-FOtqfhTrWbl4AsV6Vi6eQLGei4v1SRQju2S-FsV6EhTmx0ZPAsMs2PUkMCSCXU9CxFwpkEjH02DXkybhNNiNpCk4C3YjlY0nYmUkzb5ZsBuZuNh4ARcbL-Bi4wVcbLyAi41cXDz76fjXQdhMGrt5CJtJozcLYTORPJMgbCZNnFkIm8lFzBSEzcRZM13PJk2XWQibqdXqZKyS5ssshK1Mxar1gmLVekGxaiUSpBzCVtbpNQFhK3F6pUF49kOmr4OwlTR28xC2spQcOHPJgbOUHDhDyYGfLzlwlpIDZyk5cJaSAyfNmDkI40TWkkMYZ60_JiBsZ60_JiBsZ51eExC2E6dXGoRnP5T1OgjbWYVwEjznxJ-aBM1k9acmAXRO_qnJxD6t_9TE1YdpAagmYXQWyGK1-Xkki_Xa56EsVj6zrB2oLyiMxZpg_tWDzMsU-uRBL6iN4fMLFdFXIz4VtnY9t8Ga4e4jt9sbnpO6tDMI19OKwO11bqk_pqv5hvt9En-JJW5qYTPC69bmsIOtU4_T4NPMx9nAHiV1OqCgBHa9PnUDgDaQuqEWCmkNWQAIaIiPl9x6D-C2x5w64C3CQYeSoOfTAGB9w2wDwoEfLs92A0DcOoBI21DDzV3muqTm0A1QBj7xqTiRAkj4ETVn1Ks4pja8JBlEH9ICNeL7A8BbFNTD9fr_A64Hei6774WG-fS-x3xa3ygUwtiJJfXwR_RJslmXRBcz3Sri5K7YGvYyNiD6qEsASCB2DEDPdbxaewNctChoMD_goNaitXbXY-5EKBBG0cq46MoyRlaLcwchZ43bGrq6Ab5Q2g33jpe1w2MbnnhHRbjHYQEPb4eIP7UDakQc4nu9Zgs8tBinYdA3CoUT0g0K5YlxEIdHIzYzWJFdCtB0DA1Aw0u3rE_HtmNVtUF3eF9DhzyCFuMT5gos1Hq-T12uxAZRQEdX__zRxYVACc_nUB42aTBHvEsv_MqD-N-nAd8oFHY88Zh3s3AWQ2Vsbwyj-sSX5pCJVZRkNFQtG8qs7hC_DXpdRYwgBQ3f6wCvxwNhTOCQDvCJK6IizlX3gOtxwMXL_wCN5psAAwHNHvGJy6nA8zjWCqj7XhdE18nDKzVtCnzP64QX01us2aJ-KfwMzHgkk4dfYDp8UFyY0SW9gIJbyh8odcFtzw94EH1FqNYifpMGwO-5womNQuHM94LCByC-VBZ5Ugc1hxK_8EFc4hcfY3EoafYoCDjxOQ2314hDA9Aifh0wNzS7K85RJQ06PEfXIYPCB7BPgkE47L1u0yd1GhQKu54bFEogZiNQIy5oEOYUSuCU0noAxJA6tMSFoRwwt08DLgAijnnsUjcQoyemHGgKM0vjG2lCR0H4KZtCKbq-w4KgR4Xv4oYgZzjbC98IZ24z-Ag4cdtMfJMM6ErcM4h7tpQoEACqCqiJG0HwRqFQ5bQLbgcg4LRbEEvGf__5F9Q-zrJGuAv9_edfGk7cp9l___kXwh-B9LOIwKddh9RoAKY_JAeYG80Lr-eXxCP1GxGEFDD-fFAIhOTPR0V9TH18CdS8DgWe6zA3Jp4Ga_AWCJ_XfyCMByEiTRyeNiQm9shb4cYhmDcK4bLN33_-ZSY7jdXEzXbKZnNu89ZmlJ4KW5tnhLe-NnYETTG3-anw_wN7uEc=",
     "steps": [
       "leveling-1-12",
       "leveling-12-28",
@@ -9688,7 +9700,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T23:00:01.926Z"
+    "checkedAt": "2026-11-30T16:49:09.047Z"
   },
   "ratings": {
     "tankiness": 4,
@@ -10540,7 +10552,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "7d532a37a236",
+  "seedHash": "0ccb80db474d",
   "guide": {
     "summary": {
       "text": "Lightning Arrow Deadeye is a fast bow build that measures 84.6k at red maps and 132.0k at pinnacle. A rare bow, added lightning and critical strikes carry the damage; no unique is required.",
@@ -10558,7 +10570,7 @@
       "factsHash": "482e826807b5d94a"
     },
     "leveling": {
-      "text": "Level with Lightning Arrow and added lightning, then add the critical supports as they unlock. The first checkpoint measures 383 life and 75 damage; the second measures 542. Keep a mana flask until leech and reduced cost are online.",
+      "text": "Level with Lightning Arrow and added lightning, then add the critical supports as they unlock. The first checkpoint measures 383 life and 75 damage; the second measures 540. Keep the mana flask and follow the listed Precision cap through white maps.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -10566,10 +10578,10 @@
         "gates.leveling-1-12.metrics.dps",
         "gates.leveling-12-28.metrics.dps"
       ],
-      "factsHash": "378fbde30e85d46e"
+      "factsHash": "00063bb02b331b09"
     },
     "maps": {
-      "text": "At red maps the build measures 84.6k damage, 28251 effective life and 8009 physical max hit. Keep the bow current, cap the elemental resistances, and let the filter hide the rest.",
+      "text": "At red maps the build measures 84.6k damage, 24815 effective life and 8009 physical max hit. Keep the bow current, cap the elemental resistances, and let the filter hide the rest.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -10577,10 +10589,10 @@
         "gates.maps-red.metrics.ehp",
         "gates.maps-red.metrics.maxHit"
       ],
-      "factsHash": "aa31a0886eb0788f"
+      "factsHash": "44cd6c3b2846514d"
     },
     "bossing": {
-      "text": "Pinnacle measures 132.0k damage with 41636 effective life and 10791 physical max hit. Keep the mark up, fire from outside slam range, and do not treat evasion as a guarantee.",
+      "text": "Pinnacle measures 132.0k damage with 36803 effective life and 10791 physical max hit. Keep the mark up, fire from outside slam range, and do not treat evasion as a guarantee. At red maps, drop Grace to make room for higher-level Precision. Keep the mana flask equipped and pause between bursts when charges run out.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -10588,7 +10600,7 @@
         "gates.endgame-pinnacle.metrics.ehp",
         "gates.endgame-pinnacle.metrics.maxHit"
       ],
-      "factsHash": "bed66eaebe6ef50c"
+      "factsHash": "c3b41d1e869a4cb9"
     }
   },
   "ratingEvidence": {
@@ -10651,8 +10663,7 @@
         "src/generated/builds/lightning-arrow-deadeye.json gates.maps-red.metrics: 84.5k damage at red maps."
       ],
       "limitations": [
-        "Chain falloff against spread packs is not observed.",
-        "The estimate is independent of the campaign mana finding and is not lowered by it."
+        "Chain falloff against spread packs is not observed."
       ],
       "facts": [],
       "comparator": null,
@@ -10661,7 +10672,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "3dc5b0fc203c9c3d",
+      "claimHash": "3d9e5e13cc75aa60",
       "factsHash": null
     },
     "cost": {
@@ -10697,12 +10708,12 @@
       "limitations": [],
       "facts": [],
       "comparator": null,
-      "gap": "The campaign route cannot be scored at this revision. The audit's leveling estimate rested on baseline mana fields (negative manaUnreserved from 12-28 onward) that the in-progress generated revision materially fixes, so an old estimate would describe a route the guide no longer measures. Re-review after the revision is integrated.",
+      "gap": "The campaign route cannot be scored at this revision. The audit's leveling estimate rested on baseline mana fields (negative manaUnreserved from 12-28 onward) that the integrated mana and attribute correction materially changes. An old estimate would describe a route the guide no longer measures, so it stays unmeasured until a separate campaign review.",
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "9957c26bfb4e900c",
+      "claimHash": "b0b81a2b2091c1a2",
       "factsHash": null
     }
   },

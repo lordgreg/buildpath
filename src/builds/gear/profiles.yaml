@@ -48,6 +48,40 @@ profiles:
         belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }
         amulet: { base: "Onyx Amulet", affixes: [minion-gem-level, life, resist-lightning, resist-chaos, attribute-dex] }
 
+  minion-golem:
+    starting:
+      slots:
+        offhand: { base: "Twig Spirit Shield", affixes: [life] }
+        # A summoner wants Leather Belt's life implicit; the shared Chain Belt
+        # is an energy-shield base and the Necromancer filter hides it.
+        belt: { base: "Leather Belt", affixes: [life] }
+    early:
+      slots:
+        gloves: { base: "Silk Gloves", affixes: [life, attribute-dex] }
+        offhand: { base: "Yew Spirit Shield", affixes: [life] }
+        belt: { base: "Leather Belt", affixes: [life] }
+        # Animate Weapon and Desecrate are dexterity gems; a magic item carries
+        # two mods, so the amulet and one ring trade a resist for the attribute.
+        amulet: { base: "Onyx Amulet", affixes: [life, attribute-str] }
+        ring2: { base: "Two-Stone Ring", affixes: [life, attribute-str] }
+    leveling:
+      slots:
+        offhand: { base: "Bone Spirit Shield", affixes: [life, resist-fire] }
+        belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-lightning] }
+    ssf-start:
+      slots:
+        ring1: { base: "Two-Stone Ring", affixes: [life, resist-fire, resist-lightning, attribute-str] }
+        belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos, attribute-str] }
+        amulet: { base: "Onyx Amulet", affixes: [minion-gem-level, life, resist-lightning, resist-cold, attribute-dex] }
+    ssf-week1:
+      slots:
+        belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }
+        amulet: { base: "Onyx Amulet", affixes: [minion-gem-level, life, resist-lightning, resist-cold, attribute-dex] }
+    trade:
+      slots:
+        belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }
+        amulet: { base: "Onyx Amulet", affixes: [minion-gem-level, life, resist-lightning, resist-chaos, attribute-dex] }
+
   # Summoner META shell: the caster wand/shield set, with chaos resistance on
   # the trade shield so the pinnacle uniques (The Covenant/Ashes) do not leave
   # the build two points short of the chaos cap.
@@ -58,6 +92,8 @@ profiles:
         belt: { base: "Leather Belt", affixes: [life] }
     early:
       slots:
+        ring2: { base: "Two-Stone Ring", affixes: [life, attribute-str] }
+        amulet: { base: "Onyx Amulet", affixes: [life, attribute-str] }
         offhand: { base: "Yew Spirit Shield", affixes: [life] }
         belt: { base: "Leather Belt", affixes: [life] }
     leveling:
@@ -66,7 +102,7 @@ profiles:
         belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-lightning] }
     ssf-start:
       slots:
-        belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }
+        belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos, attribute-str] }
         amulet: { base: "Onyx Amulet", affixes: [attribute-int, life, resist-lightning, resist-cold, attribute-dex] }
     ssf-week1:
       slots:
@@ -606,6 +642,7 @@ profiles:
   rf:
     starting:
       slots:
+        ring1: { base: "Iron Ring", affixes: [life, attribute-int] }
         weapon: { base: "Driftwood Sceptre", affixes: [fire-damage] }
         offhand: { base: "Rotted Round Shield", affixes: [life] }
         body: { base: "Chestplate", affixes: [life] }
@@ -615,6 +652,8 @@ profiles:
         belt: { base: "Leather Belt", affixes: [life] }
     early:
       slots:
+        ring1: { base: "Two-Stone Ring", affixes: [life, attribute-dex] }
+        amulet: { base: "Onyx Amulet", affixes: [life, attribute-dex] }
         weapon: { base: "Driftwood Sceptre", affixes: [fire-damage, cast-speed] }
         offhand: { base: "Linden Kite Shield", affixes: [life] }
         body: { base: "Sun Plate", affixes: [life, armour] }
@@ -624,6 +663,9 @@ profiles:
         belt: { base: "Leather Belt", affixes: [life] }
     ssf-start:
       slots:
+        ring2: { base: "Two-Stone Ring", affixes: [life, resist-cold, resist-lightning, attribute-dex] }
+        ring1: { base: "Two-Stone Ring", affixes: [life, resist-fire, resist-lightning, attribute-dex] }
+        amulet: { base: "Onyx Amulet", affixes: [life, resist-lightning, resist-fire, attribute-dex] }
         weapon: { base: "Opal Sceptre", affixes: [fire-damage, dot-multi] }
         offhand: { base: "Archon Kite Shield", affixes: [life, resist-fire, resist-cold] }
         body: { base: "Glorious Plate", affixes: [life, armour, resist-lightning, resist-cold] }

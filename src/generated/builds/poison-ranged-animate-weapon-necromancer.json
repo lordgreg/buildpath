@@ -1221,7 +1221,10 @@
             {
               "slot": "Body Armour",
               "gems": [
-                "Animate Weapon",
+                {
+                  "name": "Animate Weapon",
+                  "maxLevel": 2
+                },
                 "Minion Damage",
                 "Chance to Poison"
               ]
@@ -1279,7 +1282,10 @@
             {
               "slot": "Body Armour",
               "gems": [
-                "Animate Weapon",
+                {
+                  "name": "Animate Weapon",
+                  "maxLevel": 6
+                },
                 "Minion Damage",
                 "Chance to Poison",
                 "Minion Speed"
@@ -1347,7 +1353,10 @@
             {
               "slot": "Body Armour",
               "gems": [
-                "Animate Weapon",
+                {
+                  "name": "Animate Weapon",
+                  "maxLevel": 6
+                },
                 "Minion Damage",
                 "Chance to Poison",
                 "Vile Toxins"
@@ -1425,7 +1434,10 @@
             {
               "slot": "Body Armour",
               "gems": [
-                "Animate Weapon",
+                {
+                  "name": "Animate Weapon",
+                  "maxLevel": 16
+                },
                 "Minion Damage",
                 "Chance to Poison",
                 "Vile Toxins",
@@ -1802,7 +1814,7 @@
         "dps": 15
       },
       "metrics": {
-        "dps": 476,
+        "dps": 397,
         "minionCount": 8,
         "dpsSource": "minion",
         "life": 369,
@@ -1816,7 +1828,7 @@
         ],
         "chaosResist": -60,
         "manaUnreserved": 180,
-        "manaCost": 10,
+        "manaCost": 8,
         "nodes": 11,
         "sockets": 0,
         "ascendancy": 1,
@@ -1826,13 +1838,6 @@
           "int": 112
         },
         "unmetAttributes": [
-          {
-            "gem": "Animate Weapon",
-            "slot": "Body Armour",
-            "level": 4,
-            "attribute": "dex",
-            "required": 21
-          },
           {
             "gem": "Chance to Poison",
             "slot": "Body Armour",
@@ -2081,7 +2086,8 @@
           "gems": [
             {
               "name": "Animate Weapon",
-              "level": 4
+              "level": 2,
+              "maxLevel": 2
             },
             {
               "name": "Minion Damage",
@@ -2161,7 +2167,7 @@
         "dps": 75
       },
       "metrics": {
-        "dps": 2904,
+        "dps": 2530,
         "minionCount": 8,
         "dpsSource": "minion",
         "life": 1124,
@@ -2175,7 +2181,7 @@
         ],
         "chaosResist": -25,
         "manaUnreserved": 118,
-        "manaCost": 16,
+        "manaCost": 14,
         "nodes": 29,
         "sockets": 0,
         "ascendancy": 1,
@@ -2185,13 +2191,6 @@
           "int": 182
         },
         "unmetAttributes": [
-          {
-            "gem": "Animate Weapon",
-            "slot": "Body Armour",
-            "level": 8,
-            "attribute": "dex",
-            "required": 42
-          },
           {
             "gem": "Chance to Poison",
             "slot": "Body Armour",
@@ -2654,7 +2653,8 @@
           "gems": [
             {
               "name": "Animate Weapon",
-              "level": 8
+              "level": 6,
+              "maxLevel": 6
             },
             {
               "name": "Minion Damage",
@@ -2751,7 +2751,7 @@
         "dps": 75
       },
       "metrics": {
-        "dps": 4444,
+        "dps": 3285,
         "minionCount": 8,
         "dpsSource": "minion",
         "life": 1417,
@@ -2765,7 +2765,7 @@
         ],
         "chaosResist": -25,
         "manaUnreserved": 129,
-        "manaCost": 21,
+        "manaCost": 15,
         "nodes": 41,
         "sockets": 0,
         "ascendancy": 1,
@@ -2775,13 +2775,6 @@
           "int": 232
         },
         "unmetAttributes": [
-          {
-            "gem": "Animate Weapon",
-            "slot": "Body Armour",
-            "level": 10,
-            "attribute": "dex",
-            "required": 53
-          },
           {
             "gem": "Chance to Poison",
             "slot": "Body Armour",
@@ -3400,7 +3393,8 @@
           "gems": [
             {
               "name": "Animate Weapon",
-              "level": 10
+              "level": 6,
+              "maxLevel": 6
             },
             {
               "name": "Minion Damage",
@@ -3512,7 +3506,7 @@
         "dps": 3500
       },
       "metrics": {
-        "dps": 25969,
+        "dps": 22570,
         "minionCount": 8,
         "dpsSource": "minion",
         "life": 3517,
@@ -3526,7 +3520,7 @@
         ],
         "chaosResist": 55,
         "manaUnreserved": 128,
-        "manaCost": 45,
+        "manaCost": 39,
         "nodes": 77,
         "sockets": 2,
         "ascendancy": 7,
@@ -3536,13 +3530,6 @@
           "int": 322
         },
         "unmetAttributes": [
-          {
-            "gem": "Animate Weapon",
-            "slot": "Body Armour",
-            "level": 19,
-            "attribute": "dex",
-            "required": 94
-          },
           {
             "gem": "Chance to Poison",
             "slot": "Body Armour",
@@ -4621,7 +4608,8 @@
           "gems": [
             {
               "name": "Animate Weapon",
-              "level": 19
+              "level": 16,
+              "maxLevel": 16
             },
             {
               "name": "Minion Damage",
@@ -9403,7 +9391,7 @@
   "pob": {
     "ref": "v2.69.0",
     "checkpoint": "maps-red",
-    "code": "eJztXdty4rjWvh6eQkXV1J6phsTy2f0nvQtImqSbJCQk6UnfdCkgQMEH2hYQcjXvMG84T_KXbBMMCGF3OCSpfZMitmytpfXpW-uTTwf_fXRsMMR-QDz3MA_3pDzAbtNrEbdzmL-5_lw08__9lDuoI9q9aJcHxGZ7PuUOwp_AxkNsH-YtKQ8o8juY3k7OpPyQ8qBpoyA4Rw4-zH8jtNnNAxQ0sduqTLef46bvOchtYj8PHETchtfsYVr1vUH_MA_z4B65LUIP8-eei_Ogj1zaxZ57hh48v-q1DvP2wEU-CRK7iBvv6vgD2u0N7DwYEjw681r4MF8p1SqN_Kfcb78d1G00xn6DIgoCiuhhvuI598TFraN6Iw-GyB7gw7ylGtaeLpmaKhmWYeT3-YdeexTZv3BcjbTx8zGaaajLGh672O-MG12C7dbzAbKhCw06PqlP25qKrO0piqVbCpTgsuPq3XFAmsg-Q4_EGTgnhF6jHnafTwMlaC418jPx8RUOSECf2xvassYVz26lblwjnS51idtJf_ou8oK51rqyrPUZclHFSzTVlp6YNb1xfRxgf4insYCWteyIRh8nG-6ZYcOD_XAOfcodXPsYA9SkZIgbfdw8zOv5T7kD9hNQH-PEnFImk-q0dZhXZqYT2yLlgeu1cHCYVxXLKJiWahZkqBtmQTYs2Soo0DS0giLLUCoouqbKBcXQdKugqapqFDRDlnX2V1cLumRYMA8ooTY-zNeGABahHE6b3w5urmrhj9-6lPaDj_v7o9For49o12vjR2Ljvabn7PdREJAhLgY9YttF5sZ-qVQqlTtnpUr3mJ4Or258R_rePj23JE8v9oKTNqHFUalUOgw72Y97Odhn4_DS4YCSAguybMmFcGAMxTQLhqWY0RBBRZKsAtQkExagpStaQYaKBCdDJ0u6XJANWVIKsqFrFm8wFUPTZoZUMXQDFhRLV82CahqGyR1kxTKjoS7oUJGlgq4YljUz7EpRNtc07iely5NK_fKqdvXUPBmdEuuodnUxsM8CeAZvv2rfak7_6L5EafWv8VG79fVIVllcqtdfNL8z9PwwPnrRGJJ6T9lmnPTlwTIMRStAw5SfAydpqj4bPmhpC0GEMF0odV1ReQGFsq4UVEPW4CS4imzw5pFmqpLMCzRUobUYbtkqKusK99dkuDuddonUpDN6rOs3tydX3-FZAMuVm6fbG9_-q3pLtJ-X8vB-PvwPjz8bo-9nrjOodGsGuR56_uWJVfyqGEe908FwYKgPQ_3HZuEAWcygoRsRMBRd02N0QChPIALVBZxIqiUVoKQZWgFKlqQWIAy3RPhRoAULUDFNjWFJVyeI0g3WPokr09Q1LroURXrGmBmSRgJpmsR-67LF_hqqtBR7silBuSBb0JrHoWpYEzSqpikVFM201Flk6hbUZvFpWOw8IUoVy4RmQZUUXZ4gFqoG-22ZVkHVLShNMGyEbUIkq5asqQzPUHlGNdSesa3J4V9L0udwLqvzaNdUg4d5aCpqhPyCrliGXtA1qCnJWaBYRX1ds-Cmc3lSrp1VtdGDdNTrXNWuhqcn56PWsKuehiRYedC_3pg_ncoTOaPHT92nO-uCdnT9pnpyddP67N44j9e188tL-wzewC83vn1bu21-_1ZzTsh3v--1qv0jZNGgIkvf7789jo-UcPZUHtX6PTmunJ174Sy6PNNq5d4Y39xrfsdRf7Z-_jweep1Kr3zfLA6-XGglX_86qt7XlVapLak__nqy-kRR_XZwcXGsVWq-MRgfRbOt-rV43db0ul5emHW_HUTVcxANWfxfOJvCqcZAkweEYof9q8VV6WLDEC2Jhmbc8GA_cf51TXFJL4jnOcNfQZcVaeWMD0_zKuY9tPSVs98wzUwcANn8nmECCRo8PtAt1fplVlAlc4PcoFmyxv7qkv7ME6z3LGwhsS3znGFKayKMu1J9UC41j4PRvVupX140ysf0c6N5d9udJ47m8Gvd61-Pf97VLk7H0vXFyfmDpMtHfv_yrvX5SvrWatx_nqTZ6xu7Mbi9obeP9t3gDn9xbqtIRydXk7QbPFQXCaT71-D08nQkP9SqF0PPRL2ji8vb78uI5PaUPulqz-hVhp5f-h78aEnlH9cPVrsuO7WwelPV697poCXp5_e-MRipxml9SC5--Oadr53_cL0fHb_YuSyVspAKm5hTqpgI2MV24ZxINNR2zymaoSoriWXCLpbGqEFMMWwe74ZoDOmZblQTZicdSVHMLVGPYrExnRAQtCQeDWmapaQjIyhDeTklqaZuPhOTamp8eoLmuklKZWO4hKqsdVHV_YhLVd_uH7vfqmanqZTlYlz5_zwdXtr18Sxlla5rV2dqU65f-3cXA7vclUJl8CW4GT_dHH-5Pr89b9x-1W4bMFQIXdX5fvO9rzkDp_XIpy5UiQR97aRjDT5jtVt6OEJnwd2kBirfRoLyaugMKvekP6q46GdHe6aw0-_0hih1n1wPLr8WSVB2xqWnSU307fa8XZdrCrqjoQJ5QIOwNnJbFw_f9KIRXFzM10h-4-WUZsGUlGbJyxrOFV6WkrLwspayaQi8RENteUNzpmt9Z7QLDePVci9k9r4ZBpb118vDEAoKxFfJxvqa2Li5wMblq-OGdPvl8fuw-vnuflx-ap7cq7hSNiunA49YlZsfX8amVyR2_Wu_E6gPp-VlCrTRt0SFJP7u993mt66Eeue-LI9q96ePtPoNBs2OJXfc-YLSMdfByvi5wPx-A80fd8PWRLGe_1xVaBZprVgZZlews8wM4VLGnaNmCJdS7hw3Q7iUc-fIGUIB6c6wM4R6SnqG0BDy8z67VMB4msEvmFwzYP80MJ1cN4j_BaQVXkBbWMOPWgDsonsbtw7z1B_gPAhsjx7my15rDEq-4w3iy3GlaRfsbJFtVeyATmTxGaaohSjaP6XYCfar7E_YuoqdkkscRPE3jPqemwfhnMl4jIuc-JpIvANM9sSXHtU8-DlANqHjMBXFv1kvR7iNBjbNzzvK8Wo_k1uNQb_v-fSMuMRzj5CDOniVc9ERVezMHjT1LtoOJjti5-SdOVfpskuy1Kt7JFgdu2f3ajgIsD85aOpedDpAPTDZF3uorc3Dg8gFMbwj8AD4cmw3Bo7juY0etjH13CAluheOmg5RtAsk9sVDBLc7RCfYdjB9-QBVbOQTOk45MM-tE5iZbNrNOJQ9jwYvH4bPNnLwEQq6KQci0X46FOFGEG1d-2hkpYaS30Qubgz8DLQ3c0yC08PNIN6-QUrYnyTF-fwo8y62vqsEab7nBKm_-wRp7Th88b0rmaIXH7MQvHh77JnyVlP_ZxsH3Yt2G_vE7aSm9ZljktSOgy6Y7lk7CaZ26wgHuOkjunKuLrafupPYuPYCPVWYJ3fIvTTIR5hi3yEuoiQ1Nc8dkxyVmR27q-7XXpRtuX5_5UXZDmbtloqy9aWhFEWZwrsl6l0VZVB6z1XZ7mqWbVVlcHfy65bY-Np7JKvXHJ7dSx4ydY5tBZPNu9HYb6sm24GS2lBNZvyvJltSk-0gg6-9JlsfTlNFt2p7Q7yGomxC4Sig37o4TjbxwycpiY4dezF7ZGKYUEDBqIsn6QrELXa3oHbqOJ5PkV1Btp0y_LOHTJ2bbAfRjt1I7Fdene9uJWzT1fkay5EU5bnKu1f7fZXnu15122h5vkPvtlaf787Fzdbnu-OwI4xa9rhEbAe7NL1v84clCzC2B0x3rT9271CE7ALZG1Ih2w70G5Ihu4jy-i_Ybzm-70SI7ECCblyIrDFvvQclssPyZONSZKtXCrSFR8DelQ6R3_Vlgh16ty0dskMXN6pDdujX1nTIGn18hzpkFwjYkA7ZdqDfkA7ZRZTXrkO2Hd__6ZBXq0O2DYVXrkN2mMY3rUM2EumlOkRfeL57NzqkZNO79WoR4LXBFXI7uMUsXlIdye9bm2zZvZ2Iky37uD11smXHdiNPtuzkjXvvDdxWZi8Xjpu6Ge_arJ_vXYdtCwbbEGLbCPVbVWLbivNmpdg2IvwOtdi2gr9dMbYNMLwlNbbljL5VOba2WC_VY8bCG17evR6D71uP7dC9remxHfq4WT22Q8e2p8d26ORW9dga_XyPemwXMNiUHtt2qN-SHttFnNevx7Yd4f_psVesx7YNhteux3aY0TeuxzYS66Qei34H8eeNbgkegSfPc_4Kr8axX3fPv2qTp9XCryJNmn_KHYRuxm85ZL-nLzlk_8UvOPyUuwpJ7SM4K1VPK7nGmH0HLCABboFRWDvkap7bAWVvlAsPC7v7CKCcu4yc_gik3KnTt0mT0ID9U2q1AqCwEl2VwPOnp2IqyGm_A-I2fYxYDyVKUbMXvdomHAvWRdJAWWhgN3zbWu7aJ03Pd3FaAz_IGrPOiT7SBdhXxLidK8LO773WONegPur3cQvUMKJd7AtMiN9I-RGUi-Vi-dcsUoUWdcL0kLsmbg_7IEoW6x4TbcWYeDTIVT1Eu6SFQUhRL7EAzqDlzBtiVk4L8KKLzcM2zcWRAmX2z5pHxxB2j5yBjWmu4vnIBqXon7QGQPl3ZsF0OkUfZ2NimGuJKbSEFd0wd-p7Lrgibmfdw2Ct7Fz-hc7jIWBfvlvlPZSEFnjtdhe5rVyji_we9TzaBSXf90bgckCGwkn8S8MBxTRrkzYGbRsFvdwZbpH4TOBzuCWlKdxuxeTpIBfF3TYcZNuAfZpvDb2KWXNACTtV3PHlgDR7AbGH2F9Dz2J2jLNZwyV9Nvvn8pmqifOZySINISehWZkSGhQTaJzRTgYuxT448bxWWis_6FI6MK6gSJbVqrbnE28QcLParA2zWW0hr6U1SkyccWILp2vQIy4vt61jaMSkGSW3qRGL2S2jDbKUMbtBMbGK09saBkgW02qc3y7c8SMvva3DADGTRmnteuQVG9Rz8WJ6yWjCB0XKlnVlMeVGme8X7YttSZP-ZDEHT9Jf2UZPzKmluW8dEROTciL3VQly6bLUJ7CE26uYZROpr-pjxKh2SfLL2q-YXGeTX8nBtDsO6Bq6FdNnlpybtWcxZb6OnCuLaXPzOVcR8-Zucq4i5tIt5VxFzJi7z7nKilWATedcRUygm8-5iphLd55zFTHnbivnKmIO3mbOVcSkvKGcq4hZdmM5VxWT66Zyriqmzw3mXC2JtKvS1fFMxw94hG0Ac7fEJy2CXPCFbZjpz5BnO9GTlDiDLnVpnoUwuavuew-4SdndC3GG5hpurjZcfo2Gq7LI8EmR0ycuXqhxjMQaBpwLLlRnklG9Ow5IE9kTS6J19HDK6xJ_L5TDEsnklEhQyVQjqYrIxQl71X3isLXLZeQl8vaDuche0zLP0BZcYJsju4PcBzVjVlBVkT9xyVdj90rV55N2Vicmtn0mPk6aNdmeJnuomsjcsEAsBQH7fJr7nwBUkX8vMnm-QFwoEQVecEc4kyu6yJW4rKz6JLxswikqsw6_AOjLzF4WMa47QraN61ObuD1ObSpyRRZd2hAFaJkz6aeGkIbFBe3a5oYcO9NFXrDSYEtk8IoKeDeUlMk_TRL5t7LA3riHLwqeBlc5J6zOfxVwaad8Nl_EYjVRWB-RIasGllTWIqe4_Yo1aKK0PkG27Y0YofBr68w9i9XnbJVb9ZFL6FocFmvO-eIa-fRpHb2uafUua7-GsFZ5xQW9IaxaXnFBrwkzyrso6HVhUnl7Bb0uzCOvrqDXhZLxTRX0ulAavrmCXhey7Vss6HWxeHx9Bb0ulIhvv6DXhZrxjRf0ulA-vq2CXhevWW-soDfEa9YbLOiNLMvW6yvoDbFy2lBBb2S5F22NBb0lrFVSFPTmjupiS1i1pCjod2a4sEaJDFdepeEptJ_6Kg1Pof20V2m4sPiIDNdfo-GG0HChaDUTBCa_YtFqCAuniWgt-ZTYNvbHPMUqcnW7itUQFkqxYq365OnJHi-K1uV-yLk_FFhU5D9n9AYrDypeQMFxu02aBLvNcS52oo5dTNmzqQHQfl9S3m5IBhvChZZYBlP2PATvtqe5MVhUwbM6WM59-EPWi7LxZ2SfT2iI1Qb1SQ-Ds4FNSd8m2Adtz5-AMQZq1UdNDLooAH_IZlGRZga3NPARG1fcpJuV2qZw0SaW2ifI74-X3ZIlgs0s6cwKa_N30Hx-tQJ7Ks7HQcB22s9zfQda3RQWUrFWp57v-KQV3mA4L9hFw2EK9PofslqU9T-Tg1IaeqQFju2wGVszi5_t36HwN8WLTELhn5Un16K3TGGZtkL474bZs_knrOYi4X_RR_aiLN64cy-Lm7DYizT_evzaqNw3xRd4Ust9kVPcfsX3Bibk_jHFvouWPouVuWPxnYBp1X7mbsXLKinVftZerTXdCJi1XwhTqGax3NdnezGWKorlT0-zpyOzKgoIU8hmsd7fmeUpdLNY8O_M8hTCWaz4d2Z5CuUslvw7szzFLbNizb8jyy2h4WLNrws0v7Fa86thcjaXaf7w0WdZ42l-I5Pmt4QyOZ3mF7j6AUpLqicYbme7xfWTlq0ot4SSN5b9Z-gBB5Q0Obp_qS9M92tFRf8V3a8v0_280Zm4vCj8tQxP4AulbPTyjLHbIk1EMe8K-Nw4pNH-ilRU4Mu0v6LOD_CM9heN1hLxn2XIhGo3Vv-32PYG3Ld7iJAj0ulQSqH9eZ4LJvoyv5dBiz8eK-6hYGI_Hg6O8heNhughsBBGcjrpr4hOJETLsoFJTTNQEtZuK8R_VsJcSglKBvkFJWHRtkr-74rkM_q4UiovXQLYgoMvjJ-wABQuA_wq4NISSEZHxII8_UKAwC1-x2JBnmElIHPPWTS5YCkga78rXsWTdi0gc7dZ7nMQLQak73jy-myYfH02LEI5DwYBbuCm57ai17GGb2JrIzvA8bv6GrZHw5fOJV_YSmj0wrvnl-AlWp2EZeS0jcxpM_Ni7klDhdNw8lrJSRuVe7LwbYOTJhqvCbYTFumcFhGrT9sYnDaMOpLem8vayNM2FqdNPI6JVlDiNAsjPjPaMB-_My9-c9-yY5JnllMeoySOUXjHRICK3gGYxJQ8gymlKJsvBRUvyPOogtww82AFeeGexxXkxXsOWJAX71lkQV6456El84I9jy2ZN7XmwSXz5tYiumTezFpAl6xmR5esZUeXrKc8Rk0cY2RBpJJEpGwVlZciUuZFfoHneLHnEx0PAPOIVHgAmEOkwuXWGUQqvNjPI1Lhzbh5RCq8GTePSIU32RYRqfCm2wIiWdyyIlKxsiNSlbIjUuVy8TJEqklEKlZRfyki1XQzX-VFfx64Kj-pcoCr8iCwkKJ5EJgDrsql2xngqrw5Nw9clTfn5oGrLeXbxEhpvOm2gEgtbTZNnpmbTcWI1NJycQKRWlou1hLHcLl4GYq1JIpN6YUQ1tKVRjovevMQ1vlkyYGwzps48xDWedNmDsI6d9bM1pm86TIPYZ03XeYhrC8tR5MjxZsxCxDW0xJk4sxGWoJMQNhIW6wmIGyknV4JCBuZitX577m-DMJGumxn8KI3D2GDW13yIGzwJs48hE3etJmDsMmdNTMQNnnTZR7CJm-6LIilpTVGYqRM3oxZgLCZtoJMnplbQYohbKatPxIQNtNOrwSELe70Wgbh-U9gvQzCFg-bixC20lTAVuoKmF2CSSHKpBQ1MFuKXynLpDRVMFsDXo1jtoq6GshsPTKNopfSwnLm3GlxmdT0UlpgJsDMVsgyoxnylymScI4-c_Apd1Dx3DbphLtP3f5gck7sYmccrnLlgTtw7rE_JZnFhsdDFESfdombGmZcNBzsTzo4OPcoDj5FH-Z6_s7azAfYAlAEFW-I3QAoe4q0J-Vy4uYORsHAx8DQ9sweQBT44TJpPwDIbQEomXsw3NwnrouaNt4D110MUHQWdpFoFIB-1EPb9xzgs27AqMuuu4-9Aeh7AWGfpimE56NdDO4HxG4BF-NWAFwPDFzyc4D3crlwqNi6dvgjbOpgG-M5kwHt-t6g0w0bNJHTR6TjhicnLvVYzxSHDuzNHzj7bTpAAkB95AZt0hn4uFUAgQcIBZ5rjwHyfTLEQeQS6yhepv7suRR4frzdRy089aszYK_k93HTcxzstoJwYzBC_eiUtIvdaPDaxA8oaHZxs9f3iEsnMQiAolvR2jg7p2rooBVeaPi_6FQhPU4by3tWby-XO0P9IFdKxG06xs9No-BGJysA2VRkDeDwkisZ4mmPUIKmCvqT2xEc9Ai6hE7HkT4b30fN3n-CMPqF0DPQw7g_8dh3gOMNGZmMCO2C2W9R7eVyZY89lt3J1WNMTQ2N8RZZGh2tGBK0uNZCy4QcaxvhZdJwFBg473Hb83E8Kn5AC8DHbZ9ZNGtXFEgfN9m3deaQE35qh53Bs1s4YBjBAcCPfeIz4NZ9L8h9eJ5RbXblZDoBHG-Icx_ir-mFwxQASpo9NgAfQPw9waCJ7NAG16Ogg5Gf-wDOPeDjnwPCAhtNktwH0EBt7APaRW48OZzwBEEuV2F_i-A8nFd-hPPo_hW2eWJcZHSuOLHHjZs7_VxxYkzpNFcEDdsbgabNTMldIUrcTvARUOT2iMsuXusFwEJoY0CR38EUmIWoNTAKoMlulzD3crkGxX1wPwYBxf0cW1j99-9_oPxxbnjDPcq_f_8jm7xdsvXv3_8o5keQ-Hgf8HHfRk0cTGwOrwgDEkWp7Q38InvCfA_wv5QUIWvmO0Og6Tk4YFOVuPGEa5M27YLwSfURIjQI72zQzecJH5BH2g03TubeXi5cGfn37390riumxNtqLWydo6qwkb6i0cF-lB1yB_t1RLsX7TLjAOJ2PuX-H4MKFnM=",
+    "code": "eJztXdtS4zi3vp48hSpVU__81QlYPrs39K4Q6EB3gECAHvqmSyRKIuJD2pYTwtW8w7zhPMku2Q5xEkXYTQ7Anhsq2LK1lvStb61PPu3974NjgyH2A-K5-0W4IxUBdltem7jd_eL11eeyWfzfT4W9BqK9885BSGy251NhL_oJbDzE9n7RkoqAIr-L6c3kTMoPqQhaNgqCM-Tg_eI3Qlu9IkBBC7vt6nT7GW75noPcFvaLwEHEbXqtPqY13wsH-0VYBHfIbRO6XzzzXFwEA-TSHvbcU3Tv-TWvvV-0Qxf5JEjtIm6yq-uHtNcP7SIYEjw69dp4v1it1KvN4qfCb7_tNWw0xn6TIgoCiuh-seo5d8TF7cNGswiGyA7xftFSDWtHl0xNlQzLMIq7_EOvPIrsXziuTjr46RjNNNRlDY9c7HfHzR7BdvvpANnQhQYdHTembU1F1nYUxdItBUpw2XGN3jggLWSfogfihM4xoVeoj92n00AJmkuN_Ex8fIkDEtCn9oa2rHHVs9uZG9dJt0dd4nazn76HvGCuta4sa32KXFT1Uk21pSdmTa9dHwfYH-LpXEDLWnZEc4DTDXfMqOHebhRDnwp7Vz7GALUoGeLmALf2i3rxU2GP_QTUxzgVU8okqE7a-0VlJpzYFqkIXK-Ng_2iqlhGybRUsyRD3TBLsmHJVkmBpqGVFFmGUknRNVUuKYamWyVNVVWjpBmyrLO_ulrSJcOCRUAJtfF-sT4EsAzlKGx-27u-rEc_futROgg-7u6ORqOdAaI9r4MfiI13Wp6zO0BBQIa4HPSJbZeZG7uVSqVy0D2tVHtH9GR4ee070vfOyZkleXq5Hxx3CC2PKpXKftTJbtLL3i4bh5cOB5QUWJJlSy5FA2MoplkyLMWMhwgqkmSVoCaZsAQtXdFKMlQkOBk6WdLlkmzIklKSDV2zeIOpGJo2M6SKoRuwpFi6apZU0zBM7iArlhkPdUmHiiyVdMWwrJlhV8qyuaJxP65cHFcbF5f1y8fW8eiEWIf1y_PQPg3gKbz5qn2rO4PDuwqltT_Hh53210NZZfNSu_qi-d2h50fzo5eNIWn0lU3Ok758sgxD0UrQMOWniZM0VZ-dPmhpC5MIYbap1HVF5U0olHWlpBqyBieTq8gGL440U5Vk3kRDFVqL0y1bZWVV0_01Pd3dbqdC6tIpPdL165vjy-_wNIAH1evHm2vf_rN2Q7SfF_Lwbn767x9-NkffT10nrPbqBrkaev7FsVX-qhiH_ZNwGBrq_VD_sV44QDZn0NCNGBiKrukJOiCUJxCB6gJOJNWSSlDSDK0EJUtSSxBGW2L8KNCCJaiYpsawpKsTROkGa5_GlWnqGhddiiI9YcyMSCOFNE1iv3XZYn8NVVqKPdmUoFySLWjN41A1rAkaVdOUSopmWuosMnULarP4NCx2ngilimVCs6RKii5PEAtVg_22TKuk6haUJhg2ojYRklVL1lSGZ6g8oRpqT9jW5OivJelzOJfVebRrqsHDPDQVNUZ-SVcsQy_pGtSUdBQoVllfVRRcdy-OD-qnNW10Lx32u5f1y-HJ8dmoPeypJxEJVu_1r9fmT6f6SE7p0WPv8dY6p11dv64dX163P7vXzsNV_eziwj6F1_DLtW_f1G9a37_VnWPy3R947drgEFk0qMrS97tvD-NDJYqe6oPauCNH1dMzL4qii1OtftAf4-s7ze866s_2z59HQ69b7R_ctcrhl3Ot4utfR7W7htKudCT1x5-P1oAoqt8Jzs-PtGrdN8LxYRxtta_lq46mN_SDhaj7bS-unoN4yJL_omiKQo2BpggIxQ77V0uq0sWGEVpSDc2k4d5u6vyrCnFJL4njnOGvpMuK9GzER6d5FXEPLf3Z6DdMMxcHQBbfM0wgQYPHB7qlWr_MCqpkrpEbNEvW2F9d0p94gvWehy0ktmWeM0xpRYRxW2mEB5XWUTC6c6uNi_PmwRH93Gzd3vTmiaM1_NrwBlfjn7f185OxdHV-fHYv6fKhP7i4bX--lL61m3efJ2n26tpuhjfX9ObBvg1v8RfnpoZ0dHw5SbvBfW2RQHp_hicXJyP5vl47H3om6h-eX9x8X0YkNyf0UVf7Rr869PzK9-BHWzr4cXVvdRqyU4-qN1W96p-EbUk_u_ONcKQaJ40hOf_hm7e-dvbD9X50_XL3olLJQyosMKdUMRGwi-2imEg11LbPKZqhKs8Sy4RdLI1Rg5hiWBxvh2gM6YluVBPmJx1JUcwNUY9isTGdEBC0JB4NaZqlZCMjKEN5OSWppm4-EZNqanx6guaqSUplY7iEqqxVUdXdiEtV3-4eet9qZrelHMjlpPL_eTK8sBvjWcqqXNUvT9WW3Ljyb89D-6AnRcrgS3A9frw--nJ1dnPWvPmq3TRhpBB6qvP9-vtAc0Kn_cCnLlSNBX39uGuFn7Haq9wfotPgdlIDHdzEgvJy6ITVOzIYVV30s6s9UdjJd3pNlIZPrsKLr2USHDjjyuOkJvp2c9ZpyHUF3dJIgdyjMKqN3Pb5_Te9bATn5_M1kt98OaVZMCOlWfKyhnOFl6VkLLyspWwaAS_VUFve0JzpWt8a7ULDeLXcC5m9b4aBZf318jCEggLxVbKxviI2bi2w8cHlUVO6-fLwfVj7fHs3PnhsHd-puHpgVk9Cj1jV6x9fxqZXJnbj66AbqPcnB8sUaHNgiQpJ_N0fuK1vPQn1z3xZHtXvTh5o7RsMWl1L7rrzBaVjroKV8VOB-f0amj9uh-2JYj37-VyhWab1cnWYX8HOMjOESxl3jpohXEq5c9wM4VLOnSNnCAWkO8POEOoZ6RlCQ8jPu-xSAeNpBr9gcs2A_dPEdHLdIPkXkHZ0AW1hDT9uAbCL7mzc3i9SP8RFENge3S8eeO0xqPiOFyaX4yrTLtjZYttq2AHd2OJTTFEbUbR7QrET7NbYn6h1DTsVlziI4m8YDTy3CKKYyXmMi5zkmkiyA0z2JJce5SL4GSKb0HGUipLfrJdD3EGhTYvzjnK82s3lVjMcDDyfnhKXeO4hclAXP-dcfEQNO7MHTb2Lt4PJjq07V-2xS7LUa3gkeH7untyr4yDA_uSgqXvx6QD1wGRf4qG2Mg_3YhfE8I7BA-DLsd0MHcdzm31sY-q5QUZ0Lxw1HaJ4F0jtS4YIbnaIjrHtYPryAarayCd0nHFgnlqnMDPZtJ1xOPA8Grx8GD7byMGHKOhlHIhU--lQRBtBvHXlo5GXGip-C7m4Gfo5aG_mmBSnR5tBsn2NlLA7SYrz-VHmXWx9VwlSf88JcnvObSpBWluevuTelVyzlxyzMHnJ9sQz5a2m_s82DnrnnQ72idvNTOszx6SpHQc9MN2zchLM7NYhDnDLR_TZWF1sP3UntTHxRN3sNE_ukHvpJB9iin2HuIiSzNQ8d0x6VGZ2bK-6X3lRtuH6_ZUXZVuI2g0VZatLQxmKMoV3S9S_RdlbKcq2V7JsqiiD21NfN8TGV94DeX7J4cm99CFT59hWMNm8HYn9tkoy892UZMa_JdmSkmwLCXzlJdnqcJppdmu2N8QrqMkmFI4C-q2Hk2STPHuSkejYseezR6aGCQUUjHp4kq5A0mJ762knjuP5FNlVZNsZp3_2kKlzk-0g3rEdhf3Ki_Mt8PeGivMVliMZqnOVd6v2u6rO4bsuz-H_g_p8ey6utz7fHocdYtS2xxViO9il2X2bPyxdgLE9YLpr9XP3DkXINpC9JhWy6Yl-QzJkG7O8-uv1G57fdyJEtiBB1y5EVpi33oMS2WJ5snYpstELBdrCE2DvSofI0nvWIVv0blM6ZIsurlWHbNGvjemQFfr4DnXINhCwJh2y6Yl-QzpkG7O8ch2y6fn9V4e8Wh2yaSi8ch2yxTS-bh2ylpleqkP0hce7t6NDKja9Xa0WAV4HXCK3i9vM4iXVkfy-tcmG3duKONmwj5tTJxt2bDvyZMNOXrt3Xui2c3u5cNzUzWTXev187zpsUzDYhBDbxFS_VSW2qXlerxTbxAy_Qy22qcnfrBjbBBjekhrbcEbfqBxb2Vwv1WPGwgte3r0eg-9bj23RvY3psS36uF49tkXHNqfHtujkRvXYCv18j3psGzBYlx7b9FS_JT22jXlevR7b9Az_q8desR7bNBheux7bYkZfux5by1yn9Vj8O0i-bnRD8Ag8ep7zZ3Q1jv26ffpVnzytFn0UadL8U2EvcjN5ySH7PX3HIfsveb_hp8JlRGofwWmldlItNMfsM2ABCXAbjKLaoVD33C448EaF6LCou48AyoWL2OmPQCqcOAObtAgN2D-VdjsACivRVQk8fXkqoYKC9jsgbsvHiPVQoRS1-vGbbaKxYF2kDZSFBvail60VrnzS8nwXZzXwg6wx65z4G12AfUSM27ki7PzOa48LTeqjwQC3QR0j2sO-wITkhZQfwUH5oHzwaxapQou6UXooXBG3j30QJ4tVj4n2zJh4NCjUPER7pI1BRFEvsQDOoOXUG2JWTgvwoovNwzYtJDMFDtg_Kx4dQ9g9ckIb00LV85ENKvE_WQ2A8u_Mgmk4xd9mY2KYa4kptIQV3bBw4nsuuCRud9XDYD3bufwLnSdDwD5895z3UBJa4HU6PeS2C80e8vvU82gPVHzfG4GLkAyFQfxLwwHFNGuTDgYdGwX9wiluk-RM4HO0JaMp3G7F5OkgFyXdNh1k24B9mW8FvYpZM6SEnSrp-CIkrX5A7CH2V9CzmB2TbNZ0yYBF_1w-UzVxPjPZTEPISWhWroQGxQSaZLTj0KXYB8ee185q5QddygbGZyiSZbWa7fnECwNuVpu1YTarLeS1rEaJiTNJbFG4Bn3i8nLbKoZGTJpxcpsasZjdctogSzmzGxQTqzi9rWCAZDGtJvnt3B0_8NLbKgwQM2mc1q5GXrlJPRcvppecJnxQpHxZVxZTbpz5ftG-xJYs6U8Wc_Ak_R3Y6JE5tTT3rWLGxKScyn01gly6LPUJLOH2KmbZVOqr-Rgxql2S_PL2KybX2eRXcTDtjQO6gm7F9Jkn5-btWUyZryPnymLaXH_OVcS8uZ2cq4i5dEM5VxEz5vZzrvLMKsC6c64iJtD151xFzKVbz7mKmHM3lXMVMQdvMucqYlJeU85VxCy7tpyrisl1XTlXFdPnGnOulkbaZeXyaKbjezzCNoCFG-KTNkEu-MI2zPRnyLOd6GlKnEGXujTPQpje1fC9e9yi7O6FJENzDTefN1x-jYarssjwSZEzIC5eqHGM1BoGnJtcqM4ko0ZvHJAWsieWxOvoUcjrEn8vlKMSyeSUSFDJVSOpisjFCXs1fOKwtctl5CXy9oO5yF7TMs_QFlxgm2O7g8IHNWdWUFWRP0nJV2f3SjXmk3ZeJya2fSY-Tps12Z4le6iayNyoQKwEAft6mvufANSQfycyeb5AXCgRBV5wRziXK7rIlaSsrPkkumzCKSrzDr8A6MvMXjZjXHeEbJvUpzZx-5zaVOSKLLq0IZqgZc5kDw0hDYsL2pXFhpw400Ne8KzBlsjgZyrg7VBSLv80SeTfswX22j180eRp8DnnhNX5rwIua8jn80UsVlOF9SEZsmpgSWUtcorbr1iDpkrrY2Tb3ogRCr-2zt2zWH3OVrk1H7mErsRhseacL66RTx9X0euKVu_y9msIa5VXXNAbwqrlFRf0mjCjvIuCXhcmlbdX0OvCPPLqCnpdKBnfVEGvC6XhmyvodSHbvsWCXheLx9dX0OtCifj2C3pdqBnfeEGvC-Xj2yrodfGa9doKekO8Zr3Ggt7Is2y9uoLeECunNRX0Rp570VZY0FvCWiVDQW9uqS62hFVLhoJ-a4YLa5TYcOVVGp5B-6mv0vAM2k97lYYLi4_YcP01Gm4IDReKVjNFYPIrFq2GsHCaiNaKT4ltY3_MU6wiVzerWA1hoZQo1ppPHh_t8aJoXe6HXPhDgWVF_u-M3mDlQdULKDjqdEiLYLc1LiRONLCLKXs2NQDa70vK2zXJYEO40JLIYMqeh-Dd9jQ3BosqeFYHy4UPf8h6WTb-G9vnExphtUl90sfgNLQpGdgE-6Dj-RMwJkCt-aiFQQ8F4A_ZLCvSzOBWQh-xccUtul6pbQoXbRKpfYz8wXjZLVki2MySzqywNn8HradXK7Cn4nwcBGyn_RTrW9DqprCQSrQ69XzHJ-3oBsN5wS4aDlOg1_-Q1bKs_zc9KJWhR9rgyI6asTWz5Nn-LQp_U7zIJBT-eXlyJXrLFJZpzwj_7TB7Pv-E1Vws_M8HyF6UxWt37mXzJiz2Ys2_Gr_WKvdN8QWezHJf5BS3X_G9gSm5f0Sx76Klz2Ll7lh8J2BWtZ-7W_GySka1n7dXa0U3AubtF8IMqlks9_XZXoylimL509Ps6ci8igLCDLJZrPe3ZnkG3SwW_FuzPINwFiv-rVmeQTmLJf_WLM9wy6xY82_JcktouFjz6wLNbzyv-dUoOZvLNH_06LOs8TS_kUvzW0KZnE3zC1z9AKUl1ROMtrPd4vpJy1eUW0LJm8j-U3SPA0paHN2_1Bem-7Wyov-K7teX6X7e6ExcXhT-Wo4n8IVSNn55xthtkxaimHcFfG4csmh_RSor8GXaX1HnB3hG-4tGa4n4zzNkQrWbqP8bbHsh9-0eIuSIdDqUMmh_nueCQF_m9zJo8cfjmXsomNhPhoOj_EWjIXoILIKRnE36K6ITCdGybGAy0wyUhLXbM-I_L2EupQQlh_yCkrBoe07-b4vkc_r4rFReugSwAQdfOH_CAlC4DPCrgMtKIDkdEQvy7AsBArf4HYsFeY6VgNw959HkgqWAvP0-8yqerGsBubvNc5-DaDEge8eT12fD9OuzYRnKRRAGuIlbntuOX8cavYmtg-wAJ-_qa9oejV46l35hK6HxC--eXoKXanUclZHTNjKnzcyLuScNFU7DyWslJ21U7smitw1Ommi8JthOWaRzWsSsPm1jcNow6kh7by5rI0_bWJw2yTimWkGJ0yya8ZnRhsXknXnJm_uWHZM-s5zxGCV1jMI7JgZU_A7ANKbkGUwpZdl8Kah4kzyPKsidZh6sIG-653EFefM9ByzIm-9ZZEHedM9DS-ZN9jy2ZF5ozYNL5sXWIrpkXmQtoEtW86NL1vKjS9YzHqOmjjHyIFJJI1K2yspLESnzZn6B53hzzyc6HgDmEanwADCHSIXLrTOIVHhzP49IhRdx84hUeBE3j0iFF2yLiFR44baASDZveRGpWPkRqUr5EalyuXgZItU0IhWrrL8UkWq2yFd5sz8PXJWfVDnAVXkQWEjRPAjMAVfl0u0McFVezM0DV-XF3DxwtaV8mxopjRduC4jUsmbT9Jm52VSMSC0rF6cQqWXlYi11DJeLl6FYS6PYlF4IYS1baaTzZm8ewjqfLDkQ1nmBMw9hnRc2cxDWuVEzW2fywmUewjovXOYhrC8tR9MjxYuYBQjrWQkydWYjK0GmIGxkLVZTEDayhlcKwkauYnX-e64vg7CRLdsZvNmbh7DBrS55EDZ4gTMPYZMXNnMQNrlRMwNhkxcu8xA2eeGyIJaW1hipkTJ5EbMAYTNrBZk-M7eCFEPYzFp_pCBsZg2vFIQtbngtg_D8J7BeBmGLh81FCFtZKmArcwXMLsFkEGVShhqYLcU_K8ukLFUwWwN-HsdsFfV5ILP1yCyKXsoKy5lzZ8VlWtNLWYGZAjNbIcuNZshfpkjDOf7MwafCXtVzO6Qb7T5xB-HknNjFzjha5SoCN3TusD8lmcWGR0MUxJ92SZoaZlI07O1OOtg78ygOPsUf5nr6ztrMB9gCUAZVb4jdACg7irQjFQri5g5GQehjYGg7Zh8gCvxomXQQAOS2AZTMHRhtHhDXRS0b74CrHgYoPgu7SDQKwCDuoeN7DvBZN2DUY9fdx14IBl5A2KdpStH5aA-Du5DYbeBi3A6A64HQJT9DvFMoREPF1rWjH1FTB9sYz5kMaM_3wm4vatBCzgCRrhudnLjUYz1THDmwA75iPACEMvNZ4y524g9MgKDnjVxAXIBRqzc9SUDxAIQuJXZkeg8NcXTgIX6g2I-WMz0_2uLiBwrCQddHbbwzb-DsN_AACQD1kRt0SDf0cbsEAo8Z5bn2GCDfJ0McxEMXdRUvh3_2XAo8P9nOepmOXzdkr_73cctzHOy2g2hjMEKD-JS0h914kjrEDyho9XCrP_CISydzHQBFt-I1eHZOxTJAO7qg8T_xqSIanjaWd7T-TqFwigZBoZLCx3Qun5rGIIpPVgKyqcgawNGlXTLE0x6hBE0VDCa3PTjoAfQInY4jfTJ-gFr9_wQRykqRZ6DP5jTx2HeA4w0ZaY0I7YHZb17tFAoHHnv8u1toJNidGprgOrY0PloxJGhxrYWWCTnWNqPLsdEosCC4wx3Px8mo-AEtAR93fGbRrF3xRPq4xb7hM4ec6JM-7Aye3cYBwwgOAH4YEJ8FSMP3gsKHp8jtsCs000BzvCEufEi-2hcNUwAoafXZAHwAyXcLgxayIxtcj4IuRn7hAzjzgI9_hoRNbByMhQ-giTqYQR25SRA60QmCQqHK_pbBWRS_fozz-D4ZtnliXGx0oTyxx02aO4NCeWJM5aRQBk3bG4GWzUwpXCJK3G7wEVDk9onLLpLrJcCm0MaAIr-LKTBLcWtglECL3ZZh7hQKTRa4d-MogAtsAfefv_6G8se54Y32KP_89bds8nbJ1j9__a2YH0HqI4HAxwMbtXAwsTm68syYI8KoF_pl9iT7DuB_kSlG1sz3jEDLc3DAQpW4ScB1SIf2QPRE_AgRGkQso5tPAR-QB9qLNk5ib6cQrcD889ffOtcVU-JttRa2zlFV1Eh_ptHebpyFCnu7DUR7550DxgHE7X4q_B-ekDuo",
     "steps": [
       "leveling-1-12",
       "leveling-12-28",
@@ -9419,7 +9407,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T23:00:05.339Z"
+    "checkedAt": "2026-11-30T16:51:58.482Z"
   },
   "ratings": {
     "tankiness": 6,
@@ -10310,7 +10298,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "3365cc3e0780",
+  "seedHash": "94d5e70374af",
   "guide": {
     "summary": {
       "text": "Poison Ranged Animate Weapons measure 75.8k at red maps and 108.1k at pinnacle. The animated bows poison from range while you position, and the build needs no unique.",
@@ -10325,7 +10313,7 @@
       "factsHash": "e7edc6bcfdffb8b3"
     },
     "leveling": {
-      "text": "Level the melee Animate Weapon through the campaign and into white maps. Animate Weapon of Ranged Arms is transfigured, so it only arrives from the Divine Font or from trade, and the guide recommends the swap only then. The first checkpoint measures 369 life and 476 damage; the second measures 2.9k.",
+      "text": "Level the melee Animate Weapon through the campaign and into white maps. Keep it at the gem level shown in each campaign step until you have the Dexterity for the next upgrade. Animate Weapon of Ranged Arms is transfigured, so it only arrives from the Divine Font or from trade, and the guide recommends the swap only then. The first checkpoint measures 369 life and 397 damage; the second measures 2.5k.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -10333,7 +10321,7 @@
         "gates.leveling-1-12.metrics.dps",
         "gates.leveling-12-28.metrics.dps"
       ],
-      "factsHash": "169be389e42f39c5"
+      "factsHash": "5ee5dfec3efc33a4"
     },
     "maps": {
       "text": "At red maps the build measures 75.8k damage, 28325 effective life and 10184 physical max hit. Animate the first pack's bows, then keep the swarm moving with Flesh Offering.",

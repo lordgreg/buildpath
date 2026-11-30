@@ -496,7 +496,9 @@ guide:
     signed: { by: "maintainer", at: "2026-11-27T00:00:00Z" }
   leveling:
     text: >-
-      Level with Rolling Magma into Fire Trap; the first checkpoint measures
+      Look for Intelligence on an early ring for Rolling Magma. Before switching
+      to Fire Trap, find Dexterity on jewellery and upgrade those rolls
+      through the campaign. The first checkpoint measures
       {{gates.leveling-1-12.metrics.life|int}} life and
       {{gates.leveling-1-12.metrics.dps|dps}} DPS, and the second measures
       {{gates.leveling-12-28.metrics.dps|dps}} DPS with Fire Trap. Fire Trap carries

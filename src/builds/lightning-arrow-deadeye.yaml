@@ -97,9 +97,6 @@ ratingEvidence:
     limitations:
       - >-
         Chain falloff against spread packs is not observed.
-      - >-
-        The estimate is independent of the campaign mana finding and is not
-        lowered by it.
   cost:
     status: ESTIMATED
     confidence: low
@@ -124,9 +121,10 @@ ratingEvidence:
     gap: >-
       The campaign route cannot be scored at this revision. The audit's
       leveling estimate rested on baseline mana fields (negative
-      manaUnreserved from 12-28 onward) that the in-progress generated revision
-      materially fixes, so an old estimate would describe a route the guide no
-      longer measures. Re-review after the revision is integrated.
+      manaUnreserved from 12-28 onward) that the integrated mana and attribute
+      correction materially changes. An old estimate would describe a route the
+      guide no longer measures, so it stays unmeasured until a separate campaign
+      review.
 
 guide:
   summary:
@@ -142,8 +140,7 @@ guide:
       Level with Lightning Arrow and added lightning, then add the critical
       supports as they unlock. The first checkpoint measures
       {{gates.leveling-1-12.metrics.life|int}} life and {{gates.leveling-1-12.metrics.dps|dps}} damage;
-      the second measures {{gates.leveling-12-28.metrics.dps|dps}}. Keep a mana flask until
-      leech and reduced cost are online.
+      the second measures {{gates.leveling-12-28.metrics.dps|dps}}. Keep the mana flask and follow the listed Precision cap through white maps.
     facts: [gates.leveling-1-12.metrics.life, gates.leveling-1-12.metrics.dps, gates.leveling-12-28.metrics.dps]
   maps:
     text: >-
@@ -158,6 +155,7 @@ guide:
       {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
       {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Keep the mark up, fire
       from outside slam range, and do not treat evasion as a guarantee.
+      At red maps, drop Grace to make room for higher-level Precision. Keep the mana flask equipped and pause between bursts when charges run out.
     facts: [gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit]
 
 gearProfile: bow
@@ -194,10 +192,12 @@ steps:
               - Flame Dash
           - slot: Helmet
             gems:
-              - Precision
+              - name: Precision
+                maxLevel: 1
           - slot: Boots
             gems:
-              - Clarity
+              - name: Clarity
+                maxLevel: 1
         flasks:
           - slot: life
             name: Medium Life Flask
@@ -226,7 +226,8 @@ steps:
               - Herald of Thunder
           - slot: Helmet
             gems:
-              - Precision
+              - name: Precision
+                maxLevel: 1
               - Flame Dash
           - slot: Gloves
             gems:
@@ -274,7 +275,8 @@ steps:
           - slot: Helmet
             gems:
               - Grace
-              - Precision
+              - name: Precision
+                maxLevel: 1
           - slot: Gloves
             gems:
               - name: Cast when Damage Taken
@@ -320,7 +322,8 @@ steps:
           - slot: Helmet
             gems:
               - Grace
-              - Precision
+              - name: Precision
+                maxLevel: 1
           - slot: Gloves
             gems:
               - name: Cast when Damage Taken
@@ -368,7 +371,8 @@ steps:
           - slot: Helmet
             gems:
               - Grace
-              - Precision
+              - name: Precision
+                maxLevel: 1
           - slot: Gloves
             gems:
               - name: Cast when Damage Taken
@@ -414,7 +418,6 @@ steps:
               - Herald of Thunder
           - slot: Helmet
             gems:
-              - Grace
               - Precision
           - slot: Gloves
             gems:
@@ -448,7 +451,6 @@ steps:
               - Herald of Thunder
           - slot: Helmet
             gems:
-              - Grace
               - Precision
           - slot: Gloves
             gems:

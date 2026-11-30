@@ -136,7 +136,7 @@ ratingEvidence:
       - >-
         No campaign playtest exists.
 
-gearProfile: caster
+gearProfile: minion-golem
 
 tree:
   targets:
@@ -436,8 +436,10 @@ guide:
     facts: [mainSkill, ascendancyId, gates.maps-red.metrics.dps, gates.endgame-pinnacle.metrics.dps]
   leveling:
     text: >-
-      Level with skeletons until the golem gem unlocks, then bring the Stone
-      Golems with you. The first checkpoint measures
+      Level with skeletons until the golem gem unlocks and your jewellery
+      supplies enough Strength for it. Before maps, look for Strength on
+      a ring and belt. Early Dexterity on gloves helps with Desecrate. The
+      first checkpoint measures
       {{gates.leveling-1-12.metrics.life|int}} life and
       {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
       {{gates.leveling-12-28.metrics.dps|dps}}.

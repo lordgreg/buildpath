@@ -1276,7 +1276,10 @@
             {
               "slot": "Helmet",
               "gems": [
-                "Clarity"
+                {
+                  "name": "Clarity",
+                  "maxLevel": 1
+                }
               ]
             },
             {
@@ -1338,7 +1341,10 @@
               "slot": "Shield",
               "gems": [
                 "Hatred",
-                "Clarity"
+                {
+                  "name": "Clarity",
+                  "maxLevel": 1
+                }
               ]
             },
             {
@@ -1383,7 +1389,7 @@
           },
           "points": 42,
           "measure": true,
-          "watch": "Spell Echo and Increased Critical Strikes replace Controlled Destruction and Faster Casting in the four-link. Determination, Clarity and Cast when Damage Taken with Immortal Call come online; the fifth link waits for 68 and the sixth for red maps.",
+          "watch": "Spell Echo and Increased Critical Strikes replace Controlled Destruction and Faster Casting in the four-link. Keep Clarity at its listed cap; Cast when Damage Taken with Immortal Call come online; the fifth link waits for 68 and the sixth for red maps.",
           "gems": [
             {
               "slot": "Body Armour",
@@ -1404,15 +1410,17 @@
             {
               "slot": "Shield",
               "gems": [
-                "Hatred",
-                "Determination"
+                "Hatred"
               ]
             },
             {
               "slot": "Helmet",
               "gems": [
                 "Herald of Ice",
-                "Clarity"
+                {
+                  "name": "Clarity",
+                  "maxLevel": 1
+                }
               ]
             },
             {
@@ -1483,15 +1491,17 @@
             {
               "slot": "Shield",
               "gems": [
-                "Hatred",
-                "Determination"
+                "Hatred"
               ]
             },
             {
               "slot": "Helmet",
               "gems": [
                 "Herald of Ice",
-                "Clarity"
+                {
+                  "name": "Clarity",
+                  "maxLevel": 1
+                }
               ]
             },
             {
@@ -1571,15 +1581,17 @@
             {
               "slot": "Shield",
               "gems": [
-                "Hatred",
-                "Determination"
+                "Hatred"
               ]
             },
             {
               "slot": "Helmet",
               "gems": [
                 "Herald of Ice",
-                "Clarity"
+                {
+                  "name": "Clarity",
+                  "maxLevel": 1
+                }
               ]
             },
             {
@@ -1655,15 +1667,17 @@
             {
               "slot": "Shield",
               "gems": [
-                "Hatred",
-                "Determination"
+                "Hatred"
               ]
             },
             {
               "slot": "Helmet",
               "gems": [
                 "Herald of Ice",
-                "Clarity"
+                {
+                  "name": "Clarity",
+                  "maxLevel": 1
+                }
               ]
             },
             {
@@ -1744,15 +1758,17 @@
             {
               "slot": "Shield",
               "gems": [
-                "Hatred",
-                "Determination"
+                "Hatred"
               ]
             },
             {
               "slot": "Helmet",
               "gems": [
                 "Herald of Ice",
-                "Clarity"
+                {
+                  "name": "Clarity",
+                  "maxLevel": 1
+                }
               ]
             },
             {
@@ -2125,7 +2141,8 @@
           "gems": [
             {
               "name": "Clarity",
-              "level": 1
+              "level": 1,
+              "maxLevel": 1
             }
           ]
         },
@@ -2192,7 +2209,7 @@
           -15
         ],
         "chaosResist": -25,
-        "manaUnreserved": 7,
+        "manaUnreserved": 62,
         "manaCost": 22,
         "nodes": 29,
         "sockets": 0,
@@ -2708,7 +2725,8 @@
             },
             {
               "name": "Clarity",
-              "level": 5
+              "level": 1,
+              "maxLevel": 1
             }
           ]
         },
@@ -2768,15 +2786,15 @@
         "dpsSource": "player",
         "life": 1417,
         "energyShield": 641,
-        "ehp": 2713,
-        "maxHit": 2830,
+        "ehp": 2702,
+        "maxHit": 2781,
         "resists": [
           -10,
           -10,
           -10
         ],
         "chaosResist": -25,
-        "manaUnreserved": -252,
+        "manaUnreserved": 89,
         "manaCost": 30,
         "nodes": 41,
         "sockets": 0,
@@ -2800,13 +2818,6 @@
             "level": 5,
             "attribute": "dex",
             "required": 53
-          },
-          {
-            "gem": "Determination",
-            "slot": "Shield",
-            "level": 5,
-            "attribute": "str",
-            "required": 83
           },
           {
             "gem": "Herald of Ice",
@@ -3443,10 +3454,6 @@
             {
               "name": "Hatred",
               "level": 5
-            },
-            {
-              "name": "Determination",
-              "level": 5
             }
           ]
         },
@@ -3459,7 +3466,8 @@
             },
             {
               "name": "Clarity",
-              "level": 8
+              "level": 1,
+              "maxLevel": 1
             }
           ]
         },
@@ -3525,15 +3533,15 @@
         "dpsSource": "player",
         "life": 3477,
         "energyShield": 1194,
-        "ehp": 17864,
-        "maxHit": 8146,
+        "ehp": 16832,
+        "maxHit": 7753,
         "resists": [
           75,
           75,
           75
         ],
         "chaosResist": 15,
-        "manaUnreserved": -465,
+        "manaUnreserved": 166,
         "manaCost": 57,
         "nodes": 77,
         "sockets": 2,
@@ -3564,13 +3572,6 @@
             "level": 19,
             "attribute": "dex",
             "required": 95
-          },
-          {
-            "gem": "Determination",
-            "slot": "Shield",
-            "level": 19,
-            "attribute": "str",
-            "required": 151
           },
           {
             "gem": "Herald of Ice",
@@ -4662,10 +4663,6 @@
             {
               "name": "Hatred",
               "level": 19
-            },
-            {
-              "name": "Determination",
-              "level": 19
             }
           ]
         },
@@ -4678,7 +4675,8 @@
             },
             {
               "name": "Clarity",
-              "level": 19
+              "level": 1,
+              "maxLevel": 1
             }
           ]
         },
@@ -4750,15 +4748,15 @@
         "dpsSource": "player",
         "life": 4356,
         "energyShield": 1315,
-        "ehp": 27577,
-        "maxHit": 9917,
+        "ehp": 25863,
+        "maxHit": 9488,
         "resists": [
           75,
           75,
           75
         ],
         "chaosResist": 15,
-        "manaUnreserved": -501,
+        "manaUnreserved": 187,
         "manaCost": 60,
         "nodes": 89,
         "sockets": 2,
@@ -4782,13 +4780,6 @@
             "level": 20,
             "attribute": "dex",
             "required": 98
-          },
-          {
-            "gem": "Determination",
-            "slot": "Shield",
-            "level": 20,
-            "attribute": "str",
-            "required": 155
           },
           {
             "gem": "Herald of Ice",
@@ -6012,10 +6003,6 @@
             {
               "name": "Hatred",
               "level": 20
-            },
-            {
-              "name": "Determination",
-              "level": 20
             }
           ]
         },
@@ -6028,7 +6015,8 @@
             },
             {
               "name": "Clarity",
-              "level": 20
+              "level": 1,
+              "maxLevel": 1
             }
           ]
         },
@@ -6100,15 +6088,15 @@
         "dpsSource": "player",
         "life": 6488,
         "energyShield": 1621,
-        "ehp": 41037,
-        "maxHit": 13952,
+        "ehp": 38248,
+        "maxHit": 13471,
         "resists": [
           75,
           75,
           75
         ],
         "chaosResist": 23,
-        "manaUnreserved": -386,
+        "manaUnreserved": 276,
         "manaCost": 78,
         "nodes": 104,
         "sockets": 6,
@@ -6139,13 +6127,6 @@
             "level": 20,
             "attribute": "dex",
             "required": 98
-          },
-          {
-            "gem": "Determination",
-            "slot": "Shield",
-            "level": 20,
-            "attribute": "str",
-            "required": 155
           },
           {
             "gem": "Herald of Ice",
@@ -7667,11 +7648,6 @@
               "name": "Hatred",
               "level": 20,
               "quality": 20
-            },
-            {
-              "name": "Determination",
-              "level": 20,
-              "quality": 20
             }
           ]
         },
@@ -7685,8 +7661,9 @@
             },
             {
               "name": "Clarity",
-              "level": 20,
-              "quality": 20
+              "level": 1,
+              "quality": 20,
+              "maxLevel": 1
             }
           ]
         },
@@ -7761,15 +7738,15 @@
         "dpsSource": "player",
         "life": 7959,
         "energyShield": 1857,
-        "ehp": 60879,
-        "maxHit": 16892,
+        "ehp": 55229,
+        "maxHit": 16296,
         "resists": [
           76,
           75,
           75
         ],
         "chaosResist": 75,
-        "manaUnreserved": -381,
+        "manaUnreserved": 306,
         "manaCost": 81,
         "nodes": 112,
         "sockets": 6,
@@ -9408,11 +9385,6 @@
               "name": "Hatred",
               "level": 21,
               "quality": 20
-            },
-            {
-              "name": "Determination",
-              "level": 21,
-              "quality": 20
             }
           ]
         },
@@ -9426,8 +9398,9 @@
             },
             {
               "name": "Clarity",
-              "level": 21,
-              "quality": 20
+              "level": 1,
+              "quality": 20,
+              "maxLevel": 1
             }
           ]
         },
@@ -9489,7 +9462,7 @@
   "pob": {
     "ref": "v2.69.0",
     "checkpoint": "maps-red",
-    "code": "eJztXVtz2rravl78Cg0ze2bvKSSWZMt2v6R7CDm25EiSrvRmjQMC1Bib2gJCr9Z_WP9w_ZJvZHMwRgjTckrXvmmJkaz38Oh5Dzb2wX9f2y7o0SBkvneYh3taHlCv5teZ1zzMP9yfFq38fz_kDm4c3rpuHHWZK775kDuIPgKX9qh7mLe1POBO0KT8cXQm_IeWBzXXCcMrp00P858Zr7XywAlr1KuXJ8dPXNqmHndcFvI8aDvMq_q1F8rPAr_bOczDPHh2vDrjh_kr36N50HE83qK-d-l89YMzv36Yd7ueE7Aw8RXzhl81gy5vvXTdPOgx2r_06_QwXy5VytX8h9xvvx3cuM6ABlXucBByhx_my377mXm0fnxTzYOe43bpYd42ECR7RMNEszXLyu_Lp9773HF_YF6FNeh4DtHnDzzxaNAcVFuMuvXxBEgQVEp0cn4zHqxDDZt7yDJ0C-uGOW_eTWsQsprjXjqvrN1tnzN-77xQb7Imtg00b_IpC-gdDSNnDsebxrzBZd-tZx5cYc0W95jXzH76luOHqdEIzxt96XhO2U-eeK4rxNAHL6AhDXp04owitsi8KdUOTYxEe7YJdWQZ0b_xpIP9aEt9yB3cB5QCp8ZZj1Y7tHaYJ_kPuQPxEfCA0sQWw6M9dlE_zOOp3SWOaHng-XUaHuZ1bJsFy9atAiQawgUEiWkVkEkMu4ChZRoFjBDUCpgYOipg0yB2wdB13SwYJkJE_Ev0POCMu_QwX-kBWIQo2kS_HTzcVaIPv7U474Tv9_f7_f5ex-Etv0FfmUv3an57v-OEIevRYvjCXLco1NgvlUqlo-Zlqdw64Re9u4eg3a80Lq5szSfFl_C8wXixXyqVDqNF9oerHOwLO_ysOaCGYUGHll6IDGPa2BpaB-pIK0CsafbQUtAm2CggiDU4thrS8Mh2GkLGtAWxaRgFrBMCp6yJTWLCAraJbhV03TaMgm5hggq6ZZrWrK0LRMO2VSAQI23K7riIrBUZ_rx0e35y2ryr3Fnli95t6B1X7u4rV_dXj9Wu83IVlvHTXeyQm-cW-nzd61SOXgbU0T8Vn3vX34qMFz9h8zgwu8WLDTkKW5baW6aJjQI0LQRHntMMnUz7D9rGD3iREKzLfAkRwSOPmsiA037FyJTspIJh6RpK-rhAoA7tAsGmbSf9jewiXpW_P439_b123r9gdnlQu-Snp3fa5_p95er21r2Ej5-Mx9d25_i5xNHJ74PjRv3TMdLr7teA3JyN_X_SC4yu_mJ-_9bzg9tzO8LBy0W31zX1rz3yxwteJx6g8Bw0iVmAFhKeMUgCI7ohLGsSvWBCiNKQsbFFClDTba0ANcM0RhhCuvgcIwlbllGAumaYBWhoRB9hi5hiTBJhlkWMArQN25hGm2YZaIw5jLUx8qyISyL8GZr4l5i6NoVFZJmGXkA2tOW41E17hE5sWniEUQOJz4Zl6ym8QphCrWmLM8fY1TAhBV2zoDbCMdRNVNChbdlzMa3byNAFsiGexreBIpRDO411pI8Qb1gmwWPcI8OeRX-BYNskyT2A7SJZ1R54aN6eH1Uuz4x-jR6_NG8_H53wky9PzvNR7-L8qt8osYr28ZPvF5l7U_nY73e_V-6uvmqI3AdPt0_1aK9Un08vmTb4_nDy8a5-egkf4MeHwH2sPNa-tPR2S4u586haa9qjPVR-1W-em3_Q8y9P3v3XY-e651vOy823av_LpeeeFR39I-p66FurQi5KndLnXttk9xHHhkft7za-PbcbNxjhKCjq-v3LRfdzhRTNXrVYvDCLPePqD8-f2XO_HcS5dBibbPhXtJeijSYgkgeM07b4c5QRzg6MsJEYOEyMxJ6enH-zG1y3oUCZLsBkLN7v0Vl3aNdDm6x17xuWsYgBLGhrCR5A2diA2OLbZTnBsDXyc8wAiYELBFpYn7CEGC-4okAMDU9lp5a2Irp4Kknp4v7q7kvvlNymacOrDL6STw9W6B2XzUt-gm7unzvXvHXU0h7P777Aj-HDoBKH2lPt4fvj_YNb7T4-8MfX9jn74t759bMo9PYfvIubeuvUamJcbYb0GOk3uIU-f9T0PvoakGvyNEUfj5VO0PScb_WgY3_zq0VW-nR7GhhdfBPM0ghqVxrP9Shkf21d3zLjqReYXbsSh-7jR-spEHTyXKRfi-VmqbQMpUTInjCFqc-jlBT3jIq4jVEKJGYmXkFYKxAs0LgOhjF0zVDwjEnsFbKNIeq-Wc4xTctaxDxIjzhnyD-6tjwLEVu3V8dFiOiCkYhGsvGSZhGkYCfdMlQcBa31MZW9KqZ67ieY6tS6rh4dPZ1UtTu3dQlP29bvnaPW57OrWkbGalqVh7Pzu4f6qffg3qkTni8PXww-Yq7w63ky8flYfNUr501rIGew08-3xbioeHg2Hrrtbrn-rTOVCLXbjl5MM9nrN_MG10sNaP3x1Kt32DgxQsHKGU0wwISnbDiP0FLMZ6OMzGfjjFmXPZdLI-AlBhrzB1pTS5OdJ11dJzvIvIYBpfyrQ_wPZGEd_QgXQ2gtZGRx_mV4WRfjp9gZroSjyYo4up6No79UWp3wzGrW8FHUmHv5xmq9Tzd-534wqF1WwoF2_2RfdV8IOu7zcVH6eJrILo_OH36_u796vKo-kMcNcjW6Cr6SXtusFbsfry0SkE_9s-ezILSL4-yzgr88yTj79NxlxV7X7I-L2j5snH0q3jcM9Ifn_9GM6tulCtxp7oZwLienyBvCuaScYm8I57Jyir4hVNDyFH9DSDISOISmksH3xZUEweQCiuHokoL4o0r56LLC8E_A6tHVtpkWfzwCUM95dmn9MM-DLs2D0PX5Yf7Irw9AKWj73SC-dleaLCHOFst2RtugGUt8SblTd7izf8FpO9w_E_9Eo89o-zSg9DvzmjddNxQriMNLzvGc9vCSyegLMPxmeKHSyINvXcdlfBAFq-FnscoxbThdl-fTikq02l9KrWq30_EDXqrXaV1c8Dp22k5zoX7xpDPanpk30TH6CojvwOjLoZpoZWoexHqoYfCZOh3fA3AVGPBDfuS3nzP7fzw-6Xs_5CA-OjSIvlmDnFO3TfnPm6PsOgHjg4zGGI-emGJ8aGgHuFk7HPk-D1eEimeXeS_LwGI4IYWL4dGV42JpPghqjker3WAZLkjOSfBAdBgMj6-c6Sae3h8Fi3TcQLJLlBsLHBc1euX3nIzYGI-eGPCiRkF87J8VJsjW1Cz7Hg9816X1YxryoFvjzPcyKztndoL2xgPA1Iih3nhrep86IadB2Qk585qZ9Z3MmqKz6CgYn2zlyv0isd_avLfXF7BWp0wm745uN_tZ3547PBD3P2UyxmjwxBCjIytPb7eXia0jPm8gIz2ngePWrxsXtawl2tSMhEujw8BvgOiLNebpc7MWLLvR5g1nLVsgum1kLfbW1Kx2qOue1Fp-ZgUvuy5ntVTgjk4D4vOsvC5bVqcLrxZQJ6T1csCEqG6VB-yFhplVnH-CBFRHY8BoEBiPWrlXf5G0BWq_Ut6yQm3ecOKyhbrymHIatJnnZKmw5HMm6qS--F8qo0hlzF8gSd1wtXHm-j26gn7hqMnghPxzi3px_jD8EUvWFoMT8uvpmQkzOSEH_Rb1hqkJGI7YXjC_aLf9gDtu2XHdrBnl1JRErB4eB_EXa-wqzE3Mddndv284MYfbS1k3mplvUc81pubbK6t2JTffol8FzG6oR3mQKYFJtIhT85LNYbcOpr5bvZq_Sg2yBcevsQbZsH93swbZhk83UIRs2rlvpArZhrdXf9fChn37i9QhW-g2rL0OWWE2lqEQMWZ-VPSGqxC0hYbiVm5-256e66tCtqjUrlQhu2SCJXE8d77SAOvD9S9SnmwDEesrTzbt390sT7bh0w2UJ5t27hspT7bh7ZWXJ5v27f_Kk50tT9YChbnlCZn5JfGvUp6gf0p9smFFN1SgbFirnaxQtm2DrZcoGzbAJq8UrVLPX7EW25TrN1SMbcLDb6Aa25RXN12ObcK9b7Ee25S_11uQbcK7v2BFtinnb7YkWxkY5tZk5syTQ95yTQb_KTXZFhVdY022Ra12pibbJRtspSbbogE2WpOtUM9fpSbbhuvXWJNt2sM7WpNtw6ubqMk27d63UpNtw9-rr8k27d3_1WQ7XJOtBQzJmiz-HA7fpvPIaB989_3279FVOfHpafypMvqFU_QSntHwD7mDSM3hU_PE58lD88RfwwfmfcjdRUB_Dy5LZxflXHUgXkIVMpGS9aMMIXccsAbv-34dfHa8ei6aHC36HkCUu41Vfw-03EW747Ia46H4A2v_Amyc3cXZfYyQSGlxlqQkSClJK6K63Hn3OWAhKLOg5lKeVZJ3yADcB-34fVBAvLFKKgJWivDs1we5R8dxwR1tOi5zFMsPH2b4HhwVj4pHPyaNrpSmGbFDruoHNRrQAMRskdkiEP1LCCHedgXiN0w5Xk0uh7HAKj5PiBE9MO1n_AKNJGou_V70djUQvX5KKh5Ri0ddniu3HOaBI_FxxYgxlYs77a5AadkPHBeU4j-WdND4pWGLvGQpJQmY14S5i8D3wB3zmqs2g71wcfQDiw9NEBVMC7SHmlICv9FoCea677MmqHZYwDiIc-NVWwKqCdVlDQoarhO-5C5pnQ3PBE6jIxlFkS6rZs-24znDZattx3WBeAHcClZVE2aXM3Gq4cK3XVZ7CZnbo8EKVlaT4-K4pRtz1zPmx63pkJbow8mFVDPn4pCmEPId0Wbw-E6Il5HU4QLaVMa6abmmY91MtJMIiqY4Pn4v5Gg_SoVV02yGULikJaVCqBl2YRxcUgSkLRkHoZqEVYFwBdZBagIeRsJrb_AqC4SrEEBNvHEAvO_7xSr3PTobiH5wr2WOz0jN0HGM_EH5hrJkCZRITdmjQPlE-4o4uQp3qQk8ESfPmOPxeWFSIYl0VTUjJ8LkWUAd8XDKOYFy2XXVbDsdKEttyluDkK9gWTVvLhOfl11ZTZa7EZ-RmjG3Gp-xmk93Kz5jNfduJj5jNcFuPT7jBd2F9cZnrObb9cdnrKbercdnrKboTcVnrKbsjcVnrCbwNcVnrGbktcVnXc2264rPupo31xifjSTM7kp3J1MLf6V96gKYK_vPjsvBR_Hn1Gomml6CJLlQ0c5LRmQI54bxd-I77otA8Sw679O3RoDo7pGOy2gg181arBt6o7rpSKXbMK267ojz1WiHBzSt2hgkMIUSYswVWZ-bVYkOXeIbcSFofgDUsUr2EbOVW6wt6Ho-u6m0eGdJQoEuT7tGx7PQsq6rZF-cKW5FZkMlszqDTMmbTiFnkkiJCtOomU4iR2pkjs46UemSIcHcigOUJLswIVWJjFRXSd6hoYwtxw9lwmc3u5JKVSnryuw9TxepuLZK3AU5rlLiuPt_4XHquqxJI8kUWkgNvAx0DE2lycJkedVozwwYAy6SW5lE_6jcaZMuL7e6eEyku8esxzw6L99VKSBdV10UJhLec8d1_b7Y7PKMd-mV1QXhdO55Fjge4ytRWF0GplNeJ-DfV7Hqivpvy65rKtOGt51mm8r04m2n2YYykOx2mk2UoWO302yiDB-7mWYTZUn2ttJsoizRdjTNJkqSfQtpNlFXaruWZhNlMfaW0myirNB2N80myrpsd9Nsou7vri3NNtX93USafcJp4Dlzb5BaeuFlOryry7JNdTmzpizbXOZ2sBVm2bYya1iYZVu7nInayuxiYZa927ops41YN_xWdctQ-elvVbcMlZ_xVnVT5jaxbuSN6mYqdVtU1VoJVkZrrWrfibRbpBtLqqdM5rIXvipF11XDmMqEbnHhO19mlLtkHvO9ELScHgX_RriIjP_Mh-X0bS0iC7qjIQ160U8dwUmjwWqMerWB-JFf_BOl9RlF2YVRV9Ypg8xW1tO1Ncr9G9pFpE0ZhjYatMaFoteNBhVZdZh7928IixD9J1JC3El_4kY1YSTGSBu5SVZaqVvKLk-GSj0LYurUcWWIGbGR9S9QawkRheji14IBDcMUY60JG5Yy51tY9Ku0txQ1__T2iKqTO9qkHo1_yw8Ch6dvn0t3DWQGWab6ttT9JkWzYGXEtpS4yiRvQbNAKfGmmwWWMqWLmwVR9Jypt1cdUbKzhDJTi_sEqxX5p1sElvpSTeYWgUoB6brqG--ytwiWXlh9p13WFsHSy6pbMRlbBMuuaq_oRrtl14UwQx2t6hGQ6TXM-QkUyZbvpvJ69BN5PYQZCmlVk2C3lctQSau6BLutXIZSWtUm2G3lMtTSqj7BbiuX4Q5aVaNgl5WzlboNGwWPPqvLGwVkPjdb83-7Y8xvFBjzGgX4hxoFtrLYXqJRoFCUqIo9qMkSKCNzJmorC-MM3YK5gs90C6wishXdAvQD3QKV9rMZb3arQE1ZEy_oF5Bl-wWiLNaz9AuMIiQL-wUyoygxNDRM5rwaasqKOUvHIANqhh2DGdSMaUnL0DJYH0AW3KqxqGmgMABU_RxsepvM6Rpg1RnGPyGavddgaRwok0Vl_0DBd8s5bZ42coGVCeCiDoJKZl2b7SCo9JC3EJZTZmFFPreJsDLrr1AbZYan7C_8qDazDYbVaaNuAWRvPSh0ky-sbgEs0XtYeuVlugCK5sOy6y54Xk_W7sPSyy5zO4aq_ZB94dFjtWHysdriEkIedENapTXfq8cPYo2eztZw3JAOn-9XdX0ePYku-ahWxuPH340fiZcYNXoe5GgMkoyZemD3aCCWDBw9fnA0RpeezOeJIYZsCHUTEhHJiJi1J2NMyRjBH0ntrXlj0GSMLRkztGNiFNQkwyKPT1kb5ofP0Rs-zW_enOSZUcY5ODEHy-bEgIqfC5jEFJrCFC4i62dBJXNyGlVQ6mYZrKDM3WlcQZm_U8CCMn9PIwvK3J2GFpI5O40tJNtaaXAh2d6aRReS7awZdCF9eXQhY3l0IZJxjp6YYy6DSJxEJLKL-GcRiWSen-E5me_lRCcDQBqRWAaAFCKxlFunEIllvk8jEst2XBqRWLbj0ojEss02i0gs224ziBR-WxaR2F4ekbq2PCJ1KRfPQ6SeRCS2i-RnEaln2_m6zPtp4OryoCoBri6DwEyIlkEgBVxdSrdTwNVley4NXF2259LANebybcJShmy7zSDSyBpNk2eWRlM1Io2sXJxApJGVi43EHCkXz0OxkUSxpf0khI1sqRGReS8NYSInSwmEiWzjpCFMZNsmBWEi3TXTeaZsu6QhTGTbJQ1hMjcdTVpKtmNmIEyyEmTizGZWgkxA2MyarCYgbGbdXgkIm0slq-l3vf4chM1s0c6UeS8NYVOaXcogbMo2ThrClmzbpCBsSXfNFIQt2XZJQ9iSbZeZYmlujpGwlCXbMTMQtrJmkMkzSzNINYStrPlHAsJW1u2VgLAt3V7zIJx-NdbPQdiWYXMWwnaWDNjOnAGLqyQZijItQw4s-ukLyzItSxYseryLcSyap4uBLJqSWSp6LSssp86dFZfJml7LCswEmEWHbGk0Q3mbIgnn-NUHH3IHZd9rsGb09YXX6Y7OST3aHkRdrjzwuu1nGkxIZnbgSc8J41ejDIea1jBpONgfLXBw5XMafhi9mm1yAYyFHBRB2e9RLwR4D2t7Wi4nH9amTtgNaAhsYw-9AIeDIOqLdkLgeHUAob1nRYc7zPOcmkv3JteEw_h9WtFA3qLTJ66JbnLHqb2I91bUnCAYRGOeu8ytF6Ipng-6HvvWpYCFIKDfuiyg9b1cLrKR6GpHH0Cf8RY4DSj9LuB403VDWhCn8kDYZ7zWii40jHRzQhD6vif-Zxx0PdevvYR74L5FQYMFQqwWrb10fOYlVMe6HreghVQmBvXoatn_RfKGEQlNxhKC9nK5S6cT5koJW41VSxs0PlcB6FDD5vA6JuvRyXoQ2wYCndYgjGzadl5Bi_E9UOW0A5jH_ejcwpAFIN7rBnyvRmMDvlDaAW2_J-zSbzGXRkMbwlRCmkEslkdfeTRzL5c78sNQWPZm6MyJtENHx-LGNieaZdpSkYlly0T-JOSJLOGHIai1mOvSegEENJJ78hIq0PADQF87vlg6VuW5K5zDvJDVp7ToM6_u9_dyuZvAD3PvYhzEUkTnB3XaiK8ugSt_DKIhrnLvQJW1Oy4FTnTDQe4dOKNOEL0EJoyEGM4WZz5xwgEIo6ulHdbzeS5X9r0wVwSX3ZADcXGjDpg3dkauCKqu3we9MEa6UJmK4SevHeqFwl41cXNDkzqBOIm4qtDqes1gkCsKUen4YnVAGy6t8VzuzuHiwvZ7wB3vhXni6q1RAMJfwrNO0KQcmAVQc4UOVgHUhD3JXi4XQeV5AEJOOznRr_z7z78gep_aNNE3-O8__0LW-_GGyUXNpL___Atb78HkNYGRgee_QQ8EtOM6NQrKvscDX7gZHNOQB91adNVVzD51QvEUQXFPiRBhaLqG3w2K4s1de2DqTU8FMHwpUDRX_t6bGJVTb40BNb9Nge-5zBvu1wZr8BYQK4C-w4ZuJtaYo0L2ylvRwdHe3ctF7Yu___yLpAxjadN_2-m_yeTvg_2YjHMH-zcOb103jgQbMK_5Iff_w-ZJRQ==",
+    "code": "eJztXd1y2roWvt48hYaZM3POFBJLtmW7J-mZhPy25Jck3elNx7EFqDE2tQWUXu132G-4n-SMbEOMEcK0_KV737QEZGutpU_f-tYy2Hv_-9bxQJ-EEQ38_TLcUcqA-E7gUr-1X76_O6ma5f-9K-1d26x91TzsUY9_8q60F78EHukTb79sKWXA7LBF2MPoTOpnpQwcz46iS7tD9ssfKXPaZWBHDvHd2sv7xx7pEJ_ZHo1YGXRs6jcC55mw0zDodffLsAyebN-lbL98GfikDLq2z9ok8C_sL0F4Grj7Za_n2yGNMh9RP_2oFfZY-7nnlUGfksFF4JL9cu2gXmuU35V--23v2rOHJGwwm4GI2Wy_XAs6T9Qn7tF1owz6ttcj-2VLRxDvYEXFiqWYZnlXfOhdwGzvB46r0yYZH4O12QOPfRK2ho02JZ47PgBiBKUWHZ9djwerJtKMHUOxVKibljHruOv2MKKO7V3Y32in1zmj7M5-Jv7LnKpmzJz0hIbklkTxYqbjDX3W4FrguYUH12mrzXzqt4qfvm0HUW40UmeNvrB9uxZkTzxzKfjQez8kEQn75GUxkIFnHdHokuzAHcuAGjL1-N_koL3deEe9K-3dhYQA22G0Txpd4uyXcfldaY-_BCwkJLPD1NEWO3f3y-rE5uLvKGXgBy6J9suaahkV09LMCsQKUisIYsOsIAPrVkWFpqFXVISgUlGxrqGKaujYquiaphkV3UAI83-xVgaMMo_sl-t9AKsQxXvot73723r84rc2Y93o7e7uYDDY6dqsHTTJN-qRHSfo7HbtKKJ9Uo2eqedVuRu7BwcHB4eti4Na-5id92_vw86g3jy_tJQAV5-jsyZl1cHBwcF-PMluOsveLo_Dz4YDKiqsaNDUKnFgDEs10-hADSkVqCqKlUYKWljVKwiqChxHDSnqKHYKQvpkBFVD1yuqhjGciKZqYANWVAtrZkXTLF2vaKaKUUUzDcOcjnUFK6plVjBUkTIRd7WKzCUF_uzg5uz4pHVbvzVr5_2byD-q397VL-8uHxo9-_kyqqmPt8mCXD-10cerfrd--Dwktvah-tS_-lqlrPpBNY5Co1c9X9NCqaYpXy3DUPUKNEwERyun6BqeXD9o6T-wihirmmgtIcLqaEUNpMPJdVWRIdhJFd3UFJRd4wqGGrQqWDUsK7veyKqqy1rvD-P1_u6cDc6pVRs6F-zk5Fb56N7VL29uvAv48EF_-NbpHj0dMHT8-_Co6X44QprrfQnx9el4_Y_7od7Tno3vX_tBeHNmxTh4Pu_1e4b2pY8_P6urxAPkKwcNbFSgifjK6DiDEU3nkTWwVjEgRHnIWKqJK1DRLKUCFd3QRxhCGn-dIEk1Tb0CNUU3KlBXsDbCFjb4mCzCTBPrFWjplj6JNsXU0RhzqqqMkWfGXBLjT1f4v9jQlAksItPQtQqyoCXGpWZYI3SqhqmOMKoj_lo3LS2HVwhzqDUsfuYEu4qKcUVTTKiMcAw1A1U0aJnWTExrFtI1jmyoTuJbRzHKoZXHOtJGiNdNA6tj3CPdmkZ_BauWgbN7QLWqeFl74L51c3ZYvzjVBw45em7dfDw8ZsefHu2nw_752eWgeUDryvsPQVCl3nX9_WDQ-16_vfyiIHwXPt48uvFeaTydXFBl-P3--P2te3IB7-H7-9B7qD84n9pap60k3HnYcFrWaA_VvmnXT63P5OzTo3_35ci-6gem_Xz9tTH4dOF7p1Vbe496PvraruPzg-7Bx37HoHcxx0aHne-WenNmNa9VpMZJUdPuns97H-u4avQb1eq5Ue3rl5_9YGrP_baXSOkoCVn6V7yX4o3GIVIGlJEO_1NPBeH0wBgbmYGpLuJ7-uX8693gmgU5yjQOJn3-fo_PukW7Hlp4pXtfN_V5DGBCS8nwACrGBtjiny7KCbql4J9jBoh1tYKhqWovLMHHc66oYF1RJ9SpqSyJLh4PhHRxd3n7qX-Cb_K04deHX_CHezPyj2rGBTtG13dP3SvWPmwrD2e3n-D76H5YT1LtiXL__eHu3mv0Hu7Zw7fOGf3k3QbuaZx6B_f--bXbPjFbqtpoReQIaddqG318r2gD9CXEV_hxgj4e6t2w5dtf3bBrfQ0aVXrw4eYk1HvqdThNI6hTbz65ccr-0r66ofpjPzR6Vj1J3UcP5mPI6eSpSr5Ua62Dg0UoJUb2C1MY2ixKyXHPqIZbG6VAbBTiFaQqFaxyNK6CYXRN0SU8Y2BriWyj87pvmnMMwzTnMQ_SYs5J-UdTFmchbGnW8rgIYY0zElZwMV5STIwk7KSZuoyjoLk6prKWxVRPgwxTnZhXjcPDx-OGcuu1L-BJx_y9e9j-eHrpFGSsllm_Pz27vXdP_HvvVi54Pt1_0tmIuaIvZ1nh8776TauftcyhmMFOPt5Uk6Li_km_73V6Nfdrd0IIdTq2Vs0z2bevxrXqHjSh-fmx73bpWBihcOmMxhnghacsOIvQcsxnoYLMZ6kFVZc1k0tj4GUG6rMHmhNT460nXU3DW8i8ug6F_KtB9W_Iwhr6ES6G0JzLyPz8i_CyxsdPsDNcCkfjJXG0W4yjP9Xb3ejUbDnqYdyYe_5Knf6H66B7Nxw6F_VoqNw9Wpe9Z4yOBmxclD6cZNTl4dn977d3lw-XjXv8sEauRpfhF9zvGE619_7KxCH-MDh9Og0jqzpWn3X106OIs0_OPFrt94zBuKgdwObph-pdU0ef_eBzK65vFypwJ7kbwpmcnCNvCGeSco69IZzJyjn6hlBCyxP8DSEuSOAQGlIG3-VXEjiTcyhGo0sK_I8GYaPLCumfgLrxxbapFn8yAhDffvKIu19mYY-UQeQFbL98GLhDcBB2gl6YXLo7eJmCny2x7ZR0QCux-IIw27WZvXvOSCfaPeX_xKNPSeckJOQ79VvXPS_iM_C3FzzGtzvpJZPRByD9JL1OqZfB157tUTaMk1X6ms9yRJp2z2PlvKMCr3YXcqvR63aDkB24LnH59a4ju2O35vqXHHRKOlPHvfgYfwT4Z2D0YeomWpqbe4kfchh8JHY38AFcBgaCiB0GnafC6z8en137IGIgeTcNiLbegJwRr0PYz4ej5tkhZcOCwRiPfgnF-K00DnC9cTgMAhYtCRVPHvWfF4FFekAOF-m7S8fFwnwQOrZPGr1wES7IHpPhgfhtkL6_dKZ7WendUbLI5w0kukS5tsRx7pDLoG8XxMZ49EsAzx0Ckvf-XmkCb8zNWuCzMPA84h6RiIU9h9HAL-zsjKMztDceACZGpH6rG_P7xI4YCWt2xKjfKuzvy1ETdBa_C8YnW7pzv0juN9e_2qtLWMtzptDqjr5t9rNre2azkH__qVAwRoNfAjF6Z-ny9m-jxJalSM9IaHvuVfPcKVqiTRyRWdL4bRA0QfzBCnX6TNWiir5o84pVywaIbhOqxdqYm40u8bxjpx0UdvCi5zHq5BJ3fBqQnGfpbLCoT-e-ExI7Im4tpNxUr8FC-kyiwi7OPkEGqqMxYDQIjEctfVV_EdkClV9JtyzRm1csXFZRlL_-pG_8I-cWXdlTL-iTJXTWRuW4HbGPbeInmTb9tUfRYtyO2NXkkZkw2REDgzbx0yQO0hGbS3vnnU4QMtur2Z5XVHtNHJLJaun7IPlghfX3TAmrib4n-4olLNycuFurht2gnysUsZsrQLZFxW5wXTnMrolPWGgv2EzNHZdto3oumPhs-W7-Kmp9Awu_QrW-5vXdTrW-7ii8Erm-Caj_o9e3Qq9v4LroyvX6ElVLAcGuT_1M5RWrdbSBFtVGvk61OT9Xp9Y36NS2qPVtCsGCOJ55vDQAq8P1LyLjN4GI1cn4da_vdsr4dUfhlcj4TUD9Hxn_j4xfkYxfyS6fKePx1G84fxUZj_4uOn7Njq5JyK_Zq61U8puOwcal_JoDsM4rD8v081esWda19GsqWtaxwq-gallHGF5j2bIutK-0blnH4v6Chcu61n69lcvSwDCzdDGmbm3wmkuXJW6k7S5dNujoCkuXDXq1NaXLNsVgI6XLBgOw1tJl3Un_FZQum1j6FZYu617hLS1d1h2G11K6bALt_5Qu_5QuqytdVgKGbOmSvI7Sp2I8UDIA34Og83t8jYe_ehy_qo9-fxE_TGM0_F1pL3YzvfsVf_1y8yv-V3rjq3el2xjnb8HFwel5rdQY8mfJRJQrl0GcSEtHIW2yQRC44KPtu6X44HjStwCi0k3i-luglM47XY86lEX8D1X5F6BjEZSI4AQhsdP8LFlLkNSSdsx0pbPeU0gjUKOh4xFW1JI3SAcsAJ3ksS6AP3hGaIIqNeEpcIelB9v2wC1p2R61JdOnNyV7Cw6rh9XDH7NGk1rTitmh1AhCh4QkBAlbFI4IRP_iRvCH1oDkQTG274jt0OdEJWAZM-IbH_3MukA9i5qLoB8_JAnEj5ERmofl5hGPlWptm_rgkL9cMmIM6eR2p8dRWgtC2wMHyR8LLtD42T_zVsmUWhJSvwVL52Hgg1vqt5YdBmvu5OgHJk9DENcVc7yHitSCoNlsc-a6G9AWaHRpSBlIJOSyIwHlhOrRJgFNz46eSxfEpemZwEn8TkFThNPK2bNj-3Y6baNjex7gz3Fawqxywuwxyk-VTnzTo85zRL0-CZcws5wc5-ctTZ85nz47b02mtEy7SmyknDnnpzSJkW-wMoXHN9y8gqQO59CmNNdN2jWZ66ayncBQNMHxyePdRvtRaKycZgukwgUjKTRCzrBz8-CCJiBlwTwI5SQsS4RLiA6SE3CaCa_84TdRIlyGAXLiTRLg3SCoNljgk-lE9IN7rXB-RnKGTnLkD9qX2lIkUSI5ZY8S5SMZSPLkMpZLTuCZPHlKbZ_NSpMSS4Szyhk5kyZPQ2Lzm8zNSJSLzitn28lEedAhrD2M2BKmlfPmIvl50ZnlZLkd-RnJGXOj-VmV8-l25WdVzr3ryc-qnGA3np_VOd2F1eZnVc63q8_Pqpx6N56fVTlFrys_q3LKXlt-VuUEvqL8rMoZeWX5WZOz7arysybnzRXmZz0Ls9uD2-OJib-QAfEALNWCJ9tj4D3_c2I2A01OgbNcKGnnZTMyhDPT-Bv-GQt4onjinffJbxCA-EsWXY-SUOybOd839Ep905DMt1RWXXX5-RzSZSHJuzYGCcyhBOszTdZmqireoct8wi8EzU6AmiqzfcRstTbtcLqezW4yL96YglSgiWXX6P0itKxpMtvnK8WN2KzLbJYryJy9eQk5JSIFLkyiZlJEjtwonJ01LPOlgMDcyAJISXauIJWZjGRXSd6g1Ma2HUQi44uHXUqlMsm6tHjP8kVoriUzd47GlVqcdP_PfUY8j7ZIbJnEC2GAF4GOrsg8mSuWl432woDR4Ty7pSL6R-3Oh3Rxu-XFY0buHtE-9cksvStzQDivvCjMCN4z2_OCAd_sYsW78MzygnBSe56Gtk_ZUhyWl4F5yWuH7PsyZl1S_23ReQ2pbHjdMtuQyovXLbN1aSLZbpmNpalju2U2lqaP7ZTZWFqSvS6ZjaUl2pbKbCwl2dcgs7G8Uts2mY2lxdhrktlYWqFtr8zG0rpse2U2lvd3VyazDXl_NyOzjxkJfXvmF6QWnniRDu_yVLYhL2dWpLKNRb4OtkSVbUlVw1yVbW6zErWk6mKuyt5u36RqI_FNfa2-Faj8tNfqW4HKT3-tvkm1TeIbfqW-GVLf5lW1ZoaV0Uqr2jdcdnO5saB7UjFXvPCVObqqGsaQCrr5he9sm1Hpgvo08CPQtvsE_BupVaT_ZzYsJ7_WwlXQLYlI2I9_0guOm03qUOI7Q_4bv-QnSqsLirQLI6-scwGZrqwna2tU-je0qkiZCAxpNonDuKNXzSbhqjoqvfk3hFWI_hM7wb9Jf-zFNWFsxsgbcUiWWqmb0i5PgUq9CGJcYnsixIzYyPwXcNrcRG46_7VgSKIox1grwoYp1Xxzi36Z96ak5p_cHnF1cktaxCfJT95BaLP81-fyXQNRQBapvk15v0nSLFgasS1krlTkzWkWSC1ed7PAlEq6pFkQZ8-penvZGaU4S0iVWtInWK7JP90iMOWXagq3CGQOCOeVf_GueItg4Ynl37Qr2iJYeFp5K6Zgi2DRWa0lfdFu0XkhLFBHy3oEeHIOY7aAwsX0bk7Xo5_Q9RAWKKRlTYLtdq5AJS3rEmy3cwVKaVmbYLudK1BLy_oE2-1cgW_QyhoF2-ycJfUtbRQ8BNQVNwrwbG42Z_92R5_dKNBnNQrUH2oUWNJie4FGgcRRLCv2oCISUHphJWpJC-MC3YKZhk91C8wqsiTdAvQD3QKZ99OKt3hUoCKtief0C_Ci_QJeFmtF-gV6FeK5_QJRUKQYSgNTWFdDRVoxF-kYFEBN2jGYQs2YlpQCLYPVAWTOVzXmNQ0kAYCyn4NNbpMZXQNVdobxT4imv2uwMA6kYlHaP5Dw3WKLNssbscFSATivgyCzWVOmOwgyP8QthMWcmVuRz2wiLC36S_RGqvCk_YUf9Wa6wbA8b-QtgOKtB4lv4onlLYAFeg8Lz7xIF0DSfFh03jn36ynafVh42kW-jiFrPxSfeHT3aZi9-zS_hFAGvYg0iBP4bnK_0vjubE3bi0h6f7-GF7D4TnTZO5pSltz-bnxLvMyo0e0gR2OQYMzEfa1HA1XBwNHtB0djNOHJApYZoouGEC9jERaMSFj7ZYwhGMP5I-u9OWsMehljCcakccyMgopgWLziE9GG5fQ-eund_GYdkz0zKniMmjlGFR2TACq5L2AWU2gCU2oVmT8LKtEi51EFhcssghUULXceV1C03jlgQdF6TyILipY7Dy0kWuw8tpBoa-XBhUR7axpdSLSzptCFtMXRhfTF0YVwwWO0zDHGIohUs4hEVlX9WUQi0cpP8Zxo7cVEJwJAHpGqCAA5RKpCbp1ApCpa-zwiVdGOyyNSFe24PCJV0WabRqQq2m5TiOTrtigiVWtxRGrK4ojUhFw8C5FaFpGqVcU_i0it2M7XRKufB64mTqoC4GoiCEylaBEEcsDVhHQ7AVxNtOfywNVEey4PXH0m32YipYu22xQi9aLZNHtmYTaVI1IvysUZROpFuVjPHCPk4lkozj89_ecgrBeTRli0enkIYzFZCiCMRRsnD2Es2jY5CGPhrpnUmaLtkocwFm2XPITxTDmajZRox0xBGBclyMyZjaIEmYGwUVSsZiBsFN1eGQgbC4nV_JNDfw7CRrFsZ4hWLw9hQ6guRRA2RBsnD2FTtG1yEDaFu2YCwqZou-QhbIq2y1SxNFNjZCJlinbMFITNogoye2ahgpRD2CyqPzIQNoturwyELeH2mgXh_BOkfg7Clgib0xC2iihgq7AC5ldJChRlSgENzPvpc8sypYgK5j3e-TjmzdP5QOZNySIVvVIUlhPnLorLbE2vFAVmBsy8Q7YwmqG4TZGFc_Log3elvVrgN2kr_vjc7_ZG5yQ-6QzjLlcZ-L3OEwlfSGZ64HHfjpKnAKVDDTMVDXu7own2LgNGonejJ5i9XACjEQNVUAv6xI-AuqMqO0qpJB7WIXbUC0kELH0HPQObgTDui3YjYPsugNDaMeO3u9T3bccjOy_XhKPksVPxQNYmkyd2eDe5azvP_LkVjh2Gw3jMU496biU-xA9Az6dfewTQCITka4-GxN0pleIY8a52_AIMKGuDk5CQ7xyO1z0vIhV-Kh9EA8qcdnyhYeSbHYEoCHz-P2Wg53uB8xztgLs2AU0acrPaxHnuBtTPuK5qWtKC5lYZKnDjq2X_je2NYhJ6GYsx2imVLuxuVDrIxGrsWj6gybkqQDWRZqbXMWmfvMwHVc2AoNseRnFMO_Y30KZsBzQY6QLqsyA-Nw9kBfDHn4HAd0gSwGdCuqAT9HlcBm3qkXhok4eKWzNMzPLJNxYfuVMqHQZRxCN7nS7mi7XpQifmJjHXdYQsockYWVhg8gduTxyJIIqA06aeR9wKCEls98uzmkAzCAH51g341IkrTz2-ONSPqDvhxYD6bjBIFjC11QURYb0uCOPL4SQCyaOC4tNMPCTnv8ANgB8wYLsuOCKMhB3qx5cFd8B9lEzzcgEgNiokXX7zOzeOVwLsrt2LSPIQlpA4QZ-EQ9C0PS8CT6RNfQ7Y6zCISm8SjCYRin0HLmkmV77AZTAGeIr50hvQoJ2uR4Adfxmi9AacEjuMH1ATxbakR_MzH9vREETxldwu7QesVKoFflSqgotexAC_8OIC6o-BUqqChhcMQD9KdiFfDsKHH3_rEj_ia-nwL160iB3yk_AYtHt-KxyWqtxUMr6QHpKmRxxWKt3ajF90fwuY7T9Tn19Z1iuAY4mjzg5bhAGjAhyP-2BWgMPXGu-USjGMn4YgYqRb4r3Uv_74E6K3uQ0df6L-9cefyHw73syluNH11x9_quZb8PKkvzjAsx-Cx9fQsx0CaoHPwoBDEByRiIU9J74izI8-sSN-h0P-fRduQhq6ZtALq_zhWymS06cUcfKjLAKc1WJkdP8LxA_mSbbNxGNtgBN0CAh8j_opoTRpk7UBnwYMbJquNTbHJBrRb6ydgjEhl51S3F_5648_cS46pjL5t5X_G7_8vbebZIvS3u61zdpXzUNOV9RvvSv9Hzn3DZA=",
     "steps": [
       "leveling-1-12",
       "leveling-12-28",
@@ -9505,7 +9478,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T23:00:01.644Z"
+    "checkedAt": "2026-11-30T16:51:55.126Z"
   },
   "ratings": {
     "tankiness": 5,
@@ -10137,30 +10110,6 @@
       "qualityEffect": "Supported Skills deal % increased Spell Damage",
       "qualityWorth": "recommended"
     },
-    "Determination": {
-      "requiredLevel": 24,
-      "source": {
-        "kind": "vendor",
-        "act": 3,
-        "quest": "Lost in Love"
-      },
-      "color": "r",
-      "support": false,
-      "description": "Casts an aura that grants armour to you and your allies.",
-      "effect": [
-        "You and nearby allies gain 49% more Armour",
-        "You and nearby allies gain 1026 additional Armour",
-        "+1.9 metres to radius"
-      ],
-      "tags": [
-        "area",
-        "aura",
-        "physical",
-        "spell"
-      ],
-      "qualityEffect": "% increased Area of Effect",
-      "qualityWorth": "recommended"
-    },
     "Faster Casting": {
       "requiredLevel": 18,
       "source": {
@@ -10421,7 +10370,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "311e86df3a4d",
+  "seedHash": "eaba1059a097",
   "guide": {
     "summary": {
       "text": "Ice Nova Elementalist measures 95.2k at red maps and 119.8k at pinnacle. Critical strikes and the Elementalist cold package carry the build, and no unique is required.",
@@ -10447,7 +10396,7 @@
       "factsHash": "96014a26a56acc7c"
     },
     "maps": {
-      "text": "At red maps the build measures 95.2k damage, 41037 effective life and 13952 physical max hit. Step into the pack, cast once, and keep moving while the freeze buys the next cast.",
+      "text": "At red maps the build measures 95.2k damage, 38248 effective life and 13471 physical max hit. Step into the pack, cast once, and keep moving while the freeze buys the next cast.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -10455,10 +10404,10 @@
         "gates.maps-red.metrics.ehp",
         "gates.maps-red.metrics.maxHit"
       ],
-      "factsHash": "509d4b100075e5d6"
+      "factsHash": "3032bb65286b6348"
     },
     "bossing": {
-      "text": "Pinnacle measures 119.8k damage with 60879 effective life and 16892 physical max hit. Keep the boss chilled, recast Frost Bomb for exposure, and burst inside the freeze window.",
+      "text": "Pinnacle measures 119.8k damage with 55229 effective life and 16296 physical max hit. Keep the boss chilled, recast Frost Bomb for exposure, and burst inside the freeze window. The measured setup reserves Hatred and Herald of Ice; do not add Determination. Use the mana flask for repeated casts and pause when recovery falls behind.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -10466,7 +10415,7 @@
         "gates.endgame-pinnacle.metrics.ehp",
         "gates.endgame-pinnacle.metrics.maxHit"
       ],
-      "factsHash": "52095e060f9c0321"
+      "factsHash": "6807f37c5984cc81"
     }
   },
   "ratingEvidence": {
@@ -10499,14 +10448,13 @@
       "value": 6,
       "status": "ESTIMATED",
       "confidence": "medium",
-      "rationale": "The boss button repeats, crits and overlaps on a stationary target, but it requires standing in range and the crit gear is a real investment. Six is a mechanics estimate; the baseline mana figures sometimes quoted for this build are a different axis and a different revision.",
+      "rationale": "The boss button repeats, crits and overlaps on a stationary target, but it requires standing in range and the crit gear is a real investment. Six is a mechanics estimate of the advertised boss link; campaign mana belongs to the campaign axis and does not move this endgame score.",
       "evidence": [
         "src/generated/builds/ice-nova-elementalist.json gates.endgame-pinnacle.metrics: 119k damage on the repeating boss link.",
         "src/builds/ice-nova-elementalist.yaml cons: standing in the pack, expensive crit gear and \"Slow vs cold bosses\" are authored."
       ],
       "limitations": [
-        "No sustained-uptime measurement exists; the figure assumes the character can stay in range.",
-        "The audit baseline records negative manaUnreserved from 28-38; that campaign finding is already fixed in the in-progress generated revision and is not a reason to move this endgame score."
+        "No sustained-uptime measurement exists; the figure assumes the character can stay in range."
       ],
       "facts": [],
       "comparator": null,
@@ -10515,7 +10463,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "7a25814bcc2f795d",
+      "claimHash": "d4272598e2135666",
       "factsHash": null
     },
     "clear": {
@@ -10529,8 +10477,7 @@
         "src/generated/builds/ice-nova-elementalist.json gates.maps-red.metrics: 95k damage at red maps."
       ],
       "limitations": [
-        "Coverage against spread packs is not observed.",
-        "The clear score is independent of the campaign mana finding and is not lowered by it."
+        "Coverage against spread packs is not observed."
       ],
       "facts": [],
       "comparator": null,
@@ -10539,7 +10486,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "e763fa87f4c9625e",
+      "claimHash": "ee7acc3b134b7c2b",
       "factsHash": null
     },
     "cost": {
@@ -10575,12 +10522,12 @@
       "limitations": [],
       "facts": [],
       "comparator": null,
-      "gap": "The campaign route cannot be scored at this revision. The audit's leveling estimate rested on baseline mana fields (a 7 pool against a 22 cost at 12-28, and negative manaUnreserved from 28-38) that the in-progress generated revision materially fixes, so publishing the old estimate would describe a route the guide no longer measures. Re-review after the revision is integrated.",
+      "gap": "The campaign route cannot be scored at this revision. The audit's leveling estimate rested on baseline mana fields (a 7 pool against a 22 cost at 12-28, and negative manaUnreserved from 28-38) that the integrated mana and attribute correction materially changes. Publishing the old estimate would describe a route the guide no longer measures, so it stays unmeasured until a separate campaign review.",
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "8ce56627684f0a9f",
+      "claimHash": "9af38eb5578d13ee",
       "factsHash": null
     }
   },

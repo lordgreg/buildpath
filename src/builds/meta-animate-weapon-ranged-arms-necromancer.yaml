@@ -143,12 +143,13 @@ ratingEvidence:
         src/builds/meta-animate-weapon-ranged-arms-necromancer.yaml steps: SRS
         and Absolution carry the campaign before the level-80 swap.
       - >-
-        docs/RATINGS-AUDIT.md §3 meta-animate-weapon: records negative baseline
-        net mana at 28-38 and 38-68, unconfirmed for an attack build.
+        src/generated/builds/meta-animate-weapon-ranged-arms-necromancer.json
+        gates.leveling-28-38 and gates.leveling-38-68: manaUnreserved is 122
+        and 211 after the integrated attribute/mana correction.
     limitations:
       - >-
-        The negative net mana figures are baseline and unconfirmed; leech could
-        refill them, so they are a risk rather than a proven defect.
+        The positive mana pools remove the old sustain finding; the late
+        level-80 swap is still the route's practical cost.
       - >-
         No campaign playtest exists.
 gearProfile: minion-caster
@@ -272,8 +273,6 @@ steps:
           - slot: Weapon 1
             gems:
               - Herald of Purity
-              - Minion Damage
-              - Minion Speed
         flasks:
           - slot: life
             name: Giant Life Flask
@@ -315,8 +314,6 @@ steps:
           - slot: Weapon 1
             gems:
               - Herald of Purity
-              - Minion Damage
-              - Minion Speed
         flasks:
           - slot: life
             name: Divine Life Flask
@@ -470,7 +467,7 @@ guide:
       - gates.maps-red.metrics.dps
       - gates.endgame-pinnacle.metrics.dps
   leveling:
-    text: Level with Summon Raging Spirit and Raise Zombie, then Absolution carries the middle campaign and the spectre/offering package stays alive. The measured damage at the first checkpoint is {{gates.leveling-1-12.metrics.dps|dps}}; the second measures {{gates.leveling-12-28.metrics.dps|dps}}.
+    text: Level with Summon Raging Spirit and Raise Zombie, then Absolution carries the middle campaign and the spectre/offering package stays alive. Look for Strength on jewellery before switching to Absolution, then on the belt before maps. Use Herald of Purity without supports in the Absolution steps to leave room to cast. The measured damage at the first checkpoint is {{gates.leveling-1-12.metrics.dps|dps}}; the second measures {{gates.leveling-12-28.metrics.dps|dps}}.
     facts:
       - gates.leveling-1-12.metrics.dps
       - gates.leveling-12-28.metrics.dps

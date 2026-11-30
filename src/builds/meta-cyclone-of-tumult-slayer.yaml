@@ -71,7 +71,8 @@ ratingEvidence:
     evidence:
       - >-
         src/generated/builds/meta-cyclone-of-tumult-slayer.json gates.endgame-pinnacle.metrics:
-        1.26M damage with mana positive at pinnacle.
+        661k damage with mana positive at pinnacle after the legal
+        mana/attribute correction.
       - >-
         src/builds/meta-cyclone-of-tumult-slayer.yaml cons: "Melee uptime" is a
         weight-3 authored cost.
@@ -91,7 +92,7 @@ ratingEvidence:
     evidence:
       - >-
         src/builds/meta-cyclone-of-tumult-slayer.json gates.maps-red.metrics:
-        934k damage at red maps.
+        497k damage at red maps after the correction.
       - >-
         src/builds/meta-cyclone-of-tumult-slayer.yaml pros: "Fast staff clear"
         and the block/armour shell are credited.
@@ -124,20 +125,22 @@ ratingEvidence:
     confidence: medium
     rationale: >-
       Ground Slam into Cyclone at 28 and Cyclone of Tumult at 90 is a coherent
-      route, but baseline mana is negative from 38-68, which makes sustain the
-      campaign risk. Six reflects a workable route with that unresolved risk.
+      route. The integrated mana/attribute correction leaves positive
+      manaUnreserved at 38-68, so sustain is no longer the measured limiter; six
+      reflects the three-stage transition and the absence of a campaign
+      playtest.
     evidence:
       - >-
         src/generated/builds/meta-cyclone-of-tumult-slayer.json
-        gates.leveling-38-68: manaUnreserved is -199 against a 9 cost, a net of
-        -208 at the baseline.
+        gates.leveling-38-68: manaUnreserved is 69 with a 0 mana cost after the
+        legal attribute correction.
       - >-
         src/builds/meta-cyclone-of-tumult-slayer.yaml steps: the three-stage
         skill route.
     limitations:
       - >-
-        The negative baseline pool at 38-68 is a real sustain risk; the
-        in-progress revision may change it, so confirm on integration.
+        The positive pool removes the old sustain finding, but the late Cyclone
+        of Tumult swap is still unplayed in a campaign setting.
       - >-
         No campaign playtest exists.
 guide:
@@ -161,7 +164,7 @@ guide:
       - gates.maps-red.metrics.ehp
       - gates.maps-red.metrics.maxHit
   bossing:
-    text: Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Use the bossing link and keep the staff crit window up.
+    text: Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Use the bossing link and keep the staff crit window up. Reserve Purity of Elements, Herald of Purity and Blood and Sand at red maps and pinnacle. Lifetap pays the channel cost with life. Keep striking enemies so leech covers the cost, and release the channel when there is nothing to hit. The mana pool is left for utility skills.
     facts:
       - gates.endgame-pinnacle.metrics.dps
       - gates.endgame-pinnacle.metrics.ehp
@@ -336,10 +339,10 @@ steps:
               - Automation
           - slot: Helmet
             gems:
-              - Flesh and Stone
               - Blood and Sand
               - Purity of Elements
-              - Precision
+              - name: Precision
+                maxLevel: 1
         flasks:
           - slot: life
             name: Divine Life Flask
@@ -386,10 +389,10 @@ steps:
               - Automation
           - slot: Helmet
             gems:
-              - Flesh and Stone
               - Blood and Sand
               - Purity of Elements
-              - Precision
+              - name: Precision
+                maxLevel: 1
         flasks:
           - slot: life
             name: Divine Life Flask
@@ -413,7 +416,7 @@ steps:
             gems:
               - name: Cyclone of Tumult
                 variant: CycloneAltX
-              - Infused Channelling
+              - Lifetap
               - Void Shockwave
               - Pulverise
               - Melee Physical Damage
@@ -421,8 +424,6 @@ steps:
           - slot: Weapon 1
             gems:
               - Purity of Elements
-              - Flesh and Stone
-              - Pride
               - Herald of Purity
               - Blood and Sand
           - slot: Boots
@@ -467,7 +468,7 @@ steps:
             gems:
               - name: Cyclone of Tumult
                 variant: CycloneAltX
-              - Infused Channelling
+              - Lifetap
               - Void Shockwave
               - Pulverise
               - Melee Physical Damage
@@ -475,8 +476,6 @@ steps:
           - slot: Weapon 1
             gems:
               - Purity of Elements
-              - Flesh and Stone
-              - Pride
               - Herald of Purity
               - Blood and Sand
           - slot: Boots

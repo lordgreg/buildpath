@@ -44,8 +44,7 @@ ratingEvidence:
     rationale: >-
       A 5.3k-life, 25.9k-EHP, 10.0k-max-hit pool with no strong mitigation layer
       is thin for pinnacle content. Five reflects a functional shell that cannot
-      absorb a bad burst; the unconfirmed baseline mana finding is a separate
-      risk, not the reason for the score.
+      absorb a bad burst; the score does not depend on campaign mana.
     evidence:
       - >-
         src/generated/builds/smite-divine-judgement-inquisitor.json
@@ -57,10 +56,6 @@ ratingEvidence:
     limitations:
       - >-
         The physical maximum hit is the weak point at pinnacle.
-      - >-
-        The audit records a negative baseline net mana pool at white, red and
-        pinnacle; it is unconfirmed for an attack build and could undercut
-        survival if real.
   singleTarget:
     status: ESTIMATED
     confidence: low
@@ -123,20 +118,22 @@ ratingEvidence:
     confidence: medium
     rationale: >-
       Static Strike carries the route to 80 before Smite, which is a long wait
-      for the advertised skill, and baseline manaUnreserved is negative at 28-38
-      and 38-68. Five reflects that length plus the sustain risk.
+      for the advertised skill. The integrated mana/attribute correction leaves
+      positive manaUnreserved at both leveling checkpoints, so sustain is no
+      longer a measured defect; five reflects the length of the wait and the
+      missing campaign playtest.
     evidence:
       - >-
         src/builds/smite-divine-judgement-inquisitor.yaml steps: Static Strike
         remains the leveling skill until the late Smite swap.
       - >-
         src/generated/builds/smite-divine-judgement-inquisitor.json
-        gates.leveling-28-38 and gates.leveling-38-68: manaUnreserved is -38
-        and -115, so the pool cannot pay the next cast at the baseline.
+        gates.leveling-28-38 and gates.leveling-38-68: manaUnreserved is 57 and
+        116 after the legal attribute correction.
     limitations:
       - >-
-        The negative pool is a baseline finding; it is a real campaign sustain
-        risk, and the in-progress revision may change it.
+        The positive pool removes the old sustain finding; the late Smite swap
+        is still the route's practical cost.
       - >-
         No campaign playtest exists.
 
@@ -171,7 +168,8 @@ steps:
               - Leap Slam
           - slot: Helmet
             gems:
-              - Clarity
+              - name: Clarity
+                maxLevel: 1
         flasks:
           - slot: life
             name: Medium Life Flask
@@ -200,7 +198,8 @@ steps:
               - War Banner
           - slot: Helmet
             gems:
-              - Clarity
+              - name: Clarity
+                maxLevel: 1
               - Herald of Thunder
         flasks:
           - slot: life
@@ -237,7 +236,8 @@ steps:
               - War Banner
           - slot: Helmet
             gems:
-              - Clarity
+              - name: Clarity
+                maxLevel: 1
               - Herald of Thunder
           - slot: Boots
             gems:
@@ -280,7 +280,8 @@ steps:
               - War Banner
           - slot: Helmet
             gems:
-              - Clarity
+              - name: Clarity
+                maxLevel: 1
               - Herald of Thunder
           - slot: Boots
             gems:
@@ -329,7 +330,8 @@ steps:
               - War Banner
           - slot: Helmet
             gems:
-              - Clarity
+              - name: Clarity
+                maxLevel: 1
               - Herald of Thunder
           - slot: Boots
             gems:
@@ -376,7 +378,8 @@ steps:
               - War Banner
           - slot: Helmet
             gems:
-              - Clarity
+              - name: Clarity
+                maxLevel: 1
               - Herald of Thunder
           - slot: Boots
             gems:
@@ -410,7 +413,8 @@ steps:
               - War Banner
           - slot: Helmet
             gems:
-              - Clarity
+              - name: Clarity
+                maxLevel: 1
               - Herald of Thunder
           - slot: Boots
             gems:
@@ -469,6 +473,7 @@ guide:
       {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and
       {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Stand in your
       Consecrated Ground, keep War Banner down, and strike on cooldown.
+      Keep Clarity at its listed cap and the mana flask equipped. The measured setup pays for each strike, but regeneration alone does not cover repeated attacks at full speed.
     facts: [gates.endgame-pinnacle.metrics.dps, gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit]
 changelog:
   - season: covens

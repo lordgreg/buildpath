@@ -1341,13 +1341,19 @@
             {
               "slot": "Helmet",
               "gems": [
-                "Precision"
+                {
+                  "name": "Precision",
+                  "maxLevel": 1
+                }
               ]
             },
             {
               "slot": "Boots",
               "gems": [
-                "Clarity"
+                {
+                  "name": "Clarity",
+                  "maxLevel": 1
+                }
               ]
             }
           ],
@@ -1400,8 +1406,10 @@
             {
               "slot": "Helmet",
               "gems": [
-                "Precision",
-                "Hatred"
+                {
+                  "name": "Precision",
+                  "maxLevel": 1
+                }
               ]
             },
             {
@@ -1473,7 +1481,10 @@
               "slot": "Helmet",
               "gems": [
                 "Grace",
-                "Precision"
+                {
+                  "name": "Precision",
+                  "maxLevel": 1
+                }
               ]
             },
             {
@@ -1556,7 +1567,10 @@
               "slot": "Helmet",
               "gems": [
                 "Grace",
-                "Precision"
+                {
+                  "name": "Precision",
+                  "maxLevel": 1
+                }
               ]
             },
             {
@@ -1643,7 +1657,10 @@
               "slot": "Helmet",
               "gems": [
                 "Grace",
-                "Precision"
+                {
+                  "name": "Precision",
+                  "maxLevel": 1
+                }
               ]
             },
             {
@@ -1726,7 +1743,10 @@
               "slot": "Helmet",
               "gems": [
                 "Grace",
-                "Precision"
+                {
+                  "name": "Precision",
+                  "maxLevel": 13
+                }
               ]
             },
             {
@@ -1814,7 +1834,10 @@
               "slot": "Helmet",
               "gems": [
                 "Grace",
-                "Precision"
+                {
+                  "name": "Precision",
+                  "maxLevel": 14
+                }
               ]
             },
             {
@@ -2217,7 +2240,8 @@
           "gems": [
             {
               "name": "Precision",
-              "level": 1
+              "level": 1,
+              "maxLevel": 1
             }
           ]
         },
@@ -2226,7 +2250,8 @@
           "gems": [
             {
               "name": "Clarity",
-              "level": 1
+              "level": 1,
+              "maxLevel": 1
             }
           ]
         }
@@ -2267,7 +2292,7 @@
         "dps": 350
       },
       "metrics": {
-        "dps": 735,
+        "dps": 636,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 1030,
@@ -2280,7 +2305,7 @@
           -22
         ],
         "chaosResist": -25,
-        "manaUnreserved": -113,
+        "manaUnreserved": 31,
         "manaCost": 11,
         "nodes": 29,
         "sockets": 0,
@@ -2304,13 +2329,6 @@
             "level": 4,
             "attribute": "int",
             "required": 29
-          },
-          {
-            "gem": "Hatred",
-            "slot": "Helmet",
-            "level": 2,
-            "attribute": "int",
-            "required": 28
           }
         ]
       },
@@ -2791,11 +2809,8 @@
           "gems": [
             {
               "name": "Precision",
-              "level": 5
-            },
-            {
-              "name": "Hatred",
-              "level": 2
+              "level": 1,
+              "maxLevel": 1
             }
           ]
         },
@@ -2855,7 +2870,7 @@
         "dps": 350
       },
       "metrics": {
-        "dps": 924,
+        "dps": 919,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 1337,
@@ -2868,7 +2883,7 @@
           -22
         ],
         "chaosResist": -25,
-        "manaUnreserved": -17,
+        "manaUnreserved": 47,
         "manaCost": 14,
         "nodes": 41,
         "sockets": 0,
@@ -3537,7 +3552,8 @@
             },
             {
               "name": "Precision",
-              "level": 8
+              "level": 1,
+              "maxLevel": 1
             }
           ]
         },
@@ -3612,7 +3628,7 @@
         "dps": 8000
       },
       "metrics": {
-        "dps": 25070,
+        "dps": 23063,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 2884,
@@ -3625,7 +3641,7 @@
           75
         ],
         "chaosResist": 20,
-        "manaUnreserved": -60,
+        "manaUnreserved": 94,
         "manaCost": 20,
         "nodes": 77,
         "sockets": 2,
@@ -4764,7 +4780,8 @@
             },
             {
               "name": "Precision",
-              "level": 19
+              "level": 1,
+              "maxLevel": 1
             }
           ]
         },
@@ -4840,7 +4857,7 @@
         "dps": 20000
       },
       "metrics": {
-        "dps": 47974,
+        "dps": 39320,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 3583,
@@ -4853,7 +4870,7 @@
           75
         ],
         "chaosResist": 55,
-        "manaUnreserved": -51,
+        "manaUnreserved": 113,
         "manaCost": 24,
         "nodes": 89,
         "sockets": 2,
@@ -6123,7 +6140,8 @@
             },
             {
               "name": "Precision",
-              "level": 20
+              "level": 1,
+              "maxLevel": 1
             }
           ]
         },
@@ -6199,7 +6217,7 @@
         "dps": 80000
       },
       "metrics": {
-        "dps": 105385,
+        "dps": 100819,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 4836,
@@ -6212,7 +6230,7 @@
           75
         ],
         "chaosResist": 55,
-        "manaUnreserved": -35,
+        "manaUnreserved": 25,
         "manaCost": 20,
         "nodes": 104,
         "sockets": 6,
@@ -7773,8 +7791,9 @@
             },
             {
               "name": "Precision",
-              "level": 20,
-              "quality": 20
+              "level": 13,
+              "quality": 20,
+              "maxLevel": 13
             }
           ]
         },
@@ -7854,7 +7873,7 @@
         "dps": 125000
       },
       "metrics": {
-        "dps": 168181,
+        "dps": 158389,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 5821,
@@ -7867,7 +7886,7 @@
           75
         ],
         "chaosResist": 75,
-        "manaUnreserved": -30,
+        "manaUnreserved": 30,
         "manaCost": 19,
         "nodes": 112,
         "sockets": 6,
@@ -9512,8 +9531,9 @@
             },
             {
               "name": "Precision",
-              "level": 21,
-              "quality": 20
+              "level": 14,
+              "quality": 20,
+              "maxLevel": 14
             }
           ]
         },
@@ -9585,7 +9605,7 @@
   "pob": {
     "ref": "v2.69.0",
     "checkpoint": "maps-red",
-    "code": "eJztXdtS47jWvp48hSpVU3um2gFL8rF_6F3hFGjOhG6avqFEoiQijh1sJxCu5h3mDedJ_pLtBCexFRtyomffUMSWrbWWPn1rffJp67_PHQv0qesxx94uwg25CKhdc-rMbm4Xv10flIzif78Uti6I3zpv7PSYxfd8KWwF_wKL9qm1XTTlIvCJ26T-9-GZ8J1cBDWLeN4Z6dDt4hWxm9QtAuLVqF3ffd2xR0mdDmgRdAizq06tTf2K6_S620VYBPfErjN_u3jm2LQIusT2W9SxT8mD41ac-nbx3mU2bTO7GdvJ7Ghn0-35rXbPKoI-o0-nTp1uF3fLJ7vV4pfCb79tXVhkQN2qT3zg-cTfLu46nXtm0_reRbUI-sTq0e0ilFVsqBsI6YqGFFTcTD702vGJ9YbjTliDjo5RDKylNdy3qdscVFuMWvXRAbLQnP3Di1FLpBrI3DA1A-uyiYy04y5aA4_ViHVKnlmn1zlk_jVpU3t0Gl1RUvs8YC69oh7z_NfmalrjXceqZ258wpot32Z2M_vpW8TxJlqrqa1PiU12nVhTlOokb_rNdqlH3T59HYgSTj15tUtjDZUNXcG6GeJhazOYRF8KW9cupYDUfNan1S6tbRe14pfCFv8X-C6lsUmFh7PqqL5dRGPTiW-Ri8B26tTbLiqKImFD05CETQNBSVFlrEqqrKimpCJTViRVM1RNUk2sy5ImmwqSNIhlTdIwxKakYd1Ui8BnvkW3iyd9AEsQBRPnt61vVyfBP7-1fL_rfd7cfHp62ugSv-U06DOz6EbN6Wx2ieexPi15bWZZJe7GZrlcLu80j8q7zYphPZH7B3Lnvjw-2FpPOdexi5y79ku5XN4OOtmMetna5HGYRzhURTYkTcWGBDGSkQRVQ0ESlg1TkTCCUJcwhqYmYV2Vx4OHTUODkgINTZMUZGpKFE7FNHVDUmWMjfHQKlBBkqqphpklzJKGDQVLmoqgzP8iZSzwuISMOUX-sFwxDqrln-zhvHpBvyquDWGTDKrNr7VKR0H3Pjk_7prVvmacas_HJ-ePZ2clfInHRqh0c1Hq9fWjBY6UieXYaJlI1iQTq6oEoWLqEoSaCsfGEJqGakgIKzqUkCkbZtKoYpNvVxQDj0YYK0a2cVYVEy5ntJFZwvMa7eNyxShrR9-PdjrHR3e3bTZ46Z7cnr60HzC7_vn13sWVFj1WzfptxWud3lQ89bhs1QY_drq9s45-88AeG9_cUu_ZWx0aEDakISIgkqGEFc2UFBlCSUVYD1GiGgiHUNFUQ5Z02VBjoDENXZegbCAzCT_YMNQhijSo6RLUDL5Xhzr_y7uEhsJbmjqE40hTNIX_NRRDQqqJsYQ0WdMlZMgQScgwTXWERqiqEpaRrA6RCVXZkDCSTZiOUkXTDQlrmqHPQqyMNZSIWwzxEL0aVhRJ0YOWhsLjahiynoRqqHBUj2FblmECwlXTwLqkybKMJE3WsTqOeYiRnoR8RUZGGv6xWdLmhf9vzb1e-f5pz2lWn_du5YvH5yt4UC3f9J87x5X7y3u3eoG-Hnkdq9o9Ozlv-82X8-rZg2wqD4Z9WT_b25dPn69KX0_vZFS90czm5c3-5c9v0JIR9Grfzp6dHz9O6g2ouLb3rfHdf51HSh09yKVq8-uP0yDP_exBmzyO5lP5vvLiXzK17Mqo_9jYO_eqbHD6Eswv5B3W92jjUbvHj7c9-U5v6n3aK12Yjxfq6Z31UGq9JM-337bC4tkLQxb9CuYRn1IBsIqA-bTDf6pmWLAkNOTYe22oRbUQn8-v51_m5FYUnDjDdQiRZPBjZ891JGtGnhmvG1AZzXtZMyVoQkWZyQEy364qqjZPPpDx-rEClg0tnRt0aJp8yHjNlcATSFbmxRaGPCequC0nUsX3y2dyV7l1fvo7Pb9iNJnCJihjYLRP1SN0cY3ZxaC-I8un15cvBwdWu8GqNjwe7L_cBakW7ezcXu20lM7Z00wKqZT2n2_JSwuTi-vxlFx_fIwKNH1_x7s_h7sn7d3-NSl1wxR99HKqOS9Qv2747g6-xI370vm-WnK7fdpl2uDFvygFqbv_cEceStcX6u2dU7tz3dKgXC6_g050LSOd6Pqy6QRrqrYQToGGas6RWVRZm-AXiFAeltF1w0jgGmTyNqmMAzXOKTN4R8bwfewD-XkUJCtwyEQY8r1iPtJ1BednJYwg5tyE9MUwFDSwkpenzHnx1P3TGE-dV8sl9-Dw2_ejne97B67xk7U6ckWT7we7Jyws-cn347bsaVW0d2Kd9r_uJZQ4P38eKu2uWfVap6ftgK_IN6vXv90_aO1XDtkt3rGub35c3x89-_eHB3s1ciDrMd6ixpl5gwMhuX-vXB-0zkuCEujyoLvXseExI-OlUPcugccucP2sL2OdPNXlM4zuHlrnw9LI8_Tru95ez9R05e6Z9d_JZ3wevNKUiVP5bJz4TCUj8ZlqWsMAqrGGqVQaIDLWUE9tyCEaa2gskXMhRuok8SqqjD4a-8qqoklINlS0cibWDTyLj9XgPJpqqO_kZk0x_6UMrc2Joesxht6pymcPl-rRnuZdWa2sFaV6fTK4fGk_3JoX9Ojuq3x4ffl8tnf67ebmqvT1uPHNPbreC0Xpt_2vV_WD7kic3tKvD7XK97Of9TPvoTKsMK_9es2Hdz9Yjz5f6U8Y3jd-3Oy4Rxc4rDSv-y33_LDuPKGHXie54izftM8J-dk1q07n8c71LivPnv7tqHd5rDX0CRF7atIXE1_fm5GYrZt9Rbm2tV7H1Don7sn5q6g1bkeLSNrhhabdeU2ua_MJ23HmhjCdkcepG8JUSp7gbghTOXmCvCFMJ-Vx9obQyEjfEJpC_t7kVw84j3MsesPLCPxHlfrDSwnRT8DqwXW1qWX9sAWgNrm3aH276Ls9WgSe5fjbxR2nPgBlt-P03PAqXfm1C3620LYK7YBmaPEp9Umd-GTzyKcdb7PC_wStK7RzVKPVluMXQTB1Mre2SSe6NHJUoyDcFl18VIvgsUcs5g-CxBT9z8-8RxukZ_nFSbcSfNjM5US11-06rl-u12mdX8raIx3SpLN8Cg-q0M7Uca_eBbsA3weGOyM30crcPCCeT92y75Na28vsZPyouIfhdjA63dzd2wrtF2P6hpKuYwP4fkBXbdalrndK3HZGUF-4zgOt-cyiN5S0bep58fiE5_uPB8IzRuFRlj_6Bxbp0D3itTK6FWsfG22-EYRbI1fgckf6kFod6r9_nC9cWmO8Ps48yqP2r-GIbVxNNHYcx_feH4xdi7jMH2QMxaj1ayBGmxYYhs1h1ptMgCjp8uoHzoDmvyMDar92Blyde0d2zaXEo_Vdl_n8_p-q77I2ze5p-gliqB22AcNGYNRq7hH4JWsAY_kAOaQusernjaPazLmddMSrR-Fm4DRAsGPuVc2vUAqsQMgcEt_lt6dlG9qocWxUoy2rqeHnVMtUXJIZ3VHb1whEGxYYgNQqBifdNvSBqxg4vxpwrcuY1VVr-xbtUJvfqRxYdMP8Vt6aJsyZEyeK-z3aFbkNnpjfmqp19H99rTM_FPyStQ6Uf7liZ36YX2qxM8f0uIICZ0Gl2vxK8UxjWbGcPp1DqROx2C7x_JsWtUOGjh7xyEh__Njz8SNjqzrE88FTi9pD8o9azH2RJ3uZ0uk4rk-sXWJZWWuVsUNipB5tB-GOyCf8IWveRa3tLmJepBbAifcNf-QC-F-yjrdCP9enAl5hENalBF5hCJayoDtH_37NGn8F47_gGn_ZQ76GRf4qRnVR12aXPJq_SJm_Apm38DIfLlnxrXmdv5CZkVroq1OP_HzgKh-tYGVrJferrc7P9anyVxiEdany1ykEOXGferwwAIubB7-kClgFPhasApY95GuoAlYxqgtSAcsezf-pgLVVAcuGwpqrgIWEI1UFaFMP1P4qKgD9W2TAkh1dUx2w5CispRBYdQxWrgSWHIDlPMM1Rwd_fa2zLAQsU-wsY9DXXe0sa1yXIXeWMZ6_oN5ZFgSWK3iWAYaPpHjmFo9UyaNPvaHiI0se-G-RPCt0dI0kzwqjsDaSZ51isBLJs8IALEfyzNHBX1PyrAIBi5Y8yx70dZQ8qxjXRUmeZY_n_yTPGkueZYNh3SXPQuIRlzzh_170HZTvjD6BF8fp_AiuKfH_bkf_nQwfugk-nzJs_qWwFTgYvfuM___66jP-K3rt2ZfCVfDWmc_gtFw52i1UB_yTQR7jFcxTkFcLJ47dBDvOUyE4LOjuM4CocBk6_RnIhaNO12I15nv8R7le9wAGvgMUGYw-VBNNl4L6O2CjGiksHUDwQZggFryLuIFIaGAryAGFa5fVHNemWQ38hFRuXSf8og_gHxxK7BwLO7936oNC1XdJt0vr4IQSv0VdgQnRe-o-g53STmnnbRYpQouaAYUWrpndpi4ICXXeMVFnxMTxvULFIX6L1SkIpvF7LIBjaDl1-oHKEuBFE5tHLb8QjRTY4T_mHB1d2D3p9CzqF3Ydl1igHP7IagBEv3MLXqdT-CknYteSLTGElrjMbsLCkevY4IrZzXmHwZzZOXpD51EIguWFGd5DWWiB02i0iF0vVFvEbfuOw6W66zpP4LLH-sJJ_KZwQDHNWqxBQcMiXrtwSussOhM4CLZkNCWxWzF5dohNom6rHWJZgH_Iaw69ilmz5zN-qqjjyx6rtT1m9ak7h57F7Bhls1CSTeUzRRXnM4OPNIQJCc3MldCgmECjjHbYs7myPnScelYrP2lyNjDOoEie1SqW4zKn5yVmtXEbxrPaVF7LapSYOKPEFkxXr83spNw2j9CISTNMbq9GTGe3nDYgOWd2g2JiFae3OQQIiWk1ym_n9uA5Kb3NwwAxk4Zp7frJKVV9x6bT6SWnCZ-wnC_rIjHlhpnvjfZFtmRJf0jMwcP0t2ORF-5Uau6bx4iJSTmW-yqM2H5a6hNYktirmGVjqa_iUsKpNiX55e1XTK7jyW-PkY5j1-fQq5g986TcvD2LGXO853KH-q2B58-hWzEPrkemx2KyXHymx2KyXE2mx2KGXFKmx7Ok_aozPRbT5sIzPRYT6OIzPRYz6cozPRZz7rIyPRYT8DIzPRaT8oIyvSJm2YVlekVMrgvK9IqYPReY6ZU8sn5-mV6Ng-qqfLU_1usDfaIWgIXvzGV1RmzwlW8Y609H451ocSIew7SSmt0hjO96veI7rAsSFyLl2YajdTRcUUSGD0urLrPpVGWlx9Zr4MTgQmUsBV60Bl7s5ojomkFANJqcvBeioDAzEgoziHNVZooqcnHImRcu6_B12jTKFHn7yZjmzNfiUlenXOCbo_soCp-UnLlI0UT-RIXmCXNscDFZKuR1YmjbAXNp3Kzh9iw5S9FF5gZladnz-Nek7P94oELce5HJk2XpVGEq8CIxwrlcMUSuRMVsxWXBJaKEUjZv-AVATzM7bcQS3RGybVQVW8xuJ1TEIleQ6DKOaIDSnMk8NVQhDYvL6LnNDRQ50yKON9NgKDJ4Rt29GkrK5x8S-TezrF-4h-8bPDzLOaEmeCvgsk75fL5kXrjbY31eDaTU8yKnEvvNvHR3SCzLeeKEklzR5-55Pot3ubvNs3pXTSvnc_eaZ-Xuskdc_2UOverCSmWNy3ldWLOscTmvCfPJL1HOa8KU8vHKeU2YRdaunNeEgvFDlfOaUBh-uHJeE7LtRyznNbF0XL9yXhMKxI9fzmtCxfjBy3ldKB4_VjmvZ74Hbb7lvJ75JrR9n7o2Sb0NLXfHeRas51fN62LZtKBqXheLpsyr83n7NYWlSoZ63lhRWWwKi5YM9fzKDBeWKKHheC0NzyD9lLU0PIP0U9fScGHtERquraPhutBwoWY1YgSG1liz6sK6aahZy67PLIu6gyTBKnJ1uYLVENZJkWCtuOzlxRpMa9Z0P1DhDwxLGP05Jjd4ebDreD7YbzRYjVG7NihETlxQm_ou8akH1N9TqtsFqWBDuM4SqWCfP_iRdKfVRAymRfC4DEaFT38grYT0P0P7xp-1B6c9y2ddi1EXNJzh89lDoAaPrIIW8cAfyChheSy45Z5LeFxpzV-s0jaEazaR0j4kbneQdheYCDbjpDOuq43fQa3F7eKm8mc-Xep5fKc1musrkOqGsJCKpLrvuB2X1YN7Gif1uigchkCu_4GUEtL-jAel3HdYHby-0aLMLP6ft0Ldb4jXmIS6Py9PzkVuGcIybYbuXw2z5_NPWM2Fuv-8S6xpVbxw5943bsJiL5T88_FroWrfEF_dyaz2RU4l9iu-BzC72s_bsSm-DTCr2s_dbZ67AFPVfu5e89wFKFD7efuFMINqFst9bbwXPVVRpD8mzh8DzasoIMwgm8V6f2WWZ9DNYsG_MsszCGex4l-Z5RmUs1jyr8zyDPfLijX_iiw3hYaLNb8m0Pz6bM2vBMnZSNP8wTPeSE3S_HouzQ9loU7OJvoFvn6Cckr5BIPtfLe4gFLzVeVQForeSPifkgfq-ayWoPxTneHKXy1h7S3KX0tT_knhGfo8Lf3VHC8bEIrZ8D0hA7vOasSnSZfAJ-KQRf1juYTh-9Q_ViYDPKb-RdFKkf95QibUu5H-_04tp5f4IhMRckRKHcoZ1H-S54KpnuZ3GrSS4zHjJgou96NwJGh_UTRET54FMELZxD8WnUiIlrTA5OAZYfU2Q_7nZcxUSsA5BBiUhWXbrAWAVbF8Th9niuXURYAlOPjO8ROWgMKFgLcCLiuB5HQk82N5M5YCBG4ll6KZn8ybtRaQu-f5PJuXv988ujx9NSB3t3N6NC9Hx8OXccP4y7hhCaIi6Hm0SmuOXQ_fyhq8dK5BLI9Gr-6rWo4fvF0v_t5W5ocv8xu9-TDWaviiz2EblNBm7DXfw4Y4oeHwLZPDNkriyYKXDw6bqElNqBWzSEtoEbL6axs9oQ2njrj3Rlob9NrGTGgTxTHWCsoJzYIRH4s2LEavB4xeUph2TPzMKOMxOHYMTjomBFT4usM4ptAYpnAJGe8FVdIgT6IKJg5zEqxg0nBP4gomjfcEsGDSeI8jCyYN9yS0UNJgT2ILJU2tSXChpLk1jS6UNLOm0IWU_OhCan50IS3jMUrsGD3jMWrsGCMPinEcxcgs4feiGCVBYRLFOAkKyeSYhIdJFONkrh1DMU4CwziKcdIEnEQxTpqAkyjGSXNvEsU4ae5NoxgnTb8pFGMzP4oVOT-KlaxcHEOxkpWLYyhWcnGxEkcxNkvae1GsJEFhemyUJDBMgl1JAkMi2JUkREyVAol0PA52JWkSjoNdTZqCk2BXU9k4Fis1afZNgl3NxMXqG7hYfQMXq2_gYvUNXKzm4mI1jmJDfieEtaSxm4awljR6kxDWEskzCcJa0sSZhLCWXMSMQVhLnDXj9WzSdJmEsJZarcZjlTRfJiGsZypW9TcUq_obilU9kSDFENazTq8YhPXE6ZUG4ckPvb4PwnrS2E1DWM9SchiZSw4jS8lhZCg5jNklh5Gl5DCylBxGlpLDSJoxUxA2EllLDGEja_0Rg7CZtf6IQdjMOr1iEDYTp1cahCc_3PU-CJtZhXASPKfEn5wEzWT1JycBdEr-ycnEPq7_5MTVh3EBKCdhdBLIfLV5NpL5eu1sKPOVzyxrB_IbCmO-Jph_9SDzMoUSP-gNtTGcvVARfjXiS2Fr17EbrBnsPrK7veE5qU07g2A9rQjsXueeuq90Nd1wv0-iL7FETXVDC_G6tTnsYOvM8an3ZfjpOLBHSZ0OKCiBXadPbQ_gDSxvyIXCVAvmAQJqfFH53nkC9z1m1YHfIj7oUOL1XMoX1NUNpQ2ID9xgRbbrAWLXAdSMDRRs7jLbJjWLboADl9KX4Jx-i4I6bVDbY30KLDKgrhRsdIlLg66GjcKlef5FDyk4r-2Ans0ee8FpXPrYYy6tbxQKQbz4MnrwT_jptJE3_EASfFeOuxL0ZPMNQRe14bVPL_x4iwdI0PcA9GzLqbU3wHWLggZzPR_UWrTW7jrMjgUAGzhcAee9GDAy-f-Cc3sBN7221bG6AY4p7QISW7wGPdtnFrAorbWCs7i03qsF1no-4BFxbIvZdKNQOCVdr1COxZr3Eg7L5IiEdkgAqQaWAQ0uyQbRHtqqK4oMusP7FTrkGbSYPxolf-R0l9TaEmhzq4PenCdQ67kutaMhqZFwBx1d8HNH1xO8jUJhx-HPbTcLFxEQYpaGIKnHPneHsaGhJGsNU1UTrD0emtUhbhv0ukHbBr_a0XCdDnB6vse_IhEa7nn_8YBnkQ5wiT0co8YIlQTcO3bPk4DNMQO6FrE3CoUL1_EKnwD_UNmwbc2ixC18AmfOCIIRKnnD0fkChPOLLaBaIxb1ALN9ZzR0fDNp0NCUOu9tUCjsOrZXKIFoUoMasUGDMKtQAmeU1j3AA2nRkk_cJk-Jdp96Pg86P-a5G80njmjQ5CaWwgtC3ejOhuCUjufzLoILJczzetQDTy1-Z401nEKFK-Izu-l9Bj6x24x_kAwoUtQ3iPrWpTAMAMpSCFR9o1Co-rQL7gfA82m3wNde__nrb4g-j6ZisA3_89ffyBjfiMx__vobG5-B8CuIwKVdi9SoB8a_GweYHY6l03NL_Gn0DRDcpSCB1y_vBMhI_vJSRBfx7xaBmtMZzrsIJ6zht0DwqPsTYb4X3BmhGcFpg7nOnv1WsHE4whuFYMXjn7_-1ia8NeTx3-bkb-3199ZmyN6Frc0L4rfOGzt8ujO7-aXw_y5T9d8=",
+    "code": "eJztXdtS47jWvp48hSpVU3t2dQKW5YPcG_qvcAo0Z0I3Td9QIlYSEccOthMIV_MO84bzJH_JdoKT2IoNOdEzNxSxZWutpU_fWp982vq_544F-tT1mGNvF-GGVATUrjsms5vbxW_XB2Vc_L8vha0L4rfOGzs9ZvE9Xwpbwb_Aon1qbRcNqQh84jap_314JnQnFUHdIp53Rjp0u3hF7CZ1i4B4dWqbu6879igx6YAWQYcwu-bU29Svuk6vu12ERXBPbJP528Uzx6ZF0CW236KOfUoeHLfqmNvFe5fZtM3sZmwns6OdTbfnt9o9qwj6jD6dOibdLu5WTnZrxS-F337burDIgLo1n_jA84m_Xdx1OvfMpubeRa0I-sTq0e0ilCQM8YaqKVhVFFTcTD702vGJ9YbjTliDjo5RMNLSGu7b1G0Oai1GLXN0gCQ0Z__wYtRSVrFsbBgaRrpkyDjtuIvWwGN1Yp2SZ9bpdQ6Zf03a1B6dRleU1D4PmEuvqMc8_7W5mtZ417HMzI1PWLPl28xuZj99izjeRGs1tfUpscmuE2sqpzrJm36zXepRt0_NWHjTDqh1aaydsqErSDfkoPXWZjCHvhS2rl1KAan7rE9rXVrfLmrFL4Ut_i_wXUpjcwoNJ9WRuV2Ux2YT3yIVge2Y1NsuKopSQljT5BIysAxLiiohtaRKimqUVNmQlJKqYVUrqQbSpZImGYpc0iCStJKGIDJKGtINtQh85lt0u3jSB7AM5WDe_Lb17eok-Oe3lu93vc-bm09PTxtd4recBn1mFt2oO53NLvE81qdlr80sq8zd2KxUKpWd5lFlt1nF1hO5fyB37svjg631lHMdubJz136pVCrbQSebUS9bmzwO8wiHqki4pKkIlyCSJbkEVazIJSRhQykhGUK9hBA0tBLSVWk8eMjAGiwpEGtaSZENTYnCqRiGjkuqhBAeD60CFbmkaio2soS5pCGsoJKmylDif2VlLPCoLOM5Rf6wUsUHtcpP9nBeu6BfFdeGsEkGtebXerWjyPc-OT_uGrW-hk-15-OT88ezszK6RGMjVL65KPf6-tECR8pAUmy0DFnSSgZS1RKEiqGXINRUODaG0MAqLslI0WFJNiRsJI0qMvh2RcFoNMJIwdnGWVUMuJzRlo0ymtdoH1equKIdfT_a6Rwf3d222eCle3J7-tJ-QOz659d7F1Vb9Fg1zNuq1zq9qXrqccWqD37sdHtnHf3mgT02vrnl3rO3OjTICJeGiICyBEtI0YySIkFYUmWkhyhRsYxCqGgqlkq6hNUYaAys6yUoYdlIwg_CWB2iSIOaXoIa5nt1qPO_vEuIFd7S0CEcR5qiKfwvVnBJVg2ESrImaXpJxhKUSzI2DHWERqiqJSTJkjpEJlQlXEKyZMB0lCqajktI07A-C7ES0uRE3CKIhujVkKKUFD1oiRUeV4wlPQnVUOGoHsO2JMEEhKsGRnpJkyRJLmmSjtRxzEMk60nIVyQZp-EfGWVtXvj_1tzrVe6f9pxm7XnvVrp4fL6CB7XKTf-5c1y9v7x3axfy1yOvY9W6Zyfnbb_5cl47e5AM5QHbl-bZ3r50-nxV_np6J8m1G81oXt7sX_78Bi1Jhl7929mz8-PHidmAimt73xrf_dd5pJjyg1SuNb_-OA3y3M8etMnjaD5V7qsv_iVTK64k9x8be-dejQ1OX4L5JXuH5h5tPGr36PG2J93pTb1Pe-UL4_FCPb2zHsqtl-T59ttWWDt7YciiX8E84lMqAFYRMJ92-E_VCAuWhIYce68NtagU4vP59fzLnNyKghJnuA6hXML82NlzXZY0nGfG6xgqo3kvaUYJGlBRZnKAxLeriqrNkw8ktH6sgCSspXODDg2DDxmvuRJ4QpaUebEFluZEFbeVRKr4fvlM7qq3zk9_p-dXcZMpbIIyBrh9qh7JF9eIXQzMHUk6vb58OTiw2g1Ws-HxYP_lLki18s7O7dVOS-mcPc2kkGp5__mWvLQQubgeT8nm42NUoOn7O979Odw9ae_2r0m5G6boo5dTzXmB-nXDd3fQJWrcl8_31bLb7dMu0wYv_kU5SN39hzvyUL6-UG_vnPqd65YHlUrlHXSiaxnpRNeXTSdIU7WFcArEqjFHZlElbYJfoCznYRldxziBa2SDt0llHKhxTpnBOxKC72MfyM-jyJICh0yEIN8r5iNdV1B-VkIyRJybZH0xDAUxUvLylDEvnrp_GuOp81ql7B4cfvt-tPN978DFP1mrI1U16X6we8LCkp98P25LnlaT906s0_7XvYQS5-fPQ6XdNWpe6_S0HfAV-Wb1-rf7B6396iG7RTvW9c2P6_ujZ__-8GCvTg4kPcZbFJ8ZNygQkvv3yvVB67wsKIEuD7p7HRseMzJeCnXvEnjsAplnfQnp5MmUzpB899A6H5ZGnqdf3_X2eoamK3fPrP9OPuPz4JWmDJTKZ-PEZygZic9Q0xoGUI01TKXSAJGxhnpqQw7RWEO8RM6FSFYniVdRJfmjsa-kKlpJlrAqr5yJdYxm8bEanEdTsfpObtYU4x_K0NqcGNqMMfROTTp7uFSP9jTvymplrSjV65PB5Uv74da4oEd3X6XD68vns73Tbzc3V-Wvx41v7tH1XihKv-1_vTIPuiNxeku_PtSr389-mmfeQ3VYYV77Zt2Hdz9Yjz5f6U8I3jd-3Oy4RxcorDSv-y33_NB0nuSHXie54qzctM8J-dk1ak7n8c71LqvPnv7tqHd5rDX0CRF7atAXA13fG5GYNY2-olzbWq9jaJ0T9-T8VdTi29EiknZ4oWl3XpPr2nzCdpy5IUxn5HHqhjCVkie4G8JUTp4gbwjTSXmcvSHEGekbQkPI35v86gHncY5Fb3gZgf-oUX94KSH6CZgZXFabWtYPWwBqk3uLmttF3-3RIvAsx98u7jjmAFTcjtNzw4t0ldcu-NlC26q0A5qhxafUJybxyeaRTzveZpX_CVpXaeeoTmstxy-CYOpkbm2TTnRp5KhOQbgtuvaoFsFjj1jMHwSJKfqfn3mPNkjP8ouTbiX4sJnLiVqv23Vcv2Ka1ORXsvZIhzTpLJ_Cg6q0M3Xcq3fBLsD3geHOyE15ZW4eEM-nbsX3Sb3tZXYyflTcw3A7GJ1u7u5thfaLMX1DSdexAXw_oGs261LXOyVuOyOoL1zngdZ9ZtEbSto29bx4fMLz_ccD4Rmj8CjLH_0Di3ToHvFaGd2KtY-NNt8Iwq2RK3C5I31IrQ713z_OFy6tM14fZx7lUfvXcMQ2riYaO47je-8Pxq5FXOYPMoZi1Po1EKNNCwzD5jDrTSZAOeny6gfOgMY_IwNqv3YGXJ17R3bdpcSj5q7LfH77T813WZtm9zT9BDHUDtuAYSMwajX3CPySNQBePkAOqUss87xxVJ85t5OOePUo3AycBgh2zL2q-bcUWFUpUHVJZnBEbV-DEG1YoAZILQJQ0l03H7gIgPODz1pXAasrdvYt2qE2v883sOiG-a28JUGYciZOFPd7tCtyGzwxvzVVKuj_-FJhfij4JUsFKP1ytcL8ML_UWmGO6XEFC52_RqVTtZw-nUOpE7HYLvH8mxa1Q4aOHpDISH_82PPxI2OLIsTzwVOL2kPyj1rMPWrZy5ROx3F9Yu0Sy8paq4wdEiP1aDsId0Q-oQ9Z8y5qaXR-Ci9DAZx42-1HLoD_IctgK_RzfSrgFQZhXUrgFYZgKeuhc_Tv16zxVzD-C67xlz3ka1jkr2JU_63y16jKX4HKW3iVDxdR2H7cMn8hNJda56tTD8x84CJfXsHC1kru9lqdn-tT5K8wCOtS5K9TCHLiPvV4YQAWNw9-SRGwCnwsWAQse8jXUASsYlT_FQH_ioCFioBlz-s1FwELCUeqCNCmnkb9VUSA_E9RAUt2dE1lwJKjsJY6YNUxWLkQWHIAlvMA1Bwd_PWlzrIQsEyts4xBX3exs6xxXZTaQUsez19Q7ywLAssVPMsAw0dSPHOLR6rk0ade7_CRJQ_8p0ieFTq6RpJnhVFYG8mzTjFYieRZYQCWI3nm6OCvKXlWgYBFS55lD_o6Sp5VjOuiJI_yr-T5V_KsanKvu-RZSDzikif834s-IvKd0Sfw4jidH8E1Jf7f7ei_k-EjN8G3R4bNvxS2AgejF4fx_1_fG8Z_Re8M-1K4Cl7Z8hmcVqpHu4XagH9ux2O8gnkK8mrhxLGbYMd5KgSHBd19BlAuXIZOfwZS4ajTtVid-R7_UTFNDyDgO0CRwOgjL9F0Kai_AzaqkcLSAQRfUwliwbuIGygLDWwFOaBw7bK649o0q4GfZJVb1wm_hgP4x3oSO0fCzu8dc1Co-S7pdqkJTijxW9QVmBC95O0z2CnvlHfeZpEitKgZUGjhmtlt6oKQUOcdE3VGTBzfK1Qd4reYSUEwjd9jARxDy6nTD1SWAC-a2Dxq-YVopMAO_zHn6OjC7kmnZ1G_sOu4xAKV8EdWA6D8O7fgdTqFn0Eidj3ZEiy0xGV2ExaOXMcGV8xuzjsMxszO5Td0HoUgWF6Y4T2UhBY4jUaL2Gah1iJu23ccLtVd13kClz3WF07iN4UDimnWYg0KGhbx2oVTarLoTOAg2JLRlMRuxeTZITaJuq11iGUB_hGsOfQqZs2ez_ipoo4ve6ze9pjVp-4cehazY5TNQkk2lc8UVZzPMB9pCBMSmpEroUExgUYZ7bBnc2V96DhmVis_aVI2MM6gSJ7VqpbjMqfnJWa1cRvGs9pUXstqlJg4o8QWTFevzeyk3DaP0IhJM0xur0ZMZ7ecNshSzuwGxcQqTm9zCJAsptUov53bg-ek9DYPA8RMGqa16yenXPMdm06nl5wmfEJSvqwriyk3zHxvtC-yJUv6k8UcPEx_OxZ54U6l5r55jJiYlGO5r8qI7aelPoElib2KWTaW-qouJZxqU5Jf3n7F5Dqe_PYY6Ti2OYdexeyZJ-Xm7VnMmOM9VzrUbw08fw7dinlwPTI9EpPl4jM9EpPlajI9EjPkkjI9miXtV53pkZg2F57pkZhAF5_pkZhJV57pkZhzl5XpkZiAl5npkZiUF5TpFTHLLizTK2JyXVCmV8TsucBMr-SR9fPL9GocVFeVq_2xXh_oE7UALHxnLjMZscFXvmGsP10e70SLE_EYppXU7A5hfNfrFd9hXZC4ECnNNlxeR8MVRWT4sLTqMptOVVZ6bL0GTgwuVMZS4PCL9ENLwmsGAdFoUvJeKAeFGU4ozCDKVZkpqsjFIWdeuKzD12nTKFPk7Sc8zZmvxaWuTrnAN0f3URQ-KTlzkaKJ_IkKzRPm2OBislTI68TQtgPm0rhZw-1Zcpaii8wNytKK5_FPMdn_8UCVuPcikyfL0qnCVOBFYoRzuYJFrkTFbNVlwSWihFI2b_gFQE8zO23EEt0Rsm1UFVvMbidUxCJXZNFlHNEApTmTeWqoQhoWl9Fzmxty5EyLON5Mg6HI4Bl192ooKZ9_ssi_mWX9wj183-ChWc4JNcFbAZd1yufzJfPC3R7r82ogpZ4XOZXYb-alu0NiWc4TJ5Tkij53z_NZvMvdbZ7Vu1paOZ-71zwrd5c94vovc-hVF1Yqa1zO68KaZY3LeU2YT36Jcl4TppSPV85rwiyyduW8JhSMH6qc14TC8MOV85qQbT9iOa-JpeP6lfOaUCB-_HJeEyrGD17O60Lx-LHKeT3zPWjzLef1zDeh7fvUtUnqbWi5O86zYD2_al4Xy6YFVfO6WDRlXp3P268hLFUy1PN4RWWxISxaMtTzKzNcWKKEhqO1NDyD9FPW0vAM0k9dS8OFtUdouLaOhutCw4WaFccITF5jzaoL66ahZq24PrMs6g6SBKvI1eUKViyskyLBWnXZy4s1mNas6X7IhT8QLCP5v2Nyg5cHu47ng_1Gg9UZteuDQuTEBbWp7xKfekD9PaW6XZAKxsJ1lkgF-_zBj6Q7rSZiMC2Cx2WwXPj0h6yVZf2_oX3jz9qD057ls67FqAsazvD57CFQg0dWQYt44A8Zl5E0FtxKzyU8rrTuL1ZpY-GaTaS0D4nbHaTdBSaCzTjpjOtq_Duot7hd3FT-zKdLPY_vtEZzfQVSHQsLqUiq-47bcZkZ3NM4qddF4cACuf6HrJRl7b_xoFT6DjPB6xstKszi_3kr1P1YvMYk1P15eXIucgsLy7QZun81zJ7PP2E1F-r-8y6xplXxwp1737gJi71Q8s_Hr4WqfSy-upNZ7YucSuxXfA9gdrWft2NDfBtgVrWfu9s8dwGmqv3cvea5C1Cg9vP2C2EG1SyW-9p4L3qqokh_TJw_BppXUUCYQTaL9f7KLM-gm8WCf2WWZxDOYsW_MsszKGex5F-Z5RnulxVr_hVZbggNF2t-TaD59dmaXwmSM07T_MEz3rKapPn1XJofSkKdnE30C3z9BKWU8gkG2_lucQGl5qvKoSQUvZHwPyUP1PNZPUH5pzrDlb9aRtpblL-WpvyTwjP0eVr6qzleNiAUs-F7Qga2yerEp0mXwCfikEX9I6mM4PvUP1ImAzym_kXRSpH_eUIm1LuR_v9OLaeX-CITEXJESh1KGdR_kueCqZ7mdxq0kuMx4yYKLvejcCRof1E0RE-eBTCSs4l_JDqREC1pgcnBM8LqbYb8z8uYqZSAcggwKAnLtlkLAKti-Zw-zhTLqYsAS3DwneMnLAGFCwFvBVxWAsnpSObH8mYsBQjcSi5FMz-ZN2stIHfP83k2L3-_eXR5-mpA7m7n9Ghejo6HL-OG8ZdxwzKUi6Dn0RqtO7YZvpU1eOlcg1gejV7dV7McP3i7Xvy9rcwPX-Y3evNhrNXwRZ_DNnJCm7HXfA8booSGw7dMDtsoiScLXj44bKImNaFWzCItoUXI6q9t9IQ2nDri3uO0NvJrGyOhTRTHWCsoJTQLRnws2rAYvR4weklh2jHxM8sZj0GxY1DSMSGgwtcdxjElj2EKlWX8XlAlDfIkqmDiMCfBCiYN9ySuYNJ4TwALJo33OLJg0nBPQktOGuxJbMlJU2sSXHLS3JpGl5w0s6bQJSv50SWr-dElaxmPUWLH6BmPUWPH4DwoRnEUy0YZvRfFchIUJlGMkqCQTI5JeJhEMUrm2jEUoyQwjKMYJU3ASRSjpAk4iWKUNPcmUYyS5t40ilHS9JtCMTLyo1iR8qNYycrFMRQrWbk4hmIlFxcrcRQjo6y9F8VKEhSmx0ZJAsMk2JUkMCSCXUlCxFQpkEjH42BXkibhONjVpCk4CXY1lY1jsVKTZt8k2NVMXKy-gYvVN3Cx-gYuVt_AxWouLlbjKMbSOyGsJY3dNIS1pNGbhLCWSJ5JENaSJs4khLXkImYMwlrirBmvZ5OmyySEtdRqNR6rpPkyCWE9U7Gqv6FY1d9QrOqJBCmGsJ51esUgrCdOrzQIT37o9X0Q1pPGbhrCepaSA2cuOXCWkgNnKDnw7JIDZyk5cJaSA2cpOXDSjJmCME5kLTGEcdb6IwZhI2v9EYOwkXV6xSBsJE6vNAhPfrjrfRA2sgrhJHhOiT8pCZrJ6k9KAuiU_JOSiX1c_0mJqw_jAlBKwugkkPlq82wk8_Xa2VDmK59Z1g6kNxTGfE0w_-pB5mUKJX7QG2pjOHuhIvxqxJfC1q5jN1gz2H1kd3vDc1KbdgbBeloR2L3OPXVf6Wq64X6fRF9iiZrqWAvxurU57GDrzPGp92X46TiwR4lJBxSUwa7Tp7YH0AaSNqRCYaoF8wABdb6ofO88gfses0zgt4gPOpR4PZfyBXVpA7cB8YEbrMh2PUBsE0AVbyjB5i6zbVK36AY4cCl9Cc7ptygwaYPaHutTYJEBdUvBRpe4NOhq2Chcmudf9CgF57Ud0LPZYy84jUsfe8yl5kahEMSLL6MH_4SfTht5ww8kwXfluCtBTzbfEHRRH1779MKPt3iABH0PQM-2nHp7A1y3KGgw1_NBvUXr7a7D7FgAEEbhCjjvBcPI5P8F5_YCbnptqyFtAxxT2gW7VrDYGhw0-nIOD5ffoswFFvN8vrLOnQkD2uZH8XO-LnoD7j5_jnijUDglXa9QiQ0CbxqO1-RQhQaWgKxiJAEaXKsNhmHohK4oEugOb2TokGfQYv5o-PxRNLqk3i69GsaHrd5zXWpHY1Un4Q46uhLoji40eBuFwo7DH-huFi4ihMQsDdFjxr6DhxDW5CRrsaGqCdYev8bLbYNeN2jb4JdBGq7TAU7P9_jnJULDPe8_HvAs0gEusYeD1xjBlYB7x-55JWBzMIGuRewQFZHBJvCo3-sGofBAeH2cdzf2mauN8CIMs8F9z_X8cFR7Hp0Y1P_Fcd9gzZ5LAfG8Xod6YOD0QJ3YYcgbjF9B2igULlzHK3wC_EtqQ5vrFiVu4RM4c0ZzJJo2vOHIr2AK8qtBoFYnFvUAs31nBCG-mTRoGBKTez0oFHYd2yuUQcQ6gTUNwqxCGZxRanqAD6hFyz5xmzxn233q-Xzw-THP3WjC8ykHmtzEcnjFqhvdehGc0vF83kVwJYd5Xo964KnFb_2xhnO8cEV8Zje9z8AndpvxL6YBpRT1DaK-9VIYBgClUnBSoG8UCjWfdsH9AHg-7Rb44vDff_4F5c8jrgi2ob___EvG4xtl4-8__0L4MxB-phG4tGuROvXA-Ift-LAHmHJ6bpk_Lr8RwqQEXj8NFAAi-dNQEZ_FP6wE6k6HAse2mD3EK2v4LRA8i_9EmO8Ft25oODhtQEbs2W8FG4cjvFEIlmT-_vMvbcJbLI3_NiZ_a6-_tzbD9FLY2rwgfuu8scNph9nNL4X_B4Yd7Zc=",
     "steps": [
       "leveling-1-12",
       "leveling-12-28",
@@ -9601,7 +9621,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-29T23:00:01.713Z"
+    "checkedAt": "2026-11-30T16:52:55.120Z"
   },
   "ratings": {
     "tankiness": 4,
@@ -10265,29 +10285,6 @@
       "qualityEffect": "% increased Area of Effect",
       "qualityWorth": "recommended"
     },
-    "Hatred": {
-      "requiredLevel": 24,
-      "source": {
-        "kind": "reward",
-        "act": 3,
-        "quest": "Lost in Love"
-      },
-      "color": "g",
-      "support": false,
-      "description": "Casts an aura that grants extra cold damage based on physical damage to you and your allies.",
-      "effect": [
-        "You and nearby allies gain 39% of Physical Damage as Extra Cold Damage",
-        "+1.9 metres to radius"
-      ],
-      "tags": [
-        "area",
-        "aura",
-        "cold",
-        "spell"
-      ],
-      "qualityEffect": "% increased Area of Effect",
-      "qualityWorth": "recommended"
-    },
     "Herald of Ice": {
       "requiredLevel": 16,
       "source": {
@@ -10451,10 +10448,10 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "7bc264ddc87f",
+  "seedHash": "ff1aed95bee4",
   "guide": {
     "summary": {
-      "text": "Ice Shot Deadeye is a cold bow build that measures 105.4k at red maps and 168.2k at pinnacle. Freeze is the defensive layer, the rare bow is the damage slot, and no unique is required.",
+      "text": "Ice Shot Deadeye is a cold bow build that measures 100.8k at red maps and 158.4k at pinnacle. Freeze is the defensive layer, the rare bow is the damage slot, and no unique is required.",
       "status": "signed",
       "signed": {
         "by": "maintainer",
@@ -10466,10 +10463,10 @@
         "gates.maps-red.metrics.dps",
         "gates.endgame-pinnacle.metrics.dps"
       ],
-      "factsHash": "0e7bb5368092ac65"
+      "factsHash": "15a78ce9f32a26cb"
     },
     "leveling": {
-      "text": "Level with Ice Shot and added cold, then add the critical supports as they unlock. The first checkpoint measures 383 life and 81 damage; the second measures 735. Keep a mana flask until leech and reduced cost are online.",
+      "text": "Level with Ice Shot and added cold, then add the critical supports as they unlock. The first checkpoint measures 383 life and 81 damage; the second measures 636. Keep Clarity and Precision at their listed levels and keep the mana flask equipped.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -10477,10 +10474,10 @@
         "gates.leveling-1-12.metrics.dps",
         "gates.leveling-12-28.metrics.dps"
       ],
-      "factsHash": "d9dcc54d4239b8e6"
+      "factsHash": "4f139b80bfbc3e04"
     },
     "maps": {
-      "text": "At red maps the build measures 105.4k damage, 25830 effective life and 7440 physical max hit. Freeze the first pack, keep the bow current, and cap the elemental resistances.",
+      "text": "At red maps the build measures 100.8k damage, 25830 effective life and 7440 physical max hit. Freeze the first pack, keep the bow current, and cap the elemental resistances.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -10488,10 +10485,10 @@
         "gates.maps-red.metrics.ehp",
         "gates.maps-red.metrics.maxHit"
       ],
-      "factsHash": "12e972e57bcb22e7"
+      "factsHash": "bc630c82634675c3"
     },
     "bossing": {
-      "text": "Pinnacle measures 168.2k damage with 33862 effective life and 8955 physical max hit. Keep the mark up and fire from outside the boss's slam range; the freeze is a bonus, not a plan.",
+      "text": "Pinnacle measures 158.4k damage with 33862 effective life and 8955 physical max hit. Keep the mark up and fire from outside the boss's slam range; the freeze is a bonus, not a plan. The measured setup keeps Grace and Herald of Ice. Fire in bursts and use the mana flask; the damage figure assumes you can keep firing.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -10499,7 +10496,7 @@
         "gates.endgame-pinnacle.metrics.ehp",
         "gates.endgame-pinnacle.metrics.maxHit"
       ],
-      "factsHash": "90ab106b8643586c"
+      "factsHash": "ccb53df6a66cbe61"
     }
   },
   "ratingEvidence": {
@@ -10534,7 +10531,7 @@
       "confidence": "medium",
       "rationale": "The build is a pack-clear bow setup first, and the seed names single-target investment as its main con: reaching boss damage needs the crit package and a dedicated link. Six estimates that investment rather than a proven boss number.",
       "evidence": [
-        "src/generated/builds/ice-shot-deadeye.json gates.endgame-pinnacle.metrics: 168k damage on the advertised link.",
+        "src/generated/builds/ice-shot-deadeye.json gates.endgame-pinnacle.metrics: 158k damage on the advertised link.",
         "src/builds/ice-shot-deadeye.yaml cons: \"Needs single-target investment\" and \"Expensive crit gear\" are authored."
       ],
       "limitations": [
@@ -10548,7 +10545,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "e26e8be91ff7e21b",
+      "claimHash": "580f19e22fccf995",
       "factsHash": null
     },
     "clear": {
@@ -10559,11 +10556,10 @@
       "rationale": "Freeze plus a projectile cone is very good coverage and range: the build hits a pack per volley and freezes what survives. Eight is the defensible mechanics estimate; the legacy 10 claims the catalogue's best mapper, which no gameplay evidence supports.",
       "evidence": [
         "src/builds/ice-shot-deadeye.yaml pros: \"Fast freeze clear\" is a weight-3 authored strength.",
-        "src/generated/builds/ice-shot-deadeye.json gates.maps-red.metrics: 105k damage at red maps."
+        "src/generated/builds/ice-shot-deadeye.json gates.maps-red.metrics: 101k damage at red maps."
       ],
       "limitations": [
-        "Projectile spread and freeze threshold against high-life rares are not observed.",
-        "The estimate is independent of the campaign mana finding and is not lowered by it."
+        "Projectile spread and freeze threshold against high-life rares are not observed."
       ],
       "facts": [],
       "comparator": null,
@@ -10572,7 +10568,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "bd73177aae5fb46d",
+      "claimHash": "fe94cdb3c3988884",
       "factsHash": null
     },
     "cost": {
@@ -10608,12 +10604,12 @@
       "limitations": [],
       "facts": [],
       "comparator": null,
-      "gap": "The campaign route cannot be scored at this revision. The audit's leveling estimate rested on baseline mana fields (negative manaUnreserved from 12-28 onward) that the in-progress generated revision materially fixes, so an old estimate would describe a route the guide no longer measures. Re-review after the revision is integrated.",
+      "gap": "The campaign route cannot be scored at this revision. The audit's leveling estimate rested on baseline mana fields (negative manaUnreserved from 12-28 onward) that the integrated mana and attribute correction materially changes. An old estimate would describe a route the guide no longer measures, so it stays unmeasured until a separate campaign review.",
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "9957c26bfb4e900c",
+      "claimHash": "b0b81a2b2091c1a2",
       "factsHash": null
     }
   },

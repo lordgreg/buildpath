@@ -49,7 +49,6 @@ builds:
   essence-drain-occultist:
     - Contagion
     - Despair
-    - Essence Drain
     - Swift Affliction
   flicker-strike-slayer:
     - Cast when Damage Taken
@@ -57,7 +56,6 @@ builds:
     - Added Cold Damage
     - Cast when Damage Taken
     - Cold Penetration
-    - Determination
     - Hatred
     - Herald of Ice
     - Immortal Call
@@ -66,7 +64,6 @@ builds:
     - Clarity
     - Elemental Damage with Attacks
     - Flame Dash
-    - Hatred
     - Herald of Ice
     - Immortal Call
     - Increased Critical Damage
@@ -82,14 +79,10 @@ builds:
     - Increased Critical Damage
     - Increased Critical Strikes
   meta-animate-weapon-ranged-arms-necromancer:
-    - Absolution
-    - Animate Guardian
     - Chance to Poison
     - Desecrate
     - Determination
     - Faster Attacks
-    - Herald of Purity
-    - Purity of Elements
     - Shield Charge
   meta-cyclone-of-tumult-slayer:
     - Assassin's Mark
@@ -100,7 +93,6 @@ builds:
     - Frostblink
     - Herald of Purity
     - Increased Critical Strikes
-    - Infused Channelling
     - Purity of Elements
     - Vulnerability
   meta-storm-burst-repulsion-hierophant:
@@ -118,7 +110,6 @@ builds:
     - Added Fire Damage
     - Determination
   poison-ranged-animate-weapon-necromancer:
-    - Animate Weapon
     - Cast when Damage Taken
     - Chance to Poison
     - Desecrate
@@ -130,11 +121,9 @@ builds:
     - Concentrated Effect
     - Efficacy
     - Elemental Focus
-    - Fire Trap
     - Flame Dash
     - Flammability
     - Malevolence
-    - Rolling Magma
     - Swift Affliction
   smite-divine-judgement-inquisitor:
     - Multistrike
@@ -143,10 +132,7 @@ builds:
     - Generosity
     - Immortal Call
   summon-golem-elementalist:
-    - Cast when Damage Taken
-    - Generosity
     - Immortal Call
-    - Summon Stone Golem
   summon-raging-spirit-necromancer:
     - Cast when Damage Taken
     - Generosity
@@ -164,7 +150,6 @@ builds:
     - Added Cold Damage
     - Cast when Damage Taken
     - Cold Penetration
-    - Determination
     - Hatred
     - Herald of Ice
     - Hypothermia
