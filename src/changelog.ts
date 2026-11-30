@@ -17,6 +17,24 @@ export const REPO_URL = 'https://github.com/lordgreg/buildpath';
 
 export const RELEASES: Release[] = [
   {
+    version: '0.92.0',
+    date: '2026-11-30',
+    title: 'Every rating now shows what it is based on',
+    notes: [
+      '**Campaign leveling is a published rating.** A fifth 1–10 axis rates the whole Acts 1–10 route a guide recommends, not the endgame build viewed at low level. All 25 builds publish it. Ice Nova, Ice Shot, Lightning Arrow and Winter Orb were withheld in the first pass and now publish an explicit 5 after the legal mana and attribute correction. It never enters the medal.',
+      '**Every score says how it was reached.** Each axis publishes a record with its status, confidence, rationale, evidence, limitations and sign-off, and the build page labels a score an estimate where no gameplay evidence exists. That is every score today: 124 records are `ESTIMATED`, 1 is `UNMEASURED`, and none is `REVIEWED`, `VERIFIED` or signed. No 9 or 10 is claimed as reviewed; Repulsion single target keeps its legacy 9 visible as `UNMEASURED` and carries no Boss killer chip.',
+      '**Twenty-five builds were re-scored against one revision.** 41 of the 100 endgame values moved and 12 medals followed, and the catalogue moved from `7d7236f9ce0c` to `40c675dfd7dd87cc`. The old scores were argued from gate margins and other builds\' DPS, which the policy forbids: five seeds said so in their rating comments, and each comment now states its own dimension\'s evidence instead. The catalogue no longer carries an `S+`.',
+      '**The legal mana and attribute pass is integrated.** Every published checkpoint now has a positive unreserved mana pool, and 11 builds were re-measured. The fixes have visible costs: Ice Nova and Winter Orb lost Determination (pinnacle EHP -9%), Ice Shot caps Precision (white-map DPS 47,974 to 39,320), and Lightning Arrow drops Grace at red maps and pinnacle (EHP 28,251 to 24,815 and 41,636 to 36,803). No gate threshold moved.',
+      '**Post-review corrections.** Poison Animate Weapon single target is 7, Smite of Divine Judgement 6 and Winter Orb tankiness 5, each argued from the measurement behind it and its limitations. Tolerated gem entries stay documented rather than waived: Righteous Fire\'s Swift Affliction and Malevolence, Meta Cyclone\'s seven intelligence gems, and 40, 30, 26 and 30 entries on Lightning Arrow, Ice Shot, Ice Nova and Winter Orb, plus Smite\'s Multistrike. The burn-down is tracked as a separate fix, not part of this release.',
+      '**Boneshatter Juggernaut: map clear 6, estimated.** Short melee range, repeated pack engagement and a single-target pulse with a shockwave cap ordinary mapping, and the Pulverise/Melee Splash swap the old note credited was never measured. It publishes 8/8/6/8 with campaign 6, so its medal falls from `S+` to `A`.',
+      '**Gates and the medal formula are unchanged.** No gate threshold, gate profile or checkpoint moved, and the medal still derives from the four endgame axes alone. Validation agrees: 176 of 176 checkpoint payloads pass and 25 of 25 published codes load, with no PoB code or paste regenerated, so existing links stay valid.',
+      'The rules live in `docs/RATINGS.md`, with the first-pass audit in `docs/RATINGS-AUDIT.md`; `docs/BUILD-REVIEW.md` and the reviewer reference restate them for review work.',
+      '974 tests.',
+    ],
+    commits: [],
+    compare: 'v0.91.5...v0.92.0',
+  },
+  {
     version: '0.91.5',
     date: '2026-11-30',
     title: 'Every summoner is measured on jewels that exist',

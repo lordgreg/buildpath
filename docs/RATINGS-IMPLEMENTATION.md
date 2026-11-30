@@ -1,14 +1,13 @@
 # Ratings implementation and validation (issue #30)
 
-> The corpus, the three former blockers, the independent final review and the
-> production artifact validation all pass. The implementation is ready to commit
-> and release.
+> The ratings migration and the legal mana and attribute correction are complete
+> at `v0.92.0`. The corpus, the gates, the integration review and the production
+> artifact pass; commit, tag, push and release remain.
 
-**Status:** implemented in worktree · **final review and artifact validation
-passed** · **ready for commit/release**. The worktree is based on `f5cf7aa`;
-local `v0.92.0` release metadata and paired changelogs are prepared. Nothing has
-been committed, tagged, pushed, closed or published. The catalogue index is
-stable at `a1bc7bba52c45f78`; it moved from `7d7236f9ce0c` at the baseline.
+**Status:** released-ready in the worktree · **Version:** `0.92.0` ·
+**Revision:** worktree catalogue `40c675dfd7dd87cc` · **HEAD:** `e24de91`,
+catalogue `200a089962a8195a`; the corrections in §2 are uncommitted ·
+**Base:** `f5cf7aa` · **Patch:** 3.30.0, PoB `v2.69.0`, tree `3_30`.
 
 **Policy:** [RATINGS.md](./RATINGS.md) ·
 **First-pass audit:** [RATINGS-AUDIT.md](./RATINGS-AUDIT.md)
@@ -18,21 +17,16 @@ stable at `a1bc7bba52c45f78`; it moved from `7d7236f9ce0c` at the baseline.
 | Measure | Result |
 |---|---|
 | Catalogue | 25 builds, 25 `verified` in `src/generated/builds/index.json` |
+| Catalogue index | `7d7236f9ce0c` (base) → `40c675dfd7dd87cc` |
 | Endgame axis values changed | 41 of 100 (25 builds × 4 axes) |
 | Medal changes | 12 |
-| Rating records by status | 120 `ESTIMATED`, 5 `UNMEASURED`, 0 `VERIFIED`, 0 `REVIEWED` |
+| Campaign leveling | 25 of 25 numeric; Ice Nova, Ice Shot, Lightning Arrow and Winter Orb publish an `ESTIMATED` 5 after the legal pass |
+| Rating records by status | 124 `ESTIMATED`, 1 `UNMEASURED`, 0 `REVIEWED`, 0 `VERIFIED` |
 | Signed records | 0 |
-| Campaign axes unmeasured | 4: Ice Nova Elementalist, Ice Shot Deadeye, Lightning Arrow Deadeye, Winter Orb Elementalist |
-| Legacy unmeasured score | `meta-storm-burst-repulsion-hierophant` single target 9, carried as `UNMEASURED`; no Boss killer because that badge requires a signed `REVIEWED`/`VERIFIED` record |
+| Legacy score | `meta-storm-burst-repulsion-hierophant` single target 9 stays visible as `UNMEASURED`; no Boss killer chip |
 
-The four campaign axes remain deliberately `null` rather than scored. Their
-audit estimates rested on baseline mana fields that the already-fixed
-in-progress revisions materially change; publishing the old estimates would
-describe a route the guide no longer measures. They stay pending review rather
-than being scored against stale data.
-
-Boneshatter Juggernaut is the reference case for the migration: published
-8/8/6/8 with campaign 6 `ESTIMATED`, and its medal falls from `S+` to `A`.
+Boneshatter Juggernaut stays the reference case for the migration: published
+8/8/6/8 with campaign 6 `ESTIMATED`, medal `S+` → `A`.
 
 ### Medal changes
 
@@ -52,124 +46,131 @@ Boneshatter Juggernaut is the reference case for the migration: published
 | `summon-golem-elementalist` | `A` → `B` |
 
 The medal formula itself is unchanged and still uses only the four endgame
-axes. Campaign leveling never enters it.
+axes. Campaign leveling never enters it, and none of the corrections below
+moved a medal.
 
-## 2. Changes by area
+## 2. Corrected final values
 
-Relative to `f5cf7aa`, the worktree has 82 tracked files modified plus new files
-listed below. All of it is uncommitted.
+The integration review changed three endgame scores and published the four
+withheld campaign scores. Everything else matches the first-pass proposal.
+
+- **Poison Animate Weapon single target 8 → 7.** The same eight-blade model
+  measures 108,064 here against 207,878 on the 7-rated Meta Animate Weapon; the
+  weaker of two comparable models does not hold 8.
+- **Smite of Divine Judgement single target 5 → 6.** The measured 36,456 is the
+  first hit only; the unmodelled judgement payload leaves the package above the
+  6-rated Stone Golem and Spectre boss numbers (14,145 and 12,969) and below the
+  sustained 8s.
+- **Winter Orb tankiness 6 → 5.** The current pinnacle shell is 54,115 EHP and a
+  15,888 physical max hit after Determination was removed; the lost armour layer
+  is a real physical-burst weakness.
+- **Campaign leveling 5 (medium) for the four corrected routes.** Ice Nova, Ice
+  Shot, Lightning Arrow and Winter Orb publish an explicit estimate now that
+  every checkpoint is mana-positive. The scores reflect their tolerated
+  attribute entries, the Winter Orb trigger and gem-level mismatch, and the Ice
+  Shot Precision cap.
+
+## 3. Integration: legal mana and attributes
+
+The correction measures every guide on gems and gear the character can legally
+use, and re-measured 11 builds.
+
+- **Zero negative unreserved mana at every published checkpoint.** The tightest
+  pool is 11 on the Righteous Fire Chieftain at red maps; no checkpoint relies
+  on leech or flask refill to pay the next cast.
+- **Ice Nova and Winter Orb lost Determination.** Pinnacle EHP falls from 60,879
+  to 55,229 and from 59,617 to 54,115, about 9%, because the armour aura no
+  longer fits the attribute budget.
+- **Ice Shot caps Precision.** White-map DPS drops from 47,974 to 39,320 with
+  the capped aura.
+- **Lightning Arrow drops Grace at red maps and pinnacle.** EHP falls from
+  28,251 to 24,815 at red maps and from 41,636 to 36,803 at pinnacle.
+- **Nothing else moved.** No gate threshold, gate profile or checkpoint changed,
+  and `src/generated/builds/calibration.json` is unchanged. All 176 checkpoint
+  payloads pass and all 25 published PoB codes still load.
+- **No PoB code or paste changed.** `src/generated/builds/pob-links.json` and
+  `public/builds/` are byte-identical to the base, so existing pastes stay
+  valid; ratings never appear in the generated notes.
+
+## 4. Residual defects
+
+These are known and disclosed; the fixes are tracked outside this release.
+
+- **Attribute debt stays in the register, not a waiver.**
+  `src/builds/config/gem-attribute-exceptions.yaml` still tolerates entries the
+  correction did not remove: Righteous Fire's Swift Affliction and Malevolence,
+  Meta Cyclone's seven intelligence gems at pinnacle, and 40, 30, 26 and 30
+  entries across the checkpoints of Lightning Arrow, Ice Shot, Ice Nova and
+  Winter Orb, plus Smite's Multistrike. A listed gem that stops being short
+  fails the run, so the register can only shrink.
+- **Repulsion single target is retained, not estimated.** The gate still
+  reports `dpsSource: player` with one minion while the build runs four totems,
+  so the legacy 9 stays `UNMEASURED` and carries no Boss killer chip. The
+  per-totem model must be confirmed before any replacement score.
+- **No gameplay evidence and no dated prices.** No representative playtest, no
+  item or gear price snapshot and no human sign-off exist, so no score is
+  `REVIEWED` or `VERIFIED` and no 9 or 10 is claimed as reviewed.
+
+## 5. Changes by area
 
 | Area | Files |
 |---|---|
-| Rating policy and audit | New `docs/RATINGS.md`, `docs/RATINGS-AUDIT.md` and this report; updated `README.md`, `docs/BUILD-REVIEW.md` |
+| Rating policy and audit | New `docs/RATINGS.md` and `docs/RATINGS-AUDIT.md`; updated `README.md`, `docs/BUILD-REVIEW.md` and this report |
 | Core rating model | `src/core/builds/ratings.ts`, `types.ts`; new `ratingEvidence.ts`, `catalogueDigest.ts`, `seedHash.ts`, `seedIdentity.ts`, `pobNotes.ts`, `publish.ts` |
 | Core tests | `ratings.test.ts`; new `ratings.compiled.test.ts`, `seedHash.test.ts`, `seedIdentity.test.ts`, `ratingLegacy.test.ts`, `pobNotes.test.ts`, `publish.test.ts` |
 | Seeds and legacy baseline | 25 `src/builds/<id>.yaml` files; new `src/builds/config/rating-legacy.yaml`; `src/presets/schema/build.schema.json` |
-| Generated data | 25 `src/generated/builds/<id>.json` files plus `index.json` |
-| Compiler and pipeline | `scripts/builds/compile-builds.mjs`, `pool.mjs`, `verify.mjs`; new `scripts/builds/index.mjs`, `rebuild-index.mjs`, `sign-rating.mjs`; `package.json` script and `v0.92.0` version |
-| UI | `src/ui/BuildPage.tsx`, `BuildsPage.tsx`, `RatingPanel.tsx`; new `src/ui/ratingView.ts`, `ratingPanel.test.ts`, `ratingView.test.ts` |
-| Meta tests | `src/meta/builds.test.ts` |
-| Release metadata | `package.json` `v0.92.0`; paired `src/changelog.ts` and `CHANGELOG.md` sections |
-| Generator skill | 5 files in `agents/skills/poe-build-generator/` |
-| Reviewer skill | 10 files in `agents/skills/poe-guide-reviewer/` |
+| Legal mana and attributes | 9 seeds, `src/builds/gear/profiles.yaml`, `gem-attribute-exceptions.yaml`, 10 generated builds and `index.json` |
+| Compiler and pipeline | `scripts/builds/compile-builds.mjs`, `pool.mjs`, `verify.mjs`; new `index.mjs`, `rebuild-index.mjs`, `sign-rating.mjs`; `package.json` script |
+| UI | `src/ui/BuildPage.tsx`, `BuildsPage.tsx`, `RatingPanel.tsx`; new `ratingView.ts`, `ratingPanel.test.ts`, `ratingView.test.ts` |
+| Skills | 5 generator files in `agents/skills/poe-build-generator/`, 10 reviewer files in `agents/skills/poe-guide-reviewer/` |
 
-The catalogue index is the canonical published list; it carries `ratingSummary`
-per axis and the derived medal. Full records live in each build JSON as
-`ratingEvidence`.
+Workflow guarantees the migration depends on: `builds:verify` refreshes the
+seed identity and every seed-owned field, re-resolves evidence, medal and
+publish status, and rewrites the index from the detail files. The legacy
+manifest pins the complete pre-migration baseline and refuses new ids. A
+high-score build compiles as a draft until `builds:sign-rating` binds a named
+signature to its facts.
 
-## 3. Resolved blockers and final review
+## 6. Validation
 
-The three earlier release blockers have concrete fixes in the worktree. Manual
-end-to-end runs covered both a new high-score build and an existing seed with a
-mechanics-only edit. An independent final reviewer returned **PASS on all
-three**, with no release blockers remaining.
-
-1. **The verifier now refreshes seed identity and authored derived fields.**
-   In `scripts/builds/verify.mjs`, verification computes
-   `currentSeedHash = seedHashFor(rawSeed, gearProfiles, budgets)` from the
-   authored seed and writes `build.seedHash` before measuring. It also re-derives
-   seed-owned fields through `compileSeedFields` (`Object.assign(build,
-   fields.output)`, `build.ratings`, `build.steps`) and re-resolves
-   `ratingEvidence`, the medal and the publish status after the gates are
-   written. The catalogue index is rewritten from the detail files unless
-   `--no-index` is passed. A mechanics-only edit can therefore go
-   edit → verify → sign without a stale seed hash blocking the signer.
-
-2. **The legacy fixture pins the complete baseline and allows new IDs.**
-   `src/core/builds/ratingLegacy.test.ts` now defines the full pre-migration map
-   inline and asserts `expect(manifest).toEqual(BASELINE)`, alongside key/value
-   shape checks. The test `does not grow when new catalogue builds appear`
-   requires new builds to have no legacy entry, while a separate test proves a
-   genuinely new build with authored evidence passes without masquerading as
-   legacy. A numeric-only or `UNMEASURED` score on a new build is still refused.
-
-3. **The first-time high-score path is draft → verify → sign → compile.**
-   `scripts/builds/compile-builds.mjs` passes
-   `allowUnresolvedFacts: !build.gates`, so a first compile writes an unsigned
-   `draft` without measurement facts. `scripts/builds/verify.mjs` attaches the
-   gates and resolves the evidence; `scripts/builds/sign-rating.mjs` accepts that
-   measured draft and binds the signature to its facts. A final compile then uses
-   `buildPublishStatus` from `src/core/builds/publish.ts`, which returns
-   `verified` only when the gates pass, the guide is publishable and every
-   reviewed high claim is signed. The build stays `draft` until the human
-   sign-off, so nothing is published ahead of the signature.
-
-## 4. Validation
-
-| Check | Result |
+| Command | Result |
 |---|---|
-| `npm test` | 95 test files, 938 tests passed |
+| `npm test` | 96 test files, 974 tests passed |
 | `npm run typecheck` | passed |
 | `npm run build` at `v0.92.0` | passed |
 | Production artifact rerun | 90 generated and `public/builds` files byte-identical |
-| Production artifact smoke, Firefox 161.0 | 73/73 checks passed at 1440×900 and 390×844; zero console errors, HTTP failures or horizontal overflow |
+| Artifact smoke, Firefox 161.0 | 73/73 checks at 1440×900 and 390×844; no console errors, HTTP failures or horizontal overflow |
 | Bridge acceptance, strict mode | 25 blueprints; 1,625 checks; 0 failures |
 | Generator unit tests | 104 run, 3 skipped |
 | Reviewer tests | 35 passed |
-| `builds:patch-facts` | patch facts current, pinned PoB `v2.69.0` |
+| `builds:patch-facts` | current, pinned PoB `v2.69.0` |
 | `builds:calibrate:pool` | 150 must-pass, 10 must-fail, 1 ablation probe |
-| `builds:verify:pool` | 25 builds; 176/176 checkpoint payloads passed; index remained `a1bc7bba52c45f78` |
+| `builds:verify:pool` | 25 builds; 176/176 checkpoint payloads passed; index `40c675dfd7dd87cc` |
 | `builds:check:pool` | 25/25 builds load their published PoB codes |
-| `builds:no-flasks:pool` | same 13 steps below floors as the known baseline; this is a validation report, not a second gate |
-| Deterministic reruns | generated and `public/builds` output byte-stable |
-| Browser smoke, existing UI build | 72 assertions passed on Firefox desktop and mobile; no console errors and no horizontal overflow |
+| `builds:no-flasks:pool` | same 13 steps below floors as the baseline; a report, not a second gate |
 | `git diff --check` | clean |
 | `builds:publish-pobs` | not run |
 
-The validation above covers the current 25-build corpus, the previous headless
-smoke and the fresh production artifact. The artifact was rebuilt at `v0.92.0`;
-90 generated and `public/builds` files were byte-identical across the rerun. A
-fresh Firefox 161.0 smoke passed 73/73 checks at both 1440×900 and 390×844 with
-zero console errors, HTTP failures or horizontal overflow. This report does not
-claim a broader visual review.
+The test count, the zero negative mana pools and the 176/176 gate pass were
+re-checked read-only in the worktree. The pinned identity is patch `3.30.0`,
+PoB `v2.69.0` and tree `3_30`.
 
-The pinned identity is patch `3.30.0`, PoB `v2.69.0` and tree `3_30`.
-
-## 5. What is not claimed
+## 7. What is not claimed
 
 - No representative measured gameplay, no dated item or gear prices and no
-  human sign-off were available. Every published rating therefore remains
-  `ESTIMATED` or `UNMEASURED`; none is `REVIEWED` or `VERIFIED`.
-- UI component tests, the earlier existing-build smoke and the fresh production
-  artifact smoke passed. This report does not claim a broader visual review.
-- The in-progress shared checkout was left alone; all work here is in the
-  isolated `/tmp/opencode/buildpath-issue30` worktree.
-- Local `v0.92.0` release metadata and paired changelogs are prepared in the
-  worktree; no commit, tag, push, close, GitHub release or public PoB paste was
-  made.
+  human sign-off were available. Every published score is `ESTIMATED` or
+  `UNMEASURED`; none is `REVIEWED` or `VERIFIED`, and no 9 or 10 is claimed as
+  reviewed.
+- The UI component tests and the Firefox artifact smoke passed. A separate
+  visual review has not been recorded, and this report does not claim one.
+- Ratings are not derived from gates, DPS, EHP or checkpoint counts, and the
+  gate profile was not retuned to move a rating.
 
-## 6. Release state
+## 8. Release state
 
-The corpus, gates, generated output, the three workflow fixes and the independent
-final review pass; no release blockers remain. The implementation is ready for
-commit and release. Local `v0.92.0` release metadata and paired
-`src/changelog.ts`/`CHANGELOG.md` entries are prepared in the worktree.
+Release metadata is prepared at `v0.92.0`: `package.json`, `README.md` and the
+paired `src/changelog.ts` / `CHANGELOG.md` entries, with compare
+`v0.91.5...v0.92.0`. The catalogue and the three corrections above are the
+release content; the corrections are uncommitted on `e24de91` in the worktree.
 
-The existing 25 builds remain unsigned: mostly labelled estimates, four campaign
-axes unmeasured and one legacy Repulsion single-target score. Validation covers
-the current 25-build corpus, the previous headless smoke and the fresh `v0.92.0`
-production artifact: 90 generated and `public/builds` files were byte-identical,
-and Firefox 161.0 passed 73/73 checks at both viewports with no errors or
-overflow.
-
-No commit, tag, push, close, release or publication has been performed.
+No tag, push, GitHub release, issue close or public PoB paste has been made.
