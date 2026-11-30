@@ -10598,15 +10598,19 @@
         "Trauma self-damage is not modelled as incoming damage; sustained stacking at boss pace could change the survivability picture.",
         "No spell suppression layer exists, so spell bursts rely on the pool and armour only."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.ehp",
+        "gates.endgame-pinnacle.metrics.maxHit",
+        "gates.endgame-pinnacle.metrics.chaosResist"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "ba79292e433519b3",
-      "factsHash": null
+      "claimHash": "4119af1cc4a03ed0",
+      "factsHash": "b25ccd7439a8e520"
     },
     "singleTarget": {
       "axis": "singleTarget",
@@ -10622,15 +10626,17 @@
         "Trauma ramp time and boss uptime are not measured.",
         "The legacy 10 rested on comparing one DPS snapshot to another build's snapshot; that comparison is not carried forward."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "ed019f1dc154089c",
-      "factsHash": null
+      "claimHash": "5f34753aef6384a8",
+      "factsHash": "16df1d60432794e5"
     },
     "clear": {
       "axis": "clear",
@@ -10646,15 +10652,17 @@
         "The Pulverise/Melee Splash clear swap is unauthored in the gate and unmeasured.",
         "A scoped leveling observation reports one or few adjacent enemies; it is campaign evidence at that scope, not an endgame clear benchmark."
       ],
-      "facts": [],
+      "facts": [
+        "gates.maps-red.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "dc718969ec746789",
-      "factsHash": null
+      "claimHash": "8d2c9b1c16911a6f",
+      "factsHash": "c41f3f6ef41d6647"
     },
     "cost": {
       "axis": "cost",
@@ -10693,15 +10701,19 @@
         "Weapon currency is a route dependency that drops decide.",
         "No campaign playtest exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.leveling-28-38.metrics.manaUnreserved",
+        "gates.leveling-38-68.metrics.manaUnreserved",
+        "gates.leveling-28-38.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "9ec7f934387b02fb",
-      "factsHash": null
+      "claimHash": "39e072d2f4a46828",
+      "factsHash": "657725f5a675f9eb"
     }
   },
   "medal": "A"

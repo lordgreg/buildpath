@@ -74,6 +74,7 @@ ratingEvidence:
       - >-
         The pinnacle chaos cap depends on the flask set, although the chaos
         floor still passes with flasks off.
+    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
   singleTarget:
     status: ESTIMATED
     confidence: medium
@@ -101,6 +102,7 @@ ratingEvidence:
       - >-
         Convergence and stationary casting are assumptions a moving boss
         removes.
+    facts: [gates.endgame-pinnacle.metrics.dps]
   clear:
     status: ESTIMATED
     confidence: medium
@@ -121,6 +123,7 @@ ratingEvidence:
         Chain falloff against spread packs is unmeasured.
       - >-
         No gameplay observation of pack coverage exists.
+    facts: [gates.maps-red.metrics.dps]
   cost:
     status: ESTIMATED
     confidence: low
@@ -140,6 +143,9 @@ ratingEvidence:
       - >-
         No dated gear prices exist; the six-link and gem-level cost is not
         quantified.
+    # No scalar game fact is bindable for cost: the measured reference is
+    # uniques.core, which the compiler rejects because a rating fact must be a
+    # scalar.
   leveling:
     status: ESTIMATED
     confidence: low
@@ -157,6 +163,7 @@ ratingEvidence:
     limitations:
       - >-
         No campaign playtest exists; the estimate is static route evidence.
+    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 gearProfile: spell
 

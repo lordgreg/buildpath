@@ -9937,15 +9937,19 @@
         "A refreshing aegis is not a one-shot layer; physical bursts above the maximum hit are the risk.",
         "No armour, block or suppression is available to soften a big hit."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.ehp",
+        "gates.endgame-pinnacle.metrics.maxHit",
+        "gates.endgame-pinnacle.metrics.chaosResist"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "b95735c1b6960726",
-      "factsHash": null
+      "claimHash": "bd1d6265a69b7bf9",
+      "factsHash": "b997b2b165645b1a"
     },
     "singleTarget": {
       "axis": "singleTarget",
@@ -9961,15 +9965,17 @@
         "Ignite ramp against a phased boss is not measured.",
         "The legacy 8's ramp argument was never recorded, so the estimate starts from mechanics rather than inheriting the number."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "d2462ff9f5e4002d",
-      "factsHash": null
+      "claimHash": "57f48f5a9c339064",
+      "factsHash": "831ff160d0de36ca"
     },
     "clear": {
       "axis": "clear",
@@ -9984,15 +9990,17 @@
       "limitations": [
         "Ignite spread to isolated stragglers is not observed."
       ],
-      "facts": [],
+      "facts": [
+        "gates.maps-red.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "b8a4e306c855895e",
-      "factsHash": null
+      "claimHash": "88534bbaa7075c3c",
+      "factsHash": "4bab098e48fe37f0"
     },
     "cost": {
       "axis": "cost",
@@ -10030,15 +10038,19 @@
       "limitations": [
         "No campaign playtest exists; the estimate is static route evidence."
       ],
-      "facts": [],
+      "facts": [
+        "gates.leveling-28-38.metrics.manaUnreserved",
+        "gates.leveling-38-68.metrics.manaUnreserved",
+        "gates.leveling-28-38.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "a9a31a5c2dea8744",
-      "factsHash": null
+      "claimHash": "d54856b46bce3c5d",
+      "factsHash": "246f83fdfea370c9"
     }
   },
   "medal": "B"

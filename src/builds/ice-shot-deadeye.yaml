@@ -55,6 +55,7 @@ ratingEvidence:
         Chaos resistance is flask-supplied at pinnacle.
       - >-
         Evasion entropy means a single unlucky sequence can bypass the layer.
+    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
   singleTarget:
     status: ESTIMATED
     confidence: medium
@@ -80,6 +81,7 @@ ratingEvidence:
         without it.
       - >-
         No sustained-uptime measurement exists against a mobile boss.
+    facts: [gates.endgame-pinnacle.metrics.dps]
   clear:
     status: ESTIMATED
     confidence: medium
@@ -99,6 +101,7 @@ ratingEvidence:
       - >-
         Projectile spread and freeze threshold against high-life rares are not
         observed.
+    facts: [gates.maps-red.metrics.dps]
   cost:
     status: ESTIMATED
     confidence: low
@@ -115,35 +118,40 @@ ratingEvidence:
     limitations:
       - >-
         No dated gear prices exist in the repository.
+    # No scalar game fact is bindable for cost: the measured reference is
+    # uniques.core, which the compiler rejects because a rating fact must be a
+    # scalar.
   leveling:
     status: ESTIMATED
     confidence: medium
     rationale: >-
       Ice Shot is legal from level 1 and mana is positive at all seven
-      checkpoints, but the route is attribute-limited: 30 tolerated entries
-      include Clarity (22 intelligence against 14) and Flame Dash (29 against 14)
-      at level 12, and the listed Precision cap leaves white maps at 39,320
-      damage. Five reflects a legal but constrained campaign.
+      checkpoints. The early and ssf-start gear now carry Intelligence suffixes,
+      so the critical and cold supports are legal; the remaining campaign gems
+      are explicitly level-capped rather than tolerated. The listed Precision
+      cap still leaves white maps at 35,714 damage. Five reflects a legal but
+      constrained campaign.
     evidence:
       - >-
         src/generated/gem-levels.json: Ice Shot requires level 1, and
         src/generated/builds/ice-shot-deadeye.json gates.leveling-*: mana is
         positive at every checkpoint.
       - >-
-        src/generated/builds/ice-shot-deadeye.json gates.leveling-1-12.metrics:
-        Clarity needs 22 intelligence against 14 and Flame Dash 29 against 14.
+        src/builds/gear/profiles.yaml: the starting, early, ssf-start and
+        ssf-week1 budgets add Intelligence suffixes; every remaining shortfall is
+        capped in the step gem lists.
       - >-
         src/generated/builds/ice-shot-deadeye.json gates.maps-white.metrics:
-        39,320 damage with Precision held at its listed cap; 30 tolerated entries
-        across the seven checkpoints.
+        35,714 damage with Precision held at its listed cap; no attribute entry
+        is tolerated across the seven checkpoints.
     limitations:
       - >-
-        Thirty attribute entries remain tolerated, including the level-12
-        Clarity and Flame Dash shortfalls.
+        The campaign links are capped rather than levelled to 20.
       - >-
-        The Precision cap trades white-map damage (39,320) for mana sustain.
+        The Precision cap trades white-map damage (35,714) for mana sustain.
       - >-
         No campaign playtest exists.
+    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 guide:
   summary:
@@ -208,7 +216,6 @@ steps:
           - slot: Weapon 1
             gems:
               - Sniper's Mark
-              - Flame Dash
           - slot: Helmet
             gems:
               - name: Precision
@@ -273,15 +280,18 @@ steps:
         points: 42
         measure: true
         watch: >-
-          Elemental Damage with Attacks replaces Faster Attacks in the four-link. Grace, Flame
-          Dash and Cast when Damage Taken with Immortal Call come online; the fifth link waits for
-          68 and the sixth for red maps.
+          Elemental Damage with Attacks replaces Faster Attacks in the four-link. Grace and
+          Flame Dash come online; the campaign caps hold Elemental Damage with Attacks and
+          Flame Dash inside the early-budget attributes. The fifth link waits for 68 and the
+          sixth for red maps.
         gems:
           - slot: Body Armour
             gems:
               - Ice Shot
               - Added Cold Damage
-              - Elemental Damage with Attacks
+              - name: Elemental Damage with Attacks
+                maxLevel: 5
+                note: "Strength 34: level 6 asks for 37."
               - Increased Critical Strikes
           - slot: Weapon 1
             gems:
@@ -292,15 +302,11 @@ steps:
               - Grace
               - name: Precision
                 maxLevel: 1
-          - slot: Gloves
-            gems:
-              - name: Cast when Damage Taken
-                maxLevel: 5
-                note: Level 1-5 only.
-              - Immortal Call
           - slot: Boots
             gems:
-              - Flame Dash
+              - name: Flame Dash
+                maxLevel: 7
+                note: "Intelligence 79: level 8 asks for 83."
         flasks:
           - slot: life
             name: Giant Life Flask
@@ -326,9 +332,15 @@ steps:
           - slot: Body Armour
             gems:
               - Ice Shot
-              - Added Cold Damage
-              - Elemental Damage with Attacks
-              - Increased Critical Strikes
+              - name: Added Cold Damage
+                maxLevel: 16
+                note: "Dexterity 94: level 17 asks for 97."
+              - name: Elemental Damage with Attacks
+                maxLevel: 17
+                note: "Strength 64: level 18 asks for 66."
+              - name: Increased Critical Strikes
+                maxLevel: 16
+                note: "Intelligence 94: level 17 asks for 97."
               - Faster Attacks
           - slot: Weapon 1
             gems:
@@ -339,15 +351,11 @@ steps:
               - Grace
               - name: Precision
                 maxLevel: 1
-          - slot: Gloves
-            gems:
-              - name: Cast when Damage Taken
-                maxLevel: 5
-                note: Level 1-5 only.
-              - Immortal Call
           - slot: Boots
             gems:
-              - Flame Dash
+              - name: Flame Dash
+                maxLevel: 9
+                note: "Intelligence 94: level 10 asks for 96."
         flasks:
           - slot: life
             name: Divine Life Flask
@@ -375,10 +383,16 @@ steps:
           - slot: Body Armour
             gems:
               - Ice Shot
-              - Added Cold Damage
+              - name: Added Cold Damage
+                maxLevel: 18
+                note: "Dexterity 104: level 19 asks for 106."
               - Elemental Damage with Attacks
-              - Increased Critical Strikes
-              - Increased Critical Damage
+              - name: Increased Critical Strikes
+                maxLevel: 18
+                note: "Intelligence 104: level 19 asks for 106."
+              - name: Increased Critical Damage
+                maxLevel: 17
+                note: "Intelligence 104: level 18 asks for 105."
           - slot: Weapon 1
             gems:
               - Sniper's Mark
@@ -393,10 +407,14 @@ steps:
               - name: Cast when Damage Taken
                 maxLevel: 5
                 note: Level 1-5 only.
-              - Immortal Call
+              - name: Immortal Call
+                maxLevel: 2
+                note: "Strength 84: level 3 asks for 88."
           - slot: Boots
             gems:
-              - Flame Dash
+              - name: Flame Dash
+                maxLevel: 11
+                note: "Intelligence 104: level 12 asks for 109."
         flasks: &id002
           - slot: life
             name: Divine Life Flask
@@ -441,10 +459,14 @@ steps:
               - name: Cast when Damage Taken
                 maxLevel: 5
                 note: Level 1-5 only.
-              - Immortal Call
+              - name: Immortal Call
+                maxLevel: 7
+                note: "Strength 104: level 8 asks for 109."
           - slot: Boots
             gems:
-              - Flame Dash
+              - name: Flame Dash
+                maxLevel: 15
+                note: "Shared bow red-map cap; intelligence 189 would allow a higher level."
         flasks: *id002
   endgame:
     sub:
@@ -476,10 +498,14 @@ steps:
               - name: Cast when Damage Taken
                 maxLevel: 5
                 note: Level 1-5 only.
-              - Immortal Call
+              - name: Immortal Call
+                maxLevel: 7
+                note: "Strength 104: level 8 asks for 109."
           - slot: Boots
             gems:
-              - Flame Dash
+              - name: Flame Dash
+                maxLevel: 16
+                note: "Shared bow cap; this build's intelligence would allow level 21."
         flasks: *id002
 
 ascendancyOrder:

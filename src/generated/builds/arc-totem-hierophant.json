@@ -10440,15 +10440,19 @@
         "The rating covers the player, not the totems; the gates do not measure totem durability.",
         "The chaos cap depends on the Amethyst Flask, so the defensive claim is conditional."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.ehp",
+        "gates.endgame-pinnacle.metrics.maxHit",
+        "gates.endgame-pinnacle.metrics.chaosResist"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "897fa22d1f38ea92",
-      "factsHash": null
+      "claimHash": "7b45e7c272cc2da3",
+      "factsHash": "63a7ea77085f133e"
     },
     "singleTarget": {
       "axis": "singleTarget",
@@ -10464,15 +10468,17 @@
         "The gate models one damage source while the build runs two totems, so neither the single-totem nor the doubled figure is proven sustained.",
         "Mobile bosses dodge the channel; the estimate assumes a stationary target for most of the fight."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "dc9b3e1a7840de3d",
-      "factsHash": null
+      "claimHash": "714f42644695f277",
+      "factsHash": "c4820c53d58e6c05"
     },
     "clear": {
       "axis": "clear",
@@ -10488,15 +10494,17 @@
         "The clear claim partly rests on an unmeasured Arc helmet setup.",
         "No gameplay observation of pack coverage exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.maps-red.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "dda92581bd2cf8e3",
-      "factsHash": null
+      "claimHash": "60e2c8ac9086e651",
+      "factsHash": "93b6c638c3929ecf"
     },
     "cost": {
       "axis": "cost",
@@ -10534,15 +10542,19 @@
       "limitations": [
         "No campaign playtest exists; the pace claim is the seed's own con."
       ],
-      "facts": [],
+      "facts": [
+        "gates.leveling-28-38.metrics.manaUnreserved",
+        "gates.leveling-38-68.metrics.manaUnreserved",
+        "gates.leveling-28-38.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "92c8bd156ee61d86",
-      "factsHash": null
+      "claimHash": "16c27a6a3f03c10c",
+      "factsHash": "f43d92db699a235e"
     }
   },
   "medal": "A"

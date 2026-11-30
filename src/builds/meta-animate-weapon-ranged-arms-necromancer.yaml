@@ -63,6 +63,7 @@ ratingEvidence:
         either changes the picture.
       - >-
         The chaos cap is flask-supplied.
+    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
   singleTarget:
     status: ESTIMATED
     confidence: low
@@ -87,6 +88,7 @@ ratingEvidence:
         Pinnacle reports no unmet attributes, so the blades' damage model is
         legal; the unproven parts are the eight-blade count, blade expiry and
         re-summon uptime, and poison ramp.
+    facts: [gates.endgame-pinnacle.metrics.dps]
   clear:
     status: ESTIMATED
     confidence: low
@@ -107,6 +109,7 @@ ratingEvidence:
         Weapon availability on the ground is not measured.
       - >-
         No pack-density observation exists.
+    facts: [gates.maps-red.metrics.dps]
   cost:
     status: ESTIMATED
     confidence: low
@@ -131,6 +134,9 @@ ratingEvidence:
       - >-
         The core uniques are mandatory for the advertised performance; the
         optional list is not.
+    # No scalar game fact is bindable for cost: the measured reference is
+    # uniques.core, which the compiler rejects because a rating fact must be a
+    # scalar.
   leveling:
     status: ESTIMATED
     confidence: medium
@@ -152,6 +158,7 @@ ratingEvidence:
         level-80 swap is still the route's practical cost.
       - >-
         No campaign playtest exists.
+    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 gearProfile: minion-caster
 minionCount: 8
 tree:

@@ -1165,10 +1165,10 @@
       "seed": "ice-nova-elementalist",
       "checkpoint": "leveling-38-68",
       "metrics": {
-        "dps": 33569,
+        "dps": 31049,
         "life": 3477,
-        "ehp": 16832,
-        "maxHit": 7753,
+        "ehp": 12110,
+        "maxHit": 5214,
         "chaosResist": 15
       },
       "gear": 10,
@@ -1185,10 +1185,10 @@
       "seed": "ice-nova-elementalist",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 40525,
+        "dps": 37099,
         "life": 4356,
-        "ehp": 25863,
-        "maxHit": 9488,
+        "ehp": 23524,
+        "maxHit": 8371,
         "chaosResist": 15
       },
       "gear": 10,
@@ -1207,9 +1207,9 @@
       "checkpoint": "maps-red",
       "metrics": {
         "dps": 95217,
-        "life": 6488,
-        "ehp": 38248,
-        "maxHit": 13471,
+        "life": 6527,
+        "ehp": 38404,
+        "maxHit": 13537,
         "chaosResist": 23
       },
       "gear": 10,
@@ -1289,10 +1289,10 @@
       "seed": "ice-shot-deadeye",
       "checkpoint": "leveling-38-68",
       "metrics": {
-        "dps": 23063,
+        "dps": 20697,
         "life": 2884,
-        "ehp": 13521,
-        "maxHit": 4370,
+        "ehp": 9657,
+        "maxHit": 2884,
         "chaosResist": 20
       },
       "gear": 10,
@@ -1309,10 +1309,10 @@
       "seed": "ice-shot-deadeye",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 39320,
+        "dps": 35714,
         "life": 3583,
-        "ehp": 18336,
-        "maxHit": 5512,
+        "ehp": 16365,
+        "maxHit": 4842,
         "chaosResist": 55
       },
       "gear": 10,
@@ -1332,8 +1332,8 @@
       "metrics": {
         "dps": 100819,
         "life": 4836,
-        "ehp": 25830,
-        "maxHit": 7440,
+        "ehp": 23741,
+        "maxHit": 6717,
         "chaosResist": 55
       },
       "gear": 10,
@@ -1353,8 +1353,8 @@
       "metrics": {
         "dps": 158389,
         "life": 5821,
-        "ehp": 33862,
-        "maxHit": 8955,
+        "ehp": 30816,
+        "maxHit": 8085,
         "chaosResist": 75
       },
       "gear": 10,
@@ -1413,10 +1413,10 @@
       "seed": "lightning-arrow-deadeye",
       "checkpoint": "leveling-38-68",
       "metrics": {
-        "dps": 21704,
+        "dps": 18611,
         "life": 3256,
-        "ehp": 15512,
-        "maxHit": 4933,
+        "ehp": 11078,
+        "maxHit": 3256,
         "chaosResist": 20
       },
       "gear": 10,
@@ -1433,10 +1433,10 @@
       "seed": "lightning-arrow-deadeye",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 31056,
+        "dps": 24988,
         "life": 3921,
-        "ehp": 20547,
-        "maxHit": 6032,
+        "ehp": 18348,
+        "maxHit": 5299,
         "chaosResist": 55
       },
       "gear": 10,
@@ -1456,8 +1456,8 @@
       "metrics": {
         "dps": 84551,
         "life": 5206,
-        "ehp": 24815,
-        "maxHit": 8009,
+        "ehp": 23418,
+        "maxHit": 7437,
         "chaosResist": 55
       },
       "gear": 10,
@@ -1477,8 +1477,8 @@
       "metrics": {
         "dps": 131984,
         "life": 7005,
-        "ehp": 36803,
-        "maxHit": 10791,
+        "ehp": 35549,
+        "maxHit": 10470,
         "chaosResist": 75
       },
       "gear": 10,
@@ -1661,7 +1661,7 @@
       "seed": "meta-cyclone-of-tumult-slayer",
       "checkpoint": "leveling-38-68",
       "metrics": {
-        "dps": 60560,
+        "dps": 60200,
         "life": 3018,
         "ehp": 10600,
         "maxHit": 5095,
@@ -1681,7 +1681,7 @@
       "seed": "meta-cyclone-of-tumult-slayer",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 129032,
+        "dps": 127937,
         "life": 3509,
         "ehp": 12319,
         "maxHit": 5788,
@@ -1704,8 +1704,8 @@
       "metrics": {
         "dps": 497324,
         "life": 4863,
-        "ehp": 19547,
-        "maxHit": 8097,
+        "ehp": 19564,
+        "maxHit": 8103,
         "chaosResist": 75
       },
       "gear": 8,
@@ -1725,8 +1725,8 @@
       "metrics": {
         "dps": 660917,
         "life": 5478,
-        "ehp": 21613,
-        "maxHit": 8828,
+        "ehp": 21630,
+        "maxHit": 8834,
         "chaosResist": 75
       },
       "gear": 8,
@@ -2015,8 +2015,8 @@
       "metrics": {
         "dps": 2530,
         "life": 1124,
-        "ehp": 1292,
-        "maxHit": 1197,
+        "ehp": 1293,
+        "maxHit": 1198,
         "chaosResist": -25
       },
       "gear": 10,
@@ -2035,8 +2035,8 @@
       "metrics": {
         "dps": 22570,
         "life": 3517,
-        "ehp": 16042,
-        "maxHit": 6261,
+        "ehp": 16059,
+        "maxHit": 6267,
         "chaosResist": 55
       },
       "gear": 10,
@@ -2055,8 +2055,8 @@
       "metrics": {
         "dps": 35522,
         "life": 4404,
-        "ehp": 19667,
-        "maxHit": 7815,
+        "ehp": 19688,
+        "maxHit": 7823,
         "chaosResist": 55
       },
       "gear": 10,
@@ -2076,8 +2076,8 @@
       "metrics": {
         "dps": 75837,
         "life": 5874,
-        "ehp": 28325,
-        "maxHit": 10184,
+        "ehp": 28376,
+        "maxHit": 10201,
         "chaosResist": 63
       },
       "gear": 10,
@@ -2097,8 +2097,8 @@
       "metrics": {
         "dps": 108064,
         "life": 6986,
-        "ehp": 37019,
-        "maxHit": 11981,
+        "ehp": 37080,
+        "maxHit": 12000,
         "chaosResist": 75
       },
       "gear": 10,
@@ -2139,8 +2139,8 @@
       "metrics": {
         "dps": 428,
         "life": 1292,
-        "ehp": 1232,
-        "maxHit": 1987,
+        "ehp": 1233,
+        "maxHit": 1988,
         "chaosResist": -60
       },
       "gear": 10,
@@ -2159,8 +2159,8 @@
       "metrics": {
         "dps": 30347,
         "life": 4524,
-        "ehp": 14661,
-        "maxHit": 7242,
+        "ehp": 14667,
+        "maxHit": 7245,
         "chaosResist": -5
       },
       "gear": 10,
@@ -2179,8 +2179,8 @@
       "metrics": {
         "dps": 40705,
         "life": 5481,
-        "ehp": 17740,
-        "maxHit": 8407,
+        "ehp": 17750,
+        "maxHit": 8410,
         "chaosResist": -5
       },
       "gear": 10,
@@ -2446,7 +2446,7 @@
       "seed": "smite-divine-judgement-inquisitor",
       "checkpoint": "maps-red",
       "metrics": {
-        "dps": 18931,
+        "dps": 22026,
         "life": 4266,
         "ehp": 14735,
         "maxHit": 7904,
@@ -3005,7 +3005,7 @@
       "seed": "winter-orb-elementalist",
       "checkpoint": "leveling-12-28",
       "metrics": {
-        "dps": 698,
+        "dps": 817,
         "life": 1097,
         "ehp": 1646,
         "maxHit": 1685,
@@ -3025,10 +3025,10 @@
       "seed": "winter-orb-elementalist",
       "checkpoint": "leveling-38-68",
       "metrics": {
-        "dps": 21127,
+        "dps": 19543,
         "life": 3320,
-        "ehp": 16389,
-        "maxHit": 7556,
+        "ehp": 11790,
+        "maxHit": 5084,
         "chaosResist": 15
       },
       "gear": 10,
@@ -3045,10 +3045,10 @@
       "seed": "winter-orb-elementalist",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 29350,
+        "dps": 26174,
         "life": 4094,
-        "ehp": 25593,
-        "maxHit": 9125,
+        "ehp": 23279,
+        "maxHit": 8052,
         "chaosResist": 15
       },
       "gear": 10,
@@ -3067,9 +3067,9 @@
       "checkpoint": "maps-red",
       "metrics": {
         "dps": 60228,
-        "life": 6282,
-        "ehp": 38750,
-        "maxHit": 13487,
+        "life": 6363,
+        "ehp": 39072,
+        "maxHit": 13624,
         "chaosResist": 23
       },
       "gear": 10,
@@ -3088,9 +3088,9 @@
       "checkpoint": "endgame-pinnacle",
       "metrics": {
         "dps": 72353,
-        "life": 7329,
-        "ehp": 54115,
-        "maxHit": 15888,
+        "life": 7398,
+        "ehp": 54443,
+        "maxHit": 16004,
         "chaosResist": 75
       },
       "gear": 10,
@@ -3113,8 +3113,8 @@
       "metrics": {
         "dps": 84551,
         "life": 5206,
-        "ehp": 9288,
-        "maxHit": 8009,
+        "ehp": 8758,
+        "maxHit": 7437,
         "chaosResist": 55
       },
       "gear": 10,
@@ -3129,7 +3129,7 @@
         "fire resistance -42% < 75%",
         "cold resistance -42% < 75%",
         "lightning resistance -42% < 75%",
-        "effective life pool 9,288 < 12,000"
+        "effective life pool 8,758 < 12,000"
       ],
       "expectedFailures": [
         "resistance"
@@ -3170,8 +3170,8 @@
       "metrics": {
         "dps": 44743,
         "life": 5206,
-        "ehp": 24815,
-        "maxHit": 8009,
+        "ehp": 23418,
+        "maxHit": 7437,
         "chaosResist": 55
       },
       "gear": 10,
@@ -3197,8 +3197,8 @@
       "metrics": {
         "dps": 64312,
         "life": 3814,
-        "ehp": 17099,
-        "maxHit": 5868,
+        "ehp": 16107,
+        "maxHit": 5449,
         "chaosResist": 55
       },
       "gear": 10,
@@ -3211,7 +3211,7 @@
       "pass": false,
       "failures": [
         "life 3,814 < 4,500",
-        "physical max hit 5,868 < 6,000",
+        "physical max hit 5,449 < 6,000",
         "damage 64,312 < 80,000"
       ],
       "expectedFailures": [
@@ -3226,8 +3226,8 @@
       "metrics": {
         "dps": 9381,
         "life": 1845,
-        "ehp": 6639,
-        "maxHit": 2838,
+        "ehp": 6260,
+        "maxHit": 2636,
         "chaosResist": 55
       },
       "gear": 10,
@@ -3240,8 +3240,8 @@
       "pass": false,
       "failures": [
         "life 1,845 < 4,500",
-        "effective life pool 6,639 < 12,000",
-        "physical max hit 2,838 < 6,000",
+        "effective life pool 6,260 < 12,000",
+        "physical max hit 2,636 < 6,000",
         "damage 9,381 < 80,000"
       ],
       "expectedFailures": [
@@ -3285,8 +3285,8 @@
       "metrics": {
         "dps": 22044,
         "life": 5206,
-        "ehp": 24815,
-        "maxHit": 8009,
+        "ehp": 23418,
+        "maxHit": 7437,
         "chaosResist": 55
       },
       "gear": 10,
@@ -3312,8 +3312,8 @@
       "metrics": {
         "dps": 64583,
         "life": 4336,
-        "ehp": 9312,
-        "maxHit": 6671,
+        "ehp": 8782,
+        "maxHit": 6194,
         "chaosResist": 55
       },
       "gear": 6,
@@ -3328,7 +3328,7 @@
         "cold resistance -2% < 75%",
         "lightning resistance 38% < 75%",
         "life 4,336 < 4,500",
-        "effective life pool 9,312 < 12,000",
+        "effective life pool 8,782 < 12,000",
         "damage 64,583 < 80,000"
       ],
       "expectedFailures": [
@@ -3343,8 +3343,8 @@
       "metrics": {
         "dps": 131984,
         "life": 7005,
-        "ehp": 28105,
-        "maxHit": 10791,
+        "ehp": 27369,
+        "maxHit": 10470,
         "chaosResist": -25
       },
       "gear": 10,
@@ -3371,8 +3371,8 @@
       "metrics": {
         "dps": 19185,
         "life": 4075,
-        "ehp": 5165,
-        "maxHit": 6283,
+        "ehp": 4977,
+        "maxHit": 6096,
         "chaosResist": -25
       },
       "gear": 10,
@@ -3390,8 +3390,8 @@
         "cold resistance -30% < 75%",
         "lightning resistance -30% < 75%",
         "life 4,075 < 5,000",
-        "effective life pool 5,165 < 14,000",
-        "physical max hit 6,283 < 7,000",
+        "effective life pool 4,977 < 14,000",
+        "physical max hit 6,096 < 7,000",
         "damage 19,185 < 125,000"
       ],
       "expectedFailures": [

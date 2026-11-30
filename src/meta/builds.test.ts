@@ -11,7 +11,13 @@ import { generateFilter } from '../core/filter/generate.ts';
 import { validateArchetype } from '../core/archetypes/validate.ts';
 import { validateFilter } from '../core/filter/validate.ts';
 import { STRICTNESS_ORDER } from '../core/filter/presets.ts';
-import { WICKERMAN_SLOTS, WICKERMAN_STEPS } from '../core/builds/types.ts';
+import {
+  WICKERMAN_SLOTS,
+  WICKERMAN_STEPS,
+  type BuildChip,
+} from '../core/builds/types.ts';
+// @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
+import { chipsFor, FAST_CLEAR_MIN, TANKY_MIN } from '../../scripts/builds/index.mjs';
 import { BUILDS, BUILD_VERSION, getBuildEntry, isBuildId } from './builds.ts';
 import { coerceSelection, isValidSelection } from './index.ts';
 import { resolveSelection } from './resolve.ts';
@@ -1106,6 +1112,99 @@ describe('catalogue chips', () => {
       );
     });
   }
+});
+
+describe('catalogue note chips', () => {
+  interface NoteChipSource {
+    family: string;
+    mainSkill?: string;
+    ratings?: { clear?: number; tankiness?: number };
+  }
+
+  /** The note-kind labels a build would earn, ignoring SSF/playstyle/defence. */
+  function noteLabels(build: NoteChipSource): string[] {
+    return (chipsFor(build) as BuildChip[])
+      .filter((chip) => chip.kind === 'note')
+      .map((chip) => chip.label);
+  }
+
+  const bow = (clear: number) => ({
+    family: 'bow',
+    mainSkill: 'Ice Shot',
+    ratings: { clear, tankiness: 4 },
+  });
+  const melee = (tankiness: number) => ({
+    family: 'melee',
+    mainSkill: 'Boneshatter',
+    ratings: { clear: 6, tankiness },
+  });
+  const flicker = (clear: number) => ({
+    family: 'melee',
+    mainSkill: 'Flicker Strike',
+    ratings: { clear, tankiness: 5 },
+  });
+
+  it('awards Fast clear to a bow build only at the published clear threshold', () => {
+    expect(FAST_CLEAR_MIN).toBe(9);
+    expect(noteLabels(bow(9))).toContain('Fast clear');
+    expect(noteLabels(bow(10))).toContain('Fast clear');
+    // Ice Shot and Lightning Arrow publish 8: a good mapper, not a Fast clear build.
+    expect(noteLabels(bow(8))).not.toContain('Fast clear');
+  });
+
+  it('keeps the bow wording for an earned Fast clear', () => {
+    const chip = (chipsFor(bow(9)) as BuildChip[]).find(
+      (entry) => entry.label === 'Fast clear',
+    );
+    expect(chip?.kind).toBe('note');
+    expect(chip?.title).toBe('A single arrow clears packs at range.');
+  });
+
+  it('awards Tanky to a melee build only at the published tankiness threshold', () => {
+    expect(TANKY_MIN).toBe(8);
+    expect(noteLabels(melee(8))).toContain('Tanky');
+    expect(noteLabels(melee(10))).toContain('Tanky');
+    // Smite publishes 5: the chip was a family default, not a claim.
+    expect(noteLabels(melee(7))).not.toContain('Tanky');
+    expect(noteLabels(melee(5))).not.toContain('Tanky');
+  });
+
+  it('keeps the tank wording for an earned Tanky note', () => {
+    const chip = (chipsFor(melee(8)) as BuildChip[]).find(
+      (entry) => entry.label === 'Tanky',
+    );
+    expect(chip?.kind).toBe('note');
+    expect(chip?.title).toBe('Armour, life and ascendancy defences carry the tank.');
+  });
+
+  it('gates Flicker Strike Fast clear on the same clear threshold', () => {
+    expect(noteLabels(flicker(9))).toContain('Fast clear');
+    expect(noteLabels(flicker(8))).not.toContain('Fast clear');
+    // Flicker keeps its mechanic wording; an unearned clear claim is no Tanky claim.
+    expect(noteLabels(flicker(8))).not.toContain('Tanky');
+  });
+
+  it('never grants an unearned note chip on the published builds', () => {
+    for (const entry of BUILDS) {
+      const full = JSON.parse(
+        readFileSync(resolve(root, `src/generated/builds/${entry.id}.json`), 'utf8'),
+      ) as NoteChipSource & { id: string };
+      const clear = full.ratings?.clear ?? 0;
+      const tankiness = full.ratings?.tankiness ?? 0;
+      const fastClearCandidate =
+        full.family === 'bow' ||
+        (full.family === 'melee' && full.mainSkill === 'Flicker Strike');
+      const tankCandidate =
+        full.family === 'melee' && full.mainSkill !== 'Flicker Strike';
+      const labels = noteLabels(full);
+      expect(labels.includes('Fast clear'), `${entry.id} Fast clear`).toBe(
+        fastClearCandidate && clear >= FAST_CLEAR_MIN,
+      );
+      expect(labels.includes('Tanky'), `${entry.id} Tanky`).toBe(
+        tankCandidate && tankiness >= TANKY_MIN,
+      );
+    }
+  });
 });
 
 describe('gear jewel affixes', () => {

@@ -180,17 +180,23 @@ profiles:
         offhand: { base: "Sharktooth Arrow Quiver", affixes: [life] }
         belt: { base: "Leather Belt", affixes: [life] }
         body: { base: "Strapped Leather", affixes: [life] }
-        helmet: { base: "Tricorne", affixes: [life] }
+        # The bow tree carries little intelligence. One suffix on a magic
+        # helmet makes Added Lightning Damage and level-1 Clarity legal.
+        helmet: { base: "Tricorne", affixes: [life, attribute-int] }
         gloves: { base: "Tinker Gloves", affixes: [life] }
         boots: { base: "Goathide Boots", affixes: [life, movement-speed] }
     early:
       slots:
         weapon: { base: "Sniper Bow", affixes: [added-lightning, attack-speed] }
         offhand: { base: "Blazing Arrow Quiver", affixes: [life] }
-        belt: { base: "Leather Belt", affixes: [life] }
         body: { base: "Glorious Leather", affixes: [life] }
-        helmet: { base: "Hunter Hood", affixes: [life] }
-        gloves: { base: "Sharkskin Gloves", affixes: [life] }
+        # Three magic slots spend their free suffix on Intelligence. That is
+        # the cheapest way to hold the level-18-20 critical supports while the
+        # tree is still on the Ranger side; a rare-budget step would hide the
+        # leveling problem instead of fixing it.
+        helmet: { base: "Hunter Hood", affixes: [life, attribute-int] }
+        gloves: { base: "Sharkskin Gloves", affixes: [life, attribute-int] }
+        belt: { base: "Leather Belt", affixes: [life, attribute-int] }
         boots: { base: "Sharkskin Boots", affixes: [life, movement-speed] }
     # From here the gear is rare, and resists are capped by measurement: 135
     # raw per element survives the act-10 penalty. The spare affixes go to
@@ -200,8 +206,10 @@ profiles:
         weapon: { base: "Spine Bow", affixes: [phys-pct, added-phys, added-lightning, attack-speed] }
         offhand: { base: "Primal Arrow Quiver", affixes: [life, added-lightning-attack, resist-lightning] }
         belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }
-        body: { base: "Assassin's Garb", affixes: [life, resist-lightning, resist-cold] }
-        helmet: { base: "Lion Pelt", affixes: [life, resist-fire, resist-cold] }
+        # Two free suffixes carry the intelligence the bow supports need; the
+        # main damage and resist affixes stay untouched.
+        body: { base: "Assassin's Garb", affixes: [life, resist-lightning, resist-cold, attribute-int] }
+        helmet: { base: "Lion Pelt", affixes: [life, resist-fire, resist-cold, attribute-int] }
         gloves: { base: "Gripped Gloves", affixes: [life, attack-speed, resist-cold, resist-fire] }
         boots: { base: "Slink Boots", affixes: [movement-speed, life, resist-cold, resist-lightning] }
         amulet: { base: "Onyx Amulet", affixes: [life, added-lightning-attack, resist-lightning, resist-chaos] }
@@ -212,13 +220,18 @@ profiles:
       slots:
         weapon: { base: "Spine Bow", affixes: [phys-pct, added-phys, added-lightning, attack-speed] }
         offhand: { base: "Artillery Quiver", affixes: [life, added-lightning-attack, resist-lightning] }
-        belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }
-        body: { base: "Astral Leather", affixes: [life, resist-lightning, resist-cold] }
-        helmet: { base: "Grizzly Pelt", affixes: [life, resist-fire, resist-cold] }
+        # The three armour suffixes carry the campaign intelligence; the
+        # amulet and one ring add the last two, so red maps reach 179 and the
+        # level-20 Herald of Thunder requirement of 155 is legal.
+        belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos, attribute-int] }
+        body: { base: "Astral Leather", affixes: [life, resist-lightning, resist-cold, attribute-int] }
+        helmet: { base: "Grizzly Pelt", affixes: [life, resist-fire, resist-cold, attribute-int] }
         gloves: { base: "Harpyskin Gloves", affixes: [life, attack-speed, resist-cold, resist-fire] }
         boots: { base: "Stormrider Boots", affixes: [movement-speed, life, resist-cold, resist-lightning] }
-        amulet: { base: "Onyx Amulet", affixes: [life, added-lightning-attack, resist-lightning, resist-chaos] }
-        ring1: { base: "Opal Ring", affixes: [life, added-lightning-attack, resist-fire, resist-chaos] }
+        # Two jewellery suffixes lift red-map intelligence to 179, above the
+        # level-20 Herald of Thunder requirement of 155.
+        amulet: { base: "Onyx Amulet", affixes: [life, added-lightning-attack, resist-lightning, resist-chaos, attribute-int] }
+        ring1: { base: "Opal Ring", affixes: [life, added-lightning-attack, resist-fire, resist-chaos, attribute-int] }
         ring2: { base: "Opal Ring", affixes: [life, resist-cold, resist-fire, resist-chaos] }
       jewels: { count: 6, base: "Viridian Jewel", affixes: [life-jewel, attack-speed-jewel, projectile-damage-jewel] }
     trade:
@@ -227,11 +240,16 @@ profiles:
         offhand: { base: "Artillery Quiver", affixes: [life, added-lightning-attack, resist-lightning] }
         belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }
         body: { base: "Syndicate's Garb", affixes: [life, resist-lightning, resist-cold] }
-        helmet: { base: "Majestic Pelt", affixes: [life, resist-fire, resist-cold] }
+        # The trade helmet's free suffix raises intelligence from 134 to 174,
+        # legalizing the level-21 Herald of Thunder (159).
+        helmet: { base: "Majestic Pelt", affixes: [life, resist-fire, resist-cold, attribute-int] }
         gloves: { base: "Velour Gloves", affixes: [life, attack-speed, resist-cold, resist-fire] }
         boots: { base: "Velour Boots", affixes: [movement-speed, life, resist-cold, resist-lightning] }
-        amulet: { base: "Onyx Amulet", affixes: [life, added-lightning-attack, resist-lightning, resist-chaos] }
-        ring1: { base: "Opal Ring", affixes: [life, added-lightning-attack, resist-fire, resist-chaos] }
+        # The two suffixes go on the amulet and one ring, not the armour: the
+        # ranger's damage rolls and the chaos cap both live here, and an
+        # Intelligence suffix is what makes the critical supports legal.
+        amulet: { base: "Onyx Amulet", affixes: [life, added-lightning-attack, resist-lightning, resist-chaos, attribute-int] }
+        ring1: { base: "Opal Ring", affixes: [life, added-lightning-attack, resist-fire, resist-chaos, attribute-int] }
         ring2: { base: "Opal Ring", affixes: [life, resist-cold, resist-fire, resist-chaos] }
       jewels: { count: 6, base: "Viridian Jewel", affixes: [life-jewel, attack-speed-jewel, projectile-damage-jewel] }
 
@@ -305,28 +323,32 @@ profiles:
     starting:
       slots:
         weapon: { base: "Primitive Staff", affixes: [added-phys, attack-speed] }
-        body: { base: "Chestplate", affixes: [life] }
-        helmet: { base: "Cone Helmet", affixes: [life] }
-        gloves: { base: "Plated Gauntlets", affixes: [life] }
+        body: { base: "Chestplate", affixes: [life, attribute-int] }
+        helmet: { base: "Cone Helmet", affixes: [life, attribute-int] }
+        gloves: { base: "Plated Gauntlets", affixes: [life, attribute-int] }
         boots: { base: "Steel Greaves", affixes: [life, movement-speed] }
         belt: { base: "Leather Belt", affixes: [life] }
     early:
       slots:
         weapon: { base: "Long Staff", affixes: [added-phys, attack-speed] }
-        body: { base: "Sun Plate", affixes: [life] }
-        helmet: { base: "Reaver Helmet", affixes: [life] }
-        gloves: { base: "Guarding Gauntlets", affixes: [life] }
+        # Four magic suffixes carry Frostblink and the level-28 Purity of
+        # Elements; the staff keeps its damage rolls.
+        body: { base: "Sun Plate", affixes: [life, attribute-int] }
+        helmet: { base: "Reaver Helmet", affixes: [life, attribute-int] }
+        gloves: { base: "Guarding Gauntlets", affixes: [life, attribute-int] }
         boots: { base: "Antique Greaves", affixes: [life, movement-speed] }
-        belt: { base: "Leather Belt", affixes: [life] }
+        belt: { base: "Leather Belt", affixes: [life, attribute-int] }
     ssf-start:
       slots:
         weapon: { base: "Ezomyte Staff", affixes: [phys-pct, added-phys, attack-speed, crit-multi] }
         offhand: null
-        body: { base: "Glorious Plate", affixes: [life, resist-lightning, resist-cold] }
-        helmet: { base: "Eternal Burgonet", affixes: [life, resist-fire, resist-cold] }
+        # Three free suffixes buy the Intelligence for Purity of Elements,
+        # Herald of Purity, Assassin's Mark and Automation.
+        body: { base: "Glorious Plate", affixes: [life, resist-lightning, resist-cold, attribute-int] }
+        helmet: { base: "Eternal Burgonet", affixes: [life, resist-fire, resist-cold, attribute-int] }
         gloves: { base: "Spiked Gloves", affixes: [life, attack-speed, resist-cold, resist-fire] }
         boots: { base: "Titan Greaves", affixes: [movement-speed, life, resist-cold, resist-lightning] }
-        belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }
+        belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos, attribute-int] }
         amulet: { base: "Onyx Amulet", affixes: [life, resist-lightning, resist-fire, resist-chaos] }
         ring1: { base: "Two-Stone Ring", affixes: [life, resist-fire, resist-lightning, resist-chaos] }
         ring2: { base: "Two-Stone Ring", affixes: [life, resist-cold, resist-lightning, resist-chaos] }
@@ -348,8 +370,8 @@ profiles:
       slots:
         weapon: { base: "Ezomyte Staff", affixes: [phys-pct, added-phys, attack-speed, crit-multi] }
         offhand: null
-        body: { base: "Royal Plate", affixes: [life, resist-lightning, resist-cold] }
-        helmet: { base: "Giantslayer Helmet", affixes: [life, resist-fire, resist-cold] }
+        body: { base: "Royal Plate", affixes: [life, resist-lightning, resist-cold, attribute-int] }
+        helmet: { base: "Giantslayer Helmet", affixes: [life, resist-fire, resist-cold, attribute-int] }
         gloves: { base: "Leviathan Gauntlets", affixes: [life, attack-speed, resist-cold, resist-fire] }
         boots: { base: "Leviathan Greaves", affixes: [movement-speed, life, resist-cold, resist-lightning] }
         belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }
@@ -462,6 +484,44 @@ profiles:
         offhand: { base: "Chiming Spirit Shield", affixes: [energy-shield-pct, life, resist-cold] }
       jewels: { count: 6, base: "Cobalt Jewel", affixes: [life-jewel, energy-shield-jewel, spell-damage-jewel, cast-speed-jewel] }
 
+  # Winter Orb shares the spell shell but needs dexterity for Added Cold,
+  # Hatred and Herald of Ice, plus strength for the red-map Immortal Call. The
+  # Arc casters keep the plain `spell` profile so their measured attributes do
+  # not move.
+  spell-winter-orb:
+    starting:
+      slots:
+        weapon: { base: "Driftwood Wand", affixes: [spell-damage] }
+        offhand: { base: "Twig Spirit Shield", affixes: [life] }
+    early:
+      slots:
+        weapon: { base: "Driftwood Wand", affixes: [spell-damage, cast-speed] }
+        offhand: { base: "Yew Spirit Shield", affixes: [life] }
+        gloves: { base: "Sorcerer Gloves", affixes: [life, attribute-dex] }
+        belt: { base: "Leather Belt", affixes: [life, attribute-dex] }
+    ssf-start:
+      slots:
+        weapon: { base: "Opal Sceptre", affixes: [spell-damage, cast-speed, lightning-damage] }
+        offhand: { base: "Chiming Spirit Shield", affixes: [life, resist-fire, resist-cold] }
+        helmet: { base: "Hubris Circlet", affixes: [life, resist-fire, resist-cold, attribute-dex] }
+      jewels: { count: 2, base: "Cobalt Jewel", affixes: [life-jewel, energy-shield-jewel, spell-damage-jewel, cast-speed-jewel] }
+    ssf-week1:
+      slots:
+        weapon: { base: "Opal Sceptre", affixes: [spell-damage, cast-speed, lightning-damage] }
+        offhand: { base: "Chiming Spirit Shield", affixes: [life, resist-fire, resist-cold] }
+        body: { base: "Vaal Regalia", affixes: [life, energy-shield-pct, resist-lightning, attribute-dex] }
+        helmet: { base: "Hubris Circlet", affixes: [life, resist-fire, resist-cold, attribute-dex] }
+        gloves: { base: "Sorcerer Gloves", affixes: [life, resist-fire, resist-cold, attribute-str] }
+        boots: { base: "Sorcerer Boots", affixes: [movement-speed, life, resist-chaos, attribute-str] }
+      jewels: { count: 6, base: "Cobalt Jewel", affixes: [life-jewel, energy-shield-jewel, spell-damage-jewel, cast-speed-jewel] }
+    trade:
+      slots:
+        weapon: { base: "Void Sceptre", affixes: [spell-damage, cast-speed, lightning-damage] }
+        offhand: { base: "Chiming Spirit Shield", affixes: [energy-shield-pct, life, resist-cold] }
+        body: { base: "Vaal Regalia", affixes: [life, energy-shield-pct, resist-lightning, attribute-str] }
+        helmet: { base: "Hubris Circlet", affixes: [life, resist-fire, resist-cold, attribute-dex] }
+      jewels: { count: 6, base: "Cobalt Jewel", affixes: [life-jewel, energy-shield-jewel, spell-damage-jewel, cast-speed-jewel] }
+
   # Crit spell totems: the Lightning Arrow of the caster META builds. The
   # Shaper shield is the fourth totem and the block package; the sceptre adds
   # crit multi on top of the normal spell damage rolls.
@@ -528,6 +588,10 @@ profiles:
       slots:
         weapon: { base: "Driftwood Wand", affixes: [spell-damage, cold-damage] }
         offhand: { base: "Yew Spirit Shield", affixes: [life] }
+        # Added Cold, Hatred and Herald of Ice are dexterity gems; the Witch
+        # tree carries little, so two magic suffixes supply the requirement.
+        gloves: { base: "Sorcerer Gloves", affixes: [life, attribute-dex] }
+        belt: { base: "Leather Belt", affixes: [life, attribute-dex] }
     leveling:
       slots:
         weapon: { base: "Driftwood Wand", affixes: [spell-damage, cold-damage] }
@@ -536,16 +600,28 @@ profiles:
       slots:
         weapon: { base: "Opal Sceptre", affixes: [spell-damage, cold-damage, cast-speed] }
         offhand: { base: "Chiming Spirit Shield", affixes: [life, resist-fire, resist-cold] }
+        # One free suffix on the hubris closes the level-28 Added Cold gap;
+        # the rare helmet still carries both resist rolls.
+        helmet: { base: "Hubris Circlet", affixes: [life, resist-fire, resist-cold, attribute-dex] }
       jewels: { count: 2, base: "Cobalt Jewel", affixes: [life-jewel, cold-damage-jewel, spell-damage-jewel, crit-multi-jewel] }
     ssf-week1:
       slots:
         weapon: { base: "Opal Sceptre", affixes: [spell-damage, cold-damage, cast-speed, crit-multi] }
         offhand: { base: "Chiming Spirit Shield", affixes: [life, resist-fire, resist-cold] }
+        # Red maps add two dexterity suffixes and one strength suffix so Cold
+        # Penetration and the kept Immortal Call are both legal.
+        body: { base: "Vaal Regalia", affixes: [life, energy-shield-pct, resist-lightning, attribute-dex] }
+        helmet: { base: "Hubris Circlet", affixes: [life, resist-fire, resist-cold, attribute-dex] }
+        gloves: { base: "Sorcerer Gloves", affixes: [life, resist-fire, resist-cold, attribute-str] }
       jewels: { count: 6, base: "Cobalt Jewel", affixes: [life-jewel, cold-damage-jewel, spell-damage-jewel, crit-multi-jewel] }
     trade:
       slots:
         weapon: { base: "Void Sceptre", affixes: [spell-damage, cold-damage, cast-speed, crit-multi] }
         offhand: { base: "Chiming Spirit Shield", affixes: [energy-shield-pct, life, resist-cold] }
+        # Two Dexterity suffixes carry Added Cold and Cold Penetration to level
+        # 21 (114) with margin above the exact boundary.
+        body: { base: "Vaal Regalia", affixes: [life, energy-shield-pct, resist-lightning, attribute-dex] }
+        helmet: { base: "Hubris Circlet", affixes: [life, resist-fire, resist-cold, attribute-dex] }
       jewels: { count: 6, base: "Cobalt Jewel", affixes: [life-jewel, cold-damage-jewel, spell-damage-jewel, crit-multi-jewel] }
 
   # Fire DoT and ignite: a fire sceptre with Damage over Time Multiplier on the
@@ -620,7 +696,9 @@ profiles:
       slots:
         weapon: { base: "Coronal Maul", affixes: [phys-pct, added-phys, added-lightning, attack-speed] }
         offhand: null
-        body: { base: "Legion Plate", affixes: [life, resist-lightning, resist-cold] }
+        # Multistrike's dexterity requirement at level 20 is 48; the two-hand
+        # tree does not carry it, so a body suffix supplies it at red maps.
+        body: { base: "Legion Plate", affixes: [life, resist-lightning, resist-cold, attribute-dex] }
         helmet: { base: "Conqueror's Helmet", affixes: [life, resist-fire, resist-cold] }
         gloves: { base: "Precursor Gauntlets", affixes: [life, attack-speed, resist-cold, resist-fire] }
         boots: { base: "Brimstone Treads", affixes: [movement-speed, life, resist-cold, resist-lightning] }
@@ -655,12 +733,14 @@ profiles:
         ring1: { base: "Two-Stone Ring", affixes: [life, attribute-dex] }
         amulet: { base: "Onyx Amulet", affixes: [life, attribute-dex] }
         weapon: { base: "Driftwood Sceptre", affixes: [fire-damage, cast-speed] }
-        offhand: { base: "Linden Kite Shield", affixes: [life] }
+        # Three free magic suffixes buy the Intelligence that Elemental Focus,
+        # Arcane Surge, Malevolence and Flame Dash ask for through the campaign.
+        offhand: { base: "Linden Kite Shield", affixes: [life, attribute-int] }
         body: { base: "Sun Plate", affixes: [life, armour] }
         helmet: { base: "Reaver Helmet", affixes: [life, armour] }
-        gloves: { base: "Guarding Gauntlets", affixes: [life] }
+        gloves: { base: "Guarding Gauntlets", affixes: [life, attribute-int] }
         boots: { base: "Antique Greaves", affixes: [life, movement-speed] }
-        belt: { base: "Leather Belt", affixes: [life] }
+        belt: { base: "Leather Belt", affixes: [life, attribute-int] }
     ssf-start:
       slots:
         ring2: { base: "Two-Stone Ring", affixes: [life, resist-cold, resist-lightning, attribute-dex] }
@@ -668,8 +748,8 @@ profiles:
         amulet: { base: "Onyx Amulet", affixes: [life, resist-lightning, resist-fire, attribute-dex] }
         weapon: { base: "Opal Sceptre", affixes: [fire-damage, dot-multi] }
         offhand: { base: "Archon Kite Shield", affixes: [life, resist-fire, resist-cold] }
-        body: { base: "Glorious Plate", affixes: [life, armour, resist-lightning, resist-cold] }
-        helmet: { base: "Eternal Burgonet", affixes: [life, armour, resist-fire, resist-cold] }
+        body: { base: "Glorious Plate", affixes: [life, armour, resist-lightning, resist-cold, attribute-int] }
+        helmet: { base: "Eternal Burgonet", affixes: [life, armour, resist-fire, resist-cold, attribute-int] }
         gloves: { base: "Spiked Gloves", affixes: [life, resist-cold, resist-fire] }
         boots: { base: "Titan Greaves", affixes: [movement-speed, life, resist-cold, resist-lightning] }
         belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }
@@ -678,18 +758,20 @@ profiles:
       slots:
         weapon: { base: "Opal Sceptre", affixes: [fire-damage, dot-multi] }
         offhand: { base: "Archon Kite Shield", affixes: [life, resist-fire, resist-cold] }
-        body: { base: "Legion Plate", affixes: [life, armour, resist-lightning, resist-cold] }
-        helmet: { base: "Conqueror's Helmet", affixes: [life, armour, resist-fire, resist-cold] }
+        # The red-map set earns its Dexterity on armour suffixes; the campaign
+        # jewellery rolls are not carried forward by the shared budget.
+        body: { base: "Legion Plate", affixes: [life, armour, resist-lightning, resist-cold, attribute-dex] }
+        helmet: { base: "Conqueror's Helmet", affixes: [life, armour, resist-fire, resist-cold, attribute-dex] }
         gloves: { base: "Precursor Gauntlets", affixes: [life, resist-cold, resist-fire] }
         boots: { base: "Brimstone Treads", affixes: [movement-speed, life, resist-cold, resist-lightning] }
-        belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }
+        belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos, attribute-dex] }
       jewels: { count: 6, base: "Crimson Jewel", affixes: [life-jewel, fire-damage-jewel, dot-multi-jewel, resist-fire-jewel] }
     trade:
       slots:
         weapon: { base: "Void Sceptre", affixes: [fire-damage, dot-multi] }
         offhand: { base: "Archon Kite Shield", affixes: [energy-shield-pct, life, resist-cold] }
-        body: { base: "Royal Plate", affixes: [life, armour, resist-lightning, resist-cold] }
-        helmet: { base: "Giantslayer Helmet", affixes: [life, armour, resist-fire, resist-cold] }
+        body: { base: "Royal Plate", affixes: [life, armour, resist-lightning, resist-cold, attribute-dex] }
+        helmet: { base: "Giantslayer Helmet", affixes: [life, armour, resist-fire, resist-cold, attribute-dex] }
         gloves: { base: "Leviathan Gauntlets", affixes: [life, resist-cold, resist-fire] }
         boots: { base: "Leviathan Greaves", affixes: [movement-speed, life, resist-cold, resist-lightning] }
         belt: { base: "Leather Belt", affixes: [life, resist-fire, resist-chaos] }

@@ -1291,10 +1291,10 @@
       "seed": "ice-nova-elementalist",
       "step": "leveling-28-38",
       "metrics": {
-        "dps": 1306,
+        "dps": 1234,
         "life": 1417,
-        "ehp": 2605,
-        "maxHit": 2781,
+        "ehp": 2014,
+        "maxHit": 2058,
         "chaosResist": -60
       },
       "thresholds": {
@@ -1310,10 +1310,10 @@
       "seed": "ice-nova-elementalist",
       "step": "leveling-38-68",
       "metrics": {
-        "dps": 33569,
+        "dps": 31049,
         "life": 3477,
-        "ehp": 14356,
-        "maxHit": 7450,
+        "ehp": 10547,
+        "maxHit": 4917,
         "chaosResist": -20
       },
       "thresholds": {
@@ -1329,10 +1329,10 @@
       "seed": "ice-nova-elementalist",
       "step": "maps-white",
       "metrics": {
-        "dps": 40525,
+        "dps": 37099,
         "life": 4356,
-        "ehp": 22060,
-        "maxHit": 9184,
+        "ehp": 20184,
+        "maxHit": 8067,
         "chaosResist": -20
       },
       "thresholds": {
@@ -1350,9 +1350,9 @@
       "step": "maps-red",
       "metrics": {
         "dps": 95217,
-        "life": 6488,
-        "ehp": 32383,
-        "maxHit": 13132,
+        "life": 6527,
+        "ehp": 32515,
+        "maxHit": 13198,
         "chaosResist": -12
       },
       "thresholds": {
@@ -1428,10 +1428,10 @@
       "seed": "ice-shot-deadeye",
       "step": "leveling-28-38",
       "metrics": {
-        "dps": 884,
+        "dps": 877,
         "life": 1337,
-        "ehp": 2291,
-        "maxHit": 1807,
+        "ehp": 1762,
+        "maxHit": 1337,
         "chaosResist": -60
       },
       "thresholds": {
@@ -1447,10 +1447,10 @@
       "seed": "ice-shot-deadeye",
       "step": "leveling-38-68",
       "metrics": {
-        "dps": 20337,
+        "dps": 18249,
         "life": 2884,
-        "ehp": 13234,
-        "maxHit": 4370,
+        "ehp": 9454,
+        "maxHit": 2884,
         "chaosResist": 20
       },
       "thresholds": {
@@ -1466,10 +1466,10 @@
       "seed": "ice-shot-deadeye",
       "step": "maps-white",
       "metrics": {
-        "dps": 32048,
+        "dps": 29150,
         "life": 3583,
-        "ehp": 16652,
-        "maxHit": 5512,
+        "ehp": 15024,
+        "maxHit": 4842,
         "chaosResist": 20
       },
       "thresholds": {
@@ -1488,8 +1488,8 @@
       "metrics": {
         "dps": 84172,
         "life": 4836,
-        "ehp": 23457,
-        "maxHit": 7440,
+        "ehp": 21719,
+        "maxHit": 6717,
         "chaosResist": 20
       },
       "thresholds": {
@@ -1508,8 +1508,8 @@
       "metrics": {
         "dps": 132719,
         "life": 5821,
-        "ehp": 32354,
-        "maxHit": 8955,
+        "ehp": 29564,
+        "maxHit": 8085,
         "chaosResist": 60
       },
       "thresholds": {
@@ -1567,10 +1567,10 @@
       "seed": "lightning-arrow-deadeye",
       "step": "leveling-28-38",
       "metrics": {
-        "dps": 741,
+        "dps": 728,
         "life": 1387,
-        "ehp": 2377,
-        "maxHit": 1874,
+        "ehp": 1828,
+        "maxHit": 1387,
         "chaosResist": -60
       },
       "thresholds": {
@@ -1586,10 +1586,10 @@
       "seed": "lightning-arrow-deadeye",
       "step": "leveling-38-68",
       "metrics": {
-        "dps": 19189,
+        "dps": 16452,
         "life": 3256,
-        "ehp": 15189,
-        "maxHit": 4933,
+        "ehp": 10847,
+        "maxHit": 3256,
         "chaosResist": 20
       },
       "thresholds": {
@@ -1605,10 +1605,10 @@
       "seed": "lightning-arrow-deadeye",
       "step": "maps-white",
       "metrics": {
-        "dps": 25228,
+        "dps": 20367,
         "life": 3921,
-        "ehp": 18659,
-        "maxHit": 6032,
+        "ehp": 16827,
+        "maxHit": 5299,
         "chaosResist": 20
       },
       "thresholds": {
@@ -1627,8 +1627,8 @@
       "metrics": {
         "dps": 70685,
         "life": 5206,
-        "ehp": 22538,
-        "maxHit": 8009,
+        "ehp": 21380,
+        "maxHit": 7437,
         "chaosResist": 20
       },
       "thresholds": {
@@ -1649,8 +1649,8 @@
       "metrics": {
         "dps": 110290,
         "life": 7005,
-        "ehp": 35175,
-        "maxHit": 10791,
+        "ehp": 34027,
+        "maxHit": 10470,
         "chaosResist": 60
       },
       "thresholds": {
@@ -1867,7 +1867,7 @@
       "seed": "meta-cyclone-of-tumult-slayer",
       "step": "leveling-38-68",
       "metrics": {
-        "dps": 60560,
+        "dps": 60200,
         "life": 3018,
         "ehp": 8756,
         "maxHit": 4531,
@@ -1886,7 +1886,7 @@
       "seed": "meta-cyclone-of-tumult-slayer",
       "step": "maps-white",
       "metrics": {
-        "dps": 117586,
+        "dps": 116558,
         "life": 3509,
         "ehp": 10205,
         "maxHit": 5189,
@@ -1908,8 +1908,8 @@
       "metrics": {
         "dps": 470855,
         "life": 4863,
-        "ehp": 17044,
-        "maxHit": 7409,
+        "ehp": 17059,
+        "maxHit": 7414,
         "chaosResist": 60
       },
       "thresholds": {
@@ -1928,8 +1928,8 @@
       "metrics": {
         "dps": 626352,
         "life": 5478,
-        "ehp": 18937,
-        "maxHit": 8132,
+        "ehp": 18952,
+        "maxHit": 8138,
         "chaosResist": 60
       },
       "thresholds": {
@@ -2269,8 +2269,8 @@
       "metrics": {
         "dps": 2530,
         "life": 1124,
-        "ehp": 1261,
-        "maxHit": 1197,
+        "ehp": 1262,
+        "maxHit": 1198,
         "chaosResist": -60
       },
       "thresholds": {
@@ -2288,8 +2288,8 @@
       "metrics": {
         "dps": 3285,
         "life": 1417,
-        "ehp": 2111,
-        "maxHit": 2024,
+        "ehp": 2114,
+        "maxHit": 2027,
         "chaosResist": -60
       },
       "thresholds": {
@@ -2307,8 +2307,8 @@
       "metrics": {
         "dps": 22570,
         "life": 3517,
-        "ehp": 13313,
-        "maxHit": 5876,
+        "ehp": 13328,
+        "maxHit": 5882,
         "chaosResist": 20
       },
       "thresholds": {
@@ -2326,8 +2326,8 @@
       "metrics": {
         "dps": 35522,
         "life": 4404,
-        "ehp": 16268,
-        "maxHit": 7419,
+        "ehp": 16285,
+        "maxHit": 7426,
         "chaosResist": 20
       },
       "thresholds": {
@@ -2346,8 +2346,8 @@
       "metrics": {
         "dps": 75837,
         "life": 5874,
-        "ehp": 23332,
-        "maxHit": 9776,
+        "ehp": 23374,
+        "maxHit": 9793,
         "chaosResist": 28
       },
       "thresholds": {
@@ -2366,8 +2366,8 @@
       "metrics": {
         "dps": 108064,
         "life": 6986,
-        "ehp": 32985,
-        "maxHit": 11565,
+        "ehp": 33039,
+        "maxHit": 11584,
         "chaosResist": 68
       },
       "thresholds": {
@@ -2406,8 +2406,8 @@
       "metrics": {
         "dps": 335,
         "life": 1292,
-        "ehp": 1212,
-        "maxHit": 1750,
+        "ehp": 1213,
+        "maxHit": 1751,
         "chaosResist": -60
       },
       "thresholds": {
@@ -2427,8 +2427,8 @@
       "metrics": {
         "dps": 782,
         "life": 1577,
-        "ehp": 1487,
-        "maxHit": 2171,
+        "ehp": 1488,
+        "maxHit": 2172,
         "chaosResist": -60
       },
       "thresholds": {
@@ -2446,8 +2446,8 @@
       "metrics": {
         "dps": 25289,
         "life": 4524,
-        "ehp": 12313,
-        "maxHit": 6413,
+        "ehp": 12318,
+        "maxHit": 6415,
         "chaosResist": -40
       },
       "thresholds": {
@@ -2465,8 +2465,8 @@
       "metrics": {
         "dps": 34675,
         "life": 5481,
-        "ehp": 14898,
-        "maxHit": 7536,
+        "ehp": 14906,
+        "maxHit": 7539,
         "chaosResist": -40
       },
       "thresholds": {
@@ -2759,7 +2759,7 @@
       "seed": "smite-divine-judgement-inquisitor",
       "step": "maps-red",
       "metrics": {
-        "dps": 18931,
+        "dps": 22026,
         "life": 4266,
         "ehp": 12578,
         "maxHit": 7575,
@@ -3367,7 +3367,7 @@
       "seed": "winter-orb-elementalist",
       "step": "leveling-12-28",
       "metrics": {
-        "dps": 698,
+        "dps": 817,
         "life": 1097,
         "ehp": 1602,
         "maxHit": 1685,
@@ -3386,10 +3386,10 @@
       "seed": "winter-orb-elementalist",
       "step": "leveling-28-38",
       "metrics": {
-        "dps": 1242,
+        "dps": 1187,
         "life": 1417,
-        "ehp": 2605,
-        "maxHit": 2781,
+        "ehp": 2014,
+        "maxHit": 2058,
         "chaosResist": -60
       },
       "thresholds": {
@@ -3405,10 +3405,10 @@
       "seed": "winter-orb-elementalist",
       "step": "leveling-38-68",
       "metrics": {
-        "dps": 21127,
+        "dps": 19543,
         "life": 3320,
-        "ehp": 13977,
-        "maxHit": 7254,
+        "ehp": 10270,
+        "maxHit": 4787,
         "chaosResist": -20
       },
       "thresholds": {
@@ -3424,10 +3424,10 @@
       "seed": "winter-orb-elementalist",
       "step": "maps-white",
       "metrics": {
-        "dps": 29350,
+        "dps": 26174,
         "life": 4094,
-        "ehp": 21830,
-        "maxHit": 8821,
+        "ehp": 19974,
+        "maxHit": 7748,
         "chaosResist": -20
       },
       "thresholds": {
@@ -3445,9 +3445,9 @@
       "step": "maps-red",
       "metrics": {
         "dps": 60228,
-        "life": 6282,
-        "ehp": 32960,
-        "maxHit": 13179,
+        "life": 6363,
+        "ehp": 33234,
+        "maxHit": 13317,
         "chaosResist": -12
       },
       "thresholds": {
@@ -3465,9 +3465,9 @@
       "step": "endgame-pinnacle",
       "metrics": {
         "dps": 72353,
-        "life": 7329,
-        "ehp": 49007,
-        "maxHit": 15488,
+        "life": 7398,
+        "ehp": 49292,
+        "maxHit": 15605,
         "chaosResist": 75
       },
       "thresholds": {

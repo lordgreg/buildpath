@@ -10368,15 +10368,19 @@
         "Spirit uptime is the defensive layer, so a gap in recasting is a gap in defence.",
         "The minion screen is not modelled as damage avoidance."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.ehp",
+        "gates.endgame-pinnacle.metrics.maxHit",
+        "gates.endgame-pinnacle.metrics.chaosResist"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "f561d310d21f6e3b",
-      "factsHash": null
+      "claimHash": "12fa1990ff28b7a4",
+      "factsHash": "f2a93efb3d56f248"
     },
     "singleTarget": {
       "axis": "singleTarget",
@@ -10392,15 +10396,17 @@
         "Spirit expiry and recast cadence against a boss are not measured.",
         "No sustained boss observation exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "13e0675e44afa727",
-      "factsHash": null
+      "claimHash": "ac6e9dae175bd616",
+      "factsHash": "ad53527849130ad2"
     },
     "clear": {
       "axis": "clear",
@@ -10416,15 +10422,17 @@
         "Spirit travel to the next pack is not measured.",
         "No gameplay observation of coverage exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.maps-red.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "62ee24157da01437",
-      "factsHash": null
+      "claimHash": "ce929000e22c6a10",
+      "factsHash": "d7aa0ff61c0b5202"
     },
     "cost": {
       "axis": "cost",
@@ -10462,15 +10470,19 @@
       "limitations": [
         "No campaign playtest exists; the estimate is static route evidence."
       ],
-      "facts": [],
+      "facts": [
+        "gates.leveling-28-38.metrics.manaUnreserved",
+        "gates.leveling-38-68.metrics.manaUnreserved",
+        "gates.leveling-28-38.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "ef0adb8918f89265",
-      "factsHash": null
+      "claimHash": "c9d0e25bfc9afb47",
+      "factsHash": "bd7d3997ce1a2fa8"
     }
   },
   "medal": "A"

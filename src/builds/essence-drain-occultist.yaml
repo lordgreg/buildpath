@@ -59,6 +59,7 @@ ratingEvidence:
         dominant risk.
       - >-
         Recovery depends on kills, which boss fights withhold.
+    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
   singleTarget:
     status: ESTIMATED
     confidence: low
@@ -78,6 +79,7 @@ ratingEvidence:
         Wither uptime against a moving boss is not measured.
       - >-
         DoT reapplication after a phase change is unaccounted for.
+    facts: [gates.endgame-pinnacle.metrics.dps]
   clear:
     status: ESTIMATED
     confidence: low
@@ -96,6 +98,7 @@ ratingEvidence:
       - >-
         Isolated stragglers need a fresh application, which the spread argument
         assumes away.
+    facts: [gates.maps-red.metrics.dps]
   cost:
     status: ESTIMATED
     confidence: low
@@ -113,6 +116,9 @@ ratingEvidence:
     limitations:
       - >-
         No dated gear prices exist in the repository.
+    # No scalar game fact is bindable for cost: the measured reference is
+    # uniques.core, which the compiler rejects because a rating fact must be a
+    # scalar.
   leveling:
     status: ESTIMATED
     confidence: low
@@ -130,6 +136,7 @@ ratingEvidence:
     limitations:
       - >-
         No campaign playtest exists.
+    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 gearProfile: chaos
 
@@ -163,6 +170,7 @@ steps:
               - Flame Dash
           - slot: Helmet
             gems:
+              - Freezing Pulse
               - Clarity
         flasks:
           - slot: life
@@ -400,11 +408,12 @@ guide:
     facts: [mainSkill, ascendancyId, gates.maps-red.metrics.dps, gates.endgame-pinnacle.metrics.dps]
   leveling:
     text: >-
-      Start with Freezing Pulse until Essence Drain is available. Pair Essence
-      Drain with Contagion and keep it at the step's listed gem level until
-      your Dexterity can support the next upgrade. Add the DoT supports as
-      they unlock. The first checkpoint measures {{gates.leveling-1-12.metrics.life|int}}
-      life and {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
+      Start with Freezing Pulse in the helmet until Essence Drain unlocks. Pair
+      Essence Drain with Contagion and keep it at the step's listed gem level
+      until your Dexterity can support the next upgrade. Add the DoT supports as
+      they unlock. The first checkpoint measures
+      {{gates.leveling-1-12.metrics.life|int}} life and
+      {{gates.leveling-1-12.metrics.dps|dps}} damage; the second measures
       {{gates.leveling-12-28.metrics.dps|dps}}.
     facts: [gates.leveling-1-12.metrics.life, gates.leveling-1-12.metrics.dps, gates.leveling-12-28.metrics.dps]
   maps:

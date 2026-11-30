@@ -72,6 +72,7 @@ ratingEvidence:
         conditional on being attacked.
       - >-
         Chaos resistance is flask-supplied at pinnacle.
+    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
   singleTarget:
     status: ESTIMATED
     confidence: low
@@ -90,6 +91,7 @@ ratingEvidence:
       - >-
         Time between cooldowns is spent on movement or weaker filler, which the
         modelled damage figure does not show.
+    facts: [gates.endgame-pinnacle.metrics.dps]
   clear:
     status: ESTIMATED
     confidence: low
@@ -107,6 +109,7 @@ ratingEvidence:
     limitations:
       - >-
         No gameplay observation of pack coverage or actions per pack exists.
+    facts: [gates.maps-red.metrics.dps]
   cost:
     status: ESTIMATED
     confidence: low
@@ -125,6 +128,9 @@ ratingEvidence:
     limitations:
       - >-
         No dated gear prices exist in the repository.
+    # No scalar game fact is bindable for cost: the measured reference is
+    # uniques.core, which the compiler rejects because a rating fact must be a
+    # scalar.
   leveling:
     status: ESTIMATED
     confidence: low
@@ -146,6 +152,7 @@ ratingEvidence:
         campaign estimate is provisional even as an estimate.
       - >-
         No campaign playtest exists.
+    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 guide:
   summary:

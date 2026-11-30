@@ -19,11 +19,14 @@
 # the honest record.
 #
 # Burn-down order: first the pinnacle steps whose supporting gems are still
-# short (meta-cyclone-of-tumult-slayer, righteous-fire-chieftain and the bow and
-# caster setups), then the leveling steps. The legal-attribute correction
-# cleared the main skill at level 90 for cyclone-juggernaut,
-# flicker-strike-slayer, animate-weapon-necromancer and
-# meta-animate-weapon-ranged-arms-necromancer; only supporting gems remain.
+# short, then the leveling steps. The legal-attribute correction cleared both the
+# main skill at level 90 for cyclone-juggernaut, flicker-strike-slayer,
+# animate-weapon-necromancer and meta-animate-weapon-ranged-arms-necromancer, and
+# the attribute-debt pass cleared righteous-fire-chieftain,
+# meta-cyclone-of-tumult-slayer, lightning-arrow-deadeye, ice-shot-deadeye,
+# ice-nova-elementalist, winter-orb-elementalist and
+# smite-divine-judgement-inquisitor entirely. Every remaining entry is a true
+# shortfall at a checkpoint, not a waiver.
 schemaVersion: 1
 builds:
   absolution-guardian:
@@ -55,49 +58,12 @@ builds:
     - Swift Affliction
   flicker-strike-slayer:
     - Cast when Damage Taken
-  ice-nova-elementalist:
-    - Added Cold Damage
-    - Cast when Damage Taken
-    - Cold Penetration
-    - Hatred
-    - Herald of Ice
-    - Immortal Call
-  ice-shot-deadeye:
-    - Cast when Damage Taken
-    - Clarity
-    - Elemental Damage with Attacks
-    - Flame Dash
-    - Herald of Ice
-    - Immortal Call
-    - Increased Critical Damage
-    - Increased Critical Strikes
-  lightning-arrow-deadeye:
-    - Added Lightning Damage
-    - Cast when Damage Taken
-    - Clarity
-    - Elemental Damage with Attacks
-    - Flame Dash
-    - Herald of Thunder
-    - Immortal Call
-    - Increased Critical Damage
-    - Increased Critical Strikes
   meta-animate-weapon-ranged-arms-necromancer:
     - Chance to Poison
     - Desecrate
     - Determination
     - Faster Attacks
     - Shield Charge
-  meta-cyclone-of-tumult-slayer:
-    - Assassin's Mark
-    - Automation
-    - Blood Rage
-    - Cooldown Recovery
-    - Desecrate
-    - Frostblink
-    - Herald of Purity
-    - Increased Critical Strikes
-    - Purity of Elements
-    - Vulnerability
   meta-storm-burst-repulsion-hierophant:
     - Assassin's Mark
     - Automation
@@ -119,17 +85,6 @@ builds:
     - Determination
     - Immortal Call
     - Vile Toxins
-  righteous-fire-chieftain:
-    - Arcane Surge
-    - Concentrated Effect
-    - Efficacy
-    - Elemental Focus
-    - Flame Dash
-    - Flammability
-    - Malevolence
-    - Swift Affliction
-  smite-divine-judgement-inquisitor:
-    - Multistrike
   spectre-necromancer:
     - Cast when Damage Taken
     - Generosity
@@ -149,11 +104,3 @@ builds:
     - Immortal Call
     - Melee Physical Damage
     - Multistrike
-  winter-orb-elementalist:
-    - Added Cold Damage
-    - Cast when Damage Taken
-    - Cold Penetration
-    - Hatred
-    - Herald of Ice
-    - Hypothermia
-    - Immortal Call

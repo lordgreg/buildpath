@@ -2058,16 +2058,16 @@
         "minionCount": 1,
         "dpsSource": "player",
         "life": 1292,
-        "energyShield": 14,
-        "ehp": 1232,
-        "maxHit": 1987,
+        "energyShield": 15,
+        "ehp": 1233,
+        "maxHit": 1988,
         "resists": [
           -49,
           -27,
           -57
         ],
         "chaosResist": -60,
-        "manaUnreserved": 109,
+        "manaUnreserved": 120,
         "manaCost": 23,
         "nodes": 29,
         "sockets": 0,
@@ -2075,59 +2075,9 @@
         "attributes": {
           "str": 222,
           "dex": 64,
-          "int": 34
+          "int": 79
         },
-        "unmetAttributes": [
-          {
-            "gem": "Elemental Focus",
-            "slot": "Body Armour",
-            "level": 3,
-            "attribute": "int",
-            "required": 45
-          },
-          {
-            "gem": "Efficacy",
-            "slot": "Body Armour",
-            "level": 6,
-            "attribute": "int",
-            "required": 43
-          },
-          {
-            "gem": "Concentrated Effect",
-            "slot": "Body Armour",
-            "level": 3,
-            "attribute": "int",
-            "required": 45
-          },
-          {
-            "gem": "Flame Dash",
-            "slot": "Weapon 1",
-            "level": 5,
-            "attribute": "int",
-            "required": 60
-          },
-          {
-            "gem": "Arcane Surge",
-            "slot": "Weapon 1",
-            "level": 9,
-            "attribute": "int",
-            "required": 48
-          },
-          {
-            "gem": "Malevolence",
-            "slot": "Helmet",
-            "level": 2,
-            "attribute": "int",
-            "required": 41
-          },
-          {
-            "gem": "Flammability",
-            "slot": "Gloves",
-            "level": 2,
-            "attribute": "int",
-            "required": 41
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -2496,7 +2446,8 @@
           "slot": "Gloves",
           "base": "Guarding Gauntlets",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -2517,7 +2468,8 @@
           "slot": "Belt",
           "base": "Leather Belt",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -2559,7 +2511,8 @@
           "slot": "Weapon 2",
           "base": "Linden Kite Shield",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -2669,16 +2622,16 @@
         "minionCount": 1,
         "dpsSource": "player",
         "life": 1577,
-        "energyShield": 16,
-        "ehp": 1521,
-        "maxHit": 2489,
+        "energyShield": 17,
+        "ehp": 1522,
+        "maxHit": 2490,
         "resists": [
           -49,
           -27,
           -57
         ],
         "chaosResist": -60,
-        "manaUnreserved": 142,
+        "manaUnreserved": 153,
         "manaCost": 28,
         "nodes": 41,
         "sockets": 0,
@@ -2686,45 +2639,9 @@
         "attributes": {
           "str": 302,
           "dex": 64,
-          "int": 44
+          "int": 89
         },
-        "unmetAttributes": [
-          {
-            "gem": "Elemental Focus",
-            "slot": "Body Armour",
-            "level": 7,
-            "attribute": "int",
-            "required": 63
-          },
-          {
-            "gem": "Flame Dash",
-            "slot": "Weapon 1",
-            "level": 8,
-            "attribute": "int",
-            "required": 83
-          },
-          {
-            "gem": "Arcane Surge",
-            "slot": "Weapon 1",
-            "level": 11,
-            "attribute": "int",
-            "required": 60
-          },
-          {
-            "gem": "Malevolence",
-            "slot": "Helmet",
-            "level": 5,
-            "attribute": "int",
-            "required": 53
-          },
-          {
-            "gem": "Flammability",
-            "slot": "Gloves",
-            "level": 5,
-            "attribute": "int",
-            "required": 53
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -3227,7 +3144,8 @@
           "slot": "Gloves",
           "base": "Guarding Gauntlets",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -3248,7 +3166,8 @@
           "slot": "Belt",
           "base": "Leather Belt",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -3290,7 +3209,8 @@
           "slot": "Weapon 2",
           "base": "Linden Kite Shield",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -3400,16 +3320,16 @@
         "minionCount": 1,
         "dpsSource": "player",
         "life": 4524,
-        "energyShield": 55,
-        "ehp": 14661,
-        "maxHit": 7242,
+        "energyShield": 57,
+        "ehp": 14667,
+        "maxHit": 7245,
         "resists": [
           76,
           75,
           75
         ],
         "chaosResist": -5,
-        "manaUnreserved": 247,
+        "manaUnreserved": 259,
         "manaCost": 62,
         "nodes": 77,
         "sockets": 2,
@@ -3417,38 +3337,9 @@
         "attributes": {
           "str": 450,
           "dex": 109,
-          "int": 104
+          "int": 154
         },
-        "unmetAttributes": [
-          {
-            "gem": "Elemental Focus",
-            "slot": "Body Armour",
-            "level": 19,
-            "attribute": "int",
-            "required": 108
-          },
-          {
-            "gem": "Concentrated Effect",
-            "slot": "Body Armour",
-            "level": 19,
-            "attribute": "int",
-            "required": 108
-          },
-          {
-            "gem": "Flame Dash",
-            "slot": "Weapon 1",
-            "level": 19,
-            "attribute": "int",
-            "required": 151
-          },
-          {
-            "gem": "Arcane Surge",
-            "slot": "Weapon 1",
-            "level": 19,
-            "attribute": "int",
-            "required": 106
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -4360,7 +4251,8 @@
             "+80 to maximum Life",
             "+200 to Armour",
             "+40% to Fire Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Intelligence"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -4373,7 +4265,8 @@
             "+80 to maximum Life",
             "+200 to Armour",
             "+40% to Lightning Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Intelligence"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -4595,16 +4488,16 @@
         "minionCount": 1,
         "dpsSource": "player",
         "life": 5481,
-        "energyShield": 59,
-        "ehp": 17740,
-        "maxHit": 8407,
+        "energyShield": 62,
+        "ehp": 17750,
+        "maxHit": 8410,
         "resists": [
           76,
           75,
           75
         ],
         "chaosResist": -5,
-        "manaUnreserved": 288,
+        "manaUnreserved": 300,
         "manaCost": 66,
         "nodes": 89,
         "sockets": 2,
@@ -4612,17 +4505,9 @@
         "attributes": {
           "str": 450,
           "dex": 119,
-          "int": 124
+          "int": 174
         },
-        "unmetAttributes": [
-          {
-            "gem": "Flame Dash",
-            "slot": "Weapon 1",
-            "level": 20,
-            "attribute": "int",
-            "required": 155
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -5667,7 +5552,8 @@
             "+80 to maximum Life",
             "+200 to Armour",
             "+40% to Fire Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Intelligence"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -5680,7 +5566,8 @@
             "+80 to maximum Life",
             "+200 to Armour",
             "+40% to Lightning Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Intelligence"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -5918,25 +5805,10 @@
         "ascendancy": 9,
         "attributes": {
           "str": 620,
-          "dex": 44,
+          "dex": 119,
           "int": 199
         },
-        "unmetAttributes": [
-          {
-            "gem": "Swift Affliction",
-            "slot": "Body Armour",
-            "level": 20,
-            "attribute": "dex",
-            "required": 111
-          },
-          {
-            "gem": "Malevolence",
-            "slot": "Helmet",
-            "level": 20,
-            "attribute": "dex",
-            "required": 68
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -7172,7 +7044,8 @@
             "+80 to maximum Life",
             "+200 to Armour",
             "+40% to Fire Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Dexterity"
           ],
           "implicits": [
             {
@@ -7195,7 +7068,8 @@
             "+80 to maximum Life",
             "+200 to Armour",
             "+40% to Lightning Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Dexterity"
           ],
           "implicits": [
             {
@@ -7262,7 +7136,8 @@
           "mods": [
             "+80 to maximum Life",
             "+40% to Fire Resistance",
-            "+20% to Chaos Resistance"
+            "+20% to Chaos Resistance",
+            "+25 to Dexterity"
           ],
           "budget": "ssf-week1",
           "ilvl": 82,
@@ -7546,25 +7421,10 @@
         "ascendancy": 9,
         "attributes": {
           "str": 620,
-          "dex": 44,
+          "dex": 124,
           "int": 224
         },
-        "unmetAttributes": [
-          {
-            "gem": "Swift Affliction",
-            "slot": "Body Armour",
-            "level": 21,
-            "attribute": "dex",
-            "required": 114
-          },
-          {
-            "gem": "Malevolence",
-            "slot": "Helmet",
-            "level": 21,
-            "attribute": "dex",
-            "required": 70
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -8891,7 +8751,8 @@
             "+100 to maximum Life",
             "+300 to Armour",
             "+45% to Fire Resistance",
-            "+45% to Cold Resistance"
+            "+45% to Cold Resistance",
+            "+40 to Dexterity"
           ],
           "implicits": [
             {
@@ -8914,7 +8775,8 @@
             "+100 to maximum Life",
             "+300 to Armour",
             "+45% to Lightning Resistance",
-            "+45% to Cold Resistance"
+            "+45% to Cold Resistance",
+            "+40 to Dexterity"
           ],
           "implicits": [
             {
@@ -9239,7 +9101,7 @@
   "pob": {
     "ref": "v2.69.0",
     "checkpoint": "maps-red",
-    "code": "eJztXd1y2jrXPt5chYaZPft9pyax_O827TfkP91Jk0LSNj3pCCxAjbGpLUPo0b6HfYf7Sr6RbMCAECYhkPTdJxliS9ZaS8961lqSf_b-777rgz6OYhIGb8twRy0DHDRDjwTtt-Wb6-OKU_6_d6W9K0Q7l639hPjszLvSHv8JfNzH_tuyq5YBRVEb00-jK-nf1DJo-iiOP6Auflu-QBFKPByVAYqbOPAOJqcOOgS3KCJBGXQRCeph8w7TkyhMem_LsAwaKPAIfVv-EAa4DHoooB0cBhfoexidhN7bsp8EKCJx7hQJslPtKKGdu8Qvgz7Bg4vQY6NVzw_q5Xel337bu_LREEd1iiiIKaJvywdht0EC7B1e1cugj_wEvy1DTYOqueNA29J1SyvvirtehxT5D-h3Tlp43Mc2VH1Rw6MAR-1hvUOw7006yOU5Or0aN9Us3XB2DB1qpuuozqJ-V51hTJrIv0D3pJt0Twm9Rnc4mKgFVRcu6nxMIlzDMYnpuL2jLmp8EPreTGPbXGymdocGJGgX7nHQQWE803qhcS9QgA7CXMuFUrOWN0GEYxz1sZczy6IO9R7OtUuvu7fL3eddae86whigJiV9XO_h5tuyVX5X2mM_AY0wzrmTPvKnM4-7Rc6N2BG1DILQw_HbsuU6UHFNCBVNdxyoaIatGopmmZqu6NDSHEW3TENXDMNSLcWwoW0qhmtATTFVVzUU0zEMtwwooT5-Wz7vA1iBGneY3_Zuauf8x28dSnvx693dwWCw00O0E7bwPfHxTjPs7vZQHJM-rsR3xPcrTI3darVa3W8fVQ869Ph93fPqn3EDG8PLvmVUBh-vT7TLWq1arb7lg-xmo-ztMjs81hyaC7netmIZhqVMrANNQzUVTTVNqGia5pgie6mWCxUdqo46bTtdtw3FMAzNHdnRcFVnbE1oO2ObOtbYsjqEjmLqtqsrpmkZbmprxYLQdRRL0y19yu56RXPWZPjTKu0cHjtfz_kENJ3zT_unnwaQT4RX-WCi0-Tie1TpNX5oH6LvVr9xUUVsYqK4cftTt-tnnt8xj0_7h_3LxhNNlGFbSm6ydNNdccYMxzKzedMsW2O_HctSNMewTdFMQleHiq5b_K9tqIpuqKq7bIYtF6qPnGcV2vOzrbkVfV2z_Wf1tHmgHV18uf_-5aRuNGr1m-DqAH6sweaHLzd-5-wzbqCTT6HTdezR7LfOk8MvxtVF50P3sm_5SXSrJVc_3Jj-tKsn8dHR_Q_7RLtwKyo5_XqLazV7YA8_tp4UDVBnkziGhG4ZhmJquq6YlqEzC6p5mNiWkceKqursr6Y7ClRN21QgdExXgYarq-yvaynQVC0jQxW0bNbGtnVTgY6uaiOcQQPqErRB15rBHENSHnmaC11X0VxXF_JJhkLNsUVYNJgWumGbqqKbrjniH91yDVfRbdd1FUM1GS6hYWvFUOsYusP-OuoMgi1XgmMDarZimoZjjjBtWralmKarWoppqSpkKFe1aaxD3TQVCxo2zONesXTXthTLVHUj7wO6W7HW5QM37dPmfl09v_143zr8Prhp1m7PT45vb-H9XXLSHXCfeD90gm_Evzr3L6yb7z9uLmnbOb85Oa3deKctf__0xvr05fATfH9bP-5-Okl9xjv5Pmz8pMND_ZrmfOdg3_jQajvDI-32ut-xrQsvtL7dHX--aZiGE7YPJsx63qz0r5F7mzHs_gVK7un3qxY966jat9u-53e0Lz_RLY32zYPzuxvsXNpWf3D67f2-Y_ZN68r4c87nfttLs-Y4NVn2H_cl5lbMVcqAUNxl_5l2mqvMt-NwzjXMskTm0pPLr8-_HcdMfRzaOlzm6JrjCr3dcWxXcXXHSv3edW2J8-vMqaChmrYCDQP-inSgu5bhKIaquVAxVN2yHkAQbPQN0YSqc5p4AFk46pqY4rZ62qzqN8fnHxuHPGoODOf49OjzwX3n88n7oxxj_Nl__2fovx82fuaYY6heN3qXx0_JIFE7-HzpRT0Bk7yvuB8i2B7sR_v7F7f5KH3dcImrfT792vrQI1p8eneW1GpWxe4fJpXI2f_Go3cFf68ctKvVh7OJbRRkk1Gp9qRswv1-EaUY0DEUQ3ftHLmY9lKGsV3dKUwzhqY-jmxsR4MzlKPrqpB4dM14JP0YuiskIYdlzIuoSLdNc4aQLGtztKRb2pOSk8bar4ei3HVRVGPAKepof3BD9-OLUVLz8fP-EU2p6mufJTd3NZ7wo8Y-PT4dnJFoWP_xvt7sOsNm__03o3c9HDYllHUc3HiVmyPv-sa_9Hl5-Mk5Wkhdiacbuh9i495p60O73ca8gGi7SUph2ufTfnivfY8qHz99rfW7yYF3a2pJ8H1Iqn_mCwzLCeyfP4omRYYWPRGVjRa2llKZqy1uaGtmrqG-sCHzxlzDhSzKXS_X0FzUkKM719D6H6Nb6GrGiHR101xAvbr1OAKGjN4eRcO2puoFydiwtK1TMp_El0XM0FGNQvRsrYmevfXSc-Ifntc-XDU167pzfemfWZ8PJTTd_MozzC-DWufs89ebryYNv37uqOjq_Y-PmmM3265qf2kEaaYZdR9M1-8J_Y6MSqQN9ato2Opf_iiaeX5HyUdiHp9GdjKqZY9j5-70Z_dbEH5rh6ycfUQ9C6GEjqd4G8LFfDxN3BAuTmunmRvChYw8Q90QWgW5G0JbSt67bNuAkTiDYjzaP2D_1DEd7SFk_wKSkvncen7aAuAANXzsvS3TKMFlEPshfVveD70hqEbdMInSTbnqZAh2tVS2E9wF7VTiC0yRhyjaPaO4G--esD-89Qnu1kLfJ0H7ArW7qAy4-yzrwtteRo0yCFA32xnJLgOy62Rbj2YZ_EiQT-iQB6jsN7v-IW6hxKflWQ0F6uyupE896fXCiFY9D3tsx-sQdVEbL9Ms7XSCu3P9JiryU4CdA6OTmZra9tSMmijA9SRaRcV8n5x6_DDIjq99AvdS0eXI_oxRLwwAfDysj33UxYco7hTEdK79xCT8IEiPZgaBm5_qo8BLIhK0D6JhQWWmekzUGR0G_PjaFSo0w6fY72L6-Pk98FFEaFGDjFtPjDE-9IR22B3R_Czja6KdxI1RPqOw6wj1irrGuHnOMxgLpge3TvVHPu7igCL_OGwmcWEanO2W85PRGZCdylTUt6diq0WaqLkU7hPlxh1yao2PZfpYW9PnIAyaOKARotg7arVwkxbWTNQ159W5s2B0eu3T94vEsi1mZ0-ctri_WpTecB62rih9gXzcD30cNJfOc9Yjzawv-zi6Jl1cTSKUt83U9daefBcyzYkf9nG8Hqfuogbxi2cx012mXXty_AnNsjCfEd4r87LzGWdr5LifROxeyhUL17OgGWEUY2-m-0TH7MRs8Wr8-ombvTUV6wPSotVWyydNSsKgsI411CPeIW6iKUfnVwP5y619Dn-R1GZ73vvUqQ385VYg1jdXv1xus-G076XkNk9hloW5jfAeyJed28At1EfbSW62qOnGspst6rih9GaLGm5lpWqN-v4i-dwWEfDkCd0vt1i1afi-pIxu07Z5KSndk9hlYU5nzt2q_rITOk39X0notqjpxhK6Leq4oYRuixpuJaFbo76_SEK3RQQ8dUK3DdWeNqHbNHxfUkK3adu8lITuSeyyMKGz5h7s2dwNtOzlJzhMYpaWFbTkTJ_cbbSjEyA9IzKmtlm6ZO_Aocvz1TFVjttPtBofegbqbCPD2bCK20zJN6zqdnLyDSu5_ZT1kQr_ijnrvyz83BPVTYD2xWaqm5rvq4TdZX_ZWiE5mrynblar9GIgbD2D7OgToWiF3HnSfKLO5NhoEdTYMHxfZDHxL_OuWBzZc4_V_lrFEfy1wLFFdTZVHG1RxU0XR1tUdXPF0RaV3E5xtEaFf5Xi6F8Wfu7F0aZB-6KKo23M90aKo20o9m9xtMni6F_mXa04Sn_H2QvePxE8AD_DsPuF71OxX7fjX-ejR4f5e-FHzd-V9rh22btd2O_Jq13Yf9lrXd6VavwlA6_BRfXk7KBUH7JvIMQkxh4Y8IheOoxIiw7C0AP1Ju7RCJd4fz7uawC10sdU-9dALZ11ez5pEhqzf6D5OyCjrDT_VhKuNrtIXhZNKkuHE3XpIAwwSEm7qBSvNBPQEHTT7xEANpfC8XXp-I3QG5YOOjimPR9RmQmy9-28BvuV_cr-w2QxpLK0udeXrnye952gJKA-pvG6DWIuMUhI41KdYuyDkwgjJtEjBJjGykXY52k84B8_EEpnyaXDPi2dY0Q7OAL77J81G8eWDo-6ic_RGiEfVNN_igoAtd-ZBOMPVoA0lqKgKZbEkUrCUixYOovCANRI0H6MGV457NBZQLHvkzZeJI-7VB7tAfJkVmHf_FhmEKhKJQhbrQ4KvFItpMx9amESeCD9LMq6QQLl_OqTFgYtH8V3pQvskexK4JgfKSiKcFg5lXZRgLJh613k-4B9kmQNo8oJNKE8JcgG_piQ5l1M_D6O1jCynC4LhTHDXDikri4KY27-xAGKZXwF5XSaxbcaI9JIFOEkAr6y1HlnhRo_mK6SiiVaQqEs4tWTAFzNBbxpWaYD3lzIe6BwcoLNQuBJgiL2PakFQXBFmwnlkNNrGgWrASU_EiyMgyvKoKkrxkEo51t5IFyDgTQ522aR8DIY3osC4cqo5sR7iO8pZiOKJZKzbhoRrwdhpU5ZNjkXhp5EJjklp1HxgTIxfioYGjU5R49C4zkJPByAPwnFosi4DtTIKTsXGU8ICuiiwCiRRDiqnINzgZF5MsXRotC46rhypp0OjfXE73USUVhcdVQ5hU6PehKhgE3340eVE-bzCMaanDS3EIx1OY1uNxjrckbdWDDW5Sy6_WCsL1lEeOpgrMtpdQvBWJdT7laCsS6n400FY13Oz5sLxrqcsp8oGOtyDn6yYGzImfaJgrEhp9AnCsZmHmK1au1oatDveIB9AEsHEenGYQDes_-nhrO16TGsPB9K1u_ycfmVyT0i_Q-ELKKyHS9wkfiU9HyCo9IraPA2vNsSrzGd5SppL0slQ5OplGVMlz3kC5MlO7dYAmcwYSzMll5p6lIdhLLqMllHnFWNmp1wMWfJRH7lCFjdUIXGHB0vwraGIRM8y_iOKI4C5IP9JGqHwUx4XFlqTc0nVmtRwpQpwZPEEz-MCLsBbT5TnFFgNlWcSxaL6yRcrF5JMUumWJZg1nvkjm14pP-tA1Czoi2aI6HIUm5Nc9FrQlEgzERlEmuyvZCHqFN4L8GQkqs8fV2bU2fMxL-_vVRgVybwknz3oRJL0T6vToGM1FRlaixNktfNp2IFCykClykizazX7cePUEReauZy4kPSJwFelBTLNBKOu8ouyuLsdOVh5YVj0fR05WHl1eH0sPsoRj5dx6irLMdVu5h2hvE6xrWlKciLzMZtaULyIrNxUxpSnlc2bknjxjPOxi1pnHgh2bglrdtecDZuSYu8Z5mNW1JufZnZuCWv9p5fNm5Jq7gXk41b0sruBWXjlrSce0HZuCVfK36ybNxez1rxysOuZ7F45WHlNc8TZeP2KhXPGrNxV5qCLM_GneeXurrShGR5Nv4cVZKmIqlK-gtTqUAZaLwwlQqUgeYLU0may6QqWS9LJVuq0rLK1snxq_bkla0tzcEKVrYykZ-qsrWlOdfkMZYfCY7C6I9YdHvRYrm10gUJSBjEoIP6GPxH0yua-d_F0Jq-gYXtn9dwjKM-Yg-7A_65RYKDJn8mL33kaFPFsy1dZuHF8zluMynnS-cZ-8yXztPFs1b6D3QrmjplJ8wfl2Z6X7ZamOXCcenVfyD7tvV_uRLszvjJ0-QTbVay0KNLcUe6wjN6EijCzSSKw2jBrVdF8ORh5IvwNPJj53fQ7DAxmeTsabkIxzGrgn1_0uZpantHmqmltf0-I2JexlxHGHnF9Xck1f20-_CaoobbOMBR6j_swfstrg848vUn6frA2qhxlfUBR5rMLVkfkEqcFpFTzyY9eM2gkFtKc7h0iYBH0rmiet0xqThapDlauhiwXpEfD3D5Rk3hsl-mgHDcVe6cXlz2rzys_D68omX_ysPKF1cKlv2rjuqusrQiKftXHRfCAkWytO63pgexF2df1sKs2CqQ2JuFAySEBapkaeH_HHUqUCZLK__nqFOBOlla-j9HnQoUytLa_znqVOC-WWnx__x0cqUqZcX_p5CIn8hxrMUsa0qK_-ULGEJZpTV00eJfIrI1JfJRgKP2cHSNV1AVpTRm4dzQlVa22QoAv5M-9tFQ_IDRYuHnVgCciuZKVgC0B6wACC2gzxS4YuitYiioSotbvgZQC4fIFy0BWKsuAbDS1iiyBGBWoLV0CWAFEy0oNlaxk7QAzhYBznGfINphO9ziRYACkMoWAeYgNfJnVhAvXQVYxX8WwUhshiX3W7B1gJwVBPv8MhtA2cNe0260YCVAl13hQWYpXClBVZoBLlkLkDClVOw559dXWAyAqjTBW7YaIJPZUOdXA2R6iD10NWWWVtcLFwTWZv01aiPN6aRrBQ_VZiUXWFEbeTlffBlBopt44FUKesk6wsrjrlLRSxYSVh13yZt3iq4krDzsKrdLyJYSig88em81zL-3mu0dlEES4zpuhoGXvhCVv3WthfwYZ6_kq_sh5e-Wy78yldD0fXbjd9zlWo3eUTlqownaTL0Re9RQFzQcvTFw1MYQXiykuSamqAn2cxJZghYpZ0_a2II2jD3y2juL2miTNq6gTWbHXCuoCprxGZ-yNixn78fL3tK3qE_-ylrBPnqujy7qkwIqfd9fHlPaFKb0iuY8FlSiSZ5FFRROswhWUDTds7iCovmeARYUzfc0sqBoumehpYkmexZbmsi1ZsGliXxrHl2ayLPm0KUZq6NLM1dHl2YV7GPk-tirIFLPI1JzK_pjEamJZn6O50RzLyY6EQBmEamLADCDSF3IrVOI1EVzP4tIXeRxs4jURR43i0hd5GzziNRF7jaHSDZvqyJSd1dHpKGujkhDyMWLEGnkEam7FeuxiDSKeb4hmv1Z4BrioCoAriGCwFyIFkFgBriGkG6ngGuIfG4WuIbI52aBay7k25ylTJG7zSHSLBpN81cWRlM5Is2iXJxDpFmUi81cHyEXL0Lx7De-Hwdhs1hqZIlmbxbClpgsBRC2RI4zC2FL5DYzELaEXjOdZ4rcZRbClshdZiFsLUxH85YSecwchK2iBJm7sl2UIHMQtosmqzkI20XdKwdhe6Vkdfarpo-DsF0s2tmi2ZuFsC3MLkUQtkWOMwthR-Q2MxB2hF4zBWFH5C6zEHZE7jJXLC3MMXKWckQeMwdhp2gGmb-yMIOUQ9gpmn_kIOwUda8chF2hey2C8Oy3px4HYVeEzXkIu0UyYLdwBsy2UgoUZWqBHJgtsy8ty9QiWTBb4V2OY7Z0uhzIbEmySEWvFoXl1LWL4jJf06tFgZkDM1shWxnNULxMkYdz-iWDd6W9gzBokTY_fRb0ktE1cYC7Q77KVQZB0m3gaEIy8w2P-ijm38IaNbWdUdIw1TiJMf-KC1t5PeigqM2w1ghDH6NgStJ8J7YJHBFP0HM0WirX3u5Il70PIcXxu-lPq4GDDsEtikgAKuAg7OMgBvqOru6opdLCliQGCPjhoFK9ugAtdg4lEQKNhPgeoB1E0w88xGBAaAfUQt9nKLxA7S5SAO3gIL3gdYR6CkCBB-IBoc0Ojtla9MyoiIKIb8b24h1wRkEXoziJcAygpu3AO3B4Vc-34ZfToLajjk_1SBCgpo93wPR3UxQw-vAIEyrCGOS_pcP255g9-QVpB6f7Yn_wVe5KlN-zItn6JrjDuMebxthvVRpJFIAAU9ALY8JA92bq-n_EYOoqyPNi0EVRmwRg0CE-5lcaoKgZDUEjabWY1ZPeDsh90obLlv9QCGiiKBpm4sYxG8rju4mpmYMQJAF_qSNho_9ISIS9nVKJI5rtQJyH4R1ohdHUng9g0gUAo8gf8j0L3mJqVnfAPm6FEc4mkh0fbaykk9wigTd5NpFdkd_84eNoyCVLeu0IeUznMMYgCn0_ZnMSJu0O16aJuj1E2sEOuO5gBrmYgmYHN-96IQlyoDAMM92H4DBwGQSU8QzGPBjlGmsOxwhH6VjYnclPbk7CYJkTgV9u0GFL_Qxwb0BMEdeIUJAElPi8dYS9Shf1QMyCYwyaYbfnY4pfp4KQ-4pPgjsFNFGvh73Uh6Lx9osMj8o0IAV4ZOfTuyPYJUe3KFTw5BaFEWLj1Jx-Nv2ghwLsg7DHSICNMOOKjQixuwNAI51r7ugxpm-AF4IgpNnkZ0YgU3rvgM-EdsKEpqbMXItrwdyExNxTAtxGqafwKaEd3FVmnJZrN_Jb0EV3qZ94zAAgTmLGT-x7MamZ1uFwpdIF6sWlao5jUrkZ2YnYiMuuWTv6XXZnBOnjCSghZO16nWFMmshne3igQyibCIb88fGUxGOA4jjp4iL85JOYfYeB787Eb_ih6T0aps-AzRnjqZj1D-Mc6MY8BTo4whOYZSp6Yx5loAUxZR9TSmIcAya94At6bLh0aviHfAAD_BsQD1CPYSMlmdEefzXCiM1w1nPAQsQwTMCAvSYTgQHxcMRjjMIInUMojPkdJ-y3aPCU9p6K8o98L-JYL8r9Cmhk2M8Qx41Dgp11QFQBcQgi3GTvaiaUUVEzDH0vHARvptwNMffx45AfHCON3zvFL5G5sY-5pF3gRWEvZYiUTrh4k3ueBITC5OmhaDwzY-zw_KDFkJJ9Awr00DDmKJh8YFCZjmWjWUj1fQNIkJLSMYcS07QZBn0c0XiCCBry2UrRS2gMumGEKykYxhZjSgqlTJ0uI8VwkL47tYEi4IU47RbTMJ1mPxzZZty76WMUZddgw3RDD8c0nQKuP5PplAT4LowQMzZXLozudsCfDD1TUJyL7EmPH8smB7SIz17l2iEezuJNTHdKpf006peuRr46JqhcTsQJyuD_ThOUAqC-Y8yzEx_ZNn-f44wdUKfc0sFYSyV1hSnZw2CckqQz0w37mE8-9xgfdeMc3bAbo0gzTuPLIEx8D_Avtw3D5A1jnLQT5SBE0RAMSOCFgxiEgT9MqSM1ULvDsRyzjjNTlQFiPK0kaPqJh0ENddFd-Eecv3xqIoU5YLMDmigAo9R7Ssk_Yh7FKzlCZc-SYXZLE7tbiN9LhTyPQZTQvL81wyTgjotigO8pw0ZGXlMyT4gli5ZjvubzuSGie1IiWxddjRvz2mJCyKKYOhrtPymHsFJpPMFveJkTsDmMMOA1HYiTHrvhNgZ0EP5XFnxHlJcNl5JUUSItiFd2yRGhMjOm3ebDvpDt5hKA2TIqm4ww5hE_V0mNMz5m8lE0H8E2NQJIAp_d0siu0Wa8yCHAxydpYTLPJdNwJ0HbxxXKZofmWLWBGTOniYVHmjzmM2JJE7J4p1S6isK49CqXxZOAlZXH7FgYtdmtSe0JKkqvwIdwXAxl9VHpFWDf3EwpPS1jWe6KSJeR6ytQ7yAuI41w0KYdrmGJPY0clyrgHFEepdJ0uFQBB34Y40qEgnbKgTgqVSY5LM--mYVLFVBnuvFBSxVwdM8ScebgOPDaLEi2cTculWqIsltsXwOKgjsSMCu7SmYvkNnLVrJwxH6wwOjulNhH5nqgMQQxxb0Suyfin7_-htrr6VKOn9D_-etvzXk9sWGJb1j_89ffuvMaTH__mkNl9vvfIMI9HzVxemM0aqYBTZglZnQdJhGviUYVXot20jg_QCyOM4RZzqSUI_e0ww-OFwdKfAfzn7_-tmYFd9SZA676eqa24Uet2aN7u-mSSWlv9wrRzmVrn2GMBO13pf8HDE1mTA==",
+    "code": "eJztXdty2sjWvh6eoouqqdm7ArbOh8TJX_jsjB07YCdxblKN1EDHQiLqFphczTvMG86T_NUtAQKaRthg7Oy5cRnRrV5r9be-dZCQ9v7vvhuAPooJjsK3ZXVHKQMUepGPw_bb8s31cdUp_9-70t4VpJ3L1n6CA_bNu9Ie_xcEqI-Ct2VXKQMK4zain0Zn0r8pZeAFkJAPsIveli9gDBMfxWUAiYdC_2Dy1UEHoxaFOCyDLsRhI_LuED2Jo6T3tqyWQROGPqZvyx-iEJVBD4a0g6LwAn6P4pPIf1sOkhDGmOS-wmH2VTtOaOcuCcqgj9HgIvLZarXzg0b5Xem33_auAjhEcYNCCgiF9G35IOo2cYj8w6tGGfRhkKC3ZVXTVMXccVTb0nVLK--Kp15HFAYPmHeOW2g8xzYUfdHAoxDF7WGjg1HgTybI5Tk6vRoP1SzdcHYMXdVM11GcRfOuOkOCPRhcwHvcTbqnmF7DOxRO1FIVV100-RjHqI4IJnQ83lEWDT6IAn9msG0uNlO7Q0MctgvPOOjAiMyMXmjcCxjCgyg3cqHUbORNGCOC4j7yc2ZZNKHRQ7lx6Xn3drn7vCvtXccIAehR3EeNHvLelq3yu9Ie-xfQGKGcO-kjfzrzuVvk3IgdUcogjHxE3pYt11ErrqmqFU13HLWiGbZiVDTL1PSKrlqaU9Et09ArhmEpVsWwVdusGK6hahVTcRWjYjqG4ZYBxTRAb8vnfaBWVY07zG97N_Vz_s9vHUp75PXu7mAw2OlB2ola6B4HaMeLurs9SAjuoyq5w0FQZWrs1mq12n77qHbQocfvG77f-IyayBhe9i2jOvh4faJd1uu1Wu0tX2Q3W2Vvl9nhsebQXJXrbVcsw7AqE-uopqGYFU0xTbWiaZpjiuylWK5a0VXFUaZtp-u2UTEMQ3NHdjRcxRlbU7WdsU0da2xZXVWdiqnbrl4xTctwU1tXLFV1nYql6ZY-ZXe9qjlrMvxpjXYOj52v53wDPOf80_7pp4HKN8KvfjDhaXLxPa72mj-0D_F3q9-8qEG2MTFp3v7U7caZH3TM49P-Yf-yuaGNMmyrktss3XRX3DHDscxs3zTL1tj_jmVVNMewTdFOqq6uVnTd4n9tQ6nohqK4y3bYclXlkfusqPb8bmtuVV_Xbv9ZO_UOtKOLL_ffv5w0jGa9cRNeHagf66r34ctN0Dn7jJrw5FPkdB17tPut8-Twi3F10fnQvexbQRLfasnVD5fQn3bthBwd3f-wT7QLt6rg06-3qF63B_bwY2ujaFB1toljSOiWYVRMTdcrpmXozIJKHia2ZeSxoig6-6vpTkVVTNusqKpjuhXVcHWF_XWtimoqlpGhSrVsNsa2dbOiOrqijXCmGqouQZvqWjOYY0jKI09zVdetaK6rC_kkQ6Hm2CIsGkwL3bBNpaKbrjniH91yDbei267rVgzFZLhUDVsrhlrH0B3211FmEGy5EhwbqmZXTNNwzBGmTcu2KqbpKlbFtBRFZShXtGmsq7ppVizVsNU87iuW7tpWxTIV3cj7gO5WrXX5wE371NtvKOe3H-9bh98HN1799vzk-PZWvb9LTroD7hPvh074DQdX58GFdfP9x80lbTvnNyen9Rv_tBXsn95Yn74cflLf3zaOu59OUp_xT74Pmz_p8FC_pjnfOdg3PrTazvBIu73ud2zrwo-sb3fHn2-apuFE7YMJs5571f41dG8zht2_gMk9_X7VomcdRft22_eDjvblJ7yl8b55cH53g5xL2-oPTr-933fMvmldGX_O-dxve2nWTFKTZZ-4LzG3Yq5SBpiiLvtk2mmuMj-Owzk3MMsSmUtPTr8-_3YcM_Vx1dbVZY6uOa7Q2x3Hdiuu7lip37uuLXF-nTmVaiimXVENQ_0V6UB3LcOpGIrmqhVD0S3rAQTBVn8imlB0ThMPIAtHWRNT3NZOvZp-c3z-sXnIo-bAcI5Pjz4f3Hc-n7w_yjHGn_33f0bB-2HzZ445hsp1s3d5vEkGidvh50s_7gmY5H3V_RCr7cF-vL9_cZuP0tdNF7va59OvrQ89rJHTu7OkXreqdv8wqcbO_jcevavoe_WgXas9nE1soyCbjEq1jbIJ9_tFlGKojlExdNfOkYtpL2UY29WdwjRjaMrjyMZ2NHWGcnRdERKPrhmPpB9Dd4Uk5LCMeREV6bZpzhCSZT0dLemWtlFy0tj49VCUuy6Kag44RR3tD27oPrkYJTUfP-8f0ZSqvvZZcnNX5wk_bO7T49PBGY6HjR_vG17XGXr999-M3vVw6Eko6zi88as3R_71TXAZ8PLwk3O0kLoSXzf0IELGvdPWh3a7jXgB0XaTlMK0z6f96F77Hlc_fvpa73eTA__W1JLw-xDX_swXGJYT2j9_FE2KDC3eEJWNGltLqczVFg-0NTM3UF84kHljbuBCFuWulxtoLhrI0Z0baP2P0a3qasaIdHXTXEC9uvU4AlYZvT2Khm1N0QuSsWFpW6dkvokvi5hVRzEK0bO1Jnr210vPSXB4Xv9w5WnWdef6MjizPh9KaNr7yjPML4N65-zz15uvJo2-fu4o8Or9j4-aY3ttV7G_NMM004y7D6br95h-h0Y11ob6VTxs9S9_FM08v8PkIzaPT2M7GdWyx8S5O_3Z_RZG39oRK2cfUc-qqoSOp3hbVRfz8TRxq-ritHaauVV1ISPPULeqWgW5W1VtKXnvsssGjMQZFMno-gH70EB0dA0h-whwSuZz_fx0BEAhbAbIf1umcYLKgAQRfVvej_whqMXdKInTi3K1yRLsbKlsJ6gL2qnEF4hCH1K4e0ZRl-yesD989Anq1qMgwGH7Ara7sAy4-yybwsdexs0yCGE3uzKSnQZk58kuPZpl8COBAaZDHqCy_9n5D1ELJgEtz2ooUGd3JX0aSa8XxbTm-8hnV7wOYRe20TLN0kknqDs3b6Ii_wqw78Doy0xNbXtqxh4MUSOJV1ExPyenHj8MsuNr38C9VHQ5sj8j2ItCoD4e1scB7KJDSDoFMZ0bPzEJPwjSo5lB1Kff6qPQT2Ictg_iYUFlpmZM1BkdBvz42hUqtMOnKOgi-vj9PQhgjGlRg4xHT4wxPrRBO-yOaH6W8TXRlcQno3xGYdcx7BV1jfHwnGcwFkwPbp3qjwLURSGFwXHkJaQwDc5Oy_nJ6BuQfZWpqG9PxVYLe9BbCveJcuMJObXGxzJ9rK3pcxCFHgppDCnyj1ot5NHCmomm5rw69y0Yfb327ftFYtkWs7MNpy3urxalnzgPW1eUvoAB6kcBCr2l-5zNSDPryz6Kr3EX1ZIY5m0zdb61J9-FTHMSRH1E1uPUXdjEQfEsZnrKtGtPjm_QLAvzGeG9Mi87n3G2Ro77SczupVyxcD0LvRhBgvyZ6RMdsy9mi1fj10_c7K2p2BjgFq21WgH2KI7CwjrWYQ_7h8iDU47Ozwbyp1v7Hv4iqc32vHfTqY36y3Ug1rdXv1xu88Rp30vJbTZhloW5jfAeyJed26hbqI-2k9xsUdMny262qOMTpTdb1HArnao16vuL5HNbRMDGE7pfrln11PB9SRndU9vmpaR0G7HLwpzOnLtV_WUndJryv5LQbVHTJ0votqjjEyV0W9RwKwndGvX9RRK6LSJg0wndNlTbbEL31PB9SQndU9vmpSR0G7HLwoTOmvthz9PdQMsefoKihLC0rKAlZ-bkbqMdfQHSb0TG1J6WLtkzcOjyfHVMlePxE63Gh56BOtvIcJ5YxW2m5E-s6nZy8idWcvsp6yMV_hVz1n9Z-Lknqk8B2hebqT7Vfl8l7C77y9YKydHkOXWzWqUnA1HrGWRHnzCFK-TOk-ETdSbHRk1Q44nh-yKLiX-Zd8XiyJ77We2vVRypvxY4tqjOUxVHW1TxqYujLar6dMXRFpXcTnG0RoV_leLoXxZ-7sXRU4P2RRVH29jvJymOtqHYv8XRUxZH_zLvasVR-j_JHvD-CaMB-BlF3S_8OhX773b83_nop8P8ufCj4e9Ke1y77Nku7P_Jo13Yp-yxLu9Kdf6QgdfgonZydlBqDNk7EAgmyAcDHtFLhzFu0UEU-aDhoR6NUYnP5-u-BqpW-phq_xoopbNuL8AepoR9UM3fAR5lpfmnknC12UnysmhSWTqcqEsHUYhAStpFpXilmYBGoJu-jwCwvRSur0vXb0b-sHTQQYT2AkhlJsiet_Ma7Ff3q_sPk8WQytLmXl-6CnjedwKTkAaIknUbxFxikIiSUoMiFICTGEEm0SMEmMbKRdTnaTzgLz8QSmfJpUMBLZ0jSDsoBvvsw5qNY0uXh90k4GiNYQBq6YeiAqja70yC8QsrQBpLYeiJJXGkkrAUSy2dxVEI6jhsP8YMrxx26CykKAhwGy2Sx10qj_YAeTKrsHd-LDOIqkgliFqtDgz9Uj2izH3qURL6IH0tyrpBosr5NcAtBFoBJHelC-Tj7EzgmB8pKIpwWTmVdmEIs2UbXRgEgL2SZA2rygk0oTwlyBb-mGDvjuCgj-I1rCyny0JhzDAXLqkri8KYm__iABIZX6lyOs3iW50RaSyKcBIBX1nKvLOqGj-YdknFEi2hUBbxGkkIruYC3rQs0wFvLuQ9UDg5wWYh8CSBMXuf1IIguLLNzEIMp8opN42MtZDiHwkSxsYV5dKUFWOjKudgeXDckNE0OStnEfMyHN6LAubDhDpE9xSxFcUSydk5jZzXg6jaoCzrnAtXG5FJTt1p9HygTIzHCoZQTc7loxB6jkMfheBPTJEogm4KSXK6z0XVEwxDuiioSqQTrirn71xQZR5PUbworK66rpylp8NqIwl6nUQUUlddVU6_06uexDBkEHj8qnJifR6BXJOT6xYCuS6n1u0Gcl3OslsN5LqcbbcfyPUlTYltBHJdTr9bCOS6nJq3Esh1OW0_VSDX5Ty-3UCuy-l-Q4Fcl_P3xgK5IWfpDQVyQ06_GwrkZh529Vr9aGrR72iAAqCWDmLcJVEI3rPPU8vZ2vQaVp43JX3DfEx_ZXIvST-BiEVjdqUNXCQBxb0Ao7j0SjX4GD5tiSeZznKVtJelkqHJVMqyrcseDISJlp1r0qgzmDAWZlqvNGWpDkJZdZmsIx6rxV4nWsxjMpFfOQIiMxShMUfHizCwYcgEz7LFI4riEAZgP4nbUTgTMleWWlPySdmqSmTNzaXsbZgyxXjSeRJEMWY3w81nnjNKzaaec8lncT2FjfNHK2vJlM2S2EYP37ELMumndQBvTtwFeykUWcrBaW57jSkMhZmtTGJNdq3mIeoUvtZhSElYng6vzfkzBuPvB18qsCsTeEmu_FCJpR4wr06BbNZUZGosTbDXzbtiBQspoi5TRJqVr9uPH6GIvHTN5c6HuI9DtCh5lmkkXHeVqzyLs9iVl5UXnUXT2JWXlVeW08vuQwIDuo5VV2n51bqIdoZkHeva0lTlRWbttjRJeZFZuykNKc8ra7ekceMZZ-2WNE684KzdktZ8v1jWbkmLxmeZtVtSDn6ZWbslrxSfX9ZuSau9F5O1W9IK8AVl7Za07HtBWbsl7z1vLGu319N7XnnZ9TSfV15WXhttKGu3V6mM1pi1u9JUZXnW7jy_FNeVJinLs_bnqJI0FUlV0l-YSgXKReOFqVSgXDRfmErSXCZVyXpZKtlSlZZVwE6OX7WNV8C2NAcrWAHLRN5UBWxLc67Jz3F-JCiO4j-I6FanxXJrpQsc4igkoAP7CPxH06ua-d_F0Jq-cYZdj68jguI-ZD_aB_y1kRiFHv9tYfrTqQ0W2fIcz5b2Z3iFfY7aTOz5-nrGYPP19XSFrZX-o7pVTZkyHOK_A2eGuGy1EEuOSenVf1T20u7_cq3YLf-Tn8lP1FvJZA-p1-V2c6S9otFvnmLkJTGJ4gU3ihVBnI9gIELcyNOd34HXYXIzmdnvAmNECKuTg2AyZjPVvyPN5dLqf59RNS90rmME_eL6O5L6f9rBeNVRR20Uojj1MPaIgS12EBx510raQVgbeS7qIBRDtzT_W9JSkKog6IU9uM1QJDA40rQv7Srw4DtXh687jBWHjzStS_sH6xX58YiXXwMq3CmQKSBcd5Ubvxd3ClZeVn4rYNFOwcrLyvsxBTsFq67qrtKNkXQKVl1XVQvU1dJWgTW9iL04YbMWJtJWgVrALBwxVbVAYS3tFTxHnQpU1tJmwXPUqUBpLe0WPEedCtTW0nbBc9SpwK270n7B89PJlaqU9Qs-RVj8gyLHWsyypqRfsLznIZRVWnYX7RdIRLamRD4KUdwejs7xSlVEKY1ZODd0pbVv1jTgN_OTAA7Fv49aLPxc08Cpaq6kaaA9oGkgtIA-UwKLobfIUK8MZXl9oCrS8pe3DerREAairoG1ateAFb9Gka6BWVWtpV2DFWy2oPp4lOGkNXPWNzhHfQxph102F_cNCoAu6xvMgW7k8ayGXto4WMXDFgFNbIYlN3aw1kHOCoKbB2Q2UGW_XJt2tAXNA112hgeZpXAtpSrSHHFJ-0DCpVKx5-hBX-EOBFWRpoDL-gUymVOnmu4XyPQQu-xqyiytvxe2DNZm_TVqI836pN2Eh2qzkgusqI284C_eaJDoJl54lZJf0mlYed1Van5Jq2HVdZc8lqhor2HlZVe5B0PWbCi-8Oih3mr-od7s-kMZJAQ1kBeFfvq0WP5IuhYMCMqeV9gIIsofvJd_niym6cP-xg8AzI0aPcBzNEYTjJl6XPhooC4YOHqc4miMITxZRHNDTNEQFOQksgQjUs6ejLEFYxh75LV3Fo3RJmNcwZjMjrlRqiIYxnd8ytpqOXt4YPYIw0Vz8mfWCs7Rc3N00ZwUUOnDEPOY0qYwpVc157GgEm3yLKpU4TaLYKWKtnsWV6pov2eApYr2expZqmi7Z6GliTZ7FluayLVmwaWJfGseXZrIs-bQpRmro0szV0eXZhWcY-Tm2KsgUs8jUnOr-mMRqYl2fo7nRHsvJjoRAGYRqYsAMINIXcitU4jURXs_i0hd5HGziNRFHjeLSF3kbPOI1EXuNodItm-rIlJ3V0ekoayOSEPIxYsQaeQRqbtV67GINIp5viHa_VngGuKgKgCuIYLAXIgWQWAGuIaQbqeAa4h8bha4hsjnZoFrLuTbnKVMkbvNIdIsGk3zZxZGUzkizaJcnEOkWZSLzdwcIRcvQvHsC9AfB2GzWGpkiXZvFsKWmCwFELZEjjMLYUvkNjMQtoReM51nitxlFsKWyF1mIWwtTEfzlhJ5zByEraIEmTuzXZQgcxC2iyarOQjbRd0rB2F7pWR19pWvj4OwXSza2aLdm4WwLcwuRRC2RY4zC2FH5DYzEHaEXjMFYUfkLrMQdkTuMlcsLcwxcpZyRB4zB2GnaAaZP7Mwg5RD2Cmaf-Qg7BR1rxyEXaF7LYLw7Iu5HgdhV4TNeQi7RTJgt3AGzK6tFCjKlAI5MGuzLy3LlCJZMOvwLscxa50uBzJrSRap6JWisJw6d1Fc5mt6pSgwc2BmHbKV0ayK2xR5OKeveXhX2juIwhZu86_Pwl4yOicKUXfIu1xlECbdJoonJDM_8KgPCX9R2Gio7YyShqnBCUH8FTes83rQgXGbYa0ZRQGC4ZSk-UnsMnGMfcHM0WqpXHu7I132PkQUkXfT750DBx2MWhTiEFTBQdRHIQH6jq7sKKXSwpGYAAiCaFCtXV2AFvsOJjEEzQQHPqAdSNO3XxAwwLQD6lEQMBRewHYXVgDtoDA94XUMexUAQx-QAaZeBxHWi55ZFVIQ88u1PbIDzijoIkiSGBGgatqOegcOrxr5Mfx0mqrtKOOvejgMoRegHTD9UpkKGL2VhQkVIwTyLxpi1-eYPfkJaQel18X-4F3uapy_ZoWz_ia4Q6jHhxIUtKrNJA5BiCjoRQQz0L2ZOv8fBEydBfo-AV0Yt3EIBh0cIH6mAYy9eAiaSavFrJ70dkDufT9ctvxbVIAH43iYiUsIW8rnVxNTM4cRSEL-hErMVv-R4Bj5O6USRzS7AnEeRXegFcVT13xAFPIzIhgHw3S7SKtKKIwpaCMY8wkzmzze3z8ImHnPGj9DLfZgiEAjidtoB1x3ENvAahf2UnPH0GdWpCRTaHxdF5Ck1cL3iIyEYle7K9ntAnwuu0SXYrAL7xCYfWsfH5M3YYDaMEhFaOGYUOB1kHfXi3CYw5phmOnlDY4ulyGrMgYG4TEuN1hzOPQ4-MeG2Jn8y5XCDO0dBDzY7UHcTgUbdNgVBIbjN4BQOGRaYgqSkOKAjx5ZibCYS4AXdXsBouh1Kgi-rwY4vKsAD_Z6yE9dMx5f1ZHBvDKNcwHM2feZnePJvRFVNLk3YuQIJDVnkKEK9GCIAhD1GLewFWY8vBlDdhcCaKJWFKN07wiib4AfgTCiGTlkRsBTeu-Az5h2ooSmpsw8lmvBvA8T7oAhasPUAfmW0A7qVma4gGs3ooMUOewsPjMAIAlhtMfe0ZOaaR1-XCpdwB4p1XLUlcrNOFREclx2zdrR77I7MHAfTUCpqmxcrzMk2IMBuzQIOpiyjYgImhxPYwMBkJCki4rQXoAJe_cFv-hD3vBD05d-mD4DtmeM_gibH5Ec6Mb0BzooRhOYZSr6Y3pmoAWEshdYJQQRwKQXvLWQLZduDX95EmCAfwPIAPYYNlLuGt06UIsRZDuczRywyDOMEjBgjwiFYIB9FPPQVWFxgkMoIvzOFva_aPGUTTcVSY4CP-ZYLxpSKqCZYT9DHDcODnfWAdEKIBGIkceecY0poyIvigI_GoRvptwNMvcJSMQPjpHGb9rip8jcOEBc0i7w46iXMkRKJ1y8yc1WAkJh8vRYuMl2Zowdnna0GFKy926BHhwSjoLJSx0r0yFytAupvm8ATgNJ_ZhDiWnqRWEfxZRMEEEjvlspejEloBvFqJqCYWwxpqRQytTpMlKMBulzY5swBn6E0mmERuk2B9HINuPZXsBibHoOtkw38hGh6RZw_ZlMpzhEd1EMmbG5clF8twP-ZOiZguJcwpCkETfbHNDCAXuMbQf7KIs3hO6USvtpMlG6GvnqmKByqRYnKIN_nCaoClD1HWOenfjKtvn7HGfsgAbllg7HWlZSV5iSfZwCkCx8daM-4pvPPSaAXZKjG3a_FfZIGl8GURL4gL8tbxglbxjjpJMoByGMh2CAQz8asEQjGKbUkRqo3eFYJmzizFZlgBhvKw69IPERqMMuvIv-IPnTpyaqMAf0OsCDIRhl9FNK_kF4FK_mCJX9qg2xO6XYTUj8Fi3o-wyimOb9zYuSkDsuJADdU4aNjLymZJ4QSxYtx3zN9_OJiG6jRLYuuhoP5jnwhJBFMXW02n9SDmEV2HiD3_DqKWR7GCPAS0VAkh6705cAOoj-Kwu-I8rLlktJqiiRFsQrO-WIUJkZ02nzYV_IdnMJwGx1lm1GRHjEzxVo44yPmXwUzUewTY0AkjBgd0qyc_Dag0OAr4_TemeeS6bhjsN2gKqU7Q7NsWoTMWZOEwsfezzmM2JJEzKyUypdxREpvcpl8Thk1eoxOxbFbXbHU3uCitIr8CEa11hZ2VV6Bdh7TlNKT6tjlrtC3GXk-go0OpDLSGMUtmmHa1hiv5wmpSo4h5RHqTQdLlXBQRARVI1h2E45EMWl6iSH5dk3s3CpChpMN75oqQqO7lkizhwchX6bBck26pISez9fDzSHgFDUK7E7Jv75629Vez1d2fEv9H_--ltzXk9MUeKXs__562_deQ2mXx3Od3yuCItRL4AeSm-shl4al4TJXsa6URLz0mZUqLVoJw3XA8jCMQOK5UwqMnxPO_zguHVQ4tc3__nrb2tWcEeZOeAqr2dKFH7Umj26t5s2VEp7u1eQdi5b-wwqOGy_K_0_FYzPGg==",
     "steps": [
       "leveling-1-12",
       "leveling-12-28",
@@ -9255,7 +9117,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-30T16:51:58.495Z"
+    "checkedAt": "2026-11-30T21:05:47.050Z"
   },
   "ratings": {
     "tankiness": 8,
@@ -10178,14 +10040,14 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "2d7fcdfd9006",
+  "seedHash": "1f120a63724d",
   "guide": {
     "summary": {
       "text": "Righteous Fire Chieftain is a low-APM fire aura build that levels with Rolling Magma, then Fire Trap, and switches to Righteous Fire at red maps. It measures 122.1k DPS at red maps and 212.0k DPS at pinnacle. Purity of Fire, Vitality, three Enduring Cry charges and the boots' life-regeneration implicit keep the self-burn net positive; Enduring Cry's regeneration adds margin while the warcry buff is up. Malevolence and Flammability carry the bossing damage, and no unique is required.",
       "status": "signed",
       "signed": {
-        "by": "maintainer",
-        "at": "2026-11-27T00:00:00Z"
+        "by": "lordgreg",
+        "at": "2026-11-30T21:06:07.984Z"
       },
       "facts": [
         "mainSkill",
@@ -10200,14 +10062,14 @@
         "gates.maps-red.gear",
         "gates.endgame-pinnacle.gear"
       ],
-      "factsHash": "30e48250859adcf9"
+      "factsHash": "744276fc72df6ae0"
     },
     "leveling": {
-      "text": "Look for Intelligence on an early ring for Rolling Magma. Before switching to Fire Trap, find Dexterity on jewellery and upgrade those rolls through the campaign. The first checkpoint measures 445 life and 29 DPS, and the second measures 428 DPS with Fire Trap. Fire Trap carries the campaign and white maps; stay on it until the red-map set is complete: the six-link, capped fire resistance, three Enduring Cry charges, and the boots life-regeneration and helmet reservation-efficiency implicits. The leveling panel opens the Righteous Fire bracket before that set; do not switch until it is complete. Without the charges the burn is net negative; with them, Purity of Fire and Vitality make the degen sustainable, and Enduring Cry's regeneration adds margin while the warcry buff is up.",
+      "text": "Look for Intelligence on the early and ssf-start gear for Rolling Magma, Fire Trap's Elemental Focus and Arcane Surge. The red-map set carries Dexterity suffixes on the body, helmet and belt; the trade set keeps them on the body and helmet only, because its belt stays a resistance slot. Together they make Swift Affliction and Malevolence legal. The first checkpoint measures 445 life and 29 DPS, and the second measures 428 DPS with Fire Trap. Fire Trap carries the campaign and white maps; stay on it until the red-map set is complete: the six-link, capped fire resistance, three Enduring Cry charges, and the boots life-regeneration and helmet reservation-efficiency implicits. The leveling panel opens the Righteous Fire bracket before that set; do not switch until it is complete. Without the charges the burn is net negative; with them, Purity of Fire and Vitality make the degen sustainable, and Enduring Cry's regeneration adds margin while the warcry buff is up.",
       "status": "signed",
       "signed": {
-        "by": "maintainer",
-        "at": "2026-11-27T00:00:00Z"
+        "by": "lordgreg",
+        "at": "2026-11-30T21:36:29.928Z"
       },
       "facts": [
         "config",
@@ -10218,14 +10080,14 @@
         "gates.maps-red.gems",
         "gates.maps-red.metrics.resists"
       ],
-      "factsHash": "37bb1c0be97a9543"
+      "factsHash": "d898f34041f43acf"
     },
     "maps": {
       "text": "At red maps the build measures 122.1k DPS with 26.3k effective life and 11.1k physical max hit. Those physical numbers assume three Enduring Cry charges and the listed flasks; the Amethyst Flask is what keeps chaos resistance positive here, and the measured pinnacle cap still uses it. Concentrated Effect is the default link; swap it for Increased Area of Effect when you want a wider aura, at the cost of the Concentrated Effect damage. Purity of Fire, Vitality, three Enduring Cry charges and the boots' life-regeneration Eldritch implicit keep the self-burn net positive, but the margin is thin. Enduring Cry's regeneration adds margin while the warcry buff is up, so recast it on cooldown; the charges are also the physical layer, so do not let them drop. The helmet's reservation efficiency implicit is part of the measured aura fit. Lifetap pays for Flame Dash, Flammability and the warcry; in the RF link it converts the cost to life, and its more-damage buff is not part of the measured number. The low mana bar does not stop the loop. The measured clear number is modest; the aura and Hinekora do the work. Keep Enduring Cry and Flammability up and let the filter hide the rest.",
       "status": "signed",
       "signed": {
-        "by": "maintainer",
-        "at": "2026-11-27T00:00:00Z"
+        "by": "lordgreg",
+        "at": "2026-11-30T21:06:08.650Z"
       },
       "facts": [
         "config",
@@ -10238,14 +10100,14 @@
         "gates.maps-red.gems",
         "gates.maps-red.flasks"
       ],
-      "factsHash": "0ceffa45528f5546"
+      "factsHash": "6ba80d794aed7d19"
     },
     "bossing": {
       "text": "Pinnacle measures 212.0k DPS with 42.0k effective life, 13.4k physical max hit and 75% chaos resistance. Stand in the aura, keep Flammability on the boss, and move for the slams and the mechanics that would kill you; use the stationary windows only when the fight lets you. The measured damage does not include Ramako's stationary effect, which can override Flammability's fire-resistance curse rather than add to it, so do not count it as extra damage. The measured self-burn is net positive with Purity of Fire, Vitality, three Enduring Cry charges and the boots' life-regeneration Eldritch implicit, but the margin is thin. Enduring Cry's regeneration adds margin while the warcry buff is up; the charges are also the physical layer, so do not let them drop. The physical and self-burn numbers assume three charges (the config override; a lone rare enemy supplies two) and the listed flasks; the aura fit assumes the helmet's reservation efficiency implicit. The measured damage does not include the Lifetap buff. The Amethyst Flask is part of the measured chaos resistance at red maps and the chaos cap at pinnacle; do not drop it for a damage flask unless the gear adds the missing chaos resistance. The measured single-target number is below the dedicated boss builds.",
       "status": "signed",
       "signed": {
-        "by": "maintainer",
-        "at": "2026-11-27T00:00:00Z"
+        "by": "lordgreg",
+        "at": "2026-11-30T21:06:08.988Z"
       },
       "facts": [
         "config",
@@ -10259,7 +10121,7 @@
         "gates.endgame-pinnacle.gems",
         "gates.endgame-pinnacle.flasks"
       ],
-      "factsHash": "4b2bcbad236ef896"
+      "factsHash": "b6e833aaebe27998"
     }
   },
   "ratingEvidence": {
@@ -10277,41 +10139,46 @@
         "The endurance-charge uptime is an assumption; a lone boss supplies two, not three.",
         "The chaos cap is flask-supplied at pinnacle (68% without)."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.ehp",
+        "gates.endgame-pinnacle.metrics.maxHit",
+        "gates.endgame-pinnacle.metrics.chaosResist"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "8a972e6920594c18",
-      "factsHash": null
+      "claimHash": "4525617e612ce7a4",
+      "factsHash": "2122c5159814789a"
     },
     "singleTarget": {
       "axis": "singleTarget",
       "value": 7,
       "status": "ESTIMATED",
       "confidence": "low",
-      "rationale": "The measured 212,000 includes Swift Affliction and Malevolence that the character cannot legally equip: dex 111/114 and 68/70 against 44 at red maps and pinnacle. The number is therefore a tolerated-gem measurement, not a legal one, and its magnitude is unmeasured until the links are legal. Seven still prices the aura's proximity-limited damage.",
+      "rationale": "The measured 212,000 is the aura's proximity-limited damage on a legal six-link: the trade body and helmet carry the dexterity suffixes that make Swift Affliction (114) and Malevolence (70) equippable at 124 dexterity, and the red-map set adds three more. Seven still prices the aura's proximity-limited damage, not the size of the number.",
       "evidence": [
-        "src/generated/builds/righteous-fire-chieftain.json gates.endgame-pinnacle.metrics: 212,000 with the tolerated RF link.",
-        "src/generated/builds/righteous-fire-chieftain.json gates.maps-red and gates.endgame-pinnacle metrics: Swift Affliction dex 111/114 and Malevolence dex 68/70 against 44.",
+        "src/generated/builds/righteous-fire-chieftain.json gates.endgame-pinnacle.metrics: 212,000 with Swift Affliction and Malevolence legal after the attribute fix.",
+        "src/builds/gear/profiles.yaml: the trade helmet and body add two dexterity suffixes and the ssf-week1 set adds three, taking red-map dexterity from 44 to 119 and pinnacle to 124.",
         "src/builds/righteous-fire-chieftain.yaml cons: \"Close-range bosser\" is a weight-3 authored cost."
       ],
       "limitations": [
-        "The damage link is tolerated, not legal; Swift Affliction and Malevolence are short of their dexterity requirements and the true magnitude is unmeasured.",
         "The aura's damage depends on staying in proximity, which mobile bosses remove.",
         "No sustained boss observation exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "3314dc6d38f1809a",
-      "factsHash": null
+      "claimHash": "cfe5f05b54474e7d",
+      "factsHash": "5a481aa9c8153a00"
     },
     "clear": {
       "axis": "clear",
@@ -10327,15 +10194,17 @@
         "The seed's own con list calls the clear slow; the estimate assumes density keeps the aura fed.",
         "No gameplay observation of pack coverage exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.maps-red.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "479da305ff3a058c",
-      "factsHash": null
+      "claimHash": "675e994af6db4e70",
+      "factsHash": "7004dee791ea701f"
     },
     "cost": {
       "axis": "cost",
@@ -10375,15 +10244,19 @@
         "With flasks off the 12-28 step measures 335 damage against a 350 floor.",
         "No campaign playtest exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.leveling-28-38.metrics.manaUnreserved",
+        "gates.leveling-38-68.metrics.manaUnreserved",
+        "gates.leveling-28-38.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "25f2d24401761182",
-      "factsHash": null
+      "claimHash": "4f9c97f6c3108b22",
+      "factsHash": "cff55d26b0c04711"
     }
   },
   "medal": "A"

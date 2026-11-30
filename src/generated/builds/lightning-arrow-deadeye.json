@@ -1324,13 +1324,13 @@
             {
               "slot": "Weapon 1",
               "gems": [
-                "Sniper's Mark",
-                "Flame Dash"
+                "Sniper's Mark"
               ]
             },
             {
               "slot": "Helmet",
               "gems": [
+                "Split Arrow",
                 {
                   "name": "Precision",
                   "maxLevel": 1
@@ -1456,14 +1456,18 @@
           },
           "points": 42,
           "measure": true,
-          "watch": "Elemental Damage with Attacks replaces Faster Attacks in the four-link. Grace, Flame Dash and Cast when Damage Taken with Immortal Call come online; the fifth link waits for 68 and the sixth for red maps.",
+          "watch": "Elemental Damage with Attacks replaces Faster Attacks in the four-link. Grace and Flame Dash come online; the campaign caps hold Elemental Damage with Attacks and Flame Dash inside the early-budget attributes. The fifth link waits for 68 and the sixth for red maps.",
           "gems": [
             {
               "slot": "Body Armour",
               "gems": [
                 "Lightning Arrow",
                 "Added Lightning Damage",
-                "Elemental Damage with Attacks",
+                {
+                  "name": "Elemental Damage with Attacks",
+                  "maxLevel": 5,
+                  "note": "Strength 34: level 6 asks for 37."
+                },
                 "Increased Critical Strikes"
               ]
             },
@@ -1471,7 +1475,11 @@
               "slot": "Weapon 1",
               "gems": [
                 "Sniper's Mark",
-                "Herald of Thunder"
+                {
+                  "name": "Herald of Thunder",
+                  "maxLevel": 6,
+                  "note": "Intelligence 79: level 7 asks for 85."
+                }
               ]
             },
             {
@@ -1485,20 +1493,13 @@
               ]
             },
             {
-              "slot": "Gloves",
-              "gems": [
-                {
-                  "name": "Cast when Damage Taken",
-                  "maxLevel": 5,
-                  "note": "Level 1-5 only: higher levels need bigger hits before it triggers."
-                },
-                "Immortal Call"
-              ]
-            },
-            {
               "slot": "Boots",
               "gems": [
-                "Flame Dash"
+                {
+                  "name": "Flame Dash",
+                  "maxLevel": 7,
+                  "note": "Intelligence 79: level 8 asks for 83."
+                }
               ]
             }
           ],
@@ -1547,9 +1548,21 @@
               "slot": "Body Armour",
               "gems": [
                 "Lightning Arrow",
-                "Added Lightning Damage",
-                "Elemental Damage with Attacks",
-                "Increased Critical Strikes",
+                {
+                  "name": "Added Lightning Damage",
+                  "maxLevel": 16,
+                  "note": "Intelligence 94: level 17 asks for 97."
+                },
+                {
+                  "name": "Elemental Damage with Attacks",
+                  "maxLevel": 17,
+                  "note": "Strength 64: level 18 asks for 66."
+                },
+                {
+                  "name": "Increased Critical Strikes",
+                  "maxLevel": 16,
+                  "note": "Intelligence 94: level 17 asks for 97."
+                },
                 "Faster Attacks"
               ]
             },
@@ -1557,7 +1570,11 @@
               "slot": "Weapon 1",
               "gems": [
                 "Sniper's Mark",
-                "Herald of Thunder"
+                {
+                  "name": "Herald of Thunder",
+                  "maxLevel": 8,
+                  "note": "Intelligence 94: level 9 asks for 98."
+                }
               ]
             },
             {
@@ -1571,20 +1588,13 @@
               ]
             },
             {
-              "slot": "Gloves",
-              "gems": [
-                {
-                  "name": "Cast when Damage Taken",
-                  "maxLevel": 5,
-                  "note": "Level 1-5 only: higher levels need bigger hits before it triggers."
-                },
-                "Immortal Call"
-              ]
-            },
-            {
               "slot": "Boots",
               "gems": [
-                "Flame Dash"
+                {
+                  "name": "Flame Dash",
+                  "maxLevel": 9,
+                  "note": "Intelligence 94: level 10 asks for 96."
+                }
               ]
             }
           ],
@@ -1637,17 +1647,33 @@
               "slot": "Body Armour",
               "gems": [
                 "Lightning Arrow",
-                "Added Lightning Damage",
+                {
+                  "name": "Added Lightning Damage",
+                  "maxLevel": 16,
+                  "note": "Intelligence 94: level 17 asks for 97."
+                },
                 "Elemental Damage with Attacks",
-                "Increased Critical Strikes",
-                "Increased Critical Damage"
+                {
+                  "name": "Increased Critical Strikes",
+                  "maxLevel": 16,
+                  "note": "Intelligence 94: level 17 asks for 97."
+                },
+                {
+                  "name": "Increased Critical Damage",
+                  "maxLevel": 14,
+                  "note": "Intelligence 94: level 15 asks for 96."
+                }
               ]
             },
             {
               "slot": "Weapon 1",
               "gems": [
                 "Sniper's Mark",
-                "Herald of Thunder"
+                {
+                  "name": "Herald of Thunder",
+                  "maxLevel": 8,
+                  "note": "Intelligence 94: level 9 asks for 98."
+                }
               ]
             },
             {
@@ -1668,13 +1694,21 @@
                   "maxLevel": 5,
                   "note": "Level 1-5 only: higher levels need bigger hits before it triggers."
                 },
-                "Immortal Call"
+                {
+                  "name": "Immortal Call",
+                  "maxLevel": 2,
+                  "note": "Strength 84: level 3 asks for 88."
+                }
               ]
             },
             {
               "slot": "Boots",
               "gems": [
-                "Flame Dash"
+                {
+                  "name": "Flame Dash",
+                  "maxLevel": 9,
+                  "note": "Intelligence 94: level 10 asks for 96."
+                }
               ]
             }
           ],
@@ -1750,13 +1784,21 @@
                   "maxLevel": 5,
                   "note": "Level 1-5 only: higher levels need bigger hits before it triggers."
                 },
-                "Immortal Call"
+                {
+                  "name": "Immortal Call",
+                  "maxLevel": 11,
+                  "note": "Strength 124: level 12 asks for 125."
+                }
               ]
             },
             {
               "slot": "Boots",
               "gems": [
-                "Flame Dash"
+                {
+                  "name": "Flame Dash",
+                  "maxLevel": 15,
+                  "note": "Shared bow red-map cap; intelligence 179 would allow a higher level."
+                }
               ]
             }
           ],
@@ -1837,13 +1879,21 @@
                   "maxLevel": 5,
                   "note": "Level 1-5 only: higher levels need bigger hits before it triggers."
                 },
-                "Immortal Call"
+                {
+                  "name": "Immortal Call",
+                  "maxLevel": 16,
+                  "note": "Strength 144: level 17 asks for 146."
+                }
               ]
             },
             {
               "slot": "Boots",
               "gems": [
-                "Flame Dash"
+                {
+                  "name": "Flame Dash",
+                  "maxLevel": 16,
+                  "note": "Shared bow pinnacle cap; intelligence 174 would allow a higher level."
+                }
               ]
             }
           ],
@@ -1935,7 +1985,7 @@
           -48
         ],
         "chaosResist": -60,
-        "manaUnreserved": 57,
+        "manaUnreserved": 61,
         "manaCost": 7,
         "nodes": 11,
         "sockets": 0,
@@ -1943,31 +1993,9 @@
         "attributes": {
           "str": 24,
           "dex": 102,
-          "int": 14
+          "int": 22
         },
-        "unmetAttributes": [
-          {
-            "gem": "Added Lightning Damage",
-            "slot": "Body Armour",
-            "level": 2,
-            "attribute": "int",
-            "required": 21
-          },
-          {
-            "gem": "Flame Dash",
-            "slot": "Weapon 1",
-            "level": 1,
-            "attribute": "int",
-            "required": 29
-          },
-          {
-            "gem": "Clarity",
-            "slot": "Boots",
-            "level": 1,
-            "attribute": "int",
-            "required": 22
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -2112,7 +2140,8 @@
           "slot": "Helmet",
           "base": "Tricorne",
           "mods": [
-            "+25 to maximum Life"
+            "+25 to maximum Life",
+            "+8 to Intelligence"
           ],
           "budget": "starting",
           "ilvl": 12,
@@ -2224,16 +2253,16 @@
             {
               "name": "Sniper's Mark",
               "level": 4
-            },
-            {
-              "name": "Flame Dash",
-              "level": 1
             }
           ]
         },
         {
           "slot": "Helmet",
           "gems": [
+            {
+              "name": "Split Arrow",
+              "level": 5
+            },
             {
               "name": "Precision",
               "level": 1,
@@ -2301,7 +2330,7 @@
           -22
         ],
         "chaosResist": -25,
-        "manaUnreserved": 32,
+        "manaUnreserved": 38,
         "manaCost": 11,
         "nodes": 29,
         "sockets": 0,
@@ -2309,38 +2338,9 @@
         "attributes": {
           "str": 24,
           "dex": 212,
-          "int": 34
+          "int": 79
         },
-        "unmetAttributes": [
-          {
-            "gem": "Added Lightning Damage",
-            "slot": "Body Armour",
-            "level": 6,
-            "attribute": "int",
-            "required": 43
-          },
-          {
-            "gem": "Increased Critical Strikes",
-            "slot": "Body Armour",
-            "level": 6,
-            "attribute": "int",
-            "required": 43
-          },
-          {
-            "gem": "Herald of Thunder",
-            "slot": "Weapon 1",
-            "level": 4,
-            "attribute": "int",
-            "required": 67
-          },
-          {
-            "gem": "Flame Dash",
-            "slot": "Helmet",
-            "level": 5,
-            "attribute": "int",
-            "required": 60
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -2690,7 +2690,8 @@
           "slot": "Helmet",
           "base": "Hunter Hood",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -2710,7 +2711,8 @@
           "slot": "Gloves",
           "base": "Sharkskin Gloves",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -2731,7 +2733,8 @@
           "slot": "Belt",
           "base": "Leather Belt",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -2893,20 +2896,20 @@
         "dps": 350
       },
       "metrics": {
-        "dps": 770,
+        "dps": 757,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 1387,
         "energyShield": 0,
-        "ehp": 2456,
-        "maxHit": 1874,
+        "ehp": 1875,
+        "maxHit": 1387,
         "resists": [
           -52,
           -22,
           -22
         ],
         "chaosResist": -25,
-        "manaUnreserved": 47,
+        "manaUnreserved": 53,
         "manaCost": 14,
         "nodes": 41,
         "sockets": 0,
@@ -2914,59 +2917,9 @@
         "attributes": {
           "str": 34,
           "dex": 242,
-          "int": 34
+          "int": 79
         },
-        "unmetAttributes": [
-          {
-            "gem": "Added Lightning Damage",
-            "slot": "Body Armour",
-            "level": 9,
-            "attribute": "int",
-            "required": 61
-          },
-          {
-            "gem": "Elemental Damage with Attacks",
-            "slot": "Body Armour",
-            "level": 7,
-            "attribute": "str",
-            "required": 39
-          },
-          {
-            "gem": "Increased Critical Strikes",
-            "slot": "Body Armour",
-            "level": 9,
-            "attribute": "int",
-            "required": 61
-          },
-          {
-            "gem": "Herald of Thunder",
-            "slot": "Weapon 1",
-            "level": 7,
-            "attribute": "int",
-            "required": 85
-          },
-          {
-            "gem": "Cast when Damage Taken",
-            "slot": "Gloves",
-            "level": 1,
-            "attribute": "str",
-            "required": 39
-          },
-          {
-            "gem": "Immortal Call",
-            "slot": "Gloves",
-            "level": 3,
-            "attribute": "str",
-            "required": 88
-          },
-          {
-            "gem": "Flame Dash",
-            "slot": "Boots",
-            "level": 8,
-            "attribute": "int",
-            "required": 83
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -3449,7 +3402,8 @@
           "slot": "Helmet",
           "base": "Hunter Hood",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -3469,7 +3423,8 @@
           "slot": "Gloves",
           "base": "Sharkskin Gloves",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -3490,7 +3445,8 @@
           "slot": "Belt",
           "base": "Leather Belt",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -3552,7 +3508,9 @@
             },
             {
               "name": "Elemental Damage with Attacks",
-              "level": 7
+              "level": 5,
+              "maxLevel": 5,
+              "note": "Strength 34: level 6 asks for 37."
             },
             {
               "name": "Increased Critical Strikes",
@@ -3569,7 +3527,9 @@
             },
             {
               "name": "Herald of Thunder",
-              "level": 7
+              "level": 6,
+              "maxLevel": 6,
+              "note": "Intelligence 79: level 7 asks for 85."
             }
           ]
         },
@@ -3588,26 +3548,13 @@
           ]
         },
         {
-          "slot": "Gloves",
-          "gems": [
-            {
-              "name": "Cast when Damage Taken",
-              "level": 1,
-              "maxLevel": 5,
-              "note": "Level 1-5 only: higher levels need bigger hits before it triggers."
-            },
-            {
-              "name": "Immortal Call",
-              "level": 3
-            }
-          ]
-        },
-        {
           "slot": "Boots",
           "gems": [
             {
               "name": "Flame Dash",
-              "level": 8
+              "level": 7,
+              "maxLevel": 7,
+              "note": "Intelligence 79: level 8 asks for 83."
             }
           ]
         }
@@ -3658,20 +3605,20 @@
         "dps": 8000
       },
       "metrics": {
-        "dps": 21704,
+        "dps": 18611,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 3256,
         "energyShield": 0,
-        "ehp": 15512,
-        "maxHit": 4933,
+        "ehp": 11078,
+        "maxHit": 3256,
         "resists": [
           75,
           75,
           75
         ],
         "chaosResist": 20,
-        "manaUnreserved": 94,
+        "manaUnreserved": 100,
         "manaCost": 20,
         "nodes": 77,
         "sockets": 2,
@@ -3679,59 +3626,9 @@
         "attributes": {
           "str": 64,
           "dex": 382,
-          "int": 44
+          "int": 94
         },
-        "unmetAttributes": [
-          {
-            "gem": "Added Lightning Damage",
-            "slot": "Body Armour",
-            "level": 19,
-            "attribute": "int",
-            "required": 106
-          },
-          {
-            "gem": "Elemental Damage with Attacks",
-            "slot": "Body Armour",
-            "level": 19,
-            "attribute": "str",
-            "required": 68
-          },
-          {
-            "gem": "Elemental Damage with Attacks",
-            "slot": "Body Armour",
-            "level": 19,
-            "attribute": "int",
-            "required": 47
-          },
-          {
-            "gem": "Increased Critical Strikes",
-            "slot": "Body Armour",
-            "level": 19,
-            "attribute": "int",
-            "required": 106
-          },
-          {
-            "gem": "Herald of Thunder",
-            "slot": "Weapon 1",
-            "level": 19,
-            "attribute": "int",
-            "required": 151
-          },
-          {
-            "gem": "Immortal Call",
-            "slot": "Gloves",
-            "level": 18,
-            "attribute": "str",
-            "required": 151
-          },
-          {
-            "gem": "Flame Dash",
-            "slot": "Boots",
-            "level": 19,
-            "attribute": "int",
-            "required": 151
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -4652,7 +4549,8 @@
           "mods": [
             "+80 to maximum Life",
             "+40% to Fire Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Intelligence"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -4664,7 +4562,8 @@
           "mods": [
             "+80 to maximum Life",
             "+40% to Lightning Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Intelligence"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -4782,15 +4681,21 @@
             },
             {
               "name": "Added Lightning Damage",
-              "level": 19
+              "level": 16,
+              "maxLevel": 16,
+              "note": "Intelligence 94: level 17 asks for 97."
             },
             {
               "name": "Elemental Damage with Attacks",
-              "level": 19
+              "level": 17,
+              "maxLevel": 17,
+              "note": "Strength 64: level 18 asks for 66."
             },
             {
               "name": "Increased Critical Strikes",
-              "level": 19
+              "level": 16,
+              "maxLevel": 16,
+              "note": "Intelligence 94: level 17 asks for 97."
             },
             {
               "name": "Faster Attacks",
@@ -4807,7 +4712,9 @@
             },
             {
               "name": "Herald of Thunder",
-              "level": 19
+              "level": 8,
+              "maxLevel": 8,
+              "note": "Intelligence 94: level 9 asks for 98."
             }
           ]
         },
@@ -4826,26 +4733,13 @@
           ]
         },
         {
-          "slot": "Gloves",
-          "gems": [
-            {
-              "name": "Cast when Damage Taken",
-              "level": 5,
-              "maxLevel": 5,
-              "note": "Level 1-5 only: higher levels need bigger hits before it triggers."
-            },
-            {
-              "name": "Immortal Call",
-              "level": 18
-            }
-          ]
-        },
-        {
           "slot": "Boots",
           "gems": [
             {
               "name": "Flame Dash",
-              "level": 19
+              "level": 9,
+              "maxLevel": 9,
+              "note": "Intelligence 94: level 10 asks for 96."
             }
           ]
         }
@@ -4897,20 +4791,20 @@
         "dps": 20000
       },
       "metrics": {
-        "dps": 31056,
+        "dps": 24988,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 3921,
         "energyShield": 0,
-        "ehp": 20547,
-        "maxHit": 6032,
+        "ehp": 18348,
+        "maxHit": 5299,
         "resists": [
           75,
           75,
           75
         ],
         "chaosResist": 55,
-        "manaUnreserved": 112,
+        "manaUnreserved": 118,
         "manaCost": 24,
         "nodes": 89,
         "sockets": 2,
@@ -4918,59 +4812,9 @@
         "attributes": {
           "str": 84,
           "dex": 402,
-          "int": 44
+          "int": 94
         },
-        "unmetAttributes": [
-          {
-            "gem": "Added Lightning Damage",
-            "slot": "Body Armour",
-            "level": 20,
-            "attribute": "int",
-            "required": 111
-          },
-          {
-            "gem": "Elemental Damage with Attacks",
-            "slot": "Body Armour",
-            "level": 20,
-            "attribute": "int",
-            "required": 48
-          },
-          {
-            "gem": "Increased Critical Strikes",
-            "slot": "Body Armour",
-            "level": 20,
-            "attribute": "int",
-            "required": 111
-          },
-          {
-            "gem": "Increased Critical Damage",
-            "slot": "Body Armour",
-            "level": 20,
-            "attribute": "int",
-            "required": 111
-          },
-          {
-            "gem": "Herald of Thunder",
-            "slot": "Weapon 1",
-            "level": 20,
-            "attribute": "int",
-            "required": 155
-          },
-          {
-            "gem": "Immortal Call",
-            "slot": "Gloves",
-            "level": 20,
-            "attribute": "str",
-            "required": 155
-          },
-          {
-            "gem": "Flame Dash",
-            "slot": "Boots",
-            "level": 20,
-            "attribute": "int",
-            "required": 155
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -6031,7 +5875,8 @@
           "mods": [
             "+80 to maximum Life",
             "+40% to Fire Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Intelligence"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -6043,7 +5888,8 @@
           "mods": [
             "+80 to maximum Life",
             "+40% to Lightning Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Intelligence"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -6161,7 +6007,9 @@
             },
             {
               "name": "Added Lightning Damage",
-              "level": 20
+              "level": 16,
+              "maxLevel": 16,
+              "note": "Intelligence 94: level 17 asks for 97."
             },
             {
               "name": "Elemental Damage with Attacks",
@@ -6169,11 +6017,15 @@
             },
             {
               "name": "Increased Critical Strikes",
-              "level": 20
+              "level": 16,
+              "maxLevel": 16,
+              "note": "Intelligence 94: level 17 asks for 97."
             },
             {
               "name": "Increased Critical Damage",
-              "level": 20
+              "level": 14,
+              "maxLevel": 14,
+              "note": "Intelligence 94: level 15 asks for 96."
             }
           ]
         },
@@ -6186,7 +6038,9 @@
             },
             {
               "name": "Herald of Thunder",
-              "level": 20
+              "level": 8,
+              "maxLevel": 8,
+              "note": "Intelligence 94: level 9 asks for 98."
             }
           ]
         },
@@ -6215,7 +6069,9 @@
             },
             {
               "name": "Immortal Call",
-              "level": 20
+              "level": 2,
+              "maxLevel": 2,
+              "note": "Strength 84: level 3 asks for 88."
             }
           ]
         },
@@ -6224,7 +6080,9 @@
           "gems": [
             {
               "name": "Flame Dash",
-              "level": 20
+              "level": 9,
+              "maxLevel": 9,
+              "note": "Intelligence 94: level 10 asks for 96."
             }
           ]
         }
@@ -6281,15 +6139,15 @@
         "dpsSource": "player",
         "life": 5206,
         "energyShield": 0,
-        "ehp": 24815,
-        "maxHit": 8009,
+        "ehp": 23418,
+        "maxHit": 7437,
         "resists": [
           75,
           75,
           75
         ],
         "chaosResist": 55,
-        "manaUnreserved": 264,
+        "manaUnreserved": 311,
         "manaCost": 20,
         "nodes": 104,
         "sockets": 6,
@@ -6297,52 +6155,9 @@
         "attributes": {
           "str": 124,
           "dex": 412,
-          "int": 54
+          "int": 179
         },
-        "unmetAttributes": [
-          {
-            "gem": "Added Lightning Damage",
-            "slot": "Body Armour",
-            "level": 20,
-            "attribute": "int",
-            "required": 111
-          },
-          {
-            "gem": "Increased Critical Strikes",
-            "slot": "Body Armour",
-            "level": 20,
-            "attribute": "int",
-            "required": 111
-          },
-          {
-            "gem": "Increased Critical Damage",
-            "slot": "Body Armour",
-            "level": 20,
-            "attribute": "int",
-            "required": 111
-          },
-          {
-            "gem": "Herald of Thunder",
-            "slot": "Weapon 1",
-            "level": 20,
-            "attribute": "int",
-            "required": 155
-          },
-          {
-            "gem": "Immortal Call",
-            "slot": "Gloves",
-            "level": 20,
-            "attribute": "str",
-            "required": 155
-          },
-          {
-            "gem": "Flame Dash",
-            "slot": "Boots",
-            "level": 20,
-            "attribute": "int",
-            "required": 155
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -7593,7 +7408,8 @@
           "mods": [
             "+80 to maximum Life",
             "+40% to Fire Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Intelligence"
           ],
           "implicits": [
             {
@@ -7615,7 +7431,8 @@
           "mods": [
             "+80 to maximum Life",
             "+40% to Lightning Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Intelligence"
           ],
           "implicits": [
             {
@@ -7683,7 +7500,8 @@
           "mods": [
             "+80 to maximum Life",
             "+40% to Fire Resistance",
-            "+20% to Chaos Resistance"
+            "+20% to Chaos Resistance",
+            "+25 to Intelligence"
           ],
           "budget": "ssf-week1",
           "ilvl": 82,
@@ -7696,7 +7514,8 @@
             "+80 to maximum Life",
             "Adds 8 to 75 Lightning Damage to Attacks",
             "+40% to Lightning Resistance",
-            "+20% to Chaos Resistance"
+            "+20% to Chaos Resistance",
+            "+25 to Intelligence"
           ],
           "budget": "ssf-week1",
           "ilvl": 82,
@@ -7709,7 +7528,8 @@
             "+80 to maximum Life",
             "Adds 8 to 75 Lightning Damage to Attacks",
             "+40% to Fire Resistance",
-            "+20% to Chaos Resistance"
+            "+20% to Chaos Resistance",
+            "+25 to Intelligence"
           ],
           "budget": "ssf-week1",
           "ilvl": 82,
@@ -7874,8 +7694,10 @@
             },
             {
               "name": "Immortal Call",
-              "level": 20,
-              "quality": 20
+              "level": 11,
+              "quality": 20,
+              "maxLevel": 11,
+              "note": "Strength 124: level 12 asks for 125."
             }
           ]
         },
@@ -7884,8 +7706,10 @@
           "gems": [
             {
               "name": "Flame Dash",
-              "level": 20,
-              "quality": 20
+              "level": 15,
+              "quality": 20,
+              "maxLevel": 15,
+              "note": "Shared bow red-map cap; intelligence 179 would allow a higher level."
             }
           ]
         }
@@ -7943,15 +7767,15 @@
         "dpsSource": "player",
         "life": 7005,
         "energyShield": 0,
-        "ehp": 36803,
-        "maxHit": 10791,
+        "ehp": 35549,
+        "maxHit": 10470,
         "resists": [
           75,
           75,
           75
         ],
         "chaosResist": 75,
-        "manaUnreserved": 282,
+        "manaUnreserved": 327,
         "manaCost": 19,
         "nodes": 112,
         "sockets": 6,
@@ -7959,52 +7783,9 @@
         "attributes": {
           "str": 144,
           "dex": 432,
-          "int": 54
+          "int": 174
         },
-        "unmetAttributes": [
-          {
-            "gem": "Added Lightning Damage",
-            "slot": "Body Armour",
-            "level": 21,
-            "attribute": "int",
-            "required": 114
-          },
-          {
-            "gem": "Increased Critical Strikes",
-            "slot": "Body Armour",
-            "level": 21,
-            "attribute": "int",
-            "required": 114
-          },
-          {
-            "gem": "Increased Critical Damage",
-            "slot": "Body Armour",
-            "level": 21,
-            "attribute": "int",
-            "required": 114
-          },
-          {
-            "gem": "Herald of Thunder",
-            "slot": "Weapon 1",
-            "level": 21,
-            "attribute": "int",
-            "required": 159
-          },
-          {
-            "gem": "Immortal Call",
-            "slot": "Gloves",
-            "level": 21,
-            "attribute": "str",
-            "required": 159
-          },
-          {
-            "gem": "Flame Dash",
-            "slot": "Boots",
-            "level": 21,
-            "attribute": "int",
-            "required": 159
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -9347,7 +9128,8 @@
           "mods": [
             "+100 to maximum Life",
             "+45% to Fire Resistance",
-            "+45% to Cold Resistance"
+            "+45% to Cold Resistance",
+            "+40 to Intelligence"
           ],
           "implicits": [
             {
@@ -9450,7 +9232,8 @@
             "+100 to maximum Life",
             "Adds 10 to 100 Lightning Damage to Attacks",
             "+45% to Lightning Resistance",
-            "+30% to Chaos Resistance"
+            "+30% to Chaos Resistance",
+            "+40 to Intelligence"
           ],
           "budget": "trade",
           "ilvl": 86,
@@ -9463,7 +9246,8 @@
             "+100 to maximum Life",
             "Adds 10 to 100 Lightning Damage to Attacks",
             "+45% to Fire Resistance",
-            "+30% to Chaos Resistance"
+            "+30% to Chaos Resistance",
+            "+40 to Intelligence"
           ],
           "budget": "trade",
           "ilvl": 86,
@@ -9628,8 +9412,10 @@
             },
             {
               "name": "Immortal Call",
-              "level": 21,
-              "quality": 20
+              "level": 16,
+              "quality": 20,
+              "maxLevel": 16,
+              "note": "Strength 144: level 17 asks for 146."
             }
           ]
         },
@@ -9638,8 +9424,10 @@
           "gems": [
             {
               "name": "Flame Dash",
-              "level": 21,
-              "quality": 20
+              "level": 16,
+              "quality": 20,
+              "maxLevel": 16,
+              "note": "Shared bow pinnacle cap; intelligence 174 would allow a higher level."
             }
           ]
         }
@@ -9684,7 +9472,7 @@
   "pob": {
     "ref": "v2.69.0",
     "checkpoint": "maps-red",
-    "code": "eJztXdtS47jWvp48hSpVU3t2tQOW5YPcP_SucAp0Aw0daJq-oUSiJCKOHWwlEK7mHeYN50n-ku2cbWFDSNLM3FDBlq21lj59a33yaet_jx0H9KkfMM_dLsINtQioW_PqzG1uFy8vDkq4-L9Pha0zwltfGzs95og9nwpb4U_g0D51tou2WgSc-E3Kvw_PhG7UIqg5JAhOSYduF78Rt0n9IiBBjbr13fGOPUrqdECLoEOYW_VqbcorvtfrbhdhEdwSt874dvHUc2kRdInLW9RzT8id51e8-nbx1mcubTO3ObGTufHOpt_jrXbPKYI-ow8nXp1uF3fLx7vV4qfCb79tnTlkQP0qJxwEnPDt4q7XuWUure-dVYugT5we3S5i3TDUDaxDC6o21oubyYdeeJw4LzjumDXo6BhDU820hvsu9ZuDaotRpz46QJWas394Nmqp6RgaGwhbqmbh9F7OWoOA1YhzQh5Zp9c5ZPyCtKk79kpV7bRjD5hPv9GABXzU3DLSGu96Tj1z42PWbHGXuc3sp28RL5hpbaS2PiEu2fUmmmqpgRVNL12fBtTv0_FAaGbqCFe7dKKhvmHpyLK1sPXWZjiJPhW2LnxKAalx1qfVLq1tF83ip8KW-Am4T-nEpELDWXVU3y5qU9NJbFGLwPXqNNgu6rquIGyamoJsrEFFN1RkKIaqG7ZiaLaqK4aJDVMxbGSpiqnauqaYEKmmYiKIbMVElm0UAWfcodvF4z6AJaiFE-e3rctvx-GP31qcd4OPm5sPDw8bXcJbXoM-Modu1LzOZpcEAevTUtBmjlMSbmyWy-XyTvOovNusYOeB3N6RG__p_s41e_pXC_mad9N-KpfL22Enm3EvW5siDosIh6GrWDENhBUIddtSIDQNqEAD65qCVGzrCtIgtBRkGep08JCNTajoEJumomu2qcfh1G3bwoqhIoSnQ6tDXcsSYMVEWEeKqVuqrZiGBlXxV9OnAo9KGl5Q5A_LFXxQLf9k7Kl7fH1i6y7rNX5cVZufa5WOrt1y8vVL1672TXxiPn45_np_eloySn5vr2eb9v2ZcXLj3N2c_Cj1-tbRG46UjVQF6aY9MWTYRlixNdVUbGQYCSMIbWxgRbNVbE-PJrLFFl3HSJzTwqPxRTrONsqGbsPljLVml9CixvpLuYLL5tHp3bfLZuXaYyY70z4fBYFZ1fbO6OfTtltp0S-GXb--OGj5Xw_r3S9lpzb4sdPtnXasqzt237j0S73HYHVY0BBWhniAmgojUOgqhBEyDKyhCB6mgVXFUrExCxQbW5YCVazZ05jRVBMrUMMqVCDC2BiiyISmpUATizaW6BJiXRXoUk1bgbYF4RBpuqlDRdOxjhXNsBFSNFM1LUWcUlM0bNvGCI3QMIaYhIaKFaSpNkzHp2li6wUoRRANsWoYNlJ0E-m6opsiUrpl6UjRsS4iirFqjfCs6jAJ1QjCEbb1cK-pqnAK54aNkaWYqqpqiqlayHgW-aqG5fhHdslcFP4vm3u98u3DntesPu5dq2f3j5fNAx__ZK2OWjHV4XzoONXu6fHXNm8OcPukua-dXSB2NqjvqOrJ47fS5y-Ny6ebi5-fm-dX--c_L6GjajCoXZ4-ej9-HNMvhnVwCG8bP672H6_JUwuRswsjeR6VbytPQasDd4-_H_Xckn3qm-7Dk79Ha1X2dH93RvlpCe4fkwfauDdv0f11T72xmlaf9sld6eLMuL7xaqnz7betqHQOopDF_4XzSEypEGRFwDjtiH-NuIpLaChwOG5oxpWQmM_j8y9pcus6SpzhFoSagg3TFHNdXfyEtzDUZ6Y91HXJ5FfFFkM3zFUQgYpMbUQHlqbmIoXw2NzUoGJzSBBIgygXTWiqviiywOqCmOK6nMAUlydX_cfOl8rt-a3_rX909OOa6ez4_ujmus0G5PuXthpm0uPB-aB8cW2f0aObz-rhxfnTwYHTbrCqC78M9sfMcU0_39Uq309_1k_57eHBXo0cwAFiPfr4zb5CELZOriqBXtfu1FK1-fnHSVgf_-xBl9zfsfvbZliVWfs7we3XQeX28ohfMqPsd2_6F6TUxSfmA3L3vcD0nqB1RoObuoqsy3Pu7xglv9unXWYOnvhZaVxnl67OzMOzp4Mb3y8NyuXyK9jEMjOyiWW9GzaB2LAXzSkQI0PRENS0bPxiWRiPWAYh9TmugaZglmnGUdGId1QEp9nHCI_Ny0FQnE3XBHdM8RGCok0WVjINa6HcpFmLYCiIkf4ynrIXxVO3D6_gKeek_3nvaOf0TrX1O-ye10_3Ti6vrqIKxz-6OLNP28734ytnjq-CuwoMbu-7j-eo0qrXuO67wSXFpxFvVUr7j9cX_VBBeA8p_HV-0N3rdPQvjcv7z_ezPAax395Nqoh-BLb5ZKOLW3u2MgoC6-ImVCL4egF8JmbGmKZslMpn08Rn6xmJzzbSGobwnGiYSqUhIicaWqkNBVAnGuIlci5EmrFM4rUEncb0awmCfSEJG6o5RcXQtpG9YELWbNHyX1pOpWVDx8abkrPAQxpFmwui6PoERe9U1dO785J_UC1_P38kN5Vr7yff6fEKbrbq7Jgd9bw7m1WPP3cv7y-q4YJc71KI0J_6oHxxVU2l6r3PJzeqVr2gp9-rsFu93j9o7VcO2TXacS6uflzcHj3y24p5H4nUC75Cyr7u1xNL0Ec2I2rvbkzzJmgKXZtP2E5TN4TplDzN3RCmcvIMeUOYSsoz7A1hOitP0zeEOCN_Q2hLCXxTXDsQRC6wGAwvIoh_qpQPLyTE_wJWD6-qzS3qRy0AdcmtQ-vbRe73aBEEjse3iztefQDKfsfr-dE1uvK4C3G2yLYK7YBmZPEJ5aROONk84rQTbFbEn7B1hXZGl3LKvu89FEE4g_Ie5JJOfJlktAfEu-LrkbAI7nvEYXwQpqv4t-hnjzZIz-HFWV8THNvM5Vm11-16Pi_X67Q-MmuPdEiTPudmdGSFdpIPHrsb7gdjp4ctYq-1lXl9QAJO_TLnpNYOMrs7edSkm9F2MDrdwt3biuyX4_6Kkq7nAvh60Fdd1qV-cEL8dkbEn_neHa1x5tArStouDYLJ-ETn-08AojPG4dGXP_oHDunQPRK0Mro10X5itMVGEG1d-PTNNNKH1OlQ_vpxPvNpjYkiOvMoj9qPwzGxcTXR2PE8Hrw-GLsO8RkfZAzFqPU4EKNNbxiGzWFmnE2SWtIF2PeWJY1_ZJY033eWXJ17R27NpySg9V2fcXEXUZX7rE2ze5p-grHXozZg2AiMWi08Au-yTsDLB8gh9YlT_9q4aPXcurgJMJNzc0eNPYt2Aa8BRjsXXgX9WzqsVU24uGSVaWArjtenCyiDDnzqPmWtgoaNJwIRb1kNuhdUClZ8Uns2vU-3HUcg3vCGGjC1CERJd2a9tyJwBelgDYpAe2Ve7zu0Q11xt3ho0RXjrbwVYVRxzJxo0vnRrtht8MB4a65StP7xleLiUPAuK0WovutScXH4X2qpuMBsuoIFgLUvdJdaHcaMtksCftWibsTW8SM3GalQHPt1-siJNTQScPDQou4wEcQtVicPjjodz-fE2SWOkxEC04dMEHy8HUQ7Yp_QL1kiv5VqWlx1l6FeTryT-73Vy3B1peMqC-YVur0-FfMKg7AuJfMKQ7CU5fMF-vc-NcEKxn-JmmDZw7-GomAVI_yvKlgjVbACVfjmqgC-RSH868qCN6G5VF1gzD209d5EgbaClbI1EAUrdHt9RMEKg7AuomCdQpBzBqQeLw3A282DdykaVoGPJYqGZQ__GoqGVYzwv6LhX9HwpqJh2fN6zUXDm4QjVTSYc09Qv2vRoP1DVcOS_V5T2bDkKKylblh1DFYuHJYcgOU8s7dAB9-_NFoWAlaljZYBgDW_I3_p8XiH-mJZ02S5AmMZYPiVFMbC4pEqMay5N4C8O4kB_6ESY4V-r5HEWGEU1kZirFMMViIxVhiA5UiMBTr4PiXGKhCwTImxbACsu8RYdjz-lRhrLDGWDYZ1lxhvEo9JiRH9DuKvunxn9AE8eV7nR3jNRPy6Hv06Hj6yEn4MZtj8U2ErdDB-l5v4PX6Vm_gvfo3bp8K38A05H8FJuXK0W6gOxAeQAiaqgYcwRxWOPbcJdryHQnhY2N1HALXCeeT0R6AWjjpdh9UYD8Q_5Xo9AAhwD-jqXHVdMH4HbFRvRGkYhJ-3CWMhupg0UJMa2Ao5tHDhs5rnuzSrgR80Q1jXib5PBMTnkxI7R9LOb736oFDlPul2hYqghLeoLzEhfu_eR7BT2intvMwiXWpRM6TQwgVz29QHEaEuOibGMzHxeFCoeIS3WJ2CcBq_xgI4hZYTrx8qFgleTLl51OGFeKTAjvhnwdGxpN2TTs-hvLDr-cQB5eifrAZA7XdhwXg6RR-mIm4t2RIstcRnbhMWjnzPBd-Y21x0GOxnO9de0HkcAvHVr-e8h6rUAq_RaBG3Xqi2iN_mnidkr1jyAOc91pdO4heFA8pp1mENChoOCdqFE1pn8ZnAQbgloymJ3crJs0NcEndb7RDHAeKzZAvoVc6aPc7EqeKOz3us1g6Y06f-AnqWs2OczSJ5M5fPdEOez7AYaQgTEpqdK6FBOYHGGe2w5wqVeuh59axWfjDVbGB8hiJFVqs4ns-8XpCY1aZtmM5qc3ktq1Fy4owTWzhdgzZzk3LbIkIjJ80ouY2NmM9uOW3Q1JzZDcqJVZ7eFhAgTU6rcX776g4ek9LbIgyQM2mU1i4evFKVey6dTy85TfiA1HxZV5NTbpT5XmhfbEuW9KfJOXiY_nYc8jRa7k_KfYsYMTkpT-S-CiMuT0t9EksSe5Wz7ETqq_iUCKpNSX55-5WT63Ty22Ok47n1BfQqZ888KTdvz3LGnO653KG8NQj4ArqV8-B6ZHokJ8u3z_RITparyfRIzpBLyvToOWm_6kyP5LT55pkeyQn07TM9kjPpyjM9knPusjI9khPwMjM9kpPyG2V6Xc6yb5bpdTm5vlGm1-Xs-YaZXs8j6xeX6Y1JUH0rf9uf6vWOPlAHwMJ35rM6Iy74LDZM9Wdp052Yk0Q8hWk9NbtDOLlrfPV0WBckLkSqzxuuraPhui4zfFhadZlL5yora2K9Bs4MLtSnUuBZaxBM3GgQXzMIicZUk_dCLSzMcEJhBlGuykw3ZC4OOfPMZx2xTptGmTJvP-B5zhwXl5Yx54LYHN-TUPig58xFuinzJy40j5nngrPZUiGvE0PbDphPJ80abs-Ss3RLZm5YlpaDQHwdy_1PACrEv5WZPFuWzhWmEi8SI5zLFSxzJS5mKz4LLxEllLJ5wy8BeprZaSOW6I6UbeOq2GFuO6EilrmiyS7jyAYozZnMU8OQ0rC8jF7Y3NBiZ1rEC541GMoMfqbuXg0l5fNPk_n3bFn_5h6-bvDQc85JNcFLAZd1yufzJfPC3R7ri2ogpZ6XOZXYb-alu0PiON6DIJTkij53z4tZvMvdbZ7Vu2paOZ-71zwrd-c94vOnBfRqSSuVNS7nLWnNssblvCnNJ--inDelKeXXK-dNaRZZu3LelArGX6qcN6XC8Jcr500p2_6K5bwpl47rV86bUoH465fzplQx_uLlvCUVj79WOW9lvgdtseW8lfkmtH1OfZek3oaWu-M8C9aLq-YtuWx6o2rekoumzKvzefu1paVKhnoer6gstqVFS4Z6fmWGS0uUyHC0loZnkH76WhqeQfoZa2m4tPaIDDfX0XBLarhUs-IJAtPWWLNa0rppqFnLPmeOQ_1BkmCVubpcwYqldVIsWCs-e3pyBvOaNd0PrfAHgiWk_XdKbojyYNcLONhvNFiNUbc2KMROnFGXcp9wGgDj95Tq9o1UMJaus8QqmIsHP5LutJqJwbwInpbBWuHDH5pZ0qz_RvZNP7cOTnoOZ12HUR80vOGzzkOghq_cBC0SgD80XELqVHDLPZ-IuNIaf1uljaVrNrHSPiR-d5B2F5gMNtOkM62r8e-g1hJ2CVPFM58-DQKx0xnN9RVIdSwtpGKpzj2_47N6eE_jrF6XhQNL5Pofml7SzP9OBqXc91gdjN8OUWaO-BWsUPdj-RqTVPfn5cmFyC0sLdOe0f2rYfZ8_kmruUj3f-0SZ14Vv7lzrxs3abEXSf7F-PWmah_Lr-5kVvsypxL7ld8DmF3t5-3Ylt8GmFXt5-42z12AqWo_d6957gKUqP28_UKYQTXL5b453YuVqijSHxMXj4HmVRQQZpDNcr2_Mssz6Ga54F-Z5RmEs1zxr8zyDMpZLvlXZnmG-2Xlmn9FlttSw-Wa35Rofut5za-HyRmnaf7wGW_NSNL8Vi7ND1WpTs4m-iW-foBqSvkEw-1it7yAMvJV5VCVit5Y-J-QOxpwVktQ_qnOCOVvlJD5EuVvpin_pPAMfZ6X_kaOlw1IxWz0npCBW2c1wmnSJfCZOGRR_0gtIfg69Y_02QBPqX9ZtFLkf56QSfVurP-_U8frJb7IRIYcmVKHagb1n-S5ZKqn-Z0GreR4PHMThZD7cTgStL8sGrInz0IYadnEP5KdSIqWtMDk4Blp9faM_M_LmKmUgHIIMKhKy7bnFgBWxfI5fXxWLKcuAizBwVeOn7QElC4EvBRwWQkkpyOZH8t7ZilA4lZyKZr5ybzn1gJy97yYZ_Py95tHl6evBuTudkGP5uXoePjyazj58mtYgloR9AJapTXPrUdvOA1fOtcgTkDjV_dVHY-Hb9ebfAcq49HL_EZvPpxoNXxR5rCNltBm6rXaw4YooeHwLZPDNnriycKXDw6bGElNqDNhkZnQImL1cRsroY2gjknvcVobbdzGTmgTx3GiFVQTmoUjPhVtWIxfDxi_pDDtmMkzaxmPQRPHoKRjIkBFrzucxJQ2hSlU0vBrQZU0yLOogonDnAQrmDTcs7iCSeM9AyyYNN7TyIJJwz0LLS1psGexpSVNrVlwaUlzax5dWtLMmkOXpudHl2bkR5dmZjxGnzjGyniMMXEMzoNiNIlizS6h16JYS4LCLIpREhSSyTEJD7MoRslcO4VilASGaRSjpAk4i2KUNAFnUYyS5t4silHS3JtHMUqafnMoRnZ-FOtqfhTrWbl4AsV6Vi6eQLGei4v1SRQju2S-FsV6EhTmx0ZPAsMs2PUkMCSCXU9CxFwpkEjH02DXkybhNNiNpCk4C3YjlY0nYmUkzb5ZsBuZuNh4ARcbL-Bi4wVcbLyAi41cXDz76fjXQdhMGrt5CJtJozcLYTORPJMgbCZNnFkIm8lFzBSEzcRZM13PJk2XWQibqdXqZKyS5ssshK1Mxar1gmLVekGxaiUSpBzCVtbpNQFhK3F6pUF49kOmr4OwlTR28xC2spQcOHPJgbOUHDhDyYGfLzlwlpIDZyk5cJaSAyfNmDkI40TWkkMYZ60_JiBsZ60_JiBsZ51eExC2E6dXGoRnP5T1OgjbWYVwEjznxJ-aBM1k9acmAXRO_qnJxD6t_9TE1YdpAagmYXQWyGK1-Xkki_Xa56EsVj6zrB2oLyiMxZpg_tWDzMsU-uRBL6iN4fMLFdFXIz4VtnY9t8Ga4e4jt9sbnpO6tDMI19OKwO11bqk_pqv5hvt9En-JJW5qYTPC69bmsIOtU4_T4NPMx9nAHiV1OqCgBHa9PnUDgDaQuqEWCmkNWQAIaIiPl9x6D-C2x5w64C3CQYeSoOfTAGB9w2wDwoEfLs92A0DcOoBI21DDzV3muqTm0A1QBj7xqTiRAkj4ETVn1Ks4pja8JBlEH9ICNeL7A8BbFNTD9fr_A64Hei6774WG-fS-x3xa3ygUwtiJJfXwR_RJslmXRBcz3Sri5K7YGvYyNiD6qEsASCB2DEDPdbxaewNctChoMD_goNaitXbXY-5EKBBG0cq46MoyRlaLcwchZ43bGrq6Ab5Q2g33jpe1w2MbnnhHRbjHYQEPb4eIP7UDakQc4nu9Zgs8tBinYdA3CoUT0g0K5YlxEIdHIzYzWJFdCtB0DA1Aw0u3rE_HtmNVtUF3eF9DhzyCFuMT5gos1Hq-T12uxAZRQEdX__zRxYVACc_nUB42aTBHvEsv_MqD-N-nAd8oFHY88Zh3s3AWQ2Vsbwyj-sSX5pCJVZRkNFQtG8qs7hC_DXpdRYwgBQ3f6wCvxwNhTOCQDvCJK6IizlX3gOtxwMXL_wCN5psAAwHNHvGJy6nA8zjWCqj7XhdE18nDKzVtCnzP64QX01us2aJ-KfwMzHgkk4dfYDp8UFyY0SW9gIJbyh8odcFtzw94EH1FqNYifpMGwO-5womNQuHM94LCByC-VBZ5Ugc1hxK_8EFc4hcfY3EoafYoCDjxOQ2314hDA9Aifh0wNzS7K85RJQ06PEfXIYPCB7BPgkE47L1u0yd1GhQKu54bFEogZiNQIy5oEOYUSuCU0noAxJA6tMSFoRwwt08DLgAijnnsUjcQoyemHGgKM0vjG2lCR0H4KZtCKbq-w4KgR4Xv4oYgZzjbC98IZ24z-Ag4cdtMfJMM6ErcM4h7tpQoEACqCqiJG0HwRqFQ5bQLbgcg4LRbEEvGf__5F9Q-zrJGuAv9_edfGk7cp9l___kXwh-B9LOIwKddh9RoAKY_JAeYG80Lr-eXxCP1GxGEFDD-fFAIhOTPR0V9TH18CdS8DgWe6zA3Jp4Ga_AWCJ_XfyCMByEiTRyeNiQm9shb4cYhmDcK4bLN33_-ZSY7jdXEzXbKZnNu89ZmlJ4KW5tnhLe-NnYETTG3-anw_wN7uEc=",
+    "code": "eJztXd1S4zi3vZ48hSpVU9981QlYln_7QJ8Kf4FuoKEDTdM3lJIoicCxgy0D4WreYd5wnuSUbCdxElnYEBKa0zdUsGVr762lpbW3_zb-96HvgDviB9RzN8twTSkD4ra8NnW7m-Xzs72qVf7fT6WNE8x6XztbIXX4nk-ljegncMgdcTbLtlIGDPtdwr6PzoSulDJoOTgIjnGfbJa_YbdL_DLAQYu47e3Jjh2C22RIyqCPqdvwWjeE1X0vHGyWYRk0sdumbLN87LmkDAbYZT3iuUf42vPrXnuz3PSpS26o203tpG6ys-uHrHcTOmVwR8n9kdcmm-Xt2uF2o_yp9McfGycOHhK_wTADAcNss7zt9ZvUJe2dk0YZ3GEnJJtlS9N1Zc3SoAkV29LK6-JDzzyGnWccd0g7ZHyMripGVsNdl_jdYaNHidMeH6BIzdndPxm3VJEGzTUdqpapGGZmLye9YUBb2DnCD7Qf9vcpO8M3xB2fxtSQmXXsHvXJNxLQgE2a61mNtz2nnbvxIe32mEvdbv7T97AXzLTWM1sfYRdve6mmamZgedNz1ycB8e_IZCAQhFlHNAYk1VBb4yG01aj1xno0iT6VNs58QgBuMXpHGgPS2iwb5U-lDf4TMJ-Q1KRCo1l10N4sq1PTiW9RysD12iTYLGuaVkGWYagVZFsqrGi6gvSKrmi6XdFVW9EqumHpRkW3kalUDMXW1IoBkWJUDASRXTGQaetlwChzyGb58A7AKlSjifPHxvm3w-jHHz3GBsHH9fX7-_u1AWY9r0MeqEPWWl5_fYCDgN6RanBDHafK3Viv1Wq1re5Bbbtbt5x73LzGV_7j7bVrhNpXE_mqd3XzWKvVNqNO1pNeNtZ5HBYRDl1TrIqhI6sCoWabFQgNHVagbmlqBSmWrVWQCqFZQaauTAcP2ZYBKxq0DKOiqbahJeHUbNu0KrqCkDUdWg1qap4AVwxkaahiaKZiVwxdhQr_q2pTgUdV1VpQ5PdrdWuvUftJ6ePg8PLI1lwadn5cNLqfW_W-pjYZ_vplYDfuDOvIePhy-PX2-LiqV_1wJ7QN-_ZEP7pyrq-OflTDO_PgFUfKRkoFaYadGjLLRlbFVhWjYiNdF4wgtC3dqqi2YtnTo4lsvkXTLMTPaVrj8UWalW-Udc2Gyxlr1a6iRY31l1rdqhkHx9ffzrv1S48a9ET9fBAERkPdOSGfj2_ceo980e325dlez_-63x58qTmt4Y-tQXjcNy-u6W3n3K-GD8HqsKAiqzLCA1QVGINCUyCMkaFbKorhYeiWUjEVS58Fim2ZZgUqlmpPY0ZVDKsCVUuBFYgsSx-hyICGWYGGxduYvEtoaQpHl2LYFWibEI6QphkarKiapVkVVbcRqqiGYpgVfkq1olq2rY_RCHV9hEmoK1YFqYoNs_FpGJb5DJQiiEZY1XUbVTQDaVpFM3ikNNPUUEWzNB5Ry1LMMZ4VDYpQjSAcY1uL9hqKAqdwrtsWMiuGoihqxVBMpD-JfEW15PhHdtVYFP7PuzthrXm_43UbDzuXysntw3l3z7d-0l5fqRvKaD70ncbg-PDrDesOrZuj7q56coboybC9pShHD9-qn790zh-vzn5-7p5e7J7-PIeOosKgdX784P34cUi-6ObePmx2flzsPlzixx7CJ2e6eB7VmvXHoNeH24ffD0K3ah_7hnv_6O-QVoM-3l6fEHZchbuH-J50bo0mur0MlSuza96RO3xdPTvRL6-8VuZ8-2Mjls5BHLLkv2ge8SkVgawMKCN9_q9ux3JF0JDjcNLQSJQQn8-T8y9pcmsaEs5wE0K1YumGwee6svgJb1pQm5n2UNMkk1_hW3RNN1ZBBAoy1DEdmKpSiBSiYwtTg2IZI4JAKkSFaEJVtEWRhaUsiCkuawKmOD-6uHvof6k3T5v-t7uDgx-XVKOHtwdXlzd0iL9_uVGilfRweDqsnV3aJ-Tg6rOyf3b6uLfn3HRow4VfhrsT5rgkn69b9e_HP9vHrLm_t9PCe3CIaEgevtkXCMLe0UU90NrqtVJtdD__OIr08c8Quvj2mt42u5EqM3e3gubXYb15fsDOqV7zB1d3Z7g6sI6Me-TueoHhPULzhARXbQWZ56fM39Kr_uCODKgxfGQn1YnOrl6cGPsnj3tXvl8d1mq1F7DJKJ98kk1M892wCbR0e9GcAi2kV1QEVTUfv5imZY1ZBiHlKa6BBmeWacZR0Jh3FASn2UePji3KQZCfTVM5d0zxEYK8TR5WMnRzodykmotgKGgh7Xk8ZS-Kp5r3L-Ap5-ju887B1vG1YmvXlnvaPt45Or-4iBWOf3B2Yh_fON8PL5w5vgqu6zBo3g4eTlG9124xzXeDc2Idx7xVr-4-XJ7dRRmEd5_BX6d7g51-X_vSOb_9fDvLY9Dyb7ZFiuhHYBuPNjpr2rPKKAjMs6soE7EuF8BnfGZMaMpGmXw2TXy2lpP4bD2rYQTPVMNMKo0QmWpoZjbkQE01tJbIuRCp-jKJ1-R0mtCvyQn2mSSsK8YUFUPbRvaCCVm1ecvftJxJy7pm6a9KzhwPWRRtLIii2ymK3moox9enVX-vUft--oCv6pfeT7YVsrrV7bXpIT0IvWubNg4_D85vzxpRQS4850noT21YO7toZFL1zuejK0VtnJHj7w04aFzu7vV26_v0Em05Zxc_zpoHD6xZN27jJPWMrZCyL-_aQgn6QGeS2usrw7gKujyvLZbYTlM3hNmUPM3dEGZy8gx5Q5hJyjPsDWE2K0_TN4RWTv6G0JYS-Dq_dsCJnGMxGF1E4P80CBtdSEj-BbQdXVWbK-rHLQBxcdMh7c0y80NSBoHjsc3yltcegprf90I_vkZXm3TBzxbbVid90I0tPiIMtzHD6weM9IP1Ov8Tta6T_vhSTs33vfsyiGZQ0YNc3E8uk4z3gGRXcj0SlsFtiB3KhtFylfzm_eyQDg4dVp71VeDYeiHPGuFg4Pms1m6T9tisHdzHXfKUm_GRddIXHzxxN9oPJk6PWiReqyvzeg8HjPg1xnDrJsjtbvqotJvxdjA-3cLd24jtl-P-guCB5wL4ctA3XDogfnCE_ZuciD_xvWvSYtQhFwTfuCQI0vGJz_efAMRnTMKjLTc8-8TpE7aA4AwcyoqwQfqAVEz41hkW0Jc_H0580qJcR-ce6HH7iS-pjQvns1xju-V5LHj50G472KdsmDMU49aTQIw3vWIY1keL4-w6qYquwb63hXIFU-QNLJTG-14oV-fegdvyCQ5Ie9unjN9I1GA-vSH5Pc0-wcTrcRswagTGrRYegXcpFazlA2Sf-Nhpf-2c9UK3ze8DzOXc3FETz-JdwOuA8c5fWwi9eemQ25M9B_fJDg56OT1JtU9xG98I4q0LX6xyDWzd8e7IAmTQnk_cx7wqaNQ4FYhky2rQvSApWPdx68nlfbrtJALJhldMAzNFIBLdnPXeROAKloM3IALtlXm965A-cfkN45FFF5T1iirCWHHMnCjt_HhX4ja4p6w3pxRXJ__filJcHArepVKEyruWikvOExYlFRe4mv6uka1WGL2WVjaXqZKEt_C-N5UEVycYVimT4OqqSW9HJ8HFTadfVSitEAdLKZoucHq_TyW4AvpbohJcXA78qyrBVQzwbym4BCn4GsSWKQX1uQc03psOVFeQEv_WgW9DB65w7H_rwPkQFJwBmcdLAzA7D5Z8AeZX04mrmCK_deIyr7-tYIDfh05c1AXlhNG2ccAuesSNCSp5UU9OKuTHfp0-MnXbHQ4YuO8Rd7QWJi1WVzI-6Pc9n2FnGztOTghMH5Ji-GQ7iHes5t7i3xnDJGMw5h6VfNcZg_r_J2VYpd9vNGdYchTeStLwpmKwiqxhlQFYzsM5C3Tw_edFy0LAEhOjpQPgjd93u_R4vMPsYlnT5NXTCwiXDIY3nmDABY5yjhTDnHvU_92lGAsE2C-VYqzQ7zeUYqwwCm8mxXhLMVhJirHCACwnxVj2IvrLpRirQMAyU4xlA-CtpxjLjsfvFOMNpxjG7xRjKsV4lXikU4z4d5B8vuE7Jffg0fP6P6JrJvzX5fjXYWwTKkdffRg1_1TaiBxMXtrEf0_e2cT_S97X9Kn0LXoPxkdwVKsfbJcaQ_6lk4ByNXAfrVGlQ8_tgi3vvhQdFnX3EUC1dBo7_REopYP-wKEtygL-T63dDgACzAOaMqeuS_qfgI71RrwMg-g7FlEseBdpA1Wpgb2IQ0tnPm15vkvyGvhB1bl1_fhDJIB_J6X0weKbDlxGHId2idsiQnuQ1J6m1x6WGszHgwFPLAhmPeJLrEreufURbFW3qltPGymySJNa1I1YtXRG3Rvig5hjXxImkQX6EzHxWFCqe5j1aJuAaGa_xAI4BaAj7y5KYiQQMuTmEYeVkpECW_yfBUfHlHaP-6FDWGnb87EDavE_eQ2A6p_cgskMiz9Kg7Owa0kt8anbhaUD33PBN-p2Fx0G-8nO1Wd0noSAf_HnKe-hIrXA63R62G2XGj3s3zDP45kwr4KA05DeSSfxs8IB5czr0A4BHQcHN6Uj0qbJmcBetCWnKcJu5Xzaxy5Oum30seMA_kmiBfQqZ82QUX6qpOPTkLZuAurcEX8BPcvZMVng4oxnbonTdPkSF60YEArWOLvQGgflBJoscvuhyxPXfc9r57Xyg6HMr3NQz7XQwSdok690dcfzqRcGwpVu2q7plW5urRMYKjRKTqbJYhdN4eCGuqL17rXCJSfXeBGcGDa_Cha0S1UKroJQTsDyZfCVgqbKKTlZG7-6wwfR0ljQKKEBchaOl8Sze6_aYJ5L5pemonFBSrEVW5XTdbxqPtO-xJY8S6cq5-_R0rnl4Mfx1QPRurmIEZMTemrdrFPssqxlU2KJsFc5Q6eWzbpPMKfpjIWzaL9yEp5eOHco7ntuewG9ylm2yHJdtGc5i073XOsT1hsGbAHdyrnxbagEJCfL1agEJCfQ1agEJGfNFaoE9FT5YNUqAcnpdSUqAcnJ9_VVApKz8MpVApLz9bJUApKT9zJVApIT-iupBE3O0K-mEjQ5Cb-SStDkLPuKKkErUk5YnErQ06D6Vvu2O9XrNbknDoCl79SnbYpd8JlvmOrPVKc7MdLkPIVpLVMZQJjeNbmQO9IUwgKo8rTh6ls0XNNkho9k2YC6ZE6Vmak6EZwZXKhNLYuj75KPLIkvX0REYyjivVCNRJ0lEHUQFVJ1mi5zccSZJz7t8_pwFmXKvP1gzXPmRJia-pwLfHNye0Tpg1ZwLdIMmT-JSD2kngtOZuVDUSdGtvFvw6fNGm2fXbOS0uyTekMzZS5EkrYWBPwrPe5_AlDHflPmxqyknRO1Es-EUX-xe5bMvUQc130aXcISSOOiwySZEJmuZIys0B0pKyeK2qHujUBNy1xRZZeZZIOW5UzuKaRL6VouwRc2h9TEmR72gicNhjKDn9Dnq6GuYv6pMv-elP-v7uHLBg895Zw0d3gu4PJO-WK-5C4O7tA7rhoydL_MKWG_ucuD-9hxvHtOKGLlX7jnxRQIC3dbpELYyJL9hXstUh08DbHPHhfQqylVNG9Y9ptSHfOGZb8hXU_ehew3pEvKryf7Dekq8kvIfkOabP7yst-QJpq_nOw3pKz8K8p-Q552vj3Zb0gTyV9f9hvSzPIXl_2mNMn8tWS_mfteusXKfjP3zXS7jPguzrydrnDHRQrgi1P9pjy9eiXVb8qTq9zV_qL92lJJk0P3WyuSz7ZUyOTQ_SszXCpRYsPRmzQ8R4qovUnDc6SI-ps0XKo9YsONt2i4KTVcmttaKQJT33Bua0p10yi3rfmMOg7xh6LEVubqchNbS6qTksS27tPHR2c4n9tm-6GW_kKwitT_TqUbXB5sewEDu50ObVHitoalxIkT4hLmY0YCoP-ZoW6XmC1b0hpNki0z_lCL6K6vmbjMJ8vT6bJa-vCXalRV87-xzdOP6YOj0GF04FDig443erR7BN7o_aKghwPwl2pVkTIV8FroYx5r0mLLz8gtaQ0oycj3sT8YZt2lJoPXNDlN59_Wn6DV47ZyO_ljrz4JAr7TGXPCClJ6Syq4kpSeeX7fp-3oPszZvF4WDkuS1v-lalXV-G86KLU7j7bB5AUZNerwX8EK6wOWvD4lrQ8U5dPCaVluzEsl3hM1g9WsCi_3WaoO4zrC1wF25rPsV3d48eMrFZRxWWExvr5qRcGSX2nKXVGQOSXsV37fYv6KQtGObfmti3krCoW7LXLnYmZFoXCvRe5clFQUivYLYY7MXF5SMKZ7MTOzluyn7Pkjs0WzFghzpObymsLKLM-Rm8uLCiuzPEdyLq8qrMzyHNm5vKywMstz3OMrryusyHJbari8rmBI6grm03UFLVqcray6QiQcVF1UVzAL1RWgIs3F8xUWJL5-gEqGpILRdr5bLqr0YooeKtIkOikuHOFrEjDaElQXMp3h1QW9ioznVBeMrOqCKDwjn-fLC3qWOsulI6EiTY7j96wM3TZtYUZEl-NnYpOnwoCUKoIvqzAgbTboUxUGWQQzSgziMIpDJs2fk3rCd-J4ofBFMDI0yTJ_qOSoJog8l0z_bPiI4SaOxxM3dPDyQRIOQS1BFg3ZU3URjNR8xQQkO5EULVmBKcA9UkX3RDmhKItm0gQqkJRBRSrlnioerIr5M33Mz4VPJtWZBYQlOJ17TPP7K5WP0iLCc4GZl2gKAjb3Y4hPlBEkbollbO4nEZ-qIxTueTHPIhbvt0hOn11JKNztgh5FLNDx6L3jMP3ecViFahmEAWmQlue245fLRu_762AnIMlbExuOx6IXG6ZfP0tZ_B7F8UsnU61G7ygdtVEFbabeaD5qiAQNRy_4HLXRhCeL3vs4aqKLmhAnZZEhaBGz_6SNKWjDqSPtvZXVRp20sQVtkjimWkFF0Cwa8alow3LyZsbk_ZBZx6TPrOY8BqWOQaJjYkDFb5pMY0qdwhSqqtZLQSUa5FlUQeEwi2AFRcM9iysoGu8ZYEHReE8jC4qGexZaqmiwZ7GliqbWLLhU0dyaR5cqmllz6FK14uhS9eLoUo2cx2ipY8ycx-ipY6wiKEZpFKt2Fb0UxaoICrMoRiIoiMlRhIdZFCMx106hGInAMI1iJJqAsyhGogk4i2IkmnuzKEaiuTePYiSafnMoRnZxFGtKcRRrebk4hWItLxenUKwV4mItjWJkV42XolgTQWF-bDQRGGbBronAIAS7JkLEnBQQ0vE02DXRJJwGuy6agrNg1zPZOBUrXTT7ZsGu5-Ji_RlcrD-Di_VncLH-DC7WC3GxnkaxpbwQwoZo7OYhbIhGbxbChpA8RRA2RBNnFsKGWMRMQdgQzpppPSuaLrMQNjLVajpWovkyC2Ezl1g1nyFWzWeIVVNIkHIIm3mnVwrCpnB6ZUF49huyL4OwKRq7eQibeSSHlVtyWHkkh5VDclhPSw4rj-Sw8kgOK4_ksEQzZg7ClpC15BC28uqPFITtvPojBWE77_RKQdgWTq8sCM9-o-xlELbzJsIieM4lf4oImuLsTxEBdC79U8TEPp3_KcLqw3QCqIgwOgtkXpV-Gsm8hvs0lHnlM0_tQHmGMOY1weLVg9xlCi190DO0MXy6UBF_sONTaWPbczu0G-0-cAfh6JzEJf1hVE8rAzfsN4k_oav5hrt3OPkITtLUtIwYrxvrow42jj1Ggk8z38UDOwS3yZCAKtj27ogbALSGlDWlVMpqSAOAQYd_N6bp3YNmSJ02YD3MQJ_gIPRJACxtzbgBmAE_Ks8OAoDdNoBIXVOizQPqurjlkDVQAz72CT9RBeDo-3XOuFd-TGt06TKIv2EGWtj3h4D1CGhHNfz_Aa4HQpfehpFhPrkNqU_aa6VSFDteUo9-xF-DawwcyhJ3QpdRB8w6GbqO17oJKrwLl5skNIv3PzEt_tJOAHDAdwyTc6yBsx4BHeoHDLR6pHUz8KibChKyUFwz5yc09bE__NxBxGaTtrqmrIEvhAyivZOCd3Rsx-Nv4Yj2ODRg0U0WyfePQAvzQ3wv7PbAfY8yEg3HWql0hAdBqZYaIX54PJYzwxjbVQEq0qAFSHTxl96RlO0aMsFgdLdEHz-AHmUpczlKWqHvE5dVEoMIIOPrh_74skNQic7nEBY16VCHv1Uw-s4G_98nAVsrlbY8_tB6t3SSgGhibwKwdurzf0jXNVtkNFQ0U5FZ3cf-DQgHFT6CBHR8rw-8kAXcmMDBfeBjl0eFn6vtAddjgPHXIAISz0QOBgy6IfaxywhH-iTWFdD2vQGIr7RH13BuCPA9rx9dju_Rbo_41ejbPJORFA8_R3v0iDs3Y4DDgIAmYfeEuKAZ-gEL4k87tXrY75IA-KHLnVgrlU58Lyh9APzzcbEnbdByCPZLH_hNAvwLOQ7B3ZCAgGGfkWh7CzskAD3stwF1I7MH_BwN3CGjcwwcPCx9ALs4GEbDHg66Pm6ToFTa9tygVAUJT4EWdkEHU6dUBceEtAPAh9QhVcYNZYC6dyRgHCD8mIcBcQM-enzKgS43szq5PSdyFETfFypV4ys_NAhCwn3ntxk5Ix4oNRgZgOYQBIwMSrwk_O_f_0D14ywHRLvQv3__o1rCfar979__IOsjkH5xEvhk4OAWCcD0N_oAdWN0e6Ff5Y_0ryVAwPGlo-TjTKDl9QnwXIe6CSe0cH-AaTea0wHo8Ut8cgNmTkjdYDSTCPadYbUZtnmsMWM-bYaMBCPG6rAeiF42cI8pCyJQGtaY9wL6wHrRxhGe10pRTeffv_8xxBGzFOFmO2OzMbd5Yz1eu0ob6yeY9b52tjhTUbf7qfR_esXerA==",
     "steps": [
       "leveling-1-12",
       "leveling-12-28",
@@ -9700,7 +9488,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-30T16:49:09.047Z"
+    "checkedAt": "2026-11-30T21:05:43.187Z"
   },
   "ratings": {
     "tankiness": 4,
@@ -10550,9 +10338,30 @@
       ],
       "qualityEffect": "Cursed enemies take % increased Damage from Projectile Hits",
       "qualityWorth": "recommended"
+    },
+    "Split Arrow": {
+      "requiredLevel": 1,
+      "source": {
+        "kind": "reward",
+        "act": 1,
+        "quest": "Enemy at the Gate"
+      },
+      "color": "g",
+      "support": false,
+      "description": "Fires multiple arrows at different targets.",
+      "effect": [
+        "Fires 9 Arrows"
+      ],
+      "tags": [
+        "attack",
+        "bow",
+        "projectile"
+      ],
+      "qualityEffect": "Fires Arrows",
+      "qualityWorth": "optional"
     }
   },
-  "seedHash": "0ccb80db474d",
+  "seedHash": "bd6c83cb81b2",
   "guide": {
     "summary": {
       "text": "Lightning Arrow Deadeye is a fast bow build that measures 84.6k at red maps and 132.0k at pinnacle. A rare bow, added lightning and critical strikes carry the damage; no unique is required.",
@@ -10570,7 +10379,7 @@
       "factsHash": "482e826807b5d94a"
     },
     "leveling": {
-      "text": "Level with Lightning Arrow and added lightning, then add the critical supports as they unlock. The first checkpoint measures 383 life and 75 damage; the second measures 540. Keep the mana flask and follow the listed Precision cap through white maps.",
+      "text": "Level with Split Arrow until Lightning Arrow unlocks, then add added lightning and the critical supports as they unlock. The first checkpoint measures 383 life and 75 damage; the second measures 540. Keep the mana flask and follow the listed Precision cap through white maps.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -10581,7 +10390,7 @@
       "factsHash": "00063bb02b331b09"
     },
     "maps": {
-      "text": "At red maps the build measures 84.6k damage, 24815 effective life and 8009 physical max hit. Keep the bow current, cap the elemental resistances, and let the filter hide the rest.",
+      "text": "At red maps the build measures 84.6k damage, 23418 effective life and 7437 physical max hit. Keep the bow current, cap the elemental resistances, and let the filter hide the rest.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -10589,10 +10398,10 @@
         "gates.maps-red.metrics.ehp",
         "gates.maps-red.metrics.maxHit"
       ],
-      "factsHash": "44cd6c3b2846514d"
+      "factsHash": "36f8bbad54df09c5"
     },
     "bossing": {
-      "text": "Pinnacle measures 132.0k damage with 36803 effective life and 10791 physical max hit. Keep the mark up, fire from outside slam range, and do not treat evasion as a guarantee. At red maps, drop Grace to make room for higher-level Precision. Keep the mana flask equipped and pause between bursts when charges run out.",
+      "text": "Pinnacle measures 132.0k damage with 35549 effective life and 10470 physical max hit. Keep the mark up, fire from outside slam range, and do not treat evasion as a guarantee. At red maps, drop Grace to make room for higher-level Precision. Keep the mana flask equipped and pause between bursts when charges run out.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -10600,7 +10409,7 @@
         "gates.endgame-pinnacle.metrics.ehp",
         "gates.endgame-pinnacle.metrics.maxHit"
       ],
-      "factsHash": "c3b41d1e869a4cb9"
+      "factsHash": "c2aeb554c7f2498c"
     }
   },
   "ratingEvidence": {
@@ -10616,18 +10425,22 @@
       ],
       "limitations": [
         "Evasion entropy means a single unlucky sequence can bypass the layer.",
-        "Grace is dropped at red maps and pinnacle; EHP falls to 24,815 at red and 36,803 at pinnacle, down from 28,251 and 41,636.",
+        "Grace is dropped at red maps and pinnacle; current EHP is 23,418 at red maps and 35,549 at pinnacle. The pre-correction baselines were 28,251 and 41,636.",
         "Chaos resistance is 60% at pinnacle with flasks off."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.ehp",
+        "gates.endgame-pinnacle.metrics.maxHit",
+        "gates.endgame-pinnacle.metrics.chaosResist"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "04bee5840ae7cd67",
-      "factsHash": null
+      "claimHash": "b0ed1fd02102c654",
+      "factsHash": "7c4c5de82e63ccd5"
     },
     "singleTarget": {
       "axis": "singleTarget",
@@ -10643,15 +10456,17 @@
         "With flasks off the red-map floor fails at 70,685 against 80,000 and the pinnacle floor fails at 110,290 against 125,000; the floor is flask-dependent, not the basis of this score.",
         "The advertised link is a clear link; a dedicated boss setup is not measured."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "88994b2fc0e0d219",
-      "factsHash": null
+      "claimHash": "2ced71b9773708a2",
+      "factsHash": "0152071265f3e839"
     },
     "clear": {
       "axis": "clear",
@@ -10666,15 +10481,17 @@
       "limitations": [
         "Chain falloff against spread packs is not observed."
       ],
-      "facts": [],
+      "facts": [
+        "gates.maps-red.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "3d9e5e13cc75aa60",
-      "factsHash": null
+      "claimHash": "fb114b6c9ace7fb4",
+      "factsHash": "46d2b2391b37f5fe"
     },
     "cost": {
       "axis": "cost",
@@ -10704,26 +10521,29 @@
       "value": 5,
       "status": "ESTIMATED",
       "confidence": "medium",
-      "rationale": "Lightning Arrow requires level 12, so levels 1-11 have no named attack skill; from 12, mana is positive at every checkpoint. The route is still attribute-limited: 40 tolerated entries include Added Lightning Damage at 21 intelligence against 14 at level 12. Five reflects the late start and the long attribute debt.",
+      "rationale": "Split Arrow covers levels 1-11 and Lightning Arrow takes over at 12. The early and ssf-start gear now carry Intelligence suffixes, so the main-link supports are legal at every checkpoint; the remaining campaign gems are explicitly level-capped (Herald of Thunder, Flame Dash, Added Lightning Damage and the critical supports) rather than tolerated. Five reflects the late real attack skill and the capped campaign links.",
       "evidence": [
-        "src/generated/gem-levels.json: Lightning Arrow requires level 12, so the first checkpoint's skill is unavailable for levels 1-11.",
-        "src/generated/builds/lightning-arrow-deadeye.json gates.leveling-*: mana is positive at every checkpoint once the skill is available.",
-        "src/generated/builds/lightning-arrow-deadeye.json gates.leveling-1-12.metrics: Added Lightning Damage needs 21 intelligence against 14; 40 tolerated entries across the seven checkpoints."
+        "src/generated/gem-levels.json: Lightning Arrow requires level 12; Split Arrow requires level 1 and is listed in the leveling-1-12 block.",
+        "src/generated/builds/lightning-arrow-deadeye.json gates.leveling-*: mana is positive at every checkpoint once the bow has leech.",
+        "src/builds/gear/profiles.yaml: the starting, early, ssf-start and ssf-week1 budgets add Intelligence suffixes; every remaining shortfall is capped in the step gem lists."
       ],
       "limitations": [
-        "Levels 1-11 have no named attack skill in the route.",
-        "Forty attribute entries remain tolerated, including the level-12 Added Lightning Damage shortfall.",
+        "The campaign links are capped rather than levelled to 20, so the white-map damage is lower than the red-map link.",
         "No campaign playtest exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.leveling-28-38.metrics.manaUnreserved",
+        "gates.leveling-38-68.metrics.manaUnreserved",
+        "gates.leveling-28-38.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "315c8abccfa8d2d4",
-      "factsHash": null
+      "claimHash": "3e2a5b9aa538a9dc",
+      "factsHash": "fda94a2b93641634"
     }
   },
   "medal": "B"

@@ -9844,15 +9844,19 @@
         "Chaos resistance is flask-supplied at pinnacle.",
         "The main skill is tolerated rather than legal at level 90 per gem-attribute-exceptions.yaml."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.ehp",
+        "gates.endgame-pinnacle.metrics.maxHit",
+        "gates.endgame-pinnacle.metrics.chaosResist"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "793801255544f132",
-      "factsHash": null
+      "claimHash": "9b135b2073637db7",
+      "factsHash": "9f262ac47d9df0c5"
     },
     "singleTarget": {
       "axis": "singleTarget",
@@ -9868,15 +9872,17 @@
         "Charge generation against a boss with no adds is the real test and is not measured.",
         "The skill is tolerated rather than legal at level 90 per gem-attribute-exceptions.yaml."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "5794421dac889063",
-      "factsHash": null
+      "claimHash": "4189e1eb2a5b6cb8",
+      "factsHash": "2027cf70734a79a7"
     },
     "clear": {
       "axis": "clear",
@@ -9892,15 +9898,17 @@
         "Loss of control means the player cannot choose which pack to engage.",
         "Frenzy downtime ends the clear loop until charges return."
       ],
-      "facts": [],
+      "facts": [
+        "gates.maps-red.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "a8851f93c8b47f30",
-      "factsHash": null
+      "claimHash": "8a43ff6195a267c7",
+      "factsHash": "5d7f9b70a69ed79f"
     },
     "cost": {
       "axis": "cost",
@@ -9939,15 +9947,19 @@
         "The early charge economy depends on kills, which single-target campaign bosses withhold.",
         "No campaign playtest exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.leveling-28-38.metrics.manaUnreserved",
+        "gates.leveling-38-68.metrics.manaUnreserved",
+        "gates.leveling-28-38.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "6f4e09c1106fd459",
-      "factsHash": null
+      "claimHash": "c9a4dfaafb00a07c",
+      "factsHash": "ed282e1cfcbbef3a"
     }
   },
   "medal": "A"

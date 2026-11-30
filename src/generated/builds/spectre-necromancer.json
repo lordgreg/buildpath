@@ -10244,15 +10244,19 @@
         "The shell assumes the minions are alive; losing them exposes the player.",
         "The minion screen is not modelled as damage avoidance."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.ehp",
+        "gates.endgame-pinnacle.metrics.maxHit",
+        "gates.endgame-pinnacle.metrics.chaosResist"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "9c31d666d1d6b909",
-      "factsHash": null
+      "claimHash": "77efd78639e741ce",
+      "factsHash": "eae9f99d877461af"
     },
     "singleTarget": {
       "axis": "singleTarget",
@@ -10268,15 +10272,17 @@
         "The spectre package is acquisition-dependent; a better or worse package moves the number.",
         "No sustained boss observation exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "726d5d4bfb7fa101",
-      "factsHash": null
+      "claimHash": "67970aae1ca6fb91",
+      "factsHash": "61c448e250476377"
     },
     "clear": {
       "axis": "clear",
@@ -10292,15 +10298,17 @@
         "Minion acquisition and travel are not measured at pack density.",
         "No gameplay observation exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.maps-red.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "9a4ada434781856f",
-      "factsHash": null
+      "claimHash": "d237e44208a5116d",
+      "factsHash": "6118ac48eb2f4597"
     },
     "cost": {
       "axis": "cost",
@@ -10339,15 +10347,19 @@
         "Spectre acquisition depends on the campaign zones the player visits.",
         "No campaign playtest exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.leveling-28-38.metrics.manaUnreserved",
+        "gates.leveling-38-68.metrics.manaUnreserved",
+        "gates.leveling-28-38.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "3569e9c05be8ef43",
-      "factsHash": null
+      "claimHash": "02f285b9c4c31e18",
+      "factsHash": "04e839914e51f557"
     }
   },
   "medal": "B"

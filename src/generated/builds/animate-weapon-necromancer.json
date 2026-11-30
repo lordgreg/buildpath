@@ -10476,15 +10476,19 @@
         "The chaos hole at red maps is a known weakness the rating names; it is not offset by the pinnacle gear.",
         "The main skill is tolerated rather than legal at level 90 per gem-attribute-exceptions.yaml, which limits the advertised shell."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.ehp",
+        "gates.endgame-pinnacle.metrics.maxHit",
+        "gates.endgame-pinnacle.metrics.chaosResist"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "81c29917d6f4d004",
-      "factsHash": null
+      "claimHash": "95e3a9d2b0481582",
+      "factsHash": "e451f9cf0af2ae09"
     },
     "singleTarget": {
       "axis": "singleTarget",
@@ -10500,15 +10504,17 @@
         "The legacy 9 had no comparator or gameplay evidence and is replaced by this estimate.",
         "Blade travel and re-summon time between boss phases are unmeasured."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "7ea1f4033243ef1c",
-      "factsHash": null
+      "claimHash": "f5f462d3157128cb",
+      "factsHash": "cfbf6e53e278443f"
     },
     "clear": {
       "axis": "clear",
@@ -10523,15 +10529,17 @@
       "limitations": [
         "No pack-density or clear-speed observation exists; the estimate rests on the skill's acquisition model."
       ],
-      "facts": [],
+      "facts": [
+        "gates.maps-red.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "b63e0d925407c65d",
-      "factsHash": null
+      "claimHash": "d20a314cc5061344",
+      "factsHash": "5158622de4f6cfc7"
     },
     "cost": {
       "axis": "cost",
@@ -10570,15 +10578,19 @@
         "Weapon availability during the campaign is not measured and depends on drops.",
         "No campaign playtest exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.leveling-28-38.metrics.manaUnreserved",
+        "gates.leveling-38-68.metrics.manaUnreserved",
+        "gates.leveling-28-38.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "726547bd41a7bfa2",
-      "factsHash": null
+      "claimHash": "3b017c24d1c5a5d4",
+      "factsHash": "c7a12fd0bc469383"
     }
   },
   "medal": "A"

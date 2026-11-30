@@ -12334,7 +12334,7 @@
   },
   "ratings": {
     "tankiness": 8,
-    "singleTarget": 9,
+    "singleTarget": 8,
     "clear": 7,
     "cost": 4,
     "leveling": 6
@@ -13836,33 +13836,49 @@
         "Chaos resistance is flask-supplied at pinnacle.",
         "Mind over Matter splits damage into a mana pool the totem setup also needs."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.ehp",
+        "gates.endgame-pinnacle.metrics.maxHit",
+        "gates.endgame-pinnacle.metrics.chaosResist"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "7a41f1938646b2ef",
-      "factsHash": null
+      "claimHash": "26a3ea2ea0910354",
+      "factsHash": "001a45b85637d64f"
     },
     "singleTarget": {
       "axis": "singleTarget",
-      "value": 9,
-      "status": "UNMEASURED",
-      "confidence": null,
-      "rationale": null,
-      "evidence": [],
-      "limitations": [],
-      "facts": [],
-      "comparator": null,
-      "gap": "Carried from the immutable pre-migration baseline; no structured evidence record supports it.",
-      "legacy": true,
+      "value": 8,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "The gate measures 324,651 for one totem (dpsSource player, one minion modelled); the build runs four, so the four-totem model is 1,298,604 before uptime. Eight prices that model against the 294,645 per-totem Arc Totem comparator, with resummoning and mobile bosses left unmeasured. It is an authored estimate, not the old legacy 9.",
+      "evidence": [
+        "src/generated/builds/meta-storm-burst-repulsion-hierophant.json gates.endgame-pinnacle.metrics: 324,651 per-totem damage and the seed's four-totem setup in the step gems.",
+        "Four-totem model: 324,651 x 4 = 1,298,604 raw totem damage before uptime; src/generated/builds/arc-totem-hierophant.json measures 294,645 per totem."
+      ],
+      "limitations": [
+        "Totem uptime and resummoning are unmeasured, so the four-totem total is a ceiling, not sustained boss damage.",
+        "Mobile bosses dodge the orbs; no gameplay observation or sign-off exists."
+      ],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.dps"
+      ],
+      "comparator": {
+        "stage": "Trade-budget pinnacle, four totems against Arc Totem's two",
+        "comparison": "Per-totem damage is 324,651 against Arc Totem's 294,645; the four-totem model is 1,298,604 against 589,290 on two, with this build's uptime left unmeasured.",
+        "build": "arc-totem-hierophant"
+      },
+      "gap": null,
+      "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "c67ffe405aa7d0f7",
-      "factsHash": null
+      "claimHash": "8658f11cef22587c",
+      "factsHash": "25f5c7cb89a22174"
     },
     "clear": {
       "axis": "clear",
@@ -13878,15 +13894,17 @@
         "Orb coverage and totem placement are not observed at pack density.",
         "The single-target modelling gap also weakens the clear estimate."
       ],
-      "facts": [],
+      "facts": [
+        "gates.maps-red.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "cca42710275ad050",
-      "factsHash": null
+      "claimHash": "6ba3763e954696dd",
+      "factsHash": "8085cbd3daf8c045"
     },
     "cost": {
       "axis": "cost",
@@ -13926,15 +13944,19 @@
         "No campaign playtest exists.",
         "Low-APM totem leveling is slower than a self-cast starter by the seed's own note."
       ],
-      "facts": [],
+      "facts": [
+        "gates.leveling-28-38.metrics.manaUnreserved",
+        "gates.leveling-38-68.metrics.manaUnreserved",
+        "gates.leveling-28-38.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "425683f282193770",
-      "factsHash": null
+      "claimHash": "c1a0697696b68e9a",
+      "factsHash": "3fc74ef446e744cb"
     }
   },
   "medal": "B"

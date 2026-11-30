@@ -10264,15 +10264,19 @@
         "The chaos cap depends on the flask set.",
         "The main skill is tolerated rather than legal at level 90 per gem-attribute-exceptions.yaml."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.ehp",
+        "gates.endgame-pinnacle.metrics.maxHit",
+        "gates.endgame-pinnacle.metrics.chaosResist"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "0c43a3c542c4a8d1",
-      "factsHash": null
+      "claimHash": "81680f97dc08794f",
+      "factsHash": "ec1e7ba30bc5acee"
     },
     "singleTarget": {
       "axis": "singleTarget",
@@ -10288,15 +10292,17 @@
         "No sustained-uptime measurement exists; the figure is a snapshot.",
         "The skill is tolerated rather than legal at level 90 per gem-attribute-exceptions.yaml, so the advertised endgame shell has a legality gap."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "aa6001e45e25ef68",
-      "factsHash": null
+      "claimHash": "9097840002522ed8",
+      "factsHash": "244ff27b5791b61e"
     },
     "clear": {
       "axis": "clear",
@@ -10312,15 +10318,17 @@
         "Pack coverage at density and actions per pack are not observed.",
         "The seed's own con list includes a weight-2 \"Slow clear\", which is the main risk to this estimate; the continuous-movement argument assumes a pack that stays in the spin."
       ],
-      "facts": [],
+      "facts": [
+        "gates.maps-red.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "8bb91b97e9b1f5a1",
-      "factsHash": null
+      "claimHash": "77df038435519c9a",
+      "factsHash": "37496e2930ef446f"
     },
     "cost": {
       "axis": "cost",
@@ -10358,15 +10366,19 @@
       "limitations": [
         "No campaign playtest exists; the estimate is static route evidence."
       ],
-      "facts": [],
+      "facts": [
+        "gates.leveling-28-38.metrics.manaUnreserved",
+        "gates.leveling-38-68.metrics.manaUnreserved",
+        "gates.leveling-28-38.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "4ec82dfba9f4c1d8",
-      "factsHash": null
+      "claimHash": "e12c86811b1570a0",
+      "factsHash": "d130bc9d6faaf7c4"
     }
   },
   "medal": "A"

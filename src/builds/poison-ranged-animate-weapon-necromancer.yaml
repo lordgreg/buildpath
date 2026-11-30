@@ -61,6 +61,7 @@ ratingEvidence:
         the flask set at pinnacle.
       - >-
         The ES pool adds no meaningful buffer against a physical hit.
+    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
   singleTarget:
     status: ESTIMATED
     confidence: low
@@ -85,6 +86,7 @@ ratingEvidence:
         Poison ramp time and blade uptime against a boss are not measured.
       - >-
         The damage figure assumes the eight blades are already attacking.
+    facts: [gates.endgame-pinnacle.metrics.dps]
   clear:
     status: ESTIMATED
     confidence: low
@@ -104,6 +106,7 @@ ratingEvidence:
         Weapon supply and expiry are not measured at pack pace.
       - >-
         No gameplay observation of coverage exists.
+    facts: [gates.maps-red.metrics.dps]
   cost:
     status: ESTIMATED
     confidence: low
@@ -121,6 +124,9 @@ ratingEvidence:
     limitations:
       - >-
         No dated gear prices exist in the repository.
+    # No scalar game fact is bindable for cost: the measured reference is
+    # uniques.core, which the compiler rejects because a rating fact must be a
+    # scalar.
   leveling:
     status: ESTIMATED
     confidence: low
@@ -141,6 +147,7 @@ ratingEvidence:
         measured.
       - >-
         No campaign playtest exists.
+    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 gearProfile: bow
 minionCount: 8

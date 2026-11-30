@@ -38,7 +38,9 @@ if (!sections.has(section)) {
 }
 
 const path = resolve(seedsDir, `${build}.yaml`);
-const lines = readFileSync(path, 'utf8').split('\n');
+// Drop the existing trailing newline(s) before splitting: the single newline
+// added on write must not accumulate into a blank line on every sign.
+const lines = readFileSync(path, 'utf8').replace(/\n+$/, '').split('\n');
 const guideIndex = lines.findIndex((line) => line === 'guide:');
 if (guideIndex < 0) {
   console.error(`${build}: no guide block`);

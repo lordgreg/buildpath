@@ -171,7 +171,9 @@ if (claimErrors.length > 0) {
 }
 const stamp = `    signed: { by: ${JSON.stringify(by)}, at: ${JSON.stringify(at)}, claimHash: ${JSON.stringify(claimHash)}, factsHash: ${JSON.stringify(factsHash)} }`;
 
-const lines = source.split('\n');
+// Drop the existing trailing newline(s) before splitting: the single newline
+// added on write must not accumulate into a blank line on every sign.
+const lines = source.replace(/\n+$/, '').split('\n');
 const evidenceIndex = lines.findIndex((line) => line === 'ratingEvidence:');
 if (evidenceIndex < 0) {
   console.error(`${build}: no top-level ratingEvidence block`);

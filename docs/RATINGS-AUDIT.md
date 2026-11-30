@@ -9,6 +9,13 @@
 tree `3_30` · **Policy:** [RATINGS.md](./RATINGS.md) · **Method:** no in-game
 playtests, no dated item or gear prices, no human sign-off were available.
 
+> **Later state (v0.93.0):** the baseline observations below describe `v0.92.0`.
+> `v0.93.0` cleared seven builds to zero unmet gem attributes and replaced
+> Repulsion's legacy single-target 9 with an authored `ESTIMATED` 8. The counts
+> in this audit are left as recorded; §7 carries the release addendum and
+> [RATINGS-IMPLEMENTATION.md](./RATINGS-IMPLEMENTATION.md) §9 the current
+> validation record.
+
 No seed, compiled build, rating, medal or site file was changed for this audit.
 Every number below is read from the committed HEAD data (`git show
 HEAD:src/generated/...`), not from the worktree's current regenerated files and
@@ -90,7 +97,7 @@ legacy number is the only value, the medal keeps computing from it.
 | lightning-arrow-deadeye | 4/7/10/8 | 4/6/8/8/5 | B → B | EST-m | G, M, L |
 | meta-animate-weapon-ranged-arms-necromancer | 9/9/7/4 | 7/7/7/4/5 | B → B | EST-l | G, C, P, L |
 | meta-cyclone-of-tumult-slayer | 8/9/8/4 | 7/8/8/4/6 | B → B | EST-l | G, C, P, L |
-| meta-storm-burst-repulsion-hierophant | 8/9/7/4 | 8/null/7/4/6 | B → B (legacy 9 kept) | EST-l / UNM | G, C, L |
+| meta-storm-burst-repulsion-hierophant | 8/9/7/4 | 8/8/7/4/6 | B → B | EST-l | G, C, L |
 | penance-brand-elementalist | 5/8/7/7 | 5/6/7/7/7 | A → B | EST-l | G, L |
 | poison-ranged-animate-weapon-necromancer | 6/8/7/8 | 6/8/6/8/5 | A → A | EST-l | G, L |
 | righteous-fire-chieftain | 9/7/7/9 | 8/7/7/8/6 | S → A | EST-m | G, C, P |
@@ -266,10 +273,12 @@ this baseline unless another file is named.
 - **C 8 (EST-m):** an area nova with freeze is real coverage; the authored con is
   that it clears by standing in danger.
 - **$ 6 (EST-l):** crit gear and the six-link are the cost; no dated prices.
-- **Camp 4 (EST-m):** Freezing Pulse → Ice Nova at 28; the pool cannot pay one
-  cast from 12–28 (7 against 22), `manaUnreserved` is negative from 28–38, and six
-  attribute shortfalls appear at 38–68. *Re-review on integration* — the parent
-  reports the mana defect already absent in the in-progress generated revision.
+- **Camp 4 (EST-m):** Freezing Pulse → Ice Nova at 12; the pool cannot pay one
+  cast from 12–28 (7 against 22), `manaUnreserved` is negative from 28–38, and
+  the campaign caps hold Added Cold Damage and Cold Penetration inside the
+  budget until the red-map Dexterity suffixes arrive. *Re-review on integration*
+  — the parent reports the mana defect already absent in the in-progress
+  generated revision.
 
 ### ice-shot-deadeye — published 4/7/10/7, B
 
@@ -281,9 +290,9 @@ this baseline unless another file is named.
   10 is a claim about the whole catalogue's best mapper, which no gameplay
   evidence supports.
 - **$ 7 (EST-l):** no required unique; crit and bow gear, with no prices.
-- **Camp 4 (EST-m):** Ice Shot from 12; `manaUnreserved` is negative from 12–28
-  onward, with six attribute shortfalls by 38–68. *Re-review on integration*
-  (mana defect).
+- **Camp 4 (EST-m):** Ice Shot from level 1; `manaUnreserved` is negative from
+  12–28 onward, and the campaign caps hold Flame Dash and the critical supports
+  inside the tight early budgets. *Re-review on integration* (mana defect).
 
 ### lightning-arrow-deadeye — published 4/7/10/8, B
 
@@ -295,9 +304,10 @@ this baseline unless another file is named.
 - **C 8 (EST-m):** pierce and chain give strong pack coverage and range; 10 is not
   evidenced.
 - **$ 8 (EST-l):** no required unique and a cheap league starter per the seed.
-- **Camp 5 (EST-m):** Lightning Arrow from 12; `manaUnreserved` is negative from
-  12–28 onward; seven early attribute shortfalls. *Re-review on integration* (mana
-  defect).
+- **Camp 5 (EST-m):** Split Arrow carries 1–11 and Lightning Arrow takes over at
+  12; `manaUnreserved` is negative from 12–28 onward, and the campaign caps hold
+  Herald of Thunder, Flame Dash and the critical supports inside the early
+  budgets. *Re-review on integration* (mana defect).
 
 ### meta-animate-weapon-ranged-arms-necromancer — published 9/9/7/4, B
 
@@ -333,12 +343,11 @@ this baseline unless another file is named.
 
 - **T 8 (EST-l):** block, Mind over Matter and Arcane Cloak on 5.5k life; chaos
   needs the flask (68% without it).
-- **ST null (UNM), no defensible estimate:** the gate reports `dpsSource: player`
-  with one minion while the build runs four totems, and mobile bosses dodge the
-  orbs. The published 9 stays in the numeric field **only as a legacy/unmeasured
-  value**: label it as such, never present it as a proven boss-killer claim, and
-  the medal keeps computing from it. Confirm the per-totem model before proposing
-  any replacement.
+- **ST 8 (EST-l):** the gate reports `dpsSource: player` with one minion
+  measuring 324,651 per totem; the four-totem model is 1,298,604 before uptime,
+  against the 294,645 per-totem Arc Totem comparator. Eight is an authored
+  estimate, not the legacy 9, and totem uptime and mobile-boss dodging remain
+  unmeasured.
 - **C 7 (EST-l):** orbs and totems give pack coverage; placement and resummoning
   are the authored costs.
 - **$ 4 (EST-l):** two pinnacle core uniques and a Shaper-shield cost; optional
@@ -465,8 +474,9 @@ this baseline unless another file is named.
 - **C 8 (EST-m):** damage continues while moving between channels, with freeze as
   defence; the mana defect caps practical uptime until fixed.
 - **$ 7 (EST-l):** no required unique; gear slots for defences.
-- **Camp 4 (EST-m):** Freezing Pulse → Winter Orb at 12; `manaUnreserved` is
-  negative from 28–38 onward and six attribute shortfalls are tolerated.
+- **Camp 4 (EST-m):** Freezing Pulse covers 12–28, then Winter Orb from 28;
+  `manaUnreserved` is negative from 28–38 onward. The trigger now matches the
+  gem's level requirement and the campaign caps replace the old attribute debt.
   *Re-review on integration* (mana defect).
 
 ## 4. Cross-catalogue findings
@@ -488,7 +498,6 @@ Legacy 9/10 values in the catalogue:
 | lightning-arrow-deadeye | C 10 |
 | meta-animate-weapon-ranged-arms-necromancer | T 9, ST 9 |
 | meta-cyclone-of-tumult-slayer | ST 9 |
-| meta-storm-burst-repulsion-hierophant | ST 9 |
 | righteous-fire-chieftain | T 9, $ 9 |
 | skeletons-of-mages-necromancer | C 9, $ 9 |
 | spectre-necromancer | $ 9 |
@@ -498,16 +507,14 @@ Legacy 9/10 values in the catalogue:
 
 No rating in the baseline carries a dimension-specific comparator, a sign-off
 revision or a gameplay evidence record, and no first-pass review supplied one.
-That is **29 high cells across 18 builds** (Arc and Boneshatter carry four each).
+That is **28 high cells across 17 builds** (Arc and Boneshatter carry four each).
 Under [RATINGS.md](./RATINGS.md) §6 none of these can be republished as-is; this
 audit replaces each with an estimate below 9 or `null`.
 
 Where a 9 still looks plausible (Arc single target, Arc clear, Boneshatter single
-target, Skeletons single target, Repulsion single target), it is recorded as a
-**candidate** that needs sustained-uptime gameplay, a named comparator and a named
-sign-off. It is not in the proposed column. Repulsion is the exception to the
-`null` rule: its legacy 9 is retained in the numeric axis only as
-legacy/unmeasured, because the modelling gap blocks any replacement (§5, item 5).
+target, Skeletons single target), it is recorded as a **candidate** that needs
+sustained-uptime gameplay, a named comparator and a named sign-off. It is not in
+the proposed column.
 
 ### 4.2 Five seeds justify ratings with gate margins or other builds' numbers
 
@@ -570,11 +577,11 @@ status.
 Because the medal recomputes from four published axes, adopting any of these
 estimates necessarily moves medals: the two `S+` builds would become `S`/`A`, the
 five `S` builds would become `A`, and five `A` builds would become `B` (Ice Nova,
-Penance, Smite, Spectre, Golem). Repulsion is unchanged: its legacy 9 stays in the
-numeric axis, so its medal keeps computing from that number and stays `B`. The
-formula is unchanged and must stay unchanged; this is a decision for the owner,
-not a side effect to slip in. The `→` column in §2 is indicative only, since the
-proposed values are estimates.
+Penance, Smite, Spectre, Golem). Repulsion's single target is now an authored
+estimate of 8, so its numeric axis moves from the legacy 9 but the medal still
+computes to `B`. The formula is unchanged and must stay unchanged; this is a
+decision for the owner, not a side effect to slip in. The `→` column in §2 is
+indicative only, since the proposed values are estimates.
 
 ## 5. Future build corrections (separate from rating changes)
 
@@ -601,18 +608,23 @@ track and must not be rolled into a rating commit.
    38–68). These are nets, not unreserved pools. Attack builds can in principle
    refill by leech, so they are "not demonstrated", not proven defects; verify
    before filing.
-3. **Legal gem debt.** `gem-attribute-exceptions.yaml` lists main-link supports
-   and auras for the bow and caster builds and, by its own note, four builds whose
-   **main skill is unusable at level 90** (Cyclone, Flicker, Animate Weapon, Meta
-   Animate Weapon). Confirm each against its gem list; any rating that rests on
-   those gems must say the gem is tolerated, not legal.
+3. **Legal gem debt, reduced.** The attribute-debt pass cleared
+   `righteous-fire-chieftain`, `meta-cyclone-of-tumult-slayer`,
+   `lightning-arrow-deadeye`, `ice-shot-deadeye`, `ice-nova-elementalist`,
+   `winter-orb-elementalist` and `smite-divine-judgement-inquisitor` entirely:
+   their trade and campaign gear now carries the needed attributes and the
+   remaining campaign gems are explicitly level-capped. The register still lists
+   true shortfalls for other builds, including the four main-skill repairs
+   (Cyclone, Flicker, Animate Weapon, Meta Animate Weapon); any rating that rests
+   on those gems must say the gem is tolerated, not legal.
 4. **Arc Totem identity.** `mainSkill` is Lightning Tendrils of Eccentricity; Arc
    is the unmeasured helmet four-link and the name is a frozen slug. Claims and
    ratings must not conflate the two, and the clear score rests on an unmeasured
    setup.
 5. **Repulsion and Arc Totem modelling.** Both report `dpsSource: player` and one
-   minion while the builds use four and two totems. Confirm the per-totem model
-   before any single-target claim.
+   minion while the builds use four and two totems. Repulsion's single target is
+   now the authored four-totem estimate in §3; confirm the per-totem model and
+   the totem uptime before treating either as sustained boss damage.
 6. **Other modelling gaps.** Absolution reports one sentinel; AW/Meta AW model
    eight blades; SRS ten spirits; Smite's judgement payload and Penance's ignite
    ramp are not evidenced. Do not treat those DPS fields as sustained boss damage.
@@ -631,10 +643,11 @@ track and must not be rolled into a rating commit.
   `REVIEWED`. Estimates at 8 or below are publishable as explicit estimates, with
   their confidence and limitations; no 9 or 10 meets the comparator, sign-off and
   gameplay bar on this audit.
-- **Repulsion single target is retained, not estimated.** The implementation keeps
-  the four endgame axes numeric, so the legacy 9 stays in the field, labelled
-  legacy/unmeasured. It must not be described as a proven boss-killer, and the
-  medal keeps computing from the numeric 9.
+- **Repulsion single target is estimated, not retained.** The legacy 9 is
+  replaced by an authored 8 built on the 324,651 per-totem measurement and the
+  four-totem 1,298,604 model, with uptime and mobile-boss dodging disclosed as
+  unmeasured. It is not a proven boss-killer claim and the numeric axis no longer
+  carries a 9.
 - **No dated gear prices.** Cost stays at 8 or below; the cost-9 legacy values
   cannot be re-signed. A dated snapshot plus mandatory/luxury split would unblock
   9 candidates.
@@ -673,12 +686,13 @@ These final deviations from the first-pass proposal are what shipped:
 - **Campaign leveling 5 (medium) for the four corrected routes.** Ice Nova, Ice
   Shot, Lightning Arrow and Winter Orb now publish an explicit estimate after
   the legal mana/attribute correction. All four are mana-positive at every
-  checkpoint; the scores reflect tolerated attribute entries, the Winter Orb
-  trigger/gem-level mismatch, and the Ice Shot Precision cap.
-- **Residual debt is known and disclosed.** Tolerated main-link and support gems
-  remain in `gem-attribute-exceptions.yaml`, including RF's Swift Affliction and
-  Malevolence and Meta Cyclone's seven intelligence gems; Meta Animate Weapon's
-  pinnacle setup has no unmet attributes after the correction.
-- **No score is REVIEWED or VERIFIED and no 9 or 10 is signed.** Repulsion single
-  target keeps its legacy 9 as `UNMEASURED`/provisional; the four published
-  endgame axes remain numeric.
+  checkpoint; the scores reflect the campaign caps, the Winter Orb transition now
+  starting at 28, and the Ice Shot Precision cap.
+- **Residual debt is known and disclosed, and smaller.** The attribute-debt pass
+  cleared the seven builds it touched, so the register no longer lists
+  Righteous Fire's Swift Affliction and Malevolence, Meta Cyclone's intelligence
+  gems, the bow and caster main-link supports, or Smite's Multistrike. Entries
+  that remain belong to other builds and are true checkpoint shortfalls.
+- **No score is REVIEWED or VERIFIED and no 9 or 10 is signed.** Repulsion
+  single target is now an authored ESTIMATED 8; the four published endgame axes
+  remain numeric.

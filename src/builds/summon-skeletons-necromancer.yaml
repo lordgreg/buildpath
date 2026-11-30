@@ -59,6 +59,7 @@ ratingEvidence:
         strong mitigation.
       - >-
         The screen is not modelled as damage avoidance.
+    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
   singleTarget:
     status: ESTIMATED
     confidence: medium
@@ -78,6 +79,7 @@ ratingEvidence:
         Minion travel and re-summon time against a boss are not measured.
       - >-
         The legacy 9 had no comparator, so it is replaced by this estimate.
+    facts: [gates.endgame-pinnacle.metrics.dps]
   clear:
     status: ESTIMATED
     confidence: low
@@ -97,6 +99,7 @@ ratingEvidence:
         Melee minion acquisition is the bottleneck and is not measured.
       - >-
         No gameplay observation exists.
+    facts: [gates.maps-red.metrics.dps]
   cost:
     status: ESTIMATED
     confidence: low
@@ -115,6 +118,9 @@ ratingEvidence:
     limitations:
       - >-
         No dated gear or gem prices exist in the repository.
+    # No scalar game fact is bindable for cost: the measured reference is
+    # uniques.core, which the compiler rejects because a rating fact must be a
+    # scalar.
   leveling:
     status: ESTIMATED
     confidence: low
@@ -134,6 +140,7 @@ ratingEvidence:
         Five tolerated early shortfalls remain in gem-attribute-exceptions.yaml.
       - >-
         No campaign playtest exists.
+    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 guide:
   summary:

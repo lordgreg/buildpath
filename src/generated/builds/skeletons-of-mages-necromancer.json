@@ -10428,15 +10428,19 @@
         "Block depends on an offering that needs a corpse, so boss openings without adds weaken it.",
         "The minion screen is not modelled as damage avoidance."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.ehp",
+        "gates.endgame-pinnacle.metrics.maxHit",
+        "gates.endgame-pinnacle.metrics.chaosResist"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "8c63f461d40f4331",
-      "factsHash": null
+      "claimHash": "cb120ba1117307fb",
+      "factsHash": "f3aa954e192560fe"
     },
     "singleTarget": {
       "axis": "singleTarget",
@@ -10452,15 +10456,17 @@
         "Random elements mean a boss's resist profile can blunt a share of the damage.",
         "Minion travel and re-summon time are not measured."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "cc980661ac19baf6",
-      "factsHash": null
+      "claimHash": "08a6e14ca99a9010",
+      "factsHash": "84f1df5b745dacac"
     },
     "clear": {
       "axis": "clear",
@@ -10476,15 +10482,17 @@
         "Minion acquisition and travel are not measured against pack density.",
         "No gameplay observation exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.maps-red.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "a444fbb0b0788c3c",
-      "factsHash": null
+      "claimHash": "a500d39169c1bedc",
+      "factsHash": "7c81a20e9286fadc"
     },
     "cost": {
       "axis": "cost",
@@ -10523,15 +10531,19 @@
         "The mage transfiguration arrives late and depends on the gem being available.",
         "No campaign playtest exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.leveling-28-38.metrics.manaUnreserved",
+        "gates.leveling-38-68.metrics.manaUnreserved",
+        "gates.leveling-28-38.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "62bba38f11a15ca5",
-      "factsHash": null
+      "claimHash": "d10b2851701e1f64",
+      "factsHash": "15f872dc2ff3b4fa"
     }
   },
   "medal": "A"

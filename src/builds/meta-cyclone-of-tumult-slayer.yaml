@@ -60,40 +60,36 @@ ratingEvidence:
       - >-
         Block chance depends on the shield and gear stage, so the early shell is
         weaker than the measured one.
+    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
   singleTarget:
     status: ESTIMATED
     confidence: low
     rationale: >-
-      The corrected reservation leaves 152 unreserved mana at pinnacle with a
-      0-cost Lifetap link, but seven gems remain tolerated: Purity of Elements,
-      Herald of Purity, Assassin's Mark, Frostblink, Automation, Cooldown
-      Recovery and Vulnerability, all short of their intelligence requirements
-      against 44. The 660,917 figure includes Vulnerability and Assassin's Mark
-      in the measured setup, so it is not fully attainable until that debt is
-      fixed; eight prices the intended package with that ceiling.
+      The corrected reservation leaves 162 unreserved mana at pinnacle with a
+      0-cost Lifetap link, and the trade body and helmet now carry the
+      intelligence suffixes that make Purity of Elements, Herald of Purity,
+      Assassin's Mark, Automation, Cooldown Recovery and Vulnerability legal at
+      124 intelligence. Frostblink is capped at level 15. Eight prices the
+      intended package without the old debt.
     evidence:
       - >-
         src/generated/builds/meta-cyclone-of-tumult-slayer.json
-        gates.endgame-pinnacle.metrics: 660,917 damage and 152 unreserved mana
+        gates.endgame-pinnacle.metrics: 660,917 damage and 162 unreserved mana
         against a 0 cost after the legal mana/attribute correction.
       - >-
-        src/generated/builds/meta-cyclone-of-tumult-slayer.json
-        gates.endgame-pinnacle.metrics.unmetAttributes: seven intelligence gems,
-        including Purity of Elements at 100, Herald of Purity at 70, Assassin's
-        Mark at 100, Frostblink at 159, Automation at 100, Cooldown Recovery at
-        93 and Vulnerability at 70, against 44 intelligence.
+        src/builds/gear/profiles.yaml: two trade intelligence suffixes take
+        intelligence from 44 to 124, above Purity of Elements (100), Assassin's
+        Mark (100), Automation (100), Cooldown Recovery (93), Herald of Purity
+        (70) and Vulnerability (70).
       - >-
         src/builds/meta-cyclone-of-tumult-slayer.yaml cons: "Melee uptime" is a
         weight-3 authored cost.
     limitations:
       - >-
-        Seven gems are tolerated in the measured setup, including Vulnerability
-        and Assassin's Mark; the 660,917 figure is not fully attainable until
-        they are legal.
-      - >-
         No sustained-uptime measurement exists; the figure is a snapshot.
       - >-
         Mobile bosses remove the uptime the spin assumes.
+    facts: [gates.endgame-pinnacle.metrics.dps]
   clear:
     status: ESTIMATED
     confidence: low
@@ -115,6 +111,7 @@ ratingEvidence:
       - >-
         The spin constrains movement choice, which the estimate assumes the
         player can manage.
+    facts: [gates.maps-red.metrics.dps]
   cost:
     status: ESTIMATED
     confidence: low
@@ -133,6 +130,9 @@ ratingEvidence:
     limitations:
       - >-
         No dated gear prices exist, so the cost is directional.
+    # No scalar game fact is bindable for cost: the measured reference is
+    # uniques.core, which the compiler rejects because a rating fact must be a
+    # scalar.
   leveling:
     status: ESTIMATED
     confidence: medium
@@ -156,6 +156,7 @@ ratingEvidence:
         of Tumult swap is still unplayed in a campaign setting.
       - >-
         No campaign playtest exists.
+    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 guide:
   summary:
     text: Cyclone of Tumult Slayer measures {{gates.maps-red.metrics.dps|dps}} at red maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle. The staff crit cyclone layers Unwavering Stance, Versatile Combatant and a block/armour shell; The Stampede is the one measured unique, while Mageblood and Headhunter are optional.
@@ -177,7 +178,7 @@ guide:
       - gates.maps-red.metrics.ehp
       - gates.maps-red.metrics.maxHit
   bossing:
-    text: Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Use the bossing link and keep the staff crit window up. Reserve Blood and Sand at red maps and pinnacle; Purity of Elements and Herald of Purity are listed in the setup but their intelligence requirements are far above the character's {{gates.endgame-pinnacle.metrics.attributes.int|int}} intelligence, so they are not equippable until the gear supplies it. Lifetap pays the channel cost with life. Keep striking enemies so leech covers the cost, and release the channel when there is nothing to hit. The mana pool is left for utility skills.
+    text: Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Use the bossing link and keep the staff crit window up. Reserve Blood and Sand at red maps and pinnacle; the trade body and helmet carry Intelligence suffixes, so Purity of Elements, Herald of Purity, Assassin's Mark, Automation, Cooldown Recovery and Vulnerability are equippable at {{gates.endgame-pinnacle.metrics.attributes.int|int}} intelligence. Frostblink is capped below its maximum level to stay inside the same budget. Lifetap pays the channel cost with life. Keep striking enemies so leech covers the cost, and release the channel when there is nothing to hit. The mana pool is left for utility skills.
     facts:
       - gates.endgame-pinnacle.metrics.dps
       - gates.endgame-pinnacle.metrics.ehp
@@ -347,8 +348,12 @@ steps:
               - Lifetap
           - slot: Gloves
             gems:
-              - Frostblink
-              - Blood Rage
+              - name: Frostblink
+                maxLevel: 13
+                note: "Intelligence 109: level 14 asks for 117."
+              - name: Blood Rage
+                maxLevel: 17
+                note: "Dexterity 143: level 18 asks for 146."
               - Molten Shell
               - Automation
           - slot: Helmet
@@ -383,7 +388,9 @@ steps:
               - Melee Physical Damage
               - Pulverise
               - Brutality
-              - Increased Critical Strikes
+              - name: Increased Critical Strikes
+                maxLevel: 19
+                note: "Intelligence 109: level 20 asks for 111."
           - slot: Weapon 1
             gems:
               - Autoexertion
@@ -397,8 +404,12 @@ steps:
               - Lifetap
           - slot: Gloves
             gems:
-              - Frostblink
-              - Blood Rage
+              - name: Frostblink
+                maxLevel: 13
+                note: "Intelligence 109: level 14 asks for 117."
+              - name: Blood Rage
+                maxLevel: 19
+                note: "Dexterity 153: level 20 asks for 155."
               - Molten Shell
               - Automation
           - slot: Helmet
@@ -445,7 +456,9 @@ steps:
               - Assassin's Mark
               - Mark On Hit
               - Lifetap
-              - Frostblink
+              - name: Frostblink
+                maxLevel: 15
+                note: "Intelligence 124: level 16 asks for 130."
           - slot: Helmet
             gems:
               - Blood Rage
@@ -497,7 +510,9 @@ steps:
               - Assassin's Mark
               - Mark On Hit
               - Lifetap
-              - Frostblink
+              - name: Frostblink
+                maxLevel: 15
+                note: "Intelligence 124: level 16 asks for 130."
           - slot: Helmet
             gems:
               - Blood Rage

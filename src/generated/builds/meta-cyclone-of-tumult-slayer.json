@@ -1548,8 +1548,16 @@
             {
               "slot": "Gloves",
               "gems": [
-                "Frostblink",
-                "Blood Rage",
+                {
+                  "name": "Frostblink",
+                  "maxLevel": 13,
+                  "note": "Intelligence 109: level 14 asks for 117."
+                },
+                {
+                  "name": "Blood Rage",
+                  "maxLevel": 17,
+                  "note": "Dexterity 143: level 18 asks for 146."
+                },
                 "Molten Shell",
                 "Automation"
               ]
@@ -1613,7 +1621,11 @@
                 "Melee Physical Damage",
                 "Pulverise",
                 "Brutality",
-                "Increased Critical Strikes"
+                {
+                  "name": "Increased Critical Strikes",
+                  "maxLevel": 19,
+                  "note": "Intelligence 109: level 20 asks for 111."
+                }
               ]
             },
             {
@@ -1636,8 +1648,16 @@
             {
               "slot": "Gloves",
               "gems": [
-                "Frostblink",
-                "Blood Rage",
+                {
+                  "name": "Frostblink",
+                  "maxLevel": 13,
+                  "note": "Intelligence 109: level 14 asks for 117."
+                },
+                {
+                  "name": "Blood Rage",
+                  "maxLevel": 19,
+                  "note": "Dexterity 153: level 20 asks for 155."
+                },
                 "Molten Shell",
                 "Automation"
               ]
@@ -1718,7 +1738,11 @@
                 "Assassin's Mark",
                 "Mark On Hit",
                 "Lifetap",
-                "Frostblink"
+                {
+                  "name": "Frostblink",
+                  "maxLevel": 15,
+                  "note": "Intelligence 124: level 16 asks for 130."
+                }
               ]
             },
             {
@@ -1811,7 +1835,11 @@
                 "Assassin's Mark",
                 "Mark On Hit",
                 "Lifetap",
-                "Frostblink"
+                {
+                  "name": "Frostblink",
+                  "maxLevel": 15,
+                  "note": "Intelligence 124: level 16 asks for 130."
+                }
               ]
             },
             {
@@ -1959,7 +1987,7 @@
           -48
         ],
         "chaosResist": -60,
-        "manaUnreserved": 113,
+        "manaUnreserved": 125,
         "manaCost": 10,
         "nodes": 11,
         "sockets": 0,
@@ -1967,17 +1995,9 @@
         "attributes": {
           "str": 73,
           "dex": 73,
-          "int": 14
+          "int": 38
         },
-        "unmetAttributes": [
-          {
-            "gem": "Frostblink",
-            "slot": "Gloves",
-            "level": 4,
-            "attribute": "int",
-            "required": 33
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -2125,7 +2145,8 @@
           "slot": "Helmet",
           "base": "Cone Helmet",
           "mods": [
-            "+25 to maximum Life"
+            "+25 to maximum Life",
+            "+8 to Intelligence"
           ],
           "budget": "starting",
           "ilvl": 12,
@@ -2135,7 +2156,8 @@
           "slot": "Body Armour",
           "base": "Chestplate",
           "mods": [
-            "+25 to maximum Life"
+            "+25 to maximum Life",
+            "+8 to Intelligence"
           ],
           "budget": "starting",
           "ilvl": 12,
@@ -2145,7 +2167,8 @@
           "slot": "Gloves",
           "base": "Plated Gauntlets",
           "mods": [
-            "+25 to maximum Life"
+            "+25 to maximum Life",
+            "+8 to Intelligence"
           ],
           "budget": "starting",
           "ilvl": 12,
@@ -2290,7 +2313,7 @@
           -30
         ],
         "chaosResist": -60,
-        "manaUnreserved": 142,
+        "manaUnreserved": 161,
         "manaCost": 14,
         "nodes": 29,
         "sockets": 0,
@@ -2298,17 +2321,9 @@
         "attributes": {
           "str": 113,
           "dex": 103,
-          "int": 34
+          "int": 94
         },
-        "unmetAttributes": [
-          {
-            "gem": "Frostblink",
-            "slot": "Gloves",
-            "level": 8,
-            "attribute": "int",
-            "required": 67
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -2657,7 +2672,8 @@
           "slot": "Helmet",
           "base": "Reaver Helmet",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -2667,7 +2683,8 @@
           "slot": "Body Armour",
           "base": "Sun Plate",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -2677,7 +2694,8 @@
           "slot": "Gloves",
           "base": "Guarding Gauntlets",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -2698,7 +2716,8 @@
           "slot": "Belt",
           "base": "Leather Belt",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -2843,7 +2862,7 @@
           -7
         ],
         "chaosResist": -60,
-        "manaUnreserved": 55,
+        "manaUnreserved": 61,
         "manaCost": 7,
         "nodes": 41,
         "sockets": 0,
@@ -2851,31 +2870,9 @@
         "attributes": {
           "str": 143,
           "dex": 143,
-          "int": 34
+          "int": 94
         },
-        "unmetAttributes": [
-          {
-            "gem": "Desecrate",
-            "slot": "Boots",
-            "level": 7,
-            "attribute": "int",
-            "required": 37
-          },
-          {
-            "gem": "Frostblink",
-            "slot": "Gloves",
-            "level": 10,
-            "attribute": "int",
-            "required": 83
-          },
-          {
-            "gem": "Purity of Elements",
-            "slot": "Helmet",
-            "level": 5,
-            "attribute": "int",
-            "required": 53
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -3358,7 +3355,8 @@
           "slot": "Helmet",
           "base": "Reaver Helmet",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -3368,7 +3366,8 @@
           "slot": "Body Armour",
           "base": "Sun Plate",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -3378,7 +3377,8 @@
           "slot": "Gloves",
           "base": "Guarding Gauntlets",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -3399,7 +3399,8 @@
           "slot": "Belt",
           "base": "Leather Belt",
           "mods": [
-            "+60 to maximum Life"
+            "+60 to maximum Life",
+            "+15 to Intelligence"
           ],
           "budget": "early",
           "ilvl": 45,
@@ -4029,7 +4030,7 @@
         "dps": 8000
       },
       "metrics": {
-        "dps": 60560,
+        "dps": 60200,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 3018,
@@ -4042,7 +4043,7 @@
           75
         ],
         "chaosResist": 55,
-        "manaUnreserved": 69,
+        "manaUnreserved": 77,
         "manaCost": 9,
         "nodes": 77,
         "sockets": 2,
@@ -4050,45 +4051,9 @@
         "attributes": {
           "str": 243,
           "dex": 143,
-          "int": 34
+          "int": 109
         },
-        "unmetAttributes": [
-          {
-            "gem": "Assassin's Mark",
-            "slot": "Boots",
-            "level": 19,
-            "attribute": "int",
-            "required": 95
-          },
-          {
-            "gem": "Frostblink",
-            "slot": "Gloves",
-            "level": 19,
-            "attribute": "int",
-            "required": 148
-          },
-          {
-            "gem": "Blood Rage",
-            "slot": "Gloves",
-            "level": 19,
-            "attribute": "dex",
-            "required": 151
-          },
-          {
-            "gem": "Automation",
-            "slot": "Gloves",
-            "level": 19,
-            "attribute": "int",
-            "required": 95
-          },
-          {
-            "gem": "Purity of Elements",
-            "slot": "Helmet",
-            "level": 19,
-            "attribute": "int",
-            "required": 95
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -4991,7 +4956,8 @@
           "mods": [
             "+80 to maximum Life",
             "+40% to Fire Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Intelligence"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -5003,7 +4969,8 @@
           "mods": [
             "+80 to maximum Life",
             "+40% to Lightning Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Intelligence"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -5041,7 +5008,8 @@
           "mods": [
             "+80 to maximum Life",
             "+40% to Fire Resistance",
-            "+20% to Chaos Resistance"
+            "+20% to Chaos Resistance",
+            "+25 to Intelligence"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -5184,11 +5152,15 @@
           "gems": [
             {
               "name": "Frostblink",
-              "level": 19
+              "level": 13,
+              "maxLevel": 13,
+              "note": "Intelligence 109: level 14 asks for 117."
             },
             {
               "name": "Blood Rage",
-              "level": 19
+              "level": 17,
+              "maxLevel": 17,
+              "note": "Dexterity 143: level 18 asks for 146."
             },
             {
               "name": "Molten Shell",
@@ -5261,7 +5233,7 @@
         "dps": 20000
       },
       "metrics": {
-        "dps": 129032,
+        "dps": 127937,
         "minionCount": 1,
         "dpsSource": "player",
         "life": 3509,
@@ -5274,7 +5246,7 @@
           75
         ],
         "chaosResist": 55,
-        "manaUnreserved": 84,
+        "manaUnreserved": 91,
         "manaCost": 8,
         "nodes": 89,
         "sockets": 2,
@@ -5282,52 +5254,9 @@
         "attributes": {
           "str": 293,
           "dex": 153,
-          "int": 34
+          "int": 109
         },
-        "unmetAttributes": [
-          {
-            "gem": "Increased Critical Strikes",
-            "slot": "Body Armour",
-            "level": 20,
-            "attribute": "int",
-            "required": 111
-          },
-          {
-            "gem": "Assassin's Mark",
-            "slot": "Boots",
-            "level": 20,
-            "attribute": "int",
-            "required": 98
-          },
-          {
-            "gem": "Frostblink",
-            "slot": "Gloves",
-            "level": 20,
-            "attribute": "int",
-            "required": 155
-          },
-          {
-            "gem": "Blood Rage",
-            "slot": "Gloves",
-            "level": 20,
-            "attribute": "dex",
-            "required": 155
-          },
-          {
-            "gem": "Automation",
-            "slot": "Gloves",
-            "level": 20,
-            "attribute": "int",
-            "required": 98
-          },
-          {
-            "gem": "Purity of Elements",
-            "slot": "Helmet",
-            "level": 20,
-            "attribute": "int",
-            "required": 98
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -6364,7 +6293,8 @@
           "mods": [
             "+80 to maximum Life",
             "+40% to Fire Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Intelligence"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -6376,7 +6306,8 @@
           "mods": [
             "+80 to maximum Life",
             "+40% to Lightning Resistance",
-            "+40% to Cold Resistance"
+            "+40% to Cold Resistance",
+            "+25 to Intelligence"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -6414,7 +6345,8 @@
           "mods": [
             "+80 to maximum Life",
             "+40% to Fire Resistance",
-            "+20% to Chaos Resistance"
+            "+20% to Chaos Resistance",
+            "+25 to Intelligence"
           ],
           "budget": "ssf-start",
           "ilvl": 72,
@@ -6506,7 +6438,9 @@
             },
             {
               "name": "Increased Critical Strikes",
-              "level": 20
+              "level": 19,
+              "maxLevel": 19,
+              "note": "Intelligence 109: level 20 asks for 111."
             }
           ]
         },
@@ -6553,11 +6487,15 @@
           "gems": [
             {
               "name": "Frostblink",
-              "level": 20
+              "level": 13,
+              "maxLevel": 13,
+              "note": "Intelligence 109: level 14 asks for 117."
             },
             {
               "name": "Blood Rage",
-              "level": 20
+              "level": 19,
+              "maxLevel": 19,
+              "note": "Dexterity 153: level 20 asks for 155."
             },
             {
               "name": "Molten Shell",
@@ -6634,16 +6572,16 @@
         "minionCount": 1,
         "dpsSource": "player",
         "life": 4863,
-        "energyShield": 66,
-        "ehp": 19547,
-        "maxHit": 8097,
+        "energyShield": 71,
+        "ehp": 19564,
+        "maxHit": 8103,
         "resists": [
           75,
           75,
           75
         ],
         "chaosResist": 75,
-        "manaUnreserved": 143,
+        "manaUnreserved": 153,
         "manaCost": 0,
         "nodes": 104,
         "sockets": 6,
@@ -6651,59 +6589,9 @@
         "attributes": {
           "str": 333,
           "dex": 163,
-          "int": 44
+          "int": 124
         },
-        "unmetAttributes": [
-          {
-            "gem": "Purity of Elements",
-            "slot": "Weapon 1",
-            "level": 20,
-            "attribute": "int",
-            "required": 98
-          },
-          {
-            "gem": "Herald of Purity",
-            "slot": "Weapon 1",
-            "level": 20,
-            "attribute": "int",
-            "required": 68
-          },
-          {
-            "gem": "Assassin's Mark",
-            "slot": "Boots",
-            "level": 20,
-            "attribute": "int",
-            "required": 98
-          },
-          {
-            "gem": "Frostblink",
-            "slot": "Boots",
-            "level": 20,
-            "attribute": "int",
-            "required": 155
-          },
-          {
-            "gem": "Automation",
-            "slot": "Gloves",
-            "level": 20,
-            "attribute": "int",
-            "required": 98
-          },
-          {
-            "gem": "Cooldown Recovery",
-            "slot": "Gloves",
-            "level": 10,
-            "attribute": "int",
-            "required": 89
-          },
-          {
-            "gem": "Vulnerability",
-            "slot": "Ring 2",
-            "level": 20,
-            "attribute": "int",
-            "required": 68
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -7928,7 +7816,8 @@
           "mods": [
             "+100 to maximum Life",
             "+45% to Fire Resistance",
-            "+45% to Cold Resistance"
+            "+45% to Cold Resistance",
+            "+40 to Intelligence"
           ],
           "implicits": [
             {
@@ -7950,7 +7839,8 @@
           "mods": [
             "+100 to maximum Life",
             "+45% to Lightning Resistance",
-            "+45% to Cold Resistance"
+            "+45% to Cold Resistance",
+            "+40 to Intelligence"
           ],
           "implicits": [
             {
@@ -8203,8 +8093,10 @@
             },
             {
               "name": "Frostblink",
-              "level": 20,
-              "quality": 20
+              "level": 15,
+              "quality": 20,
+              "maxLevel": 15,
+              "note": "Intelligence 124: level 16 asks for 130."
             }
           ]
         },
@@ -8301,16 +8193,16 @@
         "minionCount": 1,
         "dpsSource": "player",
         "life": 5478,
-        "energyShield": 66,
-        "ehp": 21613,
-        "maxHit": 8828,
+        "energyShield": 71,
+        "ehp": 21630,
+        "maxHit": 8834,
         "resists": [
           75,
           75,
           75
         ],
         "chaosResist": 75,
-        "manaUnreserved": 152,
+        "manaUnreserved": 162,
         "manaCost": 0,
         "nodes": 112,
         "sockets": 6,
@@ -8318,59 +8210,9 @@
         "attributes": {
           "str": 393,
           "dex": 163,
-          "int": 44
+          "int": 124
         },
-        "unmetAttributes": [
-          {
-            "gem": "Purity of Elements",
-            "slot": "Weapon 1",
-            "level": 21,
-            "attribute": "int",
-            "required": 100
-          },
-          {
-            "gem": "Herald of Purity",
-            "slot": "Weapon 1",
-            "level": 21,
-            "attribute": "int",
-            "required": 70
-          },
-          {
-            "gem": "Assassin's Mark",
-            "slot": "Boots",
-            "level": 21,
-            "attribute": "int",
-            "required": 100
-          },
-          {
-            "gem": "Frostblink",
-            "slot": "Boots",
-            "level": 21,
-            "attribute": "int",
-            "required": 159
-          },
-          {
-            "gem": "Automation",
-            "slot": "Gloves",
-            "level": 21,
-            "attribute": "int",
-            "required": 100
-          },
-          {
-            "gem": "Cooldown Recovery",
-            "slot": "Gloves",
-            "level": 15,
-            "attribute": "int",
-            "required": 93
-          },
-          {
-            "gem": "Vulnerability",
-            "slot": "Ring 2",
-            "level": 21,
-            "attribute": "int",
-            "required": 70
-          }
-        ]
+        "unmetAttributes": []
       },
       "failures": [],
       "tree": {
@@ -9687,7 +9529,8 @@
           "mods": [
             "+100 to maximum Life",
             "+45% to Fire Resistance",
-            "+45% to Cold Resistance"
+            "+45% to Cold Resistance",
+            "+40 to Intelligence"
           ],
           "implicits": [
             {
@@ -9709,7 +9552,8 @@
           "mods": [
             "+100 to maximum Life",
             "+45% to Lightning Resistance",
-            "+45% to Cold Resistance"
+            "+45% to Cold Resistance",
+            "+40 to Intelligence"
           ],
           "implicits": [
             {
@@ -9962,8 +9806,10 @@
             },
             {
               "name": "Frostblink",
-              "level": 21,
-              "quality": 20
+              "level": 15,
+              "quality": 20,
+              "maxLevel": 15,
+              "note": "Intelligence 124: level 16 asks for 130."
             }
           ]
         },
@@ -10048,7 +9894,7 @@
   "pob": {
     "ref": "v2.69.0",
     "checkpoint": "maps-red",
-    "code": "eJztXd1y2rraPl6-Cg0ze_baU0gsyb_dSfcQkpK0-SskaZOTjsACHIxNbBlCj9Y9rDtcV_KNbBMMGGMSwEm-nmSCLFl69T563h_Z8t7_HnsWGFDXMx17vwB3xAKgdtMxTLu9X7i--lzSCv_7JOxdEta5aB34psWvfBL2gn-BRQfU2i_oYgEw4rYpuxnfCf8UC6BpEc87Jz26Xzj0qWV6rACI16S2UZlcqVtkRN0C6BHTrjvNLmVV1_H7-wVYAA1iGybbL5w7Ni2APrFZhzr2Gbl33Kpj7BeIS7qEWGbsmmlH17wO6RLXLICBSYdnjkH3C5XyaaVe-CT88cfeZdBrnREGPEbYfqHi9BqmTY3Dy3oBDIjl0_2CpKsY4R1V1iQk67iwm9z0ymHEeka7U7NFJ200ZWHFI5u67VG9Y1LLeGqgKKnjOTq-fKoKdVlSdzCUVE1WFXlRu8vOyDObxDojj2bP7x2b7Ip0qf10G03U1UVtP5surVEvUHFUXV3YUcWxjMyVT812h9mm3c5--w5xvMy1z4hNKk6sqphW89p2qUfdAZ0oAkoLFVfv03hFvAN1JId629sNltAnYe_KpRSQJjMHtN6nzf2CUvgk7PF_AXMpjS0pPF5TJ8Z-QZpaS7xELADbMai3X5BUpajImljEWNXlIpZEUS9iXUVyURI1RS1KSIewKKlY04uSpolqUdI1USnKoq4pRQUrkl4AzGQW3S-cDgAsQRSsmz_2rmunwT9_dBjrex93d4fD4U6fsI7Too-mRXeaTm-3TzzPHNCS1zUtq8Sl2C2Xy-WD9rdypX3crDbqR-jOY7ZyYdtq1xg8tCr3A7NTLpf3g052o172dvk0rGM2ZEnUwimBUJFhESFVxEUkKRIsIlmSlSJfqbiIdCzrRSwqOixiKM5OoaQoyvREirr4NJ0Yq1JRwhJET1MrYe1pgqGqTU2zrMiaXlQwxHo45UVF0qAyNfG4hLQ1zfxx-bj5uV6-YxV0-P2r3v72_Xx4dw1HLm7d0-_mEbo1Hnoj1HLkn6d9udRvPPSu_RrSz13FHh64lXsmnusPl5LTEodb0pSkq5G-oCTKShGqOpYW607BilxEKpTEIlKxCItIk1R5WqeiinGiZiUNv1CzwdW4fiUoobGWIRaVaV1jFanzGkd6Ca9L41-fNP6rf3p7hpSj24uY5ns_vztH5OFmcIG_DozSuXT4w3I6572qJwdrszVSaOvhu9K3TrvG4IqU-lqZDL9dVe7ZeQl_wwM6IPelr8eS-nOjiMBQk4pYkaSijDCOAIL4pHKUqFBTi5qMcRGKUMLTqEGaqBchVqE0RpCkY7EIZaQpRShzHYaYgjqU-F8d62N8YYhQEUmi9oQ1SYfSE-JUjBbjTlWhVkQahhyDGItjJGoq0opIRzpajEoEoTqLTVEcIzRkIFnCShErKp6wkSLjGeQiHSfhV1Z0pSgpMsdshGWkqasgWpY0uSgrWINP6EYKGmMcwVA_UH3Cu4TQPOqLiixiqajIUFGLioygGF8HWC8p61oH1-3j5uFx-eLyoPb4uV6-7dZ64vHBWeemTlunF13W_nXy5fzuBCmH_fqFeqtddW8v6l7nXILm4Lv1hR6hg4Pbmy_3zWr9KLZuvFpP-dF46A8ucFlq9h5DJi1DmRxDyNfR7Qn51UEPXxsnpXJvhOivu9K9rfnWORmvq69l1voqHzdGrdn1hU5x89IQz1VRHdDB16b-_Rg5P2lpvN5-tt3S_U9FmVt3f-yFXrQXTln0K1hPfGkFQCwAk9Ee_ylHvst8xQBvsYpSVHFvN3b_9S1yyFEJdQ73Fyx3VUTZFr0i8-U-v_RFXZbyJgAoqXB1GtAgb5uJDKCCFlOCokNxJWJQVD2JHmSFG_MlJCEhPZUq8JgwMJ_nDLShiWvijNvycfPgoXxsfHscHt4Pr5u163b1y9EdOxhendxc2_YosKmP9v0sd1Tatbb8dXSE76-N_q0L-_UfnfP2t--f67f4oNup3pzfDeDDQfXBahzd-RZSHhq_2PDi-IvXfNCxhNvn9HtHUfE8h1j1euP0Tj0PbfM17Mslp_dg-Q939VH79MeI_VLmucT7gUWs3g4MS8OH2Dik-oWK3ZF9eWnEOUX5eT8oNbB-dil9_en8LPntcvkFvKLoGXlFFTfMKxjJ2yQXUZ6mGEVV5THRaFDE66MbhS_1NZMOVDi5RNTDFz_GCoachqRZfxmJ6iYpSVJE5RnEhGEyPWkKmpAUUpdQlawHJLUNwtLXRViN4XHzoC5WnbIB052dKj1rd2H3vuFcWCcqux-yyyO57BxVj2ttucpE9-SKnteQtcj56VikXXvof3-sNvqG_9DT1OZhZ9Q4ngQR1NfVIYaw3aaHP6TLs85577Mt3bU77sUxcfrevVS5-fLFY7YXhZtX321bMUngFH2VSp5TgZrbLPk1pNmqiAYPrXLVq_TGhPb4oF419MBJumudD3X8DdsP_oaIja-zCV9p8iJim2FATVnIgHyVxSqqCyvyxRerqGXkVG0h-Qbgn1TUt0u-SJKljTAw54qX8bDMc0IvYmMZ4dU5WdPUHJlZU1X1bfKzJkkTloa6tiWuVtbE1UaMqyt3t2fNsqR9Pj66OTkwa9XGt-bR6PPNF1nzlDo6PLuTRpWr7_Vzvy0f3odO5unV48W3rwcHHfH2ouYaobN5ZKRwNm2Q6k2C03l4MR24ugOqnevG7clxG5YOf51c3XXuSrNO6A96t1bu7l5T-qAO1cGVryta_9cv3Lrp6A-XeDAwO6WLgaT-7Ok_rw5LlYFy-dN1eMy7WtA7zeFQzEriUMzK4lDMSuNQzMrjUMxK5BCmM_ku32TgjM6x6I13G_iPOmXjHYfoJzCNYPNtLv0f1gDUJg2LGvsF5vq0ADzLYfuF75T0HRvAcB-vPLk_v1U4sCrtgXY43DPKiEEY2T1htOftVvmfoHaV9vjun23ULdIrgGDprNLAJr1oEyUsBWFxtE8pF8CDTyyTjQJDFf3P739IW8S3WGFWuARhdleSpu73-47LKh1iNylzDqxgQyhdrrBJlfbCVlfjVhPhwguAOSC6lLuAZ8Rcqq8nucLKE3HC35EMaG0y7IWDTAdu1XIG1Hs5bD-7jscalml3M8I23mAyFfHSaEKk7Sv1kDad0ZXDaNY1GG8wESYoBVHx2qXJpN4Dx2Fr0O4pJf0VKGlSfTIZvGyajuAGpmJ3zOKzhI6SthXfPKPr753R8xNwfYyu5CZDzWcdi3peZjkmDSayTMrWrpOtWqgTm5k90yDMtNsVd5RxLc61mkxM_BIIruXnhmzO_GrbF2Yj1iY_3_Az8Rh1y4yRZjf7Uoy3mlJRUA6ebrd2ksm0KI-p1aPs5YvymLrEMi5aZa-TUdtTLSbTEhYDpwWCC_n5jgeW4xhl26gTe6ldTGwykSkoB4Qb_eBKJBTept-Ekx7OSfc4jREouz3Hd18Oj8qoaQXPvmaax6faMb9iXJQfIMb-BLUoHT9iekh6pL1UrIl7kdQ25m3wy2B8HYwrRCKruYl86VsD6ppedkFjLSbixQpz12K94zS7QzLILlKsxUSkWOHatZSJv9cX3ZR95tBH6jLTsbOuU2JZV07Z7U35mdM3ys9qV6nNbYmX3UecahEL2MLif3t5O4d13zb4KwaZhBlXjoE1KsnPIXw_FLrNpM0h9WjTJSyr-YzVj-ewngrzmYzXn6CE4jsJkfJb2VsJkbact1hXiPSWAorMQl36rslGF60ji_aozZbqfKrZtHPIS3jcN7lVfpY2mOBaBrs0X39WS7VNG6CFIZ-U9Bz6dpzJtcd7MMcEcl7eSo4ybyziy1GmjYV8Ocp04Pos6CyzTLEWMaaaFI5lWp8PkdFVXmO2abOhbB7q3nAsmw-C1xnM_rYPv-1DjiH6016z272wj022wobzU4v4rrPbBRc2CIrXT8jZedTz-LOftscHlJVIXZNxsH6npGvP7ECP7_dvD4R3zB_I_OwKRvqZ9fVUPxZ_j4tygvAbSKzkoN9NRXB5yHLmWIza9Q61rIzSTLWIEUtQDKLyHCXijlWPrOCfxRtM-2fj0pxW39vJDuWQRtlGdigP-F66tGl62dEbqx-TaVKYx4OU8tzrxm_3aQCUQ-Y-b-8_R5k35v3nKNPGMik5ynRiN11KPGqMnfI6c80uzb4xs_gG8acnozpgXAk81Vr_FLyrhyLygMaGM0n5oH2dmaTftuR31iVXMGwr65Ij0DeQddk2hF9_1iUP_W4q65KHLJvNuuTCLBvLumx79b2drAtcX1D_qtIueeD3PaRdlLlDk7addilb7EdsAqdK51IsXPdXfi-YhCTNo2dPGBgQ1yQ2mx3Dq3Qoni_ms8S5cUxj9cdVZlpNROMXQMJzKzlKuJ0U0paFeh3x25aF3k7i7IVCbTlttHUDvC2dj1_aHI90pTc958WbvOw5vpancFtwBpUtQ3pNiZZcUhLbJu8tZZG2LNZ78Yy2lCfZxqJca_C66WTLNiZkXbm0LeU3tgX5LSagts21jksPfTeTquY3Iyct4yK6FEwuvAIZK45jGc7QrtGmM6DLd9smZyvNNYxF5dE1MLm4gWAu06Kt8dNy0MsX7Y1v8Y3EhpklhojanNPhTLNYsDt9YaOctjDLo84dt_rmsjxwLRP26rM86xHzNWd55Pwk3FyWJ0e15ZflyVHozWV51ijUe8zy5KHzrWV58hBu81merUP6rWV58iTvDWZ5chTrvXhGG8zybHtRvvosz7Yn5A1kefKA_IazPHly7bayPDnKuO0szxqDufeY5dkIp8WzPOH_XvS58xuTDsEvx-n9CJ4c4v_dPv13Oj6UKfhK-rj6J2EvEDX6dgn_f_LpEv4r-mzJJ6FGuLP8EZyVqycVoT6yWYd_C54aYBiEMMKla_ZMfhNQZ6TVEoLWQa8fAUTCt1D2j0AUTnp9y2yazOM_yobhAY0f0Q6V2VhTkP8FzKcXOsKDt0Dw9fdgRngP8WGi1GF2AgsoVHiCKbSGWYf4Acl8fD3yaPb8HuCuSWL_OLX_hmOMhEqHeqxvEUZTOo8-NfMRHJQOSgfPG4uUOpZ2YPyESz4QA1SJbzOLMm_dEyIvmRCHeUKdUWqBqksJH9ELBgCnwHLmDILYNQUuSvroqMWEU0pYh7rggP9Y8-Soqd2Tnm8FaHWJBcrhj6wDgOhffASnZrvDbM6YNX5Txj-FkDgSLXUkrmm3oXDiOjbg9LvuadCXdo6e0Xk0BRXHMpZJD8XUEVhmi4KWRbyucEYNMxIFfA5KMg4nsdt0Uu0Rm0x3e8ZLXt5tOkn6LDBhUc_ffLPZ9Uye7lxDz-n0GFmRU8duJxgQSU43IEjk6pbEOQuir2RBYDptRiakxrnKTTIiKcP8oIiZ1gNcRprGSKj7NricMyLTnU8bkTkzknU06SQZ2ZGqT1yDE02yJVnHrKSzZWhKyjYzH3yaaExWHAMSVzQmMJ1E063JOiYonUcjc3Jhjx6TrMkaBoDSaTS0IldDp1Rn3AObY_MVh_ABi6sZOZTOt6Gheeb4orFksTYonX9j1qbKNyoXGZuU0ST2ms69MWMT9rrA1qzaazqbrmJrVu05nUQ32XM6Yb4KK4fSyXQbVg4tocvtWjmUTp5bs3I4nUPzt3I4nUQ3buVwOntu3srhdCLN3crhdMrdlpXD6fwbs3IVx3I8j1hrMnQ4nX5jhu6p4_XYOpzOqRu0ODidSjfYsxxfDLVy7Wiq43s6pBaAQsU1e55jgy_891R3KpruQ4mz0dQ6kBbaNzh1adYuJo5aWj5q9OpGjfW0UUduxdEvpzdiSQlYNRarwxnVQklMG03geeCAm5R5zwPihUJ-QHJIGNMH8YAz32Jm3zKpm5y5FNMkjZyTI0Zdm1jgwHfbjj3D82nCftASWFYKme2z6dI4s43LszCeBNNGHfgzVctxTcf3EpyamRHPejVzfk2KEImmYiVJUJokkS9U75tdnjkOf71k8tMAtGDUi_SVKE0qR4Ue1ZXJiJ3oT6UJg9LyzWkaWiROZiMvpTJYuhO2trWBImE6xPGWDlhOG_ASr-25I05dCC8TR0kTZ6kPuG56ShZ0JYHUZQKlOo3PFWilhbCaQOk-Ucz_PDQHpk0XeZ9pkiX2mx5IxtzPY2JZzpATR7L7uWrPcnroOO0FVl1im2wdAsvpAeEqzufKXa-yk1HuUdYZeWwN_Sqpnthr9XrVVK_qtXq9cqrheE9er5xqU16r1yunGo635PXK2nvyeuVUjnqbXq-SymCv0OtVUkPCN-f1Kqlx4Rv0epXU0PANer1KevJ3Y16vsspu2_p8TyU917tJ31NZJdt7aJKeYxvr6HaVVO8aXV4t1Q1b7vJqynQf6kLncfEDn1BZ1XnUUl2q5S5vTqNOdanCUePXN-pU9ykctfT6Rp0hlJNf3aj1DKGc8upGraZ6Q0tDOU2ZUBaaDeXU5aGcFBhkLSGUUxd74vhZoZya6ihFoVzwnI1nkVHyIxaLxUXCmWmbju2BDhlQ8CfSSkj_z0IV8gdhY_46TzbVqEfdQfDSCjhqtcymSe1m8L5v-DaB8AGKSe6LvMAfkzMHWeqSZLwxEmrOiFgJseLMhMzHitPRIhL-RLiEpKmJoa0WbTIu6EWrRbmD5wkf_oRyCSr_CWQgljV-55lYMWGWTMkCn3uFeUlN6EfB5ykdmIR1eMyW-PxJFsgYlFhJkInWwgco_gs0O3ycfOj89SCXeh5fDpYVq5QQz6asogUTsQhQiROU6oCkx35pzLEa0vEKvria6nwsCf6ePeRUJL5MnqVbBFC46PNVMxsnrW_-U4VcSZhUbyWM_NYszCL0r0GYuBNzfX7y7fpIuOoENrTXpwYVYi--B6_mTws09RD_KSVtn34EBxYfllB3fLdJP4JD1-l7wLSj8sCQ9D3hTyiKJSiLU1RyNCD8OOvgHIIjm7rtEah3TGoZwp9YLEnTlevMD2seWE6z-_SCofCnLJa06apzbyGCGmHhUUEuGVBrbLwSeomsXjv4RExg9oKmw45pUdBzBlzJt47vzqSzgOkBKIv_4n2YzAMN4lEwIJZPhauO6QGTT2OT2KBBAbEd0-YT0xiBCp9tIiR7nJlfNkkP0dNwmNjvKvs0i0P0lbtd39smK3ed_qRe1hB95W5XeeY5JURftV8ovskYHYpvMkiH4puM0qH4JsN0KL7JOB3CNxmo6_9vAnX9d6C-wKfUfwfqyfPyO1BfMkFvLlDX31mgrr-nQF1_T4G6_jtQfzuBOhRzitShmE-oDsX8YnUo5hOsQ3H70fr4TG4YP5MbliAqAN-jddp0bCM8FDY4iKlFLI9Gh1vVLYcFh07Fj43l4D4xYieGxWqND_0b10EJdaZO-x5XxAkVxwfmjetIiTcLjv4cV5GTqlArNiIloUZoZyd11IQ6wUFgMem1RXXQpI6eUCdQ5dQ0ioXoLKzoRK5FbWI35h9VzNQGx9qgpDYhUsKzveJgQVNgwSWkvRQtSRqehQtMVnECXmCSpmcBA5OUPYMYmKTsacjAJF3PYgYmKXsWNEjMgBqUtLDmYIMS1ZkOG4RXhw2SMraRYm3kVaCG41BDegm_FGooSe1zzJSo9ySooST1z0INJal_Bmo4SfvTUMNJup-FGk5i1Vmo4aT1Ngs1nLTe5qCGE9WZDjWsrA41rK4ONQ6W7FCT4lDDekl5KdRwktpnoSYl6j0JalKS-ufMYLJRnYKalKT9aahJSbqfhZqURLOzUJOS1tss1KSk9TYHNSlRnelQk_TVoSZnNboxqMlZja4ca7OS0ZXj8NTEF2JTTtLdLDblZBOZgE05SYGz2JSTuHLWR0ukymknLWnFzGJTSVoss9hUFnJlDEFK0mqZw6aS1RLG75yVOmPYVLJSZwybSlbqjGFTWYk6Z7_b_DJsqlmCBzVz9KBmCR_UROdyCndq0pKZiw4W0l1cwIUxRAwdaobVomYKIrRnBBHaM4IILavXGcOmltXrjGFTS1xri7A5-7Wpl2FTz4JNPTM29SzY1JdjU8-CTT0LNvUs2NQzYFPPGOA-J8IVnxPiis-AJ08FrYxPnsdZAtDwRO9Pwl7FsVtmO7h8Yvf98T2pTXujIJtTALbfa1A3WCq7yRWj3OmkqqpFRnJvd9zB3rnDqPdp7ptmoB5uJpZAxRlQ2wN4B4s7oiAsrNmjxPNd6gFJV3dwFxAG3GD7sO8FOVlFEXf0oLhv2jZpWnQH8MSyxzdnQdM1GWhG9w5u6IFrm3-Ui-fPefbZbtIiuKGuRxhPtFacXoMwfgwgvzkBDZ7y3SXBQgIeP8__vyCet-bpV9ahgN8_GqoBfJsfUlaMcrdnpE0bT5-nOabE6Pg2oy4gLgVOn6d6ibUjCIECeJY3-AcMTdYBVdfx-TdtLNIr8n5sMJ4o0uK34F23TNdjwCKNUPDwZ7NDm90-T_dOZlCT_xs08AI-mpTLUN8RhCBZXo7NLq_a8E3LmNOBEeyxFQHUZUmNNiz52edBXpgLqYm6CvrjPeweeQQdk-2Ar5T2wxGEyvFdl0YzHXQWn-sg7egBv78jCAcO3xloC5eRhicDirQfDiicMgQViBMHpSEtYVDXHg17DzsB_FMlQf3uzGg5lIambThDPqpog5qC-S9GFcHsZ5bGuwexTxTNAXkC3-jzL6BPRqEW-GanTS3QdDwWCsmFiubT49v9fOB8cZrUA54DLEqbHRDsQER3cDxWDLpxqcX3G6buO-TA4vuSAZxth3X4_ZgTThAHVXB4Q99xLF7Boi0GWo77lCIOPiHg7QjCpet4wgfwmXhsPGsWJa7wgT-UwI99DCbRa5IA5x-iDZVgNmIrTPgALmw-ZpdGS0n4AMJNn5LHiMtAyzWpbVgjgZ9o7wml8FGM4EZBD3xl0cc-tT1zQIUSCD_m5veZ2eM_w25tSg0PtPn4SrFFanpPi1IogRptWXw7nt_adkrhxHKdCUKNML45_xEwYndN_sUloBUBx5BFASNumzKgF8MZ4FcC7Uk7Aj_1vc-3YDxG-wLPaf7z198QfYwv9qAY__PX30ibK0f6P3_9jbWPYyoQggTCP3_9rUyXaeLUT33yc8KywQUl4cLebsjgwt7uJWGdi9YBZwLTbn8S_g9pZTyM",
+    "code": "eJztXdty4rjWvh4_hYqqXXt2NSSW5GPvpHcRkibpzqlDDp3cdAkswMEHYssQ-mreYd5wnuQv2SYYMI5JACf9900qyJKlpfXpWwfZ8s7_Hm0LDKjnm66zW4JbYglQp-UaptPZLV1dfq5opf99EnbOCeuetfcC0-JXPgk74b_AogNq7ZZ0sQQY8TqUXY_vhH-IJdCyiO-fEpvulvYDapk-KwHit6hj1CZXGhYZUa8EbGI6DbfVo6zuuUF_twRLoEkcw2S7pVPXoSXQJw7rUtc5IfeuV3eN3RLxSI8Qy0xcM534mt8lPeKZJTAw6fDENehuqVY9rjVKn4Q__tg5D3ttMMKAzwjbLdVcu2k61Ng_b5TAgFgB3S1JuooR3lJlTUKyjkvb6U0vXUasF7Q7Ntt00kZTFlY8cKjXGTW6JrWMpwYqzBzPweH5U1Woywre0qEOMUaatqjdeXfkmy1inZBH0w7sQ5Ndkh51nm6jQXHhED-bHr2gfqji8QDlRZVrrmXkrnxsdrrMMZ1O_tt3ievnrn1CHFJzE1XFrJpXjkd96g3oRBFQXjgrjT5NVsRbUEeyEtbe2Q6X0Cdh59KjFJAWMwe00aet3ZJS-iTs8H8B8yhNLCk8XlNHxm5JmlpLvEQsAcc1qL9bklSlrMiaWMZY1eUylkRRL2NdRXJZEjVFLUtIh7AsqVjTy5KmiWpZ0jVRKcuirillBSuSXgLMZBbdLR0PAKxAFK6bP3auLo7Df_7oMtb3P25vD4fDrT5hXbdNH02LbrVce7tPfN8c0IrfMy2rwqXYrlar1b3Ot2qtc9iqNxsH6M5njnLmOGrPGDy0a_cDs1utVnfDTrbjXna2-TSsYjZkSdSiKYFQkWEZIVXEZSQpEiwjWZKVMl-puIx0LOtlLCo6LGMozk6hpCjK9ESKuvg0nRirUlnCEkRPUyth7WmCoapNTbOsyJpeVjDEejTlZUXSoDI18biCtBXN_GH1sPW5Ub1jNbR_81XvfLs5Hd5dwZGH2_f0xjxAt8aDPUJtV_5x3Jcr_eaDfRVcIP3UU5zhnle7Z-Kp_nAuuW1xuCFNSboa6wtKoqyUoapjabHuFKzIZaRCSSwjFYuwjDRJlad1KqoYp2pW0vArNRteTepXghIaaxliUZnWNVaROq9xpFfwqjT-9UnjP_vHtydIObg9S2je_nHjHpCH68EZ_jowKqfS_nfL7Z7adV8O12Z7pND2w43St457xuCSVPpalQy_Xdbu2WkFf8MDOiD3la-HkvpjrYjAUJPKWJGksowwjgGC-KRylKhQU8uajHEZilDC06hBmqiXIVahNEaQpGOxDGWkKWUocx1GmII6lPhfHetjfGGIUBlJovaENUmH0hPiVIwW405VoVZGGoYcgxiLYyRqKtLKSEc6WoxKBKE6i01RHCM0YiBZwkoZKyqesJEi4xnkIh2n4VdWdKUsKTLHbIxlpKnLIFqWNLksK1iDT-hGChpjHMFIP1B9wruE0Dzqy4osYqmsyFBRy4qMoJhcB1ivKKtaB1edw9b-YfXsfO_i8XOjetu7sMXDvZPudYO2j896rPPz6Mvp3RFS9vuNM_VWu-zdnjX87qkEzcGN9YUeoL292-sv96164yCxbvwLW_nefOgPznBVatmPEZNWoUwOIeTr6PaI_Oyih6_No0rVHiH6865y72iBdUrG6-prlbW_yofNUXt2faFj3Do3xFNVVAd08LWl3xwi9wetjNfbj45Xuf-hKHPr7o-dyIv2oymLf4XriS-tEIglYDJq859j32W-Yoi3REUprriznbj_6hY55KiEOof7K5a7KqJ8i16R-XKfX_qiLktFEwCUVLg8DWiQt81FBlBBiylB0aG4FDEoqp5GD7LCjfkzJCEhPZMq8JgwMJ_nHLShiSvijNvqYWvvoXpofHsc7t8Pr1oXV536l4M7tje8PLq-cpxRaFMfnftZ7qh1Ljry19EBvr8y-rce7De-d087324-N27xXq9bvz69G8CHvfqD1Ty4CyykPDR_suHZ4Re_9aBjCXdO6U1XUfE8h1iNRvP4Tj2NbPMV7MsV136wgoe7xqhz_H3EfirzXOJ_xyJWbweGpeF9bOxT_UzF3sg5PzeSnKL8uB9Umlg_OZe-_nB_VIJOtfoKXlH0nLyiimvmFYzkTZKLKE9TjKKq8phoeAC9OrpR-FJfMelAhZNLTD188WOsYMhpSJr1l5GorpOSJEVUXkBMGKbTk6agCUkh9RmqkvWQpDZBWPqqCKs5PGztNcS6WzVgtrNTpyedHuzdN90z60hl90N2fiBX3YP64UVHrjPRO7qkpxfIWuT8dC3SuXjo3zzWm30jeLA1tbXfHTUPJ0EEDXR1iCHsdOj-d-n8pHtqf3aku07XOzskbt-_l2rXX774zPHjcPPyxnEUk4RO0Vep4rs1qHmtSnCBNEcV0eChXa37NXtMaI8P6mVTD52ku_bpUMffsPMQrInY-Dqb8JUmLyK2GQbUlIUMyFdZoqK6sCJffImKWk5O1RaSbwj-SUV9s-SLJFlaCwNzrngdD8s8J_QqNpYRXp6TNU0tkJk1VVXfJz9rkjRhaahrG-JqZUVcbSS4unZ3e9KqStrnw4Proz3zot781joYfb7-Imu-0kD7J3fSqHZ50zgNOvL-feRkHl8-nn37urfXFW_PLjwjcjYPjAzOpk1Sv05xOvfPpgNXb0C1U924PTrswMr-z6PLu-5dZdYJ_U7vVsrdvStKH9ShOrgMdEXr__yJ29dd_eEcDwZmt3I2kNQftv7jcr9SGyjnPzyXx7zLBb3THA7FvCQOxbwsDsW8NA7FvDwOxbxEDmE2k2_zTQbO6ByL_ni3gf9oUDbecYh_AtMIN9_m0v9RDUAd0rSosVtiXkBLwLdctlu6oaTvOgBG-3jVyf35raKB1akNOtFwTygjBmFk-4hR29-u8z9h7Tq1-e6fYzQsYpdAuHSWaeAQO95EiUpBVBzvU8ol8BAQy2Sj0FDF__P779M2CSxWmhUuRZjtpaRpBP2-67Falzgtytw9K9wQypYralKndtTqctxqIlx0ATAXxJcKF_CEmM_q60muqPJEnOh3LANamQw70SCzgVu33AH1Xw_bz57rs6ZlOr2csE02mExFsjSeEGnzSt2nLXd06TKadw0mG0yECUtBXLxyaXKpd8912Qq0e0xJfwlKmlSfTAYvm6YjuIap2B6z-Cyho7RtxXfP6PqvzujFCbg6RlcKk-EiYF2L-n5uOSYNJrJMylauk41aqCOHmbZpEGY6nZo3yrkW51pNJiZ5CYTXinND1md-tc0LsxZrU5xv-Jn4jHpVxkirl38pJltNqSgsB0-3WznJ5FqUh9SyKXv9ojykHrGMs3bV7-bU9lSLybRExcBtg_BCcb7jnuW6RtUxGsR51i6mNpnIFJYDwo1-eCUWCm_Sb8JpD-dke5zGCFQ92w2818OjNmpZ4bOvuebxqXbCrxgXFQeIsT9BLUrHj5juE5t0nhVr4l6ktU14G_wyGF8H4wqxyGphIp8H1oB6pp9f0ESLiXiJwsK12Oi6rd6QDPKLlGgxESlRuHIt5eLv1UU31YC59JF6zHSdvOuUWNalW_XsKT9z-kbFWe06dbgt8fP7iFMtEgFbVPxvv2jnsBE4Bn_FIJcw48oJsMYlxTmEvw6FbjJps0992vIIy2s-E_WTOaynwmIm4-0nKKH4i4RIxa3sjYRIG85brCpEek8BRW6hzgPPZKOz9oFFbeqwZ3U-1WzaOeQlPO6b3Ko4SxtO8EUOuzRff1ZLF-s2QAtDPintOfTNOJMrj_dggQnkoryVAmVeW8RXoExrC_kKlGnPC1jYWW6ZEi0STDUpHMu0Oh8ip6u8wmzTekPZItS95li2GASvMpj9bR9-24cCQ_SnvWavd-YcmmyJDeenFsldZ68HzhwQFq-ekPPzqO_zZz8dnw8oL5F6JuNgvaGk58zsQI_v928fRHcsHsj87ApG-rn19VQ_EX-PiwqC8DtIrBQQmK4rgoMFbMOcuBajTqNLLSunNFMtEsQSFoO4vMDVxx0rmyzhnyUbTPtn49KCVt_7yQ4VkEbZRHaoCPiee7Rl-vnRm6ifkGlSWMSDlPLc68bv92kAVEDmvmjvv0CZ1-b9FyjT2jIpBcp05LQ8SnxqjJ3yBvPMHs2_MbP4BsmnJ-M6YFwJPNUqyCa_l4ciioDGmjNJxaB9lZmk37bkd9alUDBsKutSINDXkHXZNIR_Z102mnUpIMhbb9alEGZZW9Zl06vv_WRd4OqC-jeVdikCv79C2kWZOzRp02mXqsW-JyZwqnQuxcJ1fxnY4SSkaR69eMLAgHgmcdjsGN6kQ_FyMV8kzrVrGss_rjLTaiIavwBSnlspUMLNpJA2LNTbiN82LPRmEmevFGrDaaONG-BN6Xz80uZ4pEu96Tkv3uRlz_G1IoXbgDOobBjSK0q0FJKS2DR5byiLtGGxfhXPaI15EnnDi3Klwesaki0bN7yryqVtKL-xKchvMAG1aa51PbofeLlUNb8ZOWmZFNGjYHLhDchYc13LcIfOBW25A_r8btvkbKW5homoPL4GJhfXEMzlWrQX_LQc9PpFex1YfCOxaeaJIeI2p3Q40ywR7E5fWCunLczyqHPHrb67LA9cyYS9-SzPasR8y1meFbo3byfLU6DaisvyFCj0-rI8KxTqV8zyFKHzjWV5ihBu_VmejUP6vWV5iiTvNWZ5ChTrV_GMfmd5Npfl2TRLvYMsTxGQX3OWp0iu3VSWp0AZN53l2TSLvbMsz1o4LZnlif7348-dX5t0CH66rv09fHKI_3f79N_x-FCm8Cvp4-qfhJ1Q1PjbJfz_yadL-K_4syWfhAvCneWP4KRaP6oJjZHDuvxb8NQAwzCEEc490zb5TUCDkXZbCFuHvX4EEAnfItk_AlE4svuW2TKZz39UDcMHGj-iHSqzsaYg_wuYTy90RAdvgfDr7-GM8B6Sw0SZw-yGFlCo8QRTZA3zDvEDkvn4bPJo2oENuGsifAiHfOQwallmhzotmjoknDmkpmuMhFqX-qxvEUYzxhN_feYj2KvsVfZWNjwpc3id0EQK53xsBqiTwGEWZf4Gpk1-Ztpc5gsNRqkF6h4lfJCvGBOcQtmJOwiD3gycKdmjoxYTjilhXeqBPf7jFWNL617N7J7YgRXC3CMWqEY_8g4Aon_xERybnS5zONVe8JsyskhNWuZIPNPpQOHIcx3AeXvV06A_2zl6QefxFNRcy3hOeihmjsAy2xS0LeL3hBNqmLEo4HNYknM4qd1ms7FNHDLd7QkveX232ewasND2xT1_C8xWzzd5nnQFPWeTaGx-jl2nk2J5JDnb8iCRq1sS50yPvpTpgdlMGtueC85VXpr1yRjmB0Wcp1Eo5-JR-ByRGiOhETjgfM78TA9o2vzMGaDXjDCbTGMTVA-IZ3BCSjdC65q9bKaNzFDVYeZDQFMN0ZLjQuKShghmE3C2JVrXpGXzcmyezpzRY5p1WnJQqV5gNi1HVuly6FYajLuCc9Zh2XnB4nJGE2Xzd2S4Xji-eCx5rBfK5vOE9arzHdNFxitjNKm9ZnN5wnhFvS6wXcv2ms3Oy9iuZXvOJuB19pxNrG_CaqJsgi3KaqJnaLV4q4mySbZQq4mz-bd4q4mzCbgQq4mz2Xj9VhNnE3PhVhNnU_imrCbO5vOE1ay5luv7xFqR4cTZdJ4wnE8dr8Z24myOXqMFw9k0vMae5eRiuKheHEx1fE-H1AJQqHmm7bsO-MJ_T3Wnouk-lCRDTa0DaaG9hFOXZu1s6qil50eN3tyosZ416thNOfjp2iOWlllWE7kEOKNaKIlZowk9GRxykzLvyUC8UMgPSI4IY_qEIXASWMzsWyb10pOtYpaksbNzwKjnEAvsBV7HdWZ4PkvYD1oKy0oRs302PZpktnH5LOPFqbfn08YwS5LQP6pbrme6gZ_iJM1IMeslzflJGYKlmo9XS4eypIt9q0bf7PGkePTrNUrKAtoiSRboNVWaTC6LvLFLkxEn1RfLEgZl5c2ztLZInNzOgJTJdNkO3MrWEIqF6RLXfxHM5CwhnvH4XipF5oLJLWKqOEqWOM_6j6umtnRBlxJIfU6gTIfzpQIttTiWEyjbn0r4rvvmwHToIs81S7LUfrOD1YTrekgsyx1yMkl3XZftWc4ORac9yLpHHJOtQmA5O8BcxnFduutldmmqNmXdkc9W0K-S6cW9VY9ZzfTI3qrHLGcajl_JY5Yzbcp78pjlTGPy3j1mWfuVPGY5k8vep8esZDLdO_GYlcyw8915zEpmnPkOPWYlM9R8hx6zkp10XpvHrCyza7g6v1XJzjGv029Vlsky75vEdh1jFd0uk2JeobusZbpwz7vLmjLdh7rQ8Vz8BC1UlnU8tUx37Hl3uaBRZ7pe0ajx2xt1pksVjVp6e6POEQbKb27Ueo4wUHlzo1YzvaFnw0BNmVAWmg0D1efDQCk0yFpKGKgu9s7xi8JANdNRisPA8Hkh3yKj9EdFFouLhBPTMV3HB10yoOBPpFWQ_p-FKuQPCCd8eJ6ouqA-9QbhW0DgoN02WyZ1WuEL1NHrGcIHKKa5L_ICf0xe5Nbk8pLVZxL-xki4cEfESokzZyZpPs6cjjSR8CfCFSRNTRZtt2mLceHP2m3KnT5f-PAnlCtQ-U8oF7Gs8YvlxEoI-Mw0LfDDXzlXmRsJceB6TAcmYV0e76U-R5MHWgYlVhq04jXzAYr_Aq0uHzsfN38vy6O-z5eNZSUqpcTCGatt4eSkAy91gjIdley4MYthllsReAmfXc10Up4JEl885Ex0vk6eZ7choHDW5ytpNp5a3fxnCrmUMJleTRQhrliYRehfgTBJZ-fq9Ojb1YFw2Q1trd2nBhUSJw6EZyJMCzT1EsQxJZ2AfgR7Fh-W0HADr0U_gn3P7fvAdOLy0OD0feFPKIoVKItTVHIwIPwc8fAAiAOHep0RaHRNahnCn1isSNOVGyyIau5Zbqv39Gan8KcsVrTpqnOvf4ILwqIzmjwyoNbYyKX0ElvHTvhtntA8hk2HXdOiwHYHXMm3buDNpMKA6QMoi__ifZjMB03iUzAgVkCFy67pA5NPY4s4oEkBcVzT4RPTHIEan20ipHumuV_WyQ7ls3CY2u8ye0GLQ_mlu13d2zpLd539JGHeUH7pbpd5xjsjlF-2Xyi-y1geiu8ymIfiu4zmofguw3kovst4HsJ3GdDr_28Cev13QL9EkKr_Dujzz9XvgD47aNHfXUCv_2IBvf4rBfT6rxTQ678D-vcT0EOxoIgeisWE9FAsLqaHYjFBPRQ3H9WPD02HyUPTYQWiEgh82qAt1zGiU3vDk7LaxPJpfPpYw3JZeCpY8lxfDu4jI3GkW6LW-FTGcR2UUmfqOPZxRZxScXyi4biOlHqz8GzWcRU5rQq1EiNSUmpEdnZSR02pE57UlpBeW1QHTeroKXVCVU5No1iKDyuLj0xb1CZxY_7Vy1xtcKINSmsTISU6fC0JFjQFFlxB2mvRkqbhWbjAdBWn4AWmaXoWMDBN2TOIgWnKnoYMTNP1LGZgmrJnQYPEHKhBaQtrDjYoVZ3ZsEF4edggKWcbKdFGXgZqOAk1pFfwa6GG0tQ-x0ypek-DGkpT_yzUUJr6Z6CG07Q_DTWcpvtZqOE0Vp2FGk5bb7NQw2nrbQ5qOFWd2VDDyvJQw-ryUONgyQ81KQk1rFeU10INp6l9FmpSqt7ToCalqX_ODKYb1SmoSWnan4aalKb7WahJaTQ7CzUpbb3NQk1KW29zUJNS1ZkNNUlfHmpyXqObgJqc1-jKiTZLGV05CU9NfCU25TTdzWJTTjeRKdiU0xQ4i005jStnfbRUqpx20tJWzCw2lbTFMotNZSFXJhCkpK2WOWwqeS1h8s55qTOBTSUvdSawqeSlzgQ2laWoc_bD2q_DpponeFBzRw9qnvBBTXUup3Cnpi2ZuehgId0lBVwYQyTQoeZYLWquIEJ7QRChvSCI0PJ6nQlsanm9zgQ2tdS1tgibs58Dex029TzY1HNjU8-DTf15bOp5sKnnwaaeB5t6DmzqOQPcl0S44ktCXPEF8OSpoKXxyfM4zwA0OnL9k7BTc5222QkvHzn9YHxP6lB7FGZzSsAJ7Cb1wqWynV4xzp1OqqpabCR3tscd7Jy6jPqf5j46BxrRpmMF1NwBdXyAt7C4JQrCwpo2JX7gUR9IurqFe4Aw4IXbjH0_zMkqirilh8V903FIy6JbgCeWfb6JC1qeyUArvnd4Qx9cOfyraTx_zrPPTouWwTX1fMJ4orXm2k3C-PGI_OYENHnKd5uECwn4_IML_wXJvDVPv7IuBfz-8VANEDj8ALZynLs9IR3afPp-0CElRjdwGPUA8Shw-zzVS6wtQQgVwLO84T9gaLIuqHtuwD86ZBG7zPtxwHiiSJvfgnfdNj2fAYs0I8Gjn60ubfX6PN07mUFN_m_YwA_5aFIuQ31LEMJkeTUxu7xqMzAtY04HRrjHVgZQlxUp3sTkh9OHeWEupAZFDPrjvW6bPIKuybbAV0r70Qgi5QSeR-OZDjtLznWYdvRB0N8ShD2X7wx0hPNYw5MBxdqPBhRNGYIKFlMHpWEpZVBXPo16jzoB_FsyYf3ezGg5lIamY7hDPqp4I5uC6U9DzeFzjMpo6plHDBruK4cXo-140CKeN5ragAV-0G6bj9QvA98F818NK4PZT22VwcxHmMpg8t2TcsrGBO9_6tsKIR7pQ2D2-_yzCVwSiCRgJoa1BSbf2-HIb5F-P9radIfh7sN4Vyn8SgPfHPIZGQHT8U0jmmWf2BxVRoeyLRB_iAj0ySiCG9_VdagFWq7PIm1y7cXA8fnzD1xDnIVM6vOZsShtdUEoUXwH12flUDaPWnxjZeq-Q76C-AZsuG4dl3X5_ZgbIYGvnvDEjL7rWryCRdsMtF3vKRcefszC3xKEc8_1hQ_gM_HZGB4WJZ7wgT-lwc_9DNHit0i4oD_EO0chPhJUInwAZw4fs0djzhA-gGh3q-Iz4jHQ9kzqGNZI4N9W8IVK9GxKeKOwh1Blj33q-OaAChUQfVYw6DPT5j-jbh1KDR90-PgqCTYy_Sf2ESrggrYt_iwCv7XjVqKJ5SgW-NcA-nzLyGe0L_Ac7D9__Q3RxyQ5hcX4n7_-RtpcOdL_-etvrH0cU5cQJjz--etvZbpME6d-6pOfE6sQXlBSLuxsRxZH2Nk-J6x71t7jzGU6nU_C_wHyNAhQ",
     "steps": [
       "leveling-1-12",
       "leveling-12-28",
@@ -10064,7 +9910,7 @@
     "treeVersion": "3_30",
     "patchHash": "c7a4330850eb17ef",
     "calibrated": true,
-    "checkedAt": "2026-11-30T17:01:37.546Z"
+    "checkedAt": "2026-11-30T21:05:48.800Z"
   },
   "ratings": {
     "tankiness": 7,
@@ -11331,7 +11177,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "f450a7950461",
+  "seedHash": "0f826c89ce4b",
   "guide": {
     "summary": {
       "text": "Cyclone of Tumult Slayer measures 497.3k at red maps and 660.9k at pinnacle. The staff crit cyclone layers Unwavering Stance, Versatile Combatant and a block/armour shell; The Stampede is the one measured unique, while Mageblood and Headhunter are optional.",
@@ -11357,7 +11203,7 @@
       "factsHash": "185188e638dfd432"
     },
     "maps": {
-      "text": "At red maps the build measures 497.3k damage, 19547 effective life and 8097 physical max hit. Keep the staff current and the block/armour flasks up.",
+      "text": "At red maps the build measures 497.3k damage, 19564 effective life and 8103 physical max hit. Keep the staff current and the block/armour flasks up.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -11365,10 +11211,10 @@
         "gates.maps-red.metrics.ehp",
         "gates.maps-red.metrics.maxHit"
       ],
-      "factsHash": "fdc4b0b8491419b4"
+      "factsHash": "dd6d77e879c822ea"
     },
     "bossing": {
-      "text": "Pinnacle measures 660.9k damage with 21613 effective life and 8828 physical max hit. Use the bossing link and keep the staff crit window up. Reserve Blood and Sand at red maps and pinnacle; Purity of Elements and Herald of Purity are listed in the setup but their intelligence requirements are far above the character's 44 intelligence, so they are not equippable until the gear supplies it. Lifetap pays the channel cost with life. Keep striking enemies so leech covers the cost, and release the channel when there is nothing to hit. The mana pool is left for utility skills.",
+      "text": "Pinnacle measures 660.9k damage with 21630 effective life and 8834 physical max hit. Use the bossing link and keep the staff crit window up. Reserve Blood and Sand at red maps and pinnacle; the trade body and helmet carry Intelligence suffixes, so Purity of Elements, Herald of Purity, Assassin's Mark, Automation, Cooldown Recovery and Vulnerability are equippable at 124 intelligence. Frostblink is capped below its maximum level to stay inside the same budget. Lifetap pays the channel cost with life. Keep striking enemies so leech covers the cost, and release the channel when there is nothing to hit. The mana pool is left for utility skills.",
       "status": "auto-retry",
       "signed": null,
       "facts": [
@@ -11377,7 +11223,7 @@
         "gates.endgame-pinnacle.metrics.maxHit",
         "gates.endgame-pinnacle.metrics.attributes.int"
       ],
-      "factsHash": "0da90b330c805332"
+      "factsHash": "b994a165059f18ff"
     }
   },
   "ratingEvidence": {
@@ -11395,41 +11241,46 @@
         "Chaos resistance is flask-supplied at pinnacle.",
         "Block chance depends on the shield and gear stage, so the early shell is weaker than the measured one."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.ehp",
+        "gates.endgame-pinnacle.metrics.maxHit",
+        "gates.endgame-pinnacle.metrics.chaosResist"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "ce8e89dcac75b0a1",
-      "factsHash": null
+      "claimHash": "89755c5cb6d68bf5",
+      "factsHash": "411dd3d6722f6382"
     },
     "singleTarget": {
       "axis": "singleTarget",
       "value": 8,
       "status": "ESTIMATED",
       "confidence": "low",
-      "rationale": "The corrected reservation leaves 152 unreserved mana at pinnacle with a 0-cost Lifetap link, but seven gems remain tolerated: Purity of Elements, Herald of Purity, Assassin's Mark, Frostblink, Automation, Cooldown Recovery and Vulnerability, all short of their intelligence requirements against 44. The 660,917 figure includes Vulnerability and Assassin's Mark in the measured setup, so it is not fully attainable until that debt is fixed; eight prices the intended package with that ceiling.",
+      "rationale": "The corrected reservation leaves 162 unreserved mana at pinnacle with a 0-cost Lifetap link, and the trade body and helmet now carry the intelligence suffixes that make Purity of Elements, Herald of Purity, Assassin's Mark, Automation, Cooldown Recovery and Vulnerability legal at 124 intelligence. Frostblink is capped at level 15. Eight prices the intended package without the old debt.",
       "evidence": [
-        "src/generated/builds/meta-cyclone-of-tumult-slayer.json gates.endgame-pinnacle.metrics: 660,917 damage and 152 unreserved mana against a 0 cost after the legal mana/attribute correction.",
-        "src/generated/builds/meta-cyclone-of-tumult-slayer.json gates.endgame-pinnacle.metrics.unmetAttributes: seven intelligence gems, including Purity of Elements at 100, Herald of Purity at 70, Assassin's Mark at 100, Frostblink at 159, Automation at 100, Cooldown Recovery at 93 and Vulnerability at 70, against 44 intelligence.",
+        "src/generated/builds/meta-cyclone-of-tumult-slayer.json gates.endgame-pinnacle.metrics: 660,917 damage and 162 unreserved mana against a 0 cost after the legal mana/attribute correction.",
+        "src/builds/gear/profiles.yaml: two trade intelligence suffixes take intelligence from 44 to 124, above Purity of Elements (100), Assassin's Mark (100), Automation (100), Cooldown Recovery (93), Herald of Purity (70) and Vulnerability (70).",
         "src/builds/meta-cyclone-of-tumult-slayer.yaml cons: \"Melee uptime\" is a weight-3 authored cost."
       ],
       "limitations": [
-        "Seven gems are tolerated in the measured setup, including Vulnerability and Assassin's Mark; the 660,917 figure is not fully attainable until they are legal.",
         "No sustained-uptime measurement exists; the figure is a snapshot.",
         "Mobile bosses remove the uptime the spin assumes."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "c809c1c96f6a7ffb",
-      "factsHash": null
+      "claimHash": "8a52f91687793c93",
+      "factsHash": "598b95458f47bf86"
     },
     "clear": {
       "axis": "clear",
@@ -11445,15 +11296,17 @@
         "No pack-density observation exists.",
         "The spin constrains movement choice, which the estimate assumes the player can manage."
       ],
-      "facts": [],
+      "facts": [
+        "gates.maps-red.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "527b4462d44967d6",
-      "factsHash": null
+      "claimHash": "500ddd00d70a875c",
+      "factsHash": "82ccb3b48c0135bf"
     },
     "cost": {
       "axis": "cost",
@@ -11492,15 +11345,19 @@
         "The positive pool removes the old sustain finding, but the late Cyclone of Tumult swap is still unplayed in a campaign setting.",
         "No campaign playtest exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.leveling-28-38.metrics.manaUnreserved",
+        "gates.leveling-38-68.metrics.manaUnreserved",
+        "gates.leveling-28-38.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "f9a003ce05bbc347",
-      "factsHash": null
+      "claimHash": "9d08a92062265c69",
+      "factsHash": "909326f41873e530"
     }
   },
   "medal": "B"

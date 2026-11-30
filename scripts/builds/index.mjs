@@ -19,6 +19,11 @@ import {
 
 const NON_BUILD_FILES = new Set(['index.json', 'calibration.json', 'pob-links.json']);
 
+/** A Fast clear note is only honest when the published clear rating earns it. */
+export const FAST_CLEAR_MIN = 9;
+/** A Tanky note is only honest when the published tankiness rating earns it. */
+export const TANKY_MIN = 8;
+
 /** The catalogued detail files, in the order the index has always used. */
 export function compiledBuildFiles(outDir) {
   return readdirSync(outDir)
@@ -43,11 +48,39 @@ function stepBand(build, id) {
 }
 
 /**
+ * The single note chip a build may carry, chosen by family/mechanic and gated
+ * by its published rating. A missing rating earns nothing.
+ */
+function noteChipFor(build) {
+  const clear = build.ratings?.clear ?? 0;
+  const tankiness = build.ratings?.tankiness ?? 0;
+  if (build.family === 'bow') {
+    return clear >= FAST_CLEAR_MIN
+      ? { label: 'Fast clear', kind: 'note', title: 'A single arrow clears packs at range.' }
+      : null;
+  }
+  if (build.family !== 'melee') return null;
+  if (build.mainSkill === 'Flicker Strike') {
+    return clear >= FAST_CLEAR_MIN
+      ? { label: 'Fast clear', kind: 'note', title: 'Flicker teleports through the pack.' }
+      : null;
+  }
+  return tankiness >= TANKY_MIN
+    ? { label: 'Tanky', kind: 'note', title: 'Armour, life and ascendancy defences carry the tank.' }
+    : null;
+}
+
+/**
  * Catalogue chips. SSF is the gate for every published build; the playstyle
  * comes from the family, with Totems layered on when the guide is built around
  * a totem skill; Hardcore is only claimed when the measured defensive
  * thresholds at red maps and pinnacle are met, Boss killer only for a signed
  * non-provisional single-target record.
+ *
+ * The note chip follows the published ratings, not the family alone: a bow
+ * build whose clear is only 8 is a good mapper, not a Fast clear build. The
+ * family or mechanic still chooses the wording (bow, Flicker, melee tank), but
+ * the claim needs clear >= 9 or tankiness >= 8 to appear at all.
  */
 export function chipsFor(build) {
   const chips = [];
@@ -124,14 +157,7 @@ export function chipsFor(build) {
       title: 'Single-target damage is the build’s defining strength.',
     });
   }
-  const note =
-    build.family === 'bow'
-      ? { label: 'Fast clear', kind: 'note', title: 'A single arrow clears packs at range.' }
-      : build.family === 'melee'
-        ? build.mainSkill === 'Flicker Strike'
-          ? { label: 'Fast clear', kind: 'note', title: 'Flicker teleports through the pack.' }
-          : { label: 'Tanky', kind: 'note', title: 'Armour, life and ascendancy defences carry the tank.' }
-        : null;
+  const note = noteChipFor(build);
   if (note) chips.push(note);
   return chips;
 }

@@ -1,5 +1,5 @@
 {
-  "version": "40c675dfd7dd87cc",
+  "version": "f61819718e656848",
   "builds": [
     {
       "id": "absolution-guardian",
@@ -11,7 +11,7 @@
       "summary": "Absolution turns a single cast into a squad of lightning sentinels that keep attacking while you move. The Guardian shell supplies the defences and the relic army, so the build is a relaxed mapper that still has a real boss rotation, and it needs no unique.",
       "status": "verified",
       "seedHash": "55e3032e23b9",
-      "editorialHash": "4364dac3e255eec2",
+      "editorialHash": "286668288fa907c3",
       "calibrated": true,
       "verifiedAt": "2026-11-29T22:59:58.465Z",
       "ratings": {
@@ -228,7 +228,7 @@
       "summary": "Animate Weapon turns the weapons a map drops into a temporary melee army. Each cast adds another animated blade, so the build snowballs through a map and then carries the same swarm into the boss room. It needs no unique, only weapons on the ground and a Necromancer shell to keep them alive.",
       "status": "verified",
       "seedHash": "0012d453f4a4",
-      "editorialHash": "fb010ed92ac61415",
+      "editorialHash": "216d7fddd5e990d6",
       "calibrated": true,
       "verifiedAt": "2026-11-29T22:59:58.199Z",
       "ratings": {
@@ -445,7 +445,7 @@
       "summary": "Arc Elementalist casts one lightning spell and lets the chains do the aiming, then pays for the single target with the tools the ascendancy already owns. Shaper of Storms guarantees the shock, Mastermind of Discord makes the Wave of Conviction exposure stronger, and Elemental Overload keeps its damage bonus up from Arc's own critical strikes. The defence is a large life pool, capped resistances, Saffell's Frame's maximum resistances, Determination armour, Arctic Armour while stationary and the endurance charges from Enduring Cry. Cerberus Limb and Saffell's Frame are the only required uniques, both cheap.",
       "status": "verified",
       "seedHash": "82a84f38efa7",
-      "editorialHash": "7626cd53c26761ed",
+      "editorialHash": "a141fe7976feb672",
       "calibrated": true,
       "verifiedAt": "2026-11-29T22:59:58.078Z",
       "ratings": {
@@ -666,7 +666,7 @@
       "summary": "The Tendrils totem is the default link: Lightning Tendrils of Eccentricity channels a semicircle in front of the totem, and every fifth pulse is stronger (a much larger area and an automatic critical strike). Marylene's Fallacy multiplies that guaranteed critical strike into the boss hit and Lioneye's Remorse is the armour and life behind the flasks; Arc sits in the four-link helmet for open layouts. The measured damage is per totem. Both required uniques are cheap common drops; there is no expensive required unique.",
       "status": "verified",
       "seedHash": "3ab8eb61a2ab",
-      "editorialHash": "79ade2192f1bbc97",
+      "editorialHash": "805938d29c0d310b",
       "calibrated": true,
       "verifiedAt": "2026-11-29T22:59:58.023Z",
       "ratings": {
@@ -902,7 +902,7 @@
       "summary": "League-start melee build. Boneshatter trades a little life for stacks, so the gear is armour and resistances, the axe is a rare with attack speed, and the ascendancy makes the trauma survivable. Herald of Purity and Vulnerability turn the axe into damage, and no unique is required, which is what a strength build needs on day one of a solo league.",
       "status": "verified",
       "seedHash": "f6335f62b81e",
-      "editorialHash": "9ab341b100735cba",
+      "editorialHash": "0e3fccc4d03f8d3d",
       "calibrated": true,
       "verifiedAt": "2026-11-29T22:59:58.205Z",
       "ratings": {
@@ -1122,7 +1122,7 @@
       "summary": "A block tank that hits back. Retaliation skills in 3.30 cannot be used until you block a hit, so the build is built around blocking: Determined Survivor turns any equipped shield into a flat 50% block chance, More Than Skill makes the roll lucky, and Crushing Fist - a slam with 2193% damage effectiveness at gem level 20 - is the payoff. The axe and shield are rares, so nothing here waits on a unique; the defence is armour, 75% block and life.",
       "status": "verified",
       "seedHash": "619018292455",
-      "editorialHash": "7debfd544f4019f9",
+      "editorialHash": "c0062c4eb133b14c",
       "calibrated": true,
       "verifiedAt": "2026-11-29T22:59:58.160Z",
       "ratings": {
@@ -1349,7 +1349,7 @@
       "summary": "Two-handed Cyclone on the Juggernaut shell. The axe and the budget armour are the damage and defence; the ascendancy supplies endurance charges, recovery and stun immunity. No required unique.",
       "status": "verified",
       "seedHash": "dd7396e0a408",
-      "editorialHash": "dce43b311d318229",
+      "editorialHash": "4f1eec3e4e70a5cb",
       "calibrated": true,
       "verifiedAt": "2026-11-29T22:59:58.078Z",
       "ratings": {
@@ -1430,11 +1430,6 @@
           "label": "Hardcore",
           "kind": "defence",
           "title": "Passes the published defensive thresholds at red maps and pinnacle. Still a guide, not a guarantee."
-        },
-        {
-          "label": "Tanky",
-          "kind": "note",
-          "title": "Armour, life and ascendancy defences carry the tank."
         }
       ],
       "gateSteps": [
@@ -1563,10 +1558,10 @@
       "mainSkill": "Essence Drain",
       "summary": "Chaos damage over time on the Occultist shell. Essence Drain and Contagion spread through a pack, Wither and Despair amplify the damage, and the build spends most of its time moving. No required unique.",
       "status": "verified",
-      "seedHash": "4f72ff66d6b2",
-      "editorialHash": "09f7b5de7862d41d",
+      "seedHash": "11cc5ae01aec",
+      "editorialHash": "db37f541cf1202bb",
       "calibrated": true,
-      "verifiedAt": "2026-11-30T16:51:51.688Z",
+      "verifiedAt": "2026-11-30T21:05:39.064Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 6,
@@ -1782,7 +1777,7 @@
       "summary": "Flicker Strike on the Slayer shell. The build spends frenzy charges to teleport-strike through a pack, and Blood Rage plus Slayer leech keep the charges and life coming back. No required unique.",
       "status": "verified",
       "seedHash": "92b85093e5ca",
-      "editorialHash": "055133a418417503",
+      "editorialHash": "8b63c2680cef37a4",
       "calibrated": true,
       "verifiedAt": "2026-11-29T23:00:01.624Z",
       "ratings": {
@@ -1858,11 +1853,6 @@
         {
           "label": "Melee",
           "kind": "playstyle"
-        },
-        {
-          "label": "Fast clear",
-          "kind": "note",
-          "title": "Flicker teleports through the pack."
         }
       ],
       "gateSteps": [
@@ -1991,10 +1981,10 @@
       "mainSkill": "Ice Nova",
       "summary": "Ice Nova is a self-cast cold nova: the Elementalist shell turns every hit into chill and freeze, so packs stop moving before they reach you. The build is a straightforward crit caster with no required unique, and the same sceptre and spirit shield carry it from white maps to pinnacle.",
       "status": "verified",
-      "seedHash": "eaba1059a097",
-      "editorialHash": "237f5511e1bd6a3e",
+      "seedHash": "a8bd52636de7",
+      "editorialHash": "8af492ee48fc37bd",
       "calibrated": true,
-      "verifiedAt": "2026-11-30T16:51:55.126Z",
+      "verifiedAt": "2026-11-30T21:36:11.912Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 6,
@@ -2094,21 +2084,21 @@
           "id": "leveling-28-38",
           "pass": true,
           "level": 38,
-          "dps": 1306,
+          "dps": 1234,
           "band": "until-28"
         },
         {
           "id": "leveling-38-68",
           "pass": true,
           "level": 68,
-          "dps": 33569,
+          "dps": 31049,
           "band": "until-68"
         },
         {
           "id": "maps-white",
           "pass": true,
           "level": 80,
-          "dps": 40525,
+          "dps": 37099,
           "band": "maps-early"
         },
         {
@@ -2209,10 +2199,10 @@
       "mainSkill": "Ice Shot",
       "summary": "Cold bow build with the same league-start shell as Lightning Arrow. Ice Shot converts physical damage to cold, freezes the first pack, and turns a rare bow into the main damage slot. No required unique.",
       "status": "verified",
-      "seedHash": "ff1aed95bee4",
-      "editorialHash": "9cf62bd859f1f851",
+      "seedHash": "9216374bea9b",
+      "editorialHash": "097d5128e7895627",
       "calibrated": true,
-      "verifiedAt": "2026-11-30T16:52:55.120Z",
+      "verifiedAt": "2026-11-30T21:05:43.156Z",
       "ratings": {
         "tankiness": 4,
         "singleTarget": 6,
@@ -2286,11 +2276,6 @@
         {
           "label": "Ranged",
           "kind": "playstyle"
-        },
-        {
-          "label": "Fast clear",
-          "kind": "note",
-          "title": "A single arrow clears packs at range."
         }
       ],
       "gateSteps": [
@@ -2312,21 +2297,21 @@
           "id": "leveling-28-38",
           "pass": true,
           "level": 38,
-          "dps": 919,
+          "dps": 911,
           "band": "until-28"
         },
         {
           "id": "leveling-38-68",
           "pass": true,
           "level": 68,
-          "dps": 23063,
+          "dps": 20697,
           "band": "until-68"
         },
         {
           "id": "maps-white",
           "pass": true,
           "level": 80,
-          "dps": 39320,
+          "dps": 35714,
           "band": "maps-early"
         },
         {
@@ -2423,10 +2408,10 @@
       "mainSkill": "Lightning Arrow",
       "summary": "League-start bow build. One skill in the body armour, a physical bow with attack speed, and gem levels carry the damage: nothing here needs a unique, so the same gear works on day one of a solo league. It is the second build the pipeline proves, and the first that is not a minion one.",
       "status": "verified",
-      "seedHash": "0ccb80db474d",
-      "editorialHash": "52c7da0b595dff24",
+      "seedHash": "bd6c83cb81b2",
+      "editorialHash": "13fb6f80df481c8e",
       "calibrated": true,
-      "verifiedAt": "2026-11-30T16:49:09.047Z",
+      "verifiedAt": "2026-11-30T21:05:43.187Z",
       "ratings": {
         "tankiness": 4,
         "singleTarget": 6,
@@ -2500,11 +2485,6 @@
         {
           "label": "Ranged",
           "kind": "playstyle"
-        },
-        {
-          "label": "Fast clear",
-          "kind": "note",
-          "title": "A single arrow clears packs at range."
         }
       ],
       "gateSteps": [
@@ -2526,21 +2506,21 @@
           "id": "leveling-28-38",
           "pass": true,
           "level": 38,
-          "dps": 770,
+          "dps": 757,
           "band": "until-28"
         },
         {
           "id": "leveling-38-68",
           "pass": true,
           "level": 68,
-          "dps": 21704,
+          "dps": 18611,
           "band": "until-68"
         },
         {
           "id": "maps-white",
           "pass": true,
           "level": 80,
-          "dps": 31056,
+          "dps": 24988,
           "band": "maps-early"
         },
         {
@@ -2638,7 +2618,7 @@
       "summary": "Ranged Animate Weapon of Ranged Arms Necromancer: a poison firing line of animated bows, supported by spectres and an Animate Guardian. The trade version adds The Covenant, Darkness Enthroned and Ashes of the Stars; Ashes is pinnacle-only. Bone Offering and Mistress of Sacrifice provide the block shell, and levels with Absolution until the transfigured weapon gem is available.",
       "status": "verified",
       "seedHash": "171d1a1c4ce1",
-      "editorialHash": "3f6262fc3418a93c",
+      "editorialHash": "d84e5db11fa20551",
       "calibrated": true,
       "verifiedAt": "2026-11-30T16:54:40.084Z",
       "ratings": {
@@ -2857,10 +2837,10 @@
       "mainSkill": "Cyclone of Tumult",
       "summary": "Cyclone of Tumult Slayer: a staff crit cyclone with Unwavering Stance, Versatile Combatant and a block/armour shell. The trade version uses The Stampede as its one core unique; Mageblood and Headhunter are optional min-max items. Level with Splitting Steel and Static Strike, swap to Cyclone after the first lab, and change to the transfigured gem once it is available.",
       "status": "verified",
-      "seedHash": "f450a7950461",
-      "editorialHash": "aa22fd5f986b4834",
+      "seedHash": "0f826c89ce4b",
+      "editorialHash": "25fe64604bbecd0f",
       "calibrated": true,
-      "verifiedAt": "2026-11-30T17:01:37.546Z",
+      "verifiedAt": "2026-11-30T21:05:48.800Z",
       "ratings": {
         "tankiness": 7,
         "singleTarget": 8,
@@ -2935,11 +2915,6 @@
         {
           "label": "Melee",
           "kind": "playstyle"
-        },
-        {
-          "label": "Tanky",
-          "kind": "note",
-          "title": "Armour, life and ascendancy defences carry the tank."
         }
       ],
       "gateSteps": [
@@ -2968,14 +2943,14 @@
           "id": "leveling-38-68",
           "pass": true,
           "level": 68,
-          "dps": 60560,
+          "dps": 60200,
           "band": "until-68"
         },
         {
           "id": "maps-white",
           "pass": true,
           "level": 80,
-          "dps": 129032,
+          "dps": 127937,
           "band": "maps-early"
         },
         {
@@ -3080,12 +3055,12 @@
       "summary": "Storm Burst of Repulsion Crit Totems is a league starter first: Rolling Magma and Holy Flame Totem carry the campaign, Firestorm bridges the gap before the totem swap, and Storm Burst goes on Spell Totem from Act 4. After the campaign the transfigured gem takes over and the trade build adds crit, block, Mind over Matter and four totems. Ashes of the Stars and Anathema are the pinnacle uniques; the Shaper shield is the fourth totem and the block package.",
       "status": "verified",
       "seedHash": "0affc34cb388",
-      "editorialHash": "454031259dcd1515",
+      "editorialHash": "2b92f20ffb95c975",
       "calibrated": true,
       "verifiedAt": "2026-11-29T23:00:06.968Z",
       "ratings": {
         "tankiness": 8,
-        "singleTarget": 9,
+        "singleTarget": 8,
         "clear": 7,
         "cost": 4,
         "leveling": 6
@@ -3102,11 +3077,11 @@
         },
         "singleTarget": {
           "axis": "singleTarget",
-          "value": 9,
-          "status": "UNMEASURED",
-          "confidence": null,
+          "value": 8,
+          "status": "ESTIMATED",
+          "confidence": "low",
           "provisional": true,
-          "legacy": true,
+          "legacy": false,
           "signOff": "missing"
         },
         "clear": {
@@ -3309,7 +3284,7 @@
       "summary": "Penance Brand attaches to a pack, charges up and then detonates for a large ignite. The Elementalist Shaper of Flames node makes every hit able to ignite, so the build is a fire-and-forget brand that keeps burning while you place the next one, and it needs no unique.",
       "status": "verified",
       "seedHash": "d44391d0cffc",
-      "editorialHash": "9d3aaaadbf5d1852",
+      "editorialHash": "1efa466e8b2ae273",
       "calibrated": true,
       "verifiedAt": "2026-11-29T23:00:01.982Z",
       "ratings": {
@@ -3520,10 +3495,10 @@
       "mainSkill": "Animate Weapon of Ranged Arms",
       "summary": "Animate Weapon of Ranged Arms turns dropped ranged weapons into a poison firing line: each animated bow keeps shooting while you move, and the Necromancer shell keeps the swarm alive. The build needs no unique, only weapons on the ground and a Necromancer to command them.",
       "status": "verified",
-      "seedHash": "94d5e70374af",
-      "editorialHash": "48eef2986c258390",
+      "seedHash": "2cdc77e8f89b",
+      "editorialHash": "ce09d8aafd553db8",
       "calibrated": true,
-      "verifiedAt": "2026-11-30T16:51:58.482Z",
+      "verifiedAt": "2026-11-30T21:05:46.584Z",
       "ratings": {
         "tankiness": 6,
         "singleTarget": 7,
@@ -3734,10 +3709,10 @@
       "mainSkill": "Righteous Fire",
       "summary": "Righteous Fire on the Chieftain shell: a tanky fire aura that burns enemies while you walk, backed by armour, life regeneration and fire resistance. Fire Trap levels the character, then Righteous Fire comes online at red maps with Purity of Fire, Vitality and Enduring Cry making the self-burn net positive. Malevolence and Flammability carry the damage; the legal jewel caps keep the single-target and clear numbers modest, but the build is cheap, forgiving and has no required unique.",
       "status": "verified",
-      "seedHash": "2d7fcdfd9006",
-      "editorialHash": "8853f84979b5119b",
+      "seedHash": "1f120a63724d",
+      "editorialHash": "f66ac437674e90e9",
       "calibrated": true,
-      "verifiedAt": "2026-11-30T16:51:58.495Z",
+      "verifiedAt": "2026-11-30T21:05:47.050Z",
       "ratings": {
         "tankiness": 8,
         "singleTarget": 7,
@@ -3958,7 +3933,7 @@
       "summary": "The mage skeletons cast projectile spells from range, so clear starts where the melee skeleton build is still walking to the pack. Bone Offering and Mistress of Sacrifice turn the offering into a defensive layer for the character, and the Covens bodyguard viscera puts hits on the minions first. Level on plain skeletons, take the transfigured gem from the Divine Font, and no unique is required.",
       "status": "verified",
       "seedHash": "ddc457e5c61f",
-      "editorialHash": "e8ebd94a77d76bd3",
+      "editorialHash": "3114996ac3a2d0a9",
       "calibrated": true,
       "verifiedAt": "2026-11-29T23:00:05.352Z",
       "ratings": {
@@ -4174,10 +4149,10 @@
       "mainSkill": "Smite of Divine Judgement",
       "summary": "Smite of Divine Judgement is a lightning melee strike that calls a second bolt down on nearby enemies, so one swing hits the pack and the rare behind it. The Inquisitor critical package ignores elemental resistances, and the build needs no unique.",
       "status": "verified",
-      "seedHash": "cb55708a6f6a",
-      "editorialHash": "fa8dd3cda2aa6ae9",
+      "seedHash": "e7a4618e8535",
+      "editorialHash": "666050e3c2ac141a",
       "calibrated": true,
-      "verifiedAt": "2026-11-30T16:48:22.666Z",
+      "verifiedAt": "2026-11-30T21:05:46.967Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 6,
@@ -4251,11 +4226,6 @@
         {
           "label": "Melee",
           "kind": "playstyle"
-        },
-        {
-          "label": "Tanky",
-          "kind": "note",
-          "title": "Armour, life and ascendancy defences carry the tank."
         }
       ],
       "gateSteps": [
@@ -4298,7 +4268,7 @@
           "id": "maps-red",
           "pass": true,
           "level": 90,
-          "dps": 18931,
+          "dps": 22026,
           "band": "maps-red"
         },
         {
@@ -4385,7 +4355,7 @@
       "summary": "Necromancer with a specific spectre: four Slave Drivers from the Templar Courts. The spectres do the damage, the gear is the same caster shell as the skeleton build, and no unique is required. A deliberately low-APM Dad build.",
       "status": "verified",
       "seedHash": "caea2c520992",
-      "editorialHash": "b3661d40c289d264",
+      "editorialHash": "7504baf518dd6647",
       "calibrated": true,
       "verifiedAt": "2026-11-29T22:59:49.415Z",
       "ratings": {
@@ -4607,7 +4577,7 @@
       "summary": "Golem Elementalist with a small Stone Golem pack. The golems are permanent, aggressive and easy to keep alive; the same caster gear as the Witch minion builds carries them. No required unique, low APM and a good Dad build.",
       "status": "verified",
       "seedHash": "5f97a47d7706",
-      "editorialHash": "5e7a8ce47d52c33b",
+      "editorialHash": "6d9450cd4137b42f",
       "calibrated": true,
       "verifiedAt": "2026-11-30T16:51:58.897Z",
       "ratings": {
@@ -4829,7 +4799,7 @@
       "summary": "League-start minion build that trades skeletons for a swarm of raging spirits. The spirits are temporary, aggressive and scale with minion damage, so the same budget caster gear that proves the skeleton build proves this one. No required unique.",
       "status": "verified",
       "seedHash": "78d56e7c52dd",
-      "editorialHash": "07efa66c221c5b92",
+      "editorialHash": "f4d0f4d1bd16d3fb",
       "calibrated": true,
       "verifiedAt": "2026-11-29T23:01:11.359Z",
       "ratings": {
@@ -5051,7 +5021,7 @@
       "summary": "League-start minion build. Skeletons do the damage, so a bad weapon is not a brick: cap your resistances, keep your minions alive, and the damage arrives with the gem levels. No required uniques, which is why it is the first build the pipeline proves.",
       "status": "verified",
       "seedHash": "ee2c7b2e8dd1",
-      "editorialHash": "55e60f52833498ab",
+      "editorialHash": "9a74c27563ba4c35",
       "calibrated": true,
       "verifiedAt": "2026-11-29T23:00:08.640Z",
       "ratings": {
@@ -5272,10 +5242,10 @@
       "mainSkill": "Winter Orb",
       "summary": "Winter Orb is a channel-and-run cold skill: hold the button until the orb is charged, then move while it keeps firing. The Elementalist shell adds chill, exposure and a lightning-free damage package, so the build maps with almost no aiming and no required unique.",
       "status": "verified",
-      "seedHash": "eff4108da0fc",
-      "editorialHash": "897ddff99e578a79",
+      "seedHash": "9b7351f3231d",
+      "editorialHash": "eb1ca889bc240681",
       "calibrated": true,
-      "verifiedAt": "2026-11-30T16:52:01.883Z",
+      "verifiedAt": "2026-11-30T21:36:18.274Z",
       "ratings": {
         "tankiness": 5,
         "singleTarget": 6,
@@ -5368,28 +5338,28 @@
           "id": "leveling-12-28",
           "pass": true,
           "level": 28,
-          "dps": 698,
+          "dps": 817,
           "band": "until-28"
         },
         {
           "id": "leveling-28-38",
           "pass": true,
           "level": 38,
-          "dps": 1242,
+          "dps": 1187,
           "band": "until-28"
         },
         {
           "id": "leveling-38-68",
           "pass": true,
           "level": 68,
-          "dps": 21127,
+          "dps": 19543,
           "band": "until-68"
         },
         {
           "id": "maps-white",
           "pass": true,
           "level": 80,
-          "dps": 29350,
+          "dps": 26174,
           "band": "maps-early"
         },
         {

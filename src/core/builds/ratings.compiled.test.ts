@@ -12,6 +12,7 @@ import {
   ratingClaimHash,
   ratingFactsHash,
 } from './ratingEvidence.ts';
+import { getGuidePath } from './guide.ts';
 import { catalogueVersionFor } from './catalogueDigest.ts';
 // @ts-expect-error -- the build-pipeline helper is plain ESM without a declaration file.
 import { buildCatalogueIndex } from '../../../scripts/builds/index.mjs';
@@ -82,6 +83,49 @@ describe('compiled rating records', () => {
         expect(record.confidence, `${build.id}/${record.axis}`).toBeNull();
         expect(record.signOff, `${build.id}/${record.axis}`).toBe('missing');
       }
+    }
+  });
+
+  it('binds a scalar measured fact to every axis that has one', () => {
+    // A re-measurement only marks a claim stale when the claim cites the
+    // measured value. Cost has no scalar game fact (uniques.core is an array),
+    // so its record stays empty and documents the gap in the seed.
+    const mapped = {
+      tankiness: [
+        'gates.endgame-pinnacle.metrics.ehp',
+        'gates.endgame-pinnacle.metrics.maxHit',
+        'gates.endgame-pinnacle.metrics.chaosResist',
+      ],
+      singleTarget: ['gates.endgame-pinnacle.metrics.dps'],
+      clear: ['gates.maps-red.metrics.dps'],
+      leveling: [
+        'gates.leveling-28-38.metrics.manaUnreserved',
+        'gates.leveling-38-68.metrics.manaUnreserved',
+        'gates.leveling-28-38.metrics.dps',
+      ],
+    } as const;
+    for (const build of builds) {
+      for (const axis of ['tankiness', 'singleTarget', 'clear', 'leveling'] as const) {
+        const record = build.ratingEvidence![axis];
+        if (record.status === 'UNMEASURED') continue;
+        const available = mapped[axis].filter(
+          (path) => getGuidePath(build, path) !== undefined,
+        );
+        expect(record.facts.length, `${build.id}/${axis}`).toBeGreaterThan(0);
+        for (const path of available) {
+          expect(record.facts, `${build.id}/${axis}`).toContain(path);
+        }
+        for (const path of record.facts) {
+          const value = getGuidePath(build, path);
+          expect(value, `${build.id}/${axis} ${path}`).toBeDefined();
+          expect(value, `${build.id}/${axis} ${path}`).not.toBeNull();
+          expect(typeof value, `${build.id}/${axis} ${path}`).not.toBe('object');
+        }
+        expect(record.factsHash, `${build.id}/${axis}`).toBe(
+          ratingFactsHash(build, record.facts),
+        );
+      }
+      expect(build.ratingEvidence!.cost.facts, `${build.id}/cost`).toEqual([]);
     }
   });
 

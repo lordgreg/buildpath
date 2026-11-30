@@ -10539,15 +10539,19 @@
         "The minion screen and the pinnacle uniques are both assumed; losing either changes the picture.",
         "The chaos cap is flask-supplied."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.ehp",
+        "gates.endgame-pinnacle.metrics.maxHit",
+        "gates.endgame-pinnacle.metrics.chaosResist"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "8245059451518f6c",
-      "factsHash": null
+      "claimHash": "60a616d9f446f533",
+      "factsHash": "0cd6d08bd484737d"
     },
     "singleTarget": {
       "axis": "singleTarget",
@@ -10564,15 +10568,17 @@
         "Blade count, expiry and re-summon time are assumptions.",
         "Pinnacle reports no unmet attributes, so the blades' damage model is legal; the unproven parts are the eight-blade count, blade expiry and re-summon uptime, and poison ramp."
       ],
-      "facts": [],
+      "facts": [
+        "gates.endgame-pinnacle.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "c726873fecca49fe",
-      "factsHash": null
+      "claimHash": "9810f07b55069287",
+      "factsHash": "81545e1a7d6d9c2e"
     },
     "clear": {
       "axis": "clear",
@@ -10588,15 +10594,17 @@
         "Weapon availability on the ground is not measured.",
         "No pack-density observation exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.maps-red.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "ccc904f94fb43a62",
-      "factsHash": null
+      "claimHash": "276507302e6f7a04",
+      "factsHash": "f0fbd49d9682f0d0"
     },
     "cost": {
       "axis": "cost",
@@ -10636,15 +10644,19 @@
         "The positive mana pools remove the old sustain finding; the late level-80 swap is still the route's practical cost.",
         "No campaign playtest exists."
       ],
-      "facts": [],
+      "facts": [
+        "gates.leveling-28-38.metrics.manaUnreserved",
+        "gates.leveling-38-68.metrics.manaUnreserved",
+        "gates.leveling-28-38.metrics.dps"
+      ],
       "comparator": null,
       "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "5f3aea886b5630fb",
-      "factsHash": null
+      "claimHash": "78932c0b58689975",
+      "factsHash": "df5e58defbcc5e78"
     }
   },
   "medal": "B"

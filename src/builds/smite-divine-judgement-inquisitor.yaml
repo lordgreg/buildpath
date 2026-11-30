@@ -56,6 +56,7 @@ ratingEvidence:
     limitations:
       - >-
         The physical maximum hit is the weak point at pinnacle.
+    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
   singleTarget:
     status: ESTIMATED
     confidence: low
@@ -83,6 +84,7 @@ ratingEvidence:
         higher or lower than the estimate.
       - >-
         No sustained-uptime measurement exists.
+    facts: [gates.endgame-pinnacle.metrics.dps]
   clear:
     status: ESTIMATED
     confidence: low
@@ -96,15 +98,13 @@ ratingEvidence:
         and nearby" is credited and "Melee range" is a weight-3 con.
       - >-
         src/generated/builds/smite-divine-judgement-inquisitor.json
-        gates.maps-red.metrics: 19k damage at red maps.
+        gates.maps-red.metrics: 22,026 damage at red maps.
     limitations:
       - >-
         The nearby-hit radius is small against spread packs.
       - >-
-        Multistrike is tolerated at red maps (dex 48 against 44), so the red-map
-        clear link is not fully legal.
-      - >-
         No gameplay observation of coverage exists.
+    facts: [gates.maps-red.metrics.dps]
   cost:
     status: ESTIMATED
     confidence: low
@@ -122,6 +122,9 @@ ratingEvidence:
     limitations:
       - >-
         No dated gear prices exist in the repository.
+    # No scalar game fact is bindable for cost: the measured reference is
+    # uniques.core, which the compiler rejects because a rating fact must be a
+    # scalar.
   leveling:
     status: ESTIMATED
     confidence: medium
@@ -145,6 +148,7 @@ ratingEvidence:
         is still the route's practical cost.
       - >-
         No campaign playtest exists.
+    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 gearProfile: melee-lightning
 

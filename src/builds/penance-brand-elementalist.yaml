@@ -59,6 +59,7 @@ ratingEvidence:
         maximum hit are the risk.
       - >-
         No armour, block or suppression is available to soften a big hit.
+    facts: [gates.endgame-pinnacle.metrics.ehp, gates.endgame-pinnacle.metrics.maxHit, gates.endgame-pinnacle.metrics.chaosResist]
   singleTarget:
     status: ESTIMATED
     confidence: low
@@ -79,6 +80,7 @@ ratingEvidence:
       - >-
         The legacy 8's ramp argument was never recorded, so the estimate starts
         from mechanics rather than inheriting the number.
+    facts: [gates.endgame-pinnacle.metrics.dps]
   clear:
     status: ESTIMATED
     confidence: low
@@ -96,6 +98,7 @@ ratingEvidence:
     limitations:
       - >-
         Ignite spread to isolated stragglers is not observed.
+    facts: [gates.maps-red.metrics.dps]
   cost:
     status: ESTIMATED
     confidence: low
@@ -113,6 +116,9 @@ ratingEvidence:
     limitations:
       - >-
         No dated gear prices exist in the repository.
+    # No scalar game fact is bindable for cost: the measured reference is
+    # uniques.core, which the compiler rejects because a rating fact must be a
+    # scalar.
   leveling:
     status: ESTIMATED
     confidence: low
@@ -132,6 +138,7 @@ ratingEvidence:
     limitations:
       - >-
         No campaign playtest exists; the estimate is static route evidence.
+    facts: [gates.leveling-28-38.metrics.manaUnreserved, gates.leveling-38-68.metrics.manaUnreserved, gates.leveling-28-38.metrics.dps]
 
 gearProfile: fire-dot
 
