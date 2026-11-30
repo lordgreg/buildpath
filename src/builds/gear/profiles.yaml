@@ -60,8 +60,8 @@ profiles:
         gloves: { base: "Silk Gloves", affixes: [life, attribute-dex] }
         offhand: { base: "Yew Spirit Shield", affixes: [life] }
         belt: { base: "Leather Belt", affixes: [life] }
-        # Animate Weapon and Desecrate are dexterity gems; a magic item carries
-        # two mods, so the amulet and one ring trade a resist for the attribute.
+        # Summon Stone Golem is a strength gem; a magic item carries two mods,
+        # so the amulet and one ring trade a resist for the attribute.
         amulet: { base: "Onyx Amulet", affixes: [life, attribute-str] }
         ring2: { base: "Two-Stone Ring", affixes: [life, attribute-str] }
     leveling:

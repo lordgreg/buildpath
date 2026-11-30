@@ -33,7 +33,7 @@ ratings:
   singleTarget: 6
   clear: 8
   cost: 7
-  leveling: null
+  leveling: 5
 ratingEvidence:
   tankiness:
     status: ESTIMATED
@@ -75,6 +75,10 @@ ratingEvidence:
         The advertised link is a clear link; a dedicated boss setup is not
         measured.
       - >-
+        Red maps leave 25 unreserved mana against a 20 cost and pinnacle 30
+        against 19; the pool is flask-bound, so the boss link is not mana-stable
+        without it.
+      - >-
         No sustained-uptime measurement exists against a mobile boss.
   clear:
     status: ESTIMATED
@@ -112,14 +116,34 @@ ratingEvidence:
       - >-
         No dated gear prices exist in the repository.
   leveling:
-    status: UNMEASURED
-    gap: >-
-      The campaign route cannot be scored at this revision. The audit's
-      leveling estimate rested on baseline mana fields (negative
-      manaUnreserved from 12-28 onward) that the integrated mana and attribute
-      correction materially changes. An old estimate would describe a route the
-      guide no longer measures, so it stays unmeasured until a separate campaign
-      review.
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Ice Shot is legal from level 1 and mana is positive at all seven
+      checkpoints, but the route is attribute-limited: 30 tolerated entries
+      include Clarity (22 intelligence against 14) and Flame Dash (29 against 14)
+      at level 12, and the listed Precision cap leaves white maps at 39,320
+      damage. Five reflects a legal but constrained campaign.
+    evidence:
+      - >-
+        src/generated/gem-levels.json: Ice Shot requires level 1, and
+        src/generated/builds/ice-shot-deadeye.json gates.leveling-*: mana is
+        positive at every checkpoint.
+      - >-
+        src/generated/builds/ice-shot-deadeye.json gates.leveling-1-12.metrics:
+        Clarity needs 22 intelligence against 14 and Flame Dash 29 against 14.
+      - >-
+        src/generated/builds/ice-shot-deadeye.json gates.maps-white.metrics:
+        39,320 damage with Precision held at its listed cap; 30 tolerated entries
+        across the seven checkpoints.
+    limitations:
+      - >-
+        Thirty attribute entries remain tolerated, including the level-12
+        Clarity and Flame Dash shortfalls.
+      - >-
+        The Precision cap trades white-map damage (39,320) for mana sustain.
+      - >-
+        No campaign playtest exists.
 
 guide:
   summary:

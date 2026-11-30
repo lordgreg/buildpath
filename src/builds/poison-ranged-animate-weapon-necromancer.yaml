@@ -33,7 +33,7 @@ cons:
 
 ratings:
   tankiness: 6
-  singleTarget: 8
+  singleTarget: 7
   clear: 6
   cost: 8
   leveling: 5
@@ -65,13 +65,18 @@ ratingEvidence:
     status: ESTIMATED
     confidence: low
     rationale: >-
-      Poison stacking over eight ranged blades is the build's real strength:
-      damage keeps ticking while the blades keep firing. Eight estimates that
-      sustained package, with the disclosed ramp as the reason not to go higher.
+      Ranged poison blades with pierce and Greater Multiple Projectiles are the
+      same eight-blade model as Meta Animate Weapon: that build measures 207,878
+      at pinnacle and is rated 7, while this one measures 108,064. Seven prices
+      the weaker of two comparable models; poison ramp and blade uptime remain
+      unproven.
     evidence:
       - >-
         src/generated/builds/poison-ranged-animate-weapon-necromancer.json
-        gates.endgame-pinnacle.metrics: 108k modelled with eight blades.
+        gates.endgame-pinnacle.metrics: 108,064 on the eight-blade model.
+      - >-
+        src/generated/builds/meta-animate-weapon-ranged-arms-necromancer.json
+        gates.endgame-pinnacle.metrics: 207,878 on the same model, rated 7.
       - >-
         src/builds/poison-ranged-animate-weapon-necromancer.yaml cons: "Poison
         needs ramp" and "Weapons expire" are authored.

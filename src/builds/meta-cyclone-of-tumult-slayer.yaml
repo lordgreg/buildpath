@@ -64,19 +64,32 @@ ratingEvidence:
     status: ESTIMATED
     confidence: low
     rationale: >-
-      Fast critical Cyclone is strong sustained damage, and spinning keeps the
-      character on the boss. Eight is an estimate: melee uptime is the authored
-      con, and the legacy 9 came from a DPS comparison rather than a rating
-      argument.
+      The corrected reservation leaves 152 unreserved mana at pinnacle with a
+      0-cost Lifetap link, but seven gems remain tolerated: Purity of Elements,
+      Herald of Purity, Assassin's Mark, Frostblink, Automation, Cooldown
+      Recovery and Vulnerability, all short of their intelligence requirements
+      against 44. The 660,917 figure includes Vulnerability and Assassin's Mark
+      in the measured setup, so it is not fully attainable until that debt is
+      fixed; eight prices the intended package with that ceiling.
     evidence:
       - >-
-        src/generated/builds/meta-cyclone-of-tumult-slayer.json gates.endgame-pinnacle.metrics:
-        661k damage with mana positive at pinnacle after the legal
-        mana/attribute correction.
+        src/generated/builds/meta-cyclone-of-tumult-slayer.json
+        gates.endgame-pinnacle.metrics: 660,917 damage and 152 unreserved mana
+        against a 0 cost after the legal mana/attribute correction.
+      - >-
+        src/generated/builds/meta-cyclone-of-tumult-slayer.json
+        gates.endgame-pinnacle.metrics.unmetAttributes: seven intelligence gems,
+        including Purity of Elements at 100, Herald of Purity at 70, Assassin's
+        Mark at 100, Frostblink at 159, Automation at 100, Cooldown Recovery at
+        93 and Vulnerability at 70, against 44 intelligence.
       - >-
         src/builds/meta-cyclone-of-tumult-slayer.yaml cons: "Melee uptime" is a
         weight-3 authored cost.
     limitations:
+      - >-
+        Seven gems are tolerated in the measured setup, including Vulnerability
+        and Assassin's Mark; the 660,917 figure is not fully attainable until
+        they are legal.
       - >-
         No sustained-uptime measurement exists; the figure is a snapshot.
       - >-
@@ -164,11 +177,12 @@ guide:
       - gates.maps-red.metrics.ehp
       - gates.maps-red.metrics.maxHit
   bossing:
-    text: Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Use the bossing link and keep the staff crit window up. Reserve Purity of Elements, Herald of Purity and Blood and Sand at red maps and pinnacle. Lifetap pays the channel cost with life. Keep striking enemies so leech covers the cost, and release the channel when there is nothing to hit. The mana pool is left for utility skills.
+    text: Pinnacle measures {{gates.endgame-pinnacle.metrics.dps|dps}} damage with {{gates.endgame-pinnacle.metrics.ehp|int}} effective life and {{gates.endgame-pinnacle.metrics.maxHit|int}} physical max hit. Use the bossing link and keep the staff crit window up. Reserve Blood and Sand at red maps and pinnacle; Purity of Elements and Herald of Purity are listed in the setup but their intelligence requirements are far above the character's {{gates.endgame-pinnacle.metrics.attributes.int|int}} intelligence, so they are not equippable until the gear supplies it. Lifetap pays the channel cost with life. Keep striking enemies so leech covers the cost, and release the channel when there is nothing to hit. The mana pool is left for utility skills.
     facts:
       - gates.endgame-pinnacle.metrics.dps
       - gates.endgame-pinnacle.metrics.ehp
       - gates.endgame-pinnacle.metrics.maxHit
+      - gates.endgame-pinnacle.metrics.attributes.int
 gearProfile: cyclone-staff
 filter:
   slots:

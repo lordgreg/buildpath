@@ -18,9 +18,12 @@
 # by the character's attributes, the way a player does; until then this list is
 # the honest record.
 #
-# Burn-down order: the four builds whose MAIN skill is unusable at level 90
-# (cyclone-juggernaut, flicker-strike-slayer, animate-weapon-necromancer,
-# meta-animate-weapon-ranged-arms-necromancer), then the leveling steps.
+# Burn-down order: first the pinnacle steps whose supporting gems are still
+# short (meta-cyclone-of-tumult-slayer, righteous-fire-chieftain and the bow and
+# caster setups), then the leveling steps. The legal-attribute correction
+# cleared the main skill at level 90 for cyclone-juggernaut,
+# flicker-strike-slayer, animate-weapon-necromancer and
+# meta-animate-weapon-ranged-arms-necromancer; only supporting gems remain.
 schemaVersion: 1
 builds:
   absolution-guardian:

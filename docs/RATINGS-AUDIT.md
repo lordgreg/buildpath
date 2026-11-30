@@ -653,3 +653,32 @@ track and must not be rolled into a rating commit.
 - **Owner decisions.** Whether to adopt any proposal, and the consequent medal
   moves, are not decided here. No rating, seed, medal or generated file was
   edited.
+
+## 7. Implementation addendum (release 0.92.0)
+
+The catalogue's feature commits are `769c5ac` (rating evidence and campaign
+axis) and `ca3ba39` (legal-mana integration); the release commit is separate.
+These final deviations from the first-pass proposal are what shipped:
+
+- **Poison Animate Weapon single target 8 → 7.** The same eight-blade model
+  measures 108,064 here against 207,878 on the 7-rated Meta Animate Weapon; the
+  weaker of two comparable models does not hold 8.
+- **Smite of Divine Judgement single target 5 → 6.** The measured 36,456 is the
+  first hit only; the unmodelled judgement payload leaves the package above the
+  6-rated Stone Golem and Spectre boss numbers (14,145 and 12,969) and below the
+  sustained 8s.
+- **Winter Orb tankiness 6 → 5.** The current pinnacle shell is 54,115 EHP and a
+  15,888 physical max hit after Determination was removed; the lost armour layer
+  is a real physical-burst weakness.
+- **Campaign leveling 5 (medium) for the four corrected routes.** Ice Nova, Ice
+  Shot, Lightning Arrow and Winter Orb now publish an explicit estimate after
+  the legal mana/attribute correction. All four are mana-positive at every
+  checkpoint; the scores reflect tolerated attribute entries, the Winter Orb
+  trigger/gem-level mismatch, and the Ice Shot Precision cap.
+- **Residual debt is known and disclosed.** Tolerated main-link and support gems
+  remain in `gem-attribute-exceptions.yaml`, including RF's Swift Affliction and
+  Malevolence and Meta Cyclone's seven intelligence gems; Meta Animate Weapon's
+  pinnacle setup has no unmet attributes after the correction.
+- **No score is REVIEWED or VERIFIED and no 9 or 10 is signed.** Repulsion single
+  target keeps its legacy 9 as `UNMEASURED`/provisional; the four published
+  endgame axes remain numeric.

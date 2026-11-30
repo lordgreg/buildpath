@@ -9681,11 +9681,11 @@
     "checkedAt": "2026-11-30T16:52:01.883Z"
   },
   "ratings": {
-    "tankiness": 6,
+    "tankiness": 5,
     "singleTarget": 6,
     "clear": 8,
     "cost": 7,
-    "leveling": null
+    "leveling": 5
   },
   "filter": {
     "slots": {
@@ -10617,17 +10617,17 @@
   "ratingEvidence": {
     "tankiness": {
       "axis": "tankiness",
-      "value": 6,
+      "value": 5,
       "status": "ESTIMATED",
       "confidence": "medium",
-      "rationale": "A 7.3k-life, 2.2k-ES shell with a 15.9k physical max hit and chaos capped without flasks is a good pool, but the channel roots the character in place. Six credits the pool and names the exposure the playstyle adds.",
+      "rationale": "The current pinnacle shell is 54,115 EHP with a 15,888 physical max hit after Determination was removed. That is a real life and ES pool, but the channel roots the character and the lost armour layer leaves physical bursts thin; five credits the pool and names the exposure.",
       "evidence": [
-        "src/generated/builds/winter-orb-elementalist.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 7.3k life, 2.2k ES, 15.9k max hit, chaos capped.",
-        "src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): the chaos floor still passes with flasks off."
+        "src/generated/builds/winter-orb-elementalist.json gates.endgame-pinnacle.metrics: 54,115 EHP, 15,888 physical max hit, chaos capped without flasks.",
+        "src/builds/winter-orb-elementalist.yaml steps and gems: Determination is not in the measured setup."
       ],
       "limitations": [
-        "Channelling removes movement as a defensive option while the orb is being held.",
-        "The pool is strong but the ES recovery depends on not being interrupted."
+        "With Determination removed, the 15,888 physical max hit is the weak layer.",
+        "Channelling removes movement as a defensive option while the orb is being held."
       ],
       "facts": [],
       "comparator": null,
@@ -10636,7 +10636,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "9d28eef21b661f16",
+      "claimHash": "c5617117f4f71738",
       "factsHash": null
     },
     "singleTarget": {
@@ -10710,20 +10710,28 @@
     },
     "leveling": {
       "axis": "leveling",
-      "value": null,
-      "status": "UNMEASURED",
-      "confidence": null,
-      "rationale": null,
-      "evidence": [],
-      "limitations": [],
+      "value": 5,
+      "status": "ESTIMATED",
+      "confidence": "medium",
+      "rationale": "The route is mana-legal at all seven checkpoints, from 62 unreserved against a 4 cost at 12-28 to 454 against 14 at pinnacle. The prose bridges with Freezing Pulse, but the step trigger says Winter Orb from 12 while the gem requires 28, and 30 tolerated entries include the main-link Added Cold Damage; five reflects a workable route with that script inconsistency and the attribute debt.",
+      "evidence": [
+        "src/generated/builds/winter-orb-elementalist.json gates.leveling-12-28 and gates.endgame-pinnacle.metrics: manaUnreserved is 62 against a 4 cost and 454 against 14.",
+        "src/generated/gem-levels.json: Winter Orb requires level 28, while the leveling-12-28 step trigger starts at 12.",
+        "src/builds/config/gem-attribute-exceptions.yaml and the compiled gates: 30 tolerated entries across the seven checkpoints, including Added Cold Damage in the main link."
+      ],
+      "limitations": [
+        "The step trigger and the gem's level-28 requirement disagree; the prose says to stay on Freezing Pulse until Winter Orb is available.",
+        "Thirty attribute entries remain tolerated, including the main-link Added Cold Damage.",
+        "No campaign playtest exists."
+      ],
       "facts": [],
       "comparator": null,
-      "gap": "The campaign route cannot be scored at this revision. The audit's leveling estimate rested on baseline mana fields (negative manaUnreserved from 28-38 onward) that the integrated mana and attribute correction materially changes. An old estimate would describe a route the guide no longer measures, so it stays unmeasured until a separate campaign review.",
+      "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "3b279abc4508a3e5",
+      "claimHash": "84fa8631972faf35",
       "factsHash": null
     }
   },

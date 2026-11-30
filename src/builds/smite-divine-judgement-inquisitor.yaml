@@ -33,7 +33,7 @@ cons:
 
 ratings:
   tankiness: 5
-  singleTarget: 5
+  singleTarget: 6
   clear: 6
   cost: 7
   leveling: 5
@@ -60,14 +60,20 @@ ratingEvidence:
     status: ESTIMATED
     confidence: low
     rationale: >-
-      Smite of Divine Judgement needs a full critical-strike shell, and the
-      judgement payload that makes the package special is not evidenced in the
-      gate. Five estimates the measured first hit rather than an unproven second
-      hit.
+      The measured 36,456 is the first Smite hit only; the judgement payload that
+      makes the package special is not modelled. Six places the measured hit
+      above the Golem and Spectre boss numbers (14,145 and 12,969, also rated 6)
+      but below the sustained damage of the 8-rated packages; the unmodelled
+      payload is upside, not evidence.
     evidence:
       - >-
         src/generated/builds/smite-divine-judgement-inquisitor.json
-        gates.endgame-pinnacle.metrics: 36k measured damage.
+        gates.endgame-pinnacle.metrics: 36,456 measured without the judgement
+        payload.
+      - >-
+        src/generated/builds/summon-golem-elementalist.json and
+        src/generated/builds/spectre-necromancer.json
+        gates.endgame-pinnacle.metrics: 14,145 and 12,969, both rated 6.
       - >-
         src/builds/smite-divine-judgement-inquisitor.yaml cons: "Needs crit
         package" is a weight-3 authored cost.
@@ -94,6 +100,9 @@ ratingEvidence:
     limitations:
       - >-
         The nearby-hit radius is small against spread packs.
+      - >-
+        Multistrike is tolerated at red maps (dex 48 against 44), so the red-map
+        clear link is not fully legal.
       - >-
         No gameplay observation of coverage exists.
   cost:

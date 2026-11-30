@@ -75,17 +75,27 @@ ratingEvidence:
     status: ESTIMATED
     confidence: low
     rationale: >-
-      Righteous Fire is an aura build that must stand close to the boss, and the
-      seed itself says it is not a dedicated bosser. Seven estimates the
-      proximity-limited aura damage rather than a boss-killer claim.
+      The measured 212,000 includes Swift Affliction and Malevolence that the
+      character cannot legally equip: dex 111/114 and 68/70 against 44 at red maps
+      and pinnacle. The number is therefore a tolerated-gem measurement, not a
+      legal one, and its magnitude is unmeasured until the links are legal.
+      Seven still prices the aura's proximity-limited damage.
     evidence:
       - >-
-        src/generated/builds/righteous-fire-chieftain.json gates.endgame-pinnacle.metrics:
-        212k damage on the legal-jewel RF link.
+        src/generated/builds/righteous-fire-chieftain.json
+        gates.endgame-pinnacle.metrics: 212,000 with the tolerated RF link.
+      - >-
+        src/generated/builds/righteous-fire-chieftain.json gates.maps-red and
+        gates.endgame-pinnacle metrics: Swift Affliction dex 111/114 and
+        Malevolence dex 68/70 against 44.
       - >-
         src/builds/righteous-fire-chieftain.yaml cons: "Close-range bosser" is a
         weight-3 authored cost.
     limitations:
+      - >-
+        The damage link is tolerated, not legal; Swift Affliction and Malevolence
+        are short of their dexterity requirements and the true magnitude is
+        unmeasured.
       - >-
         The aura's damage depends on staying in proximity, which mobile bosses
         remove.
@@ -149,6 +159,8 @@ ratingEvidence:
       - >-
         The campaign playstyle differs from the endgame playstyle by the seed's
         own admission.
+      - >-
+        With flasks off the 12-28 step measures 335 damage against a 350 floor.
       - >-
         No campaign playtest exists.
 

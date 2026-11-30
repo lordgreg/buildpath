@@ -9707,7 +9707,7 @@
     "singleTarget": 6,
     "clear": 8,
     "cost": 8,
-    "leveling": null
+    "leveling": 5
   },
   "filter": {
     "slots": {
@@ -10616,7 +10616,8 @@
       ],
       "limitations": [
         "Evasion entropy means a single unlucky sequence can bypass the layer.",
-        "The pool is not large enough to absorb an unmitigated physical burst."
+        "Grace is dropped at red maps and pinnacle; EHP falls to 24,815 at red and 36,803 at pinnacle, down from 28,251 and 41,636.",
+        "Chaos resistance is 60% at pinnacle with flasks off."
       ],
       "facts": [],
       "comparator": null,
@@ -10625,7 +10626,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "477d8408fc7f3058",
+      "claimHash": "04bee5840ae7cd67",
       "factsHash": null
     },
     "singleTarget": {
@@ -10639,7 +10640,7 @@
         "src/generated/builds/lightning-arrow-deadeye.json gates.endgame-pinnacle.metrics: 132k damage on the advertised link."
       ],
       "limitations": [
-        "The red-map damage floor passes only with flasks enabled (70,685 against 80,000 with flasks off); that is a flask-dependent limitation, not the basis of this score.",
+        "With flasks off the red-map floor fails at 70,685 against 80,000 and the pinnacle floor fails at 110,290 against 125,000; the floor is flask-dependent, not the basis of this score.",
         "The advertised link is a clear link; a dedicated boss setup is not measured."
       ],
       "facts": [],
@@ -10649,7 +10650,7 @@
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "bc911dc4402d5edb",
+      "claimHash": "88994b2fc0e0d219",
       "factsHash": null
     },
     "clear": {
@@ -10700,20 +10701,28 @@
     },
     "leveling": {
       "axis": "leveling",
-      "value": null,
-      "status": "UNMEASURED",
-      "confidence": null,
-      "rationale": null,
-      "evidence": [],
-      "limitations": [],
+      "value": 5,
+      "status": "ESTIMATED",
+      "confidence": "medium",
+      "rationale": "Lightning Arrow requires level 12, so levels 1-11 have no named attack skill; from 12, mana is positive at every checkpoint. The route is still attribute-limited: 40 tolerated entries include Added Lightning Damage at 21 intelligence against 14 at level 12. Five reflects the late start and the long attribute debt.",
+      "evidence": [
+        "src/generated/gem-levels.json: Lightning Arrow requires level 12, so the first checkpoint's skill is unavailable for levels 1-11.",
+        "src/generated/builds/lightning-arrow-deadeye.json gates.leveling-*: mana is positive at every checkpoint once the skill is available.",
+        "src/generated/builds/lightning-arrow-deadeye.json gates.leveling-1-12.metrics: Added Lightning Damage needs 21 intelligence against 14; 40 tolerated entries across the seven checkpoints."
+      ],
+      "limitations": [
+        "Levels 1-11 have no named attack skill in the route.",
+        "Forty attribute entries remain tolerated, including the level-12 Added Lightning Damage shortfall.",
+        "No campaign playtest exists."
+      ],
       "facts": [],
       "comparator": null,
-      "gap": "The campaign route cannot be scored at this revision. The audit's leveling estimate rested on baseline mana fields (negative manaUnreserved from 12-28 onward) that the integrated mana and attribute correction materially changes. An old estimate would describe a route the guide no longer measures, so it stays unmeasured until a separate campaign review.",
+      "gap": null,
       "legacy": false,
       "provisional": true,
       "signed": null,
       "signOff": "missing",
-      "claimHash": "b0b81a2b2091c1a2",
+      "claimHash": "315c8abccfa8d2d4",
       "factsHash": null
     }
   },
