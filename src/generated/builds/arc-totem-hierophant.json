@@ -54,12 +54,6 @@
       "text": "Expensive endgame gems"
     }
   ],
-  "ratings": {
-    "tankiness": 10,
-    "singleTarget": 8,
-    "clear": 8,
-    "cost": 9
-  },
   "gearProfile": "spell",
   "tree": {
     "endgame": [
@@ -9447,6 +9441,13 @@
     "calibrated": true,
     "checkedAt": "2026-11-29T22:59:58.023Z"
   },
+  "ratings": {
+    "tankiness": 8,
+    "singleTarget": 8,
+    "clear": 7,
+    "cost": 8,
+    "leveling": 6
+  },
   "season": {
     "id": "covens",
     "name": "Covens"
@@ -10362,7 +10363,7 @@
       "qualityWorth": "optional"
     }
   },
-  "seedHash": "97c3877c1402",
+  "seedHash": "3ab8eb61a2ab",
   "guide": {
     "summary": {
       "text": "Arc Totem Hierophant runs Lightning Tendrils of Eccentricity on two Spell Totems as its default clear and boss link, with Marylene's Fallacy multiplying the stronger pulse's guaranteed critical strike and Lioneye's Remorse for the armour, and keeps Arc in a four-link helmet for open layouts. The measured link runs 186.8k at red maps and 294.6k at pinnacle per totem. The channel covers a semicircle in front of the totem, and every fifth pulse is stronger (a much larger area and an automatic critical strike), so the same link clears packs and delivers the boss hit. No expensive unique is required.",
@@ -10424,5 +10425,125 @@
       "factsHash": "71dcdb125b05092e"
     }
   },
-  "medal": "S"
+  "ratingEvidence": {
+    "tankiness": {
+      "axis": "tankiness",
+      "value": 8,
+      "status": "ESTIMATED",
+      "confidence": "medium",
+      "rationale": "Lioneye's Remorse, Determination and the flask set sit behind 8.1k life, a 46k EHP pool and a 14.1k physical max hit. Eight is a player-survivability estimate: the rating does not claim totem durability, and chaos is 68% without the flask, so the cap is flask-supplied.",
+      "evidence": [
+        "src/generated/builds/arc-totem-hierophant.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 8.1k life, 46.0k EHP, 14.1k max hit.",
+        "src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): the pinnacle chaos floor fails with flasks off (68% against 75%)."
+      ],
+      "limitations": [
+        "The rating covers the player, not the totems; the gates do not measure totem durability.",
+        "The chaos cap depends on the Amethyst Flask, so the defensive claim is conditional."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "897fa22d1f38ea92",
+      "factsHash": null
+    },
+    "singleTarget": {
+      "axis": "singleTarget",
+      "value": 8,
+      "status": "ESTIMATED",
+      "confidence": "medium",
+      "rationale": "Two channelled totems with Marylene's Fallacy can reach roughly double the per-totem number, but both must live and channel and a mobile boss walks out of the channel. Eight stays on the modelled per-totem damage rather than the two-totem sum.",
+      "evidence": [
+        "src/generated/builds/arc-totem-hierophant.json gates.endgame-pinnacle.metrics: 295k measured per totem with dpsSource \"player\".",
+        "src/builds/arc-totem-hierophant.yaml cons: \"Totems die to area damage\" is the weight-3 authored cost; resummoning is the practical consequence."
+      ],
+      "limitations": [
+        "The gate models one damage source while the build runs two totems, so neither the single-totem nor the doubled figure is proven sustained.",
+        "Mobile bosses dodge the channel; the estimate assumes a stationary target for most of the fight."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "dc9b3e1a7840de3d",
+      "factsHash": null
+    },
+    "clear": {
+      "axis": "clear",
+      "value": 7,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Lightning Tendrils clears in a semicircle and the Arc helmet four-link adds spread, but totem placement is an action cost and the seed names slow movement between packs. Seven credits the coverage while naming the setup actions.",
+      "evidence": [
+        "src/generated/builds/arc-totem-hierophant.json gates.maps-red.metrics: 187k per totem on the default link at red maps.",
+        "src/builds/arc-totem-hierophant.yaml cons and summary: \"Slow between packs\" is authored, and the Arc four-link that adds spread is not measured."
+      ],
+      "limitations": [
+        "The clear claim partly rests on an unmeasured Arc helmet setup.",
+        "No gameplay observation of pack coverage exists."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "dda92581bd2cf8e3",
+      "factsHash": null
+    },
+    "cost": {
+      "axis": "cost",
+      "value": 8,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Both required uniques are common drops, but Awakened supports, Empower and the transfigured gem offset that saving. Eight is an estimate with no dated prices. The rating addresses the advertised pinnacle budget.",
+      "evidence": [
+        "src/generated/builds/arc-totem-hierophant.json uniques: Marylene's Fallacy and Lioneye's Remorse are the only core uniques.",
+        "src/builds/arc-totem-hierophant.yaml summary and cons: the supporting gem package is the real bill."
+      ],
+      "limitations": [
+        "No dated gear or gem prices exist in the repository."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "3c6a3b98ffa1dc6e",
+      "factsHash": null
+    },
+    "leveling": {
+      "axis": "leveling",
+      "value": 6,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Rolling Magma carries the early acts and Lightning Tendrils takes over at 28, but the seed itself names totem leveling as slower than a self-cast starter. Six reflects a clear route with that authored pace cost.",
+      "evidence": [
+        "src/generated/builds/arc-totem-hierophant.json gates.leveling-*: manaUnreserved is positive at every leveling checkpoint.",
+        "src/builds/arc-totem-hierophant.yaml cons: low-APM totem leveling is slower than a self-cast starter."
+      ],
+      "limitations": [
+        "No campaign playtest exists; the pace claim is the seed's own con."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "92c8bd156ee61d86",
+      "factsHash": null
+    }
+  },
+  "medal": "A"
 }

@@ -58,12 +58,6 @@
       "text": "Many gem slots"
     }
   ],
-  "ratings": {
-    "tankiness": 6,
-    "singleTarget": 6,
-    "clear": 5,
-    "cost": 9
-  },
   "gearProfile": "caster",
   "tree": {
     "endgame": [
@@ -9277,6 +9271,13 @@
     "calibrated": true,
     "checkedAt": "2026-11-29T22:59:49.415Z"
   },
+  "ratings": {
+    "tankiness": 6,
+    "singleTarget": 6,
+    "clear": 5,
+    "cost": 8,
+    "leveling": 6
+  },
   "filter": {
     "slots": {
       "weapon": {
@@ -10180,7 +10181,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "5b0084091b08",
+  "seedHash": "caea2c520992",
   "guide": {
     "summary": {
       "text": "Spectre Necromancer is a low-APM minion build that measures 9.2k at red maps and 13.0k at pinnacle with four Slave Driver spectres. No unique is required.",
@@ -10228,5 +10229,126 @@
       "factsHash": "bb5facd1e348bab2"
     }
   },
-  "medal": "A"
+  "ratingEvidence": {
+    "tankiness": {
+      "axis": "tankiness",
+      "value": 6,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "A 7.7k-life, 1.8k-ES pool with capped chaos that survives without flasks is a real shell, but it depends on the minions staying alive to screen damage. Six reflects a good pool with that condition.",
+      "evidence": [
+        "src/generated/builds/spectre-necromancer.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 7.7k life, 1.8k ES, chaos capped.",
+        "src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): the chaos floor still passes with flasks off."
+      ],
+      "limitations": [
+        "The shell assumes the minions are alive; losing them exposes the player.",
+        "The minion screen is not modelled as damage avoidance."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "9c31d666d1d6b909",
+      "factsHash": null
+    },
+    "singleTarget": {
+      "axis": "singleTarget",
+      "value": 6,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Spectre damage depends on which spectres were acquired and on their AI uptime, and the gate does not evidence the top-end spectre package. Six estimates the known package rather than the best possible one.",
+      "evidence": [
+        "src/generated/builds/spectre-necromancer.json gates.endgame-pinnacle.metrics: 13k measured damage on the modelled package.",
+        "src/builds/spectre-necromancer.yaml cons: \"Must acquire spectres\" and \"Spectre AI\" are authored."
+      ],
+      "limitations": [
+        "The spectre package is acquisition-dependent; a better or worse package moves the number.",
+        "No sustained boss observation exists."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "726d5d4bfb7fa101",
+      "factsHash": null
+    },
+    "clear": {
+      "axis": "clear",
+      "value": 5,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "The build is low-APM but slow: minion AI decides acquisition and the seed names slow clear as a con. Five reflects that trade rather than crediting minions with clear speed by default.",
+      "evidence": [
+        "src/builds/spectre-necromancer.yaml cons: \"Slow clear\" and \"Spectre AI\" are weight-2 authored costs.",
+        "src/generated/builds/spectre-necromancer.json gates.maps-red.metrics: 9k damage at red maps on the modelled package."
+      ],
+      "limitations": [
+        "Minion acquisition and travel are not measured at pack density.",
+        "No gameplay observation exists."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "9a4ada434781856f",
+      "factsHash": null
+    },
+    "cost": {
+      "axis": "cost",
+      "value": 8,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "No unique is required and the gear is shared caster gear, but the build uses many gem slots. Eight is an estimate; a 9 would need dated prices and a mandatory-versus-luxury split. The rating addresses the advertised pinnacle budget.",
+      "evidence": [
+        "src/generated/builds/spectre-necromancer.json uniques: no core unique is listed.",
+        "src/builds/spectre-necromancer.yaml pros/cons: shared caster gear is credited and many gem slots are the cost."
+      ],
+      "limitations": [
+        "No dated gear or gem prices exist in the repository."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "eca2024842a720c8",
+      "factsHash": null
+    },
+    "leveling": {
+      "axis": "leveling",
+      "value": 6,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Skeletons carry the start and Spectres arrive at 12, with mana strongly positive. Six reflects a clean hand-off where acquiring the spectres is the one route step.",
+      "evidence": [
+        "src/generated/builds/spectre-necromancer.json gates.leveling-*: manaUnreserved is far above cost at every checkpoint.",
+        "src/builds/spectre-necromancer.yaml steps: the Skeleton-to-Spectre hand-off."
+      ],
+      "limitations": [
+        "Spectre acquisition depends on the campaign zones the player visits.",
+        "No campaign playtest exists."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "3569e9c05be8ef43",
+      "factsHash": null
+    }
+  },
+  "medal": "B"
 }

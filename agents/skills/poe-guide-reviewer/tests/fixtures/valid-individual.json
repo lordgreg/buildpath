@@ -55,8 +55,12 @@
         "current": 9,
         "recommended": 9,
         "confidence": "low",
-        "status": "UNCALIBRATED",
+        "status": "ESTIMATED",
         "rationale": "Chaining is mechanically researched, but no scoped clear-speed measurement or gameplay observation exists.",
+        "limitations": [
+          "No representative endgame mapping observation at the advertised budget."
+        ],
+        "comparator": "Arc chain spread compared with a documented self-cast comparator; the coverage difference is mechanical, not measured.",
         "evidence": [
           {
             "type": "Mechanically-researched",
@@ -70,7 +74,7 @@
         "current": 9,
         "recommended": 9,
         "confidence": "low",
-        "status": "UNCALIBRATED",
+        "status": "ESTIMATED",
         "rationale": "The build claims cheap required uniques but no dated economy snapshot was reviewed, so the retained score is unsupported.",
         "evidence": [
           {
@@ -82,17 +86,21 @@
         ]
       },
       "campaignLeveling": {
-        "current": null,
-        "recommended": null,
-        "confidence": "low",
-        "status": "UNMEASURED",
-        "rationale": "The repository has no campaign rating and no playtest log, so a score would be invented.",
+        "current": 7,
+        "recommended": 7,
+        "confidence": "medium",
+        "status": "ESTIMATED",
+        "rationale": "The reviewed campaign steps use a clear early skill and document each transition, but no playtest log covers Acts 1-10.",
+        "limitations": [
+          "No campaign playtest was recorded at this revision."
+        ],
         "evidence": [
           {
-            "type": "Unknown",
-            "status": "UNMEASURED",
-            "confidence": "low",
-            "source": "no campaign rating or playtest artifact"
+            "type": "Repository-derived",
+            "status": "VERIFIED",
+            "confidence": "medium",
+            "source": "src/generated/builds/arc-elementalist.json steps and ratings.leveling",
+            "detail": "Campaign route and transitions are documented; smoothness is estimated from them"
           }
         ]
       }
@@ -108,18 +116,18 @@
       "category": "campaignLeveling",
       "severity": "MODERATE",
       "title": "Campaign leveling has no recorded playtest",
-      "description": "The guide publishes leveling steps but the repository contains no campaign rating or playtest log for them, so the smoothness claim cannot be verified.",
+      "description": "The guide publishes a campaign rating and leveling steps, but the repository contains no campaign playtest log for them, so the smoothness claim cannot be verified.",
       "evidence": [
         {
           "type": "Repository-derived",
           "status": "VERIFIED",
           "confidence": "high",
           "source": "src/builds/arc-elementalist.yaml steps.leveling",
-          "detail": "Steps exist; no playtest artifact exists"
+          "detail": "Steps and an estimated campaign rating exist; no playtest artifact exists"
         }
       ],
-      "playerImpact": "A player cannot tell how rough the campaign route is from a rating that does not exist.",
-      "recommendation": "Ask the owner for a scoped playtest log before publishing a campaign claim.",
+      "playerImpact": "A player cannot tell how rough the campaign route is from an estimated rating presented without a playtest.",
+      "recommendation": "Ask the owner for a scoped playtest log before treating the campaign score as reviewed.",
       "confidence": "high",
       "blocksPublication": false
     }

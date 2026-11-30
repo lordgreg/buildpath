@@ -31,9 +31,102 @@ cons:
 
 ratings:
   tankiness: 4
-  singleTarget: 7
-  clear: 10
+  singleTarget: 6
+  clear: 8
   cost: 8
+  leveling: null
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Lightning Arrow runs the same evasion bow shell as Ice Shot, and the seed
+      names physical burst as the authored death mode. A 7.0k-life, 10.8k-max-hit
+      pool behind evasion is thin when the layer fails, so four is the
+      conservative estimate.
+    evidence:
+      - >-
+        src/generated/builds/lightning-arrow-deadeye.json gates.endgame-pinnacle.metrics
+        (audit baseline f5cf7aa): 7.0k life, 10.8k max hit.
+      - >-
+        src/builds/lightning-arrow-deadeye.yaml cons: "Evasion can fail" and
+        "Physical burst kills" are authored.
+    limitations:
+      - >-
+        Evasion entropy means a single unlucky sequence can bypass the layer.
+      - >-
+        The pool is not large enough to absorb an unmitigated physical burst.
+  singleTarget:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Lightning Arrow is a pack-clearing bow skill, and the seed names
+      single-target investment as its main con: boss damage needs a dedicated
+      link and crit gear rather than the mapping setup. Six is a mechanics
+      estimate, not a reading of the flask-dependent red-map floor.
+    evidence:
+      - >-
+        src/builds/lightning-arrow-deadeye.yaml cons: "Needs single-target
+        investment" and "Expensive crit gear" are authored.
+      - >-
+        src/generated/builds/lightning-arrow-deadeye.json gates.endgame-pinnacle.metrics:
+        132k damage on the advertised link.
+    limitations:
+      - >-
+        The red-map damage floor passes only with flasks enabled (70,685 against
+        80,000 with flasks off); that is a flask-dependent limitation, not the
+        basis of this score.
+      - >-
+        The advertised link is a clear link; a dedicated boss setup is not
+        measured.
+  clear:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Pierce and chain give strong pack coverage and range: one volley reaches
+      through a pack rather than stopping at the first target. Eight is the
+      defensible mechanics estimate; the legacy 10 is a catalogue-best claim no
+      gameplay evidence supports.
+    evidence:
+      - >-
+        src/builds/lightning-arrow-deadeye.yaml pros: "Fast ranged clear" is a
+        weight-3 authored strength.
+      - >-
+        src/generated/builds/lightning-arrow-deadeye.json gates.maps-red.metrics:
+        84.5k damage at red maps.
+    limitations:
+      - >-
+        Chain falloff against spread packs is not observed.
+      - >-
+        The estimate is independent of the campaign mana finding and is not
+        lowered by it.
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      No unique is required and the seed calls it a cheap league starter; the
+      six-link and bow upgrades are the bill. Eight is an estimate with no dated
+      prices. The rating addresses the advertised progression from league start
+      to pinnacle.
+    evidence:
+      - >-
+        src/generated/builds/lightning-arrow-deadeye.json uniques: no core unique
+        is listed.
+      - >-
+        src/builds/lightning-arrow-deadeye.yaml pros: "Strong league starter" is
+        a weight-3 authored claim.
+    limitations:
+      - >-
+        No dated gear prices exist, so the cheap-starter claim is not
+        quantified.
+  leveling:
+    status: UNMEASURED
+    gap: >-
+      The campaign route cannot be scored at this revision. The audit's
+      leveling estimate rested on baseline mana fields (negative
+      manaUnreserved from 12-28 onward) that the in-progress generated revision
+      materially fixes, so an old estimate would describe a route the guide no
+      longer measures. Re-review after the revision is integrated.
 
 guide:
   summary:

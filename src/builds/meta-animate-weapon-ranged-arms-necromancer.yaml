@@ -35,10 +35,122 @@ cons:
   - weight: 1
     text: Wealthy pinnacle uniques
 ratings:
-  tankiness: 9
-  singleTarget: 9
+  tankiness: 7
+  singleTarget: 7
   clear: 7
   cost: 4
+  leveling: 5
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      A block-capped Necromancer shell with 7.3k life and 1.8k ES is solid, but
+      the defence assumes the minions stay alive and the pinnacle uniques are
+      equipped, and chaos depends on the flask. Seven estimates that conditional
+      shell rather than an unconditional pool.
+    evidence:
+      - >-
+        src/generated/builds/meta-animate-weapon-ranged-arms-necromancer.json
+        gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 7.3k life,
+        1.8k ES.
+      - >-
+        src/builds/meta-animate-weapon-ranged-arms-necromancer.yaml uniques:
+        three core uniques carry the pinnacle shell.
+    limitations:
+      - >-
+        The minion screen and the pinnacle uniques are both assumed; losing
+        either changes the picture.
+      - >-
+        The chaos cap is flask-supplied.
+  singleTarget:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Ranged poison blades with pierce and Greater Multiple Projectiles give the
+      build real sustained damage, and eight blades are modelled. Seven is
+      conservative because poison ramp and blade uptime are unproven, and the
+      legacy 9 had no comparator.
+    evidence:
+      - >-
+        src/generated/builds/meta-animate-weapon-ranged-arms-necromancer.json
+        gates.endgame-pinnacle.metrics: 208k modelled with eight blades.
+      - >-
+        src/builds/meta-animate-weapon-ranged-arms-necromancer.yaml cons: poison
+        ramp and weapons expiring are authored.
+    limitations:
+      - >-
+        Poison ramp time against a boss phase is not measured.
+      - >-
+        Blade count, expiry and re-summon time are assumptions.
+      - >-
+        gem-attribute-exceptions.yaml's burn-down note names this build among
+        four whose main skill is unusable at level 90; the gem is tolerated, not
+        legal.
+  clear:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Ranged weapons fire while the player moves, which is strong coverage and
+      keeps actions per pack low. Seven, because weapon supply, expiry and
+      minion AI cap the consistency of that coverage.
+    evidence:
+      - >-
+        src/builds/meta-animate-weapon-ranged-arms-necromancer.yaml pros/cons:
+        "Weapons fire while you move" is credited and "Weapons expire" is the
+        authored cost.
+      - >-
+        src/generated/builds/meta-animate-weapon-ranged-arms-necromancer.json
+        gates.maps-red.metrics: 186k damage at red maps.
+    limitations:
+      - >-
+        Weapon availability on the ground is not measured.
+      - >-
+        No pack-density observation exists.
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Three core uniques include a pinnacle unique (Covenant, Darkness
+      Enthroned, Ashes of the Stars) and seven optional luxury items include
+      Mageblood. Four estimates an expensive advertised endgame; the guide's
+      cheap pre-pinnacle claim cannot be checked without prices. The rating
+      addresses the advertised trade-budget pinnacle stage; the pre-pinnacle
+      version is a different claim.
+    evidence:
+      - >-
+        src/generated/builds/meta-animate-weapon-ranged-arms-necromancer.json
+        uniques: three core and seven optional items.
+      - >-
+        src/builds/meta-animate-weapon-ranged-arms-necromancer.yaml cons:
+        "Wealthy pinnacle uniques" is authored.
+    limitations:
+      - >-
+        No dated prices exist, so the cheap pre-pinnacle claim is unknown rather
+        than proven.
+      - >-
+        The core uniques are mandatory for the advertised performance; the
+        optional list is not.
+  leveling:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      The route plays Summon Raging Spirit into Absolution and only reaches
+      Animate Weapons at level 80, so the campaign playstyle is not the endgame
+      playstyle. Five reflects a long, three-stage route with a late payoff.
+    evidence:
+      - >-
+        src/builds/meta-animate-weapon-ranged-arms-necromancer.yaml steps: SRS
+        and Absolution carry the campaign before the level-80 swap.
+      - >-
+        docs/RATINGS-AUDIT.md §3 meta-animate-weapon: records negative baseline
+        net mana at 28-38 and 38-68, unconfirmed for an attack build.
+    limitations:
+      - >-
+        The negative net mana figures are baseline and unconfirmed; leech could
+        refill them, so they are a risk rather than a proven defect.
+      - >-
+        No campaign playtest exists.
 gearProfile: minion-caster
 minionCount: 8
 tree:

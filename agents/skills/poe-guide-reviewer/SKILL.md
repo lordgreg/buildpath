@@ -41,9 +41,13 @@ proof that a guide deserves a high player-facing rating.
    selection, PoB measurement, gate evaluation and the deterministic
    six-category grade. Reuse its scripts and committed output; do not
    reimplement them.
-6. **Preserve the status vocabulary.** Use `VERIFIED`, `PROPOSED`,
-   `UNMEASURED`, `UNCALIBRATED` and `FAILED` exactly as the generator defines
-   them. Keep evidence type, status and confidence in separate fields.
+6. **Keep the two status vocabularies apart.** An editorial rating uses
+   `VERIFIED`, `REVIEWED`, `ESTIMATED` or `UNMEASURED` (`docs/RATINGS.md` §5.1).
+   A plan, measurement or gate uses the generator's `VERIFIED`, `PROPOSED`,
+   `UNMEASURED`, `UNCALIBRATED` or `FAILED`. Never put `PROPOSED`,
+   `UNCALIBRATED` or `FAILED` on a rating, and never call a rating `VERIFIED`
+   because the build's PoB data is verified. Keep evidence type, status and
+   confidence in separate fields.
 7. **Clear is not DPS. Tankiness is not EHP.** A single PoB statistic never
    proves practical clear speed or survivability.
 8. **Same evidence, same comparison.** Compare builds only at the same
@@ -60,6 +64,11 @@ proof that a guide deserves a high player-facing rating.
     tracked tree.
 12. **Separate fact, interpretation and recommendation.** A finding states
     which one it is. A recommendation is not evidence.
+13. **Ratings follow the canonical policy.** `docs/RATINGS.md` defines the five
+    axes, the scale, the evidence statuses and the 9/10 bar. Never derive map
+    clear from DPS or a gate pass, never derive campaign leveling from endgame
+    performance, and never invent gameplay evidence. A score is an editorial
+    claim with a status, confidence, rationale, evidence and limitations.
 
 ## 3. Boundaries with `poe-build-generator`
 
@@ -83,10 +92,13 @@ disagreement is a finding.
 
 | Need | Source |
 |---|---|
+| Canonical rating policy | `docs/RATINGS.md` (axes, scale, evidence status, 9/10 rules); the review reference restates it and this document wins |
 | Published catalogue entries | `src/generated/builds/index.json` filtered to `status === "verified"` |
 | Catalogue snapshot | `index.json` `version`, plus `git rev-parse HEAD` |
-| Build identity and editorial ratings | `src/generated/builds/<id>.json` and `src/builds/<id>.yaml` |
-| Why a rating was chosen | comment block under `ratings:` in the seed; absent comment is an evidence gap |
+| Build identity and editorial ratings | `src/generated/builds/<id>.json` (`ratings`, `ratingEvidence`) and `src/builds/<id>.yaml` |
+| Campaign leveling | `ratings.leveling` in the build JSON (integer or `null`) and its `ratingEvidence.leveling` record |
+| Rating status in the catalogue | `index.json` `ratingSummary` |
+| Why a rating was chosen | `ratingEvidence.<axis>` (`rationale`, `evidence`, `limitations`, `comparator`, `signOff`); the seed comment is supporting prose, not a substitute |
 | Derived medal | `src/core/builds/ratings.ts` (`medalFor`) |
 | Measured checkpoints | `gates.*.metrics`, `gates.*.pass`, `gates.*.failures` in the build JSON |
 | Gate floors | `scripts/builds/gates.yaml` and the profile named by the seed |
@@ -103,7 +115,12 @@ catalogue `version` `7d7236f9ce0c`):
 
 - `src/generated/builds/index.json` lists 25 builds and all 25 are `verified`.
 - `README.md` still says "Thirteen published builds".
-- `agents/skills/poe-build-generator/README.md` says 24 guides.
+- The generator README no longer pins a guide count; use the index for the
+  catalogue size.
+- `docs/RATINGS.md` §2 still labels campaign leveling "none yet"; the compiled
+  JSON now publishes it as the nullable `ratings.leveling`, and the site shows
+  only a measured value. Treat the field as published-but-often-null, never as
+  an invented score.
 
 The index is canonical for the published catalogue. The prose counts are stale
 and must be cited as a discrepancy, not silently corrected by the reviewer.
@@ -153,9 +170,12 @@ Review every build in the selected verified snapshot with one rubric.
 
 Focus on the five ratings without a full prose review. For each dimension give
 the current score, a recommended score only when justified, evidence, reasoning,
-confidence, status and caveats. Treat 9 and 10 as claims that need
-dimension-specific evidence. If the evidence cannot support a change, keep the
-current score and say why.
+confidence, editorial status and caveats. Campaign leveling takes the published
+`ratings.leveling` as an integer or `null`; a missing campaign score is not a
+zero. Treat 9 and 10 as claims that need dimension-specific evidence. If the
+evidence cannot support a change, keep the current score and say why. A newly
+asserted or raised 9 or 10 also needs a named lower-scoring comparator, stated
+limitations and a named human sign-off at the reviewed revision.
 
 ### 5.4 Regression review
 
@@ -183,16 +203,22 @@ Use the detailed rules in
 [`references/evidence-standards.md`](./references/evidence-standards.md).
 In short:
 
-- **Status** is the generator vocabulary:
-  `VERIFIED`, `PROPOSED`, `UNMEASURED`, `UNCALIBRATED`, `FAILED`.
+- **Rating status** is the editorial vocabulary: `VERIFIED`, `REVIEWED`,
+  `ESTIMATED`, `UNMEASURED`. It says what supports the score, not whether the
+  build passed anything.
+- **Evidence status** is the generator vocabulary for a measurement, plan or
+  gate: `VERIFIED`, `PROPOSED`, `UNMEASURED`, `UNCALIBRATED`, `FAILED`.
 - **Evidence type** says what kind of support exists: PoB-measured,
   Script-validated, Mechanically-researched, Repository-derived,
   Gameplay-observed, Community-reported, Estimated or Unknown.
-- **Confidence** is `high`, `medium` or `low`, and is separate from status.
+- **Confidence** is `high`, `medium` or `low`, and is separate from both statuses.
 - A finding names its evidence, player impact, recommendation, confidence and
   whether it blocks publication.
 - State what was not tested. A review that cannot name its unknowns is
   incomplete.
+- Legacy review files that put `PROPOSED`, `UNCALIBRATED` or `FAILED` on a
+  rating still validate: the validator migrates the value on a copy and warns.
+  New reviews must use the editorial vocabulary.
 
 ## 7. Ratings
 
@@ -205,10 +231,30 @@ Use the repository scale and field mapping in
 | Single target | `ratings.singleTarget` | Realistic boss damage and its conditions |
 | Map clear | `ratings.clear` | Practical pack coverage and pace, not DPS alone |
 | Cost | `ratings.cost` | 10 = cheapest to self-fund |
-| Campaign leveling | none published | Report `current: null`; never invent a site rating |
+| Campaign leveling | `ratings.leveling` | The whole Acts 1-10 route; an integer or `null` when unmeasured |
 
-The medal is derived from the four published ratings. Do not edit it and do not
-treat a medal as a fifth rating.
+Each dimension carries its own editorial `status` and `confidence`. The status
+set is `VERIFIED`, `REVIEWED`, `ESTIMATED` and `UNMEASURED`; the evidence item
+keeps the generator's own status. The medal is derived from the four published
+endgame ratings. Do not edit it, do not treat it as a fifth rating, and do not
+fold campaign leveling into it.
+
+High scores:
+
+- **9** needs a dimension-specific argument, a named published comparator that
+  scores lower on the same axis, the advertised gear stage and conditions,
+  evidence at that stage, stated limitations, no unresolved contradiction with
+  known gameplay behaviour, and a named human sign-off at the reviewed revision.
+- **10** needs everything a 9 needs plus the strongest available evidence, a
+  statement that no published build clearly does better in that dimension and
+  scope, and why it is not merely "very strong".
+- A newly asserted or raised 9/10 that is missing any item is not submitted: keep
+  the current score, file the gap as a finding, or lower the score. The validator
+  rejects the review file instead.
+- `ESTIMATED` and `UNMEASURED` never carry a new 9/10. A high score with `low`
+  confidence is a contradiction.
+- Never derive a high clear score from DPS, a gate pass, an archetype label or a
+  skill name, and never derive a high campaign score from endgame performance.
 
 ## 8. Tooling reuse
 
@@ -216,7 +262,8 @@ Use what already exists; do not add parallel tooling.
 
 | Need | Reuse |
 |---|---|
-| Blueprint and guide checks | `agents/skills/poe-build-generator/scripts/bridge.py --validate --strict` |
+| Blueprint, guide and rating checks | `agents/skills/poe-build-generator/scripts/bridge.py --validate --strict` (it copies `ratings` and `ratingEvidence`; output is scratch) |
+| Rating evidence state | the committed `ratingEvidence` records and `index.json` `ratingSummary` |
 | PoB codes decode offline | `agents/skills/poe-build-generator/scripts/pob_calc.py batch --offline` |
 | Gate result semantics | committed `gates.*.failures`, `calibration.json`, `no-flasks.json` |
 | Grade semantics | read `grade.py` output; never recompute or re-weight it |
@@ -256,8 +303,11 @@ Non-negotiable JSON fields:
 - `build` for individual, ratings and regression modes;
 - `catalogue` with exact verified coverage for catalogue mode;
 - `regression` with both revisions for regression mode;
-- all five rating dimensions, each with `current`, `recommended`, `status`,
-  `confidence`, `rationale` and `evidence`;
+- all five rating dimensions, each with `current`, `recommended`, editorial
+  `status`, `confidence`, `rationale` and `evidence`, plus `limitations`,
+  `comparator` and `signOff` when a 9/10 is newly asserted;
+- `campaignLeveling.current` is an integer 1-10 or `null` (the published
+  `ratings.leveling`), never a zero used as a placeholder;
 - `findings`, `limitations` and `reviewerNotes`.
 
 A score is an integer from 1 to 10 or `null`. Missing evidence is explicit
@@ -269,10 +319,17 @@ A score is an integer from 1 to 10 or `null`. Missing evidence is explicit
 - [ ] Every claim cites a path, JSON field, command output or dated source.
 - [ ] Facts, interpretations and recommendations are separate.
 - [ ] All five dimensions are present and evaluated independently.
+- [ ] Campaign leveling uses `ratings.leveling` as an integer or `null`.
+- [ ] Each rating carries an editorial status and confidence distinct from the
+      evidence item's plan/measurement status.
 - [ ] High scores name the dimension-specific evidence that supports them.
+- [ ] A newly asserted 9/10 names a lower-scoring comparator, its limitations and
+      a human sign-off at the reviewed revision.
 - [ ] Clear speed is not inferred from DPS alone.
 - [ ] Survivability is not inferred from EHP alone.
 - [ ] Passing gates are not presented as proof of quality.
+- [ ] No gameplay observation, test or recording is invented; any supplied
+      observation states patch, level, gear, content and frequency.
 - [ ] The generator's six-category grade was reused as evidence, not recreated.
 - [ ] Incomplete evidence is explicit and the builds are still included.
 - [ ] Catalogue mode covers the verified snapshot exactly.

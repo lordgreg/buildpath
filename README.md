@@ -6,25 +6,65 @@ Every guide starts from a build seed, is measured by Path of Building at six
 checkpoints, publishes the PoB code and gate report, and generates the filter
 from the same object. No account; everything is static and local.
 
-**Status:** v0.66.0 — verified build guides whose every number is
-machine-derived and reproducible. A build is a seed plus a pinned Path of
-Building measurement, a calibrated gate report, one endgame tree pruned into
-each leveling step, a published PoB code and the filter generated from the same
-object. The guide renders the gear as an inventory sheet, pins required jewels
-to their tree sockets, and measures endgame Eldritch implicits. The current game
-data is the 3.30 export; real meta capture is blocked by poe.ninja's closed
-builds API.
+**Status:** v0.92.0 — verified build guides whose measured numbers are
+machine-derived and reproducible, with editorial gameplay ratings published
+separately. A build is a seed plus a pinned Path of Building measurement, a
+calibrated gate report, one endgame tree pruned into each leveling step, a
+published PoB code and the filter generated from the same object. The guide
+renders the gear as an inventory sheet, pins required jewels to their tree
+sockets, and measures endgame Eldritch implicits. The current game data is the
+3.30 export; real meta capture is blocked by poe.ninja's closed builds API.
+
+## Build data, gates and ratings
+
+Three separate systems sit behind every published guide. They answer different
+questions and are never interchangeable:
+
+- **PoB checkpoint validation** — the pinned Path of Building oracle measures
+  each checkpoint against the floors in `scripts/builds/gates.yaml`, and
+  `src/generated/builds/calibration.json` records the must-pass and must-fail
+  evidence for those floors. A pass proves the floor was met; it does not prove
+  the build is strong, tanky or recommended.
+- **Deterministic checkpoint grade** — the generator scores the plan itself
+  (damage, survivability, progression, gear accessibility, playability and tree
+  efficiency) from the gate results. It is an authoring and review artefact, not
+  a published gameplay rating.
+- **Editorial gameplay ratings** — five independent 1–10 scores reviewed against
+  [docs/RATINGS.md](./docs/RATINGS.md): tankiness, single target, map clear, cost
+  (10 = cheapest) and campaign leveling (null when unassessed). The four endgame
+  axes derive the `C/B/A/S/S+` medal; campaign leveling is rated separately and
+  never enters the medal.
+
+No rating is computed from gate metrics, DPS, EHP or checkpoint count, and no
+gate or grade moves because a rating moved. A rating is backed by its own
+`ratingEvidence` record: status (`VERIFIED`, `REVIEWED`, `ESTIMATED` or
+`UNMEASURED`), confidence, rationale, evidence, limitations and sign-off. A
+number without a record stays visible as a provisional `UNMEASURED` legacy
+score, and a 9 or 10 additionally needs dimension-specific evidence, a
+same-stage comparator and a named human sign-off.
+
+**Canonical catalogue:** `src/generated/builds/index.json` filtered to
+`status: "verified"`. Count published builds there rather than from prose.
 
 ## Features
 
 - Verified build guides: six checkpoints, a gate report for each, the PoB code
   the gate measured, and a filter generated from the same build
-- Thirteen published builds across eight ascendancies, each with checked prose:
-  placeholders only, a facts hash and a sign-off
+- The verified catalogue is `src/generated/builds/index.json` filtered to
+  `status: "verified"`; that index, not a prose count, is the canonical source
+  and size. Each entry's prose is compiled from placeholders against a facts
+  hash, and its sign-off state is published (flagship summaries are signed;
+  breadth summaries may be `auto-breadth`)
 - Arc, Arc totem, spectre, chaos DoT, Righteous Fire, golem and Flicker Strike
   options alongside the original minion, bow and melee builds
-- Four 1–10 ratings (tankiness, single target, clear, cost) and a derived
-  C/B/A/S/S+ medal on every build
+- Five independent 1–10 editorial ratings — tankiness, single target, map clear,
+  cost and campaign leveling (null when unassessed). The C/B/A/S/S+ medal is
+  derived from the four endgame axes only; campaign leveling is separate and
+  never moves it
+- Per-axis rating evidence: status, confidence, rationale, evidence, limitations,
+  comparator and sign-off, published in `ratingEvidence`; a score without a
+  record stays provisional, and a 9 or 10 needs a named human sign-off
+  ([docs/RATINGS.md](./docs/RATINGS.md))
 - Dad builds use a reviewed lower-damage gate profile with the defensive gates
   unchanged, and the page says so
 - Gear drawn as an inventory sheet: weapon and offhand on the sides, armour,
@@ -46,8 +86,9 @@ builds API.
 - A release step that publishes the measured code to pobb.in and commits the
   link map; the copy button remains for desktop PoB
 - Generated 16:9 build header art
-- Gates calibrated in both directions against 36 must-pass observations and ten
-  must-fail mutations
+- Gates calibrated in both directions; the committed
+  `src/generated/builds/calibration.json` is the canonical must-pass and
+  must-fail report
 - Patch-fact hashes delist every build when the pinned tree or gem data moves;
   the league's first 72 hours publish nothing
 - Per-phase, build-specific filters at every strictness, generated from the

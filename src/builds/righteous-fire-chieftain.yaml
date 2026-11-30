@@ -39,27 +39,118 @@ cons:
   - { weight: 1, text: "Expensive endgame gems" }
 
 ratings:
-  # Tankiness 9: pinnacle measures 42.0k EHP and 13.4k physical max hit with
-  # chaos capped, 80% fire resistance from Purity of Fire plus Barbarism,
-  # three Enduring Cry charges (the config override; a lone rare enemy supplies
-  # two), Basalt/Granite flasks and a net-positive self-burn. Not a 10: the
-  # physical max hit is below the published Juggernaut line.
-  #
-  # Single target 7: the legal-jewel RF link measures 212k at pinnacle. It is
-  # below the measured Arc and Boneshatter baselines; this is an aura build,
-  # not a dedicated bosser.
-  #
-  # Clear 7: red maps measure 122k on the default link. The RF aura and
-  # Hinekora explosions clear while you move, but the corrected jewels leave
-  # the clear number below the dedicated clear builds.
-  #
-  # Cost 9: no required unique, no Awakened gem, and every defensive slot is a
-  # life or resistance rare plus the load-bearing Eldritch implicits on boots
-  # and helmet. The six-link body and 21/20 gems are the bill.
-  tankiness: 9
+  # Provisional editorial estimates (docs/RATINGS.md §5). The previous 9/7/7/9
+  # compared max hits and EHP to other builds and used the gate margin for cost;
+  # that is context, not rating evidence. Per-axis support is in
+  # `ratingEvidence`.
+  tankiness: 8
   singleTarget: 7
   clear: 7
-  cost: 9
+  cost: 8
+  leveling: 6
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Eighty percent fire resistance, 9.0k life, a 13.4k physical max hit and a
+      net-positive self-burn are a strong fire-side shell. Eight, not higher:
+      three endurance charges are a config override, the flasks carry the chaos
+      cap, and the physical max hit sits below the Juggernaut reference the old
+      comment used.
+    evidence:
+      - >-
+        src/generated/builds/righteous-fire-chieftain.json gates.endgame-pinnacle.metrics
+        (audit baseline f5cf7aa): 9.0k life, 13.4k max hit, fire resistance 80%.
+      - >-
+        src/builds/righteous-fire-chieftain.yaml config: three endurance charges
+        are an override, and a lone rare enemy supplies only two.
+    limitations:
+      - >-
+        The endurance-charge uptime is an assumption; a lone boss supplies two,
+        not three.
+      - >-
+        The chaos cap is flask-supplied at pinnacle (68% without).
+  singleTarget:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Righteous Fire is an aura build that must stand close to the boss, and the
+      seed itself says it is not a dedicated bosser. Seven estimates the
+      proximity-limited aura damage rather than a boss-killer claim.
+    evidence:
+      - >-
+        src/generated/builds/righteous-fire-chieftain.json gates.endgame-pinnacle.metrics:
+        212k damage on the legal-jewel RF link.
+      - >-
+        src/builds/righteous-fire-chieftain.yaml cons: "Close-range bosser" is a
+        weight-3 authored cost.
+    limitations:
+      - >-
+        The aura's damage depends on staying in proximity, which mobile bosses
+        remove.
+      - >-
+        No sustained boss observation exists.
+  clear:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      The aura and Hinekora explosions clear while the player moves, which is
+      real hands-off coverage, but the radius and the seed's own "Slow clear"
+      con limit the pace. Seven credits the aura coverage rather than a fast
+      mapper claim.
+    evidence:
+      - >-
+        src/builds/righteous-fire-chieftain.yaml pros/cons: "Aura clears without
+        aiming" is credited and "Slow clear" is a weight-2 con.
+      - >-
+        src/generated/builds/righteous-fire-chieftain.json gates.maps-red.metrics:
+        122k damage on the default link.
+    limitations:
+      - >-
+        The seed's own con list calls the clear slow; the estimate assumes
+        density keeps the aura fed.
+      - >-
+        No gameplay observation of pack coverage exists.
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      No unique and no Awakened gem are required, and the defensive slots are
+      life or resistance rares with eldritch implicits. Eight, because the
+      six-link and endgame gem levels are expensive by the build's own con and
+      no dated prices exist. The rating addresses the advertised pinnacle
+      budget.
+    evidence:
+      - >-
+        src/generated/builds/righteous-fire-chieftain.json uniques: no core or
+        optional unique is listed.
+      - >-
+        src/builds/righteous-fire-chieftain.yaml cons: "Expensive endgame gems"
+        is authored.
+    limitations:
+      - >-
+        No dated gear or gem prices exist in the repository.
+  leveling:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Rolling Magma into Fire Trap at 12 is a normal route, but Righteous Fire
+      only comes online at 90, so the campaign never plays the advertised skill.
+      Six reflects a workable route with that late switch.
+    evidence:
+      - >-
+        src/generated/builds/righteous-fire-chieftain.json gates.leveling-*:
+        manaUnreserved is positive at every checkpoint.
+      - >-
+        src/builds/righteous-fire-chieftain.yaml cons: "Late RF switch" is a
+        weight-3 authored cost.
+    limitations:
+      - >-
+        The campaign playstyle differs from the endgame playstyle by the seed's
+        own admission.
+      - >-
+        No campaign playtest exists.
 
 gearProfile: rf
 

@@ -36,7 +36,105 @@ ratings:
   tankiness: 6
   singleTarget: 6
   clear: 5
-  cost: 9
+  cost: 8
+  leveling: 6
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      A 7.5k-life, 2.0k-ES pool is comfortable, but the minions are the layer
+      that absorbs pressure and the player is fragile without them. Six reflects
+      a good pool with that dependency.
+    evidence:
+      - >-
+        src/generated/builds/summon-golem-elementalist.json gates.endgame-pinnacle.metrics
+        (audit baseline f5cf7aa): 7.5k life, 2.0k ES, 46.6k EHP.
+      - >-
+        src/builds/summon-golem-elementalist.yaml cons: "Fragile without golems"
+        is a weight-3 authored cost.
+    limitations:
+      - >-
+        The golem screen is assumed; losing it exposes a pool with no other
+        strong mitigation.
+      - >-
+        The minion screen is not modelled as damage avoidance.
+  singleTarget:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Three Stone Golems are durable but lower damage than skeletons by the
+      build's own comparison. Six estimates permanent, low-maintenance boss
+      damage rather than a high-ceiling package.
+    evidence:
+      - >-
+        src/generated/builds/summon-golem-elementalist.json gates.endgame-pinnacle.metrics:
+        14k measured damage with three modelled golems.
+      - >-
+        src/builds/summon-golem-elementalist.yaml cons: "Lower damage than
+        skeletons" is a weight-3 authored comparison.
+    limitations:
+      - >-
+        Golem AI and travel against a mobile boss are not measured.
+      - >-
+        No sustained boss observation exists.
+  clear:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Permanent minions are low-APM but slow: the seed names slow clear and
+      minion AI as the costs, and the golems do not chase packs quickly. Five
+      reflects the trade honestly rather than crediting minion count as clear
+      speed.
+    evidence:
+      - >-
+        src/builds/summon-golem-elementalist.yaml cons: "Slow clear" is a
+        weight-2 authored cost.
+      - >-
+        src/generated/builds/summon-golem-elementalist.json gates.maps-red.metrics:
+        9k damage at red maps.
+    limitations:
+      - >-
+        Minion acquisition and travel are not measured.
+      - >-
+        No gameplay observation exists.
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      No unique is required, but the build uses many gem slots. Eight is an
+      estimate; a 9 would need dated prices and a mandatory-versus-luxury
+      split. The rating addresses the advertised pinnacle budget.
+    evidence:
+      - >-
+        src/generated/builds/summon-golem-elementalist.json uniques: no core
+        unique is listed.
+      - >-
+        src/builds/summon-golem-elementalist.yaml cons: "Many gem slots" is
+        authored.
+    limitations:
+      - >-
+        No dated gear or gem prices exist in the repository.
+  leveling:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Skeletons carry the route until the Stone Golem gem arrives at 38, with
+      mana strongly positive. Six reflects a workable hand-off with one late
+      campaign gem.
+    evidence:
+      - >-
+        src/generated/builds/summon-golem-elementalist.json gates.leveling-*:
+        manaUnreserved is far above cost at every checkpoint.
+      - >-
+        src/builds/summon-golem-elementalist.yaml cons: "Late campaign gem" is
+        authored.
+    limitations:
+      - >-
+        The late golem gem means the route plays a different minion for most of
+        the campaign.
+      - >-
+        No campaign playtest exists.
 
 gearProfile: caster
 

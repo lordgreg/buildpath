@@ -1388,6 +1388,101 @@ class BridgeTest(unittest.TestCase):
                      "--validate", "--strict")
         self.assertEqual(result.returncode, 0, result.stdout)
 
+    def test_maps_canonical_ratings_and_evidence(self):
+        out = os.path.join(self.root, "bridge")
+        result = run("bridge.py", "--builds", self.builds, "--out-dir", out)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        build = read_json(os.path.join(self.builds, "arc-elementalist.json"))
+        blueprint = read_json(os.path.join(out, "arc-elementalist.json"))
+        ratings = blueprint["ratings"]
+        for axis in ("tankiness", "singleTarget", "clear", "cost"):
+            self.assertEqual(ratings[axis]["value"], build["ratings"][axis], axis)
+            self.assertEqual(ratings[axis]["status"],
+                             build["ratingEvidence"][axis]["status"], axis)
+            self.assertEqual(ratings[axis]["signOff"],
+                             build["ratingEvidence"][axis]["signOff"], axis)
+        # Campaign leveling is nullable and is not silently turned into a score.
+        self.assertIn("value", ratings["leveling"])
+        self.assertEqual(ratings["leveling"]["value"],
+                         build["ratings"].get("leveling"))
+        self.assertNotIn("medal", blueprint["ratings"])
+        report = read_json(os.path.join(out, "bridge-report.json"))
+        self.assertEqual(report["ratings"]["builds_with_ratings"],
+                         compiled_build_count(self.builds))
+        self.assertEqual(report["ratings"]["axes"],
+                         compiled_build_count(self.builds) * 5)
+
+    def test_absent_rating_fields_stay_absent(self):
+        builds = os.path.join(self.root, "synthetic-builds")
+        write_json(os.path.join(builds, "synthetic-a.json"), {
+            "id": "synthetic-a",
+            "name": "Synthetic A",
+            "status": "verified",
+            "ratings": {"tankiness": 9, "singleTarget": 8, "clear": 7,
+                        "cost": 6, "leveling": None},
+            "ratingEvidence": {
+                "tankiness": {
+                    "axis": "tankiness", "value": 9, "status": "REVIEWED",
+                    "confidence": "high", "rationale": "A stated rationale.",
+                    "evidence": ["scoped observation"], "limitations": ["one scope"],
+                    "facts": [], "comparator": {"stage": "maps",
+                                                 "comparison": "lower than X"},
+                    "gap": None, "legacy": False, "provisional": False,
+                    "signed": None, "signOff": "missing",
+                    "claimHash": "0000000000000000", "factsHash": None,
+                },
+            },
+        })
+        write_json(os.path.join(builds, "synthetic-b.json"), {
+            "id": "synthetic-b",
+            "name": "Synthetic B",
+            "status": "verified",
+        })
+        out = os.path.join(self.root, "bridge")
+        result = run("bridge.py", "--builds", builds, "--out-dir", out)
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+        mapped = read_json(os.path.join(out, "synthetic-a.json"))["ratings"]
+        self.assertEqual(mapped["tankiness"]["status"], "REVIEWED")
+        self.assertEqual(mapped["tankiness"]["comparator"]["stage"], "maps")
+        # Axes without a record carry the canonical number only: no invented
+        # status, confidence, rationale or sign-off.
+        self.assertEqual(mapped["singleTarget"], {"value": 8})
+        self.assertEqual(mapped["leveling"], {"value": None})
+        # A build with no rating data gets no ratings key at all.
+        self.assertNotIn("ratings", read_json(os.path.join(out, "synthetic-b.json")))
+
+        report = read_json(os.path.join(out, "bridge-report.json"))
+        self.assertEqual(report["ratings"]["builds_with_ratings"], 1)
+        self.assertEqual(report["ratings"]["unsupported_high"],
+                         [{"build": "synthetic-a", "axis": "tankiness",
+                           "value": 9}])
+
+    def test_ratings_do_not_change_validation_results(self):
+        builds = os.path.join(self.root, "builds")
+        os.makedirs(builds)
+        source = os.path.join(self.builds, "arc-elementalist.json")
+        build = read_json(source)
+        build_path = os.path.join(builds, "arc-elementalist.json")
+        write_json(build_path, build)
+
+        out = os.path.join(self.root, "bridge")
+        baseline = run("bridge.py", "--builds", builds, "--out-dir", out,
+                       "--validate")
+        self.assertEqual(baseline.returncode, 0, baseline.stdout)
+        before = read_json(os.path.join(out, "bridge-report.json"))["totals"]
+
+        moved = read_json(source)
+        moved["ratings"] = {"tankiness": 1, "singleTarget": 1, "clear": 1,
+                            "cost": 1, "leveling": 10}
+        moved.pop("ratingEvidence", None)
+        write_json(build_path, moved)
+        changed = run("bridge.py", "--builds", builds, "--out-dir", out,
+                      "--validate")
+        self.assertEqual(changed.returncode, 0, changed.stdout)
+        after = read_json(os.path.join(out, "bridge-report.json"))["totals"]
+        self.assertEqual(before, after)
+
     def test_missing_builds_exits_1(self):
         result = run("bridge.py", "--builds", os.path.join(self.root, "nope"),
                      "--out-dir", os.path.join(self.root, "bridge"))

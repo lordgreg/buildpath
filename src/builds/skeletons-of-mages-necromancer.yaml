@@ -37,8 +37,107 @@ cons:
 ratings:
   tankiness: 7
   singleTarget: 8
-  clear: 9
+  clear: 8
   cost: 8
+  leveling: 6
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Bone Offering provides a real block shell and the minions take hits, in
+      front of a 6.4k-life, 1.7k-ES pool. Seven estimates that shell with the
+      named condition: block needs corpses and living minions.
+    evidence:
+      - >-
+        src/generated/builds/skeletons-of-mages-necromancer.json
+        gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 6.4k life,
+        1.7k ES, 57.5k EHP.
+      - >-
+        src/builds/skeletons-of-mages-necromancer.yaml cons: "Offering needs
+        corpses" is authored.
+    limitations:
+      - >-
+        Block depends on an offering that needs a corpse, so boss openings
+        without adds weaken it.
+      - >-
+        The minion screen is not modelled as damage avoidance.
+  singleTarget:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Seven ranged mages with Empower fire continuously and independently, which
+      is a deep sustained boss package. Eight is an estimate because the random
+      mage element resists damage scaling by the seed's own con list.
+    evidence:
+      - >-
+        src/generated/builds/skeletons-of-mages-necromancer.json
+        gates.endgame-pinnacle.metrics: 132k damage with seven modelled mages.
+      - >-
+        src/builds/skeletons-of-mages-necromancer.yaml cons: "Random mage element
+        resists damage scaling" is authored.
+    limitations:
+      - >-
+        Random elements mean a boss's resist profile can blunt a share of the
+        damage.
+      - >-
+        Minion travel and re-summon time are not measured.
+  clear:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Ranged minions acquire and clear packs autonomously, which keeps actions
+      per pack very low. Eight is a strong estimate; the legacy 9 needs endgame
+      gameplay and a comparator it never had.
+    evidence:
+      - >-
+        src/builds/skeletons-of-mages-necromancer.yaml pros/cons: "Ranged minions
+        clear on their own" is credited and minion AI is the con.
+      - >-
+        src/generated/builds/skeletons-of-mages-necromancer.json
+        gates.maps-red.metrics: 84k damage at red maps.
+    limitations:
+      - >-
+        Minion acquisition and travel are not measured against pack density.
+      - >-
+        No gameplay observation exists.
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      No uniques are required, but the transfigured gem and the endgame links
+      are expensive. Eight estimates that bill with no dated prices. The rating
+      addresses the advertised pinnacle budget.
+    evidence:
+      - >-
+        src/generated/builds/skeletons-of-mages-necromancer.json uniques: no core
+        unique is listed.
+      - >-
+        src/builds/skeletons-of-mages-necromancer.yaml cons: the transfigured gem
+        and expensive endgame links are authored.
+    limitations:
+      - >-
+        No dated gear or gem prices exist in the repository.
+  leveling:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Raise Zombie carries the start, Skeletons arrive at 12 and Mages at 38,
+      with mana strongly positive and no attribute shortfalls. Six reflects two
+      clean transitions into a route that works.
+    evidence:
+      - >-
+        src/generated/builds/skeletons-of-mages-necromancer.json gates.leveling-*:
+        manaUnreserved is strongly positive at every checkpoint.
+      - >-
+        src/builds/skeletons-of-mages-necromancer.yaml steps: the Zombie and
+        Skeleton hand-off before the mage swap.
+    limitations:
+      - >-
+        The mage transfiguration arrives late and depends on the gem being
+        available.
+      - >-
+        No campaign playtest exists.
 
 guide:
   summary:

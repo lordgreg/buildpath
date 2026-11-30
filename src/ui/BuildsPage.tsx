@@ -7,7 +7,8 @@ import { BUILDS, BUILD_VERSION } from '../meta/builds.ts';
 import { APP_VERSION } from '../version.ts';
 import SiteHeader from './SiteHeader.tsx';
 import BuildChips from './build/BuildChips.tsx';
-import { MedalBadge } from './RatingPanel.tsx';
+import { MedalBadge, CatalogueRatings } from './RatingPanel.tsx';
+import { RATING_METHODOLOGY_URL } from './ratingView.ts';
 import {
   CATALOGUE_SORTS,
   DEFAULT_CATALOGUE_STATE,
@@ -129,6 +130,8 @@ function BuildCard({ build }: { build: BuildIndexEntry }) {
 
         {build.chips && <BuildChips chips={build.chips} />}
 
+        <CatalogueRatings entry={build} />
+
         <DamagePair build={build} />
       </div>
     </article>
@@ -158,6 +161,7 @@ function BuildRow({ build }: { build: BuildIndexEntry }) {
             {build.chips && <BuildChips chips={build.chips} bare />}
             <DamagePair build={build} compact />
           </div>
+          <CatalogueRatings entry={build} compact />
         </div>
       </div>
     </article>
@@ -292,6 +296,22 @@ export default function BuildsPage() {
               build is listed because it passed, not because it is popular —
               GitHub votes are guide feedback, not a population ranking, so no
               page claims one.
+            </p>
+            <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-zinc-500">
+              The 1–10 ratings are editorial claims about how a build plays, not gate
+              results. A <span aria-hidden="true">†</span>
+              <span className="sr-only">dagger</span> after a score marks a value that is
+              legacy or provisional; campaign leveling for Acts 1–10 is shown separately
+              and never changes the medal.{' '}
+              <a
+                href={RATING_METHODOLOGY_URL}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="text-zinc-400 underline-offset-2 hover:text-zinc-200 hover:underline"
+              >
+                Rating methodology
+              </a>
+              .
             </p>
           </div>
           <span className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-500">
@@ -497,6 +517,12 @@ export default function BuildsPage() {
           <li>
             The filters are generated from the same build, so the loot you are
             shown and the build you are following cannot drift apart.
+          </li>
+          <li>
+            Editorial ratings answer &ldquo;what is it like to play?&rdquo;, not
+            &ldquo;did it pass?&rdquo;. Status labels describe the evidence behind a
+            score; a 9/10 still carried from an older seed is marked as an unproven
+            high score until it has a rationale, a comparator and a sign-off.
           </li>
         </ul>
       </section>

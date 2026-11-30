@@ -296,7 +296,7 @@ skill, missing supports, passive budget or unresolved ids exit 2.
 
 ### 4.9 Check the skill against the existing build guides
 
-The repository ships 24 published guides in `../../public/builds/*.pob`. The batch audit checks every
+The repository ships its published guides in `../../public/builds/*.pob`. The batch audit checks every
 one of them:
 
 ```bash
@@ -310,15 +310,15 @@ python3 scripts/pob_calc.py batch --dir ../../public/builds
 python3 scripts/pob_calc.py batch --offline --dir ../../public/builds --limit 3
 ```
 
-Current result: **24/24 decode and load**, with class, ascendancy, level, passive count, DPS and
-life. The driver infers the ascendancy from the allocated ascendancy nodes when PoB's selector is
+Current result: **every committed code decodes and loads**, with class, ascendancy, level,
+passive count, DPS and life. The driver infers the ascendancy from the allocated ascendancy nodes when PoB's selector is
 `"None"` (the published codes leave the selector at 0), and reports `ascendancySource` and
 `ascendancyNodes` so the difference is visible rather than hidden.
 
 ### 4.10 Calibrate the gate defaults
 
 `references/gates.default.json` ships `PROPOSED` thresholds. They are calibrated from the
-repository's 24 verified builds, which already carry their own Standard and Dad gates:
+repository's committed verified builds, which already carry their own Standard and Dad gates:
 
 ```bash
 python3 scripts/calibrate.py   --builds ../../src/generated/builds   --defaults references/gates.default.json   --out reports/gate-calibration.json          # report only
@@ -332,22 +332,24 @@ p10 for elemental and chaos resistance. `CI_ES`, `MINION_OR_PROXY` and `MANA_STA
 ### 4.11 Check the repository's compiled guides
 
 `bridge.py` converts `src/generated/builds/*.json` into the skill's blueprint schema (steps,
-skills, supports, gem sources, gear tags, ascendancy labs) and runs `validate.py` on every
-mapped step with the build's own measured metrics:
+skills, supports, gem sources, gear tags, ascendancy labs, canonical `ratings` and
+`ratingEvidence`) and runs `validate.py` on every mapped step with the build's own measured
+metrics:
 
 ```bash
 python3 scripts/bridge.py   --builds ../../src/generated/builds   --out-dir .cache/skill-bridge   --validate --strict
 ```
 
-Current result: **24 blueprints, 1560 checks, 0 failed** (570 `UNMEASURED` because the repository
-does not record attribute requirements or item price tiers). This is the guide-text and gear
-check; the PoB batch in 4.9 is the load and measurement check.
+Current result: **every committed blueprint validates with 0 failed checks**; the
+`UNMEASURED` count depends on the corpus because the repository does not record attribute
+requirements or item price tiers, and an absent rating record stays absent. This is the
+guide-text and gear check; the PoB batch in 4.9 is the load and measurement check.
 
 ### 4.12 Offline / CI mode
 
 ```bash
 cd scripts
-python3 -m unittest discover -s tests            # 101 tests, no PoB, no network
+python3 -m unittest discover -s tests            # offline suite, no PoB, no network
 POB_TESTS=1 python3 -m unittest discover -s tests # adds real PoB runs
 ```
 
@@ -375,6 +377,39 @@ number is invented.
 A run may reuse an earlier result only when the build XML hash, the gates, the config and the PoB
 version are unchanged. `pob_calc.py stats` records all four in `provenance`; compare the hash
 before trusting a cached `pob-metrics.json`.
+
+### 4.15 Editorial ratings and the checkpoint grade
+
+The six-category grade (`grade.py`) and the site's five editorial ratings are different systems.
+The grade is deterministic and stays in `runs/<step>/grade.json`; the ratings are reviewed human
+judgements stored on the seed's `ratings` and `ratingEvidence`, compiled into the build JSON. Read
+the canonical rules in `../../docs/RATINGS.md` before changing one.
+
+```bash
+# Show the canonical numbers and their support for one compiled build.
+node -e "const b=require('./src/generated/builds/arc-elementalist.json');
+  console.log(JSON.stringify({ratings:b.ratings, ratingEvidence:b.ratingEvidence}, null, 2))"
+
+# Surface ratings through the skill bridge (read-only, scratch output).
+python3 scripts/bridge.py --builds ../../src/generated/builds \
+  --out-dir /tmp/opencode/buildpath-skill-bridge
+
+# Sign a reviewed record after a human has checked the evidence and facts.
+npm run builds:sign-rating -- --build arc-elementalist --axis clear --by "reviewer name"
+```
+
+Rules that the bridge and the review enforce:
+
+- `ratings.leveling` may be `null`: campaign leveling is published but not always measured.
+- `ratingEvidence.<axis>` carries `status` (`VERIFIED`, `REVIEWED`, `ESTIMATED`, `UNMEASURED`),
+  `confidence`, `rationale`, `evidence`, `limitations`, an optional comparator and the sign-off.
+- A number with no record is `UNMEASURED` and provisional. The bridge copies that state; it does
+  not invent a status for a field the repository omits.
+- A newly asserted or raised 9 or 10 needs a named comparator, advertised-stage context, stated
+  limitations, evidence and a named human sign-off. `ESTIMATED` and `UNMEASURED` never carry a new
+  9 or 10; a retained unsupported high score is a recorded gap.
+- No gate, grade, checkpoint or medal changes because an editorial rating moved. Ratings are not
+  an input to `validate.py` or `grade.py`.
 
 ---
 
@@ -433,7 +468,7 @@ never a pass.
 | `validate.py` | Phase 7 checks | `build.json`, metrics, gates | `validation.json` | a check failed |
 | `consistency-checker.py` | artifacts agree | build files + `runs/` | `consistency-check.json` | a value contradicts its source |
 | `calibrate.py` | calibrate gate defaults | compiled builds | `gate-calibration.json`, defaults | no usable gate data |
-| `bridge.py` | map and validate compiled guides | compiled builds | blueprints, report | a check failed (with `--strict`) |
+| `bridge.py` | map and validate compiled guides, including canonical ratings/evidence | compiled builds | blueprints, report | a check failed (with `--strict`) |
 | `research.py` | Phase 2 report | `research.json` | `reports/research.md`, report | missing version/date, weak conflict |
 | `gems.py` | gems/supports/ascendancies | RePoE feed | `data/gems.json` | invalid feed |
 | `vendor.py` | quest/vendor data | wiki HTML | `data/vendor.json` | tables not found |
@@ -468,3 +503,5 @@ Common flags: `--step`, `--run-dir` (default `runs/<step>`), `--out`, `--force` 
 - `optimize.py` stopped by its own rules with the reason recorded.
 - `consistency-checker.py` reports no failed checks.
 - `BUILD.md` and `build.json` agree value for value, and every number is marked.
+- When the BuildPath repo is present, every editorial axis has its canonical number and evidence
+  status; a 9/10 is signed, has a comparator and does not claim an invented playtest.

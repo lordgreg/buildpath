@@ -440,9 +440,14 @@ export default function BuildPage() {
                   Stronger colour is a bigger factor. Weighted by the guide, not by a popularity poll.
                 </p>
 
-                {build.ratings && build.medal && (
+                {build.ratings && (
                   <div className="mt-4">
-                    <RatingPanel ratings={build.ratings} medal={build.medal} />
+                    <RatingPanel
+                      ratings={build.ratings}
+                      medal={build.medal}
+                      ratingSummary={build.ratingSummary}
+                      ratingEvidence={build.ratingEvidence}
+                    />
                   </div>
                 )}
 

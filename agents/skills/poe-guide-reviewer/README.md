@@ -130,7 +130,14 @@ node agents/skills/poe-guide-reviewer/scripts/validate-review.mjs "$REVIEW/revie
 - All five dimensions are still required.
 - A score is changed only when the evidence supports the change. Keeping the
   current score is a valid audit result.
-- Campaign leveling has no published field: `current` is `null`.
+- Campaign leveling reads the published `ratings.leveling`: `current` is an
+  integer 1-10 or `null` when the site carries no measured campaign score.
+- Each rating's `status` and `confidence` are editorial and separate from the
+  evidence item's plan/measurement status. Use `VERIFIED`, `REVIEWED`,
+  `ESTIMATED` or `UNMEASURED`; legacy `PROPOSED`/`UNCALIBRATED`/`FAILED` values
+  are migrated with a warning so old review files still validate.
+- A newly asserted or raised 9/10 needs a comparator, limitations and a named
+  human sign-off in `signOff`.
 
 ### 4.4 Regression review between two revisions
 
@@ -160,7 +167,8 @@ node agents/skills/poe-guide-reviewer/scripts/validate-review.mjs "$REVIEW/revie
    for each compared artifact.
 2. **Enumerate the catalogue.** Use
    `src/generated/builds/index.json` filtered by `status === 'verified'`.
-3. **Read the build.** Seed, compiled JSON, `gates.*`, guide prose, PoB metadata,
+3. **Read the build.** Seed, compiled JSON (`ratings`, `ratingEvidence` and
+   nullable `ratings.leveling`), `gates.*`, guide prose, PoB metadata,
    calibration and no-flasks evidence.
 4. **Check the generator outputs.** Reuse `bridge.py --validate --strict` and
    `pob_calc.py batch --offline` when useful; point outputs outside the tracked
@@ -231,10 +239,11 @@ ln -s "$PWD/agents/skills/poe-guide-reviewer" \
 # Validate one review.
 node agents/skills/poe-guide-reviewer/scripts/validate-review.mjs <review.json>
 
-# Run the reviewer's offline tests (also part of npm test).
-npx vitest run agents/skills/poe-guide-reviewer/tests
+# Run the reviewer's offline tests (the root Vitest config excludes this
+# directory, so run the skill as the root).
+npx vitest run --root agents/skills/poe-guide-reviewer
 
-# Full repository gates.
+# Full repository gates (the root Vitest include does not cover this skill).
 npm test
 npm run typecheck
 ```
@@ -242,13 +251,17 @@ npm run typecheck
 The tests cover:
 
 - schema acceptance and rejection;
-- all five nullable 1-10 scores;
+- all five nullable 1-10 scores, including an integer or `null` campaign score;
+- the editorial status vocabulary and the legacy-status migration warning;
 - missing status, confidence, evidence or provenance fields;
+- the comparator, limitations and human sign-off required for a newly asserted
+  9/10, and the retained-high-score warning;
 - mode-specific shape;
 - exact verified catalogue coverage, including duplicates, missing and unknown
   IDs;
 - explicit incomplete evidence;
-- read-only behaviour (the source build files are unchanged after validation);
+- read-only behaviour (the source build files and the caller's review object are
+  unchanged after validation);
 - presence of the skill documents and internal references.
 
 Subjectivity is not tested. The tests prove the contract and the deterministic
@@ -267,7 +280,8 @@ guards, not whether a rating is wise.
 | `review.json was not found` | wrong path | pass the file, not the directory |
 | `build.id ... not published` | `--require-published` on an unpublished build | drop the flag or review a verified build |
 | `fromRevision and toRevision must differ` | regression compared one revision | name both revisions |
-| `UNMEASURED has a score` | a missing measurement was given a number | set `current`/`recommended` to `null` |
+| `UNMEASURED has a recommended score` (warning) | a missing measurement was given a recommendation | set `recommended` to `null` or state the gap |
+| `legacy rating status ... migrated` (warning) | an older review used a generator status on a rating | new reviews use `VERIFIED`/`REVIEWED`/`ESTIMATED`/`UNMEASURED` |
 
 ---
 
@@ -277,6 +291,8 @@ guards, not whether a rating is wise.
   limitations and the verdict.
 - `review.json` validates and, for catalogue mode, covers every verified build.
 - Every score is supported by dimension-specific evidence or explicitly
-  unmeasured.
+  unmeasured, and carries an editorial status and confidence.
+- Every newly asserted 9/10 names a comparator, its limitations and a human
+  sign-off; no gameplay evidence is invented.
 - No source, generated build, rating, medal or site file changed.
 - The report states the revision, the comparison basis and what was not tested.

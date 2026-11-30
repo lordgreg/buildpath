@@ -10,6 +10,8 @@ tick without evidence.
 - [ ] The canonical published set was derived from
       `index.json` where `status === "verified"`, not from the README count.
 - [ ] The build JSON, seed and patch facts are from the same revision.
+- [ ] `docs/RATINGS.md` was read; ratings use its five axes, scale, statuses and
+      9/10 bar.
 - [ ] The review directory is outside the tracked tree.
 - [ ] No source, generated build, rating, medal or site file is modified.
 
@@ -55,10 +57,13 @@ tick without evidence.
 - [ ] Map clear is assessed from mechanics and actions, not DPS alone.
 - [ ] Cost separates required, early, optional and chase items; prices are
       dated or marked unknown.
-- [ ] Campaign leveling is evaluated from steps, gems and transitions; the
+- [ ] Campaign leveling is evaluated from steps, gems and transitions; a
+      published `ratings.leveling` integer or `null` is reported as-is, and the
       absence of a playtest is stated.
 - [ ] Existing ratings are compared with the recommended ones dimension by
-      dimension.
+      dimension, with an editorial status and confidence for each.
+- [ ] No score is derived from DPS, EHP, a gate pass, an archetype label or a
+      skill name.
 - [ ] The medal is left unchanged and treated as derived.
 
 ### Findings and verdict
@@ -80,6 +85,8 @@ tick without evidence.
 - [ ] Similar-build cohorts are named.
 - [ ] Ratings that appear inflated, conservative or unsupported are listed.
 - [ ] Unjustified 9s and 10s are called out.
+- [ ] A newly asserted 9/10 has a named comparator, limitations and a human
+      sign-off, or is reported as an evidence gap instead.
 - [ ] Per-build findings are prioritised by player impact.
 - [ ] The catalogue comparison table is complete.
 - [ ] The validator passes with exact coverage.
@@ -87,15 +94,20 @@ tick without evidence.
 ## 4. Rating-only audit
 
 - [ ] All five dimensions are present.
-- [ ] `campaignLeveling.current` is `null`.
+- [ ] `campaignLeveling.current` is the published `ratings.leveling`: an integer
+      1-10 or `null`, never a placeholder zero.
 - [ ] Each current score is read from the repository, not remembered.
 - [ ] Each recommended score is either the current score or supported by new
       evidence.
-- [ ] Evidence type, status and confidence are separate.
-- [ ] A 9 or 10 names its dimension-specific evidence and comparison.
+- [ ] Rating status and confidence are editorial and separate from the evidence
+      item's plan/measurement status.
+- [ ] A newly asserted or raised 9 or 10 names its dimension-specific evidence, a
+      lower-scoring comparator, its limitations and a human sign-off.
 - [ ] A retained score says why it is retained.
 - [ ] An unsupported score becomes an evidence-gap finding rather than an
       invented replacement.
+- [ ] No observation, recording or test is invented; any supplied observation
+      names patch, level, gear, content and frequency.
 
 ## 5. Regression review
 

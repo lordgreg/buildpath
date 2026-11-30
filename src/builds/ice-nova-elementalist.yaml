@@ -33,9 +33,102 @@ cons:
 
 ratings:
   tankiness: 5
-  singleTarget: 7
+  singleTarget: 6
   clear: 8
   cost: 6
+  leveling: null
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      An 8.0k-life, 1.9k-ES shell with capped chaos that survives without flasks
+      is a real pool, but the build must stand inside the pack to land the nova
+      and has no maximum-resistance unique. Five reflects a good pool with a
+      playstyle that keeps it exposed.
+    evidence:
+      - >-
+        src/generated/builds/ice-nova-elementalist.json gates.endgame-pinnacle.metrics
+        (audit baseline f5cf7aa): 8.0k life, 1.9k ES, chaos capped.
+      - >-
+        src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): the
+        pinnacle chaos floor still passes with flasks off.
+    limitations:
+      - >-
+        Standing in the pack is the mitigation problem the pool cannot solve.
+      - >-
+        No maximum-resistance unique or suppression layer narrows the burst
+        margin.
+  singleTarget:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      The boss button repeats, crits and overlaps on a stationary target, but it
+      requires standing in range and the crit gear is a real investment. Six is
+      a mechanics estimate; the baseline mana figures sometimes quoted for this
+      build are a different axis and a different revision.
+    evidence:
+      - >-
+        src/generated/builds/ice-nova-elementalist.json gates.endgame-pinnacle.metrics:
+        119k damage on the repeating boss link.
+      - >-
+        src/builds/ice-nova-elementalist.yaml cons: standing in the pack,
+        expensive crit gear and "Slow vs cold bosses" are authored.
+    limitations:
+      - >-
+        No sustained-uptime measurement exists; the figure assumes the character
+        can stay in range.
+      - >-
+        The audit baseline records negative manaUnreserved from 28-38; that
+        campaign finding is already fixed in the in-progress generated revision
+        and is not a reason to move this endgame score.
+  clear:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      An area nova with freeze gives genuine pack coverage and simplifies
+      targeting, which is why the clear score is higher than the boss score. The
+      authored con is that it clears by standing in danger, so eight names that
+      exposure rather than claiming a clean fast mapper.
+    evidence:
+      - >-
+        src/builds/ice-nova-elementalist.yaml pros/cons: freeze defence and
+        simple aiming are credited; "Must stand in the pack" is the cost.
+      - >-
+        src/generated/builds/ice-nova-elementalist.json gates.maps-red.metrics:
+        95k damage at red maps.
+    limitations:
+      - >-
+        Coverage against spread packs is not observed.
+      - >-
+        The clear score is independent of the campaign mana finding and is not
+        lowered by it.
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      The cost is critical-strike gear plus the six-link; no unique is required.
+      Six reflects a real gearing bill with no dated prices to quantify it. The
+      rating addresses the advertised pinnacle budget.
+    evidence:
+      - >-
+        src/generated/builds/ice-nova-elementalist.json uniques: no core unique
+        is listed.
+      - >-
+        src/builds/ice-nova-elementalist.yaml cons: "Expensive crit gear" is
+        authored.
+    limitations:
+      - >-
+        No dated gear prices exist in the repository.
+  leveling:
+    status: UNMEASURED
+    gap: >-
+      The campaign route cannot be scored at this revision. The audit's
+      leveling estimate rested on baseline mana fields (a 7 pool against a 22
+      cost at 12-28, and negative manaUnreserved from 28-38) that the
+      in-progress generated revision materially fixes, so publishing the old
+      estimate would describe a route the guide no longer measures. Re-review
+      after the revision is integrated.
 
 gearProfile: cold-spell
 

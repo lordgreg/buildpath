@@ -37,16 +37,120 @@ cons:
   - { weight: 1, text: "Mana issues while leveling" }
 
 ratings:
-  # Tankiness and single target are 10s on the measured gates: both clear their
-  # floors by a wide margin at every map checkpoint. Clear is 9 because
-  # Pulverise plus a Melee Splash swap clears packs, but it is still slower than
-  # a bow. Cost is 9: no unique, Resolute Technique and bench-craft rares; the
-  # endgame axe, jewels, 21/20 gems and Perfect eldritch implicits are the real
-  # bill.
-  tankiness: 10
-  singleTarget: 10
-  clear: 9
-  cost: 9
+  # Provisional editorial estimates (docs/RATINGS.md §5). The previous 10/10/9/9
+  # was justified by gate margins and a DPS snapshot comparison; that is
+  # context, not evidence of a gameplay rating. Per-axis support is in
+  # `ratingEvidence`.
+  tankiness: 8
+  singleTarget: 8
+  clear: 6
+  cost: 8
+  leveling: 6
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Armour, a 6.9k life pool, Enduring Cry and 75% chaos survive all seven
+      checkpoints with flasks off, which is a genuinely broad defensive shell.
+      Eight, not higher: Trauma is self-damage, there is no spell suppression,
+      and the trauma stacks are not a modelled defensive assumption.
+    evidence:
+      - >-
+        src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): all
+        seven steps pass with every flask disabled.
+      - >-
+        src/generated/builds/boneshatter-juggernaut.json gates.endgame-pinnacle.metrics
+        (audit baseline f5cf7aa): 6.9k life, 15.5k physical max hit, 75% chaos.
+    limitations:
+      - >-
+        Trauma self-damage is not modelled as incoming damage; sustained
+        stacking at boss pace could change the survivability picture.
+      - >-
+        No spell suppression layer exists, so spell bursts rely on the pool and
+        armour only.
+  singleTarget:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Sustained melee hits hard on a stationary target and loses only about a
+      tenth of its damage with flasks off, with mana positive at pinnacle. Eight
+      is an estimate because Trauma ramp and boss uptime are unresolved.
+    evidence:
+      - >-
+        src/generated/builds/boneshatter-juggernaut.json gates.endgame-pinnacle.metrics:
+        570,538 damage with flasks, 203 unreserved mana against a 32 cost.
+      - >-
+        src/generated/builds/validation/no-flasks.json: 509,805 with every flask
+        disabled.
+    limitations:
+      - >-
+        Trauma ramp time and boss uptime are not measured.
+      - >-
+        The legacy 10 rested on comparing one DPS snapshot to another build's
+        snapshot; that comparison is not carried forward.
+  clear:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      The strike has short melee range, so the player re-engages every pack, and
+      the single-target pulse only helps when packs are already clustered. The
+      Pulverise and Melee Splash swap the old comment credited is not measured,
+      so six reflects the measured default clear rather than the swap.
+    evidence:
+      - >-
+        src/generated/builds/boneshatter-juggernaut.json gates.maps-red.metrics:
+        392,751 damage at red maps on the default link.
+      - >-
+        src/builds/boneshatter-juggernaut.yaml cons: "Melee range" and "Slow
+        clear" are authored, and the default link is what the gate measures.
+    limitations:
+      - >-
+        The Pulverise/Melee Splash clear swap is unauthored in the gate and
+        unmeasured.
+      - >-
+        A scoped leveling observation reports one or few adjacent enemies; it is
+        campaign evidence at that scope, not an endgame clear benchmark.
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      No unique is required and the rares are bench-crafted, so the entry cost is
+      low. Eight, because the endgame axe, jewels, 21/20 gems and Perfect
+      eldritch implicits are a real bill and no dated prices exist. The rating
+      addresses the advertised pinnacle budget, not a league-start day.
+    evidence:
+      - >-
+        src/generated/builds/boneshatter-juggernaut.json uniques: no core or
+        optional unique is listed.
+      - >-
+        docs/RATINGS-AUDIT.md §3 boneshatter: records zero required uniques with
+        SSF rares and bench crafts, and the endgame axe, jewels, 21/20 gems and
+        Perfect eldritch implicits as the bill.
+    limitations:
+      - >-
+        No dated gear prices exist, so a cheaper or dearer claim is unsupported.
+  leveling:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Ground Slam into Sunder at 12 and Boneshatter at 39 is a clear three-step
+      route, and the 28-38 step keeps its own Sunder tree with Mana Leech. Six
+      reflects that structure with four tolerated attribute shortfalls and a
+      dependency on a current axe.
+    evidence:
+      - >-
+        src/generated/builds/boneshatter-juggernaut.json gates.leveling-28-38
+        and gates.leveling-38-68: unreserved mana 67 against a 17 cost and 116
+        against 34, with Mana Leech and no mana flask at the 28-38 step.
+      - >-
+        src/builds/boneshatter-juggernaut.yaml steps and
+        gem-attribute-exceptions.yaml: four tolerated shortfalls at 28-38.
+    limitations:
+      - >-
+        Weapon currency is a route dependency that drops decide.
+      - >-
+        No campaign playtest exists.
 
 guide:
   summary:

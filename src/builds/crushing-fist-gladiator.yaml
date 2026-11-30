@@ -38,15 +38,114 @@ cons:
   - { weight: 1, text: "One-handed axe caps the damage" }
 
 ratings:
-  # Tankiness is the point: 75% block, armour and life, measured on the
-  # standard floors at every checkpoint. Single target is 8 because Crushing
-  # Fist hits hard but its 4 second cooldown is the ceiling. Clear is 6: the
-  # slam has a 2.8 metre radius and no explosion. Cost is 9: no unique, one rare
-  # axe and one rare shield.
-  tankiness: 10
+  # Provisional editorial estimates (docs/RATINGS.md §5). The previous 10/8/6/9
+  # used gate margins and an unsupported cost claim; the per-axis support is in
+  # `ratingEvidence`.
+  tankiness: 8
   singleTarget: 8
   clear: 6
-  cost: 9
+  cost: 8
+  leveling: 6
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Seventy-five percent block from a rare shield, plus armour and life, is a
+      real layered defence. Eight is an estimate rather than a gate-margin claim:
+      block and retaliation are conditional, and 60% chaos without the flask
+      fails the no-flask pinnacle.
+    evidence:
+      - >-
+        src/generated/builds/crushing-fist-gladiator.json gates.endgame-pinnacle.metrics
+        (audit baseline f5cf7aa): 6.4k life, 15.7k physical max hit.
+      - >-
+        src/builds/crushing-fist-gladiator.yaml summary and pros: Determined
+        Survivor turns the rare shield into 75% block, with armour and life
+        behind it.
+      - >-
+        src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): the
+        pinnacle chaos floor fails with flasks off at 60% against 75%.
+    limitations:
+      - >-
+        Block and retaliation need an enemy attack first; the defensive claim is
+        conditional on being attacked.
+      - >-
+        Chaos resistance is flask-supplied at pinnacle.
+  singleTarget:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Crushing Fist hits hard enough that one button is the rotation, but the
+      four-second cooldown is the ceiling on sustained boss damage. Eight
+      estimates a strong hit with a hard cadence limit.
+    evidence:
+      - >-
+        src/generated/builds/crushing-fist-gladiator.json gates.endgame-pinnacle.metrics:
+        194k damage on the single strike link.
+      - >-
+        src/builds/crushing-fist-gladiator.yaml cons: the cooldown is the
+        authored boss limitation.
+    limitations:
+      - >-
+        Time between cooldowns is spent on movement or weaker filler, which the
+        modelled damage figure does not show.
+  clear:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      The slam has a small radius and no explosion, so coverage is honest but
+      small; block is a comfort offset, not clear speed. Six reflects a
+      short-radius slam that must re-engage each pack.
+    evidence:
+      - >-
+        src/generated/builds/crushing-fist-gladiator.json gates.maps-red.metrics:
+        122,834 damage at red maps on the slam link.
+      - >-
+        src/builds/crushing-fist-gladiator.yaml cons: "Slower clear than a hit
+        build" and "Melee range" are authored.
+    limitations:
+      - >-
+        No gameplay observation of pack coverage or actions per pack exists.
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      No unique is required: one rare axe and one rare shield carry the build,
+      and the uber-boss shield is optional. Eight is an estimate because no dated
+      prices support a stronger claim. The rating addresses the advertised
+      pinnacle budget.
+    evidence:
+      - >-
+        src/generated/builds/crushing-fist-gladiator.json uniques: no core unique
+        and only an optional pinnacle shield.
+      - >-
+        src/builds/crushing-fist-gladiator.yaml step plan: the rare axe and
+        shield are the mandatory purchases.
+    limitations:
+      - >-
+        No dated gear prices exist in the repository.
+  leveling:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Cleave into Double Strike carries the route until Crushing Fist at 68, with
+      mana positive throughout. Six reflects a workable but long wait for the
+      advertised skill.
+    evidence:
+      - >-
+        src/generated/builds/crushing-fist-gladiator.json gates.leveling-*:
+        manaUnreserved is positive at every leveling checkpoint.
+      - >-
+        src/builds/crushing-fist-gladiator.yaml steps: the three-skill route with
+        the level-68 swap.
+    limitations:
+      - >-
+        The pros list calls the main skill an act 1 reward while the route levels
+        with other skills until 68; that claim conflict is unresolved, so the
+        campaign estimate is provisional even as an estimate.
+      - >-
+        No campaign playtest exists.
 
 guide:
   summary:

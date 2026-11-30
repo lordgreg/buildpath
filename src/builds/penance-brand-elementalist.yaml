@@ -33,9 +33,105 @@ cons:
 
 ratings:
   tankiness: 5
-  singleTarget: 8
+  singleTarget: 6
   clear: 7
   cost: 7
+  leveling: 7
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      The pool is 8.1k life plus 1.9k ES with capped chaos, but the physical
+      maximum hit is only 10.9k and the only mitigation evidenced is a refreshing
+      aegis: there is no armour, block or suppression layer. Five reflects a
+      large pool with thin burst mitigation.
+    evidence:
+      - >-
+        src/generated/builds/penance-brand-elementalist.json gates.endgame-pinnacle.metrics
+        (audit baseline f5cf7aa): 8.1k life, 1.9k ES, 10.9k max hit.
+      - >-
+        src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): the
+        chaos floor still passes with flasks off.
+    limitations:
+      - >-
+        A refreshing aegis is not a one-shot layer; physical bursts above the
+        maximum hit are the risk.
+      - >-
+        No armour, block or suppression is available to soften a big hit.
+  singleTarget:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Penance Brand needs charge time and the ignite needs time to stack, so the
+      boss damage is a ramp rather than a burst. Six estimates that ramp; the
+      legacy 8 needed a ramp argument it never made.
+    evidence:
+      - >-
+        src/generated/builds/penance-brand-elementalist.json gates.endgame-pinnacle.metrics:
+        59k damage on the ignite link.
+      - >-
+        src/builds/penance-brand-elementalist.yaml cons: "Brand must charge" and
+        "Ignite needs time" are authored.
+    limitations:
+      - >-
+        Ignite ramp against a phased boss is not measured.
+      - >-
+        The legacy 8's ramp argument was never recorded, so the estimate starts
+        from mechanics rather than inheriting the number.
+  clear:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Ignite proliferation clears packs while the player moves, which is real
+      coverage, but brand charge time and stragglers cap the pace. Seven credits
+      the proliferation and names the two delays.
+    evidence:
+      - >-
+        src/builds/penance-brand-elementalist.yaml pros/cons: "Ignite clears
+        packs" is credited and brand management is the cost.
+      - >-
+        src/generated/builds/penance-brand-elementalist.json gates.maps-red.metrics:
+        44k damage at red maps.
+    limitations:
+      - >-
+        Ignite spread to isolated stragglers is not observed.
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      No unique is required; the six-link and gem levels are the bill. Seven
+      reflects a moderate cost with no dated prices. The rating addresses the
+      advertised pinnacle budget.
+    evidence:
+      - >-
+        src/generated/builds/penance-brand-elementalist.json uniques: no core
+        unique is listed.
+      - >-
+        src/builds/penance-brand-elementalist.yaml step plan: six-link and gem
+        levels are the purchases.
+    limitations:
+      - >-
+        No dated gear prices exist in the repository.
+  leveling:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Rolling Magma carries the route until Penance Brand at 68, mana is smooth
+      and the route has one early tolerance and one defined transition. Seven
+      reflects a clean, simple campaign with a long wait for the advertised
+      skill.
+    evidence:
+      - >-
+        src/generated/builds/penance-brand-elementalist.json gates.leveling-*:
+        positive mana at every checkpoint.
+      - >-
+        src/builds/penance-brand-elementalist.yaml steps and
+        gem-attribute-exceptions.yaml: one early tolerance and the level-68
+        swap.
+    limitations:
+      - >-
+        No campaign playtest exists; the estimate is static route evidence.
 
 gearProfile: fire-dot
 

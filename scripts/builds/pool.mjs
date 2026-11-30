@@ -73,7 +73,11 @@ function calibrationSeeds() {
 const TASKS = {
   verify: {
     script: 'verify.mjs',
-    args: (id) => [`--build=${id}`],
+    args: (id) => [`--build=${id}`, '--no-index'],
+    after: { script: 'rebuild-index.mjs', args: [] },
+    // The index is shared by all children; rebuild it once even when a local
+    // `--build=<id>` run measured only one seed.
+    alwaysAfter: true,
   },
   'no-flasks': {
     script: 'no-flasks.mjs',
@@ -199,7 +203,7 @@ await Promise.all(
 // A failed task means its shard is missing, so merging would publish a report
 // that silently omits a build: keep the previous report and let the non-zero
 // exit speak.
-if (task.after && !onlyBuild) {
+if (task.after && (task.alwaysAfter || !onlyBuild)) {
   if (failures.length > 0) {
     console.error('pool: merge skipped because a task failed');
   } else {

@@ -33,9 +33,112 @@ cons:
 
 ratings:
   tankiness: 5
-  singleTarget: 9
+  singleTarget: 7
   clear: 6
   cost: 8
+  leveling: 6
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      The Necromancer shell plus minions taking hits holds 6.3k life and a
+      14.2k physical max hit, but chaos resistance is only 15% at red maps and
+      the damage screen expires with the blades. Five reflects a functional
+      pool with a real soft spot, not a defensive strength.
+    evidence:
+      - >-
+        src/generated/builds/animate-weapon-necromancer.json gates.maps-red.metrics
+        (audit baseline f5cf7aa): 6.3k life, 14.2k physical max hit, 15% chaos
+        resistance.
+      - >-
+        src/builds/animate-weapon-necromancer.yaml cons: fragility when the
+        blades expire is authored.
+    limitations:
+      - >-
+        The chaos hole at red maps is a known weakness the rating names; it is
+        not offset by the pinnacle gear.
+      - >-
+        The main skill is tolerated rather than legal at level 90 per
+        gem-attribute-exceptions.yaml, which limits the advertised shell.
+  singleTarget:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Eight blades with melee Multistrike represent real sustained damage, but
+      blade count, expiry and travel are not proven at boss pace. Seven is a
+      conservative estimate for a package whose measured figure assumes eight
+      blades are already up and attacking.
+    evidence:
+      - >-
+        src/generated/builds/animate-weapon-necromancer.json gates.endgame-pinnacle.metrics:
+        the damage figure counts eight modelled blades.
+      - >-
+        src/builds/animate-weapon-necromancer.yaml pros/cons: blade count and
+        expiry are authored scaling conditions.
+    limitations:
+      - >-
+        The legacy 9 had no comparator or gameplay evidence and is replaced by
+        this estimate.
+      - >-
+        Blade travel and re-summon time between boss phases are unmeasured.
+  clear:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Melee blades have to acquire targets and the weapons must already exist on
+      the ground, so actions per pack stay high. Six credits the damage and
+      minion autonomy while naming acquisition as the limit.
+    evidence:
+      - >-
+        src/builds/animate-weapon-necromancer.yaml cons: minion AI, weapon
+        supply and the authored "Slower mapper" note are the costs.
+      - >-
+        src/generated/builds/animate-weapon-necromancer.json gemInfo: the main
+        link is a melee minion skill with no ranged acquisition.
+    limitations:
+      - >-
+        No pack-density or clear-speed observation exists; the estimate rests on
+        the skill's acquisition model.
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      No unique is required; gem slots and gem levels dominate the bill. Eight
+      is an estimate because the repository has no dated gear prices. The
+      rating addresses the advertised pinnacle budget.
+    evidence:
+      - >-
+        src/generated/builds/animate-weapon-necromancer.json uniques: no core
+        unique is listed.
+      - >-
+        src/builds/animate-weapon-necromancer.yaml step plan: the six-link and
+        gem levels are the progression purchases.
+    limitations:
+      - >-
+        src/generated/economy.json carries no item-level prices, so the currency
+        claim is unknown rather than proven cheap.
+  leveling:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Animate Weapon is available from level 12 but needs weapons on the floor,
+      and five early gem-attribute tolerances appear at 28-38. Six reflects a
+      workable route with an unusual dependency rather than a smooth one.
+    evidence:
+      - >-
+        src/generated/builds/animate-weapon-necromancer.json gates: mana is
+        positive at every leveling checkpoint.
+      - >-
+        src/builds/animate-weapon-necromancer.yaml steps and
+        gem-attribute-exceptions.yaml: weapon-supply steps and five tolerated
+        shortfalls at the 28-38 step.
+    limitations:
+      - >-
+        Weapon availability during the campaign is not measured and depends on
+        drops.
+      - >-
+        No campaign playtest exists.
 
 gearProfile: caster
 minionCount: 8

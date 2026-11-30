@@ -54,12 +54,6 @@
       "text": "Expensive endgame gems"
     }
   ],
-  "ratings": {
-    "tankiness": 9,
-    "singleTarget": 7,
-    "clear": 7,
-    "cost": 9
-  },
   "gearProfile": "rf",
   "config": [
     {
@@ -9320,6 +9314,13 @@
     "calibrated": true,
     "checkedAt": "2026-11-29T23:00:05.285Z"
   },
+  "ratings": {
+    "tankiness": 8,
+    "singleTarget": 7,
+    "clear": 7,
+    "cost": 8,
+    "leveling": 6
+  },
   "filter": {
     "slots": {
       "weapon": {
@@ -10234,7 +10235,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "078272ab4edd",
+  "seedHash": "83328c526ecb",
   "guide": {
     "summary": {
       "text": "Righteous Fire Chieftain is a low-APM fire aura build that levels with Rolling Magma, then Fire Trap, and switches to Righteous Fire at red maps. It measures 122.1k DPS at red maps and 212.0k DPS at pinnacle. Purity of Fire, Vitality, three Enduring Cry charges and the boots' life-regeneration implicit keep the self-burn net positive; Enduring Cry's regeneration adds margin while the warcry buff is up. Malevolence and Flammability carry the bossing damage, and no unique is required.",
@@ -10318,5 +10319,126 @@
       "factsHash": "4b2bcbad236ef896"
     }
   },
-  "medal": "S"
+  "ratingEvidence": {
+    "tankiness": {
+      "axis": "tankiness",
+      "value": 8,
+      "status": "ESTIMATED",
+      "confidence": "medium",
+      "rationale": "Eighty percent fire resistance, 9.0k life, a 13.4k physical max hit and a net-positive self-burn are a strong fire-side shell. Eight, not higher: three endurance charges are a config override, the flasks carry the chaos cap, and the physical max hit sits below the Juggernaut reference the old comment used.",
+      "evidence": [
+        "src/generated/builds/righteous-fire-chieftain.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 9.0k life, 13.4k max hit, fire resistance 80%.",
+        "src/builds/righteous-fire-chieftain.yaml config: three endurance charges are an override, and a lone rare enemy supplies only two."
+      ],
+      "limitations": [
+        "The endurance-charge uptime is an assumption; a lone boss supplies two, not three.",
+        "The chaos cap is flask-supplied at pinnacle (68% without)."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "8a972e6920594c18",
+      "factsHash": null
+    },
+    "singleTarget": {
+      "axis": "singleTarget",
+      "value": 7,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Righteous Fire is an aura build that must stand close to the boss, and the seed itself says it is not a dedicated bosser. Seven estimates the proximity-limited aura damage rather than a boss-killer claim.",
+      "evidence": [
+        "src/generated/builds/righteous-fire-chieftain.json gates.endgame-pinnacle.metrics: 212k damage on the legal-jewel RF link.",
+        "src/builds/righteous-fire-chieftain.yaml cons: \"Close-range bosser\" is a weight-3 authored cost."
+      ],
+      "limitations": [
+        "The aura's damage depends on staying in proximity, which mobile bosses remove.",
+        "No sustained boss observation exists."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "97aadc339cd9a320",
+      "factsHash": null
+    },
+    "clear": {
+      "axis": "clear",
+      "value": 7,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "The aura and Hinekora explosions clear while the player moves, which is real hands-off coverage, but the radius and the seed's own \"Slow clear\" con limit the pace. Seven credits the aura coverage rather than a fast mapper claim.",
+      "evidence": [
+        "src/builds/righteous-fire-chieftain.yaml pros/cons: \"Aura clears without aiming\" is credited and \"Slow clear\" is a weight-2 con.",
+        "src/generated/builds/righteous-fire-chieftain.json gates.maps-red.metrics: 122k damage on the default link."
+      ],
+      "limitations": [
+        "The seed's own con list calls the clear slow; the estimate assumes density keeps the aura fed.",
+        "No gameplay observation of pack coverage exists."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "479da305ff3a058c",
+      "factsHash": null
+    },
+    "cost": {
+      "axis": "cost",
+      "value": 8,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "No unique and no Awakened gem are required, and the defensive slots are life or resistance rares with eldritch implicits. Eight, because the six-link and endgame gem levels are expensive by the build's own con and no dated prices exist. The rating addresses the advertised pinnacle budget.",
+      "evidence": [
+        "src/generated/builds/righteous-fire-chieftain.json uniques: no core or optional unique is listed.",
+        "src/builds/righteous-fire-chieftain.yaml cons: \"Expensive endgame gems\" is authored."
+      ],
+      "limitations": [
+        "No dated gear or gem prices exist in the repository."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "8160c15c7d232326",
+      "factsHash": null
+    },
+    "leveling": {
+      "axis": "leveling",
+      "value": 6,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Rolling Magma into Fire Trap at 12 is a normal route, but Righteous Fire only comes online at 90, so the campaign never plays the advertised skill. Six reflects a workable route with that late switch.",
+      "evidence": [
+        "src/generated/builds/righteous-fire-chieftain.json gates.leveling-*: manaUnreserved is positive at every checkpoint.",
+        "src/builds/righteous-fire-chieftain.yaml cons: \"Late RF switch\" is a weight-3 authored cost."
+      ],
+      "limitations": [
+        "The campaign playstyle differs from the endgame playstyle by the seed's own admission.",
+        "No campaign playtest exists."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "0545eb462bcbb7d7",
+      "factsHash": null
+    }
+  },
+  "medal": "A"
 }

@@ -1,6 +1,11 @@
 import type { CharacterClass, ItemSlot, SlotSpec } from '../archetypes/types.ts';
 import type { BuildGuide } from './guide.ts';
-import type { BuildMedal, BuildRatings } from './ratings.ts';
+import type {
+  BuildMedal,
+  BuildRatingEvidence,
+  BuildRatingSummary,
+  BuildRatings,
+} from './ratings.ts';
 import type { Staleness } from './staleness.ts';
 import type { BuildStepRoot } from './steps.ts';
 import type { StepRoute } from './tree-route.ts';
@@ -117,7 +122,11 @@ export interface BuildIndexEntry {
   chips?: BuildChip[];
   /** Editorial 1–10 ratings and the derived medal. */
   ratings?: BuildRatings;
+  /** Compact per-axis status, so the catalogue never shows a legacy 10 as verified. */
+  ratingSummary?: BuildRatingSummary;
   medal?: BuildMedal;
+  /** Digest of the editorial content (ratings, guide, season); moves without the mechanics hash. */
+  editorialHash?: string;
   /** The league this guide was created for, or last updated for. */
   season?: BuildSeason;
   /** True when the committed calibration report covers the current gates. */
@@ -447,6 +456,12 @@ export interface Build extends BuildIndexEntry {
   config?: { name: string; value: string }[];
   /** Resolved, checked prose. The seed YAML is the authoring home. */
   guide?: BuildGuide;
+  /**
+   * The structured support behind each number on `ratings` (docs/RATINGS.md
+   * §5). A legacy numeric seed resolves every axis as UNMEASURED/provisional
+   * until a record is authored and signed.
+   */
+  ratingEvidence?: BuildRatingEvidence;
   /** Covens league Wickerman recommendations, resolved from the seed profile. */
   wickerman?: BuildWickerman;
   /** Per-checkpoint goals, gear targets and crafting, resolved from the seed profile. */

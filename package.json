@@ -1,7 +1,7 @@
 {
   "name": "buildpath",
   "private": true,
-  "version": "0.91.5",
+  "version": "0.92.0",
   "type": "module",
   "description": "Build-specific Path of Exile loot filters in three clicks.",
   "scripts": {
@@ -24,6 +24,7 @@
     "builds:calibrate:pool": "node scripts/builds/pool.mjs calibrate",
     "builds:patch-facts": "node scripts/builds/patch-facts.mjs",
     "builds:sign": "node scripts/builds/sign-guide.mjs",
+    "builds:sign-rating": "node scripts/builds/sign-rating.mjs",
     "builds:publish-pobs": "node scripts/builds/publish-pobs.mjs",
     "feedback:refresh": "node scripts/feedback/refresh.mjs",
     "builds:check": "node scripts/builds/check-pob-code.mjs",

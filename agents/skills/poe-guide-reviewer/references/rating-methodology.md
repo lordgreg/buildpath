@@ -1,25 +1,32 @@
 # Rating methodology
 
-The reviewer evaluates five dimensions independently. The repository publishes
-four; campaign leveling is a review-only dimension with `current: null` because
-the site has no field for it.
+The reviewer evaluates five dimensions independently against
+[`docs/RATINGS.md`](../../../../docs/RATINGS.md), which is canonical. This
+reference restates the rules for review work; where the two disagree, the
+canonical document wins.
+
+The repository publishes four endgame axes on `ratings` and campaign leveling as
+the nullable `ratings.leveling`. Each number may have a structured record on
+`ratingEvidence.<axis>`. Campaign leveling is never part of the medal.
 
 ## 1. Repository mapping
 
 | Review dimension | Review JSON key | Repository source | Published? |
 |---|---|---|---|
-| Tankiness | `tankiness` | `ratings.tankiness` in the seed and index | yes |
-| Single target | `singleTarget` | `ratings.singleTarget` | yes |
-| Map clear | `mapClear` | `ratings.clear` | yes |
-| Cost | `cost` | `ratings.cost` (10 = cheapest) | yes |
-| Campaign leveling | `campaignLeveling` | none | no; `current` is always `null` |
+| Tankiness | `tankiness` | `ratings.tankiness` + `ratingEvidence.tankiness` | yes |
+| Single target | `singleTarget` | `ratings.singleTarget` + `ratingEvidence.singleTarget` | yes |
+| Map clear | `mapClear` | `ratings.clear` + `ratingEvidence.clear` | yes |
+| Cost | `cost` | `ratings.cost` + `ratingEvidence.cost` (10 = cheapest) | yes |
+| Campaign leveling | `campaignLeveling` | `ratings.leveling` + `ratingEvidence.leveling` | yes, integer or `null` |
 
 The index field is `clear`; the review JSON calls it `mapClear` to match the
-issue vocabulary. Do not rename the repository field.
+issue vocabulary. Do not rename the repository field. `index.json`
+`ratingSummary` repeats each axis's status, confidence, provisional and sign-off
+state for catalogue work.
 
-The medal is derived from the four published ratings by
+The medal is derived from the four published endgame ratings by
 `src/core/builds/ratings.ts` (`medalFor`). It is not a rating and is never
-edited by the reviewer.
+edited by the reviewer. Campaign leveling is not an input to it.
 
 ## 2. Scale
 
@@ -36,6 +43,29 @@ edited by the reviewer.
 A 10 does not mean "viable", "strong" or "meets its design goal". It means the
 evidence supports an exceptional claim **in that dimension**. When in doubt,
 score lower and explain the gap.
+
+## 2a. Status, confidence and evidence
+
+A rating's **status** is editorial, not a measurement state:
+
+| Status | Meaning | Scores it may carry |
+|---|---|---|
+| `VERIFIED` | Reproducible evidence of the dimension itself settles the score, with a named reviewer sign-off. Rare for a gameplay axis. | Any, including 10 |
+| `REVIEWED` | A named reviewer assessed the dimension from evidence with rationale and limitations. No single reproducible artifact settles it. | Up to 9 |
+| `ESTIMATED` | Reasoned from mechanics, build data or proxy measurements with no representative gameplay evidence. Provisional. | Lower scores only; never a new 9/10 |
+| `UNMEASURED` | Not enough evidence to defend a score. Keep the current value if one exists and record the gap. | No new score |
+
+Status is not confidence, and neither is the build's validation state. A rating is
+never `VERIFIED` because its PoB data is verified. `PROPOSED`, `UNCALIBRATED` and
+`FAILED` are generator plan/measurement statuses and never apply to a rating;
+legacy review files carrying them are migrated with a warning on validation.
+
+**Confidence** is `high`, `medium` or `low`. A high score with low confidence is a
+contradiction: raise the evidence or lower the score.
+
+The support record is `ratingEvidence.<axis>`: rationale, evidence, limitations,
+facts, comparator, gap and sign-off. A number with no record is unsupported; the
+review records the gap, it does not fill it.
 
 ## 3. Tankiness
 
@@ -129,33 +159,69 @@ Evaluate the whole campaign, not the finished build.
 Distinguish leveling with the final skill, leveling with a temporary skill, and
 leveling a different archetype with a substantial later respec.
 
-The repository has no campaign rating and no playtest log. Set
-`campaignLeveling.current` to `null`. A recommended score is allowed only when
-the evidence is strong enough to defend it; otherwise recommend `null` with
-status `UNMEASURED`. A strong endgame build does not earn a high campaign score.
+Read the published score from `ratings.leveling`. It is an integer 1-10 when a
+campaign score exists and `null` when it does not; `null` is a recorded gap, not
+a zero. Set `campaignLeveling.current` to that value. A recommended score is
+allowed only when the campaign evidence is strong enough to defend it; otherwise
+recommend `null` with status `UNMEASURED`. A strong endgame build does not earn a
+high campaign score, and a smooth campaign does not raise an endgame axis.
+
+Rate the **whole route**. A route that levels with one skill and swaps later is
+judged on the route, not on the endgame skill at low level. Endgame checkpoint
+DPS and gate counts are not campaign evidence.
 
 ## 8. High-score bar
 
-Before assigning 9 or 10, answer all of these:
+Before assigning, raising or recommending 9 or 10, answer all of these:
 
 1. What dimension-specific evidence supports the claim?
-2. Which comparable build receives a lower score, and why is this one better?
-3. Is the number sustained or a window?
-4. What condition would remove the advantage?
-5. Is the claim about the build the guide actually advertises, at the budget it
-   advertises?
+2. Which published build scores lower on the same axis, and what is the
+   dimension-specific difference? Name it; "this feels better" is not a comparator.
+3. What are the gear stage, budget, content, configuration and conditions needed
+   to reach the performance?
+4. Is the evidence at the advertised stage, not only a fully optimised endgame?
+5. Is the number sustained rather than a best-case window?
+6. What limitations or contradiction with known gameplay behaviour remain?
+7. Who is the named human signing this score off, at which revision? The
+   reviewing agent is not the signer.
 
-If the answers are missing, use a lower score or keep the current one and record
-the evidence gap. High scores should be uncommon.
+A **10** additionally needs the strongest available evidence, a statement that no
+published build clearly does better in that dimension and scope, and why it is not
+merely "very strong".
+
+If any answer is missing, use a lower score, keep the current score, or record an
+evidence-gap finding. A newly asserted or raised 9/10 without a comparator,
+limitations or human sign-off fails validation. A retained legacy 9/10 may still
+be unsupported; report it as a finding rather than inventing support.
+
+## 8a. What never establishes a score
+
+- Single-target DPS, EHP, gate pass, checkpoint count or the six-category grade.
+- An archetype label, a skill name or a class stereotype. Mechanics matter, not
+  the category.
+- A campaign impression generalised to endgame, or an endgame measurement read
+  back as campaign experience.
+- One player's observation generalised to "players report", or a recording or
+  test that did not happen.
+- A guide sentence that restates its own rating.
+
+Scoped observations are evidence for their scope only: state patch, level, gear
+or budget, content and frequency. A melee observation from Acts 4-6 does not
+prove an endgame clear score, and an endgame benchmark does not describe the
+campaign route.
 
 ## 9. Recommended-rating rules
 
 - Change a score only when the evidence supports the change.
 - Keeping the current score is a valid result; explain why.
+- Give every rating an editorial status and confidence; never use the generator's
+  `PROPOSED`, `UNCALIBRATED` or `FAILED` on a rating.
 - Never change a score because another build's score is different; compare the
   evidence first.
 - A rating change is a recommendation. Do not edit the seed.
 - When the current score is unsupported but not clearly wrong, keep it and file
   an evidence-gap finding rather than inventing a replacement.
-- A 10 with no rating comment, no comparison and no dimension-specific artifact
-  is an unsupported claim even if the build is strong.
+- A 10 with no rating record, no comparator and no dimension-specific artifact is
+  an unsupported claim even if the build is strong.
+- Never invent a gameplay result, recording, test or sign-off. A supplied
+  observation is evidence only at its stated scope.

@@ -1025,13 +1025,20 @@ describe('guide prose', () => {
 });
 
 describe('build ratings and medal', () => {
-  it('carries four 1–10 ratings and a derived medal', () => {
+  it('carries four 1–10 ratings, an optional campaign score and a derived medal', () => {
     for (const entry of BUILDS) {
       expect(entry.ratings, entry.id).toBeDefined();
-      for (const value of Object.values(entry.ratings!)) {
-        expect(value, entry.id).toBeGreaterThanOrEqual(1);
-        expect(value, entry.id).toBeLessThanOrEqual(10);
+      for (const axis of ['tankiness', 'singleTarget', 'clear', 'cost'] as const) {
+        const value = entry.ratings![axis];
+        expect(value, `${entry.id}/${axis}`).toBeGreaterThanOrEqual(1);
+        expect(value, `${entry.id}/${axis}`).toBeLessThanOrEqual(10);
       }
+      const campaign = entry.ratings!.leveling;
+      if (campaign !== null && campaign !== undefined) {
+        expect(campaign, `${entry.id}/leveling`).toBeGreaterThanOrEqual(1);
+        expect(campaign, `${entry.id}/leveling`).toBeLessThanOrEqual(10);
+      }
+      // Campaign leveling is never a medal input (docs/RATINGS.md §7).
       expect(entry.medal, entry.id).toBe(medalFor(entry.ratings!));
     }
   });
@@ -1075,9 +1082,17 @@ describe('catalogue chips', () => {
         pinnacle!.metrics.ehp >= 30000 &&
         pinnacle!.metrics.chaosResist >= 75;
       expect(labels.includes('Hardcore'), `${entry.id} Hardcore`).toBe(measuredHc);
-      expect(labels.includes('Boss killer'), `${entry.id} Boss killer`).toBe(
-        (entry.ratings?.singleTarget ?? 0) >= 9,
+      // A legacy high single-target number is carried, not proven: only a
+      // signed REVIEWED/VERIFIED record may advertise a Boss killer.
+      const opinion = entry.ratingSummary?.singleTarget;
+      const bossKiller = Boolean(
+        opinion &&
+          opinion.signOff === 'signed' &&
+          !opinion.provisional &&
+          (opinion.status === 'REVIEWED' || opinion.status === 'VERIFIED') &&
+          (entry.ratings?.singleTarget ?? 0) >= 9,
       );
+      expect(labels.includes('Boss killer'), `${entry.id} Boss killer`).toBe(bossKiller);
       expect(labels.includes('Totems'), `${entry.id} Totems`).toBe(
         /\btotems?\b/i.test(`${entry.name} ${entry.mainSkill}`),
       );

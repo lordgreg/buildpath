@@ -17,13 +17,17 @@ the parts that exist without inventing the parts that do not:
     gear         uniques.core -> Mandatory, uniques.optional -> Optional
     ascendancy   max lab from ascendancyOrder; points = 2 per lab
     budget       level - 1 + 24 (the maximum quest points)
+    ratings      ratings (leveling may be null) + ratingEvidence, copied verbatim
 
 Attribute requirements and item price tiers are absent from the repository
-data, so those checks stay UNMEASURED rather than guessed.
+data, so those checks stay UNMEASURED rather than guessed. The same rule applies
+to a rating: a missing record is absent, never filled with an invented status.
 
 With `--validate`, each mapped step is run through `validate.py` using the
 build's own measured gate metrics and thresholds. That is a real check of the
 guide's text and gear against the skill's Phase 7 rules, not a re-run of PoB.
+Ratings are copied into the blueprint for review and are never an input to a
+gate, `validate.py` or `grade.py`.
 """
 
 from __future__ import annotations
@@ -62,6 +66,29 @@ SOURCE_KINDS = {
 }
 
 MAX_QUEST_POINTS = 24
+
+# Editorial axes in the order docs/RATINGS.md defines them. `leveling` is the
+# campaign axis and may be absent or null; it is never part of the medal.
+RATING_AXES = ("tankiness", "singleTarget", "clear", "cost", "leveling")
+
+# Fields a compiled RatingRecord may carry. Only the keys the record actually
+# has are copied: an absent status stays absent.
+RATING_RECORD_FIELDS = (
+    "status",
+    "confidence",
+    "rationale",
+    "evidence",
+    "limitations",
+    "facts",
+    "comparator",
+    "gap",
+    "legacy",
+    "provisional",
+    "signed",
+    "signOff",
+    "claimHash",
+    "factsHash",
+)
 
 
 def load_json(path):
@@ -131,6 +158,72 @@ def source_text(source):
     return f"{prefix}:{detail}"
 
 
+def ratings_of(build):
+    """Copy the canonical ratings and their records, or None when absent.
+
+    The numbers live on `ratings` (campaign leveling is the nullable `leveling`
+    axis) and the support lives on `ratingEvidence`. A field that is not in the
+    compiled build is not added here: a missing record must stay missing so the
+    reviewer sees the gap instead of a fabricated status.
+    """
+    raw = build.get("ratings")
+    records = build.get("ratingEvidence")
+    if not isinstance(raw, dict) and not isinstance(records, dict):
+        return None
+    raw = raw if isinstance(raw, dict) else {}
+    records = records if isinstance(records, dict) else {}
+
+    ratings = {}
+    for axis in RATING_AXES:
+        entry = {}
+        if axis in raw:
+            entry["value"] = raw.get(axis)
+        record = records.get(axis)
+        if isinstance(record, dict):
+            if "value" not in entry and "value" in record:
+                entry["value"] = record.get("value")
+            for field in RATING_RECORD_FIELDS:
+                if field in record:
+                    entry[field] = record[field]
+        if entry:
+            ratings[axis] = entry
+    return ratings or None
+
+
+def rating_totals(ratings):
+    """Count the evidence states the report summarises. Never a score."""
+    totals = {
+        "axes": 0,
+        "legacy": 0,
+        "provisional": 0,
+        "signed": 0,
+        "unsupported_high": [],
+    }
+    for axis in RATING_AXES:
+        entry = (ratings or {}).get(axis)
+        if not entry:
+            continue
+        totals["axes"] += 1
+        if entry.get("legacy") is True:
+            totals["legacy"] += 1
+        if entry.get("provisional") is True:
+            totals["provisional"] += 1
+        if entry.get("signOff") == "signed":
+            totals["signed"] += 1
+        value = entry.get("value")
+        supported = (
+            isinstance(value, int)
+            and not isinstance(value, bool)
+            and value >= 9
+            and not entry.get("provisional")
+            and entry.get("signOff") == "signed"
+            and entry.get("status") in ("REVIEWED", "VERIFIED")
+        )
+        if isinstance(value, int) and not isinstance(value, bool) and value >= 9 and not supported:
+            totals["unsupported_high"].append({"axis": axis, "value": value})
+    return totals
+
+
 def convert(build):
     """Repository build -> (skill blueprint, per-step repository gate entries)."""
     gem_info = build.get("gemInfo") or {}
@@ -195,6 +288,9 @@ def convert(build):
         "steps": steps,
         "gear": {"items": items},
     }
+    ratings = ratings_of(build)
+    if ratings is not None:
+        blueprint["ratings"] = ratings
     return blueprint, gate_entries
 
 
@@ -260,6 +356,14 @@ def main(argv=None):
 
     os.makedirs(args.out_dir, exist_ok=True)
     results, totals = [], {"checks": 0, "verified": 0, "failed": 0, "unmeasured": 0}
+    rating_report = {
+        "builds_with_ratings": 0,
+        "axes": 0,
+        "legacy": 0,
+        "provisional": 0,
+        "signed": 0,
+        "unsupported_high": [],
+    }
 
     for path in files:
         build = load_json(path)
@@ -271,6 +375,16 @@ def main(argv=None):
             handle.write("\n")
 
         result = {"build": build_id, "blueprint": out_path, "steps": {}}
+        ratings = blueprint.get("ratings")
+        if ratings:
+            rating_totals_for_build = rating_totals(ratings)
+            result["ratings"] = rating_totals_for_build
+            rating_report["builds_with_ratings"] += 1
+            for key in ("axes", "legacy", "provisional", "signed"):
+                rating_report[key] += rating_totals_for_build[key]
+            for unsupported in rating_totals_for_build["unsupported_high"]:
+                rating_report["unsupported_high"].append(
+                    {"build": build_id, **unsupported})
         if args.validate:
             for step_id, step in blueprint["steps"].items():
                 entry = gate_entries.get(step_id) or {}
@@ -298,6 +412,7 @@ def main(argv=None):
         "blueprints": len(results),
         "validated": bool(args.validate),
         "totals": totals,
+        "ratings": rating_report,
         "results": results,
         "provenance": {
             "builds": os.path.abspath(args.builds),
@@ -306,6 +421,7 @@ def main(argv=None):
                 "steps": "level bands 1-5",
                 "budget": f"level - 1 + {MAX_QUEST_POINTS}",
                 "ascendancy_points": "2 per lab, capped at 8",
+                "ratings": "ratings + ratingEvidence copied verbatim; absent fields stay absent",
                 "attribute_requirements": "not present in the repository data",
                 "price_tier": "not present in the repository data",
             },
@@ -319,6 +435,9 @@ def main(argv=None):
     print(f"bridge: {len(results)} blueprints"
           + (f", {totals['checks']} checks ({totals['failed']} failed, "
              f"{totals['unmeasured']} unmeasured)" if args.validate else "")
+          + (f", {rating_report['builds_with_ratings']} with ratings "
+             f"({rating_report['legacy']} legacy, {rating_report['signed']} signed)"
+             if rating_report["builds_with_ratings"] else "")
           + f" -> {report_path}")
     if args.validate:
         for result in results:

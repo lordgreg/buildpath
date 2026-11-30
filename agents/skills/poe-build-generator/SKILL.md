@@ -1,6 +1,6 @@
 ---
 name: poe-build-generator
-description: Generate gate-validated, PoB-measured Path of Exile 1 build plans (BuildPath-compatible Markdown plus a machine-readable blueprint) from an archetype, class, ascendancy or playstyle such as "melee + bleed + juggernaut". Covers ascendancy choice, 3 main skills per phase (leveling, maps, pinnacle), supports, 3 passive tree routes, gem and gear swap steps, per-step gates and a 1-10 script-computed grade with a review and improvement loop. Use to create a new plan or to review and improve a step of an existing one. Not for Path of Exile 2, live trade pricing, or single-item evaluation.
+description: Generate gate-validated, PoB-measured Path of Exile 1 build plans (BuildPath-compatible Markdown plus a machine-readable blueprint) from an archetype, class, ascendancy or playstyle such as "melee + bleed + juggernaut". Covers ascendancy choice, 3 main skills per phase (leveling, maps, pinnacle), supports, 3 passive tree routes, gem and gear swap steps, per-step gates and a 1-10 script-computed grade with a review and improvement loop; in the BuildPath repository it also applies the five editorial gameplay-rating axes and their evidence/sign-off contract. Use to create a new plan or to review and improve a step of an existing one. Not for Path of Exile 2, live trade pricing, or single-item evaluation.
 ---
 
 # POE Build Generator
@@ -14,6 +14,15 @@ the best practical build for the requested playstyle, not the highest theoretica
 | The LLM does | Scripts and PoB do |
 |--------------|--------------------|
 | Research orchestration, candidate selection, strategy, interpretation, critical review | All numbers (DPS, life, resists, EHP, mana, points), PoB XML and share-code encoding, gate evaluation, grading |
+
+Three scoring systems stay separate, and a score in one never raises a score in
+another:
+
+| System | Question | Produced by | Is it a player-facing rating? |
+|---|---|---|---|
+| PoB checkpoint validation | Does the build meet the life, EHP, max-hit, DPS, resist and chaos floors at each checkpoint? | Pinned PoB oracle + `scripts/builds/gates.yaml` | No |
+| Deterministic six-category grade | Is this plan valid and ready at this checkpoint? | `scripts/grade.py` | No |
+| Editorial gameplay ratings | How does it actually play, and how does it compare with the other builds we publish? | Reviewed human judgement against `docs/RATINGS.md` | Yes |
 
 ## 2. Hard rules
 
@@ -41,10 +50,23 @@ the best practical build for the requested playstyle, not the highest theoretica
     bypass blocks (see section 11).
 11. **Preserve BuildPath.** Do not silently change established gate definitions, gate profiles,
     checkpoint aliases or conventions.
+12. **Editorial ratings are not measurements.** When operating in the BuildPath repository, the
+    five published gameplay axes follow `docs/RATINGS.md` and are authored by a named human, not
+    computed by the skill. The deterministic six-category grade keeps its meaning and is never
+    repurposed as a rating. Never derive map clear from single-target DPS, a gate pass, an
+    archetype label or a skill name; never derive campaign leveling from endgame PoB alone; never
+    invent a gameplay observation, test or recording. A newly asserted or raised 9 or 10 needs a
+    named comparator, the advertised-stage context, stated limitations and human sign-off; a
+    retained unsupported 9/10 is recorded as a gap, not dressed as reviewed. Editorial rating
+    changes never alter a gate, a gate profile, a checkpoint or a grade.
 
-Status labels (use exactly these): `VERIFIED` (script or cited source), `PROPOSED` (a
-recommendation or threshold with a stated rationale), `UNMEASURED` (no script output),
-`UNCALIBRATED` (gate thresholds are placeholders), `FAILED` (failed validation).
+Status labels for plans and measurements (use exactly these): `VERIFIED` (script or cited
+source), `PROPOSED` (a recommendation or threshold with a stated rationale), `UNMEASURED` (no
+script output), `UNCALIBRATED` (gate thresholds are placeholders), `FAILED` (failed validation).
+
+Editorial rating labels are a separate vocabulary (`VERIFIED`, `REVIEWED`, `ESTIMATED`,
+`UNMEASURED`) defined in `docs/RATINGS.md` §5.1. `PROPOSED`, `UNCALIBRATED` and `FAILED` are
+never rolled into a rating: they describe a plan, a measurement or a gate.
 
 ## 3. Inputs and intake
 
@@ -293,7 +315,9 @@ rejected unless the gate file logs a revision reason that explains the change ra
 restating the failure. `grade.py` reads `gate-results.json` when it is present, so every gate
 score it uses is the evaluated one.
 
-## 10. Grade and review loop
+## 10. Grade, review loop and editorial ratings
+
+### 10.1 Deterministic checkpoint grade
 
 Deterministic only; the LLM never assigns or edits a grade.
 
@@ -333,6 +357,41 @@ a gain and no hard gate regresses; log rejected changes. After the budget: keep 
 measured version. If no candidate passes the hard gates, report the limiting factors and
 suggest changed preferences; never label the build verified.
 
+### 10.2 Editorial ratings (BuildPath repository only)
+
+The site publishes five editorial 1–10 axes: tankiness, single target, map clear, cost (10 =
+cheapest) and campaign leveling. They are claims about play, not measurements. The canonical
+rules are `docs/RATINGS.md`; the review procedure is `docs/BUILD-REVIEW.md`, and the reviewer
+skill restates the five rubrics in `agents/skills/poe-guide-reviewer/references/rating-methodology.md`.
+Read them before touching a rating.
+
+- **Storage.** The number lives on the seed's `ratings` (campaign is `ratings.leveling`, which
+  may be `null`); the support lives beside it as `ratingEvidence.<axis>`. Do not duplicate the
+  record in the guide prose or in a step file. The compiler resolves both into the build JSON
+  (`ratings`, `ratingEvidence`, `ratingSummary` on the index) and `bridge.py` surfaces them.
+- **Every reviewed axis needs** a rationale, limitations, evidence with its scope, a status from
+  `VERIFIED`/`REVIEWED`/`ESTIMATED`/`UNMEASURED` and a `high`/`medium`/`low` confidence. A
+  number with no record is `UNMEASURED` and provisional, never silently promoted.
+- **Never convert a measurement into a rating.** DPS does not prove map clear, EHP does not prove
+  tankiness, a gate pass does not prove quality, and an archetype or skill name is not a score.
+  Campaign leveling is rated on the whole Acts 1–10 route, not the endgame skill at low level.
+- **Scoped observations.** A player report is evidence for its stated patch, level, gear, content
+  and frequency only. Record it as an observation; do not restate one player's experience as a
+  universal benchmark. "No representative gameplay evidence" is a complete answer.
+- **9 and 10 are arguments, not adjectives.** A newly asserted or raised 9 or 10 needs a
+  dimension-specific argument, a named comparator build scoring lower on that axis with the
+  difference stated, the advertised gear stage and conditions, evidence at that stage, stated
+  limitations and a named human sign-off against a named revision. A 10 additionally needs the
+  strongest available evidence, a statement that no published build clearly does better, and why
+  it is not merely very strong. A retained unsupported 9/10 is a recorded evidence gap, not a
+  reviewed score. Missing any item means a lower score, the current score, or a gap.
+- **A sign-off binds a revision.** If the build, gear, gates or patch facts move, re-review before
+  re-signing. `npm run builds:sign-rating -- --build <id> --axis <axis> --by "name"` signs the
+  authored record; a stale claim or fact hash is an error, not a warning.
+- **The LLM may draft evidence; only a human signs.** Never write a signature, a gameplay result
+  or a test that did not happen. Never edit `scripts/grade.py`, gate thresholds, gate profiles,
+  checkpoints or the medal formula to make a rating look better.
+
 ## 11. Security and integrity notes
 
 Decode share codes with a size cap; run scripts with explicit argument paths; never execute
@@ -350,11 +409,12 @@ calculation files.
 generated-build/
   BUILD.md            human guide
   build.json          blueprint: requirements, architecture, skills, supports, ascendancy,
-                      tree routes, gear, steps, gates, PoB configs, results, review
+                      tree routes, gear, steps, gates, PoB configs, results, review,
+                      editorial ratings and their evidence (BuildPath only)
   seed.yaml           when the BuildPath repo is present
   candidates/         recommended/ alternative-damage/ alternative-defence/
   calculations/       checkpoints.json gates.json comparison.json
-  reports/            research.md optimization.md review.md validation.json
+  reports/            research.md optimization.md review.md ratings.md validation.json
   runs/               raw PoB outputs per step
 ```
 
@@ -363,9 +423,11 @@ overview; requirements and assumptions; architecture; recommended ascendancy and
 alternatives; leveling, mapping and pinnacle skills; supports; gem acquisition; passive tree
 alternatives and recommended tree; gear and weapon progression; leveling, lab, mapping and
 pinnacle instructions; all checkpoints; swap timeline table; gates and results; PoB
-calculations with provenance; step grades; optimization summary; final review; known
+calculations with provenance; step grades; editorial ratings with status, confidence and
+comparator (BuildPath only); optimization summary; final review; known
 weaknesses; PoB import codes or links. Mark every number `VERIFIED`, `PROPOSED`,
-`UNMEASURED`, `UNCALIBRATED` or `FAILED`. Before finalizing: validate the blueprint schema,
+`UNMEASURED`, `UNCALIBRATED` or `FAILED`; mark every editorial rating with its own status and
+confidence from §10.2. Before finalizing: validate the blueprint schema,
 every PoB snapshot, and that checkpoint, gem, tree, gear, gate and Markdown values match the
 calculations. Use ASCII hyphens only.
 
@@ -441,14 +503,17 @@ manual, with a command for every scenario, is [`README.md`](./README.md).
   the committed defaults are in sync.
 - `scripts/bridge.py`: maps `src/generated/builds/*.json` into the skill's blueprint schema and
   runs `validate.py` on every mapped step, so the existing guides are checked by the same Phase 7
-  rules. Fields the repository does not carry stay `UNMEASURED`.
+  rules. It copies the canonical `ratings` (including nullable `leveling`) and the compiled
+  `ratingEvidence` records verbatim; an absent record stays absent instead of being given a
+  status. Fields the repository does not carry stay `UNMEASURED`. Ratings never feed a gate or
+  the grade.
 
 `.github/workflows/validate-skill.yml` runs the tests, the offline guide audit, the bridge and the
 calibration sync check on every change under `agents/skills/poe-build-generator/`; the PoB job is
 manual (`workflow_dispatch`).
 
-`references/gates.default.json` ships thresholds calibrated from the repository's 24 verified
-builds (`scripts/calibrate.py`), and `references/step-template.md` is the per-step authoring
+`references/gates.default.json` ships thresholds calibrated from the repository's committed
+verified builds (`scripts/calibrate.py`), and `references/step-template.md` is the per-step authoring
 template that names the run artifact each script writes. `scripts/bridge.py` checks the existing
 compiled guides with the same Phase 7 rules. The remaining work is new build content, not tooling.
 
@@ -462,3 +527,6 @@ compiled guides with the same Phase 7 rules. The remaining work is new build con
 6. A CI build is graded on energy shield, not life.
 7. A hand-edited gate after a failure is rejected unless the logged reason is valid.
 8. The final BUILD.md matches `build.json` and `runs/` value for value.
+9. A 9/10 rating with no comparator, no named sign-off or low confidence is rejected; a gate pass
+   and a high DPS number leave the editorial rating unchanged; bridge output carries the
+   canonical rating values and records without inventing a missing status.

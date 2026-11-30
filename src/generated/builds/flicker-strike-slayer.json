@@ -52,12 +52,6 @@
       "text": "Mana issues while leveling"
     }
   ],
-  "ratings": {
-    "tankiness": 5,
-    "singleTarget": 7,
-    "clear": 9,
-    "cost": 7
-  },
   "gearProfile": "melee",
   "filter": {
     "slots": {
@@ -9037,6 +9031,13 @@
     "calibrated": true,
     "checkedAt": "2026-11-29T23:00:01.624Z"
   },
+  "ratings": {
+    "tankiness": 5,
+    "singleTarget": 7,
+    "clear": 8,
+    "cost": 7,
+    "leveling": 5
+  },
   "season": {
     "id": "covens",
     "name": "Covens"
@@ -9780,7 +9781,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "3a7a6faa03b0",
+  "seedHash": "92b85093e5ca",
   "guide": {
     "summary": {
       "text": "Flicker Strike Slayer is a fast melee build that measures 422.4k at red maps and 731.7k at pinnacle. Blood Rage and Slayer leech keep the frenzy chain alive, and no unique is required.",
@@ -9826,6 +9827,127 @@
         "gates.endgame-pinnacle.metrics.maxHit"
       ],
       "factsHash": "5557e37010551463"
+    }
+  },
+  "ratingEvidence": {
+    "tankiness": {
+      "axis": "tankiness",
+      "value": 5,
+      "status": "ESTIMATED",
+      "confidence": "medium",
+      "rationale": "The pool is 5.9k life with an 11.6k physical max hit and chaos capped only by the flask (60% without it). Teleporting into the pack on every strike is the dominant risk, so five is a functional-but-exposed estimate.",
+      "evidence": [
+        "src/generated/builds/flicker-strike-slayer.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 5.9k life, 11.6k max hit, chaos 75% with flasks and 60% without.",
+        "src/builds/flicker-strike-slayer.yaml cons: \"Teleports into danger\" is authored; the 5.9k life pool is the measured context."
+      ],
+      "limitations": [
+        "Chaos resistance is flask-supplied at pinnacle.",
+        "The main skill is tolerated rather than legal at level 90 per gem-attribute-exceptions.yaml."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "793801255544f132",
+      "factsHash": null
+    },
+    "singleTarget": {
+      "axis": "singleTarget",
+      "value": 7,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Flicker Strike sustains high damage while frenzy charges hold, but the seed forces three charges in the config and downtime between packs stops the skill. Seven estimates a strong-but-conditional boss engine.",
+      "evidence": [
+        "src/generated/builds/flicker-strike-slayer.json config and gates.endgame-pinnacle.metrics: three frenzy charges are an override, not a measured generation loop.",
+        "src/builds/flicker-strike-slayer.yaml cons: frenzy downtime stops the skill."
+      ],
+      "limitations": [
+        "Charge generation against a boss with no adds is the real test and is not measured.",
+        "The skill is tolerated rather than legal at level 90 per gem-attribute-exceptions.yaml."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "5794421dac889063",
+      "factsHash": null
+    },
+    "clear": {
+      "axis": "clear",
+      "value": 8,
+      "status": "ESTIMATED",
+      "confidence": "medium",
+      "rationale": "Automatic acquisition and traversal are excellent coverage: the character teleports from pack to pack and rarely aims. Eight credits that while naming the loss of control and frenzy downtime that follow; the legacy 9 needs gameplay evidence and a comparator it never had.",
+      "evidence": [
+        "src/builds/flicker-strike-slayer.yaml pros/cons: \"Fast, hands-off clear\" is credited; teleporting into danger is the authored cost.",
+        "src/generated/builds/flicker-strike-slayer.json gates.maps-red.metrics: 422k damage at red maps."
+      ],
+      "limitations": [
+        "Loss of control means the player cannot choose which pack to engage.",
+        "Frenzy downtime ends the clear loop until charges return."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "a8851f93c8b47f30",
+      "factsHash": null
+    },
+    "cost": {
+      "axis": "cost",
+      "value": 7,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "No unique is required, but the critical-strike and attack gear the build needs is expensive relative to a starter. Seven is an estimate with no dated prices. The rating addresses the advertised red-map and pinnacle budgets.",
+      "evidence": [
+        "src/generated/builds/flicker-strike-slayer.json uniques: no core unique is listed.",
+        "src/builds/flicker-strike-slayer.yaml cons and step plan: crit and attack gear carry the cost."
+      ],
+      "limitations": [
+        "No dated gear prices exist, so the expense claim is directional only."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "60ce86aba8eb845f",
+      "factsHash": null
+    },
+    "leveling": {
+      "axis": "leveling",
+      "value": 5,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Double Strike into Flicker at 12 is one early transition, and mana stays positive, but early frenzy sustain is the authored route risk. Five reflects a route that can stall when charges do not hold.",
+      "evidence": [
+        "src/generated/builds/flicker-strike-slayer.json gates.leveling-*: manaUnreserved is positive at every checkpoint.",
+        "src/builds/flicker-strike-slayer.yaml steps and pros/cons: the level-12 swap and early frenzy risk."
+      ],
+      "limitations": [
+        "The early charge economy depends on kills, which single-target campaign bosses withhold.",
+        "No campaign playtest exists."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "6f4e09c1106fd459",
+      "factsHash": null
     }
   },
   "medal": "A"

@@ -5,7 +5,8 @@
 
 **Status:** active · **Audience:** external build reviewer · **Scope:** one build
 per review · **Companion docs:** [PLAN-BUILDS.md](../PLAN-BUILDS.md),
-[docs/STEPS.md](./STEPS.md), [AGENTS.md](../AGENTS.md)
+[docs/STEPS.md](./STEPS.md), [docs/RATINGS.md](./RATINGS.md),
+[AGENTS.md](../AGENTS.md)
 
 ## How to use this document
 
@@ -115,6 +116,18 @@ If the failure is **predicted** rather than observed, label it `predicted`, give
 the mechanism, and say what would confirm it. A prediction with a mechanism is
 useful; a prediction without one is a guess.
 
+**Published ratings are editorial claims, not measurements.** The five axes
+(tankiness, single target, map clear, cost and campaign leveling) are rated under
+[`docs/RATINGS.md`](./RATINGS.md). No rating is computed from gate metrics, DPS,
+EHP or checkpoint count, and the deterministic checkpoint grade is not a rating.
+A rating finding needs its own evidence record: status, confidence, rationale,
+evidence, limitations and sign-off. A 9 or 10 additionally needs
+dimension-specific evidence, a same-stage comparator and a named human sign-off.
+A gate pass, a green grade or a high medal is not a substitute for that record.
+A rating change recomputes the medal from the four endgame axes, but it never
+moves a gate or the deterministic checkpoint grade, and the medal formula is
+never edited to move a rating.
+
 ### 1.2 What must not change
 
 - No browser network calls, secrets or analytics.
@@ -140,6 +153,10 @@ Everything in the seed and its supporting config is fair game:
 - `src/builds/config/{checkpoints,gem-sources,step-plans,pantheon}.yaml` — the
   levels, points, budgets and advice;
 - `scripts/builds/gates.yaml` — the floors the build is judged against;
+- `ratings` and `ratingEvidence` in `src/builds/<id>.yaml` — the five editorial
+  scores and the record that supports each one. A rating correction is a
+  recommendation under [`docs/RATINGS.md`](./RATINGS.md); it changes no gate, gate
+  profile or checkpoint definition, and a rating-only edit needs no re-verify;
 - the compiled JSON, published PoB code, filter and guide.
 
 Changing the main skill or ascendancy is allowed **only** as an explicit
@@ -167,11 +184,17 @@ protocol does not depend on the example values.
 | Compiled JSON | `src/generated/builds/arc-elementalist.json` |
 | Published PoB code | `public/builds/arc-elementalist.pob` (maps-red, D24) |
 | Gate profile | `standard` |
-| Medal / ratings | S+ · tankiness 10 · single target 10 · clear 9 · cost 9 |
-| Status | verified |
+| Ratings (editorial) / medal | S+ · tankiness 10 · single target 10 · clear 9 · cost 9 · campaign leveling `null` |
+| Status | verified (build validation, not rating status) |
 
 These values are a snapshot for the current review. If they differ from the
 committed JSON at the review commit, the JSON wins and the target block is stale.
+
+The medal and ratings are editorial claims, not measurements. Read their status
+from `ratingSummary` in `index.json` and the full record from `ratingEvidence` in
+the build JSON. A verified build can still carry provisional `UNMEASURED` legacy
+scores: the build's validation state says nothing about whether a rating is
+supported.
 
 ### 2.1 Steps and checkpoints
 
@@ -215,7 +238,10 @@ walking that chain to the artifact that produced it.
 | Path | What it proves |
 |---|---|
 | `src/builds/<id>.yaml` | Editable truth: intent, steps, gems, flasks, tree targets, uniques, config, guide |
-| `src/generated/builds/<id>.json` | Compiled truth: `steps`, `tree.checkpoints`, `gates.*.tree` (node ids, edges, notables, jewels), `gates.*.gear`, `gates.*.metrics`, `pob.byStep`, `stepPlans`, `gemInfo` |
+| `src/generated/builds/<id>.json` | Compiled truth: `steps`, `tree.checkpoints`, `gates.*.tree` (node ids, edges, notables, jewels), `gates.*.gear`, `gates.*.metrics`, `pob.byStep`, `stepPlans`, `gemInfo`, resolved `ratings`, `ratingEvidence` and `medal` |
+| `src/generated/builds/index.json` | Canonical published catalogue filtered to `status: "verified"`: ids, `ratingSummary`, derived medal and catalogue `version`. Count builds here, not from prose |
+| `src/builds/<id>.yaml` `ratings` / `ratingEvidence` | The editorial scores and the authored record behind each: status, confidence, rationale, evidence, limitations, declared facts, comparator and sign-off |
+| `docs/RATINGS.md` | Canonical rating policy: five axes, the 1–10 scale, evidence status, 8/9/10 requirements and the medal formula |
 | `public/builds/<id>.pob` | The published PoB code (maps-red) |
 | `src/builds/gear/budgets.yaml` | Tier, rarity, ilvl, links, jewels and slot constraints per budget |
 | `src/builds/gear/profiles.yaml` | Bases and affixes each archetype wears inside a budget |
@@ -344,7 +370,7 @@ config produced it.
 |---|---|---|
 | P1.1 | What is the damage source at every step, and does the listed `main` actually provide it? | The main link, the scaling stat and any step where a secondary skill carries |
 | P1.2 | Does `ascendancyOrder` match the labs reachable at each checkpoint? | The four lab levels, the points assumed, and the first-lab power spike |
-| P1.3 | Do the ratings and medal follow from the measurements? | Which rating is machine-derived, which is editorial, and the comparison build |
+| P1.3 | Are the ratings editorial claims, each supported by its own record rather than a gate result, and is the medal derived correctly from the four endgame axes? | The status and confidence of each axis; the rationale, evidence, limitations, comparator and sign-off behind any 9 or 10; campaign leveling separate from the medal |
 | P1.4 | Are the pros and cons conditional claims stated as conditions? | Each claim mapped to the config input, gear or rotation that makes it true |
 | P1.5 | Is the family/gear profile/filter consistent with the build? | The profile used, the slots it fills, and any item the filter would hide |
 | P1.6 | Which mechanics are patch-sensitive, and is the build on the right side of them? | `patch-facts.json`, the PoB tag, and the gem/tree data that changed |
@@ -1025,8 +1051,12 @@ candidate with a mechanism and a test is useful; a silent observation is not.
 
 | Need | Look at |
 |---|---|
-| What the build claims | `src/builds/<id>.yaml` (`summary`, `pros`, `cons`, `ratings`, `guide`) |
+| What the build claims | `src/builds/<id>.yaml` (`summary`, `pros`, `cons`, `guide`) |
 | What the build measures | `src/generated/builds/<id>.json` (`gates.*.metrics`) |
+| Canonical published catalogue | `src/generated/builds/index.json` filtered to `status: "verified"` |
+| Published ratings and their evidence | `ratings` and `ratingEvidence` in the build JSON and seed; `ratingSummary` in `index.json`; canonical policy in `docs/RATINGS.md` |
+| Derived medal (four endgame axes only) | `src/core/builds/ratings.ts` (`medalFor`) |
+| Deterministic checkpoint grade | The generator's plan-quality score from gate results; not a rating, and not published as one (`docs/RATINGS.md` §1) |
 | Tree at a checkpoint | `tree.checkpoints`, `gates.*.tree.nodes`, `.edges`, `.notables`, `.jewels` |
 | Gear at a checkpoint | `gates.*.gear`; budgets in `src/builds/gear/budgets.yaml` |
 | Gem availability | `src/generated/gem-levels.json`, `src/builds/config/gem-sources.yaml` |
@@ -1114,6 +1144,10 @@ Boneshatter Juggernaut clears all seven steps without flasks.
 | **Verdict** | Works / works with caveats / does not work / not enough evidence |
 | **Candidate** | A reasoned improvement that has not been measured yet; it must name its test |
 | **Predicted** | A failure or gain reasoned from mechanics, not yet measured; it must name the mechanism |
+| **Editorial rating** | A reviewed 1–10 gameplay score; never computed from a gate, grade or measurement |
+| **Rating evidence** | The per-axis record (`status`, `confidence`, rationale, evidence, limitations, comparator, sign-off) that supports a published score |
+| **Provisional rating** | A score carried without a valid evidence record; shown, but never presented as reviewed or verified |
+| **Deterministic checkpoint grade** | The generator's plan-quality score from gate results; not a rating and not published as one |
 | **Document review** | The reviewer's read-only pass over the evidence pack, delivered before any question |
 | **EHP** | Effective life pool; not the same as maximum life |
 | **Max hit** | The largest physical hit the build can survive |

@@ -62,7 +62,8 @@ sustained. Do not present a conditional maximum as sustained.>
 ## 6. Campaign leveling
 
 <Steps, transitions, gem availability, respec burden, mana and defensive
-progression. The repository has no campaign rating or playtest log; say so.>
+progression. Report the published `ratings.leveling` as an integer or `null`;
+null is a gap, not a zero. A strong endgame measurement is not campaign evidence.>
 
 ## 7. Mapping and clear
 
@@ -91,7 +92,11 @@ dated or marked unknown.>
 | Single target | | | | | |
 | Map clear | | | | | |
 | Cost | | | | | |
-| Campaign leveling | null | | | | |
+| Campaign leveling | integer or null | | | | |
+
+Status is editorial (`VERIFIED`, `REVIEWED`, `ESTIMATED`, `UNMEASURED`), not the
+generator's `PROPOSED`/`UNCALIBRATED`/`FAILED`. A newly asserted 9/10 also names
+a comparator, limitations and a human sign-off in the JSON.
 
 The medal is derived and unchanged.
 
@@ -259,16 +264,23 @@ Add these sections to the individual skeleton:
     "status": "verified",
     "ratings": {
       "tankiness": {
-        "current": null,
-        "recommended": null,
-        "confidence": "low",
-        "status": "UNMEASURED",
-        "rationale": "<why this dimension is unmeasured or what supports the value>",
+        "current": 9,
+        "recommended": 9,
+        "confidence": "medium",
+        "status": "REVIEWED",
+        "rationale": "<why this dimension scores what it does, at the advertised scope>",
+        "limitations": ["<caveat that could move the score>"],
+        "comparator": "<named lower-scoring build and the dimension-specific difference>",
+        "signOff": {
+          "by": "<human reviewer>",
+          "at": "YYYY-MM-DD",
+          "revision": "<git sha>"
+        },
         "evidence": [
           {
-            "type": "Unknown",
-            "status": "UNMEASURED",
-            "confidence": "low",
+            "type": "Repository-derived",
+            "status": "VERIFIED",
+            "confidence": "high",
             "source": "<artifact or 'no measurement available'>",
             "detail": "<optional>"
           }
@@ -277,7 +289,7 @@ Add these sections to the individual skeleton:
       "singleTarget": { "...": "same shape" },
       "mapClear": { "...": "same shape" },
       "cost": { "...": "same shape" },
-      "campaignLeveling": { "...": "current must be null" }
+      "campaignLeveling": { "...": "current is the published ratings.leveling, an integer or null" }
     }
   },
   "catalogue": null,
@@ -310,6 +322,11 @@ Add these sections to the individual skeleton:
   "reviewerNotes": ["No source file was modified."]
 }
 ```
+
+A review file written before the editorial vocabulary split may carry
+`PROPOSED`, `UNCALIBRATED` or `FAILED` on a rating. The validator migrates those
+values on a copy and prints a warning; new reviews use `VERIFIED`, `REVIEWED`,
+`ESTIMATED` or `UNMEASURED`.
 
 For catalogue mode, replace `build` with `null` and fill:
 

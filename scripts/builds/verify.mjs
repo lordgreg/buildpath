@@ -30,6 +30,14 @@ import {
   formatAttributeShortfall,
 } from '../../src/core/builds/gem-attributes.ts';
 import { stepRangeLabel } from '../../src/core/builds/stepView.ts';
+import { canonicalRatings, medalFor } from '../../src/core/builds/ratings.ts';
+import { buildPublishStatus } from '../../src/core/builds/publish.ts';
+import { resolveRatingRecords } from '../../src/core/builds/ratingEvidence.ts';
+import { pobPayloadEquivalent } from '../../src/core/builds/pobNotes.ts';
+import { seedHashFor } from '../../src/core/builds/seedIdentity.ts';
+import { applyBuildStaleness } from '../../src/core/builds/staleness.ts';
+import { writeCatalogueIndex } from './index.mjs';
+import { budgets, compileSeedFields, gearProfiles } from './seed-fields.mjs';
 import {
   assertNodeCount,
   buildCheckpointSpec,
@@ -442,6 +450,7 @@ const calibration = existsSync(calibrationPath)
 const patchFacts = JSON.parse(
   readFileSync(resolve(root, 'src/generated/patch-facts.json'), 'utf8'),
 );
+const ratingLegacy = readYaml(resolve(seedsDir, 'config/rating-legacy.yaml')).builds ?? {};
 const calibrated =
   gates.calibrated === true &&
   calibration?.verified === true &&
@@ -463,7 +472,11 @@ if (onlyBuild && files.length === 0) {
   throw new Error(`no seed for --build=${onlyBuild}`);
 }
 
-/** Plain-text PoB notes: the introduction plus what changes at each step. */
+/**
+ * Plain-text PoB notes: the introduction plus what changes at each step.
+ * Editorial ratings are deliberately absent: a rating-only edit must not change
+ * a published PoB code, which would demand a re-verify and a fresh paste.
+ */
 function buildPobNotes(build) {
   const lines = [];
   lines.push(
@@ -484,12 +497,6 @@ function buildPobNotes(build) {
   lines.push('');
   lines.push('Cons');
   for (const entry of build.cons ?? []) lines.push(`- ${entry.text}`);
-  if (build.ratings) {
-    lines.push('');
-    lines.push(
-      `Ratings: tankiness ${build.ratings.tankiness}, single target ${build.ratings.singleTarget}, clear ${build.ratings.clear}, cost ${build.ratings.cost}.`,
-    );
-  }
   lines.push('');
   lines.push('Step by step');
   const steps = build.steps
@@ -510,10 +517,27 @@ function buildPobNotes(build) {
 }
 
 for (const file of files) {
-  const seed = readYaml(resolve(seedsDir, file));
+  const rawSeed = readYaml(resolve(seedsDir, file));
+  // The identity hash is over the authored seed, before the verifier injects
+  // the derived ascendancy display name for PoB.
+  const currentSeedHash = seedHashFor(rawSeed, gearProfiles, budgets);
+  let fields;
+  try {
+    fields = compileSeedFields(rawSeed, file);
+  } catch (error) {
+    throw new Error(error.message);
+  }
+  const seed = rawSeed;
   seed.ascendancyName = ascendancyName(seed);
   const path = resolve(outDir, `${seed.id}.json`);
   const build = JSON.parse(readFileSync(path, 'utf8'));
+  // Re-derive every seed-owned field before measuring or resolving facts, so a
+  // mechanics edit cannot leave stale seed data in the detail or index.
+  Object.assign(build, fields.output);
+  build.ratings = fields.ratings;
+  build.seedHash = currentSeedHash;
+  if (fields.steps) build.steps = fields.steps;
+  else delete build.steps;
   const { report, tree, status, pob, xmls } = await verifySeed(
     seed,
     gemAttributeExceptions.builds?.[seed.id] ?? [],
@@ -570,7 +594,13 @@ for (const file of files) {
   let code = encodePobCode(combined);
   if (build.pob?.code) {
     try {
-      if (decodePobCode(build.pob.code) === combined) code = build.pob.code;
+      // Reuse the committed payload when its only XML difference is the
+      // exact historical editorial Ratings line inside Build Notes. Every other
+      // change (metrics, gear, prose, step labels) gets a fresh code with no
+      // ratings line, which is how the old embedded numbers retire.
+      if (pobPayloadEquivalent(decodePobCode(build.pob.code), combined)) {
+        code = build.pob.code;
+      }
     } catch {
       // A broken committed code is replaced by the fresh one.
     }
@@ -596,6 +626,39 @@ for (const file of files) {
         ? build.pipeline.checkedAt
         : new Date().toISOString(),
   };
+  // Re-resolve the rating records against the measurements just written. A
+  // measured fact that moved makes a signature stale; publish it as stale and
+  // provisional (no Boss killer, no verified claim) so a human can inspect the
+  // new numbers and re-sign. The strict authoring compile still rejects it.
+  build.ratings = canonicalRatings(seed.ratings);
+  const { records, errors } = resolveRatingRecords({
+    id: seed.id,
+    ratings: build.ratings,
+    evidence: seed.ratingEvidence,
+    legacyRatings: ratingLegacy[seed.id],
+    build,
+  });
+  if (errors.length > 0) {
+    throw new Error(`${seed.id}: rating evidence invalid\n  ${errors.join('\n  ')}`);
+  }
+  build.ratingEvidence = records;
+  build.medal = medalFor(build.ratings);
+  build.status = buildPublishStatus({
+    gates: build.gates,
+    guideStatus: build.guide?.summary?.status,
+    records: build.ratingEvidence,
+  });
+  // A compile before the first verify leaves a waiting-for-pob marker; once
+  // the measurements are current, clear it instead of writing a stale badge.
+  applyBuildStaleness([build], patchFacts);
   writeFileSync(path, `${JSON.stringify(build, null, 2)}\n`);
-  console.log(`${seed.id}: ${status}`);
+  console.log(`${seed.id}: ${build.status}`);
+}
+
+// The detail files changed: refresh the catalogue index from them so a
+// re-verify cannot leave a stale ratingSummary, medal or Boss-killer chip. The
+// pool runs this once after all children (`--no-index` on each child).
+if (!process.argv.includes('--no-index')) {
+  const index = writeCatalogueIndex(outDir);
+  console.log(`index: ${index.builds.length} builds (version ${index.version})`);
 }

@@ -91,6 +91,64 @@ function sorted(values) {
 }
 
 /**
+ * Rating files written before the editorial vocabulary split used the
+ * generator's plan/measurement statuses. Map them to the canonical editorial
+ * status on a copy so old reviews keep validating while new reviews use the
+ * distinct rating vocabulary. Nothing on disk is rewritten.
+ */
+const LEGACY_RATING_STATUS = {
+  PROPOSED: 'ESTIMATED',
+  UNCALIBRATED: 'ESTIMATED',
+  FAILED: 'UNMEASURED',
+};
+
+function cloneReview(review) {
+  if (typeof structuredClone === 'function') return structuredClone(review);
+  return JSON.parse(JSON.stringify(review));
+}
+
+function ratingSets(review) {
+  const sets = [];
+  const build = review?.build;
+  if (build && typeof build === 'object' && build.ratings && typeof build.ratings === 'object') {
+    sets.push({ label: typeof build.id === 'string' ? build.id : 'build', ratings: build.ratings });
+  }
+  const builds = review?.catalogue?.builds;
+  if (Array.isArray(builds)) {
+    for (const entry of builds) {
+      if (entry && typeof entry === 'object' && entry.ratings && typeof entry.ratings === 'object') {
+        sets.push({ label: typeof entry.id === 'string' ? entry.id : 'catalogue build', ratings: entry.ratings });
+      }
+    }
+  }
+  return sets;
+}
+
+function normalizeLegacyRatings(review) {
+  const sets = ratingSets(review);
+  const hasLegacy = sets.some(({ ratings }) =>
+    Object.values(ratings).some(
+      (rating) => rating && LEGACY_RATING_STATUS[rating.status],
+    ),
+  );
+  if (!hasLegacy) return { review, warnings: [] };
+
+  const normalized = cloneReview(review);
+  const warnings = [];
+  for (const { label, ratings } of ratingSets(normalized)) {
+    for (const [axis, rating] of Object.entries(ratings)) {
+      const mapped = rating && LEGACY_RATING_STATUS[rating.status];
+      if (!mapped) continue;
+      warnings.push(
+        `${label}.${axis}: legacy rating status ${rating.status} migrated to ${mapped}; new reviews use VERIFIED, REVIEWED, ESTIMATED or UNMEASURED`,
+      );
+      rating.status = mapped;
+    }
+  }
+  return { review: normalized, warnings };
+}
+
+/**
  * Mode-specific shape rules the JSON schema cannot express cleanly.
  */
 function modeErrors(review) {
@@ -129,11 +187,74 @@ function modeErrors(review) {
 
 function ratingErrors(review) {
   const errors = [];
-  const ratings = review.build?.ratings;
-  if (ratings?.campaignLeveling && ratings.campaignLeveling.current !== null) {
-    errors.push('ratings.campaignLeveling.current must be null; the site publishes no campaign rating');
+  const warnings = [];
+
+  for (const { label, ratings } of ratingSets(review)) {
+    for (const [axis, rating] of Object.entries(ratings)) {
+      if (!rating || typeof rating !== 'object') continue;
+      const current = rating.current ?? null;
+      const recommended = rating.recommended ?? null;
+      const high = (value) =>
+        Number.isInteger(value) && value >= 9;
+
+      // Campaign leveling is the same 1-10 rating: an integer when the site
+      // publishes a campaign score, null when it does not.
+      if (rating.status === 'UNMEASURED' && recommended !== null) {
+        warnings.push(
+          `${label}.${axis}: UNMEASURED should not recommend a new score; record the evidence gap instead`,
+        );
+      }
+
+      // A newly asserted or raised 9/10 is the claim docs/RATINGS.md §6
+      // constrains. Lowering a legacy 10 to 9 is a correction, not a new high
+      // claim. A retained legacy number may still be unsupported; it is
+      // reported as a warning and handled by a finding instead.
+      const assertsHigh =
+        high(recommended) && (current === null || recommended > current);
+      if (assertsHigh) {
+        if (rating.status !== 'REVIEWED' && rating.status !== 'VERIFIED') {
+          errors.push(
+            `${label}.${axis}: a newly asserted ${recommended}/10 must be REVIEWED or VERIFIED, not ${rating.status}`,
+          );
+        }
+        if (rating.confidence === 'low') {
+          errors.push(
+            `${label}.${axis}: a newly asserted ${recommended}/10 cannot carry low confidence`,
+          );
+        }
+        if (typeof rating.comparator !== 'string' || rating.comparator.trim().length === 0) {
+          errors.push(
+            `${label}.${axis}: a newly asserted ${recommended}/10 needs a named comparator and the dimension-specific difference`,
+          );
+        }
+        if (!Array.isArray(rating.limitations) || rating.limitations.length === 0) {
+          errors.push(
+            `${label}.${axis}: a newly asserted ${recommended}/10 needs its limitations stated`,
+          );
+        }
+        if (!rating.signOff || typeof rating.signOff.by !== 'string' || rating.signOff.by.length === 0) {
+          errors.push(
+            `${label}.${axis}: a newly asserted ${recommended}/10 needs a named human sign-off`,
+          );
+        }
+      }
+
+      if (high(current) && (rating.status !== 'REVIEWED' && rating.status !== 'VERIFIED')) {
+        warnings.push(
+          `${label}.${axis}: the published ${current}/10 is carried with status ${rating.status}; record the evidence gap or recommend a lower score`,
+        );
+      }
+      if (high(current) || high(recommended)) {
+        if (rating.confidence === 'low') {
+          warnings.push(
+            `${label}.${axis}: a 9/10 with low confidence is a contradiction; lower the score or raise the evidence`,
+          );
+        }
+      }
+    }
   }
-  return errors;
+
+  return { errors, warnings };
 }
 
 function findingErrors(review) {
@@ -249,24 +370,30 @@ function reviewSummary(review) {
  * shape.
  */
 export function validateReview(review, options = {}) {
-  const errors = schemaErrors(validatorErrors(review));
+  const normalized = normalizeLegacyRatings(review);
+  const subject = normalized.review;
+  const migrationWarnings = normalized.warnings;
+
+  const errors = schemaErrors(validatorErrors(subject));
   if (errors.length > 0) {
     return {
       ok: false,
       errors,
-      warnings: [],
-      summary: reviewSummary(review),
+      warnings: migrationWarnings,
+      summary: reviewSummary(subject),
     };
   }
 
-  const warnings = [];
+  const warnings = [...migrationWarnings];
   const catalogue = options.catalogue ?? loadCatalogue(options.cataloguePath);
 
-  errors.push(...modeErrors(review));
-  errors.push(...ratingErrors(review));
-  errors.push(...findingErrors(review));
+  const ratingResult = ratingErrors(subject);
+  errors.push(...modeErrors(subject));
+  errors.push(...ratingResult.errors);
+  errors.push(...findingErrors(subject));
+  warnings.push(...ratingResult.warnings);
 
-  const coverage = catalogueErrors(review, catalogue, options);
+  const coverage = catalogueErrors(subject, catalogue, options);
   errors.push(...coverage.errors);
   warnings.push(...coverage.warnings);
 
@@ -274,7 +401,7 @@ export function validateReview(review, options = {}) {
     ok: errors.length === 0,
     errors,
     warnings,
-    summary: reviewSummary(review),
+    summary: reviewSummary(subject),
   };
 }
 

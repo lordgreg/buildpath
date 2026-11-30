@@ -51,12 +51,6 @@
       "text": "Reflect and no-leech maps"
     }
   ],
-  "ratings": {
-    "tankiness": 8,
-    "singleTarget": 9,
-    "clear": 8,
-    "cost": 4
-  },
   "gearProfile": "cyclone-staff",
   "filter": {
     "slots": {
@@ -10112,6 +10106,13 @@
     "calibrated": true,
     "checkedAt": "2026-11-29T23:00:07.106Z"
   },
+  "ratings": {
+    "tankiness": 7,
+    "singleTarget": 8,
+    "clear": 8,
+    "cost": 4,
+    "leveling": 6
+  },
   "season": {
     "id": "covens",
     "name": "Covens"
@@ -11439,7 +11440,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "814f06bc6069",
+  "seedHash": "4c4a593b5d43",
   "guide": {
     "summary": {
       "text": "Cyclone of Tumult Slayer measures 933.7k at red maps and 1.26M at pinnacle. The staff crit cyclone layers Unwavering Stance, Versatile Combatant and a block/armour shell; The Stampede is the one measured unique, while Mageblood and Headhunter are optional.",
@@ -11485,6 +11486,127 @@
         "gates.endgame-pinnacle.metrics.maxHit"
       ],
       "factsHash": "41d65ab22f8056cb"
+    }
+  },
+  "ratingEvidence": {
+    "tankiness": {
+      "axis": "tankiness",
+      "value": 7,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "A block and armour shell on 5.5k life is a workable defensive plan, but block needs gear and chaos is 60% without the flask. Seven estimates a layered shell with two named gear dependencies.",
+      "evidence": [
+        "src/generated/builds/meta-cyclone-of-tumult-slayer.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 5.5k life, 8.8k physical max hit, chaos 75% with flasks and 60% without.",
+        "src/builds/meta-cyclone-of-tumult-slayer.yaml cons: \"Block needs gear\" is authored."
+      ],
+      "limitations": [
+        "Chaos resistance is flask-supplied at pinnacle.",
+        "Block chance depends on the shield and gear stage, so the early shell is weaker than the measured one."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "ce8e89dcac75b0a1",
+      "factsHash": null
+    },
+    "singleTarget": {
+      "axis": "singleTarget",
+      "value": 8,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Fast critical Cyclone is strong sustained damage, and spinning keeps the character on the boss. Eight is an estimate: melee uptime is the authored con, and the legacy 9 came from a DPS comparison rather than a rating argument.",
+      "evidence": [
+        "src/generated/builds/meta-cyclone-of-tumult-slayer.json gates.endgame-pinnacle.metrics: 1.26M damage with mana positive at pinnacle.",
+        "src/builds/meta-cyclone-of-tumult-slayer.yaml cons: \"Melee uptime\" is a weight-3 authored cost."
+      ],
+      "limitations": [
+        "No sustained-uptime measurement exists; the figure is a snapshot.",
+        "Mobile bosses remove the uptime the spin assumes."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "e8fb33613ba814d5",
+      "factsHash": null
+    },
+    "clear": {
+      "axis": "clear",
+      "value": 8,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Fast staff Cyclone with area damage is strong pack coverage, and the player keeps moving while it lands. Eight credits that coverage; the expensive staff and crit requirement is a cost constraint, not a clear-speed one.",
+      "evidence": [
+        "src/builds/meta-cyclone-of-tumult-slayer.json gates.maps-red.metrics: 934k damage at red maps.",
+        "src/builds/meta-cyclone-of-tumult-slayer.yaml pros: \"Fast staff clear\" and the block/armour shell are credited."
+      ],
+      "limitations": [
+        "No pack-density observation exists.",
+        "The spin constrains movement choice, which the estimate assumes the player can manage."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "c9e149b3e69b8cea",
+      "factsHash": null
+    },
+    "cost": {
+      "axis": "cost",
+      "value": 4,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "The Stampede is a core unique and Mageblood or Headhunter are optional luxuries; the staff and crit gear are expensive by the build's own account. Four estimates an expensive advertised endgame with no dated prices. The rating addresses the advertised trade-budget pinnacle stage.",
+      "evidence": [
+        "src/generated/builds/meta-cyclone-of-tumult-slayer.json uniques: The Stampede is core; Mageblood and Headhunter are optional.",
+        "src/builds/meta-cyclone-of-tumult-slayer.yaml cons: \"Staff and crit are expensive\" is weight 3."
+      ],
+      "limitations": [
+        "No dated gear prices exist, so the cost is directional."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "e3c87901639ccdaf",
+      "factsHash": null
+    },
+    "leveling": {
+      "axis": "leveling",
+      "value": 6,
+      "status": "ESTIMATED",
+      "confidence": "medium",
+      "rationale": "Ground Slam into Cyclone at 28 and Cyclone of Tumult at 90 is a coherent route, but baseline mana is negative from 38-68, which makes sustain the campaign risk. Six reflects a workable route with that unresolved risk.",
+      "evidence": [
+        "src/generated/builds/meta-cyclone-of-tumult-slayer.json gates.leveling-38-68: manaUnreserved is -199 against a 9 cost, a net of -208 at the baseline.",
+        "src/builds/meta-cyclone-of-tumult-slayer.yaml steps: the three-stage skill route."
+      ],
+      "limitations": [
+        "The negative baseline pool at 38-68 is a real sustain risk; the in-progress revision may change it, so confirm on integration.",
+        "No campaign playtest exists."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "cb95d9de080219ed",
+      "factsHash": null
     }
   },
   "medal": "B"

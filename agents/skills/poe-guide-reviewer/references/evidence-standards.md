@@ -1,10 +1,11 @@
 # Evidence and confidence standards
 
 Every material finding names where its support comes from. The reviewer may
-describe evidence in prose, but the machine-readable review keeps three
+describe evidence in prose, but the machine-readable review keeps four
 independent fields:
 
-- **status** - the generator's validation vocabulary;
+- **rating status** - the editorial vocabulary for a score;
+- **evidence status** - the generator's validation vocabulary for the artifact;
 - **evidence type** - the nature of the support;
 - **confidence** - how strongly the support justifies the claim.
 
@@ -12,9 +13,25 @@ They are not interchangeable. A `VERIFIED` repository fact can still have low
 confidence for a gameplay claim; a gameplay observation can be direct evidence
 with medium confidence and no gate status at all.
 
-## 1. Status vocabulary
+## 1. Rating status vocabulary
 
-Use exactly these values. Do not redefine them.
+An editorial score uses exactly these values (`docs/RATINGS.md` §5.1):
+
+| Status | Meaning |
+|---|---|
+| `VERIFIED` | Direct, reproducible evidence of the dimension itself settles the score, signed off by a named reviewer |
+| `REVIEWED` | A named reviewer assessed the dimension from evidence with rationale and limitations |
+| `ESTIMATED` | Reasoned from mechanics or proxy data without representative gameplay validation; never a new 9/10 |
+| `UNMEASURED` | Not enough evidence to defend a score; keep a current value if one exists and record the gap |
+
+`PROPOSED`, `UNCALIBRATED` and `FAILED` are plan/measurement statuses and must not
+be put on a rating. Legacy review files that do are migrated by the validator on
+a copy, with a warning.
+
+## 1a. Evidence status vocabulary
+
+A finding's evidence item uses the generator vocabulary. Use exactly these values.
+Do not redefine them.
 
 | Status | Meaning |
 |---|---|
@@ -74,13 +91,18 @@ scope.
 - Never claim in-game testing that did not occur.
 - Never infer clear speed solely from DPS.
 - Never infer survivability solely from EHP.
+- Never infer campaign smoothness from endgame checkpoint DPS or gate count.
+- Never treat an archetype label, class or skill name as a rating.
 - Never treat a passing gate as proof of overall quality.
 - Never treat the generator's six-category grade as a substitute for the five
   player-facing ratings.
 - Record configuration assumptions and conditional effects.
 - State when evidence is missing, stale or from a different revision.
 - Separate facts, interpretations and recommendations.
-- Scope observations to the exact setup and content tested.
+- Scope observations to the exact setup and content tested; one player's report
+  is not "players report".
+- A 9/10 needs a named comparator, stated limitations and a named human sign-off
+  when it is newly asserted or raised.
 - Do not write "excellent clear" or "very tanky" without the reason.
 
 ## 6. Repository evidence map
@@ -89,7 +111,9 @@ scope.
 |---|---|
 | Catalogue snapshot | `src/generated/builds/index.json` `version` |
 | Published status | `index.json` and build JSON `status` |
-| Ratings and medal | `index.json` `ratings`, `medal`; `src/core/builds/ratings.ts` |
+| Ratings and medal | `index.json` `ratings`, `ratingSummary`, `medal`; build JSON `ratings`, `ratingEvidence`; `src/core/builds/ratings.ts` |
+| Rating policy | `docs/RATINGS.md`; sign-off hashes in `ratingEvidence.<axis>.signed` |
+| Campaign leveling | build JSON `ratings.leveling` (integer or `null`) and `ratingEvidence.leveling` |
 | Gate pass and failures | build JSON `gates.<checkpoint>.pass`, `.failures` |
 | Measured metrics | build JSON `gates.<checkpoint>.metrics` |
 | Gate floors | `scripts/builds/gates.yaml` and the seed's `gateProfile` |
@@ -123,7 +147,8 @@ names the compared artifact path for each.
 verified everything in scope. Typical entries:
 
 - no in-game playtest;
-- no campaign rating in the repository;
+- no campaign score in the repository (`ratings.leveling` is `null`), or no
+  campaign playtest log;
 - no dated economy snapshot;
 - clear speed inferred from mechanics, not measured;
 - a build excluded from a live PoB check because the pinned toolchain was not

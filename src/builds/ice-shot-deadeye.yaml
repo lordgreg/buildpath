@@ -30,9 +30,98 @@ cons:
 
 ratings:
   tankiness: 4
-  singleTarget: 7
-  clear: 10
+  singleTarget: 6
+  clear: 8
   cost: 7
+  leveling: null
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Evasion is the only real layer and it can fail, on a 5.8k-life pool with a
+      9.0k physical max hit and chaos capped only by the flask. Four reflects a
+      ranged shell that dies to the burst it does not evade.
+    evidence:
+      - >-
+        src/generated/builds/ice-shot-deadeye.json gates.endgame-pinnacle.metrics
+        (audit baseline f5cf7aa): 5.8k life, 9.0k max hit, chaos 75% with flasks
+        and 60% without.
+      - >-
+        src/builds/ice-shot-deadeye.yaml cons: "Evasion can fail" and the cold
+        penetration cost are authored.
+    limitations:
+      - >-
+        Chaos resistance is flask-supplied at pinnacle.
+      - >-
+        Evasion entropy means a single unlucky sequence can bypass the layer.
+  singleTarget:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      The build is a pack-clear bow setup first, and the seed names single-target
+      investment as its main con: reaching boss damage needs the crit package
+      and a dedicated link. Six estimates that investment rather than a proven
+      boss number.
+    evidence:
+      - >-
+        src/generated/builds/ice-shot-deadeye.json gates.endgame-pinnacle.metrics:
+        168k damage on the advertised link.
+      - >-
+        src/builds/ice-shot-deadeye.yaml cons: "Needs single-target investment"
+        and "Expensive crit gear" are authored.
+    limitations:
+      - >-
+        The advertised link is a clear link; a dedicated boss setup is not
+        measured.
+      - >-
+        No sustained-uptime measurement exists against a mobile boss.
+  clear:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Freeze plus a projectile cone is very good coverage and range: the build
+      hits a pack per volley and freezes what survives. Eight is the defensible
+      mechanics estimate; the legacy 10 claims the catalogue's best mapper,
+      which no gameplay evidence supports.
+    evidence:
+      - >-
+        src/builds/ice-shot-deadeye.yaml pros: "Fast freeze clear" is a
+        weight-3 authored strength.
+      - >-
+        src/generated/builds/ice-shot-deadeye.json gates.maps-red.metrics: 105k
+        damage at red maps.
+    limitations:
+      - >-
+        Projectile spread and freeze threshold against high-life rares are not
+        observed.
+      - >-
+        The estimate is independent of the campaign mana finding and is not
+        lowered by it.
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      No unique is required; critical-strike and bow gear are the cost. Seven
+      reflects a moderate gearing bill with no dated prices. The rating
+      addresses the advertised pinnacle budget.
+    evidence:
+      - >-
+        src/generated/builds/ice-shot-deadeye.json uniques: no core unique is
+        listed.
+      - >-
+        src/builds/ice-shot-deadeye.yaml cons: "Expensive crit gear" is authored.
+    limitations:
+      - >-
+        No dated gear prices exist in the repository.
+  leveling:
+    status: UNMEASURED
+    gap: >-
+      The campaign route cannot be scored at this revision. The audit's
+      leveling estimate rested on baseline mana fields (negative
+      manaUnreserved from 12-28 onward) that the in-progress generated revision
+      materially fixes, so an old estimate would describe a route the guide no
+      longer measures. Re-review after the revision is integrated.
 
 guide:
   summary:

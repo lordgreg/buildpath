@@ -54,12 +54,6 @@
       "text": "Wants a six-link"
     }
   ],
-  "ratings": {
-    "tankiness": 5,
-    "singleTarget": 6,
-    "clear": 7,
-    "cost": 8
-  },
   "gearProfile": "chaos",
   "tree": {
     "endgame": [
@@ -9175,6 +9169,13 @@
     "calibrated": true,
     "checkedAt": "2026-11-29T22:59:58.038Z"
   },
+  "ratings": {
+    "tankiness": 5,
+    "singleTarget": 6,
+    "clear": 7,
+    "cost": 8,
+    "leveling": 5
+  },
   "filter": {
     "slots": {
       "weapon": {
@@ -9960,7 +9961,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "472c90c5a45e",
+  "seedHash": "82da1ede771b",
   "guide": {
     "summary": {
       "text": "Essence Drain Occultist is a chaos damage-over-time build that measures 111.4k at red maps and 159.3k at pinnacle. The damage keeps working while you move, and no unique is required.",
@@ -10006,6 +10007,125 @@
         "gates.endgame-pinnacle.metrics.maxHit"
       ],
       "factsHash": "5c192758a7a0c727"
+    }
+  },
+  "ratingEvidence": {
+    "tankiness": {
+      "axis": "tankiness",
+      "value": 5,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "The pool is 4.5k life plus 1.3k ES with capped chaos, but a 5.8k maximum hit and 15.5k EHP are the thinnest in the catalogue. Vile Bastion recovery is real but does not stop a one-shot, so five is a functional-caster estimate.",
+      "evidence": [
+        "src/generated/builds/essence-drain-occultist.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 4.5k life, 1.3k ES, 5.8k max hit, 15.5k EHP.",
+        "src/builds/essence-drain-occultist.yaml ascendancyOrder: Vile Bastion is the fourth lab node, and chaos is capped at pinnacle."
+      ],
+      "limitations": [
+        "The maximum hit is low enough that pinnacle physical bursts are the dominant risk.",
+        "Recovery depends on kills, which boss fights withhold."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "a43b98476488cf6d",
+      "factsHash": null
+    },
+    "singleTarget": {
+      "axis": "singleTarget",
+      "value": 6,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Essence Drain is damage over time that wants Wither uptime and a six-link before it pressures a boss. Six reflects sustained but low-pressure boss damage rather than a burst package.",
+      "evidence": [
+        "src/generated/builds/essence-drain-occultist.json gates.endgame-pinnacle.metrics: 159k damage with mana strongly positive.",
+        "src/builds/essence-drain-occultist.yaml cons: Wither and link dependency are authored."
+      ],
+      "limitations": [
+        "Wither uptime against a moving boss is not measured.",
+        "DoT reapplication after a phase change is unaccounted for."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "3f0e3b39c85502d6",
+      "factsHash": null
+    },
+    "clear": {
+      "axis": "clear",
+      "value": 7,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Contagion spread is genuine pack coverage and keeps the player moving, but delayed damage and reapplication to stragglers cap the pace. Seven is a real coverage strength with a named consistency cost.",
+      "evidence": [
+        "src/builds/essence-drain-occultist.json gates.maps-red.metrics: 111k damage at red maps on the main link.",
+        "src/builds/essence-drain-occultist.yaml pros/cons: Contagion spread is credited and delayed clear is the authored limit."
+      ],
+      "limitations": [
+        "Isolated stragglers need a fresh application, which the spread argument assumes away."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "9cefe07528c73661",
+      "factsHash": null
+    },
+    "cost": {
+      "axis": "cost",
+      "value": 8,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "No unique is required, but the six-link is wanted and gem levels matter. Eight is an estimate with no dated prices. The rating addresses the advertised pinnacle budget.",
+      "evidence": [
+        "src/generated/builds/essence-drain-occultist.json uniques: no core unique is listed.",
+        "src/builds/essence-drain-occultist.yaml step plan: the six-link and gem levels are the bill."
+      ],
+      "limitations": [
+        "No dated gear prices exist in the repository."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "d7d454d1ddb659ec",
+      "factsHash": null
+    },
+    "leveling": {
+      "axis": "leveling",
+      "value": 5,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Essence Drain arrives at 12 and mana is very positive, but the start is slow and three or four early gem tolerances appear. Five is a workable route with a weak opening.",
+      "evidence": [
+        "src/generated/builds/essence-drain-occultist.json gates.leveling-*: manaUnreserved is far above cost at every checkpoint.",
+        "docs/RATINGS-AUDIT.md §3 essence-drain-occultist: records three to four early gem tolerances and a slow start."
+      ],
+      "limitations": [
+        "No campaign playtest exists."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "27c58da93b71cb30",
+      "factsHash": null
     }
   },
   "medal": "A"

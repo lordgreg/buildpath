@@ -32,10 +32,113 @@ cons:
   - { weight: 1, text: "Wants a six-link" }
 
 ratings:
-  tankiness: 7
-  singleTarget: 8
-  clear: 7
+  tankiness: 5
+  singleTarget: 5
+  clear: 6
   cost: 7
+  leveling: 5
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      A 5.3k-life, 25.9k-EHP, 10.0k-max-hit pool with no strong mitigation layer
+      is thin for pinnacle content. Five reflects a functional shell that cannot
+      absorb a bad burst; the unconfirmed baseline mana finding is a separate
+      risk, not the reason for the score.
+    evidence:
+      - >-
+        src/generated/builds/smite-divine-judgement-inquisitor.json
+        gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 5.3k life,
+        25.9k EHP, 10.0k max hit.
+      - >-
+        src/builds/smite-divine-judgement-inquisitor.yaml summary and pros:
+        shield and consecration are the defensive tools.
+    limitations:
+      - >-
+        The physical maximum hit is the weak point at pinnacle.
+      - >-
+        The audit records a negative baseline net mana pool at white, red and
+        pinnacle; it is unconfirmed for an attack build and could undercut
+        survival if real.
+  singleTarget:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Smite of Divine Judgement needs a full critical-strike shell, and the
+      judgement payload that makes the package special is not evidenced in the
+      gate. Five estimates the measured first hit rather than an unproven second
+      hit.
+    evidence:
+      - >-
+        src/generated/builds/smite-divine-judgement-inquisitor.json
+        gates.endgame-pinnacle.metrics: 36k measured damage.
+      - >-
+        src/builds/smite-divine-judgement-inquisitor.yaml cons: "Needs crit
+        package" is a weight-3 authored cost.
+    limitations:
+      - >-
+        The judgement payload is not modelled, so the true boss damage could be
+        higher or lower than the estimate.
+      - >-
+        No sustained-uptime measurement exists.
+  clear:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      The strike hits the target and nearby enemies only, and melee range is the
+      dominant limit. Six credits the splash of nearby hits without claiming
+      pack-wide coverage.
+    evidence:
+      - >-
+        src/builds/smite-divine-judgement-inquisitor.yaml pros/cons: "Hits target
+        and nearby" is credited and "Melee range" is a weight-3 con.
+      - >-
+        src/generated/builds/smite-divine-judgement-inquisitor.json
+        gates.maps-red.metrics: 19k damage at red maps.
+    limitations:
+      - >-
+        The nearby-hit radius is small against spread packs.
+      - >-
+        No gameplay observation of coverage exists.
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      No unique is required; the critical-strike gear and the six-link are the
+      bill. Seven reflects a moderate cost with no dated prices. The rating
+      addresses the advertised pinnacle budget.
+    evidence:
+      - >-
+        src/generated/builds/smite-divine-judgement-inquisitor.json uniques: no
+        core unique is listed.
+      - >-
+        src/builds/smite-divine-judgement-inquisitor.yaml cons: crit gear and the
+        six-link want are authored.
+    limitations:
+      - >-
+        No dated gear prices exist in the repository.
+  leveling:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Static Strike carries the route to 80 before Smite, which is a long wait
+      for the advertised skill, and baseline manaUnreserved is negative at 28-38
+      and 38-68. Five reflects that length plus the sustain risk.
+    evidence:
+      - >-
+        src/builds/smite-divine-judgement-inquisitor.yaml steps: Static Strike
+        remains the leveling skill until the late Smite swap.
+      - >-
+        src/generated/builds/smite-divine-judgement-inquisitor.json
+        gates.leveling-28-38 and gates.leveling-38-68: manaUnreserved is -38
+        and -115, so the pool cannot pay the next cast at the baseline.
+    limitations:
+      - >-
+        The negative pool is a baseline finding; it is a real campaign sustain
+        risk, and the in-progress revision may change it.
+      - >-
+        No campaign playtest exists.
 
 gearProfile: melee-lightning
 

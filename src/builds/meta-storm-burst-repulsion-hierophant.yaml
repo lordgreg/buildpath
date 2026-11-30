@@ -42,9 +42,97 @@ cons:
     text: Low-APM totem leveling is slower than a self-cast starter
 ratings:
   tankiness: 8
+  # 9 is the immutable legacy number. The resolver reads an absent record as
+  # UNMEASURED/provisional; authoring UNMEASURED here would be read as an
+  # unsupported high-score claim, so singleTarget carries no record until the
+  # per-totem model is confirmed. Never present this as a signed boss score.
   singleTarget: 9
   clear: 7
   cost: 4
+  leveling: 6
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Block, Mind over Matter and Arcane Cloak behind a 5.5k-life pool are a real
+      layered defence, but chaos needs the flask (68% without it). Eight
+      estimates a strong conditional shell rather than an unconditional one.
+    evidence:
+      - >-
+        src/generated/builds/meta-storm-burst-repulsion-hierophant.json
+        gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 5.5k life,
+        10.6k physical max hit.
+      - >-
+        src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): the
+        pinnacle chaos floor fails with flasks off at 68% against 75%.
+    limitations:
+      - >-
+        Chaos resistance is flask-supplied at pinnacle.
+      - >-
+        Mind over Matter splits damage into a mana pool the totem setup also
+        needs.
+  clear:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Orbs and four totems give the build real pack coverage while the player
+      moves, but placement and resummoning are recurring actions. Seven credits
+      the coverage and names the setup cost.
+    evidence:
+      - >-
+        src/builds/meta-storm-burst-repulsion-hierophant.yaml pros/cons: "Four
+        totems and strong pack coverage" is credited and totem uptime is the
+        cost.
+      - >-
+        src/generated/builds/meta-storm-burst-repulsion-hierophant.json
+        gates.maps-red.metrics: 120k damage at red maps.
+    limitations:
+      - >-
+        Orb coverage and totem placement are not observed at pack density.
+      - >-
+        The single-target modelling gap also weakens the clear estimate.
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Ashes of the Stars and Anathema are pinnacle core uniques and the Shaper
+      shield is a real purchase, with optional jewels on top. Four estimates an
+      expensive advertised endgame; the league-start framing only covers the
+      pre-pinnacle stage. The rating addresses the advertised trade-budget
+      pinnacle stage.
+    evidence:
+      - >-
+        src/generated/builds/meta-storm-burst-repulsion-hierophant.json uniques:
+        two core pinnacle uniques plus optional jewels.
+      - >-
+        src/builds/meta-storm-burst-repulsion-hierophant.yaml cons: "The Shaper
+        shield is a real cost" is authored.
+    limitations:
+      - >-
+        No dated prices exist in the repository.
+      - >-
+        The guide advertises a cheap pre-pinnacle version that is not costed.
+  leveling:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Rolling Magma and Holy Flame Totem carry the early acts and Storm Burst
+      arrives at 28, with mana positive from 38-68. Six reflects a clear
+      league-start route with six tolerated attribute shortfalls.
+    evidence:
+      - >-
+        src/generated/builds/meta-storm-burst-repulsion-hierophant.json
+        gates.leveling-38-68: positive manaUnreserved on the totem route.
+      - >-
+        src/builds/meta-storm-burst-repulsion-hierophant.yaml steps and
+        gem-attribute-exceptions.yaml: the six tolerated shortfalls.
+    limitations:
+      - >-
+        No campaign playtest exists.
+      - >-
+        Low-APM totem leveling is slower than a self-cast starter by the seed's
+        own note.
 gearProfile: spell-crit-totem
 tree:
   targets:

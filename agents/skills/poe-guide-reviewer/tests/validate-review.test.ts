@@ -58,6 +58,8 @@ describe('review schema', () => {
     const result = errorsFor(readJson(cataloguePath));
     expect(result.errors).toEqual([]);
     expect(result.ok).toBe(true);
+    // This fixture predates the editorial vocabulary split and still validates.
+    expect(result.warnings.join('\n')).toMatch(/legacy rating status UNCALIBRATED migrated to ESTIMATED/);
   });
 
   it('requires all five rating dimensions', () => {
@@ -73,19 +75,102 @@ describe('review schema', () => {
       for (const bad of [0, 11, 2.5, '8', true] as unknown[]) {
         const review = clone(readJson(individualPath));
         review.build.ratings[dimension].current = bad;
-        // campaignLeveling.current is additionally pinned to null.
+        // campaignLeveling.current is a normal nullable rating too.
         expectInvalid(
           review,
-          dimension === 'campaignLeveling' ? /must be equal to constant|must be integer/ : /must be integer|must be <= 10|must be >= 1/,
+          /must be integer|must be <= 10|must be >= 1/,
         );
       }
     }
   });
 
-  it('keeps campaignLeveling.current null', () => {
+  it('supports campaignLeveling.current as an integer or null', () => {
+    const withScore = clone(readJson(individualPath));
+    withScore.build.ratings.campaignLeveling.current = 6;
+    expect(errorsFor(withScore).ok).toBe(true);
+
+    const withNull = clone(readJson(individualPath));
+    withNull.build.ratings.campaignLeveling.current = null;
+    withNull.build.ratings.campaignLeveling.status = 'UNMEASURED';
+    withNull.build.ratings.campaignLeveling.recommended = null;
+    expect(errorsFor(withNull).ok).toBe(true);
+
+    for (const bad of [0, 11, 2.5, '6', true] as unknown[]) {
+      const review = clone(readJson(individualPath));
+      review.build.ratings.campaignLeveling.current = bad;
+      expectInvalid(review, /must be integer|must be <= 10|must be >= 1/);
+    }
+  });
+
+  it('accepts the distinct editorial status vocabulary and migrates plan statuses', () => {
+    for (const status of ['VERIFIED', 'REVIEWED', 'ESTIMATED', 'UNMEASURED']) {
+      const review = clone(readJson(individualPath));
+      review.build.ratings.tankiness.status = status;
+      expect(errorsFor(review).ok).toBe(true);
+    }
+    for (const status of ['PROPOSED', 'UNCALIBRATED', 'FAILED']) {
+      const review = clone(readJson(individualPath));
+      review.build.ratings.tankiness.status = status;
+      const result = errorsFor(review);
+      expect(result.ok, result.errors.join('\n')).toBe(true);
+      expect(result.warnings.join('\n')).toMatch(/legacy rating status/);
+    }
+  });
+
+  it('migrates legacy rating statuses on a copy and preserves the input', () => {
     const review = clone(readJson(individualPath));
-    review.build.ratings.campaignLeveling.current = 7;
-    expectInvalid(review, /campaignLeveling|must be equal to constant/);
+    review.build.ratings.mapClear.status = 'UNCALIBRATED';
+    review.build.ratings.cost.status = 'PROPOSED';
+    review.build.ratings.tankiness.status = 'FAILED';
+    const result = errorsFor(review);
+    expect(result.ok, result.errors.join('\n')).toBe(true);
+    expect(result.warnings.join('\n')).toMatch(/legacy rating status UNCALIBRATED migrated to ESTIMATED/);
+    expect(result.warnings.join('\n')).toMatch(/legacy rating status PROPOSED migrated to ESTIMATED/);
+    expect(result.warnings.join('\n')).toMatch(/legacy rating status FAILED migrated to UNMEASURED/);
+    // The validator changed a copy, not the caller's review.
+    expect(review.build.ratings.mapClear.status).toBe('UNCALIBRATED');
+    expect(review.build.ratings.cost.status).toBe('PROPOSED');
+    expect(review.build.ratings.tankiness.status).toBe('FAILED');
+  });
+
+  it('requires evidence, a comparator, limitations and sign-off for a newly asserted 9 or 10', () => {
+    const review = clone(readJson(individualPath));
+    review.build.ratings.mapClear.current = 7;
+    review.build.ratings.mapClear.recommended = 9;
+    review.build.ratings.mapClear.status = 'ESTIMATED';
+    review.build.ratings.mapClear.confidence = 'low';
+    expectInvalid(review, /must be REVIEWED or VERIFIED/);
+
+    review.build.ratings.mapClear.status = 'REVIEWED';
+    expectInvalid(review, /cannot carry low confidence/);
+
+    review.build.ratings.mapClear.confidence = 'medium';
+    delete review.build.ratings.mapClear.comparator;
+    expectInvalid(review, /needs a named comparator/);
+
+    review.build.ratings.mapClear.comparator = 'Flicker Strike clears the same pack with fewer actions.';
+    review.build.ratings.mapClear.limitations = [];
+    expectInvalid(review, /needs its limitations stated/);
+
+    review.build.ratings.mapClear.limitations = ['No measured clear-speed run at the advertised budget.'];
+    expectInvalid(review, /needs a named human sign-off/);
+
+    review.build.ratings.mapClear.signOff = { by: 'reviewer name', at: '2026-11-30' };
+    expect(errorsFor(review).ok).toBe(true);
+  });
+
+  it('warns about a retained high score without reviewed support', () => {
+    const review = clone(readJson(individualPath));
+    review.build.ratings.tankiness.current = 10;
+    review.build.ratings.tankiness.recommended = 10;
+    review.build.ratings.tankiness.status = 'UNMEASURED';
+    const result = errorsFor(review);
+    expect(result.ok, result.errors.join('\n')).toBe(true);
+    expect(result.warnings.join('\n')).toMatch(/published 10\/10 is carried with status UNMEASURED/);
+
+    // Lowering a legacy 10 to 9 is a correction, not a newly asserted high score.
+    review.build.ratings.tankiness.recommended = 9;
+    expect(errorsFor(review).ok).toBe(true);
   });
 
   it('requires status, confidence, evidence and rationale on every rating', () => {
@@ -243,10 +328,10 @@ describe('review modes', () => {
 });
 
 describe('catalogue coverage', () => {
-  it('keeps campaignLeveling.current null on catalogue entries too', () => {
+  it('supports campaignLeveling.current integers on catalogue entries too', () => {
     const review = clone(readJson(cataloguePath));
-    review.catalogue.builds[0].ratings.campaignLeveling.current = 7;
-    expectInvalid(review, /campaignLeveling|must be equal to constant/);
+    review.catalogue.builds[0].ratings.campaignLeveling.current = 6;
+    expect(errorsFor(review).ok).toBe(true);
   });
 
   it('rejects a duplicate build id', () => {
@@ -481,5 +566,22 @@ describe('skill documents', () => {
     for (const mode of ['individual', 'catalogue', 'ratings', 'regression']) {
       expect(readme.toLowerCase()).toContain(mode);
     }
+  });
+
+  it('points at the canonical rating policy and separates the status vocabularies', () => {
+    const skill = readFileSync(resolve(skillRoot, 'SKILL.md'), 'utf8');
+    expect(skill).toContain('docs/RATINGS.md');
+    for (const status of ['VERIFIED', 'REVIEWED', 'ESTIMATED', 'UNMEASURED']) {
+      expect(skill).toContain(status);
+    }
+    expect(skill).toContain('PROPOSED');
+    expect(skill).toContain('ratings.leveling');
+    const methodology = readFileSync(
+      resolve(skillRoot, 'references/rating-methodology.md'),
+      'utf8',
+    );
+    expect(methodology).toContain('ratingEvidence');
+    expect(methodology).toContain('human sign-off');
+    expect(methodology).toContain('never establishes a score');
   });
 });

@@ -62,12 +62,6 @@
       "text": "Low-APM totem leveling is slower than a self-cast starter"
     }
   ],
-  "ratings": {
-    "tankiness": 8,
-    "singleTarget": 9,
-    "clear": 7,
-    "cost": 4
-  },
   "gearProfile": "spell-crit-totem",
   "tree": {
     "endgame": [
@@ -12338,6 +12332,13 @@
     "calibrated": true,
     "checkedAt": "2026-11-29T23:00:06.968Z"
   },
+  "ratings": {
+    "tankiness": 8,
+    "singleTarget": 9,
+    "clear": 7,
+    "cost": 4,
+    "leveling": 6
+  },
   "season": {
     "id": "covens",
     "name": "Covens"
@@ -13771,7 +13772,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "49f4b900b8bf",
+  "seedHash": "0affc34cb388",
   "guide": {
     "summary": {
       "text": "Storm Burst of Repulsion Crit Totems measures 119.8k per totem at red maps and 324.7k per totem at pinnacle. Four totems channel the bouncing orbs while you reposition, and resummoning them detonates the remaining duration. The trade shell adds crit, block and Mind over Matter; Ashes of the Stars and Anathema are the pinnacle uniques.",
@@ -13818,6 +13819,122 @@
         "gates.endgame-pinnacle.metrics.maxHit"
       ],
       "factsHash": "8a23f355f856dfa6"
+    }
+  },
+  "ratingEvidence": {
+    "tankiness": {
+      "axis": "tankiness",
+      "value": 8,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Block, Mind over Matter and Arcane Cloak behind a 5.5k-life pool are a real layered defence, but chaos needs the flask (68% without it). Eight estimates a strong conditional shell rather than an unconditional one.",
+      "evidence": [
+        "src/generated/builds/meta-storm-burst-repulsion-hierophant.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 5.5k life, 10.6k physical max hit.",
+        "src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): the pinnacle chaos floor fails with flasks off at 68% against 75%."
+      ],
+      "limitations": [
+        "Chaos resistance is flask-supplied at pinnacle.",
+        "Mind over Matter splits damage into a mana pool the totem setup also needs."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "7a41f1938646b2ef",
+      "factsHash": null
+    },
+    "singleTarget": {
+      "axis": "singleTarget",
+      "value": 9,
+      "status": "UNMEASURED",
+      "confidence": null,
+      "rationale": null,
+      "evidence": [],
+      "limitations": [],
+      "facts": [],
+      "comparator": null,
+      "gap": "Carried from the immutable pre-migration baseline; no structured evidence record supports it.",
+      "legacy": true,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "c67ffe405aa7d0f7",
+      "factsHash": null
+    },
+    "clear": {
+      "axis": "clear",
+      "value": 7,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Orbs and four totems give the build real pack coverage while the player moves, but placement and resummoning are recurring actions. Seven credits the coverage and names the setup cost.",
+      "evidence": [
+        "src/builds/meta-storm-burst-repulsion-hierophant.yaml pros/cons: \"Four totems and strong pack coverage\" is credited and totem uptime is the cost.",
+        "src/generated/builds/meta-storm-burst-repulsion-hierophant.json gates.maps-red.metrics: 120k damage at red maps."
+      ],
+      "limitations": [
+        "Orb coverage and totem placement are not observed at pack density.",
+        "The single-target modelling gap also weakens the clear estimate."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "cca42710275ad050",
+      "factsHash": null
+    },
+    "cost": {
+      "axis": "cost",
+      "value": 4,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Ashes of the Stars and Anathema are pinnacle core uniques and the Shaper shield is a real purchase, with optional jewels on top. Four estimates an expensive advertised endgame; the league-start framing only covers the pre-pinnacle stage. The rating addresses the advertised trade-budget pinnacle stage.",
+      "evidence": [
+        "src/generated/builds/meta-storm-burst-repulsion-hierophant.json uniques: two core pinnacle uniques plus optional jewels.",
+        "src/builds/meta-storm-burst-repulsion-hierophant.yaml cons: \"The Shaper shield is a real cost\" is authored."
+      ],
+      "limitations": [
+        "No dated prices exist in the repository.",
+        "The guide advertises a cheap pre-pinnacle version that is not costed."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "f7d154740344230f",
+      "factsHash": null
+    },
+    "leveling": {
+      "axis": "leveling",
+      "value": 6,
+      "status": "ESTIMATED",
+      "confidence": "medium",
+      "rationale": "Rolling Magma and Holy Flame Totem carry the early acts and Storm Burst arrives at 28, with mana positive from 38-68. Six reflects a clear league-start route with six tolerated attribute shortfalls.",
+      "evidence": [
+        "src/generated/builds/meta-storm-burst-repulsion-hierophant.json gates.leveling-38-68: positive manaUnreserved on the totem route.",
+        "src/builds/meta-storm-burst-repulsion-hierophant.yaml steps and gem-attribute-exceptions.yaml: the six tolerated shortfalls."
+      ],
+      "limitations": [
+        "No campaign playtest exists.",
+        "Low-APM totem leveling is slower than a self-cast starter by the seed's own note."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "425683f282193770",
+      "factsHash": null
     }
   },
   "medal": "B"

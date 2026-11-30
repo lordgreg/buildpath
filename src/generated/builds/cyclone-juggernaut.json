@@ -51,12 +51,6 @@
       "text": "Mana issues while leveling"
     }
   ],
-  "ratings": {
-    "tankiness": 8,
-    "singleTarget": 9,
-    "clear": 8,
-    "cost": 8
-  },
   "gearProfile": "melee",
   "filter": {
     "slots": {
@@ -9412,6 +9406,13 @@
     "calibrated": true,
     "checkedAt": "2026-11-29T22:59:58.078Z"
   },
+  "ratings": {
+    "tankiness": 7,
+    "singleTarget": 8,
+    "clear": 8,
+    "cost": 8,
+    "leveling": 6
+  },
   "season": {
     "id": "covens",
     "name": "Covens"
@@ -10197,7 +10198,7 @@
       "qualityWorth": "recommended"
     }
   },
-  "seedHash": "be2cd44675f4",
+  "seedHash": "dd7396e0a408",
   "guide": {
     "summary": {
       "text": "Cyclone Juggernaut is a two-handed melee build that measures 232.3k at red maps and 451.5k at pinnacle. Armour, endurance charges and the ascendancy carry the defence; the rare axe carries the damage, and no unique is required.",
@@ -10248,5 +10249,125 @@
       "factsHash": "26e22684ffb4317b"
     }
   },
-  "medal": "S"
+  "ratingEvidence": {
+    "tankiness": {
+      "axis": "tankiness",
+      "value": 7,
+      "status": "ESTIMATED",
+      "confidence": "medium",
+      "rationale": "Juggernaut plus armour and flask layers hold a 5.7k-life, 13.8k-max-hit shell, but chaos is flask-supplied (71% without it) and spinning in the pack is continuous exposure. Seven reflects a functional layered defence with those two named conditions.",
+      "evidence": [
+        "src/generated/builds/cyclone-juggernaut.json gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 5.7k life, 13.8k physical max hit, chaos 75% with flasks and 71% without.",
+        "src/builds/cyclone-juggernaut.yaml cons: spin exposure and mana while leveling are authored risks."
+      ],
+      "limitations": [
+        "The chaos cap depends on the flask set.",
+        "The main skill is tolerated rather than legal at level 90 per gem-attribute-exceptions.yaml."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "0c43a3c542c4a8d1",
+      "factsHash": null
+    },
+    "singleTarget": {
+      "axis": "singleTarget",
+      "value": 8,
+      "status": "ESTIMATED",
+      "confidence": "medium",
+      "rationale": "Cyclone deals damage while the character moves, which is a genuine boss advantage, and the measured pinnacle figure is strong. Eight is an estimate: the legacy 9 came from a DPS comparison, and the authored con is melee uptime against mobile bosses.",
+      "evidence": [
+        "src/generated/builds/cyclone-juggernaut.json gates.endgame-pinnacle.metrics: 451k damage with mana positive at pinnacle (256 unreserved against 7).",
+        "src/builds/cyclone-juggernaut.yaml pros/cons: damage-while-moving is credited; \"Melee range\" and \"Spin locks movement\" are the authored costs."
+      ],
+      "limitations": [
+        "No sustained-uptime measurement exists; the figure is a snapshot.",
+        "The skill is tolerated rather than legal at level 90 per gem-attribute-exceptions.yaml, so the advertised endgame shell has a legality gap."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "aa6001e45e25ef68",
+      "factsHash": null
+    },
+    "clear": {
+      "axis": "clear",
+      "value": 8,
+      "status": "ESTIMATED",
+      "confidence": "medium",
+      "rationale": "A spinning area attack with continuous movement is the archetype's real clear strength: the player rarely stops and coverage follows the character. Eight, with the authored movement constraint and no pack-density measurement.",
+      "evidence": [
+        "src/generated/builds/cyclone-juggernaut.json gates.maps-red.metrics: 232k damage at red maps.",
+        "src/builds/cyclone-juggernaut.yaml cons: the spin constrains movement decisions and the seed names that cost."
+      ],
+      "limitations": [
+        "Pack coverage at density and actions per pack are not observed.",
+        "The seed's own con list includes a weight-2 \"Slow clear\", which is the main risk to this estimate; the continuous-movement argument assumes a pack that stays in the spin."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "8bb91b97e9b1f5a1",
+      "factsHash": null
+    },
+    "cost": {
+      "axis": "cost",
+      "value": 8,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "No unique is required; rares and the six-link are the bill. Eight is an estimate because no dated gear prices exist. The rating addresses the advertised pinnacle budget.",
+      "evidence": [
+        "src/generated/builds/cyclone-juggernaut.json uniques: no core unique is listed.",
+        "src/builds/cyclone-juggernaut.yaml step plan: six-link and rare gear are the purchases."
+      ],
+      "limitations": [
+        "No dated prices exist to support a cheaper claim."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "1e354b3b45fad408",
+      "factsHash": null
+    },
+    "leveling": {
+      "axis": "leveling",
+      "value": 6,
+      "status": "ESTIMATED",
+      "confidence": "low",
+      "rationale": "Cleave into Cyclone at 12 is one early transition, and mana is positive at every leveling checkpoint. Six reflects a simple route with a single white-map intelligence shortfall tolerated.",
+      "evidence": [
+        "src/generated/builds/cyclone-juggernaut.json gates.leveling-*: manaUnreserved is positive at every checkpoint.",
+        "src/generated/builds/cyclone-juggernaut.json gates.maps-white.metrics: one intelligence shortfall (Cast when Damage Taken, 33 required against 24)."
+      ],
+      "limitations": [
+        "No campaign playtest exists; the estimate is static route evidence."
+      ],
+      "facts": [],
+      "comparator": null,
+      "gap": null,
+      "legacy": false,
+      "provisional": true,
+      "signed": null,
+      "signOff": "missing",
+      "claimHash": "4ec82dfba9f4c1d8",
+      "factsHash": null
+    }
+  },
+  "medal": "A"
 }

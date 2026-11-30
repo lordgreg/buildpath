@@ -49,27 +49,114 @@ cons:
   - { weight: 1, text: "Expensive endgame gems" }
 
 ratings:
-  # Measured on legal gems and not doubled for the second totem. Tankiness is
-  # 10: pinnacle sits at 8.1k life, 46.0k EHP and 14.1k physical max hit with
-  # chaos capped and the armour of Lioneye's Remorse, Determination and the
-  # flasks behind it. The rating covers the player, not totem durability, which
-  # the gates do not measure. Single target is 8: pinnacle measures 295k per
-  # totem on the default link, below the 449k Cyclone carries into a 9, though
-  # both totems together are about 590k, but they must both stay alive and
-  # channel to reach it, so the rating stays on the measured per-totem number.
-  # Clear is 8: the default link is also what clears, and red maps measure 187k
-  # per totem on it; both totems and the Arc four-link put it a step above the
-  # 7-rated slow clears. The rating is editorial: the Increased Area and Arc
-  # setups are not measured, and the 187k runs Concentrated Effect for damage,
-  # so swap the support for Increased Area of Effect (or use the Arc helmet)
-  # when a pack is spread; it is a totem's clear speed, not a bow's. Cost is 9:
-  # both required uniques are common drops and the rares are rolled rares with
-  # the step plan's bench crafts; the pinnacle bill is the six-link, the 21/20
-  # gems and the Awakened supports, with Awakened Empower the priciest.
-  tankiness: 10
+  # Provisional editorial estimates (docs/RATINGS.md §5). The previous 10/8/8/9
+  # rested on gate margins and a cross-build DPS comparison; those are context,
+  # not rating evidence. Per-axis support is in `ratingEvidence`.
+  tankiness: 8
   singleTarget: 8
-  clear: 8
-  cost: 9
+  clear: 7
+  cost: 8
+  leveling: 6
+ratingEvidence:
+  tankiness:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Lioneye's Remorse, Determination and the flask set sit behind 8.1k life, a
+      46k EHP pool and a 14.1k physical max hit. Eight is a player-survivability
+      estimate: the rating does not claim totem durability, and chaos is 68%
+      without the flask, so the cap is flask-supplied.
+    evidence:
+      - >-
+        src/generated/builds/arc-totem-hierophant.json gates.endgame-pinnacle.metrics
+        (audit baseline f5cf7aa): 8.1k life, 46.0k EHP, 14.1k max hit.
+      - >-
+        src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a):
+        the pinnacle chaos floor fails with flasks off (68% against 75%).
+    limitations:
+      - >-
+        The rating covers the player, not the totems; the gates do not measure
+        totem durability.
+      - >-
+        The chaos cap depends on the Amethyst Flask, so the defensive claim is
+        conditional.
+  singleTarget:
+    status: ESTIMATED
+    confidence: medium
+    rationale: >-
+      Two channelled totems with Marylene's Fallacy can reach roughly double the
+      per-totem number, but both must live and channel and a mobile boss walks
+      out of the channel. Eight stays on the modelled per-totem damage rather
+      than the two-totem sum.
+    evidence:
+      - >-
+        src/generated/builds/arc-totem-hierophant.json gates.endgame-pinnacle.metrics:
+        295k measured per totem with dpsSource "player".
+      - >-
+        src/builds/arc-totem-hierophant.yaml cons: "Totems die to area damage"
+        is the weight-3 authored cost; resummoning is the practical consequence.
+    limitations:
+      - >-
+        The gate models one damage source while the build runs two totems, so
+        neither the single-totem nor the doubled figure is proven sustained.
+      - >-
+        Mobile bosses dodge the channel; the estimate assumes a stationary
+        target for most of the fight.
+  clear:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Lightning Tendrils clears in a semicircle and the Arc helmet four-link adds
+      spread, but totem placement is an action cost and the seed names slow
+      movement between packs. Seven credits the coverage while naming the setup
+      actions.
+    evidence:
+      - >-
+        src/generated/builds/arc-totem-hierophant.json gates.maps-red.metrics:
+        187k per totem on the default link at red maps.
+      - >-
+        src/builds/arc-totem-hierophant.yaml cons and summary: "Slow between
+        packs" is authored, and the Arc four-link that adds spread is not
+        measured.
+    limitations:
+      - >-
+        The clear claim partly rests on an unmeasured Arc helmet setup.
+      - >-
+        No gameplay observation of pack coverage exists.
+  cost:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Both required uniques are common drops, but Awakened supports, Empower and
+      the transfigured gem offset that saving. Eight is an estimate with no
+      dated prices. The rating addresses the advertised pinnacle budget.
+    evidence:
+      - >-
+        src/generated/builds/arc-totem-hierophant.json uniques: Marylene's
+        Fallacy and Lioneye's Remorse are the only core uniques.
+      - >-
+        src/builds/arc-totem-hierophant.yaml summary and cons: the supporting gem
+        package is the real bill.
+    limitations:
+      - >-
+        No dated gear or gem prices exist in the repository.
+  leveling:
+    status: ESTIMATED
+    confidence: low
+    rationale: >-
+      Rolling Magma carries the early acts and Lightning Tendrils takes over at
+      28, but the seed itself names totem leveling as slower than a self-cast
+      starter. Six reflects a clear route with that authored pace cost.
+    evidence:
+      - >-
+        src/generated/builds/arc-totem-hierophant.json gates.leveling-*:
+        manaUnreserved is positive at every leveling checkpoint.
+      - >-
+        src/builds/arc-totem-hierophant.yaml cons: low-APM totem leveling is
+        slower than a self-cast starter.
+    limitations:
+      - >-
+        No campaign playtest exists; the pace claim is the seed's own con.
 
 gearProfile: spell
 

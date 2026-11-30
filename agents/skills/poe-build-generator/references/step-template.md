@@ -120,6 +120,8 @@ passive count from `tree-data.json` and fails a stale number.
 
 ## 10. Grade and review
 
+### 10.1 Deterministic checkpoint grade
+
 | Category | Weight | Score | Basis |
 |---|---:|---:|---|
 | Damage | 25% | | gate scores |
@@ -130,6 +132,34 @@ passive count from `tree-data.json` and fails a stale number.
 | Tree efficiency | 5% | | documented facts |
 
 `grade.py` computes the score and the grade (0-10, one decimal). The LLM never assigns one.
+
+### 10.2 Editorial ratings (build-level, BuildPath only)
+
+Ratings are not step data and never feed the grade. Record them once for the build, on the
+seed's `ratings` plus `ratingEvidence.<axis>`, following `docs/RATINGS.md`. This template only
+collects the review that supports them; do not repeat the numbers in every step file.
+
+| Axis | Number | Status | Confidence | Rationale | Limitations | Comparator / context |
+|---|---:|---|---|---|---|---|
+| Tankiness | | VERIFIED / REVIEWED / ESTIMATED / UNMEASURED | high / medium / low | | | |
+| Single target | | | | | | |
+| Map clear | | | | | | |
+| Cost (10 = cheap) | | | | | | |
+| Campaign leveling | | | | | | whole Acts 1-10 route |
+
+Rules:
+
+- A number with no rationale, evidence, limitations and confidence is not reviewed; it is
+  `UNMEASURED` and provisional.
+- Never derive clear from DPS or a gate pass, and never derive campaign leveling from the
+  endgame skill alone. An archetype or skill name is not a score.
+- A gameplay observation is scoped evidence: patch, level, gear, content and frequency. Do not
+  generalise one report into a benchmark, and never invent a playtest.
+- A newly asserted or raised 9 or 10 needs the dimension-specific argument, a named
+  lower-scoring comparator, the advertised stage and conditions, stated limitations and a named
+  human sign-off. A 10 also needs a reason it is not merely very strong. A retained legacy high
+  score without that support is recorded as a gap.
+- `ratings.leveling` may be `null`. That is a recorded gap, not a zero and not an implied score.
 
 Optimization: `scripts/optimize.py` measures the candidates in `optimization.json`, keeps the
 best valid result and records why each change was rejected.
@@ -162,6 +192,7 @@ limitations" is only true when every gate is measured and passing.
 | `runs/<step>/research.json` | author | sources, conflicts, uncertainties |
 | `runs/<step>/consistency-check.json` | `consistency-checker.py` | artifacts agree value for value |
 | `reports/research.md` | `research.py` | the research report |
+| `reports/ratings.md` | author (BuildPath only) | build-level rating rationale, evidence and sign-off; never a step artifact |
 
 ## 13. Done when
 
@@ -172,3 +203,5 @@ limitations" is only true when every gate is measured and passing.
 - `validate.py` reports no failed checks.
 - `optimize.py` stopped by its own rules with the reason recorded.
 - The guide and `build.json` agree value for value, and every number is marked.
+- When the BuildPath repo is present, every editorial axis records its status, confidence,
+  evidence and limitations; a 9/10 is signed and has a named comparator.
