@@ -2,6 +2,43 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.93.1 — 2026-11-30
+
+The Repulsion Hierophant wears Templar armour.
+
+- **The Repulsion Hierophant was measured in the wrong armour.** The
+  `spell-crit-totem` profile named the wand and spirit shield but left the
+  helmet, body, gloves and boots to the shared caster template: Vaal Regalia,
+  Hubris Circlet, Sorcerer Gloves and Sorcerer Boots. The profile now names
+  strength/intelligence hybrid bases tiered to each checkpoint: Soldier Helmet,
+  Chainmail Tunic, Chain Gloves and Chain Boots at level 12; Great Helmet, Full
+  Ringmail, Ringmail Gloves and Mesh Boots by 28; Prophet Crown, Saint's
+  Hauberk, Crusader Gloves and Crusader Boots at 68; Divine Crown, Sacred
+  Chainmail, Paladin Gloves and Paladin Boots on trade. The wand and spirit
+  shield are unchanged.
+- **The filter follows the measured gear.** Build filters are derived from what
+  the gates measured, so all four armour slots now carry `str_int_armour`
+  instead of `int_armour`: the download highlights armour and energy-shield
+  bases and no longer hides them behind ES-only ones. The maps-red advice now
+  asks for armour and energy shield rather than energy shield alone.
+- **Numbers moved only where the armour did.** Damage is unchanged apart from
+  two small steps: leveling-38-68 6,092 to 6,063 and white maps 22,590 to
+  22,279. Red maps measure 10,242 physical max hit at 36,586 effective life
+  (was 9,909 at 33,980) and pinnacle 11,078 at 40,718 (was 10,616 at 37,088),
+  which adds the Hardcore chip. The early acts lose the larger ES pool: level
+  12 effective life 638 to 332 and the level-28 checkpoint 1,434 to 1,055. All
+  eight checkpoints still pass.
+- **One unrelated code refresh.** The full verification also rewrote the
+  Righteous Fire code, whose embedded leveling notes still described dexterity
+  suffixes on the trade belt that the guide dropped in 0.93.0; gear, tree, gems
+  and measured numbers are identical and the paste is refreshed.
+- **Nothing was lowered to pass.** No gate threshold, profile or checkpoint
+  moved. Calibration is green at 150 must-pass, 10 must-fail and 1 ablation
+  probe, the no-flask report lists the same 13 steps below their floors, 25 of
+  25 published codes load, and two pastes changed: Repulsion Hierophant and
+  Righteous Fire.
+- 981 tests.
+
 ## 0.93.0 — 2026-11-30
 
 Seven guides now equip every gem they list.
