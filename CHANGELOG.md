@@ -2,6 +2,63 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.93.0 — 2026-11-30
+
+Seven guides now equip every gem they list.
+
+- **Seven guides are legal at every checkpoint.** Righteous Fire, Meta Cyclone
+  of Tumult, Lightning Arrow, Ice Shot, Ice Nova, Winter Orb and Smite of Divine
+  Judgement now report zero unmet gem attributes. Attribute suffixes on the
+  trade and self-found tiers pay for the gems the builds run, campaign utility
+  gems are capped at the level the character can hold, and none of these seven
+  seeds tolerates an entry any more.
+- **A legal Immortal Call keeps physical max hit above 4,000.** The gem returns
+  at white maps as level 2 on the bow builds and level 3 on the cold casters,
+  and it holds the physical burst floor: Lightning Arrow 5,299 max hit, Ice Shot
+  4,842, Ice Nova 8,371 at 23,524 effective life, and Winter Orb 8,052 at
+  23,279. The gem is one the character can equip, so the layer is real rather
+  than a tolerated link.
+- **Campaign damage fell where gems are now capped.** Capping a link at the
+  level the attributes allow costs damage at white maps: Lightning Arrow 31,056
+  to 24,988, Ice Shot 39,320 to 35,714, Ice Nova 40,525 to 37,099 and Winter Orb
+  29,350 to 26,174. Red maps and pinnacle are preserved on Lightning Arrow and
+  Ice Shot, where the full links are affordable.
+- **Smite gained accuracy, not legality.** Smite of Divine Judgement measures
+  18,931 to 22,026 at red maps, and no support becoming legal paid for it: PoB
+  was already calculating the unmet gem. The red-map body carries 25 dexterity,
+  the only XML difference, and that suffix lifts accuracy against the configured
+  enemy evasion.
+- **The attribute register shrank from 22 builds and 109 entries to 15 and
+  60.** Ten of the 25 published builds now report zero shortfalls: the three
+  that already did, plus the seven cleared here. A listed gem that stops being
+  short still fails the run, so the register can only shrink. Righteous Fire was
+  re-signed at its unchanged 212,000 pinnacle and 122,106 red-map damage, and
+  the Lightning Arrow summary stands.
+- **Repulsion single target is authored now, not inherited.** The legacy 9 is
+  removed and the build publishes an estimated 8: the gate's proven 324,651 per
+  totem models 1,298,604 across four totems, priced against the 294,645
+  per-totem Arc Totem comparator, with totem uptime left unmeasured.
+- **Guides level with a skill the character has.** Lightning Arrow opens with
+  Split Arrow for levels 1 to 11, Essence Drain gets the Freezing Pulse bridge,
+  and the Winter Orb trigger starts at 28, matching the gem's own requirement.
+- **Catalogue chips follow the published ratings.** Tanky appears only at
+  tankiness 8 or higher and Fast clear only at clear 9 or higher, so Ice Shot
+  and Lightning Arrow, both rated 8 for clear, no longer carry a Fast clear
+  chip. The family or mechanic still chooses the wording.
+- **Rating evidence cites a measured fact.** 100 of the 125 rating axes bind to
+  scalar gate facts; the 25 cost axes stay unbound because the only cost
+  reference is a uniques array, which the compiler rejects. The guide signer
+  also stops appending a blank line to a seed on every re-sign.
+- **Nothing was lowered to pass.** No gate threshold, gate profile or checkpoint
+  moved. 176 of 176 checkpoint payloads pass, calibration is green at 150
+  must-pass, 10 must-fail and 1 probe, the no-flask report still lists the same
+  13 steps below their floors, and 25 of 25 published codes load from eleven new
+  pastes across two passes, with nine links changed from `v0.92.0`.
+- 25 campaign scores remain estimates, mostly 5 to 7, and no 9 or 10 is signed.
+  The 94/94 artifact check predates the final re-measure, so the browser check
+  of the final artifact is still pending.
+- 981 tests.
+
 ## 0.92.0 — 2026-11-30
 
 Every rating now shows what it is based on.

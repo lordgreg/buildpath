@@ -1,13 +1,19 @@
 # Ratings implementation and validation (issue #30)
 
-> The ratings migration and the legal mana and attribute correction are complete
-> at `v0.92.0`. The corpus, the gates, the integration review and the production
-> artifact pass; commit, tag, push and release remain.
+> The ratings migration and the legal mana and attribute correction shipped at
+> `v0.92.0`; the legal-attribute pass in §9 completes at `v0.93.0`. The corpus,
+> the gates, the integration review and the production build pass; the browser
+> check of the final artifact is still pending. Commit, tag, push and release
+> remain.
 
-**Status:** released-ready in the worktree · **Version:** `0.92.0` ·
-**Revision:** worktree catalogue `40c675dfd7dd87cc` · **HEAD:** `e24de91`,
-catalogue `200a089962a8195a`; the corrections in §2 are uncommitted ·
-**Base:** `f5cf7aa` · **Patch:** 3.30.0, PoB `v2.69.0`, tree `3_30`.
+**Status:** release-ready in the worktree · **Version:** `0.93.0` ·
+**Revision:** worktree catalogue `f61819718e656848` · **HEAD:** `414e166`
+(`v0.92.0`); the §9 changes are uncommitted · **Base:** `414e166` ·
+**Patch:** 3.30.0, PoB `v2.69.0`, tree `3_30`.
+
+**Current ratings:** 125 `ESTIMATED`, 0 `UNMEASURED`, 0 `REVIEWED`, 0
+`VERIFIED`, none signed; ten of the 25 published builds report zero unmet gem
+attributes.
 
 **Policy:** [RATINGS.md](./RATINGS.md) ·
 **First-pass audit:** [RATINGS-AUDIT.md](./RATINGS-AUDIT.md)
@@ -174,3 +180,80 @@ paired `src/changelog.ts` / `CHANGELOG.md` entries, with compare
 release content; the corrections are uncommitted on `e24de91` in the worktree.
 
 No tag, push, GitHub release, issue close or public PoB paste has been made.
+
+## 9. v0.93.0: the legal-attribute pass
+
+This section supersedes §4's attribute bullet and §8's release state; the
+0.92.0 record above is kept as written.
+
+| Measure | Result |
+|---|---|
+| Catalogue | 25 builds, 25 `verified` |
+| Catalogue index | `40c675dfd7dd87cc` → `f61819718e656848` |
+| Builds at zero `unmetAttributes` | 10 of 25: the three that already were, plus Righteous Fire, Meta Cyclone, Lightning Arrow, Ice Shot, Ice Nova, Winter Orb and Smite |
+| Attribute register | 22 builds / 109 entries → 15 builds / 60 entries |
+| Rating records | 125 `ESTIMATED`, 0 `UNMEASURED`, 0 `REVIEWED`, 0 `VERIFIED`; none signed |
+| Axes bound to scalar gate facts | 100 of 125; the 25 cost axes stay unbound |
+| Signed guide | Righteous Fire re-signed by lordgreg at unchanged 212,000 pinnacle and 122,106 red-map damage; Lightning Arrow summary unchanged |
+| Repulsion single target | legacy 9 removed; authored 8 `ESTIMATED`; uptime unmeasured |
+| Campaign estimates | 25, mostly 5–7; no 9 or 10 signed |
+
+- **How the seven were made legal.** Attribute suffixes on the trade and
+  self-found gear tiers pay for the gems, campaign utility gems are capped at a
+  level the character can hold instead of being tolerated, and a legal Immortal
+  Call returns at white maps: level 2 on the bow builds and level 3 on the cold
+  casters. That gem keeps the physical max hit above the 4,000 floor, most
+  visibly on the bow characters: Lightning Arrow 5,299, Ice Shot 4,842, Ice Nova
+  8,371 at 23,524 effective life, Winter Orb 8,052 at 23,279.
+- **What it cost.** White-map campaign damage falls where a link is capped:
+  Lightning Arrow 31,056 to 24,988, Ice Shot 39,320 to 35,714, Ice Nova 40,525
+  to 37,099 and Winter Orb 29,350 to 26,174. Red maps and pinnacle are preserved
+  for Lightning Arrow and Ice Shot.
+- **Smite gained accuracy, not legality.** The red-map figure moves from 18,931
+  to 22,026, but no support became legal to earn it: PoB was already calculating
+  the unmet gem. The red-map body's 25 dexterity is the only XML difference, and
+  it lifts accuracy against the configured enemy evasion.
+- **The final re-measure moved defensive facts.** Lightning Arrow EHP is 23,418
+  at red maps and 35,549 at pinnacle (from 24,815 and 36,803); Winter Orb
+  pinnacle EHP is 54,443 with a 16,004 physical max hit (from 54,115 and
+  15,888); Meta Cyclone's pinnacle unreserved mana is 162 (from 152). Ice Shot's
+  white-map 35,714 and the six-figure RF pair are unchanged.
+- **The register only shrank.** No name was added and no checkpoint was
+  tolerated to make a build pass. The cleared builds have no entries at all;
+  Repulsion keeps the largest remaining block at ten entries.
+- **Repulsion single target is authored.** The gate's proven 324,651 is one
+  totem, so the four-totem model is 1,298,604 before uptime, priced against the
+  294,645 per-totem Arc Totem comparator. The record cites
+  `gates.endgame-pinnacle.metrics.dps`; §4's "retained, not estimated" note no
+  longer applies.
+- **Guide fixes.** Lightning Arrow levels with Split Arrow for levels 1–11
+  instead of starting at 12, Essence Drain gets the Freezing Pulse bridge, and
+  the Winter Orb trigger moves to 28 to match the gem requirement.
+- **Chips follow the ratings.** `scripts/builds/index.mjs` gates the note chip:
+  Tanky at tankiness 8 or higher, Fast clear at clear 9 or higher
+  (`TANKY_MIN`, `FAST_CLEAR_MIN`). The family or mechanic still chooses the
+  wording; the threshold decides whether the claim appears.
+- **Evidence is bound.** Each `ratingEvidence` axis may cite a `facts` list of
+  scalar gate metrics. The cost axes carry a comment instead, because the only
+  cost reference is the uniques array and a rating fact must be a scalar.
+  `scripts/builds/sign-guide.mjs` no longer appends a blank line to a seed on
+  every re-sign.
+
+Validation was re-run in the worktree:
+
+| Command | Result |
+|---|---|
+| `builds:verify:pool` | 176/176 checkpoint payloads pass; the seven cleared builds report zero unmet attributes |
+| `builds:calibrate:pool` | 150 must-pass, 10 must-fail, 1 probe; `gatesHash` unchanged |
+| `builds:no-flasks:pool` | same 13 steps below their floors as the baseline |
+| `builds:check:pool` | 25/25 published PoB codes load |
+| `builds:publish-pobs` | eleven new pastes across the two passes; nine links changed from `v0.92.0`. Final re-pastes: Ice Nova https://pobb.in/jxJ9MaAf-HyE and Winter Orb https://pobb.in/2y__NPIxfIH5 |
+| `npm test` | 981 tests passed |
+| `npm run build` | passed; the 94/94 artifact smoke ran on catalogue `a2042055c165f7bc`, so it is pre-final-artifact and no check of the final artifact is claimed |
+
+Not claimed: no gameplay observation, no dated prices and no sign-off beyond
+the Righteous Fire and Lightning Arrow summaries above. Every campaign score
+remains an estimate, and no 9 or 10 is signed. No gate threshold, gate profile
+or checkpoint moved, and the medal formula is unchanged. Release metadata is at
+`v0.93.0` with compare `v0.92.0...v0.93.0`; no tag, push, GitHub release or
+issue close has been made.

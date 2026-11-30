@@ -6,14 +6,17 @@ Every guide starts from a build seed, is measured by Path of Building at six
 checkpoints, publishes the PoB code and gate report, and generates the filter
 from the same object. No account; everything is static and local.
 
-**Status:** v0.92.0 — verified build guides whose measured numbers are
+**Status:** v0.93.0 — verified build guides whose measured numbers are
 machine-derived and reproducible, with editorial gameplay ratings published
 separately. A build is a seed plus a pinned Path of Building measurement, a
 calibrated gate report, one endgame tree pruned into each leveling step, a
 published PoB code and the filter generated from the same object. The guide
 renders the gear as an inventory sheet, pins required jewels to their tree
-sockets, and measures endgame Eldritch implicits. The current game data is the
-3.30 export; real meta capture is blocked by poe.ninja's closed builds API.
+sockets, and measures endgame Eldritch implicits. A gem the character cannot
+equip fails the build; known shortfalls are listed, rather than waived, in
+`src/builds/config/gem-attribute-exceptions.yaml`, and that register can only
+shrink. The current game data is the 3.30 export; real meta capture is
+blocked by poe.ninja's closed builds API.
 
 ## Build data, gates and ratings
 
