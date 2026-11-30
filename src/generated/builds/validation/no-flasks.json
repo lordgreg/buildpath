@@ -1951,8 +1951,8 @@
       "metrics": {
         "dps": 42,
         "life": 372,
-        "ehp": 638,
-        "maxHit": 810,
+        "ehp": 332,
+        "maxHit": 448,
         "chaosResist": -60
       },
       "thresholds": {
@@ -1970,8 +1970,8 @@
       "metrics": {
         "dps": 369,
         "life": 996,
-        "ehp": 1399,
-        "maxHit": 1602,
+        "ehp": 1029,
+        "maxHit": 1242,
         "chaosResist": -60
       },
       "thresholds": {
@@ -1989,8 +1989,8 @@
       "metrics": {
         "dps": 236,
         "life": 1251,
-        "ehp": 2015,
-        "maxHit": 2159,
+        "ehp": 1612,
+        "maxHit": 1805,
         "chaosResist": -60
       },
       "thresholds": {
@@ -2006,10 +2006,10 @@
       "seed": "meta-storm-burst-repulsion-hierophant",
       "step": "leveling-38-68",
       "metrics": {
-        "dps": 6092,
+        "dps": 6063,
         "life": 3003,
-        "ehp": 11860,
-        "maxHit": 5751,
+        "ehp": 11286,
+        "maxHit": 5506,
         "chaosResist": -12
       },
       "thresholds": {
@@ -2025,10 +2025,10 @@
       "seed": "meta-storm-burst-repulsion-hierophant",
       "step": "maps-white",
       "metrics": {
-        "dps": 22590,
+        "dps": 22279,
         "life": 3459,
-        "ehp": 13963,
-        "maxHit": 6770,
+        "ehp": 13499,
+        "maxHit": 6522,
         "chaosResist": -12
       },
       "thresholds": {
@@ -2047,8 +2047,8 @@
       "metrics": {
         "dps": 119758,
         "life": 5018,
-        "ehp": 30263,
-        "maxHit": 9463,
+        "ehp": 33388,
+        "maxHit": 9836,
         "chaosResist": 75
       },
       "thresholds": {
@@ -2067,8 +2067,8 @@
       "metrics": {
         "dps": 324651,
         "life": 5466,
-        "ehp": 31802,
-        "maxHit": 10063,
+        "ehp": 36078,
+        "maxHit": 10582,
         "chaosResist": 68
       },
       "thresholds": {
@@ -2090,8 +2090,8 @@
       "metrics": {
         "dps": 326644,
         "life": 5595,
-        "ehp": 32526,
-        "maxHit": 10292,
+        "ehp": 36917,
+        "maxHit": 10811,
         "chaosResist": 68
       },
       "thresholds": {

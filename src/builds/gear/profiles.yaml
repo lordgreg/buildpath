@@ -525,29 +525,56 @@ profiles:
   # Crit spell totems: the Lightning Arrow of the caster META builds. The
   # Shaper shield is the fourth totem and the block package; the sceptre adds
   # crit multi on top of the normal spell damage rolls.
+  #
+  # This is a Templar shell, so the armour is the strength/intelligence hybrid
+  # set, not the shared caster ES pieces: a Hierophant wants physical mitigation
+  # behind Mind over Matter, and the spirit shield it already wears is the same
+  # hybrid family. Each budget names the best hybrid base that drops by that
+  # checkpoint's level, so the guide never lists armour the character could not
+  # be wearing yet.
   spell-crit-totem:
     starting:
       slots:
         weapon: { base: "Driftwood Wand", affixes: [spell-damage] }
         offhand: { base: "Twig Spirit Shield", affixes: [life] }
+        helmet: { base: "Soldier Helmet", affixes: [life] }
+        body: { base: "Chainmail Tunic", affixes: [life] }
+        gloves: { base: "Chain Gloves", affixes: [resist-fire] }
+        boots: { base: "Chain Boots", affixes: [life, movement-speed] }
     early:
       slots:
         weapon: { base: "Driftwood Wand", affixes: [spell-damage, cast-speed] }
         offhand: { base: "Yew Spirit Shield", affixes: [life] }
+        helmet: { base: "Great Helmet", affixes: [life, resist-fire] }
+        body: { base: "Full Ringmail", affixes: [life, energy-shield-pct] }
+        gloves: { base: "Ringmail Gloves", affixes: [life] }
+        boots: { base: "Mesh Boots", affixes: [life, movement-speed] }
     ssf-start:
       slots:
         weapon: { base: "Opal Sceptre", affixes: [spell-damage, cast-speed, lightning-damage, added-lightning, crit-multi] }
         offhand: { base: "Chiming Spirit Shield", affixes: [life, resist-fire, resist-cold] }
+        helmet: { base: "Prophet Crown", affixes: [life, resist-fire, resist-cold] }
+        body: { base: "Saint's Hauberk", affixes: [life, energy-shield-pct, resist-lightning] }
+        gloves: { base: "Crusader Gloves", affixes: [life, resist-fire, resist-cold] }
+        boots: { base: "Crusader Boots", affixes: [movement-speed, resist-chaos, resist-lightning] }
       jewels: { count: 2, base: "Cobalt Jewel", affixes: [life-jewel, energy-shield-jewel, spell-damage-jewel, cast-speed-jewel] }
     ssf-week1:
       slots:
         weapon: { base: "Opal Sceptre", affixes: [spell-damage, cast-speed, lightning-damage, added-lightning, crit-multi] }
         offhand: { base: "Titanium Spirit Shield", affixes: [life, resist-fire, resist-cold, totem-limit, block, spell-block] }
+        helmet: { base: "Faithful Helmet", affixes: [life, resist-fire, resist-cold] }
+        body: { base: "Saintly Chainmail", affixes: [life, energy-shield-pct, resist-lightning] }
+        gloves: { base: "Martyr Gloves", affixes: [life, resist-fire, resist-cold] }
+        boots: { base: "Martyr Boots", affixes: [movement-speed, resist-chaos, resist-lightning] }
       jewels: { count: 6, base: "Cobalt Jewel", affixes: [life-jewel, energy-shield-jewel, spell-damage-jewel, cast-speed-jewel, crit-multi-jewel] }
     trade:
       slots:
         weapon: { base: "Void Sceptre", affixes: [spell-damage, cast-speed, lightning-damage, added-lightning, crit-multi] }
         offhand: { base: "Titanium Spirit Shield", affixes: [life, resist-fire, resist-cold, totem-limit, block, spell-block] }
+        helmet: { base: "Divine Crown", affixes: [life, resist-fire, resist-cold] }
+        body: { base: "Sacred Chainmail", affixes: [life, energy-shield-pct, resist-lightning] }
+        gloves: { base: "Paladin Gloves", affixes: [life, resist-fire, resist-cold] }
+        boots: { base: "Paladin Boots", affixes: [movement-speed, resist-chaos, resist-lightning] }
       jewels: { count: 6, base: "Cobalt Jewel", affixes: [life-jewel, energy-shield-jewel, spell-damage-jewel, cast-speed-jewel, crit-multi-jewel] }
 
   # Chaos damage over time shares the spell shell but rolls chaos and DoT.

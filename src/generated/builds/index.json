@@ -1,5 +1,5 @@
 {
-  "version": "f61819718e656848",
+  "version": "b3c5afcaaa11950c",
   "builds": [
     {
       "id": "absolution-guardian",
@@ -3054,10 +3054,10 @@
       "mainSkill": "Storm Burst of Repulsion",
       "summary": "Storm Burst of Repulsion Crit Totems is a league starter first: Rolling Magma and Holy Flame Totem carry the campaign, Firestorm bridges the gap before the totem swap, and Storm Burst goes on Spell Totem from Act 4. After the campaign the transfigured gem takes over and the trade build adds crit, block, Mind over Matter and four totems. Ashes of the Stars and Anathema are the pinnacle uniques; the Shaper shield is the fourth totem and the block package.",
       "status": "verified",
-      "seedHash": "0affc34cb388",
-      "editorialHash": "2b92f20ffb95c975",
+      "seedHash": "657064dac092",
+      "editorialHash": "c46950a97591a83f",
       "calibrated": true,
-      "verifiedAt": "2026-11-29T23:00:06.968Z",
+      "verifiedAt": "2026-11-30T22:49:03.810Z",
       "ratings": {
         "tankiness": 8,
         "singleTarget": 8,
@@ -3137,6 +3137,11 @@
           "label": "Totems",
           "kind": "playstyle",
           "title": "The damage comes from summoned totems, not from self-casting."
+        },
+        {
+          "label": "Hardcore",
+          "kind": "defence",
+          "title": "Passes the published defensive thresholds at red maps and pinnacle. Still a guide, not a guarantee."
         }
       ],
       "gateSteps": [
@@ -3165,14 +3170,14 @@
           "id": "leveling-38-68",
           "pass": true,
           "level": 68,
-          "dps": 6092,
+          "dps": 6063,
           "band": "until-68"
         },
         {
           "id": "maps-white",
           "pass": true,
           "level": 80,
-          "dps": 22590,
+          "dps": 22279,
           "band": "maps-early"
         },
         {
@@ -3210,7 +3215,7 @@
               "Helmet"
             ],
             "tags": [
-              "int_armour"
+              "str_int_armour"
             ]
           },
           "body": {
@@ -3218,7 +3223,7 @@
               "Body Armour"
             ],
             "tags": [
-              "int_armour"
+              "str_int_armour"
             ]
           },
           "gloves": {
@@ -3226,7 +3231,7 @@
               "Gloves"
             ],
             "tags": [
-              "int_armour"
+              "str_int_armour"
             ]
           },
           "boots": {
@@ -3234,7 +3239,7 @@
               "Boots"
             ],
             "tags": [
-              "int_armour"
+              "str_int_armour"
             ]
           },
           "belt": {

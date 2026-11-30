@@ -1747,8 +1747,8 @@
       "metrics": {
         "dps": 42,
         "life": 372,
-        "ehp": 638,
-        "maxHit": 810,
+        "ehp": 332,
+        "maxHit": 448,
         "chaosResist": -60
       },
       "gear": 10,
@@ -1767,8 +1767,8 @@
       "metrics": {
         "dps": 369,
         "life": 996,
-        "ehp": 1434,
-        "maxHit": 1602,
+        "ehp": 1055,
+        "maxHit": 1242,
         "chaosResist": -25
       },
       "gear": 10,
@@ -1785,10 +1785,10 @@
       "seed": "meta-storm-burst-repulsion-hierophant",
       "checkpoint": "leveling-38-68",
       "metrics": {
-        "dps": 6092,
+        "dps": 6063,
         "life": 3003,
-        "ehp": 14166,
-        "maxHit": 6187,
+        "ehp": 13369,
+        "maxHit": 5903,
         "chaosResist": 23
       },
       "gear": 10,
@@ -1805,10 +1805,10 @@
       "seed": "meta-storm-burst-repulsion-hierophant",
       "checkpoint": "maps-white",
       "metrics": {
-        "dps": 22590,
+        "dps": 22279,
         "life": 3459,
-        "ehp": 16677,
-        "maxHit": 7210,
+        "ehp": 15989,
+        "maxHit": 6928,
         "chaosResist": 23
       },
       "gear": 10,
@@ -1828,8 +1828,8 @@
       "metrics": {
         "dps": 119758,
         "life": 5018,
-        "ehp": 33980,
-        "maxHit": 9909,
+        "ehp": 36586,
+        "maxHit": 10242,
         "chaosResist": 75
       },
       "gear": 10,
@@ -1849,8 +1849,8 @@
       "metrics": {
         "dps": 324651,
         "life": 5466,
-        "ehp": 37088,
-        "maxHit": 10616,
+        "ehp": 40718,
+        "maxHit": 11078,
         "chaosResist": 75
       },
       "gear": 9,

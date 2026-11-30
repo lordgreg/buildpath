@@ -2046,8 +2046,8 @@ profiles:
           mods: ["+1 to Level of Lightning Skill Gems", "Spell damage", "Cast speed", "Critical strike multiplier"]
           note: "Gem levels first, then crit multi."
         - slot: "Body Armour"
-          mods: ["6-link", "Life", "Resistances", "Energy shield"]
-          note: "Six links carry the crit swap."
+          mods: ["6-link", "Life", "Resistances", "Armour and energy shield"]
+          note: "Six links carry the crit swap. A strength/intelligence hybrid base such as Sacred Chainmail carries both defences behind Mind over Matter."
       crafting:
         - slot: "Weapon"
           mods: ["Cast speed"]

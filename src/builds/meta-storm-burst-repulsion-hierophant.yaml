@@ -60,7 +60,7 @@ ratingEvidence:
       - >-
         src/generated/builds/meta-storm-burst-repulsion-hierophant.json
         gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 5.5k life,
-        10.6k physical max hit.
+        11.1k physical max hit.
       - >-
         src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): the
         pinnacle chaos floor fails with flasks off at 68% against 75%.
