@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { generateFilter } from '../core/filter/generate.ts';
+import { poe1 } from '../core/games/poe1.ts';
 import { configKey } from '../core/rules/key.ts';
 import { APP_VERSION } from '../version.ts';
 import { loadCustomRules } from './rules/storage.ts';
@@ -81,7 +81,7 @@ export default function DemoPage() {
     () =>
       state.mode === 'start'
         ? null
-        : generateFilter({
+        : poe1.generate({
             selection: asSelected(state),
             phase: state.phase,
             strictness: state.strictness,

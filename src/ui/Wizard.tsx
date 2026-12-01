@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { generateFilter } from '../core/filter/generate.ts';
+import { poe1 } from '../core/games/poe1.ts';
 import {
   STRICTNESS_LABELS_PUBLIC,
   STRICTNESS_ORDER,
@@ -188,7 +188,7 @@ export default function Wizard() {
     () =>
       isStart
         ? null
-        : generateFilter({
+        : poe1.generate({
             selection: asSelected(state),
             phase: state.phase,
             strictness: state.strictness,
@@ -204,7 +204,7 @@ export default function Wizard() {
     () =>
       isStart
         ? null
-        : generateFilter({
+        : poe1.generate({
             selection: asSelected(state),
             phase: state.phase,
             strictness: state.strictness,
