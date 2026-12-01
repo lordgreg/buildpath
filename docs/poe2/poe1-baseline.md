@@ -30,6 +30,12 @@ ownership checks, and filter filenames. The landing-page test executes the
 inline script in `index.html` to verify legacy selection hashes forward
 unchanged and no-hash visits stay on the catalogue.
 
+Run `npm run test:compat:poe2` to check the fixed-input PoE 1 artifact baseline,
+exercise the cross-game saved-build/share boundary, and check the baseline
+again. The PoE 2 fixture is opaque test state and rules, not a PoE 2 dataset;
+normal `npm test`, build and CI behavior stay unchanged. New game-specific
+generated namespaces are not prohibited.
+
 ## Intentional refresh
 
 Do not refresh this manifest as a side effect of `npm test` or a generated-data
