@@ -53,14 +53,22 @@ function readAll(game: GameId = 'poe1'): GameSavedBuild[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (entry): entry is GameSavedBuild =>
-        !!entry &&
-        typeof entry === 'object' &&
-        typeof (entry as GameSavedBuild).id === 'string' &&
-        typeof (entry as GameSavedBuild).name === 'string' &&
-        typeof (entry as GameSavedBuild).state === 'object',
-    );
+    return parsed.filter((entry): entry is GameSavedBuild => {
+      if (!entry || typeof entry !== 'object') return false;
+      const build = entry as GameSavedBuild;
+      if (
+        typeof build.id !== 'string' ||
+        typeof build.name !== 'string' ||
+        typeof build.createdAt !== 'string' ||
+        !Number.isFinite(Date.parse(build.createdAt)) ||
+        (build.updatedAt !== undefined &&
+          (typeof build.updatedAt !== 'string' || !Number.isFinite(Date.parse(build.updatedAt))))
+      ) {
+        return false;
+      }
+      if (game === 'poe1') return typeof build.state === 'object';
+      return Object.hasOwn(build, 'state');
+    });
   } catch {
     return [];
   }

@@ -30,22 +30,38 @@ function transaction<T>(
   return openDatabase().then(
     (database) =>
       new Promise<T>((resolve, reject) => {
-        const tx = database.transaction(STORE, mode);
+        let tx: IDBTransaction;
+        try {
+          tx = database.transaction(STORE, mode);
+        } catch (error) {
+          database.close();
+          reject(error);
+          return;
+        }
         let settled = false;
-        const settle = (error?: DOMException | null) => {
+        let result: T;
+        const settle = (error?: unknown) => {
           if (settled) return;
           settled = true;
           database.close();
           if (error) reject(error);
           else resolve(result);
         };
-        let result: T;
+        tx.oncomplete = () => settle();
+        tx.onerror = () => settle(tx.error);
+        tx.onabort = () =>
+          settle(tx.error ?? new DOMException('Transaction aborted', 'AbortError'));
+
         let request: IDBRequest<T>;
         try {
           request = run(tx.objectStore(STORE));
         } catch (error) {
-          tx.abort();
-          reject(error);
+          settle(error);
+          try {
+            tx.abort();
+          } catch {
+            // The original request setup error is the useful failure.
+          }
           return;
         }
         const onSuccess = request.onsuccess;
@@ -54,9 +70,6 @@ function transaction<T>(
           result = request.result;
         };
         request.onerror = () => settle(request.error);
-        tx.oncomplete = () => settle();
-        tx.onerror = () => settle(tx.error);
-        tx.onabort = () => settle(tx.error ?? new DOMException('Transaction aborted', 'AbortError'));
       }),
   );
 }

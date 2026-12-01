@@ -170,4 +170,38 @@ describe('saved builds', () => {
     expect(updated?.customRules).toBeUndefined();
     expect(updateGameBuild('poe2', created.id, 'unknown version', state)?.presetVersion).toBeUndefined();
   });
+
+  it('preserves PoE 2 JSON scalar state through save, list, and update', () => {
+    const stringBuild = saveGameBuild('poe2', 'string', 'future-selection-v1');
+    const numberBuild = saveGameBuild('poe2', 'number', 17);
+    const nullBuild = saveGameBuild('poe2', 'null', null);
+
+    expect(listGameBuilds('poe2').map((build) => build.state)).toEqual(
+      expect.arrayContaining([null, 17, 'future-selection-v1']),
+    );
+    expect(updateGameBuild('poe2', stringBuild.id, 'updated', 'future-selection-v2')?.state)
+      .toBe('future-selection-v2');
+    expect(listGameBuilds('poe2').map((build) => build.state)).toContain(17);
+    expect(listGameBuilds('poe2').map((build) => build.state)).toContain(null);
+    expect(numberBuild.state).toBe(17);
+    expect(nullBuild.state).toBeNull();
+  });
+
+  it('ignores malformed date rows without hiding valid saved builds', () => {
+    const valid = saveGameBuild('poe2', 'valid', 'scalar');
+    data.set(
+      'filterpath.builds.v2.poe2',
+      JSON.stringify([
+        ...listGameBuilds('poe2'),
+        { id: 'bad-created', name: 'bad', createdAt: 123, state: 'x' },
+        { id: 'bad-updated', name: 'bad', createdAt: valid.createdAt, updatedAt: 123, state: 'x' },
+      ]),
+    );
+
+    expect(listGameBuilds('poe2').map((build) => build.id)).toContain(valid.id);
+    expect(listGameBuilds('poe2').map((build) => build.id)).not.toContain('bad-created');
+    expect(listGameBuilds('poe2').map((build) => build.id)).not.toContain('bad-updated');
+    expect(updateGameBuild('poe2', valid.id, 'still valid', 'scalar-2')).not.toBeNull();
+    expect(listGameBuilds('poe2').map((build) => build.id)).toContain(valid.id);
+  });
 });

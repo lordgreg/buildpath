@@ -13,11 +13,13 @@ type Request<T> = IDBRequest<T> & { onsuccess: ((event: Event) => void) | null }
 function installIndexedDb(): {
   records: Map<string, unknown>;
   abortNextTransaction: () => void;
+  throwNextPut: () => void;
   closeCount: () => number;
 } {
   const records = new Map<string, unknown>();
   let transactionTail = Promise.resolve();
   let abortNext = false;
+  let shouldThrowOnPut = false;
   let closedDatabases = 0;
   const indexedDB = {
     open: () => {
@@ -102,10 +104,16 @@ function installIndexedDb(): {
       const store = {
         get: (key: IDBValidKey) => request(() => records.get(String(key))),
         put: (value: unknown, key: IDBValidKey) =>
-          request(() => {
+          (() => {
+            if (shouldThrowOnPut) {
+              shouldThrowOnPut = false;
+              throw new DOMException('Cannot clone handle', 'DataCloneError');
+            }
+            return request(() => {
             records.set(String(key), value);
             return key;
-          }),
+            });
+          })(),
         delete: (key: IDBValidKey) =>
           request(() => {
             records.delete(String(key));
@@ -121,18 +129,23 @@ function installIndexedDb(): {
     abortNextTransaction: () => {
       abortNext = true;
     },
+    throwNextPut: () => {
+      shouldThrowOnPut = true;
+    },
     closeCount: () => closedDatabases,
   };
 }
 
 let records: Map<string, unknown>;
 let abortNextTransaction: () => void;
+let throwNextPut: () => void;
 let closeCount: () => number;
 
 beforeEach(() => {
   const fake = installIndexedDb();
   records = fake.records;
   abortNextTransaction = fake.abortNextTransaction;
+  throwNextPut = fake.throwNextPut;
   closeCount = fake.closeCount;
 });
 
@@ -183,5 +196,14 @@ describe('game-scoped folder storage', () => {
     expect(await loadDirectoryHandle('poe2')).toBeNull();
     expect(closeCount()).toBe(closedBefore + 1);
     expect(records.get('filters-directory')).toBe(handle);
+  });
+
+  it('closes the database when a request setup throws synchronously', async () => {
+    const closedBefore = closeCount();
+    throwNextPut();
+    await expect(
+      saveDirectoryHandle({ name: 'uncloneable' } as FileSystemDirectoryHandle, 'poe2'),
+    ).rejects.toMatchObject({ name: 'DataCloneError' });
+    expect(closeCount()).toBe(closedBefore + 1);
   });
 });
