@@ -131,6 +131,16 @@ cross-game saved-build/share isolation test, and the baseline again.
 | `npm run build` | passed |
 | `npm run test:compat:poe2` | passed (3 passes, 4 negative-control cases) |
 
+## Review verdict
+
+An independent review of the capability contract, the registry rerouting and the
+gate requested changes on two blocking items — a PoE 1 default on the emit-safe
+name predicates and a duplicated informal matrix — plus several non-blocking
+findings. All were addressed, and the re-review verdict was **APPROVE** with no
+blocking issues remaining. The reviewer re-ran `npm test`,
+`npm run typecheck`, `npm run build` and `npm run test:compat:poe2` on the
+branch.
+
 ## Remaining blockers
 
 - Production PoE 2 enablement: #64 must validate each capability on the A01
