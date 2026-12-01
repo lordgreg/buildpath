@@ -1,0 +1,6 @@
+Show
+    Class == "Waystones"
+    MinimapIcon 0 Blue Diamond
+
+Show
+    SetBorderColor 255 0 255 255

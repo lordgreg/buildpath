@@ -1,5 +1,5 @@
 Show
-    Class "Waystones"
+    Class == "Waystones"
     SetBorderColor 0 255 0 255
 
 Show

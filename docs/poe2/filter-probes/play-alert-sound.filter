@@ -1,0 +1,6 @@
+Show
+    Class == "Waystones"
+    PlayAlertSound 3 300
+
+Show
+    SetBorderColor 255 0 255 255

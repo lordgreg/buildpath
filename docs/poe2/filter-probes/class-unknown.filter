@@ -1,5 +1,5 @@
 Show
-    Class "BuildPath Definitely Not A Class"
+    Class == "BuildPath Definitely Not A Class"
     SetBorderColor 0 255 0 255
 
 Show

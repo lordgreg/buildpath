@@ -1,0 +1,6 @@
+Show
+    Class == "Waystones"
+    PlayEffect Blue
+
+Show
+    SetBorderColor 255 0 255 255

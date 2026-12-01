@@ -1,5 +1,5 @@
 Show
-    BaseType "Waystone"
+    BaseType == "Gold"
     SetBorderColor 0 255 0 255
 
 Show

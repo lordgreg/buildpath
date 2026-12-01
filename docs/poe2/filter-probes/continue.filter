@@ -1,10 +1,11 @@
 Show
-    BaseType "Waystone"
+    Class == "Waystones"
+    WaystoneTier >= 15
     SetBorderColor 0 255 0 255
     Continue
 
 Show
-    BaseType "Waystone"
+    Class == "Waystones"
     SetBackgroundColor 0 0 255 255
 
 Show

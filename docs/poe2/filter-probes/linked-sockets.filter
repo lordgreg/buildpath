@@ -1,5 +1,5 @@
 Show
-    BaseType "Waystone"
+    LinkedSockets >= 2
     SetBorderColor 0 255 0 255
 
 Show

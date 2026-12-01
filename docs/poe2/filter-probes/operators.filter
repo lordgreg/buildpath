@@ -1,10 +1,6 @@
 Show
-    Rarity >= Rare
+    StackSize >= 2
     SetBorderColor 0 255 0 255
-
-Show
-    Rarity = Normal
-    SetBorderColor 0 0 255 255
 
 Show
     SetBorderColor 255 0 255 255

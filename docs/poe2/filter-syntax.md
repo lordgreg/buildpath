@@ -8,47 +8,49 @@ that build cannot establish support in an unspecified target release.
 ## What the sources establish
 
 The official [About Item Filters](https://www.pathofexile.com/item-filter/about)
-page describes Show/Hide/Minimal blocks, conditions joined conjunctively,
-Continue, imports, and the operators `=`, `!`, `!=`, `<=`, `>=`, `<`, `>`,
-`==`. It documents BaseType as item name and lists condition-specific syntax
-and examples (see page sections referenced in the matrix). This is high
-confidence for the official documented language, not proof that each feature
-loads and matches in any particular live client.
+page is mixed-game documentation: it explicitly labels some features PoE2-only
+(including `WaystoneTier >= 15`), while other sections are generic or PoE1
+specific. Do not treat its generic mention of a condition as PoE2 evidence.
+Hide is documented for normal filters; Minimal is explicitly Ruthless-only and
+is not evidence for PoE2.
 
-As independent PoE 2-specific evidence, NeverSink's
+PoE 2-specific evidence comes from NeverSink's actual Regular filter, not its
+README:
 [NeverSink-Filter-for-PoE2](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2)
-README at commit
+at commit
 [`1fc5b3ab99644388263fc991f832d9fac24a1f5d`](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/tree/1fc5b3ab99644388263fc991f832d9fac24a1f5d)
-identifies itself as a PoE 2 filter using the official filter language,
-describes area-level progression and the inability to distinguish uniques
-sharing a base. This corroborates real-world PoE 2 filter usage, but does not
-prove acceptance of every condition below. No PoE 1 syntax has been imported
-by analogy.
+contains `NeverSink's filter 2 - 1-REGULAR.filter` (header version 0.10.4),
+blob
+[`df4856a50fed7d6b259b7c9d49e8cb452601129f`](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/blob/1fc5b3ab99644388263fc991f832d9fac24a1f5d/NeverSink%27s%20filter%202%20-%201-REGULAR.filter).
+Its body uses `Class == "Waystones"`, `WaystoneTier >= 15`, `Sockets >= 3`,
+`Sockets >= 2`, `Quality 0`, `StackSize` (with comparisons), and visual/audio
+actions including SetFontSize, colors, PlayAlertSound, PlayEffect and
+MinimapIcon. This establishes that those lines were used in a real PoE2 filter,
+not that the live client accepted or matched each one.
 
 ### Capability matrix
 
-Confidence labels apply to the stated evidence: **High** = official docs
-explicitly document it; **Medium** = PoE 2 upstream evidence, incomplete
-language-specific proof; **Unknown** = no live test and insufficient source
-evidence. Every row remains **live unverified** and **target-release
-unverified**.
+Confidence labels apply to the claim: **High** = present in the official
+PoE2-explicit documentation or exact pinned PoE2 filter; **Unknown** = no
+PoE2-specific evidence. All are live and target-release unverified.
 
 | Probe area | Current documentary result | Confidence |
 |---|---|---|
-| Comparators / equality | Operators listed above; `==` is documented as exact match. | High |
-| Class | Official docs list Class and provide examples/values in their condition reference. Exact accepted runtime name set requires client tests. | High (condition); Unknown (all names) |
-| BaseType | Official docs define BaseType as item name. Unknown/invalid-name rejection behavior and the complete accepted name set are not established here. | High (condition); Unknown (registry/rejection) |
-| Sockets / links / colours | Official docs include Sockets, LinkedSockets, SocketGroup and their syntax; presence does not imply PoE 1 equivalence. | High (documented condition) |
-| Quality | Official docs list Quality and syntax. | High (documented condition) |
-| Stack size | Official docs list StackSize and syntax. | High (documented condition) |
-| Continue | Official docs explicitly describe continued matching after a matching block. | High |
-| Waystones | No special condition behavior established. Probe BaseType and Class as ordinary item properties; accepted exact names are unknown. | Unknown |
-| Styling | Official docs describe style actions and their syntax. Runtime rendering of each action in target release is unverified. | High (documentation); Unknown (target rendering) |
-| Unknown Class/BaseType names | No live rejection test performed; fail-closed expectation must not be inferred from PoE 1. | Unknown |
+| WaystoneTier | Official page explicitly identifies condition as PoE2-only, with `WaystoneTier >= 15`. | High |
+| Class | Pinned PoE2 file uses `Class == "Waystones"`; not a full registry. | High (this value) |
+| BaseType | Pinned PoE2 filter has `BaseType == "Gold"`; exact acceptance/matching still unverified in live client. | High (this value) |
+| Sockets | Pinned file uses `Sockets >= 3` and `Sockets >= 2`. | High |
+| LinkedSockets / SocketGroup | Generic official condition listings are not PoE2-specific proof; absent from evidence assessed here. | Unknown |
+| Quality | Pinned file uses `Quality 0`. | High |
+| StackSize | Pinned file uses StackSize conditions. | High |
+| Operators | Pinned file proves `>=` in StackSize/Sockets and `==` in Class. `<=`, `=`, `!`, `!=`, `<`, `>` not established by that evidence. | High (`>=`, `==`); Unknown (others) |
+| Show / Hide / Minimal | Show and Hide appear in pinned PoE2 filter. Minimal is documented Ruthless-only, not established for PoE2. | High (Show/Hide); unsupported for BuildPath until proven (Minimal) |
+| Continue | Appears in pinned PoE2 filter; behavior itself remains live unverified. | High |
+| Styling | Pinned filter uses SetFontSize, SetTextColor, SetBorderColor, SetBackgroundColor, PlayAlertSound, PlayEffect, MinimapIcon. | High |
+| Unknown Class/BaseType names | No live rejection evidence; unknown names are unsupported for BuildPath until proven, not classified as runtime-rejected. | Unknown |
 
-No condition is classified unsupported: absence of evidence is not evidence of
-unsupported behavior. Do not emit a condition until its acceptance is tested
-on the target release.
+No runtime rejection is claimed. "Unsupported for BuildPath until proven" is a
+conservative implementation gate, not a claim that the game rejects syntax.
 
 ## Reproducible probes
 
@@ -58,9 +60,8 @@ Load each separately and record client build, exact file, load result, and
 whether the uniquely named control item matches. Never combine unknown-name
 tests with other candidates: one invalid name may invalidate the whole filter.
 
-See [`filter-probes/README.md`](filter-probes/README.md) for the probe corpus
-and runbook. Do not replace or edit an existing filter; use a temporary copy
-and preserve the existing filter directory contents.
+See [`filter-probes/README.md`](filter-probes/README.md) for standalone probes,
+paired controls, and runbook. Do not replace or edit an existing filter.
 
 ## Environment and validation boundary
 
@@ -79,3 +80,5 @@ checks; all are unverified.
 - NeverSink, PoE2 filter README at pinned commit
   [`1fc5b3ab99644388263fc991f832d9fac24a1f5d`](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/tree/1fc5b3ab99644388263fc991f832d9fac24a1f5d),
   accessed 2026-12-01.
+- NeverSink pinned PoE2 Regular filter, version 0.10.4, blob
+  `df4856a50fed7d6b259b7c9d49e8cb452601129f` at the commit above.

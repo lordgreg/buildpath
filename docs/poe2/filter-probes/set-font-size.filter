@@ -1,0 +1,6 @@
+Show
+    Class == "Waystones"
+    SetFontSize 42
+
+Show
+    SetBorderColor 255 0 255 255
