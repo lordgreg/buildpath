@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -17,5 +18,23 @@ describe('site entrypoints', () => {
   it('keeps the filter builder on its own page', () => {
     expect(read('filter.html')).toContain('/src/main.tsx');
     expect(read('builds.html')).toContain('/src/builds-main.tsx');
+  });
+
+  it('forwards a legacy selection hash unchanged and leaves the catalogue as the no-hash landing page', () => {
+    const inlineScript = read('index.html').match(
+      /<script>\s*([\s\S]*?)\s*<\/script>/,
+    )?.[1];
+    expect(inlineScript).toBeDefined();
+
+    const legacyHash = '#archetype=necro-minions&phase=endgame&strictness=uber';
+    const runLandingScript = (hash: string) => {
+      const location = { hash, replace: (target: string) => replacements.push(target) };
+      const replacements: string[] = [];
+      runInNewContext(inlineScript!, { window: { location } });
+      return replacements;
+    };
+
+    expect(runLandingScript(legacyHash)).toEqual([`./filter.html${legacyHash}`]);
+    expect(runLandingScript('')).toEqual([]);
   });
 });
