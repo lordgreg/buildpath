@@ -4,7 +4,7 @@
   "pobRef": "v2.69.0",
   "gatesHash": "c177dbe1e94a",
   "allPass": false,
-  "failedCount": 13,
+  "failedCount": 11,
   "stepCount": 176,
   "results": [
     {
@@ -1968,7 +1968,7 @@
       "seed": "meta-storm-burst-repulsion-hierophant",
       "step": "leveling-12-28",
       "metrics": {
-        "dps": 369,
+        "dps": 366,
         "life": 996,
         "ehp": 1029,
         "maxHit": 1242,
@@ -1987,10 +1987,10 @@
       "seed": "meta-storm-burst-repulsion-hierophant",
       "step": "leveling-28-38",
       "metrics": {
-        "dps": 236,
-        "life": 1251,
-        "ehp": 1612,
-        "maxHit": 1805,
+        "dps": 230,
+        "life": 1375,
+        "ehp": 1732,
+        "maxHit": 1933,
         "chaosResist": -60
       },
       "thresholds": {
@@ -2006,10 +2006,10 @@
       "seed": "meta-storm-burst-repulsion-hierophant",
       "step": "leveling-38-68",
       "metrics": {
-        "dps": 6063,
-        "life": 3003,
-        "ehp": 11286,
-        "maxHit": 5506,
+        "dps": 5960,
+        "life": 3212,
+        "ehp": 12423,
+        "maxHit": 6028,
         "chaosResist": -12
       },
       "thresholds": {
@@ -2025,10 +2025,10 @@
       "seed": "meta-storm-burst-repulsion-hierophant",
       "step": "maps-white",
       "metrics": {
-        "dps": 22279,
-        "life": 3459,
-        "ehp": 13499,
-        "maxHit": 6522,
+        "dps": 23817,
+        "life": 3528,
+        "ehp": 13679,
+        "maxHit": 6604,
         "chaosResist": -12
       },
       "thresholds": {
@@ -2045,10 +2045,10 @@
       "seed": "meta-storm-burst-repulsion-hierophant",
       "step": "maps-red",
       "metrics": {
-        "dps": 119758,
-        "life": 5018,
-        "ehp": 33388,
-        "maxHit": 9836,
+        "dps": 136040,
+        "life": 5042,
+        "ehp": 34880,
+        "maxHit": 10249,
         "chaosResist": 75
       },
       "thresholds": {
@@ -2065,11 +2065,11 @@
       "seed": "meta-storm-burst-repulsion-hierophant",
       "step": "endgame-pinnacle",
       "metrics": {
-        "dps": 324651,
-        "life": 5466,
-        "ehp": 36078,
-        "maxHit": 10582,
-        "chaosResist": 68
+        "dps": 369703,
+        "life": 5493,
+        "ehp": 38406,
+        "maxHit": 11014,
+        "chaosResist": 75
       },
       "thresholds": {
         "chaosResist": 75,
@@ -2078,21 +2078,19 @@
         "maxHit": 7000,
         "dps": 125000
       },
-      "pass": false,
-      "failures": [
-        "chaos resistance 68% < 75%"
-      ]
+      "pass": true,
+      "failures": []
     },
     {
       "id": "meta-storm-burst-repulsion-hierophant/endgame-minmax",
       "seed": "meta-storm-burst-repulsion-hierophant",
       "step": "endgame-minmax",
       "metrics": {
-        "dps": 326644,
-        "life": 5595,
-        "ehp": 36917,
-        "maxHit": 10811,
-        "chaosResist": 68
+        "dps": 372581,
+        "life": 5622,
+        "ehp": 39306,
+        "maxHit": 11256,
+        "chaosResist": 75
       },
       "thresholds": {
         "chaosResist": 75,
@@ -2101,10 +2099,8 @@
         "maxHit": 7000,
         "dps": 125000
       },
-      "pass": false,
-      "failures": [
-        "chaos resistance 68% < 75%"
-      ]
+      "pass": true,
+      "failures": []
     },
     {
       "id": "penance-brand-elementalist/leveling-1-12",

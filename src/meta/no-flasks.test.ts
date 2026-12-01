@@ -88,4 +88,18 @@ describe('no-flask validation report', () => {
       ]);
     }
   });
+
+  it('keeps Repulsion legal for all no-flask gates, including the pinnacle chaos floor', () => {
+    const results = report.results.filter(
+      (result) => result.seed === 'meta-storm-burst-repulsion-hierophant',
+    );
+    expect(results).toHaveLength(8);
+    for (const result of results) {
+      expect(result.failures, result.id).toEqual([]);
+      expect(result.pass, result.id).toBe(true);
+    }
+    for (const step of ['endgame-pinnacle', 'endgame-minmax']) {
+      expect(results.find((result) => result.step === step)?.metrics.chaosResist).toBe(75);
+    }
+  });
 });

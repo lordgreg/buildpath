@@ -449,6 +449,26 @@ else
       planned[#planned + 1] = best.name or best.id
     end
   end
+  if spec.planSwap then
+    local swap = spec.planSwap
+    assert(#swap.remove == #swap.add, "plan swap must spend the same number of points")
+    local function ordinaryPassive(id)
+      local node = nodes[id] or nodes[tostring(id)]
+      return id ~= startNode and traversable(id) and not node.isJewelSocket
+    end
+    local removed = {}
+    for _, id in ipairs(swap.remove) do
+      assert(ordinaryPassive(id) and allocated[id], "plan swap cannot remove node " .. id)
+      allocated[id] = nil
+      removed[id] = true
+    end
+    for _, id in ipairs(swap.add) do
+      assert(ordinaryPassive(id) and not allocated[id] and not removed[id], "plan swap cannot add node " .. id)
+      allocated[id] = true
+    end
+    local _, depth = rootedTree(allocated)
+    assert(allocatedCount(depth) == allocatedCount(), "plan swap disconnects the tree")
+  end
   endgameSet = allocated
 end
 

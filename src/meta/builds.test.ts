@@ -754,6 +754,20 @@ describe('leveling tree derivation', () => {
     }
   });
 
+  it('uses the measured Dynamo and Arcane Potency paths for Repulsion', () => {
+    const build = compiled.find((entry) => entry.id === 'meta-storm-burst-repulsion-hierophant')!;
+    const checkpoints = build.tree!.checkpoints;
+    const removed = [24677, 27134, 32455, 40366, 58763, 60619, 61950, 63963];
+    for (const [step, nodes] of Object.entries(checkpoints)) {
+      expect(nodes.filter((id) => removed.includes(id)), step).toEqual([]);
+    }
+    for (const step of ['maps-red', 'endgame-pinnacle', 'endgame-minmax']) {
+      expect(checkpoints[step]).toEqual(expect.arrayContaining([
+        7444, 16775, 24256, 34906, 36452, 46842, 46910, 63398,
+      ]));
+    }
+  });
+
   it('pins every required jewel to a socket in the checkpoint tree', () => {
     for (const build of compiled) {
       for (const [checkpoint, nodes] of Object.entries(build.tree!.checkpoints)) {

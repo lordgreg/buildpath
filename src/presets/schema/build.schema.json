@@ -361,6 +361,16 @@
             "minLength": 3
           },
           "description": "Keystone names the build must allocate, e.g. Resolute Technique. Bought before the notable loop, inside the same point budget."
+        },
+        "planSwap": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["remove", "add"],
+          "description": "A measured, equal-cost branch replacement on the generated endgame plan before checkpoint pruning.",
+          "properties": {
+            "remove": { "$ref": "#/$defs/passiveNodeIds" },
+            "add": { "$ref": "#/$defs/passiveNodeIds" }
+          }
         }
       }
     },
@@ -452,6 +462,12 @@
     }
   },
   "$defs": {
+    "passiveNodeIds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "integer", "minimum": 1 }
+    },
     "stepRoot": {
       "type": "object",
       "additionalProperties": false,
