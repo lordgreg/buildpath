@@ -58,6 +58,7 @@ import {
 import {
   GameUnavailable,
   gameFromHash,
+  isPoe1SelectionHash,
   useHashRoute,
   type HashRoute,
 } from './gameRoute.tsx';
@@ -450,6 +451,10 @@ function Poe1Wizard({
     }
     if (!file.selection) {
       setNotice(`${file.name} has no saved selection, so it cannot be loaded.`);
+      return;
+    }
+    if (!isPoe1SelectionHash(file.selection)) {
+      setNotice(`${file.name} contains a selection for another or unknown game.`);
       return;
     }
     const loaded = parseWizardHash(`#${file.selection}`);

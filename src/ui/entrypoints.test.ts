@@ -56,7 +56,7 @@ describe('site entrypoints', () => {
       demo.indexOf('setState(parseWizardHash(`#${hash}`))'),
     );
     const loadFile = wizard.slice(wizard.indexOf('const loadFile ='));
-    expect(loadFile.indexOf('gameFromHash(window.location.hash)')).toBeLessThan(
+    expect(loadFile.indexOf('isPoe1SelectionHash(file.selection)')).toBeLessThan(
       loadFile.indexOf('parseWizardHash(`#${file.selection}`)'),
     );
   });

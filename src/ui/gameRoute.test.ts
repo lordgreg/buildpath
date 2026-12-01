@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { encodeShare } from '../core/share/codec.ts';
-import { classifyHashRoute, gameFromHash } from './gameRoute.tsx';
+import {
+  classifyHashRoute,
+  gameFromHash,
+  isPoe1SelectionHash,
+} from './gameRoute.tsx';
 
 describe('game hash routing', () => {
   it('defaults only an absent identity to PoE 1', () => {
@@ -22,6 +26,14 @@ describe('game hash routing', () => {
     ]) expect(gameFromHash(hash)).toBe('invalid');
   });
 
+  it('accepts only PoE 1 connected-file selections', () => {
+    expect(isPoe1SelectionHash('mode=family&family=bow')).toBe(true);
+    expect(isPoe1SelectionHash('game=poe1&mode=family&family=bow')).toBe(true);
+    expect(isPoe1SelectionHash('game=poe2&mode=family')).toBe(false);
+    expect(isPoe1SelectionHash('game=unknown&mode=family')).toBe(false);
+    expect(isPoe1SelectionHash('code=r2.payload')).toBe(false);
+  });
+
   it('classifies code-only PoE 2 links before the PoE 1 route can mount', async () => {
     const { code } = await encodeShare({
       v: 2,
@@ -34,6 +46,9 @@ describe('game hash routing', () => {
       status: 'unavailable',
       game: 'poe2',
     });
+    await expect(
+      classifyHashRoute(`#game=poe1&code=${code}`),
+    ).resolves.toMatchObject({ status: 'unavailable', game: 'invalid' });
   });
 
   it('preloads valid PoE 1 code and retains ordinary fallback routes', async () => {

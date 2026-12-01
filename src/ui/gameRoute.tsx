@@ -16,6 +16,16 @@ export function gameFromHash(hash: string): HashGame {
   return values[0];
 }
 
+export function isPoe1SelectionHash(selection: string): boolean {
+  const params = new URLSearchParams(selection.replace(/^#/, ''));
+  return !params.has('code') && gameFromHash(selection) === 'poe1';
+}
+
+function hasGameIdentity(hash: string): boolean {
+  const params = new URLSearchParams(hash.replace(/^#/, ''));
+  return params.has('game') || params.has('gameId');
+}
+
 export type HashRoute =
   | { status: 'pending'; hash: string }
   | {
@@ -38,7 +48,11 @@ export async function classifyHashRoute(hash: string): Promise<HashRoute> {
   try {
     const payload = await decodeShare(codes[0]!);
     if (payload.v === 2 && payload.game !== 'poe1') {
-      return { status: 'unavailable', hash, game: 'poe2' };
+      return {
+        status: 'unavailable',
+        hash,
+        game: hasGameIdentity(hash) ? 'invalid' : 'poe2',
+      };
     }
     return { status: 'ready', hash, game: 'poe1', payload };
   } catch {
