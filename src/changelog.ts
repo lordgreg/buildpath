@@ -17,6 +17,22 @@ export const REPO_URL = 'https://github.com/lordgreg/buildpath';
 
 export const RELEASES: Release[] = [
   {
+    version: '0.93.2',
+    date: '2026-12-01',
+    title: 'The Repulsion Hierophant gets legal gems and its wand-and-Heavy-Belt filter',
+    notes: [
+      '**The Repulsion Hierophant is legal at every checkpoint.** The build reported unmet gem attributes on seven of the eight checkpoints, 21 in total; it now reports none. Pinnacle chaos resistance stays at 75% with all flasks off, and the tree trades the mace and Storm Weaver branches for Dynamo and Arcane Potency. The PoB gate is described as the selected Max Duration Explode skill part, so sustained damage is explicitly unmeasured.',
+      '**The guide wears the bases the filter highlights.** The `spell-crit-totem` profile used Opal and Void Sceptres from level 38 and inherited the budget\'s Chain Belt, so the derived filter targeted the whole Sceptre/Wand and Belt classes. The build now measures an Imbued Wand at the self-found tiers and a Prophecy Wand on trade, and a Heavy Belt at every budget. The plan swap is retargeted to the wand path so the final 112-node tree is unchanged.',
+      '**Junk bases no longer appear.** The weapon slot carries `Wand` only and the belt slot carries the `Heavy Belt` base only. A rare Grinning Fetish sceptre and a rare Studded Belt at level 37-39, the two drops that prompted the fix, are hidden at every leveling strictness; a rare Heavy Belt and a rare wand still show.',
+      '**The whole route measures higher.** Red maps are 136,040 DPS (was 119,758) and pinnacle 369,703 (was 324,651); pinnacle life, effective life and physical max hit are 5,493 / 42,506 / 11,513. The gear-base swap itself does not move a measured number. All eight gates still pass and no gate threshold moved.',
+      '**Repulsion is the first benchmarked build.** The offline PoB benchmark fixtures, progression matrix and the meta-build review contract are committed, so the next routing change can be compared against a reproducible baseline.',
+      '**Nothing was lowered to pass.** Calibration is green at 150 must-pass, 10 must-fail and 1 ablation probe; the no-flask report lists 11 steps below their floors, down from 13 because the Repulsion pinnacle chaos is now capped without flasks. One paste changed: Repulsion Hierophant.',
+      '983 tests.',
+    ],
+    commits: [],
+    compare: 'v0.93.1...v0.93.2',
+  },
+  {
     version: '0.93.1',
     date: '2026-11-30',
     title: 'The Repulsion Hierophant wears Templar armour',
