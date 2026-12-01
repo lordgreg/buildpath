@@ -55,7 +55,7 @@ Rules the contract enforces, in the type and in the tests:
   PoE 1 fallback.
 
 Current PoE 2 assignments: eight capabilities are `beta-enabled` (assumed
-only), five are `target-verified` but deliberately left disabled, and
+only), four are `target-verified` but deliberately left disabled, and
 `socket-group` is `unverified`. The exact sets are pinned by test, so enabling
 anything is a visible edit.
 
@@ -129,7 +129,7 @@ cross-game saved-build/share isolation test, and the baseline again.
 | `npm test` | 105 files, 1076 tests passed |
 | `npm run typecheck` | passed |
 | `npm run build` | passed |
-| `npm run test:compat:poe2` | passed (3 passes, 6 negative-control cases) |
+| `npm run test:compat:poe2` | passed (3 passes, 4 negative-control cases) |
 
 ## Remaining blockers
 
