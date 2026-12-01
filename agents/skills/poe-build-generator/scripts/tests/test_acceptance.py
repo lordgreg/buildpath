@@ -862,6 +862,32 @@ class OptimizeTest(unittest.TestCase):
         self.assertEqual(result["stopping_reason"],
                          "no improvement for 3 consecutive iterations")
 
+    def test_measures_architectures_before_local_stopping(self):
+        result = self.loop(
+            {"dps": 1000, "life": 120},
+            [{"id": "local", "metrics": {"dps": 1000, "life": 120}},
+             {"id": "poor", "architecture": "block", "metrics": {"dps": 900, "life": 120}},
+             {"id": "viable", "architecture": "mana", "metrics": {"dps": 1200, "life": 120}},
+             {"id": "unseen", "metrics": {"dps": 1500, "life": 120}}],
+            max_stalls=1)
+        self.assertEqual([entry["candidate"] for entry in result["history"]],
+                         ["poor", "viable", "local"])
+        self.assertEqual(result["best"]["source"], "viable")
+        self.assertEqual(result["unexplored_candidates"], ["unseen"])
+
+    def test_architecture_must_pass_even_when_baseline_failed(self):
+        result = self.loop(
+            {"dps": 1000, "life": 80},
+            [{"id": "glass", "architecture": "crit", "metrics": {"dps": 2000, "life": 80}}])
+        self.assertEqual(result["best"]["source"], "baseline")
+        self.assertIn("failed a hard gate", result["history"][0]["reason"])
+
+    def test_iteration_limit_cannot_skip_architectures(self):
+        with self.assertRaisesRegex(ValueError, "cover every architecture candidate"):
+            self.loop({"dps": 1000, "life": 120},
+                      [{"architecture": "crit"}, {"architecture": "mana"}],
+                      max_iterations=1)
+
     def test_stops_at_max_iterations(self):
         result = self.loop(
             {"dps": 1000, "life": 120},

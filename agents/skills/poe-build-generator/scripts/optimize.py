@@ -10,11 +10,17 @@ Contract shared by the poe-build-generator scripts:
     stdout   one summary line plus one line per iteration
     exit     0 loop completed, 1 missing input or tooling, 2 invalid configuration
 
-The LLM proposes the changes; this script measures them, keeps the best valid
-one and enforces the stopping rules. One candidate is one change. A candidate
-is accepted only when it improves the objective by at least
-``min_improvement_percent`` and does not turn a passing hard gate into a
-failure. Rejected changes are logged with their reason, never dropped.
+The LLM proposes the changes; this script measures them and enforces the
+stopping rules. Local candidates are single changes. Candidates with an
+``architecture`` family may combine coordinated changes. They run before
+local candidates, and their count must fit the iteration budget. Set
+``require_architectures`` to require at least two families and frozen hard
+gates.
+
+A candidate must improve the objective by at least
+``min_improvement_percent`` and preserve passing hard gates. Architecture
+candidates must pass every hard gate. The report includes rejected and
+unexplored candidates and the reason the run stopped.
 
 `optimization.json`:
 
@@ -143,11 +149,17 @@ def optimize_loop(baseline_metrics, candidates, measure, gates_module, gate_defs
     history, stalls, iterations = [], 0, 0
     stopping_reason = "candidates exhausted"
 
-    for candidate in candidates:
+    architectures = [candidate for candidate in candidates if candidate.get("architecture")]
+    refinements = [candidate for candidate in candidates if not candidate.get("architecture")]
+    if len(architectures) > max_iterations:
+        raise ValueError("the iteration budget must cover every architecture candidate")
+    ordered_candidates = architectures + refinements
+    for candidate in ordered_candidates:
         if iterations >= max_iterations:
             stopping_reason = f"max iterations reached ({max_iterations})"
             break
         iterations += 1
+        architecture = candidate.get("architecture")
 
         metrics = measure(candidate)
         results = evaluate_gates(gates_module, gate_defs, metrics)
@@ -159,7 +171,9 @@ def optimize_loop(baseline_metrics, candidates, measure, gates_module, gate_defs
         improved = (is_improvement(delta, objective)
                     and abs(delta) >= min_improvement)
 
-        accepted = bool(improved and not regressions)
+        accepted = bool(improved and not regressions and (
+            not architecture or all(candidate_hard.values())
+        ))
         if accepted:
             best = {
                 "source": str(candidate.get("id", f"candidate-{iterations}")),
@@ -169,9 +183,12 @@ def optimize_loop(baseline_metrics, candidates, measure, gates_module, gate_defs
             stalls = 0
             reason = f"accepted: {delta:+.2f}% on {objective}"
         else:
-            stalls += 1
+            if not architecture:
+                stalls += 1
             if regressions:
                 reason = "rejected: hard gate regression " + ", ".join(regressions)
+            elif architecture and not all(candidate_hard.values()):
+                reason = "rejected: architecture failed a hard gate"
             elif delta is None:
                 reason = f"rejected: {objective} is not measured"
             elif not improved:
@@ -187,6 +204,7 @@ def optimize_loop(baseline_metrics, candidates, measure, gates_module, gate_defs
         history.append({
             "iteration": iterations,
             "candidate": str(candidate.get("id", "")),
+            **({"architecture": architecture} if architecture else {}),
             "area": str(candidate.get("area", "")),
             "change": str(candidate.get("change", "")),
             "xml": candidate.get("xml"),
@@ -200,7 +218,7 @@ def optimize_loop(baseline_metrics, candidates, measure, gates_module, gate_defs
             "metrics": metrics,
         })
 
-        if stalls >= max_stalls:
+        if not architecture and stalls >= max_stalls:
             stopping_reason = f"no improvement for {max_stalls} consecutive iterations"
             break
     else:
@@ -216,6 +234,9 @@ def optimize_loop(baseline_metrics, candidates, measure, gates_module, gate_defs
         "improvement_percent": percent_change(baseline_metrics.get(objective),
                                               best["metrics"].get(objective)),
         "history": history,
+        "unexplored_candidates": [
+            str(candidate.get("id", "")) for candidate in ordered_candidates[iterations:]
+        ],
     }
 
 
@@ -257,6 +278,10 @@ def main(argv=None):
     for candidate in candidates:
         if not isinstance(candidate, dict) or not candidate.get("xml"):
             fail(f"{config_path}: every candidate needs an 'xml' path", 2)
+        if "architecture" in candidate and (
+            not isinstance(candidate["architecture"], str) or not candidate["architecture"].strip()
+        ):
+            fail(f"{config_path}: 'architecture' must name a candidate family", 2)
         candidate["xml"] = os.path.abspath(os.path.join(run_dir, candidate["xml"]))
         if not os.path.exists(candidate["xml"]):
             fail(f"missing candidate XML: {candidate['xml']}")
@@ -269,6 +294,12 @@ def main(argv=None):
     gates_path = args.gates or os.path.join(run_dir, "gates.json")
     gates_module = load_sibling("gates")
     gate_defs = gates_module.load_gate_file(gates_path)[0] if os.path.exists(gates_path) else []
+    if options.get("require_architectures"):
+        families = {candidate["architecture"] for candidate in candidates if "architecture" in candidate}
+        if len(families) < 2:
+            fail(f"{config_path}: at least two distinct architecture families are required", 2)
+        if not any(gate["kind"] == "hard" for gate in gate_defs):
+            fail(f"{config_path}: architecture comparison requires frozen hard gates", 2)
 
     pob_calc = load_sibling("pob_calc")
     tooling = {}
@@ -308,8 +339,11 @@ def main(argv=None):
         except pob_calc.PobError as exc:
             fail(f"candidate {candidate.get('id', '?')}: {exc}")
 
-    result = optimize_loop(baseline_metrics, candidates, measure, gates_module,
-                           gate_defs, options)
+    try:
+        result = optimize_loop(baseline_metrics, candidates, measure, gates_module,
+                               gate_defs, options)
+    except ValueError as exc:
+        fail(f"{config_path}: {exc}", 2)
 
     out_xml = os.path.abspath(args.out_xml or os.path.join(run_dir, "optimized.xml"))
     best_xml = result["best"].get("xml") or baseline_xml
@@ -329,6 +363,7 @@ def main(argv=None):
         "stopping_reason": result["stopping_reason"],
         "improvement_percent": result["improvement_percent"],
         "history": result["history"],
+        "unexplored_candidates": result["unexplored_candidates"],
         "provenance": {
             "config": config_path,
             "baseline_xml": baseline_xml,

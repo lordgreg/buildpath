@@ -175,6 +175,27 @@ regeneration, Str/Dex/Int, mana, reservation, available passive points.
 
 ## 7. Workflow
 
+**BuildPath meta builds:** Require a patch-compatible external benchmark when
+a credible reference exists. Preserve the raw import, explicitly migrate the
+tree, and match each actual progression checkpoint, level, point/ascendancy
+budget, gem set, encounter and buffs. Label reconstructed routes as derived.
+Run tree/equipment isolation with fixed gems and config, and run coordinated
+whole builds separately. Keep incompatible combinations and their reasons in
+the report. Include conservative and no-flask scenarios. If references or
+comparable metrics are missing, report `NOT_BENCHMARKED` with the reason.
+Competitive status is separate from the gate grade and editorial ratings;
+do not use selected-part or maximum-duration DPS as verified sustained DPS.
+See `docs/REPULSION-BENCHMARK.md` for the first BuildPath regression case.
+
+Before local optimization, supply at least two distinct viable architecture
+families as whole PoB candidates (e.g. coordinated cluster, keystone,
+mastery, gem or gear changes). Set `require_architectures` and name each
+candidate's `architecture` in the optimizer input. Explain the actual changes
+and passive trade-offs: labels alone do not prove coverage. Budget enough
+measurements to evaluate the architecture shortlist before local stopping
+rules apply. Preserve the balanced, damage and defensive comparisons, record
+rejections and unexplored routes, and describe what stopped the search.
+
 Run the phases in order; do not skip one because an answer looks obvious.
 
 ### Phase 1 - Understand
