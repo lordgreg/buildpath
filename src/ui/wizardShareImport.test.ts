@@ -9,6 +9,7 @@ import {
   coerceWizardState,
   parseWizardHash,
   ruleKey,
+  wizardHash,
   type WizardState,
 } from './wizardState.ts';
 
@@ -96,5 +97,37 @@ describe('choosing My rules for a share import', () => {
     expect(confirm).not.toHaveBeenCalled();
     expect(setItem.mock.calls).toEqual(before);
     expect([...data]).toEqual(before);
+  });
+
+  it.each([
+    ['canonical', 'strict', 'contrast', 'strict', 'contrast'],
+    ['legacy normal', 'normal', 'classic', 'soft', 'rarity'],
+    ['legacy very-strict', 'very-strict', 'classic', 'uber', 'rarity'],
+    ['constructor', 'constructor', 'constructor', 'soft', 'rarity'],
+    ['__proto__', '__proto__', '__proto__', 'soft', 'rarity'],
+    ['toString', 'toString', 'toString', 'soft', 'rarity'],
+    ['boolean and number', true, 7, 'soft', 'rarity'],
+    ['null', null, null, 'soft', 'rarity'],
+    ['arrays', ['very-strict'], ['contrast'], 'soft', 'rarity'],
+    ['objects', { toString: null, valueOf: null }, { toString: null }, 'soft', 'rarity'],
+  ])('normalizes decoded share options for %s values', async (_label, strictness, theme, expectedStrictness, expectedTheme) => {
+    const { code } = await encodeShare({
+      v: 2,
+      game: 'poe1',
+      label: 'Imported build',
+      presetVersion: 'x',
+      state: { mode: 'family', familyId: 'bow', strictness, theme },
+    });
+    const { state } = await decodeShare(code);
+    const importedState = coerceWizardState(state as Partial<WizardState>);
+    expect(importedState).toMatchObject({
+      strictness: expectedStrictness,
+      theme: expectedTheme,
+    });
+    expect(ruleKey(importedState)).toBe('family:bow');
+    expect(parseWizardHash(`#${wizardHash(importedState)}`)).toMatchObject({
+      strictness: expectedStrictness,
+      theme: expectedTheme,
+    });
   });
 });
