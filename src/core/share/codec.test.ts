@@ -18,6 +18,9 @@ const rules: Rule[] = [
   },
 ];
 
+const rawCode = (version: 1 | 2, json: string) =>
+  `r${version}.${btoa(json).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`;
+
 describe('share codes', () => {
   it('imports the shipped rules-only and full-build code formats', async () => {
     const legacyRulesOnly =
@@ -141,6 +144,41 @@ describe('share codes', () => {
     await expect(decodeShare(code)).rejects.toThrow('Invalid share code');
   });
 
+  it('rejects duplicate identity keys at the root and in state, in either order', async () => {
+    for (const [first, second] of [['poe2', 'poe1'], ['poe1', 'poe2'], ['poe1', 'poe1']]) {
+      for (const [key, escaped] of [['game', String.raw`g\u0061me`], ['gameId', String.raw`game\u0049d`]]) {
+        const duplicate = `"${key}":"${first}","${escaped}":"${second}"`;
+        const codes = [
+          rawCode(1, `{"v":1,${duplicate},"rules":[]}`),
+          rawCode(2, `{"v":2,"game":"poe1","state":{${duplicate}}}`),
+        ];
+        if (key === 'game') codes.push(rawCode(2, `{"v":2,${duplicate},"rules":[]}`));
+        for (const code of codes) {
+          await expect(decodeShare(code)).rejects.toThrow('Invalid share code');
+        }
+      }
+    }
+  });
+
+  it('rejects duplicate containers that could hide invalid data', async () => {
+    for (const json of [
+      String.raw`{"v":2,"game":"poe1","state":{"game":"poe2"},"st\u0061te":{}}`,
+      '{"v":2,"game":"poe1","customRules":{},"customRules":[]}',
+    ]) {
+      await expect(decodeShare(rawCode(2, json))).rejects.toThrow('Invalid share code');
+    }
+  });
+
+  it('ignores identity-looking text and fields outside the envelope and immediate state', async () => {
+    const label = String.raw`{"game":"poe2","game":"poe1"} \ [}]`;
+    const json = String.raw`{"v":2,"g\u0061me":"poe1","label":${JSON.stringify(label)},"state":{"gameId":"poe1","extra":{"game":"poe2","game":"poe1"}},"rules":[{"action":"Show","game":"poe2","game":"poe1"}]}`;
+    await expect(decodeShare(rawCode(2, json))).resolves.toMatchObject({
+      game: 'poe1',
+      label,
+      rules: [{ action: 'Show' }],
+    });
+  });
+
   it('rejects non-PoE 1 identity smuggled into a legacy payload', async () => {
     const payload = {
       v: 1 as const,
@@ -211,19 +249,19 @@ describe('share codes', () => {
     ]);
   });
 
-  it('treats a non-array rule field as no rules', async () => {
-    const broken = {
-      v: 1,
-      label: 'Broken',
-      presetVersion: 'abc',
-      state: { mode: 'family', familyId: 'minion' },
-      customRules: 'nope',
-    } as unknown as SharePayload;
-    const { code } = await encodeShare(broken);
-
-    const payload = await decodeShare(code);
-    expect(payload.customRules).toEqual([]);
-    expect(payload.state).toEqual({ mode: 'family', familyId: 'minion' });
+  it('rejects malformed state and rule containers before rule repair', async () => {
+    for (const [v, game] of [[1], [2, 'poe1'], [2, 'poe2']] as const) {
+      for (const state of [null, [], true, 1, 'family']) {
+        const json = JSON.stringify({ v, game, state, rules: [] });
+        await expect(decodeShare(rawCode(v, json))).rejects.toThrow('Invalid share code');
+      }
+      for (const key of ['rules', 'customRules', 'baseRules', 'editedRules']) {
+        for (const value of [null, {}, false, 1, 'nope']) {
+          const json = JSON.stringify({ v, game, state: {}, [key]: value });
+          await expect(decodeShare(rawCode(v, json))).rejects.toThrow('Invalid share code');
+        }
+      }
+    }
   });
 
   it('rejects a payload without a version or contents', async () => {

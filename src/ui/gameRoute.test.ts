@@ -70,4 +70,26 @@ describe('game hash routing', () => {
       game: 'poe1',
     });
   });
+
+  it.each([
+    [
+      'raw duplicate game',
+      'r2.eyJ2IjoyLCJnYW1lIjoicG9lMiIsImdcdTAwNjFtZSI6InBvZTEiLCJsYWJlbCI6IkJ1aWxkIiwicHJlc2V0VmVyc2lvbiI6IngiLCJzdGF0ZSI6e319',
+    ],
+    [
+      'compressed duplicate state gameId',
+      'd2.NczNCkBAFEDhdznrWRhJuUs7L2BlQ3OTGj-ZISXvLmR9Ot_JjqSGvh0VYZnVYvBtpx6h3AbvMCyrBo21rmGYJ4QDQ4jNliS5jYqc71-5T0j5vKdnhfvZ67oB',
+    ],
+    [
+      'legacy non-array rules',
+      'r1.eyJ2IjoxLCJsYWJlbCI6IkJ1aWxkIiwicHJlc2V0VmVyc2lvbiI6IngiLCJjdXN0b21SdWxlcyI6e319',
+    ],
+  ])('does not open the PoE 1 storage/import route for %s', async (_label, code) => {
+    for (const game of ['', 'game=poe1&']) {
+      await expect(classifyHashRoute(`#${game}code=${code}`)).resolves.toMatchObject({
+        status: 'unavailable',
+        game: 'invalid',
+      });
+    }
+  });
 });

@@ -40,6 +40,7 @@ export type SharePayload =
   | (SharePayloadFields & { v: 2; game: 'poe2' });
 
 const RULE_KEYS = ['rules', 'customRules', 'baseRules', 'editedRules'] as const;
+const ENVELOPE_KEYS = new Set<string>(['state', ...RULE_KEYS]);
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -128,6 +129,54 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function skipJsonWhitespace(json: string, index: number): number {
+  while (index < json.length && /\s/.test(json[index]!)) index += 1;
+  return index;
+}
+
+/**
+ * JSON.parse keeps only the last copy of a key. Scan the already validated,
+ * size-bounded text so an earlier identity cannot be hidden by that overwrite.
+ */
+function hasAmbiguousKeys(json: string): boolean {
+  const rootKeys = new Set<string>();
+  let stateHasIdentity = false;
+  let inState = false;
+  let depth = 0;
+  for (let index = 0; index < json.length; index += 1) {
+    const char = json[index];
+    if (char === '{' || char === '[') {
+      depth += 1;
+    } else if (char === '}' || char === ']') {
+      if (depth === 2) inState = false;
+      depth -= 1;
+    } else if (char === '"') {
+      const start = index;
+      while (json[++index] !== '"') {
+        if (json[index] === '\\') index += 1;
+      }
+
+      if (depth !== 1 && !(depth === 2 && inState)) continue;
+      const colon = skipJsonWhitespace(json, index + 1);
+      if (json[colon] !== ':') continue;
+      const key: string = JSON.parse(json.slice(start, index + 1));
+      const identity = key === 'game' || key === 'gameId';
+      if (depth === 2) {
+        if (identity && stateHasIdentity) return true;
+        if (identity) stateHasIdentity = true;
+      } else if (identity || ENVELOPE_KEYS.has(key)) {
+        const canonical = identity ? 'game' : key;
+        if (rootKeys.has(canonical)) return true;
+        rootKeys.add(canonical);
+        if (key === 'state') {
+          inState = json[skipJsonWhitespace(json, colon + 1)] === '{';
+        }
+      }
+    }
+  }
+  return false;
+}
+
 /**
  * Decodes a share code. The envelope is validated, decompression is bounded and
  * PoE 1 rule arrays are structurally sanitised. Explicit PoE 2 payloads retain
@@ -158,13 +207,19 @@ export async function decodeShare(code: string): Promise<SharePayload> {
     throw new Error('Unknown share code format');
   }
 
+  const json = decoder.decode(bytes);
   let parsed: unknown;
   try {
-    parsed = JSON.parse(decoder.decode(bytes));
+    parsed = JSON.parse(json);
   } catch {
     throw new Error('Invalid share code');
   }
-  if (!isPlainObject(parsed) || parsed.v !== formatVersion) {
+  if (
+    !isPlainObject(parsed) ||
+    parsed.v !== formatVersion ||
+    ('state' in parsed && !isPlainObject(parsed.state)) ||
+    hasAmbiguousKeys(json)
+  ) {
     throw new Error('Invalid share code');
   }
   if (
@@ -176,29 +231,25 @@ export async function decodeShare(code: string): Promise<SharePayload> {
   const declaredGame = parsed.v === 1 ? 'poe1' : parsed.game;
   for (const candidate of [parsed, parsed.state]) {
     if (!isPlainObject(candidate)) continue;
-    const identity = [...('game' in candidate ? [candidate.game] : []),
-      ...('gameId' in candidate ? [candidate.gameId] : [])];
     if (
-      identity.some((value) => value !== 'poe1' && value !== 'poe2') ||
-      identity.length > 1 ||
-      new Set(identity).size > 1 ||
-      identity.some((value) => value !== declaredGame)
+      ('game' in candidate && candidate.game !== declaredGame) ||
+      ('gameId' in candidate && candidate.gameId !== declaredGame)
     ) {
       throw new Error('Invalid share code');
     }
   }
 
-  const payload = parsed as unknown as SharePayload;
-  const present = RULE_KEYS.filter((key) => key in payload);
-  if (present.length === 0 && !payload.state) {
+  const present = RULE_KEYS.filter((key) => key in parsed);
+  if (
+    present.some((key) => !Array.isArray(parsed[key])) ||
+    (present.length === 0 && !('state' in parsed))
+  ) {
     throw new Error('Invalid share code');
   }
 
   for (const key of present) {
-    if (payload.v === 2 && payload.game === 'poe2') continue;
-    (payload as unknown as Record<string, unknown>)[key] =
-      shapeRules(payload[key]).rules;
+    if (declaredGame !== 'poe2') parsed[key] = shapeRules(parsed[key]).rules;
   }
 
-  return payload;
+  return parsed as unknown as SharePayload;
 }

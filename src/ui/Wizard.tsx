@@ -47,6 +47,7 @@ import {
 } from './rules/storage.ts';
 import { copyText, downloadFilter } from './download.ts';
 import { useBuildSession } from './useBuildSession.ts';
+import { chooseImportedRules } from './wizardShareImport.ts';
 import {
   asSelected,
   coerceWizardState,
@@ -497,23 +498,16 @@ function Poe1Wizard({
         payload.customRules ?? payload.rules ?? [],
       );
 
-      // Importing over a build that already has My rules asks first, so a
-      // pasted code cannot silently replace work saved in this browser.
       const key = importedState.mode === 'start' ? null : ruleKey(importedState);
       const existing = key ? loadCustomRules(key) : [];
-      let rules = importedRules;
-      if (key && importedRules.length > 0 && existing.length > 0) {
-        if (
-          !window.confirm(
-            `Replace the ${existing.length} My rule${existing.length === 1 ? '' : 's'} saved for this build with the ${importedRules.length} from the code?`,
-          )
-        ) {
-          rules = existing;
-        }
-      }
+      const rules = chooseImportedRules(importedRules, existing, () =>
+        window.confirm(
+          `Replace the ${existing.length} My rule${existing.length === 1 ? '' : 's'} saved for this build with the ${importedRules.length} from the code?`,
+        ),
+      );
       if (!isCurrent()) return 'The page changed before the code could be imported.';
 
-      const kept = rules === existing && importedRules.length > 0;
+      const kept = rules === existing;
       const messages = [
         payload.presetVersion === PRESET_VERSION
           ? 'Imported build. Save it if you want to keep it locally.'
