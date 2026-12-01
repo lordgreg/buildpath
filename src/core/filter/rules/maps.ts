@@ -1,10 +1,10 @@
 import { ECONOMY_TIERS } from '../../data/economy.ts';
-import known from '../../data/known-base-types.json';
+import { getGameBaseTypeNames } from '../../data/game-base-registry.ts';
 import type { Phase, Preset } from '../presets.ts';
 import { emittableNames } from '../rule-lists.ts';
 import { SLOT_STYLES, type Rule, type Style, type StyleKind } from '../types.ts';
 
-const knownNames = new Set(known.names);
+const knownNames = new Set(getGameBaseTypeNames('poe1'));
 const FRAGMENT_TIERS = ECONOMY_TIERS.fragment as Record<string, number>;
 
 /** Graded map bands, loudest first. Lower bands are only added at or below the cutoff. */

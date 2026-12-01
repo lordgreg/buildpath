@@ -1,6 +1,7 @@
-import presets from '../generated/presets.json';
+import { getGamePresets } from '../core/data/game-presets.ts';
 import type { Family, FamilyId } from './types.ts';
 
+const presets = getGamePresets('poe1');
 export const FAMILIES = presets.families as unknown as Family[];
 
 export const FAMILY_BY_ID = new Map(FAMILIES.map((family) => [family.id, family]));

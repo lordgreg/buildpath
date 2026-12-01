@@ -1,6 +1,7 @@
-import presets from '../generated/presets.json';
+import { getGamePresets } from '../core/data/game-presets.ts';
 import type { Ascendancy } from './types.ts';
 
+const presets = getGamePresets('poe1');
 export const ASCENDANCIES = presets.ascendancies as unknown as Ascendancy[];
 
 export const ASCENDANCY_BY_ID = new Map(

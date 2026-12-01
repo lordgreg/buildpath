@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import patchFacts from '../../generated/patch-facts.json';
+import generatedPresets from '../../generated/presets.json';
 import { getBuildEntry } from '../../meta/builds.ts';
+import { PRESET_VERSION } from '../../meta/index.ts';
 import { getGameBuildCatalogue } from './game-build-catalogue.ts';
 
 describe('game-scoped build catalogue', () => {
@@ -10,9 +12,8 @@ describe('game-scoped build catalogue', () => {
     expect(catalogue.gameId).toBe('poe1');
     expect(catalogue.patch).toBe(patchFacts.patch);
     expect(catalogue.patchHash).toBe(patchFacts.patchHash);
-    expect(catalogue.patch).toBe('3.30.0');
     expect(catalogue.patchHash).toMatch(/^[a-f0-9]+$/);
-    expect(catalogue.builds).toContain(getBuildEntry(catalogue.builds[0]!.id));
+    expect(PRESET_VERSION).toBe(generatedPresets.version);
     expect(getBuildEntry(catalogue.builds[0]!.id)).toBe(catalogue.builds[0]);
   });
 

@@ -1,4 +1,4 @@
-import presets from '../generated/presets.json';
+import { getGamePresets } from '../core/data/game-presets.ts';
 import { ASCENDANCIES } from './ascendancies.ts';
 import { BUILDS, getBuildEntry, isBuildId } from './builds.ts';
 import { FAMILIES } from './families.ts';
@@ -10,6 +10,7 @@ import type {
   SkillEntry,
 } from './types.ts';
 
+const presets = getGamePresets('poe1');
 const snapshots = presets.leagues.snapshots as unknown as Record<
   string,
   LeagueSnapshot

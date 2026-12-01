@@ -1,4 +1,5 @@
-import presets from '../../generated/presets.json';
+import { getGamePresets } from './game-presets.ts';
+import type { GameId } from '../games/types.ts';
 
 export interface EconomyTiers {
   currency: Record<string, number>;
@@ -20,6 +21,13 @@ export interface CompiledEconomy {
  * fetch stays in `generated/economy.json`; `presets:build` merges the overrides
  * and validates that every override names a real tier entry.
  */
-export const ECONOMY = presets.economy as unknown as CompiledEconomy;
+export function getGameEconomy(gameId: GameId): CompiledEconomy {
+  if (gameId !== 'poe1') {
+    throw new Error(`Economy data is not available for "${gameId}"`);
+  }
+  return getGamePresets(gameId).economy as unknown as CompiledEconomy;
+}
+
+export const ECONOMY = getGameEconomy('poe1');
 
 export const ECONOMY_TIERS = ECONOMY.tiers;
