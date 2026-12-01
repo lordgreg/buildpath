@@ -1,9 +1,9 @@
-import known from '../../data/known-base-types.json';
+import { getGameBaseTypeNames } from '../../data/game-base-registry.ts';
 import type { Preset } from '../presets.ts';
 import { SLOT_STYLES, type Rule, type Style } from '../types.ts';
 
 const GEM_CLASSES = ['Skill Gems', 'Support Gems'];
-const AWAKENED_GEMS = known.names
+const AWAKENED_GEMS = getGameBaseTypeNames('poe1')
   .filter((name) => name.startsWith('Awakened') && name.endsWith('Support'))
   .sort();
 

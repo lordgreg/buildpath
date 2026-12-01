@@ -1,5 +1,5 @@
-import knownBases from './known-base-types.json';
 import knownClasses from './known-classes.json';
+import { getGameBaseTypeNames } from './game-base-registry.ts';
 
 /**
  * A name a filter can hold without changing it. Quotes and non-ASCII text are
@@ -11,7 +11,7 @@ function isEmitSafe(name: string): boolean {
 }
 
 export const EMIT_SAFE_BASE_TYPES: ReadonlySet<string> = new Set(
-  knownBases.names.filter(isEmitSafe),
+  getGameBaseTypeNames('poe1').filter(isEmitSafe),
 );
 
 export const EMIT_SAFE_CLASSES: ReadonlySet<string> = new Set(

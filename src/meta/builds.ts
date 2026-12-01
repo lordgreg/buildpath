@@ -1,13 +1,15 @@
-import index from '../generated/builds/index.json';
+import { getGameBuildCatalogue } from '../core/data/game-build-catalogue.ts';
 import type { BuildIndexEntry } from '../core/builds/types.ts';
 
 /**
  * Accessors over the compiled build seeds. Seeds are YAML under `src/builds/`,
  * compiled by `npm run builds:build`; the browser only ever sees this JSON.
  */
-export const BUILDS = index.builds as BuildIndexEntry[];
+const catalogue = getGameBuildCatalogue('poe1');
 
-export const BUILD_VERSION = index.version;
+export const BUILDS = catalogue.builds;
+
+export const BUILD_VERSION = catalogue.version;
 
 export function getBuildEntry(id: string): BuildIndexEntry | undefined {
   return BUILDS.find((build) => build.id === id);
