@@ -26,6 +26,34 @@ beforeEach(() => {
 });
 
 describe('custom rule storage', () => {
+  it('loads a shipped selection-keyed My rules record unchanged', () => {
+    data.set(
+      'filterpath.custom-rules.v2',
+      JSON.stringify({
+        'family:bow': [
+          {
+            action: 'Show',
+            id: 'custom-1700000000000',
+            section: 'custom',
+            baseTypes: ['Thicket Bow'],
+            rarity: 'Rare',
+          },
+        ],
+      }),
+    );
+
+    expect(loadCustomRules('family:bow')).toEqual([
+      {
+        action: 'Show',
+        id: 'custom-1700000000000',
+        section: 'custom',
+        baseTypes: ['Thicket Bow'],
+        rarity: 'Rare',
+      },
+    ]);
+    expect(loadCustomRules('family:minion')).toEqual([]);
+  });
+
   it('round-trips rules per key', () => {
     const rules = [{ action: 'Show' as const, id: 'custom-1', section: 'custom' as const }];
     saveCustomRules('a', rules);

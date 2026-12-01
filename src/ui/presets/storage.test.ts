@@ -28,6 +28,75 @@ beforeEach(() => {
 });
 
 describe('saved builds', () => {
+  it('loads a serialized saved build and its user rules under the shipped key', () => {
+    data.set(
+      'filterpath.builds.v2',
+      JSON.stringify([
+        {
+          id: 'build-1700000000000',
+          name: 'Bow maps',
+          createdAt: '2023-11-14T22:13:20.000Z',
+          presetVersion: 'released-preset-hash',
+          state: {
+            name: '',
+            mode: 'family',
+            familyId: 'bow',
+            ascendancyId: 'deadeye',
+            leagueId: 'standard',
+            skillId: 'lightning-arrow',
+            buildId: '',
+            scratchStart: 'hide',
+            phase: 'endgame',
+            strictness: 'strict',
+            theme: 'rarity',
+            sections: {
+              gear: true,
+              gems: true,
+              currency: true,
+              maps: true,
+              uniques: true,
+            },
+          },
+          customRules: [
+            { action: 'Show', section: 'custom', baseTypes: ['Thicket Bow'] },
+          ],
+        },
+      ]),
+    );
+
+    expect(listBuilds()).toEqual([
+      {
+        id: 'build-1700000000000',
+        name: 'Bow maps',
+        createdAt: '2023-11-14T22:13:20.000Z',
+        presetVersion: 'released-preset-hash',
+        state: {
+          name: '',
+          mode: 'family',
+          familyId: 'bow',
+          ascendancyId: 'deadeye',
+          leagueId: 'standard',
+          skillId: 'lightning-arrow',
+          buildId: '',
+          scratchStart: 'hide',
+          phase: 'endgame',
+          strictness: 'strict',
+          theme: 'rarity',
+          sections: {
+            gear: true,
+            gems: true,
+            currency: true,
+            maps: true,
+            uniques: true,
+          },
+        },
+        customRules: [
+          { action: 'Show', section: 'custom', baseTypes: ['Thicket Bow'] },
+        ],
+      },
+    ]);
+  });
+
   it('creates and updates a build in place', () => {
     const state = { ...DEFAULT_STATE, name: 'minion' };
     const created = saveBuild('minion', state, [
