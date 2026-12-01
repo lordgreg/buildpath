@@ -1,9 +1,9 @@
 # PoE 2 filter registry review
 
-The initial registry is for development. It contains only exact `Class` and
+The registry is for development. It contains only exact `Class` and
 `BaseType` values with recorded client evidence. The browser does not import it.
-This initial registry is enough to seed compiler development; it does not
-cover the names needed by the full PoE 2 presets.
+It seeds compiler and starter preset development; it does not cover every
+name that the full PoE 2 presets may need.
 Production publication still requires the source conditions in
 [`game-data-sources.md`](game-data-sources.md) and target validation in
 [#64](https://github.com/lordgreg/buildpath/issues/64).
@@ -45,6 +45,21 @@ an ignored `*.local` file. Normal tests and builds use no RePoE network calls.
   that the client accepts a spelling without proving that the item drops.
   Persist only the names the filter needs; add tags only when a consumer needs
   them and they have been reviewed.
+
+## Starter preset probes (2026-12-02)
+
+The desktop owner reported that all 15 `bp57-*` probes loaded on Steam/Proton
+build `26744644`. Each [standalone fixture](filter-probes/) adds one exact
+condition. No item matches were reported for this run.
+
+| Condition | Exact values accepted at load |
+|---|---|
+| `Class` | `Augment`, `Bucklers`, `Crossbows`, `Foci`, `Quest Items`, `Shields`, `Spears`, `Stackable Currency`, `Uncut Skill Gems`, `Uncut Spirit Gems`, `Uncut Support Gems`, `Wands` |
+| `BaseType` | `Divine Orb`, `Exalted Orb`, `Orb of Transmutation` |
+
+This adds 12 classes and three base types to the two earlier entries. It
+establishes parser acceptance for these names only; it does not establish
+matching, droppability, or equivalence between the client and the export.
 
 ## Attribution and removal
 

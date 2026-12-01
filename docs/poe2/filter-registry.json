@@ -5,9 +5,24 @@
     "dataExport": "0.5.5.10"
   },
   "classes": [
+    "Augment",
+    "Bucklers",
+    "Crossbows",
+    "Foci",
+    "Quest Items",
+    "Shields",
+    "Spears",
+    "Stackable Currency",
+    "Uncut Skill Gems",
+    "Uncut Spirit Gems",
+    "Uncut Support Gems",
+    "Wands",
     "Waystones"
   ],
   "bases": [
-    "Gold"
+    "Divine Orb",
+    "Exalted Orb",
+    "Gold",
+    "Orb of Transmutation"
   ]
 }
