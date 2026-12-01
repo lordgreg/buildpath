@@ -19,6 +19,34 @@ const rules: Rule[] = [
 ];
 
 describe('share codes', () => {
+  it('imports the shipped rules-only and full-build code formats', async () => {
+    const legacyRulesOnly =
+      'r1.eyJ2IjoxLCJsYWJlbCI6IkxlZ2FjeSBib3ciLCJwcmVzZXRWZXJzaW9uIjoicmVsZWFzZWQtcHJlc2V0LWhhc2giLCJydWxlcyI6W3siYWN0aW9uIjoiU2hvdyIsImJhc2VUeXBlcyI6WyJUaGlja2V0IEJvdyJdLCJyYXJpdHkiOiJSYXJlIn1dfQ';
+    const fullBuild =
+      'r1.eyJ2IjoxLCJsYWJlbCI6IkJvdyBidWlsZCIsInByZXNldFZlcnNpb24iOiJyZWxlYXNlZC1wcmVzZXQtaGFzaCIsInN0YXRlIjp7Im1vZGUiOiJmYW1pbHkiLCJmYW1pbHlJZCI6ImJvdyIsInBoYXNlIjoiZW5kZ2FtZSIsInN0cmljdG5lc3MiOiJzdHJpY3QifSwiYmFzZVJ1bGVzIjpbXSwiZWRpdGVkUnVsZXMiOltdLCJjdXN0b21SdWxlcyI6W119';
+
+    await expect(decodeShare(legacyRulesOnly)).resolves.toEqual({
+      v: 1,
+      label: 'Legacy bow',
+      presetVersion: 'released-preset-hash',
+      rules: [{ action: 'Show', baseTypes: ['Thicket Bow'], rarity: 'Rare' }],
+    });
+    await expect(decodeShare(fullBuild)).resolves.toEqual({
+      v: 1,
+      label: 'Bow build',
+      presetVersion: 'released-preset-hash',
+      state: {
+        mode: 'family',
+        familyId: 'bow',
+        phase: 'endgame',
+        strictness: 'strict',
+      },
+      baseRules: [],
+      editedRules: [],
+      customRules: [],
+    });
+  });
+
   it('round-trips a payload', async () => {
     const payload: SharePayload = {
       v: 1,
