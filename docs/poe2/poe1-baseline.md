@@ -6,6 +6,15 @@ the raw generated economy input hash, and hashes for compiled presets, filter
 and audit goldens, and generated build artifacts. The app version is not a
 release blocker.
 
+The current pinned baseline was refreshed against release `0.93.3` at
+`1ddd3c670369a22a36ee00dbbf2175205efd89cf`. This is a fixed reference for the
+compatibility artifacts, not a requirement that future builds use that commit.
+The original historical pin was `0.93.1` at `860815b`; its manifest and hashes
+remain in the original #51 history (`8f62fc6` and `028130b`). The refresh only
+updates artifacts changed by upstream `fix(presets): keep minion wands out of
+caster filters` (`376bffd`) and `fix(builds): give the Repulsion Hierophant
+wands and a Heavy Belt` (`c426f93`), plus the recorded version and exact base.
+
 Exact hashes for non-build artifacts are checked while the raw
 `src/generated/economy.json` hash matches the recorded input. This keeps the
 byte-for-byte guard meaningful for fixed inputs without blocking the existing
