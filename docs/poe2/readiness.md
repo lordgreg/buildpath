@@ -145,8 +145,9 @@ branch.
 
 - Production PoE 2 enablement: #64 must validate each capability on the A01
   target before its state changes to `production-enabled`.
-- PoE 2 data publication: the #57 minimal-registry extraction is not
-  implemented, so no PoE 2 name registry exists to emit against.
+- PoE 2 data publication: the #57 [development registry](registry.md) covers
+  the two names accepted in the existing probes. The full preset registry
+  still needs client evidence and the #64 publication checks.
 - Beta emission: the compiler does not consume the contract yet. That is #58's
   scope, and it must call `isCapabilityEnabled` rather than read states
   directly.

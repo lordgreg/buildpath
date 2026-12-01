@@ -1,0 +1,20 @@
+{
+  "targetBuildId": "26744644",
+  "dataCommit": "4eb0262760c83dde068921479bfa689bb9d576cd",
+  "classes": [
+    {
+      "sourceId": "Map",
+      "name": "Waystones",
+      "probe": "class-known"
+    }
+  ],
+  "bases": [
+    {
+      "sourceId": "Metadata/Items/Currency/GoldCoin",
+      "name": "Gold",
+      "probe": "basetype-known"
+    }
+  ],
+  "removedClasses": [],
+  "removedBases": []
+}
