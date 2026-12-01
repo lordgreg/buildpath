@@ -1,10 +1,12 @@
-# PoE 2 filter syntax feasibility (Phase 0, #48)
+# PoE 2 filter syntax and capability evidence
 
-Status: **documentary evidence plus current-build probe observations;
-target-release validation not run**. This is not a PoE 1 compatibility claim or
-an implementation specification. Target release was not specified. Installed
-client reports Steam app 2694490, build 26744644; that build cannot establish
-support in an unspecified target release.
+Status: **documentary evidence plus probe observations on the named target
+client; untested capabilities remain unverified**. This is not a PoE 1
+compatibility claim or an implementation specification. Target validation
+reference: Steam app 2694490, build `26744644`, client tag `0.5.5h`, engine
+revision `329201`, paired with RePoE export `0.5.5.10`. The client/data pairing
+is not a proven release equivalence. Assumed capabilities may be beta-enabled
+under #91 but must not be labeled verified or production-enabled.
 
 ## What the sources establish
 
@@ -33,33 +35,43 @@ not that the live client accepted or matched each one.
 
 Confidence labels apply to the claim: **High** = present in the official
 PoE2-explicit documentation or exact pinned PoE2 filter; **Unknown** = no
-PoE2-specific evidence. All are live and target-release unverified.
+PoE2-specific evidence. Some capabilities were probed on the target client;
+those results are in the observations table. Any capability without a recorded
+load and match test remains unverified.
 
-| Probe area | Current documentary result | Confidence |
+| Probe area | Current evidence | Confidence |
 |---|---|---|
-| WaystoneTier | Official page explicitly identifies condition as PoE2-only, with `WaystoneTier >= 15`. Live current build matched `<= 14`; `>= 15` untested. | High |
-| Class | Pinned PoE2 file uses `Class == "Waystones"`; not a full registry. Live current build matched a Tier 1 Waystone. | High (this value) |
-| BaseType | Pinned PoE2 filter has `BaseType == "Gold"`. Live current build matched a dropped Gold item. | High (this value) |
+| WaystoneTier | Official page explicitly identifies condition as PoE2-only, with `WaystoneTier >= 15`. Target client matched `<= 14`; `>= 15` untested. | High |
+| Class | Pinned PoE2 file uses `Class == "Waystones"`; not a full registry. Target client matched a Tier 1 Waystone. | High (this value) |
+| BaseType | Pinned PoE2 filter has `BaseType == "Gold"`. Target client matched a dropped Gold item. | High (this value) |
 | Sockets | Pinned file uses `Sockets >= 3` and `Sockets >= 2`. | High |
 | LinkedSockets / SocketGroup | Generic official condition listings are not PoE2-specific proof; absent from evidence assessed here. | Unknown |
 | Quality | Pinned file uses `Quality 0`. | High |
 | StackSize | Pinned file uses StackSize conditions. | High |
-| Operators | Pinned file proves `>=` in StackSize/Sockets and WaystoneTier, `<=` in WaystoneTier, and `==` in Class. Live current build matched `==` and `<= 14`; `>=` untested. `=`, `!`, `!=`, `<`, `>` not established by that evidence. | High (`>=`, `<=`, `==`); Unknown (others) |
-| Show / Hide / Minimal | Show and Hide appear in pinned PoE2 filter. Live current build hid a Tier 1 Waystone; the tier 15+ Show rule was untested. Minimal is documented Ruthless-only, not established for PoE2. | High (Show/Hide); unsupported for BuildPath until proven (Minimal) |
-| Continue | Appears in pinned PoE2 filter. Live current build confirmed the following rule's style on a Tier 1 Waystone; the `Continue` path itself needs tier 15+ and is untested. | High |
-| Styling | Pinned filter uses SetFontSize, SetTextColor, SetBorderColor, SetBackgroundColor, PlayAlertSound, PlayEffect, MinimapIcon. All seven actions were observed on a Tier 1 Waystone in the live current build. | High |
-| Unknown Class/BaseType names | Live current build rejected both unknown-name probes at load with parser errors. Target-release behavior remains unverified. | High (current build) |
+| Operators | Pinned file proves `>=` in StackSize/Sockets and WaystoneTier, `<=` in WaystoneTier, and `==` in Class. Target client matched `==` and `<= 14`; `>=` untested. `=`, `!`, `!=`, `<`, `>` not established by that evidence. | High (`>=`, `<=`, `==`); Unknown (others) |
+| Show / Hide / Minimal | Show and Hide appear in pinned PoE2 filter. Target client hid a Tier 1 Waystone; the tier 15+ Show rule was untested. Minimal is documented Ruthless-only, not established for PoE2. | High (Show/Hide); unsupported for BuildPath until proven (Minimal) |
+| Continue | Appears in pinned PoE2 filter. Target client confirmed the following rule's style on a Tier 1 Waystone; the `Continue` path itself needs tier 15+ and is untested. | High |
+| Styling | Pinned filter uses SetFontSize, SetTextColor, SetBorderColor, SetBackgroundColor, PlayAlertSound, PlayEffect, MinimapIcon. All seven actions were observed on a Tier 1 Waystone on the target client. | High |
+| Unknown Class/BaseType names | The target client rejected both unknown-name probes at load with parser errors. Whether other releases behave the same remains unverified. | High (target client) |
 
 Unknown-name load rejection is now observed on build 26744644, so it is no
-longer only a conservative implementation gate. It does not establish
-target-release behavior.
+longer only a conservative implementation gate. It is target-client evidence
+for that build.
 
-## Current-build observations (build 26744644)
+### Beta and production status (2026-12-01)
 
-On 2026-12-01 the desktop owner manually loaded the probes in the installed
-Steam/Proton client (build 26744644). This is current-build evidence only; the
-target release remains unverified. Filter selection was checked in the
-client's `poe2_production_Config.ini` after each switch.
+[#91](https://github.com/lordgreg/buildpath/issues/91) records that #48's
+assumed capabilities may be **beta-enabled** with an explicit assumption
+notice. They are not verified and not production-enabled. Production
+enablement requires target-build validation of that capability, per #64.
+
+## Target-client observations (build 26744644)
+
+On 2026-12-01 the desktop owner manually loaded the probes in the Steam/Proton
+client (build 26744644, client tag 0.5.5h), which is now the target validation
+reference. Filter selection was checked in the client's
+`poe2_production_Config.ini` after each switch. The paired RePoE export is not a
+proven release equivalence, and untested paths remain unverified.
 
 | Probe | Observed |
 |---|---|
@@ -88,10 +100,11 @@ expected green border. Do not treat that selection error as a class failure.
 ## Reproducible probes
 
 The files in `filter-probes/` are standalone, one-variable fixtures with
-explicit control blocks. They are intentionally **not labeled as accepted**.
-Load each separately and record client build, exact file, load result, and
-whether the uniquely named control item matches. Never combine unknown-name
-tests with other candidates: one invalid name may invalidate the whole filter.
+explicit control blocks. A fixture is labeled accepted only where a recorded
+probe covers both load and matching. Load each separately and record client
+build, exact file, load result, and whether the uniquely named control item
+matches. Never combine unknown-name tests with other candidates: one invalid
+name may invalidate the whole filter.
 
 See [`filter-probes/README.md`](filter-probes/README.md) for standalone probes,
 paired controls, and runbook. Do not replace or edit an existing filter.
@@ -102,10 +115,11 @@ The supplied environment has an installed Steam client (app 2694490, build
 26744644) and Wayland display `:0`. This harness has no GUI interaction or
 screen-observation tools, so it did not launch the client or write filter
 files. The desktop owner ran the probes manually on 2026-12-01 and reported
-the observations above. Live load acceptance and selected matching/effect
-behavior were observed for that build only; target-release behavior remains
-unverified. Load acceptance, matching behavior, and target-release behavior
-remain distinct checks.
+the observations above. Load acceptance and selected matching/effect behavior
+were observed for that target build only. Capabilities not covered by a
+recorded test remain unverified, and the paired RePoE export is not proven
+equivalent. Load acceptance, matching behavior and target-build evidence remain
+distinct checks.
 
 ## Sources
 

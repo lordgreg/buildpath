@@ -1,17 +1,19 @@
 # PoE 2 filter probes
 
 These are reproducible fixtures, not confirmed valid filters. The target
-release is unspecified. Installed Steam build 26744644 is an environment
-observation only, not the target and not target-release validation.
+validation reference is Steam build 26744644 (client tag 0.5.5h), paired with
+pinned RePoE export 0.5.5.10; the pairing is not a proven release equivalence.
+The 2026-12-01 manual run is recorded in
+[`../filter-syntax.md`](../filter-syntax.md).
 
 ## Safety and runbook
 
-1. Do not launch/update the client or touch user state without an explicitly
-   confirmed target release and the desktop owner's confirmation of a safe
+1. Do not launch/update the client or touch user state without the recorded
+   target validation reference and the desktop owner's confirmation of a safe
    testing session. Stop if the desktop is active or the client needs an
    update. Use a disposable test character only after those confirmations.
-2. Record client version, platform, date, target release, and test environment.
-   On Linux Steam, the supported local filter folder documented by the
+2. Record client version, platform, date, target validation reference, and
+   test environment. On Linux Steam, the supported local filter folder documented by the
    upstream filter project is
    `steamapps/compatdata/2694490/pfx/drive_c/users/steamuser/My Documents/My Games/Path of Exile 2`
    under the Steam library. In this environment the library root is
@@ -28,13 +30,13 @@ observation only, not the target and not target-release validation.
    Restore the previously selected filter, then remove only the uniquely named
    temporary copy. If the previous selection is unknown or restoration is
    unsafe, stop and leave the temporary file in place for the owner.
-5. Repeat the full set on the explicitly named target release. Until then,
-   mark target release unverified.
+5. Re-run the full set when the target validation reference changes. Until a
+   capability has a recorded load and match test, mark it unverified.
 
-The harness used for this commit cannot carry out those GUI steps. A manual
-current-build run from 2026-12-01 is recorded in
-[`../filter-syntax.md`](../filter-syntax.md); target-release results remain
-**not run**.
+The harness used for this commit cannot carry out those GUI steps. The manual
+run on the target client from 2026-12-01 is recorded in
+[`../filter-syntax.md`](../filter-syntax.md); item-dependent paths that were
+not exercised remain **not run**.
 
 ## Fixtures and expected outcomes
 
@@ -47,12 +49,12 @@ gear-socket probes.
 |---|---|---|---|
 | `operators.filter` | `WaystoneTier <= 14` | Pinned blob line 2927 uses `WaystoneTier <= 14` | Tier 14 or lower Waystone green; tier 15+ blue. |
 | `class-known.filter` | `Class "Waystones"` | Pinned blob uses `Class == "Waystones"` | Waystone gets green border; non-Waystone control gets magenta. |
-| `class-unknown.filter` | Unknown Class value | Synthetic `BuildPath Definitely Not A Class` | Record load/rejection only; runtime rejection is not presumed. |
+| `class-unknown.filter` | Unknown Class value | Synthetic `BuildPath Definitely Not A Class` | Record load/rejection only; the observed target-build load rejection is in `../filter-syntax.md`. |
 | `basetype-known.filter` | `BaseType == "Gold"` | Exact BaseType appears in pinned PoE2 blob | Gold currency item gets green; non-Gold control gets magenta. Confirm item tooltip base name exactly `Gold`; do not test an item merely named/unique Gold. |
-| `basetype-unknown.filter` | Unknown BaseType | Synthetic invalid value | Record load/rejection only; runtime rejection is not presumed. |
+| `basetype-unknown.filter` | Unknown BaseType | Synthetic invalid value | Record load/rejection only; the observed target-build load rejection is in `../filter-syntax.md`. |
 | `waystone-tier.filter` | `WaystoneTier >= 15` plus Class control | Official PoE2-only docs; pinned blob | Tier 15+ gets green; lower-tier Waystone gets magenta. |
 | `sockets.filter` | `Sockets >= 3` with pinned exact class/base guards | Pinned blob lines 319-324 uses `Sockets >= 3`, class `Crossbows`, base `Desolate Crossbow` | Same-base `Desolate Crossbow` with 3+ sockets green; same base with 2 or fewer blue. This source evidence is not client verification. |
-| `linked-sockets.filter` | `LinkedSockets >= 2` | Generic docs only; PoE2 evidence absent | Parser/load probe only. No positive matching item is specified; do not infer match or emit support. |
+| `linked-sockets.filter` | `LinkedSockets >= 2` | Generic docs only; PoE2 evidence absent | Parser/load probe only. No positive matching item is specified; it remains unverified and must not be presented as verified. Beta emission requires an explicit assumption notice. |
 | `quality.filter` | `Quality >= 1` | Pinned blob contains `Quality 0` | Compare same-class quality 0 and positive-quality items. |
 | `stack-size.filter` | `StackSize >= 2` | Pinned blob uses StackSize | Compare same-base stack sizes 1 and 2+. |
 | `operator-equal.filter` | `Class ==` | Pinned blob uses `Class == "Waystones"` | Waystone green; non-Waystone control magenta. |
@@ -89,7 +91,7 @@ A parser/load failure is neither a no-match nor proof of runtime rejection.
 
 ```text
 Fixture:
-Expected target release:
+Target validation reference:
 Observed client version/build (if run):
 Platform/date:
 Target and safe-session confirmation: yes / no
@@ -114,5 +116,7 @@ Restore the previous filter immediately after observation.
 
 The official docs and exact pinned filter blob are cited in
 [`../filter-syntax.md`](../filter-syntax.md). Do not label a candidate
-runtime-rejected based on missing evidence. Until successful target-release
-load and matching are recorded, it is unsupported for BuildPath emission.
+runtime-rejected based on missing evidence. Until a capability has a recorded
+load and match test, it is not production-enabled for BuildPath. Beta emission
+requires the capability contract to mark it `beta-enabled` with an explicit
+assumption notice.
