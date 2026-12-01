@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resolveGame } from '../../src/core/games/resolve.ts';
 import { encodeShare } from '../../src/core/share/codec.ts';
 import { DEFAULT_STATE } from '../../src/ui/wizardState.ts';
@@ -15,24 +15,23 @@ const POE1_KEY = 'filterpath.builds.v2';
 const POE2_KEY = 'filterpath.builds.v2.poe2';
 const LEGACY_KEY = 'filterpath.builds.v1';
 
-function installStorage(): Map<string, string> {
-  const data = new Map<string, string>();
-  Object.defineProperty(globalThis, 'localStorage', {
-    configurable: true,
-    value: {
-      getItem: (key: string) => data.get(key) ?? null,
-      setItem: (key: string, value: string) => void data.set(key, value),
-      removeItem: (key: string) => void data.delete(key),
-    },
-  });
-  return data;
-}
-
 let data: Map<string, string>;
 
 beforeEach(() => {
-  data = installStorage();
-  vi.spyOn(Date, 'now').mockReturnValue(1_700_000_000_000);
+  data = new Map<string, string>();
+  vi.stubGlobal('localStorage', {
+    getItem: (key: string) => data.get(key) ?? null,
+    setItem: (key: string, value: string) => void data.set(key, value),
+    removeItem: (key: string) => void data.delete(key),
+  });
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date('2023-11-14T22:13:20.000Z'));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe('cross-game saved-build and share compatibility', () => {
@@ -57,6 +56,9 @@ describe('cross-game saved-build and share compatibility', () => {
       [{ futureRule: 'opaque fixture; not game data' }],
       'poe2-fixture-version',
     );
+    if (!poe2Build.presetVersion) {
+      throw new Error('PoE 2 fixture should carry its explicit fixture version');
+    }
     expect(poe2Build.id).toBe(poe1Build.id);
     data.set(LEGACY_KEY, JSON.stringify([{ fixture: 'legacy PoE 1 state' }]));
 
@@ -66,7 +68,7 @@ describe('cross-game saved-build and share compatibility', () => {
       v: 2,
       game: 'poe2',
       label: poe2Build.name,
-      presetVersion: poe2Build.presetVersion!,
+      presetVersion: poe2Build.presetVersion,
       state: poe2Build.state,
       customRules: poe2Build.customRules,
     });
@@ -80,6 +82,10 @@ describe('cross-game saved-build and share compatibility', () => {
     expect(data.get(LEGACY_KEY)).toBeTruthy();
 
     const [restored] = listBuilds();
+    if (!restored) throw new Error('Expected the saved PoE 1 build to remain available');
+    if (restored.state.mode !== 'build') {
+      throw new Error('Expected the restored PoE 1 build to retain its build selection');
+    }
     expect(restored).toMatchObject({
       id: poe1Build.id,
       presetVersion: poe1Build.presetVersion,
@@ -88,10 +94,12 @@ describe('cross-game saved-build and share compatibility', () => {
     expect(listGameBuilds('poe2')).toEqual([poe2Build]);
     expect(data.has(LEGACY_KEY)).toBe(false);
 
-    const generated = resolveGame('poe1').generate!({
-      selection: { mode: 'build', buildId: restored!.state.buildId },
-      phase: restored!.state.phase,
-      strictness: restored!.state.strictness,
+    const adapter = resolveGame('poe1');
+    if (!adapter.available) throw new Error('PoE 1 adapter should be available');
+    const generated = adapter.generate({
+      selection: { mode: 'build', buildId: restored.state.buildId },
+      phase: restored.state.phase,
+      strictness: restored.state.strictness,
     });
     const fixedOutput = readFileSync(
       new URL('../../src/core/filter/__golden__/build-summon-skeletons-necromancer-endgame-strict.filter', import.meta.url),
