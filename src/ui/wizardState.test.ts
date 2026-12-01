@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BUILDS } from '../meta/builds.ts';
+import { getSnapshot, isValidSelection } from '../meta/index.ts';
 import {
   coerceWizardState,
   DEFAULT_STATE,
@@ -41,6 +42,8 @@ describe('wizard hash', () => {
     expect(state.familyId).toBe('bow');
     expect(state.skillId).toBe('lightning-arrow');
     expect(state.ascendancyId).toBe('deadeye');
+    expect(getSnapshot('standard').league.id).toBe('standard');
+    expect(isValidSelection({ ...state, mode: 'meta' })).toBe(true);
     expect(state.phase).toBe('endgame');
     expect(state.strictness).toBe('strict');
     // Sections are always fully enabled; advanced rules control inclusion.
@@ -155,13 +158,19 @@ describe('wizard hash', () => {
     expect(state.ascendancyId).toBe('necromancer');
   });
 
-  it('falls back on an unknown league', () => {
-    const state = parseWizardHash(
-      '#mode=meta&league=nope&family=minion&skill=summon-skeletons&ascendancy=necromancer',
-    );
-    expect(state.leagueId).toBe('covens');
-    expect(state.familyId).toBe('minion');
-  });
+  it.each(['nope', '__proto__', 'constructor', 'toString'])(
+    'falls back on unknown league %s',
+    (leagueId) => {
+      const state = parseWizardHash(
+        `#mode=meta&league=${leagueId}&family=minion&skill=summon-skeletons&ascendancy=necromancer`,
+      );
+      expect(state.leagueId).toBe('covens');
+      expect(state.familyId).toBe('minion');
+      expect(ruleKey(state)).toBe('meta:covens:summon-skeletons:necromancer');
+      expect(isValidSelection({ ...state, mode: 'meta', leagueId })).toBe(false);
+      expect(() => getSnapshot(leagueId)).toThrow(`Unknown league "${leagueId}"`);
+    },
+  );
 });
 
 describe('empty start state', () => {

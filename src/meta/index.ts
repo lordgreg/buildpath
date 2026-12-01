@@ -26,8 +26,14 @@ export const LEAGUE_IDS = LEAGUE_INDEX.leagues.map((entry) => entry.id);
 
 export const CURRENT_LEAGUE_ID = LEAGUE_INDEX.current;
 
+function findSnapshot(leagueId: unknown): LeagueSnapshot | undefined {
+  return typeof leagueId === 'string' && Object.hasOwn(snapshots, leagueId)
+    ? snapshots[leagueId]
+    : undefined;
+}
+
 export function getSnapshot(leagueId: string): LeagueSnapshot {
-  const snapshot = snapshots[leagueId];
+  const snapshot = findSnapshot(leagueId);
   if (!snapshot) throw new Error(`Unknown league "${leagueId}"`);
   return snapshot;
 }
@@ -113,7 +119,7 @@ export function isValidSelection(selection: BuildSelection): boolean {
 
   if (selection.mode !== 'meta') return false;
 
-  const snapshot = snapshots[selection.leagueId ?? ''];
+  const snapshot = findSnapshot(selection.leagueId);
   if (!snapshot) return false;
   const skill = snapshot.skills.find((entry) => entry.id === selection.skillId);
   if (!skill) return false;
@@ -167,7 +173,7 @@ export function coerceSelection(
   if (input.mode !== 'meta') return fallback;
 
   const leagueId =
-    input.leagueId && snapshots[input.leagueId]
+    input.leagueId && findSnapshot(input.leagueId)
       ? input.leagueId
       : CURRENT_LEAGUE_ID;
   const familyId = FAMILIES.some((family) => family.id === input.familyId)
