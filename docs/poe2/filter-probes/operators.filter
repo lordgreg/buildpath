@@ -1,6 +1,12 @@
 Show
-    StackSize >= 2
+    Class == "Waystones"
+    WaystoneTier <= 14
     SetBorderColor 0 255 0 255
+
+Show
+    Class == "Waystones"
+    WaystoneTier >= 15
+    SetBorderColor 0 0 255 255
 
 Show
     SetBorderColor 255 0 255 255

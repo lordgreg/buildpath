@@ -43,7 +43,7 @@ PoE2-specific evidence. All are live and target-release unverified.
 | LinkedSockets / SocketGroup | Generic official condition listings are not PoE2-specific proof; absent from evidence assessed here. | Unknown |
 | Quality | Pinned file uses `Quality 0`. | High |
 | StackSize | Pinned file uses StackSize conditions. | High |
-| Operators | Pinned file proves `>=` in StackSize/Sockets and `==` in Class. `<=`, `=`, `!`, `!=`, `<`, `>` not established by that evidence. | High (`>=`, `==`); Unknown (others) |
+| Operators | Pinned file proves `>=` in StackSize/Sockets and WaystoneTier, `<=` in WaystoneTier, and `==` in Class. `=`, `!`, `!=`, `<`, `>` not established by that evidence. | High (`>=`, `<=`, `==`); Unknown (others) |
 | Show / Hide / Minimal | Show and Hide appear in pinned PoE2 filter. Minimal is documented Ruthless-only, not established for PoE2. | High (Show/Hide); unsupported for BuildPath until proven (Minimal) |
 | Continue | Appears in pinned PoE2 filter; behavior itself remains live unverified. | High |
 | Styling | Pinned filter uses SetFontSize, SetTextColor, SetBorderColor, SetBackgroundColor, PlayAlertSound, PlayEffect, MinimapIcon. | High |
