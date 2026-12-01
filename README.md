@@ -2,12 +2,13 @@
 
 Verified Path of Exile 1 build guides, with the loot filter as one output.
 
-Every guide starts from a build seed, is measured by Path of Building at six
-checkpoints, publishes the PoB code and gate report, and generates the filter
-from the same object. No account; everything is static and local.
+Every verified guide starts from a build seed, is measured by Path of Building
+at its declared checkpoints, publishes the PoB code and gate report, and
+generates the filter from the same object. No account; everything is static
+and local.
 
-**Status:** v0.93.0 — verified build guides whose measured numbers are
-machine-derived and reproducible, with editorial gameplay ratings published
+**Available now: PoE 1 only.** The measurements in verified guides are
+machine-derived and reproducible. Editorial gameplay ratings are published
 separately. A build is a seed plus a pinned Path of Building measurement, a
 calibrated gate report, one endgame tree pruned into each leveling step, a
 published PoB code and the filter generated from the same object. The guide
@@ -17,6 +18,24 @@ equip fails the build; known shortfalls are listed, rather than waived, in
 `src/builds/config/gem-attribute-exceptions.yaml`, and that register can only
 shrink. The current game data is the 3.30 export; real meta capture is
 blocked by poe.ninja's closed builds API.
+
+## Path of Exile 2 roadmap
+
+PoE 2 support is approved but not available. Filters will come first on the
+same static site, with a shared core and game-specific validation and data.
+Unsupported PoE 2 rules will not be emitted or replaced with PoE 1 rules.
+The site stays account-free, with no client runtime network calls or GGG API
+automation.
+
+Verified PoE 2 guides require their own reproducible measurements, passing
+gates and a build code that the pinned verifier can read back. If the
+[PoB2 feasibility check](https://github.com/lordgreg/buildpath/issues/50) is
+a NO-GO, only verified PoE 2 guides are blocked.
+
+Existing PoE 1 links, full-build and rules-only codes, saved builds, My rules
+and folder sync will keep working. Filter names and filter contents will not
+change for the same PoE 1 inputs. See the
+[approved architecture decision](./PLAN.md#11-multi-game-architecture-decision).
 
 ## Build data, gates and ratings
 
@@ -51,8 +70,8 @@ same-stage comparator and a named human sign-off.
 
 ## Features
 
-- Verified build guides: six checkpoints, a gate report for each, the PoB code
-  the gate measured, and a filter generated from the same build
+- Verified build guides: a gate report for each measured checkpoint, the PoB
+  code the gate measured, and a filter generated from the same build
 - The verified catalogue is `src/generated/builds/index.json` filtered to
   `status: "verified"`; that index, not a prose count, is the canonical source
   and size. Each entry's prose is compiled from placeholders against a facts

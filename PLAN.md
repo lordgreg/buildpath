@@ -1,9 +1,10 @@
 # BuildPath — Plan
 
-Build-specific Path of Exile 1 loot filters in three clicks.
+Build-specific loot filters in three clicks. Path of Exile 1 is shipped;
+Path of Exile 2 is approved for phased support, not yet available.
 
 Pick a family, an ascendancy or a meta build, then levelling or endgame, and
-download a `.filter`. No account, no loot simulator, no hundred-item editor.
+download a `.filter`. No account or general-purpose filter editor.
 
 ---
 
@@ -20,13 +21,52 @@ on **time to a working filter**, not on features.
 | Scope | full editor + simulator | opinionated generator |
 | Runtime | backend + database | static, GitHub Pages |
 
-### Non-goals (v1)
+### Non-goals
 
-- PoE 2, Ruthless, SSF-specific tuning
+- PoE 1 Ruthless and SSF-specific filter tuning
 - A general filter editor with import/round-trip
 - i18n
 - Runtime calls to poe.ninja or pathofexile.com from the browser
 - Monetisation of any kind
+
+### 1.1 Multi-game architecture decision
+
+**Approved, not implemented** ([#47](https://github.com/lordgreg/buildpath/issues/47),
+Phase 0 of [#41](https://github.com/lordgreg/buildpath/issues/41)). This
+decision supersedes the earlier PoE 2 non-goal. BuildPath remains one
+repository and one static GitHub Pages site at `/buildpath/`. The shipped
+filter and guide pipelines are PoE 1 only.
+
+- **Share the framework-free core, not game assumptions.** Game adapters
+  supply the selected game's capabilities and rules. Validate and emit
+  against those capabilities. An unsupported filter rule must fail closed:
+  reject it or leave the entire rule out with a notice, never drop a condition
+  to make the rule emit. Do not fall back to PoE 1 for PoE 2.
+- **Keep game inputs and outputs independent.** Each game has its own data and
+  registries, presets, patch facts and generated artifacts. Economy refresh
+  and build verification are independent per game; one game's snapshot,
+  patch facts or verification cannot stand in for the other's.
+- **Ship PoE 2 filters before guides.** Filter delivery depends on its own
+  data and filter validation, not on Path of Building 2 feasibility. A
+  [#50](https://github.com/lordgreg/buildpath/issues/50) NO-GO blocks verified
+  PoE 2 guides only. The guide publication contract is in
+  [PLAN-BUILDS.md §4.1](./PLAN-BUILDS.md#41-poe-2-guide-verification).
+- **Preserve PoE 1 compatibility.** Existing URL hashes (including legacy
+  links) still resolve to PoE 1; full-build and rules-only codes still import
+  with their existing meaning. Saved builds, selection-keyed My rules and
+  folder-sync state (directory handles and write snapshots) remain usable and
+  isolated from PoE 2. Existing filter filenames stay the same; fixed inputs,
+  including app version, format version and preset/economy data, must produce
+  identical PoE 1 filter bytes. This does not freeze output across legitimate
+  PoE 1 preset or economy changes.
+- **Keep runtime local.** No client runtime network calls or automated
+  requests to GGG APIs for either game, including in CI. Folder sync stays
+  local; neither game requires an account.
+
+Phase 0 records these constraints only. Adapter interfaces, routes, storage
+formats and artifact paths are not decided here. The filter mechanics, data
+paths, test details and roadmap below describe the PoE 1 baseline, not a PoE 2
+specification.
 
 ---
 
@@ -65,8 +105,8 @@ Consequences:
   We cannot borrow its credentials.
 
 Therefore sync is **local folder sync**: the File System Access API writes the
-filter straight into `Documents/My Games/Path of Exile`. OAuth upload stays
-behind the same `FilterSync` interface for if GGG reopens registration.
+PoE 1 filter straight into `Documents/My Games/Path of Exile`. OAuth upload is
+out of scope under the no-GGG-API decision in §1.1.
 
 ### 2.3 poe.ninja: economy yes, builds no
 
@@ -156,7 +196,7 @@ build instead of the user's filter.
 
 | What happened | Durable fix |
 |---|---|
-| OAuth registration frozen, so no account upload | Local folder sync; API stays behind an interface |
+| OAuth registration frozen, so no account upload | Local folder sync; no automated API calls |
 | poe.ninja builds API closed | Curated matrix, economy data only |
 | Filter put in `steamapps/common/Path of Exile/filters` and not listed | Correct path is `Documents/My Games/Path of Exile` inside the Proton prefix |
 | Dropdown looked populated but only had online filters | `OnlineFilters/` is a separate source; local files are files |
@@ -335,13 +375,13 @@ tiers, and it keeps the no-account, no-analytics promise for using the site.
 ## 3. Stack
 
 - React 19 + Vite 8 + TypeScript 5.9, Tailwind 4
-- Multi-page Vite build: builder (`index.html`) + static changelog
-  (`changelog.html`) + loot simulator (`demo.html`) + behaviour audit
-  (`tests.html`)
+- Multi-page Vite build: catalogue (`index.html`, `builds.html`), guide
+  (`build.html`), builder (`filter.html`), changelog (`changelog.html`), loot
+  simulator (`demo.html`) and behaviour audit (`tests.html`)
 - YAML presets compiled to JSON by a build script; JSON Schema validation with
   Ajv. No YAML parser in the browser.
 - Vitest for unit and golden-file tests
-- GitHub Pages via Actions, project path `/filterpath/`
+- GitHub Pages via Actions, project path `/buildpath/`
 - No router: wizard state lives in the URL hash (shareable links for free)
 - No secrets in the client, ever
 
@@ -591,7 +631,7 @@ noisy).
   its data is never hand-written
 - My rules are keyed by selection; presets always regenerate from the latest
   preset version
-- Keep old share links working until 1.0
+- Preserve PoE 1 links, codes, storage and filter output as specified in §1.1
 - Every archetype carries `verifiedFor`; bump it when checked against a league
 - Disclaimer stays visible: *"This product isn't affiliated with or endorsed by
   Grinding Gear Games in any way."*
@@ -641,7 +681,7 @@ noisy).
   carries the current ascendancies and the named skills; replace the weights
   when a lawful capture source is available.
 
-### Improvement roadmap
+### PoE 1 improvement roadmap
 
 Reviewed by a three-model council (Claude Opus 5.5, GPT-6.2 Sol, Gemini 4
 Neon), passed in round 3 (best scores 8, 8, 9). Each item is one Conventional
@@ -825,6 +865,6 @@ All previously open product decisions are settled:
 
 ### Links
 
-- Builder: https://lordgreg.github.io/buildpath/
+- Builder: https://lordgreg.github.io/buildpath/filter.html
 - Loot simulator: https://lordgreg.github.io/buildpath/demo.html
 - Changelog: https://lordgreg.github.io/buildpath/changelog.html

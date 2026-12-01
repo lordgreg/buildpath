@@ -6,22 +6,45 @@ Onboarding for agents working in this repository. Read this first, then
 
 ## What this is
 
-BuildPath builds **build-specific Path of Exile 1 loot filters in three
-clicks**. The user picks an archetype (family, ascendancy or meta build), a
-phase and a strictness, and downloads a valid `.filter`.
+BuildPath ships **verified Path of Exile 1 guides and build-specific loot
+filters**. The user can pick an archetype, phase and strictness and download a
+valid `.filter` without using a guide.
 
-- Generated entirely client-side; no account, no network calls at runtime.
+- Filters are generated client-side; no account or runtime network calls.
 - Static site on GitHub Pages at project path `/buildpath/`.
 - Positioning, non-goals and the "why" behind every constraint live in
   [PLAN.md](./PLAN.md). Do not re-litigate recorded decisions.
+
+### Approved multi-game direction
+
+The [Phase 0 decision](./PLAN.md#11-multi-game-architecture-decision) is
+approved, not implemented. The commands, layout and game-specific conventions
+below still apply to PoE 1.
+
+- Keep one repository and site. Share the framework-free core; use game
+  adapters and capabilities to validate and emit. Reject unsupported rules
+  or omit them whole with a notice. Never widen a rule or fall back to PoE 1
+  when handling PoE 2.
+- Keep each game's data, patch facts and generated artifacts separate. Run
+  economy refresh and build verification independently for each game. No
+  GGG API automation, including in CI.
+- Preserve PoE 1 URL hashes, both share-code types, saved builds, My rules,
+  directory handles and write snapshots, filter filenames and emitted bytes
+  for fixed inputs. PoE 2 must not read or overwrite PoE 1's local state as
+  its own.
+- Deliver filters first. A PoB2 feasibility NO-GO blocks verified PoE 2
+  guides only. Follow
+  [PLAN-BUILDS.md §4.1](./PLAN-BUILDS.md#41-poe-2-guide-verification) for
+  reproducibility and [docs/RATINGS.md](./docs/RATINGS.md) for the separation
+  of gate validation, checkpoint grade and editorial ratings.
 
 ## Commands
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173/buildpath/
-npm test           # runs presets:build, then vitest
-npm run build      # presets:build + tsc -b + vite build
+npm test           # presets:build + builds:build + vitest
+npm run build      # presets:build + builds:build + tsc -b + vite build
 npm run typecheck  # tsc -b
 ```
 
@@ -35,8 +58,8 @@ npm run economy:refresh  # poe.ninja economy tiers
 npm run meta:add         # append/edit a league snapshot skill (manual capture)
 ```
 
-Build pipeline (needs a pinned PoB checkout at `.cache/pob/src` and LuaJIT +
-`lua-utf8`; never part of `npm test`):
+Build pipeline (measurement needs a pinned PoB checkout at `.cache/pob/src`
+and LuaJIT + `lua-utf8`; `npm test` compiles builds but does not run PoB):
 
 ```bash
 npm run builds:build      # validate src/builds/*.yaml -> src/generated/builds/
@@ -94,8 +117,9 @@ src/generated/ compiled JSON presets, economy — committed
 scripts/       YAML compiler and data extractors
 ```
 
-- Multi-page Vite build: `index.html` (builder), `changelog.html` (static
-  release page), `demo.html` (loot simulator).
+- Multi-page Vite build: `index.html` and `builds.html` (catalogue),
+  `build.html` (guide), `filter.html` (builder), `changelog.html` (release
+  page), `demo.html` (loot simulator) and `tests.html` (behaviour audit).
 - No router: wizard state lives in the URL hash, which gives shareable links.
 - YAML is the editable preset source; the browser only ever imports the
   compiled JSON. YAML is validated with JSON Schema (Ajv) at build time.
