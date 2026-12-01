@@ -42,8 +42,7 @@ cons:
     text: Low-APM totem leveling is slower than a self-cast starter
 ratings:
   tankiness: 8
-  # Authored estimate, not the old legacy 9: the four-totem model is written
-  # down in ratingEvidence and its uptime is disclosed as unmeasured.
+  # Retained estimate; the selected PoB skill part does not establish sustained damage.
   singleTarget: 8
   clear: 7
   cost: 4
@@ -53,20 +52,20 @@ ratingEvidence:
     status: ESTIMATED
     confidence: low
     rationale: >-
-      Block, Mind over Matter and Arcane Cloak behind a 5.5k-life pool are a real
-      layered defence, but chaos needs the flask (68% without it). Eight
-      estimates a strong conditional shell rather than an unconditional one.
+      Block, Mind over Matter and Arcane Cloak support the life pool.
+      Pinnacle chaos resistance stays capped without flasks. Eight estimates
+      how this defensive setup plays; the defensive cooldowns still matter.
     evidence:
       - >-
         src/generated/builds/meta-storm-burst-repulsion-hierophant.json
-        gates.endgame-pinnacle.metrics (audit baseline f5cf7aa): 5.5k life,
-        11.1k physical max hit.
+        gates.endgame-pinnacle.metrics: life and physical max hit are measured
+        under the declared pinnacle setup.
       - >-
-        src/generated/builds/validation/no-flasks.json (hash c177dbe1e94a): the
-        pinnacle chaos floor fails with flasks off at 68% against 75%.
+        src/generated/builds/validation/no-flasks.json: chaos resistance at
+        pinnacle is 75% with all flasks off.
     limitations:
       - >-
-        Chaos resistance is flask-supplied at pinnacle.
+        Disabling flasks still reduces effective hit pool and physical max hit.
       - >-
         Mind over Matter splits damage into a mana pool the totem setup also
         needs.
@@ -75,33 +74,20 @@ ratingEvidence:
     status: ESTIMATED
     confidence: low
     rationale: >-
-      The gate measures 324,651 for one totem (dpsSource player, one minion
-      modelled); the build runs four, so the four-totem model is 1,298,604 before
-      uptime. Eight prices that model against the 294,645 per-totem Arc Totem
-      comparator, with resummoning and mobile bosses left unmeasured. It is an
-      authored estimate, not the old legacy 9.
+      The retained estimate reflects a build centered on repeatedly detonating
+      orbs during boss windows. The gate measures the Max Duration Explode
+      skill part; it does not measure how often that hit occurs in combat.
     evidence:
       - >-
         src/generated/builds/meta-storm-burst-repulsion-hierophant.json
-        gates.endgame-pinnacle.metrics: 324,651 per-totem damage and the seed's
-        four-totem setup in the step gems.
-      - >-
-        Four-totem model: 324,651 x 4 = 1,298,604 raw totem damage before
-        uptime; src/generated/builds/arc-totem-hierophant.json measures 294,645
-        per totem.
+        gates.endgame-pinnacle.metrics: Max Duration Explode damage and a
+        calculated cap of four active totems.
     limitations:
       - >-
-        Totem uptime and resummoning are unmeasured, so the four-totem total is a
-        ceiling, not sustained boss damage.
+        Orb overlap, detonation timing and totem uptime are unmeasured.
+        No sustained damage comparison with Arc Totem is established.
       - >-
         Mobile bosses dodge the orbs; no gameplay observation or sign-off exists.
-    comparator:
-      stage: "Trade-budget pinnacle, four totems against Arc Totem's two"
-      comparison: >-
-        Per-totem damage is 324,651 against Arc Totem's 294,645; the four-totem
-        model is 1,298,604 against 589,290 on two, with this build's uptime left
-        unmeasured.
-      build: arc-totem-hierophant
     facts: [gates.endgame-pinnacle.metrics.dps]
   clear:
     status: ESTIMATED
@@ -117,7 +103,8 @@ ratingEvidence:
         cost.
       - >-
         src/generated/builds/meta-storm-burst-repulsion-hierophant.json
-        gates.maps-red.metrics: 120k damage at red maps.
+        gates.maps-red.metrics: Max Duration Explode damage at red maps,
+        which does not measure clear speed.
     limitations:
       - >-
         Orb coverage and totem placement are not observed at pack density.
@@ -154,14 +141,14 @@ ratingEvidence:
     rationale: >-
       Rolling Magma and Holy Flame Totem carry the early acts and Storm Burst
       arrives at 28, with mana positive from 38-68. Six reflects a clear
-      league-start route with six tolerated attribute shortfalls.
+      league-start route with legal gems on the measured gear.
     evidence:
       - >-
         src/generated/builds/meta-storm-burst-repulsion-hierophant.json
         gates.leveling-38-68: positive manaUnreserved on the totem route.
       - >-
-        src/builds/meta-storm-burst-repulsion-hierophant.yaml steps and
-        gem-attribute-exceptions.yaml: the six tolerated shortfalls.
+        src/generated/builds/meta-storm-burst-repulsion-hierophant.json:
+        the verifier reports no unmet attributes at the campaign checkpoints.
     limitations:
       - >-
         No campaign playtest exists.
@@ -184,6 +171,10 @@ tree:
   keystones:
     - Ancestral Bond
     - Mind Over Matter
+  # Trade Galvanic Hammer and Storm Weaver for Dynamo and Arcane Potency.
+  planSwap:
+    remove: [24677, 27134, 32455, 40366, 58763, 60619, 61950, 63963]
+    add: [7444, 16775, 24256, 34906, 36452, 46842, 46910, 63398]
 steps:
   leveling:
     sub:
@@ -444,7 +435,7 @@ steps:
         trigger:
           from: 80
         measure: true
-        watch: The sixth link is More Duration. The Shaper shield with the extra totem and the block package is the red-map goal; a rare shield with life and resistances is the fallback.
+        watch: The sixth link is More Duration. The Shaper shield with the extra totem and the block package is the red-map goal; a rare shield with life and resistances is the fallback. Finish Dynamo for mana and longer guard skills, and Arcane Potency for spell crit.
         gems:
           - slot: Body Armour
             gems:
@@ -656,7 +647,7 @@ uniques:
       baseType: Prismatic Jewel
 guide:
   summary:
-    text: Storm Burst of Repulsion Crit Totems measures {{gates.maps-red.metrics.dps|dps}} per totem at red maps and {{gates.endgame-pinnacle.metrics.dps|dps}} per totem at pinnacle. Four totems channel the bouncing orbs while you reposition, and resummoning them detonates the remaining duration. The trade shell adds crit, block and Mind over Matter; Ashes of the Stars and Anathema are the pinnacle uniques.
+    text: Storm Burst of Repulsion Crit Totems measures {{gates.maps-red.metrics.dps|dps}} at red maps and {{gates.endgame-pinnacle.metrics.dps|dps}} at pinnacle in PoB's Max Duration Explode mode. Sustained damage is unmeasured. Four totems channel the bouncing orbs while you reposition, and resummoning them detonates the remaining orbs. The trade shell adds crit, block and Mind over Matter; Ashes of the Stars and Anathema are the pinnacle uniques.
     facts:
       - mainSkill
       - ascendancyId

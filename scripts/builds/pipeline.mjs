@@ -671,7 +671,7 @@ export function buildCheckpointSpec(seed, checkpointId, options = {}) {
         ? [{ name: 'feedingFrenzyFeedingFrenzyActive', value: 'boolean="true"' }]
         : []),
     ],
-    ...(options.planOnly ? { planOnly: true } : {}),
+    ...(options.planOnly ? { planOnly: true, planSwap: seed.tree?.planSwap } : {}),
     ...(options.endgameNodes ? { endgameNodes: options.endgameNodes } : {}),
     ...(options.allocatedNodes ? { allocatedNodes: options.allocatedNodes } : {}),
     ...(options.pruneTo ? { pruneTo: options.pruneTo } : {}),

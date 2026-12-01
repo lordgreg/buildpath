@@ -547,33 +547,34 @@ profiles:
         offhand: { base: "Yew Spirit Shield", affixes: [life] }
         helmet: { base: "Great Helmet", affixes: [life, resist-fire] }
         body: { base: "Full Ringmail", affixes: [life, energy-shield-pct] }
-        gloves: { base: "Ringmail Gloves", affixes: [life] }
+        gloves: { base: "Ringmail Gloves", affixes: [life, attribute-dex] }
         boots: { base: "Mesh Boots", affixes: [life, movement-speed] }
     ssf-start:
       slots:
         weapon: { base: "Opal Sceptre", affixes: [spell-damage, cast-speed, lightning-damage, added-lightning, crit-multi] }
         offhand: { base: "Chiming Spirit Shield", affixes: [life, resist-fire, resist-cold] }
-        helmet: { base: "Prophet Crown", affixes: [life, resist-fire, resist-cold] }
-        body: { base: "Saint's Hauberk", affixes: [life, energy-shield-pct, resist-lightning] }
-        gloves: { base: "Crusader Gloves", affixes: [life, resist-fire, resist-cold] }
+        helmet: { base: "Prophet Crown", affixes: [life, resist-fire, resist-cold, attribute-dex] }
+        body: { base: "Saint's Hauberk", affixes: [life, energy-shield-pct, resist-lightning, attribute-str] }
+        gloves: { base: "Crusader Gloves", affixes: [life, resist-fire, resist-cold, attribute-dex] }
         boots: { base: "Crusader Boots", affixes: [movement-speed, resist-chaos, resist-lightning] }
+        ring2: { base: "Two-Stone Ring", affixes: [life, resist-cold, resist-lightning, attribute-str] }
       jewels: { count: 2, base: "Cobalt Jewel", affixes: [life-jewel, energy-shield-jewel, spell-damage-jewel, cast-speed-jewel] }
     ssf-week1:
       slots:
         weapon: { base: "Opal Sceptre", affixes: [spell-damage, cast-speed, lightning-damage, added-lightning, crit-multi] }
         offhand: { base: "Titanium Spirit Shield", affixes: [life, resist-fire, resist-cold, totem-limit, block, spell-block] }
-        helmet: { base: "Faithful Helmet", affixes: [life, resist-fire, resist-cold] }
+        helmet: { base: "Faithful Helmet", affixes: [life, resist-fire, resist-cold, attribute-dex] }
         body: { base: "Saintly Chainmail", affixes: [life, energy-shield-pct, resist-lightning] }
-        gloves: { base: "Martyr Gloves", affixes: [life, resist-fire, resist-cold] }
+        gloves: { base: "Martyr Gloves", affixes: [life, resist-fire, resist-cold, attribute-dex] }
         boots: { base: "Martyr Boots", affixes: [movement-speed, resist-chaos, resist-lightning] }
       jewels: { count: 6, base: "Cobalt Jewel", affixes: [life-jewel, energy-shield-jewel, spell-damage-jewel, cast-speed-jewel, crit-multi-jewel] }
     trade:
       slots:
         weapon: { base: "Void Sceptre", affixes: [spell-damage, cast-speed, lightning-damage, added-lightning, crit-multi] }
         offhand: { base: "Titanium Spirit Shield", affixes: [life, resist-fire, resist-cold, totem-limit, block, spell-block] }
-        helmet: { base: "Divine Crown", affixes: [life, resist-fire, resist-cold] }
+        helmet: { base: "Divine Crown", affixes: [life, resist-fire, resist-cold, resist-chaos] }
         body: { base: "Sacred Chainmail", affixes: [life, energy-shield-pct, resist-lightning] }
-        gloves: { base: "Paladin Gloves", affixes: [life, resist-fire, resist-cold] }
+        gloves: { base: "Paladin Gloves", affixes: [life, resist-fire, resist-cold, attribute-dex] }
         boots: { base: "Paladin Boots", affixes: [movement-speed, resist-chaos, resist-lightning] }
       jewels: { count: 6, base: "Cobalt Jewel", affixes: [life-jewel, energy-shield-jewel, spell-damage-jewel, cast-speed-jewel, crit-multi-jewel] }
 
