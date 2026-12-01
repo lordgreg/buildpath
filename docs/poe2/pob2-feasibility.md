@@ -4,8 +4,10 @@
 
 The full pinned harness passes for three representative offline fixtures. This
 supports using a pinned headless oracle for further feasibility investigation;
-it does not authorize Phase 1, a production oracle, or a claim of current
-game-patch support. Headless source and desktop build were PoB Community Fork
+it did not authorize Phase 1, a production oracle, or a claim of current
+game-patch support. Phase 1 was subsequently approved and implemented as
+#52-#56; this spike remains evidence for a future production-oracle decision,
+not authorization for one. Headless source and desktop build were PoB Community Fork
 v0.23.1 at
 `7d6f530cbdab20389ff8bc6ba97a37ac27f74e41`; the portable archive SHA-256 is
 `7e190d3b66191b09416a9cd4d12394d37df374d6d6e59ab4f2366f3d9e81baf7`.
@@ -47,7 +49,9 @@ general unsupported-modifier safety guarantee.
   established; do not make those assumptions or publish player guides from
   this evidence.
 - The result does not establish support for a current release/game patch.
-- Phase 1 remains unauthorized; any next step needs its own scoped proposal.
+- This spike did not authorize Phase 1; Phase 1 was subsequently approved and
+  implemented as #52-#56. A production oracle still needs its own scoped
+  proposal.
 
 ## Reproduction
 
