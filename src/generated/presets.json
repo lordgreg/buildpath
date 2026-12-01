@@ -14,7 +14,10 @@
       "jewelTag": "intjewel",
       "excludedBases": [
         "Iron Ring",
-        "Bone Ring"
+        "Bone Ring",
+        "Calling Wand",
+        "Convening Wand",
+        "Convoking Wand"
       ],
       "weapon": {
         "itemClasses": [
@@ -2937,5 +2940,5 @@
       }
     }
   },
-  "version": "0ffed435b736"
+  "version": "a2fbed73e588"
 }

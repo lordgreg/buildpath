@@ -7,8 +7,11 @@ families:
     armourTags: [int_armour]
     jewelTag: intjewel
     # Iron Ring's physical attack implicit is useless for spell casters, and
-    # Bone Ring's implicit only helps minions.
-    excludedBases: [Iron Ring, Bone Ring]
+    # Bone Ring's implicit only helps minions. The minion wand bases carry a
+    # minion implicit and mod pool a caster cannot use; the minion family
+    # targets them instead.
+    excludedBases:
+      [Iron Ring, Bone Ring, Calling Wand, Convening Wand, Convoking Wand]
     weapon:
       itemClasses: [Wand]
     offhand:
