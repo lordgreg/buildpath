@@ -1,4 +1,5 @@
 import { FILTER_FORMAT_VERSION } from '../core/filter/version.ts';
+import type { GameId } from '../core/games/types.ts';
 
 export interface FilterFileInfo {
   name: string;
@@ -10,6 +11,9 @@ export interface FilterFileInfo {
   build: string | null;
   /** The build query string from the `Selection:` header line, if present. */
   selection: string | null;
+  game: GameId | null;
+  /** True when a header repeats or contradicts an ownership field. */
+  ambiguous: boolean;
 }
 
 export interface FilterHeader {
@@ -18,6 +22,8 @@ export interface FilterHeader {
   presetVersion: string | null;
   build: string | null;
   selection: string | null;
+  game: GameId | null;
+  ambiguous: boolean;
 }
 
 /**
@@ -35,17 +41,44 @@ function leadingComments(text: string): string {
 
 export function parseFilterHeader(text: string): FilterHeader {
   const header = leadingComments(text);
-  const version =
-    /^# (?:BuildPath|FilterPath) (\S+) - filter format (\d+)\s*$/m.exec(header);
-  const build = /^# Build: (.+)$/m.exec(header);
-  const presets = /^# Presets: (.+)$/m.exec(header);
-  const selection = /^# Selection: (.+)$/m.exec(header);
+  const all = (pattern: RegExp) => [...header.matchAll(pattern)].map((match) => match[1]);
+  const versionLines = header.split('\n').filter((line) =>
+    /^# (?:BuildPath|FilterPath) \S+ - filter format \d+\s*$/.test(line),
+  );
+  const version = /^# (?:BuildPath|FilterPath) (\S+) - filter format (\d+)\s*$/.exec(
+    versionLines[0] ?? '',
+  );
+  const malformedVersion = header.split('\n').some((line) =>
+    /^# (?:BuildPath|FilterPath)\b/.test(line) &&
+    !/^# (?:BuildPath|FilterPath) \S+ - filter format \d+\s*$/.test(line),
+  );
+  const builds = all(/^# Build: (.+)$/gm);
+  const presetsList = all(/^# Presets: (.+)$/gm);
+  const selections = all(/^# Selection: (.+)$/gm);
+  const gameLines = all(/^# Game: (.*)$/gm).map((value) => value.trim().toLowerCase());
+  const malformedGameMarker = header.split('\n').some((line) =>
+    /^#\s*Game\s*:/i.test(line) && !/^# Game: (?:poe1|poe2)\s*$/.test(line),
+  );
+  const games = gameLines.filter((game) => game === 'poe1' || game === 'poe2');
+  const valuesConflict = (values: string[]) =>
+    values.length > 1 && new Set(values.map((value) => value.trim())).size > 1;
+  const game = games.length === 1 ? games[0] as GameId : null;
   return {
     appVersion: version?.[1] ?? null,
     formatVersion: version ? Number(version[2]) : null,
-    presetVersion: presets?.[1]?.trim() ?? null,
-    build: build?.[1]?.trim() ?? null,
-    selection: selection?.[1]?.trim() ?? null,
+    presetVersion: presetsList[0]?.trim() ?? null,
+    build: builds[0]?.trim() ?? null,
+    selection: selections[0]?.trim() ?? null,
+    game,
+    ambiguous:
+      versionLines.length > 1 ||
+      malformedVersion ||
+      valuesConflict(builds) ||
+      valuesConflict(presetsList) ||
+      valuesConflict(selections) ||
+      games.length > 1 ||
+      gameLines.length !== games.length ||
+      malformedGameMarker,
   };
 }
 
@@ -100,8 +133,10 @@ export function isFilterFileName(name: string): boolean {
  * Files named like BuildPath's own. The name alone does not prove BuildPath
  * wrote the file; use `isOwnedFilterFile` before deleting or overwriting.
  */
-export function isOwnedFilterName(name: string): boolean {
-  return /^(?:buildpath|filterpath)-/i.test(name);
+export function isOwnedFilterName(name: string, game: GameId = 'poe1'): boolean {
+  return game === 'poe2'
+    ? /^buildpath2-/i.test(name)
+    : /^(?:buildpath|filterpath)-/i.test(name);
 }
 
 /**
@@ -109,9 +144,12 @@ export function isOwnedFilterName(name: string): boolean {
  * these are overwritten without asking or offered for removal.
  */
 export function isOwnedFilterFile(
-  file: Pick<FilterFileInfo, 'name' | 'appVersion'>,
+  file: Partial<Pick<FilterFileInfo, 'name' | 'appVersion' | 'game' | 'ambiguous'>>,
+  game: GameId = 'poe1',
 ): boolean {
-  return isOwnedFilterName(file.name) && file.appVersion !== null;
+  if (!file.name || file.appVersion == null || file.ambiguous) return false;
+  if (!isOwnedFilterName(file.name, game)) return false;
+  return game === 'poe1' ? file.game !== 'poe2' : file.game === 'poe2';
 }
 
 export function sameFileName(a: string, b: string): boolean {
@@ -137,7 +175,7 @@ export function staleFilterFiles<
   return files.filter(
     (file) =>
       !sameFileName(file.name, currentName) &&
-      isOwnedFilterFile(file) &&
+       isOwnedFilterFile(file) &&
       compareVersions(file.appVersion!, appVersion) === -1 &&
       filterUpdateKind(file, appVersion, presetVersion) !== null,
   );
@@ -286,6 +324,33 @@ export async function listFilterFiles(
   return files.sort((a, b) => a.name.localeCompare(b.name));
 }
 
+const fallbackWriteQueues = new Map<string, Promise<void>>();
+
+/**
+ * Same-origin Web Locks coordinate tabs when available. The fallback queues
+ * only this document's callers; browsers without Web Locks get no cross-tab
+ * serialization guarantee.
+ */
+async function withFilterFileLock<T>(name: string, operation: () => Promise<T>): Promise<T> {
+  const key = `buildpath-filter-file:${name.toLowerCase()}`;
+  if (typeof navigator !== 'undefined' && navigator.locks) {
+    return navigator.locks.request(key, { mode: 'exclusive' }, operation);
+  }
+
+  const previous = fallbackWriteQueues.get(key) ?? Promise.resolve();
+  let release!: () => void;
+  const current = new Promise<void>((resolve) => { release = resolve; });
+  const queued = previous.then(() => current);
+  fallbackWriteQueues.set(key, queued);
+  await previous;
+  try {
+    return await operation();
+  } finally {
+    release();
+    if (fallbackWriteQueues.get(key) === queued) fallbackWriteQueues.delete(key);
+  }
+}
+
 /**
  * Removes one BuildPath file and its `.bak` copy. Throws, touching nothing,
  * when the file's header shows BuildPath did not write it; a `.bak` BuildPath
@@ -294,21 +359,24 @@ export async function listFilterFiles(
 export async function removeFilterFile(
   handle: FileSystemDirectoryHandle,
   name: string,
+  game?: GameId,
 ): Promise<void> {
-  const header = await readHeader(handle, name);
-  if (
-    !header ||
-    !isOwnedFilterFile({ name, appVersion: header.appVersion })
-  ) {
-    throw new Error(`${name} was not written by BuildPath; not removed.`);
-  }
-  await handle.removeEntry(name);
-  try {
-    const backup = await readHeader(handle, backupName(name));
-    if (backup?.appVersion) await handle.removeEntry(backupName(name));
-  } catch {
-    // The filter is gone; an unreadable backup is left where it is.
-  }
+  return withFilterFileLock(name, async () => {
+    const header = await readHeader(handle, name);
+    const targetGame = game ?? 'poe1';
+    if (!header || !isOwnedFilterFile({ name, ...header }, targetGame)) {
+      throw new Error(`${name} was not written by BuildPath; not removed.`);
+    }
+    await handle.removeEntry(name);
+    try {
+      const backup = await readHeader(handle, backupName(name));
+      if (backup && isOwnedFilterFile({ name, ...backup }, targetGame)) {
+        await handle.removeEntry(backupName(name));
+      }
+    } catch {
+      // The filter is gone; an unreadable backup is left where it is.
+    }
+  });
 }
 
 /**
@@ -320,31 +388,60 @@ export async function writeFilter(
   handle: FileSystemDirectoryHandle,
   name: string,
   text: string,
+  options?: { game: GameId; allowForeignOverwrite?: boolean },
 ): Promise<{ backup: string | null }> {
-  let backup: string | null = null;
-
-  try {
-    const existing = await handle.getFileHandle(name);
-    const file = await existing.getFile();
-    const previous = await file.text();
-    const previousBackup = await readHeader(handle, backupName(name));
-    if (previousBackup && !previousBackup.appVersion && !previousBackup.empty) {
-      throw new ForeignBackupError(backupName(name));
+  return withFilterFileLock(name, async () => {
+    // The omitted-options form preserves the existing PoE 1 UI's post-confirm
+    // overwrite flow. New game adapters must pass an explicit game.
+    const game = options?.game ?? 'poe1';
+    const strict = options !== undefined;
+    if (strict && !isOwnedFilterName(name, game)) {
+      throw new Error(`${name} is not a ${game} BuildPath filter name.`);
     }
-    backup = backupName(name);
-    const backupHandle = await handle.getFileHandle(backup, { create: true });
-    const backupStream = await backupHandle.createWritable();
-    await backupStream.write(previous);
-    await backupStream.close();
-  } catch (error) {
-    if (!(error instanceof DOMException) || error.name !== 'NotFoundError') {
+    if (strict && !isOwnedFilterFile({ name, ...parseFilterHeader(text) }, game)) {
+      throw new Error(`${name} does not have an unambiguous ${game} BuildPath header.`);
+    }
+    let backup: string | null = null;
+
+    try {
+      const existing = await handle.getFileHandle(name);
+      const file = await existing.getFile();
+      const previous = await file.text();
+      const previousHeader = parseFilterHeader(previous);
+      if (strict && !isOwnedFilterFile({ name, ...previousHeader }, game) &&
+        !(game === 'poe1' && options?.allowForeignOverwrite)) {
+        throw new Error(`${name} is not an owned ${game} filter; not overwritten.`);
+      }
+      const previousBackup = await readHeader(handle, backupName(name));
+      if (previousBackup && !previousBackup.empty &&
+        !isOwnedFilterFile({ name, ...previousBackup }, game)) {
+        throw new ForeignBackupError(backupName(name));
+      }
+      backup = backupName(name);
+      const backupHandle = await handle.getFileHandle(backup, { create: true });
+      const backupStream = await backupHandle.createWritable();
+      try {
+        await backupStream.write(previous);
+        await backupStream.close();
+      } catch (error) {
+        await backupStream.abort?.().catch(() => undefined);
+        throw error;
+      }
+    } catch (error) {
+      if (!(error instanceof DOMException) || error.name !== 'NotFoundError') {
+        throw error;
+      }
+    }
+
+    const target = await handle.getFileHandle(name, { create: true });
+    const stream = await target.createWritable();
+    try {
+      await stream.write(text);
+      await stream.close();
+    } catch (error) {
+      await stream.abort?.().catch(() => undefined);
       throw error;
     }
-  }
-
-  const target = await handle.getFileHandle(name, { create: true });
-  const stream = await target.createWritable();
-  await stream.write(text);
-  await stream.close();
-  return { backup };
+    return { backup };
+  });
 }

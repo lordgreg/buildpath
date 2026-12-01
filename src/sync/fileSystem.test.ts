@@ -35,9 +35,19 @@ describe('isOwnedFilterName', () => {
     );
     expect(isOwnedFilterName('FilterPath-custom.filter')).toBe(true);
   });
+
+  it('uses a disjoint PoE 2 namespace', () => {
+    expect(isOwnedFilterName('buildpath2-sorceress.filter', 'poe2')).toBe(true);
+    expect(isOwnedFilterName('buildpath-sorceress.filter', 'poe2')).toBe(false);
+    expect(isOwnedFilterName('buildpath2-necro.filter', 'poe1')).toBe(false);
+  });
 });
 
-function fileHandle(name: string, files: Map<string, string>) {
+function fileHandle(
+  name: string,
+  files: Map<string, string>,
+  options: { writeError?: Error; aborted?: () => void } = {},
+) {
   return {
     kind: 'file',
     name,
@@ -50,11 +60,14 @@ function fileHandle(name: string, files: Map<string, string>) {
       } as File;
     },
     async createWritable() {
+      let staged = '';
       return {
         write: async (data: unknown) => {
-          files.set(name, String(data));
+          if (options.writeError) throw options.writeError;
+          staged = String(data);
         },
-        close: async () => {},
+        close: async () => { files.set(name, staged); },
+        abort: async () => { options.aborted?.(); },
       } as unknown as FileSystemWritableFileStream;
     },
   } as unknown as FileSystemFileHandle;
@@ -237,6 +250,8 @@ describe('filter files', () => {
       presetVersion: 'abc123',
       build: 'Necromancer Summon Skeletons - Witch / Necromancer',
       selection: null,
+      game: null,
+      ambiguous: false,
     });
     expect(await readFilterText(handle, 'BuildPath.filter')).toBe(HEADER);
     expect(await readFilterHeader(handle, 'missing.filter')).toBeNull();
@@ -288,6 +303,8 @@ describe('filter files', () => {
       presetVersion: 'abc123',
       build: 'Necromancer Summon Skeletons - Witch / Necromancer',
       selection: null,
+      game: null,
+      ambiguous: false,
     });
     expect(parseFilterHeader('# something else')).toEqual({
       appVersion: null,
@@ -295,6 +312,8 @@ describe('filter files', () => {
       presetVersion: null,
       build: null,
       selection: null,
+      game: null,
+      ambiguous: false,
     });
   });
 
@@ -302,6 +321,26 @@ describe('filter files', () => {
     expect(
       parseFilterHeader('# FilterPath 0.40.0 - filter format 2').appVersion,
     ).toBe('0.40.0');
+  });
+
+  it('requires an explicit, unambiguous game header for PoE 2 ownership', () => {
+    const header = '# BuildPath 1.0.0 - filter format 1\n# Game: poe2\n';
+    expect(isOwnedFilterFile({
+      name: 'buildpath2-sorceress.filter',
+      ...parseFilterHeader(header),
+    }, 'poe2')).toBe(true);
+    expect(isOwnedFilterFile({
+      name: 'buildpath2-sorceress.filter',
+      ...parseFilterHeader('# BuildPath 1.0.0 - filter format 1'),
+    }, 'poe2')).toBe(false);
+    expect(isOwnedFilterFile({
+      name: 'buildpath2-sorceress.filter',
+      ...parseFilterHeader(`${header}# Game: poe1\n`),
+    }, 'poe2')).toBe(false);
+    expect(isOwnedFilterFile({
+      name: 'buildpath-sorceress.filter',
+      ...parseFilterHeader(header),
+    }, 'poe2')).toBe(false);
   });
 
   it('reads the header only from the leading comment block', () => {
@@ -367,14 +406,151 @@ describe('filter files', () => {
     expect(files.get('other.filter')).toBe('keep me');
   });
 
+  it('writes PoE 2 only to its own prefixed, explicitly tagged filename', async () => {
+    const files = new Map<string, string>();
+    const poe2Text = '# BuildPath 1.0.0 - filter format 1\n# Game: poe2\nShow\n';
+    await writeFilter(directory(files), 'buildpath2-sorceress.filter', poe2Text, { game: 'poe2' });
+    expect(files.get('buildpath2-sorceress.filter')).toBe(poe2Text);
+    await expect(
+      writeFilter(directory(files), 'buildpath-sorceress.filter', poe2Text, { game: 'poe2' }),
+    ).rejects.toThrow();
+    await expect(
+      writeFilter(directory(files), 'buildpath2-sorceress.filter', `${HEADER}poe1`, { game: 'poe2' }),
+    ).rejects.toThrow();
+  });
+
+  it('does not overwrite a PoE 2 file or backup from a PoE 1 write', async () => {
+    const poe2 = '# BuildPath 1.0.0 - filter format 1\n# Game: poe2\nShow\n';
+    const files = new Map([['buildpath2-x.filter', poe2]]);
+    await expect(
+      writeFilter(directory(files), 'buildpath2-x.filter', `${HEADER}poe1`, { game: 'poe1' }),
+    ).rejects.toThrow();
+    expect(files.get('buildpath2-x.filter')).toBe(poe2);
+  });
+
+  it('retains the confirmed legacy PoE 1 foreign-file overwrite path', async () => {
+    const files = new Map([['buildpath-confirmed.filter', 'user filter']]);
+    await writeFilter(directory(files), 'buildpath-confirmed.filter', `${HEADER}new`);
+    expect(files.get('buildpath-confirmed.filter.bak')).toBe('user filter');
+    expect(files.get('buildpath-confirmed.filter')).toBe(`${HEADER}new`);
+  });
+
+  it('removes a PoE 2 filter and only its owned backup when game is explicit', async () => {
+    const poe2 = '# BuildPath 1.0.0 - filter format 1\n# Game: poe2\n';
+    const files = new Map([
+      ['buildpath2-x.filter', poe2],
+      ['buildpath2-x.filter.bak', poe2],
+      ['other.filter', 'untouched'],
+    ]);
+    await removeFilterFile(directory(files), 'buildpath2-x.filter', 'poe2');
+    expect(files.has('buildpath2-x.filter')).toBe(false);
+    expect(files.has('buildpath2-x.filter.bak')).toBe(false);
+    expect(files.get('other.filter')).toBe('untouched');
+  });
+
+  it('aborts a failed writable stream and leaves the target unchanged', async () => {
+    const original = `${HEADER}original`;
+    const files = new Map([['buildpath-a.filter', original]]);
+    let aborted = false;
+    const base = directory(files);
+    const handle = {
+      ...base,
+      async getFileHandle(name: string, options?: { create?: boolean }) {
+        if (name === 'buildpath-a.filter') {
+          return fileHandle(name, files, {
+            writeError: new Error('interrupted'),
+            aborted: () => { aborted = true; },
+          });
+        }
+        return base.getFileHandle(name, options);
+      },
+    } as unknown as FileSystemDirectoryHandle;
+    await expect(writeFilter(handle, 'buildpath-a.filter', `${HEADER}next`))
+      .rejects.toThrow('interrupted');
+    expect(aborted).toBe(true);
+    expect(files.get('buildpath-a.filter')).toBe(original);
+  });
+
+  it('serializes same-name writes through backup and primary replacement', async () => {
+    const name = 'buildpath-serial.filter';
+    const initial = `${HEADER}initial`;
+    const first = `${HEADER}first`;
+    const second = `${HEADER}second`;
+    const files = new Map([[name, initial]]);
+    const base = directory(files);
+    let targetOpens = 0;
+    let releaseFirstWrite!: () => void;
+    const firstWriteGate = new Promise<void>((resolve) => {
+      releaseFirstWrite = resolve;
+    });
+    const handle = {
+      ...base,
+      async getFileHandle(entryName: string, options?: { create?: boolean }) {
+        const entry = await base.getFileHandle(entryName, options);
+        if (entryName !== name) return entry;
+        if (options?.create) targetOpens += 1;
+        if (options?.create && targetOpens === 1) {
+          return {
+            ...entry,
+            async createWritable() {
+              const stream = await entry.createWritable();
+              return {
+                ...stream,
+                async close() {
+                  await firstWriteGate;
+                  await stream.close();
+                },
+              };
+            },
+          };
+        }
+        return entry;
+      },
+    } as unknown as FileSystemDirectoryHandle;
+
+    const firstWrite = writeFilter(handle, name, first);
+    while (targetOpens < 1) await Promise.resolve();
+    const secondWrite = writeFilter(handle, name, second);
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(targetOpens).toBe(1);
+    releaseFirstWrite();
+    await Promise.all([firstWrite, secondWrite]);
+    expect(files.get(name)).toBe(second);
+    expect(files.get(`${name}.bak`)).toBe(first);
+  });
+
+  it('leaves the target unchanged when writable permission is rejected', async () => {
+    const original = `${HEADER}original`;
+    const files = new Map([['buildpath-a.filter', original]]);
+    const base = directory(files);
+    const handle = {
+      ...base,
+      async getFileHandle(name: string, options?: { create?: boolean }) {
+        if (name === 'buildpath-a.filter') {
+          return {
+            ...(await base.getFileHandle(name, options)),
+            async createWritable() {
+              throw new DOMException('permission denied', 'NotAllowedError');
+            },
+          };
+        }
+        return base.getFileHandle(name, options);
+      },
+    } as unknown as FileSystemDirectoryHandle;
+    await expect(writeFilter(handle, 'buildpath-a.filter', `${HEADER}next`))
+      .rejects.toThrow('permission denied');
+    expect(files.get('buildpath-a.filter')).toBe(original);
+  });
+
   it('backs up over an earlier BuildPath backup', async () => {
     const files = new Map([
       ['buildpath-a.filter', `${HEADER}new`],
       ['buildpath-a.filter.bak', `${HEADER}old`],
     ]);
-    await writeFilter(directory(files), 'buildpath-a.filter', 'newest');
+    await writeFilter(directory(files), 'buildpath-a.filter', `${HEADER}newest`);
     expect(files.get('buildpath-a.filter.bak')).toBe(`${HEADER}new`);
-    expect(files.get('buildpath-a.filter')).toBe('newest');
+    expect(files.get('buildpath-a.filter')).toBe(`${HEADER}newest`);
   });
 
   it('refuses to overwrite a backup BuildPath did not write', async () => {
@@ -383,7 +559,7 @@ describe('filter files', () => {
       ['buildpath-a.filter.bak', 'my original hand-made filter'],
     ]);
     await expect(
-      writeFilter(directory(files), 'buildpath-a.filter', 'new'),
+      writeFilter(directory(files), 'buildpath-a.filter', `${HEADER}new`),
     ).rejects.toBeInstanceOf(ForeignBackupError);
     expect(files.get('buildpath-a.filter.bak')).toBe(
       'my original hand-made filter',
@@ -396,7 +572,7 @@ describe('filter files', () => {
       ['buildpath-a.filter', `${HEADER}mine`],
       ['buildpath-a.filter.bak', ''],
     ]);
-    await writeFilter(directory(files), 'buildpath-a.filter', 'new');
+    await writeFilter(directory(files), 'buildpath-a.filter', `${HEADER}new`);
     expect(files.get('buildpath-a.filter.bak')).toBe(`${HEADER}mine`);
   });
 
@@ -430,6 +606,17 @@ describe('filter files', () => {
     expect(files.get('buildpath-a.filter.bak')).toBe(
       'my original hand-made filter',
     );
+  });
+
+  it('does not remove a PoE 2 backup when removing a PoE 1 file', async () => {
+    const poe2 = '# BuildPath 1.0.0 - filter format 1\n# Game: poe2\n';
+    const files = new Map([
+      ['buildpath-a.filter', `${HEADER}current`],
+      ['buildpath-a.filter.bak', poe2],
+    ]);
+    await removeFilterFile(directory(files), 'buildpath-a.filter');
+    expect(files.has('buildpath-a.filter')).toBe(false);
+    expect(files.get('buildpath-a.filter.bak')).toBe(poe2);
   });
 });
 

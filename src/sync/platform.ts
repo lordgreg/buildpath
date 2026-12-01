@@ -8,6 +8,15 @@ export const PROTON_EXTRA_LIBRARY =
 export const PROTON_FIND_COMMAND =
   'find ~ /mnt /media -path "*compatdata/238960*" -type d -name "Path of Exile" 2>/dev/null';
 export const LINUX_WRITE_COMMAND = 'chmod u+w "/path/to/Path of Exile"';
+/** Relative to a Steam library root; verified from the PoE 2 filter runbook. */
+export const POE2_LINUX_FILTER_PATH =
+  'steamapps/compatdata/2694490/pfx/drive_c/users/steamuser/My Documents/My Games/Path of Exile 2';
+/**
+ * Documented by the pinned NeverSink PoE 2 filter README; Documents may be
+ * relocated: https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/blob/1fc5b3ab99644388263fc991f832d9fac24a1f5d/README.md#L47-L50
+ */
+export const POE2_WINDOWS_FILTER_PATH =
+  '%userprofile%\\Documents\\My Games\\Path of Exile 2';
 
 export function platformFrom(value: string): Platform {
   if (/windows|win32|win64/i.test(value)) return 'windows';
@@ -36,6 +45,17 @@ export function writeHint(platform: Platform): string {
     return 'macOS: open Finder → Get Info → Sharing & Permissions and allow your user to read and write.';
   }
   return `Linux/Proton: make the folder writable for your user, e.g. ${LINUX_WRITE_COMMAND}.`;
+}
+
+/** PoE 2 path guidance is intentionally limited to the documented Linux target. */
+export function poe2FilterPathHint(platform: Platform): string {
+  if (platform === 'windows') {
+    return `Windows: prefer the game's Open Folder button. The documented path is ${POE2_WINDOWS_FILTER_PATH}; relocated Documents folders may differ.`;
+  }
+  if (platform === 'linux') {
+    return `Linux/Steam: under your Steam library, use ${POE2_LINUX_FILTER_PATH}.`;
+  }
+  return 'No verified PoE 2 filter-folder path is available for this platform.';
 }
 export const BRAVE_FILE_ACCESS_FLAG = 'brave://flags/#file-system-access-api';
 
