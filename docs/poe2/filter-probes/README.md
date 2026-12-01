@@ -5,6 +5,8 @@ validation reference is Steam build 26744644 (client tag 0.5.5h), paired with
 pinned RePoE export 0.5.5.10; the pairing is not a proven release equivalence.
 The 2026-12-01 manual run is recorded in
 [`../filter-syntax.md`](../filter-syntax.md).
+The `bp57-*` exact-name probes and their 2026-12-02 load results are recorded
+in the [starter preset probe notes](../registry.md#starter-preset-probes-2026-12-02).
 
 ## Safety and runbook
 

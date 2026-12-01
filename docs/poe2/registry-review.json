@@ -6,6 +6,66 @@
       "sourceId": "Map",
       "name": "Waystones",
       "probe": "class-known"
+    },
+    {
+      "sourceId": "SoulCore",
+      "name": "Augment",
+      "probe": "bp57-class-augment"
+    },
+    {
+      "sourceId": "Buckler",
+      "name": "Bucklers",
+      "probe": "bp57-class-bucklers"
+    },
+    {
+      "sourceId": "Crossbow",
+      "name": "Crossbows",
+      "probe": "bp57-class-crossbows"
+    },
+    {
+      "sourceId": "Focus",
+      "name": "Foci",
+      "probe": "bp57-class-foci"
+    },
+    {
+      "sourceId": "QuestItem",
+      "name": "Quest Items",
+      "probe": "bp57-class-quest-items"
+    },
+    {
+      "sourceId": "Shield",
+      "name": "Shields",
+      "probe": "bp57-class-shields"
+    },
+    {
+      "sourceId": "Spear",
+      "name": "Spears",
+      "probe": "bp57-class-spears"
+    },
+    {
+      "sourceId": "StackableCurrency",
+      "name": "Stackable Currency",
+      "probe": "bp57-class-stackable-currency"
+    },
+    {
+      "sourceId": "UncutSkillGemStackable",
+      "name": "Uncut Skill Gems",
+      "probe": "bp57-class-uncut-skill-gems"
+    },
+    {
+      "sourceId": "UncutReservationGemStackable",
+      "name": "Uncut Spirit Gems",
+      "probe": "bp57-class-uncut-spirit-gems"
+    },
+    {
+      "sourceId": "UncutSupportGemStackable",
+      "name": "Uncut Support Gems",
+      "probe": "bp57-class-uncut-support-gems"
+    },
+    {
+      "sourceId": "Wand",
+      "name": "Wands",
+      "probe": "bp57-class-wands"
     }
   ],
   "bases": [
@@ -13,6 +73,21 @@
       "sourceId": "Metadata/Items/Currency/GoldCoin",
       "name": "Gold",
       "probe": "basetype-known"
+    },
+    {
+      "sourceId": "Metadata/Items/Currency/CurrencyModValues",
+      "name": "Divine Orb",
+      "probe": "bp57-base-divine-orb"
+    },
+    {
+      "sourceId": "Metadata/Items/Currency/CurrencyAddModToRare",
+      "name": "Exalted Orb",
+      "probe": "bp57-base-exalted-orb"
+    },
+    {
+      "sourceId": "Metadata/Items/Currency/CurrencyUpgradeToMagic",
+      "name": "Orb of Transmutation",
+      "probe": "bp57-base-orb-of-transmutation"
     }
   ],
   "removedClasses": [],
