@@ -1,6 +1,7 @@
 import type { Rule } from '../../core/filter/types.ts';
 import { PRESET_VERSION } from '../../meta/index.ts';
 import type { WizardState } from '../wizardState.ts';
+import type { GameId } from '../../core/games/types.ts';
 
 export interface SavedBuild {
   id: string;
@@ -14,8 +15,22 @@ export interface SavedBuild {
   customRules?: Rule[];
 }
 
+export interface GameSavedBuild {
+  id: string;
+  name: string;
+  createdAt: string;
+  updatedAt?: string;
+  presetVersion?: string;
+  state: unknown;
+  customRules?: unknown[];
+}
+
 const STORAGE_KEY = 'filterpath.builds.v2';
 const LEGACY_KEY = 'filterpath.builds.v1';
+
+function storageKey(game: GameId): string {
+  return game === 'poe1' ? STORAGE_KEY : `${STORAGE_KEY}.${game}`;
+}
 
 export function discardLegacyBuilds(): boolean {
   try {
@@ -31,42 +46,52 @@ function discardLegacy(): void {
   discardLegacyBuilds();
 }
 
-function readAll(): SavedBuild[] {
-  discardLegacy();
+function readAll(game: GameId = 'poe1'): GameSavedBuild[] {
+  if (game === 'poe1') discardLegacy();
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(storageKey(game));
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (entry): entry is SavedBuild =>
-        !!entry &&
-        typeof entry === 'object' &&
-        typeof (entry as SavedBuild).id === 'string' &&
-        typeof (entry as SavedBuild).name === 'string' &&
-        typeof (entry as SavedBuild).state === 'object',
-    );
+    return parsed.filter((entry): entry is GameSavedBuild => {
+      if (!entry || typeof entry !== 'object') return false;
+      const build = entry as GameSavedBuild;
+      if (
+        typeof build.id !== 'string' ||
+        typeof build.name !== 'string' ||
+        typeof build.createdAt !== 'string' ||
+        !Number.isFinite(Date.parse(build.createdAt)) ||
+        (build.updatedAt !== undefined &&
+          (typeof build.updatedAt !== 'string' || !Number.isFinite(Date.parse(build.updatedAt))))
+      ) {
+        return false;
+      }
+      if (game === 'poe1') return typeof build.state === 'object';
+      return Object.hasOwn(build, 'state');
+    });
   } catch {
     return [];
   }
 }
 
-function writeAll(builds: SavedBuild[]): void {
+function writeAll(builds: GameSavedBuild[], game: GameId = 'poe1'): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(builds));
+    localStorage.setItem(storageKey(game), JSON.stringify(builds));
   } catch {
     // Ignore storage failures; the in-memory list still works.
   }
 }
 
-function cloneRules(rules?: Rule[]): Rule[] | undefined {
-  return rules && rules.length > 0
-    ? (JSON.parse(JSON.stringify(rules)) as Rule[])
-    : undefined;
+function versionFor(game: GameId, supplied?: string): string | undefined {
+  return game === 'poe1' ? supplied ?? PRESET_VERSION : supplied;
 }
 
 export function listBuilds(): SavedBuild[] {
-  return readAll().sort((a, b) =>
+  return listGameBuilds('poe1') as SavedBuild[];
+}
+
+export function listGameBuilds(game: GameId): GameSavedBuild[] {
+  return readAll(game).sort((a, b) =>
     (b.updatedAt ?? b.createdAt).localeCompare(a.updatedAt ?? a.createdAt),
   );
 }
@@ -76,16 +101,30 @@ export function saveBuild(
   state: WizardState,
   customRules?: Rule[],
 ): SavedBuild {
-  const rules = cloneRules(customRules);
-  const build: SavedBuild = {
+  return saveGameBuild('poe1', name, state, customRules, PRESET_VERSION) as SavedBuild;
+}
+
+export function saveGameBuild(
+  game: GameId,
+  name: string,
+  state: unknown,
+  customRules?: unknown[],
+  presetVersion?: string,
+): GameSavedBuild {
+  const rules = customRules && customRules.length > 0
+    ? JSON.parse(JSON.stringify(customRules)) as unknown[]
+    : undefined;
+  const build: GameSavedBuild = {
     id: `build-${Date.now()}`,
     name: name.trim() || 'Untitled build',
     createdAt: new Date().toISOString(),
-    presetVersion: PRESET_VERSION,
-    state: JSON.parse(JSON.stringify(state)) as WizardState,
+    ...(versionFor(game, presetVersion)
+      ? { presetVersion: versionFor(game, presetVersion) }
+      : {}),
+    state: JSON.parse(JSON.stringify(state)) as unknown,
     ...(rules ? { customRules: rules } : {}),
   };
-  writeAll([...readAll(), build]);
+  writeAll([...readAll(game), build], game);
   return build;
 }
 
@@ -96,25 +135,45 @@ export function updateBuild(
   state: WizardState,
   customRules?: Rule[],
 ): SavedBuild | null {
-  const builds = readAll();
+  return updateGameBuild('poe1', id, name, state, customRules, PRESET_VERSION) as SavedBuild | null;
+}
+
+export function updateGameBuild(
+  game: GameId,
+  id: string,
+  name: string,
+  state: unknown,
+  customRules?: unknown[],
+  presetVersion?: string,
+): GameSavedBuild | null {
+  const builds = readAll(game);
   const index = builds.findIndex((build) => build.id === id);
   if (index < 0) return null;
   const previous = builds[index]!;
-  const rules = cloneRules(customRules);
-  const build: SavedBuild = {
+  const rules = customRules && customRules.length > 0
+    ? JSON.parse(JSON.stringify(customRules)) as unknown[]
+    : undefined;
+  const build: GameSavedBuild = {
     ...previous,
     name: name.trim() || 'Untitled build',
     updatedAt: new Date().toISOString(),
-    presetVersion: PRESET_VERSION,
-    state: JSON.parse(JSON.stringify(state)) as WizardState,
+    ...(versionFor(game, presetVersion)
+      ? { presetVersion: versionFor(game, presetVersion) }
+      : {}),
+    state: JSON.parse(JSON.stringify(state)) as unknown,
     ...(rules ? { customRules: rules } : {}),
   };
+  if (!versionFor(game, presetVersion)) delete build.presetVersion;
   if (!rules) delete build.customRules;
   builds[index] = build;
-  writeAll(builds);
+  writeAll(builds, game);
   return build;
 }
 
 export function deleteBuild(id: string): void {
-  writeAll(readAll().filter((build) => build.id !== id));
+  deleteGameBuild('poe1', id);
+}
+
+export function deleteGameBuild(game: GameId, id: string): void {
+  writeAll(readAll(game).filter((build) => build.id !== id), game);
 }

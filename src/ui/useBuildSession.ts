@@ -2,7 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Rule } from '../core/filter/types.ts';
 import { coerceSelection } from '../meta/index.ts';
 import { buildHash } from './buildSnapshot.ts';
-import { loadGoodState, saveGoodState, type GoodState } from './goodState.ts';
+import {
+  loadGoodState,
+  saveGoodState,
+  type GoodState,
+} from './goodState.ts';
 import {
   loadCustomRulesWithNotices,
   saveCustomRules,
@@ -15,8 +19,7 @@ import {
   wizardHash,
   type WizardState,
 } from './wizardState.ts';
-
-const LIVE_HASH_KEY = 'filterpath:hash';
+import { buildSessionChannel, liveHashStorageKey } from './sessionKeys.ts';
 
 export interface BuildSession {
   state: WizardState;
@@ -49,7 +52,7 @@ interface Resolved {
 
 function readLiveHash(): string | null {
   try {
-    return sessionStorage.getItem(LIVE_HASH_KEY);
+    return sessionStorage.getItem(liveHashStorageKey('poe1'));
   } catch {
     return null;
   }
@@ -151,12 +154,12 @@ export function useBuildSession(initialSharePending = false): BuildSession {
     if (sharePending) return;
     const hash = wizardHash(state);
     try {
-      sessionStorage.setItem(LIVE_HASH_KEY, hash);
+      sessionStorage.setItem(liveHashStorageKey('poe1'), hash);
     } catch {
       // Session storage can be blocked; the URL still carries the state.
     }
     if ('BroadcastChannel' in window) {
-      const channel = new BroadcastChannel('filterpath');
+      const channel = new BroadcastChannel(buildSessionChannel('poe1'));
       channel.postMessage({ type: 'state', hash });
       channel.close();
     }
@@ -191,14 +194,18 @@ export function useBuildSession(initialSharePending = false): BuildSession {
   const setRules = useCallback((rules: Rule[]) => {
     setCustomRules(rules);
     const current = stateRef.current;
-    if (current.mode !== 'start') saveCustomRules(ruleKey(current), rules);
+    if (current.mode !== 'start') {
+      saveCustomRules(ruleKey(current), rules);
+    }
   }, []);
 
   const load = useCallback(
     (nextState: WizardState, rules: Rule[], nextNotices: string[] = []) => {
       setState(nextState);
       setCustomRules(rules);
-      if (nextState.mode !== 'start') saveCustomRules(ruleKey(nextState), rules);
+      if (nextState.mode !== 'start') {
+        saveCustomRules(ruleKey(nextState), rules);
+      }
       setGood({ state: nextState, customRules: rules });
       setNotices(nextNotices);
       setSharePending(false);

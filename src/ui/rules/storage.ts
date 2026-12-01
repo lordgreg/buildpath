@@ -1,8 +1,13 @@
 import type { Rule } from '../../core/filter/types.ts';
 import { shapeRules } from '../../core/rules/sanitize.ts';
+import type { GameId } from '../../core/games/types.ts';
 
 const STORAGE_KEY = 'filterpath.custom-rules.v2';
 const LEGACY_CLONES = 'filterpath.clones.v1';
+
+function storageKey(game: GameId): string {
+  return game === 'poe1' ? STORAGE_KEY : `${STORAGE_KEY}.${game}`;
+}
 
 export function discardLegacyClones(): boolean {
   try {
@@ -18,10 +23,10 @@ function discardLegacy(): void {
   discardLegacyClones();
 }
 
-function readAll(): Record<string, Rule[]> {
-  discardLegacy();
+function readAll(game: GameId = 'poe1'): Record<string, Rule[]> {
+  if (game === 'poe1') discardLegacy();
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(storageKey(game));
     if (!raw) return {};
     const parsed = JSON.parse(raw) as Record<string, unknown>;
     const rules: Record<string, Rule[]> = {};
@@ -41,9 +46,35 @@ function readAll(): Record<string, Rule[]> {
   }
 }
 
-function writeAll(rules: Record<string, Rule[]>): void {
+function writeAll(rules: Record<string, Rule[]>, game: GameId = 'poe1'): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(rules));
+    localStorage.setItem(storageKey(game), JSON.stringify(rules));
+  } catch {
+    // Ignore quota/blocked storage.
+  }
+}
+
+function readOpaqueMap(game: GameId): Record<string, unknown> {
+  try {
+    const raw = localStorage.getItem(storageKey(game));
+    if (!raw) return Object.create(null) as Record<string, unknown>;
+    const parsed = JSON.parse(raw) as unknown;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return Object.create(null) as Record<string, unknown>;
+    }
+    const map = Object.create(null) as Record<string, unknown>;
+    for (const key of Object.keys(parsed)) {
+      map[key] = (parsed as Record<string, unknown>)[key];
+    }
+    return map;
+  } catch {
+    return Object.create(null) as Record<string, unknown>;
+  }
+}
+
+function writeOpaqueMap(game: GameId, map: Record<string, unknown>): void {
+  try {
+    localStorage.setItem(storageKey(game), JSON.stringify(map));
   } catch {
     // Ignore quota/blocked storage.
   }
@@ -55,7 +86,23 @@ export function loadCustomRulesWithNotices(key: string): {
 } {
   // Names the game has since dropped are kept so the editor can show them;
   // the generator leaves them out. Only malformed rules are discarded here.
-  const shaped = shapeRules(readAll()[key] ?? []);
+  const shaped = shapeRules(readAll('poe1')[key] ?? []);
+  return { rules: shaped.rules, notices: shaped.notices };
+}
+
+export function loadGameCustomRulesWithNotices(game: GameId, key: string): {
+  rules: Rule[] | unknown[];
+  notices: string[];
+} {
+  if (game !== 'poe1') {
+    const map = readOpaqueMap(game);
+    const rules = Object.hasOwn(map, key) && Array.isArray(map[key])
+      ? map[key] as unknown[]
+      : [];
+    return { rules, notices: [] };
+  }
+  const raw = readAll(game)[key] ?? [];
+  const shaped = shapeRules(raw);
   return { rules: shaped.rules, notices: shaped.notices };
 }
 
@@ -63,15 +110,38 @@ export function loadCustomRules(key: string): Rule[] {
   return loadCustomRulesWithNotices(key).rules;
 }
 
+export function loadGameCustomRules(game: GameId, key: string): Rule[] | unknown[] {
+  return loadGameCustomRulesWithNotices(game, key).rules;
+}
+
 export function saveCustomRules(key: string, rules: Rule[]): void {
-  const all = readAll();
+  saveGameCustomRules('poe1', key, rules);
+}
+
+export function saveGameCustomRules(game: GameId, key: string, rules: unknown[]): void {
+  if (game !== 'poe1') {
+    const all = readOpaqueMap(game);
+    if (rules.length === 0) delete all[key];
+    else all[key] = rules;
+    writeOpaqueMap(game, all);
+    return;
+  }
+  const all = readAll(game);
   if (rules.length === 0) delete all[key];
-  else all[key] = rules;
-  writeAll(all);
+  else all[key] = rules as Rule[];
+  writeAll(all, game);
 }
 
 export function deleteCustomRules(key: string): void {
-  const all = readAll();
+  deleteGameCustomRules('poe1', key);
+}
+
+export function deleteGameCustomRules(game: GameId, key: string): void {
+  if (game !== 'poe1') {
+    saveGameCustomRules(game, key, []);
+    return;
+  }
+  const all = readAll(game);
   delete all[key];
-  writeAll(all);
+  writeAll(all, game);
 }

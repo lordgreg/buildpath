@@ -1,11 +1,16 @@
 import type { WriteSnapshot } from './snapshot.ts';
+import type { GameId } from '../core/games/types.ts';
 
 const DB_NAME = 'filterpath';
 const STORE = 'handles';
 const DIRECTORY_KEY = 'filters-directory';
 const SNAPSHOTS_KEY = 'filters-writes';
 
-type SnapshotMap = Record<string, WriteSnapshot>;
+function keys(game: GameId) {
+  return game === 'poe1'
+    ? { directory: DIRECTORY_KEY, snapshots: SNAPSHOTS_KEY }
+    : { directory: `${DIRECTORY_KEY}:${game}`, snapshots: `${SNAPSHOTS_KEY}:${game}` };
+}
 
 function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -25,28 +30,64 @@ function transaction<T>(
   return openDatabase().then(
     (database) =>
       new Promise<T>((resolve, reject) => {
-        const tx = database.transaction(STORE, mode);
-        const request = run(tx.objectStore(STORE));
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-        tx.oncomplete = () => database.close();
+        let tx: IDBTransaction;
+        try {
+          tx = database.transaction(STORE, mode);
+        } catch (error) {
+          database.close();
+          reject(error);
+          return;
+        }
+        let settled = false;
+        let result: T;
+        const settle = (error?: unknown) => {
+          if (settled) return;
+          settled = true;
+          database.close();
+          if (error) reject(error);
+          else resolve(result);
+        };
+        tx.oncomplete = () => settle();
+        tx.onerror = () => settle(tx.error);
+        tx.onabort = () =>
+          settle(tx.error ?? new DOMException('Transaction aborted', 'AbortError'));
+
+        let request: IDBRequest<T>;
+        try {
+          request = run(tx.objectStore(STORE));
+        } catch (error) {
+          settle(error);
+          try {
+            tx.abort();
+          } catch {
+            // The original request setup error is the useful failure.
+          }
+          return;
+        }
+        const onSuccess = request.onsuccess;
+        request.onsuccess = (event) => {
+          onSuccess?.call(request, event);
+          result = request.result;
+        };
+        request.onerror = () => settle(request.error);
       }),
   );
 }
 
 export async function saveDirectoryHandle(
   handle: FileSystemDirectoryHandle,
+  game: GameId = 'poe1',
 ): Promise<void> {
   if (typeof indexedDB === 'undefined') return;
-  await transaction('readwrite', (store) => store.put(handle, DIRECTORY_KEY));
+  await transaction('readwrite', (store) => store.put(handle, keys(game).directory));
 }
 
-export async function loadDirectoryHandle(): Promise<FileSystemDirectoryHandle | null> {
+export async function loadDirectoryHandle(game: GameId = 'poe1'): Promise<FileSystemDirectoryHandle | null> {
   if (typeof indexedDB === 'undefined') return null;
   try {
     const value = await transaction<FileSystemDirectoryHandle | undefined>(
       'readonly',
-      (store) => store.get(DIRECTORY_KEY),
+      (store) => store.get(keys(game).directory),
     );
     return value ?? null;
   } catch {
@@ -54,18 +95,21 @@ export async function loadDirectoryHandle(): Promise<FileSystemDirectoryHandle |
   }
 }
 
-export async function clearDirectoryHandle(): Promise<void> {
+export async function clearDirectoryHandle(game: GameId = 'poe1'): Promise<void> {
   if (typeof indexedDB === 'undefined') return;
-  await transaction('readwrite', (store) => store.delete(DIRECTORY_KEY));
-  await transaction('readwrite', (store) => store.delete(SNAPSHOTS_KEY));
+  const gameKeys = keys(game);
+  await transaction('readwrite', (store) => {
+    store.delete(gameKeys.snapshots);
+    return store.delete(gameKeys.directory);
+  });
 }
 
-async function readSnapshots(): Promise<SnapshotMap> {
+async function readSnapshots(game: GameId): Promise<Record<string, WriteSnapshot>> {
   if (typeof indexedDB === 'undefined') return {};
   try {
-    const value = await transaction<SnapshotMap | undefined>(
+    const value = await transaction<Record<string, WriteSnapshot> | undefined>(
       'readonly',
-      (store) => store.get(SNAPSHOTS_KEY),
+      (store) => store.get(keys(game).snapshots),
     );
     return value && typeof value === 'object' ? value : {};
   } catch {
@@ -76,33 +120,47 @@ async function readSnapshots(): Promise<SnapshotMap> {
 /** What BuildPath last wrote to this file, if it is still remembered. */
 export async function loadWriteSnapshot(
   fileName: string,
+  game: GameId = 'poe1',
 ): Promise<WriteSnapshot | null> {
-  const snapshots = await readSnapshots();
+  const snapshots = await readSnapshots(game);
   return snapshots[fileName.toLowerCase()] ?? null;
 }
 
-export async function saveWriteSnapshot(snapshot: WriteSnapshot): Promise<void> {
+export async function saveWriteSnapshot(snapshot: WriteSnapshot, game: GameId = 'poe1'): Promise<void> {
   if (typeof indexedDB === 'undefined') return;
   try {
-    const snapshots = await readSnapshots();
-    snapshots[snapshot.fileName.toLowerCase()] = snapshot;
-    await transaction('readwrite', (store) =>
-      store.put(snapshots, SNAPSHOTS_KEY),
-    );
+    const snapshotKey = keys(game).snapshots;
+    await transaction('readwrite', (store) => {
+      const request = store.get(snapshotKey);
+      request.onsuccess = () => {
+        const snapshots = request.result && typeof request.result === 'object'
+          ? { ...request.result as Record<string, WriteSnapshot> }
+          : {};
+        snapshots[snapshot.fileName.toLowerCase()] = snapshot;
+        store.put(snapshots, snapshotKey);
+      };
+      return request;
+    });
   } catch {
     // Losing a snapshot only disables an automatic rewrite later.
   }
 }
 
-export async function clearWriteSnapshot(fileName: string): Promise<void> {
+export async function clearWriteSnapshot(fileName: string, game: GameId = 'poe1'): Promise<void> {
   if (typeof indexedDB === 'undefined') return;
   try {
-    const snapshots = await readSnapshots();
-    if (!(fileName.toLowerCase() in snapshots)) return;
-    delete snapshots[fileName.toLowerCase()];
-    await transaction('readwrite', (store) =>
-      store.put(snapshots, SNAPSHOTS_KEY),
-    );
+    const snapshotKey = keys(game).snapshots;
+    await transaction('readwrite', (store) => {
+      const request = store.get(snapshotKey);
+      request.onsuccess = () => {
+        const snapshots = request.result && typeof request.result === 'object'
+          ? { ...request.result as Record<string, WriteSnapshot> }
+          : {};
+        delete snapshots[fileName.toLowerCase()];
+        store.put(snapshots, snapshotKey);
+      };
+      return request;
+    });
   } catch {
     // Nothing to clear.
   }

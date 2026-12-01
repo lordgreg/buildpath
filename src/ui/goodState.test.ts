@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   clearGoodState,
+  loadGameGoodState,
   loadGoodState,
+  saveGameGoodState,
   saveGoodState,
 } from './goodState.ts';
 import { DEFAULT_STATE, parseWizardHash } from './wizardState.ts';
@@ -136,5 +138,31 @@ describe('good state', () => {
   it('ignores malformed data', () => {
     localStorage.setItem('filterpath.good.v1', 'not json');
     expect(loadGoodState()).toBeNull();
+  });
+
+  it('keeps good state isolated and does not apply PoE 1 class migration to PoE 2', () => {
+    localStorage.setItem('filterpath.good.v1', JSON.stringify({
+      state: DEFAULT_STATE,
+      customRules: [{ action: 'Show', classNames: ['Swords'] }],
+    }));
+    saveGameGoodState('poe2', {
+      state: DEFAULT_STATE,
+      customRules: [{ action: 'Show', classNames: ['Swords'] }],
+    });
+    expect(loadGoodState()?.customRules[0]?.classNames).toEqual([
+      'One Hand Swords',
+      'Thrusting One Hand Swords',
+      'Two Hand Swords',
+    ]);
+    expect(loadGameGoodState('poe2')).toMatchObject({
+      customRules: [{ classNames: ['Swords'] }],
+    });
+  });
+
+  it('round-trips PoE 2 state and rule records opaquely', () => {
+    const state = { game: 'poe2', futureSelection: { weapon: 'staff' } };
+    const rules = [{ futureCondition: { tags: ['poe2-only'] }, action: 'Show' }];
+    saveGameGoodState('poe2', { state, customRules: rules });
+    expect(loadGameGoodState('poe2')).toEqual({ state, customRules: rules, notices: [] });
   });
 });

@@ -17,10 +17,11 @@ import {
   useHashRoute,
   type HashRoute,
 } from './gameRoute.tsx';
+import { buildSessionChannel, liveHashStorageKey } from './sessionKeys.ts';
 
 function latestBuilderHash(): string | null {
   try {
-    return sessionStorage.getItem('filterpath:hash');
+    return sessionStorage.getItem(liveHashStorageKey('poe1'));
   } catch {
     return null;
   }
@@ -55,7 +56,7 @@ function Poe1DemoPage({ route }: { route: Extract<HashRoute, { status: 'ready' }
 
     const channel =
       'BroadcastChannel' in window
-        ? new BroadcastChannel('filterpath')
+        ? new BroadcastChannel(buildSessionChannel('poe1'))
         : null;
     const onMessage = (event: MessageEvent) => {
       const data = event.data as { type?: string; hash?: string };

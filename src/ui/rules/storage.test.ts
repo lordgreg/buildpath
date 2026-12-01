@@ -1,9 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   discardLegacyClones,
+  deleteGameCustomRules,
+  loadGameCustomRules,
   loadCustomRules,
   loadCustomRulesWithNotices,
   saveCustomRules,
+  saveGameCustomRules,
 } from './storage.ts';
 
 function installStorage(): Map<string, string> {
@@ -94,5 +97,49 @@ describe('custom rule storage', () => {
     expect(discardLegacyClones()).toBe(true);
     expect(data.has('filterpath.clones.v1')).toBe(false);
     expect(discardLegacyClones()).toBe(false);
+  });
+
+  it('scopes identical rule keys and never migrates PoE 2 rules as PoE 1 classes', () => {
+    data.set('filterpath.clones.v1', 'legacy');
+    const rule = [{ action: 'Show' as const, classNames: ['Swords'] }];
+    saveGameCustomRules('poe2', 'family:bow', rule);
+    expect(loadGameCustomRules('poe2', 'family:bow')).toEqual(rule);
+    expect(data.get('filterpath.clones.v1')).toBe('legacy');
+    saveCustomRules('family:bow', [{ action: 'Hide' }]);
+    expect(loadGameCustomRules('poe2', 'family:bow')).toEqual(rule);
+    expect(loadCustomRules('family:bow')[0]?.action).toBe('Hide');
+  });
+
+  it('round-trips PoE 2 rule fields without applying the PoE 1 sanitizer', () => {
+    const futureRules = [{ futureCondition: { tags: ['poe2-only'] }, action: 'Show' }];
+    saveGameCustomRules('poe2', 'same-key', futureRules);
+    expect(loadGameCustomRules('poe2', 'same-key')).toEqual(futureRules);
+  });
+
+  it('deletes only the requested opaque PoE 2 key and leaves PoE 1 untouched', () => {
+    const poe1 = { 'same-key': [{ action: 'Show', id: 'poe1-rule' }] };
+    const poe2 = {
+      first: [{ futureCondition: { tags: ['first'] }, action: 'Show' }],
+      second: [{ futureCondition: { tags: ['second'] }, action: 'CustomAction' }],
+    };
+    data.set('filterpath.custom-rules.v2', JSON.stringify(poe1));
+    data.set('filterpath.custom-rules.v2.poe2', JSON.stringify(poe2));
+
+    deleteGameCustomRules('poe2', 'first');
+
+    expect(JSON.parse(data.get('filterpath.custom-rules.v2.poe2') ?? '{}')).toEqual({
+      second: poe2.second,
+    });
+    expect(JSON.parse(data.get('filterpath.custom-rules.v2') ?? '{}')).toEqual(poe1);
+    expect(loadGameCustomRules('poe2', 'first')).toEqual([]);
+    expect(loadGameCustomRules('poe2', 'second')).toEqual(poe2.second);
+  });
+
+  it('recovers a malformed PoE 2 map on a valid save without inheriting keys', () => {
+    data.set('filterpath.custom-rules.v2.poe2', 'not json');
+    saveGameCustomRules('poe2', 'valid', [{ futureRule: true }]);
+    expect(JSON.parse(data.get('filterpath.custom-rules.v2.poe2') ?? '{}')).toEqual({
+      valid: [{ futureRule: true }],
+    });
   });
 });
