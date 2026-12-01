@@ -36,5 +36,28 @@ describe('site entrypoints', () => {
 
     expect(runLandingScript(legacyHash)).toEqual([`./filter.html${legacyHash}`]);
     expect(runLandingScript('')).toEqual([]);
+    expect(runLandingScript('#game=poe2&mode=start')).toEqual([
+      './filter.html#game=poe2&mode=start',
+    ]);
+  });
+
+  it('waits for route preflight before mounting PoE 1 sessions', () => {
+    const wizard = read('src/ui/Wizard.tsx');
+    const demo = read('src/ui/DemoPage.tsx');
+    expect(wizard).toContain('const route = useHashRoute()');
+    expect(wizard.indexOf("route.status === 'pending'")).toBeLessThan(
+      wizard.indexOf('return <Poe1Wizard key='),
+    );
+    expect(demo).toContain('const route = useHashRoute()');
+    expect(demo.indexOf("route.status === 'pending'")).toBeLessThan(
+      demo.indexOf('return <Poe1DemoPage key='),
+    );
+    expect(demo.indexOf('gameFromHash(`#${hash}`)')).toBeLessThan(
+      demo.indexOf('setState(parseWizardHash(`#${hash}`))'),
+    );
+    const loadFile = wizard.slice(wizard.indexOf('const loadFile ='));
+    expect(loadFile.indexOf('isPoe1SelectionHash(file.selection)')).toBeLessThan(
+      loadFile.indexOf('parseWizardHash(`#${file.selection}`)'),
+    );
   });
 });

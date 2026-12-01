@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { BUILDS } from '../meta/builds.ts';
+import { getSnapshot, isValidSelection } from '../meta/index.ts';
 import {
   coerceWizardState,
   DEFAULT_STATE,
   parseWizardHash,
   ruleKey,
   wizardHash,
+  type WizardState,
 } from './wizardState.ts';
 
 describe('wizard hash', () => {
@@ -41,6 +43,8 @@ describe('wizard hash', () => {
     expect(state.familyId).toBe('bow');
     expect(state.skillId).toBe('lightning-arrow');
     expect(state.ascendancyId).toBe('deadeye');
+    expect(getSnapshot('standard').league.id).toBe('standard');
+    expect(isValidSelection({ ...state, mode: 'meta' })).toBe(true);
     expect(state.phase).toBe('endgame');
     expect(state.strictness).toBe('strict');
     // Sections are always fully enabled; advanced rules control inclusion.
@@ -92,6 +96,24 @@ describe('wizard hash', () => {
     expect(
       parseWizardHash('#mode=family&family=minion&theme=classic').theme,
     ).toBe('rarity');
+  });
+
+  it.each([
+    ['strict', 'contrast', 'strict', 'contrast'],
+    ['uber', 'muted', 'uber', 'muted'],
+    ['normal', 'classic', 'soft', 'rarity'],
+    ['very-strict', 'classic', 'uber', 'rarity'],
+    ['constructor', 'constructor', 'soft', 'rarity'],
+    ['__proto__', '__proto__', 'soft', 'rarity'],
+    ['toString', 'toString', 'soft', 'rarity'],
+    ['true', '0', 'soft', 'rarity'],
+    ['{"toString":null}', '["contrast"]', 'soft', 'rarity'],
+  ])('normalizes URL strictness %s and theme %s', (strictness, theme, expectedStrictness, expectedTheme) => {
+    const params = new URLSearchParams({ mode: 'family', strictness, theme });
+    expect(parseWizardHash(`#${params}`)).toMatchObject({
+      strictness: expectedStrictness,
+      theme: expectedTheme,
+    });
   });
 
   it('carries the build name through the hash', () => {
@@ -155,13 +177,19 @@ describe('wizard hash', () => {
     expect(state.ascendancyId).toBe('necromancer');
   });
 
-  it('falls back on an unknown league', () => {
-    const state = parseWizardHash(
-      '#mode=meta&league=nope&family=minion&skill=summon-skeletons&ascendancy=necromancer',
-    );
-    expect(state.leagueId).toBe('covens');
-    expect(state.familyId).toBe('minion');
-  });
+  it.each(['nope', '__proto__', 'constructor', 'toString'])(
+    'falls back on unknown league %s',
+    (leagueId) => {
+      const state = parseWizardHash(
+        `#mode=meta&league=${leagueId}&family=minion&skill=summon-skeletons&ascendancy=necromancer`,
+      );
+      expect(state.leagueId).toBe('covens');
+      expect(state.familyId).toBe('minion');
+      expect(ruleKey(state)).toBe('meta:covens:summon-skeletons:necromancer');
+      expect(isValidSelection({ ...state, mode: 'meta', leagueId })).toBe(false);
+      expect(() => getSnapshot(leagueId)).toThrow(`Unknown league "${leagueId}"`);
+    },
+  );
 });
 
 describe('empty start state', () => {
@@ -223,5 +251,36 @@ describe('coerceWizardState', () => {
   it('trims the imported build name', () => {
     const state = coerceWizardState({ name: '  My Vortex  ' });
     expect(state.name).toBe('My Vortex');
+  });
+
+  it.each([
+    { value: null },
+    { value: true },
+    { value: 7 },
+    { value: ['standard'] },
+    { value: { toString: null, valueOf: null } },
+    { value: 'constructor' },
+    { value: '__proto__' },
+    { value: 'toString' },
+  ])('safely defaults malformed adjacent state fields: $value', ({ value }) => {
+    const state = {
+      name: value,
+      phase: value,
+      familyId: value,
+      ascendancyId: value,
+      leagueId: value,
+      skillId: value,
+      buildId: value,
+      scratchStart: value,
+      sections: value,
+    };
+    const name = typeof value === 'string' ? value : undefined;
+    for (const mode of ['family', 'ascendancy', 'meta', 'build', 'scratch', value]) {
+      const raw: unknown = { ...state, mode };
+      const coerced = coerceWizardState(raw as Partial<WizardState>);
+      const defaults = coerceWizardState({ mode, name } as Partial<WizardState>);
+      expect(coerced).toEqual(defaults);
+      expect(ruleKey(parseWizardHash(`#${wizardHash(coerced)}`))).toBe(ruleKey(defaults));
+    }
   });
 });

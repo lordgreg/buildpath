@@ -27,7 +27,7 @@ import {
 } from '../meta/index.ts';
 import type { BuildMode, SkillEntry } from '../meta/types.ts';
 import { APP_VERSION } from '../version.ts';
-import { decodeShare, encodeShare } from '../core/share/codec.ts';
+import { decodeShare, encodeShare, type SharePayload } from '../core/share/codec.ts';
 import { shapeRules } from '../core/rules/sanitize.ts';
 import FilterPreview from './FilterPreview.tsx';
 import SiteHeader from './SiteHeader.tsx';
@@ -47,6 +47,7 @@ import {
 } from './rules/storage.ts';
 import { copyText, downloadFilter } from './download.ts';
 import { useBuildSession } from './useBuildSession.ts';
+import { chooseImportedRules } from './wizardShareImport.ts';
 import {
   asSelected,
   coerceWizardState,
@@ -55,6 +56,13 @@ import {
   wizardHash,
   type WizardState,
 } from './wizardState.ts';
+import {
+  GameUnavailable,
+  gameFromHash,
+  isPoe1SelectionHash,
+  useHashRoute,
+  type HashRoute,
+} from './gameRoute.tsx';
 
 const PHASES: { id: Phase; label: string; hint: string }[] = [
   { id: 'leveling', label: 'Leveling', hint: 'Acts, tightens by area level' },
@@ -133,7 +141,11 @@ function OptionButton({
   );
 }
 
-export default function Wizard() {
+function Poe1Wizard({
+  route,
+}: {
+  route: Extract<HashRoute, { status: 'ready' }>;
+}) {
   const {
     state,
     customRules,
@@ -147,7 +159,10 @@ export default function Wizard() {
     reset,
     startNew,
     clearNotices,
-  } = useBuildSession();
+  } = useBuildSession(
+    route.payload !== undefined &&
+      new URLSearchParams(route.hash.slice(1)).has('code'),
+  );
   const [copied, setCopied] = useState<Copied>(null);
   const [codeInput, setCodeInput] = useState('');
   const [activeBuildId, setActiveBuildId] = useState<string | null>(null);
@@ -261,7 +276,8 @@ export default function Wizard() {
   );
 
   const makePayload = () => ({
-    v: 1 as const,
+    v: 2 as const,
+    game: 'poe1' as const,
     label: filter?.archetype.name ?? '',
     presetVersion: PRESET_VERSION,
     state,
@@ -427,8 +443,19 @@ export default function Wizard() {
 
   /** Loads a BuildPath file from the connected folder back into the builder. */
   const loadFile = (file: FilterFileInfo) => {
+    if (
+      new URLSearchParams(window.location.hash.slice(1)).has('code') ||
+      gameFromHash(window.location.hash) !== 'poe1'
+    ) {
+      setNotice('This link is for a different or unavailable game.');
+      return;
+    }
     if (!file.selection) {
       setNotice(`${file.name} has no saved selection, so it cannot be loaded.`);
+      return;
+    }
+    if (!isPoe1SelectionHash(file.selection)) {
+      setNotice(`${file.name} contains a selection for another or unknown game.`);
       return;
     }
     const loaded = parseWizardHash(`#${file.selection}`);
@@ -438,9 +465,32 @@ export default function Wizard() {
     setActiveBuildId(null);
   };
 
-  const importCode = async (code: string): Promise<string | null> => {
+  const importSequence = useRef(0);
+  useEffect(() => () => {
+    importSequence.current += 1;
+  }, []);
+  const importCode = async (
+    code: string,
+    decoded?: SharePayload,
+    expectedHash = window.location.hash,
+  ): Promise<string | null> => {
+    const sequence = ++importSequence.current;
+    const preflightedUrlCode =
+      decoded !== undefined &&
+      expectedHash === route.hash &&
+      new URLSearchParams(route.hash.slice(1)).has('code');
+    const isCurrent = () =>
+      importSequence.current === sequence &&
+      window.location.hash === expectedHash &&
+      gameFromHash(window.location.hash) === 'poe1' &&
+      (!new URLSearchParams(window.location.hash.slice(1)).has('code') ||
+        preflightedUrlCode);
     try {
-      const payload = await decodeShare(code);
+      const payload = decoded ?? (await decodeShare(code));
+      if (!isCurrent()) return 'The page changed before the code could be imported.';
+      if ((payload.v === 1 ? 'poe1' : payload.game) !== 'poe1') {
+        return 'This share code is for a different or unavailable game.';
+      }
       const importedState = payload.state
         ? coerceWizardState(payload.state as Partial<WizardState>)
         : state;
@@ -448,22 +498,16 @@ export default function Wizard() {
         payload.customRules ?? payload.rules ?? [],
       );
 
-      // Importing over a build that already has My rules asks first, so a
-      // pasted code cannot silently replace work saved in this browser.
       const key = importedState.mode === 'start' ? null : ruleKey(importedState);
       const existing = key ? loadCustomRules(key) : [];
-      let rules = importedRules;
-      if (key && importedRules.length > 0 && existing.length > 0) {
-        if (
-          !window.confirm(
-            `Replace the ${existing.length} My rule${existing.length === 1 ? '' : 's'} saved for this build with the ${importedRules.length} from the code?`,
-          )
-        ) {
-          rules = existing;
-        }
-      }
+      const rules = chooseImportedRules(importedRules, existing, () =>
+        window.confirm(
+          `Replace the ${existing.length} My rule${existing.length === 1 ? '' : 's'} saved for this build with the ${importedRules.length} from the code?`,
+        ),
+      );
+      if (!isCurrent()) return 'The page changed before the code could be imported.';
 
-      const kept = rules === existing && importedRules.length > 0;
+      const kept = rules === existing;
       const messages = [
         payload.presetVersion === PRESET_VERSION
           ? 'Imported build. Save it if you want to keep it locally.'
@@ -521,7 +565,9 @@ export default function Wizard() {
 
   useEffect(() => {
     if (!initialCode) return;
-    void importCode(initialCode).then(() => {
+    void importCode(initialCode, route.payload, route.hash).then((error) => {
+      if (error) return;
+      if (window.location.hash !== route.hash) return;
       const params = new URLSearchParams(window.location.hash.slice(1));
       params.delete('code');
       const hash = params.toString();
@@ -1326,4 +1372,15 @@ export default function Wizard() {
       </div>
     </div>
   );
+}
+
+export default function Wizard() {
+  const route = useHashRoute();
+  if (route.status === 'pending') {
+    return <main className="min-h-dvh bg-ink-950" aria-busy="true" />;
+  }
+  if (route.status === 'unavailable') {
+    return <GameUnavailable game={route.game} />;
+  }
+  return <Poe1Wizard key={route.hash} route={route} />;
 }

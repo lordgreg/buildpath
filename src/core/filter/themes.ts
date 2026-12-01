@@ -77,7 +77,7 @@ export function isThemeId(value: unknown): value is ThemeId {
 /** Canonical id for anything a link, hash or share code may carry. */
 export function coerceThemeId(value: unknown): ThemeId {
   if (isThemeId(value)) return value;
-  if (typeof value === 'string' && THEME_ALIASES[value]) {
+  if (typeof value === 'string' && Object.hasOwn(THEME_ALIASES, value)) {
     return THEME_ALIASES[value];
   }
   return DEFAULT_THEME;

@@ -293,9 +293,11 @@ const LEGACY_STRICTNESS: Record<string, Strictness> = {
   'very-strict': 'uber',
 };
 
-export function coerceStrictness(value: string | null | undefined): Strictness {
+export function coerceStrictness(value: unknown): Strictness {
   if (value === 'soft' || value === 'strict' || value === 'uber') return value;
-  if (value && value in LEGACY_STRICTNESS) return LEGACY_STRICTNESS[value]!;
+  if (typeof value === 'string' && Object.hasOwn(LEGACY_STRICTNESS, value)) {
+    return LEGACY_STRICTNESS[value]!;
+  }
   return 'soft';
 }
 

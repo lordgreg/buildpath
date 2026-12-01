@@ -9,23 +9,38 @@ export const MAX_CODE_LENGTH = 64_000;
 /** A decoded payload larger than this is treated as hostile, not as a build. */
 export const MAX_PAYLOAD_BYTES = 256 * 1024;
 
-export interface SharePayload {
-  v: 1;
+interface SharePayloadFields {
   label: string;
   presetVersion: string;
   /** Whole build state (mode, selection, phase, strictness, theme). */
   state?: unknown;
   /** Generated rules at save time. */
-  baseRules?: Rule[];
+  baseRules?: unknown;
   /** Edited rules at save time. */
-  editedRules?: Rule[];
+  editedRules?: unknown;
   /** User rules only; the preset is regenerated. */
-  customRules?: Rule[];
+  customRules?: unknown;
   /** Legacy rules-only payload. */
-  rules?: Rule[];
+  rules?: unknown;
 }
 
+type RulePayloadFields = Omit<
+  SharePayloadFields,
+  'baseRules' | 'editedRules' | 'customRules' | 'rules'
+> & {
+  baseRules?: Rule[];
+  editedRules?: Rule[];
+  customRules?: Rule[];
+  rules?: Rule[];
+};
+
+export type SharePayload =
+  | (RulePayloadFields & { v: 1; game?: 'poe1' })
+  | (RulePayloadFields & { v: 2; game: 'poe1' })
+  | (SharePayloadFields & { v: 2; game: 'poe2' });
+
 const RULE_KEYS = ['rules', 'customRules', 'baseRules', 'editedRules'] as const;
+const ENVELOPE_KEYS = new Set<string>(['state', ...RULE_KEYS]);
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -97,13 +112,14 @@ async function deflate(bytes: Uint8Array): Promise<Uint8Array> {
 export async function encodeShare(
   payload: SharePayload,
 ): Promise<{ code: string; tooLarge: boolean }> {
+  const version = payload.v === 2 ? 2 : 1;
   const json = encoder.encode(JSON.stringify(payload));
   let code: string;
 
   if (typeof CompressionStream === 'undefined') {
-    code = `r1.${bytesToBase64Url(json)}`;
+    code = `r${version}.${bytesToBase64Url(json)}`;
   } else {
-    code = `d1.${bytesToBase64Url(await deflate(json))}`;
+    code = `d${version}.${bytesToBase64Url(await deflate(json))}`;
   }
 
   return { code, tooLarge: code.length > SHARE_CODE_LIMIT };
@@ -113,11 +129,58 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+function skipJsonWhitespace(json: string, index: number): number {
+  while (index < json.length && /\s/.test(json[index]!)) index += 1;
+  return index;
+}
+
+/**
+ * JSON.parse keeps only the last copy of a key. Scan the already validated,
+ * size-bounded text so an earlier identity cannot be hidden by that overwrite.
+ */
+function hasAmbiguousKeys(json: string): boolean {
+  const rootKeys = new Set<string>();
+  let stateHasIdentity = false;
+  let inState = false;
+  let depth = 0;
+  for (let index = 0; index < json.length; index += 1) {
+    const char = json[index];
+    if (char === '{' || char === '[') {
+      depth += 1;
+    } else if (char === '}' || char === ']') {
+      if (depth === 2) inState = false;
+      depth -= 1;
+    } else if (char === '"') {
+      const start = index;
+      while (json[++index] !== '"') {
+        if (json[index] === '\\') index += 1;
+      }
+
+      if (depth !== 1 && !(depth === 2 && inState)) continue;
+      const colon = skipJsonWhitespace(json, index + 1);
+      if (json[colon] !== ':') continue;
+      const key: string = JSON.parse(json.slice(start, index + 1));
+      const identity = key === 'game' || key === 'gameId';
+      if (depth === 2) {
+        if (identity && stateHasIdentity) return true;
+        if (identity) stateHasIdentity = true;
+      } else if (identity || ENVELOPE_KEYS.has(key)) {
+        const canonical = identity ? 'game' : key;
+        if (rootKeys.has(canonical)) return true;
+        rootKeys.add(canonical);
+        if (key === 'state') {
+          inState = json[skipJsonWhitespace(json, colon + 1)] === '{';
+        }
+      }
+    }
+  }
+  return false;
+}
+
 /**
  * Decodes a share code. The envelope is validated, decompression is bounded and
- * every rule array is structurally sanitised, so a caller never has to trust a
- * pasted code. It never throws on a bad rule: `shapeRules` repairs or disables
- * it instead.
+ * PoE 1 rule arrays are structurally sanitised. Explicit PoE 2 payloads retain
+ * unknown rules and are never applied by the PoE 1 builder.
  */
 export async function decodeShare(code: string): Promise<SharePayload> {
   const trimmed = code.trim();
@@ -126,14 +189,16 @@ export async function decodeShare(code: string): Promise<SharePayload> {
   }
 
   const [prefix, data] = [trimmed.slice(0, 3), trimmed.slice(3)];
+  const formatVersion = prefix === 'd1.' || prefix === 'r1.' ? 1
+    : prefix === 'd2.' || prefix === 'r2.' ? 2 : null;
 
   let bytes: Uint8Array;
-  if (prefix === 'd1.') {
+  if (prefix === 'd1.' || prefix === 'd2.') {
     if (typeof DecompressionStream === 'undefined') {
       throw new Error('This browser cannot decompress share codes');
     }
     bytes = await inflateBounded(base64UrlToBytes(data));
-  } else if (prefix === 'r1.') {
+  } else if (prefix === 'r1.' || prefix === 'r2.') {
     bytes = base64UrlToBytes(data);
     if (bytes.byteLength > MAX_PAYLOAD_BYTES) {
       throw new Error('Share code is too large');
@@ -142,25 +207,49 @@ export async function decodeShare(code: string): Promise<SharePayload> {
     throw new Error('Unknown share code format');
   }
 
+  const json = decoder.decode(bytes);
   let parsed: unknown;
   try {
-    parsed = JSON.parse(decoder.decode(bytes));
+    parsed = JSON.parse(json);
   } catch {
     throw new Error('Invalid share code');
   }
-  if (!isPlainObject(parsed) || parsed.v !== 1) {
+  if (
+    !isPlainObject(parsed) ||
+    parsed.v !== formatVersion ||
+    ('state' in parsed && !isPlainObject(parsed.state)) ||
+    hasAmbiguousKeys(json)
+  ) {
     throw new Error('Invalid share code');
   }
+  if (
+    (parsed.v === 2 && parsed.game !== 'poe1' && parsed.game !== 'poe2') ||
+    (parsed.v === 1 && parsed.game !== undefined && parsed.game !== 'poe1')
+  ) {
+    throw new Error('Invalid share code');
+  }
+  const declaredGame = parsed.v === 1 ? 'poe1' : parsed.game;
+  for (const candidate of [parsed, parsed.state]) {
+    if (!isPlainObject(candidate)) continue;
+    if (
+      ('game' in candidate && candidate.game !== declaredGame) ||
+      ('gameId' in candidate && candidate.gameId !== declaredGame)
+    ) {
+      throw new Error('Invalid share code');
+    }
+  }
 
-  const payload = parsed as unknown as SharePayload;
-  const present = RULE_KEYS.filter((key) => key in payload);
-  if (present.length === 0 && !payload.state) {
+  const present = RULE_KEYS.filter((key) => key in parsed);
+  if (
+    present.some((key) => !Array.isArray(parsed[key])) ||
+    (present.length === 0 && !('state' in parsed))
+  ) {
     throw new Error('Invalid share code');
   }
 
   for (const key of present) {
-    payload[key] = shapeRules(payload[key]).rules;
+    if (declaredGame !== 'poe2') parsed[key] = shapeRules(parsed[key]).rules;
   }
 
-  return payload;
+  return parsed as unknown as SharePayload;
 }
