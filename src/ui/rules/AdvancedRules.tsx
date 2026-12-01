@@ -2,9 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Rule, RuleSection } from '../../core/filter/types.ts';
 import { SLOT_STYLES } from '../../core/filter/types.ts';
 import { colorToHex, hexToColor } from '../../core/filter/style-utils.ts';
-import { EQUIPMENT_CLASSES } from '../../core/filter/classes.ts';
+import { getGameEquipmentClasses } from '../../core/data/classes.ts';
+import { getGameBaseTypeNames } from '../../core/data/game-base-registry.ts';
 import { parseItemText } from '../../core/demo/parse-item.ts';
-import known from '../../core/data/known-base-types.json';
 import { evaluateRules } from '../../core/preview/match.ts';
 import { TEMPLATES } from '../../core/rules/templates.ts';
 import { rulesOverlap, templateIsCovered } from '../../core/rules/coverage.ts';
@@ -34,7 +34,7 @@ const SECTION_LABELS: Record<RuleSection, string> = {
 };
 
 const CLASS_OPTIONS = [
-  ...EQUIPMENT_CLASSES,
+  ...getGameEquipmentClasses('poe1'),
   'Maps',
   'Map Fragments',
   'Stackable Currency',
@@ -44,7 +44,7 @@ const CLASS_OPTIONS = [
 ];
 
 const RARITIES = ['Any', 'Normal', 'Magic', 'Rare', 'Unique'] as const;
-const KNOWN_BASES = new Set(known.names);
+const KNOWN_BASES = new Set(getGameBaseTypeNames('poe1'));
 
 interface Draft {
   action: 'Show' | 'Hide';

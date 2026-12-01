@@ -12,10 +12,18 @@ import {
 import {
   FILTER_CLASSES,
   getGameClassRegistry,
+  getGameEquipmentClasses,
+  getGameFlaskClasses,
   knownClassMeta,
   knownClasses as currentKnownClasses,
 } from './classes.ts';
 import { ECONOMY, getGameEconomy } from './economy.ts';
+import {
+  EMIT_SAFE_BASE_TYPES,
+  EMIT_SAFE_CLASSES,
+  getGameEmitSafeBaseTypes,
+  getGameEmitSafeClasses,
+} from './emit-safe.ts';
 import { getGameBaseTypeNames } from './game-base-registry.ts';
 import { getGamePresets } from './game-presets.ts';
 import { PRESET_VERSION } from '../../meta/index.ts';
@@ -44,6 +52,29 @@ describe('game-scoped dataset owners', () => {
     expect(registry.knownClasses).toBe(knownClasses.names);
     expect(registry.filterClasses).toBe(classMap);
     expect(() => getGameClassRegistry('poe2')).toThrow(
+      'Class registry is not available for "poe2"',
+    );
+  });
+
+  it('scopes equipment classes and emit-safe names without PoE 1 fallback', () => {
+    const equipment = getGameEquipmentClasses('poe1');
+    expect(equipment).toContain('Body Armours');
+    expect(getGameFlaskClasses('poe1')).toEqual(
+      equipment.filter((name) => name.endsWith('Flasks')),
+    );
+    expect(() => getGameEquipmentClasses('poe2')).toThrow(
+      'Equipment classes are not available for "poe2"',
+    );
+    expect(() => getGameFlaskClasses('poe2')).toThrow(
+      'Equipment classes are not available for "poe2"',
+    );
+
+    expect(getGameEmitSafeBaseTypes('poe1')).toBe(EMIT_SAFE_BASE_TYPES);
+    expect(getGameEmitSafeClasses('poe1')).toBe(EMIT_SAFE_CLASSES);
+    expect(() => getGameEmitSafeBaseTypes('poe2')).toThrow(
+      'Base-type registry is not available for "poe2"',
+    );
+    expect(() => getGameEmitSafeClasses('poe2')).toThrow(
       'Class registry is not available for "poe2"',
     );
   });

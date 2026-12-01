@@ -1,10 +1,12 @@
 export { toFilterClass } from '../data/classes.ts';
 
-import equipment from '../data/equipment-classes.json';
+import {
+  getGameEquipmentClasses,
+  getGameFlaskClasses,
+} from '../data/classes.ts';
 
 /** Every equipment class the junk rules may hide. */
-export const EQUIPMENT_CLASSES: readonly string[] = equipment;
+export const EQUIPMENT_CLASSES: readonly string[] =
+  getGameEquipmentClasses('poe1');
 
-export const FLASK_CLASSES = equipment.filter((name) =>
-  name.endsWith('Flasks'),
-);
+export const FLASK_CLASSES: readonly string[] = getGameFlaskClasses('poe1');
