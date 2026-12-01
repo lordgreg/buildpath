@@ -1,4 +1,5 @@
 import classMap from './class-map.json';
+import equipment from './equipment-classes.json';
 import known from './known-classes.json';
 import type { GameId } from '../games/types.ts';
 
@@ -27,6 +28,24 @@ export function getGameClassRegistry(gameId: GameId): GameClassRegistry {
 }
 
 const poe1Classes = getGameClassRegistry('poe1');
+
+/**
+ * Equipment classes the junk rules may hide. Scoped to the game that owns the
+ * reviewed class list; a game without one fails closed instead of borrowing
+ * PoE 1's names.
+ */
+export function getGameEquipmentClasses(gameId: GameId): readonly string[] {
+  if (gameId !== 'poe1') {
+    throw new Error(`Equipment classes are not available for "${gameId}"`);
+  }
+  return equipment;
+}
+
+export function getGameFlaskClasses(gameId: GameId): readonly string[] {
+  return getGameEquipmentClasses(gameId).filter((name) =>
+    name.endsWith('Flasks'),
+  );
+}
 
 /** Every `Class` value the reviewed registry accepts. */
 export const knownClasses = poe1Classes.knownClasses;

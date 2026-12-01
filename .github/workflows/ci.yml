@@ -23,6 +23,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      # Offline, sub-second PoE 1 baseline and cross-game isolation gate. Runs
+      # on every PR, not path-filtered, because shared code can regress it.
+      - run: npm run test:compat:poe2
       # Build runs tsc -b before vite build.
       - run: npm run build
       # Fails on changed and on new untracked generated files alike.
