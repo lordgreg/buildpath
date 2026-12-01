@@ -1,5 +1,8 @@
 {
   "appVersion": "0.93.1",
+  "inputs": {
+    "economy": "419ad08c1a3d93f13bb2438a3520fad069f330868b55857fb2468c2e4fc8de19"
+  },
   "files": {
     "src/core/audit/__golden__/audit-summary.txt": "e62cdced8694630b0e82a3e655578be94cb6b79e8e056d330e24eccf166d99cc",
     "src/core/filter/__golden__/build-summon-skeletons-necromancer-endgame-strict.filter": "7526aff3e04ffd4a9146200f4919d8f0dc52d823366be8a027fe8d7e9be7f860",

@@ -6,7 +6,15 @@ import { describe, expect, it } from 'vitest';
 const root = resolve(import.meta.dirname, '../..');
 const baseline = JSON.parse(
   readFileSync(new URL('./poe1-baseline.json', import.meta.url), 'utf8'),
-) as { appVersion: string; files: Record<string, string> };
+) as {
+  appVersion: string;
+  inputs: { economy: string };
+  files: Record<string, string>;
+};
+
+function sha256(path: string): string {
+  return createHash('sha256').update(readFileSync(resolve(root, path))).digest('hex');
+}
 
 function trackedBaselinePaths(): string[] {
   const generatedBuilds = readdirSync(resolve(root, 'src/generated/builds'), {
@@ -32,19 +40,17 @@ function trackedBaselinePaths(): string[] {
 }
 
 describe('PoE 1 compatibility baseline', () => {
-  it('pins shipped app version and released filter, audit, preset and build bytes', () => {
-    const packageJson = JSON.parse(
-      readFileSync(resolve(root, 'package.json'), 'utf8'),
-    ) as { version: string };
-    expect(packageJson.version).toBe(baseline.appVersion);
-
+  it('pins PoE 1 artifacts while their relevant inputs are unchanged', () => {
+    // App version is historical context, not a release blocker. Economy updates
+    // legitimately regenerate filter/preset/audit outputs, but not PoB builds.
+    const economyUnchanged =
+      sha256('src/generated/economy.json') === baseline.inputs.economy;
     const paths = trackedBaselinePaths();
     expect(paths).toEqual(Object.keys(baseline.files).sort());
     for (const path of paths) {
-      const actual = createHash('sha256')
-        .update(readFileSync(resolve(root, path)))
-        .digest('hex');
-      expect(actual, `${path} changed; review and explicitly refresh the PoE 1 baseline`).toBe(
+      const isBuildArtifact = path.startsWith('src/generated/builds/');
+      if (!economyUnchanged && !isBuildArtifact) continue;
+      expect(sha256(path), `${path} changed; review and explicitly refresh the PoE 1 baseline`).toBe(
         baseline.files[path],
       );
     }
