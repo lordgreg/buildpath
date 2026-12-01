@@ -154,6 +154,15 @@ describe('good state', () => {
       'Thrusting One Hand Swords',
       'Two Hand Swords',
     ]);
-    expect(loadGameGoodState('poe2')?.customRules[0]?.classNames).toEqual(['Swords']);
+    expect(loadGameGoodState('poe2')).toMatchObject({
+      customRules: [{ classNames: ['Swords'] }],
+    });
+  });
+
+  it('round-trips PoE 2 state and rule records opaquely', () => {
+    const state = { game: 'poe2', futureSelection: { weapon: 'staff' } };
+    const rules = [{ futureCondition: { tags: ['poe2-only'] }, action: 'Show' }];
+    saveGameGoodState('poe2', { state, customRules: rules });
+    expect(loadGameGoodState('poe2')).toEqual({ state, customRules: rules, notices: [] });
   });
 });

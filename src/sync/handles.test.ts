@@ -10,8 +10,15 @@ import {
 
 type Request<T> = IDBRequest<T> & { onsuccess: ((event: Event) => void) | null };
 
-function installIndexedDb(): Map<string, unknown> {
+function installIndexedDb(): {
+  records: Map<string, unknown>;
+  abortNextTransaction: () => void;
+  closeCount: () => number;
+} {
   const records = new Map<string, unknown>();
+  let transactionTail = Promise.resolve();
+  let abortNext = false;
+  let closedDatabases = 0;
   const indexedDB = {
     open: () => {
       const request = {
@@ -27,33 +34,69 @@ function installIndexedDb(): Map<string, unknown> {
   };
   const database = {
     createObjectStore: () => {},
-    close: () => {},
+    close: () => {
+      closedDatabases += 1;
+    },
     transaction: () => {
+      const previous = transactionTail;
+      let release!: () => void;
+      transactionTail = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      let active = false;
+      const operations: Array<() => void> = [];
       const tx: {
         oncomplete: (() => void) | null;
+        onabort: (() => void) | null;
         objectStore: () => IDBObjectStore;
         pending: number;
+        error: DOMException | null;
+        abort: () => void;
       } = {
         oncomplete: null,
+        onabort: null,
         pending: 0,
+        error: null,
         objectStore: () => store as unknown as IDBObjectStore,
+        abort: () => {
+          tx.error = new DOMException('Aborted', 'AbortError');
+          tx.onabort?.();
+          release();
+        },
       };
+      void previous.then(() => {
+        active = true;
+        flush();
+        if (abortNext) {
+          abortNext = false;
+          tx.abort();
+        }
+      });
       const finish = () => {
         queueMicrotask(() => {
-          if (tx.pending === 0) tx.oncomplete?.();
+          if (tx.pending === 0 && active) {
+            active = false;
+            tx.oncomplete?.();
+            release();
+          }
         });
+      };
+      const flush = () => {
+        if (!active) return;
+        for (const operation of operations.splice(0)) operation();
       };
       const request = <T>(run: () => T): Request<T> => {
         tx.pending += 1;
         const result: { result?: T; onsuccess: ((event: Event) => void) | null } = {
           onsuccess: null,
         };
-        queueMicrotask(() => {
+        operations.push(() => queueMicrotask(() => {
           result.result = run();
           result.onsuccess?.({ target: result } as unknown as Event);
           tx.pending -= 1;
           finish();
-        });
+        }));
+        flush();
         return result as Request<T>;
       };
       const store = {
@@ -73,13 +116,24 @@ function installIndexedDb(): Map<string, unknown> {
     },
   };
   Object.defineProperty(globalThis, 'indexedDB', { configurable: true, value: indexedDB });
-  return records;
+  return {
+    records,
+    abortNextTransaction: () => {
+      abortNext = true;
+    },
+    closeCount: () => closedDatabases,
+  };
 }
 
 let records: Map<string, unknown>;
+let abortNextTransaction: () => void;
+let closeCount: () => number;
 
 beforeEach(() => {
-  records = installIndexedDb();
+  const fake = installIndexedDb();
+  records = fake.records;
+  abortNextTransaction = fake.abortNextTransaction;
+  closeCount = fake.closeCount;
 });
 
 describe('game-scoped folder storage', () => {
@@ -103,15 +157,31 @@ describe('game-scoped folder storage', () => {
     expect(records.get('filters-directory')).toBe(legacyHandle);
     expect(await loadWriteSnapshot('same.filter', 'poe2')).toBeNull();
     await saveDirectoryHandle(poe2Handle, 'poe2');
-    await saveWriteSnapshot(poe2Snapshot, 'poe2');
+    await Promise.all([
+      saveWriteSnapshot(poe2Snapshot, 'poe2'),
+      saveWriteSnapshot({ ...poe2Snapshot, fileName: 'other.filter' }, 'poe2'),
+    ]);
 
     expect(await loadDirectoryHandle('poe1')).toBe(legacyHandle);
     expect(await loadDirectoryHandle('poe2')).toBe(poe2Handle);
     expect(await loadWriteSnapshot('same.filter', 'poe1')).toEqual(poe1Snapshot);
     expect(await loadWriteSnapshot('same.filter', 'poe2')).toEqual(poe2Snapshot);
+    expect(await loadWriteSnapshot('other.filter', 'poe2')).toMatchObject({
+      fileName: 'other.filter',
+    });
     await clearDirectoryHandle('poe2');
     expect(await loadDirectoryHandle('poe1')).toBe(legacyHandle);
     expect(await loadWriteSnapshot('same.filter', 'poe1')).toEqual(poe1Snapshot);
     expect(await loadDirectoryHandle('poe2')).toBeNull();
+  });
+
+  it('settles an aborted transaction and leaves the other game untouched', async () => {
+    const handle = { name: 'poe1' } as FileSystemDirectoryHandle;
+    records.set('filters-directory', handle);
+    const closedBefore = closeCount();
+    abortNextTransaction();
+    expect(await loadDirectoryHandle('poe2')).toBeNull();
+    expect(closeCount()).toBe(closedBefore + 1);
+    expect(records.get('filters-directory')).toBe(handle);
   });
 });

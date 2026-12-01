@@ -1,20 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Rule } from '../core/filter/types.ts';
-import type { GameId } from '../core/games/types.ts';
 import { coerceSelection } from '../meta/index.ts';
 import { buildHash } from './buildSnapshot.ts';
 import {
-  loadGameGoodState,
   loadGoodState,
-  saveGameGoodState,
   saveGoodState,
   type GoodState,
 } from './goodState.ts';
 import {
   loadCustomRulesWithNotices,
-  loadGameCustomRulesWithNotices,
   saveCustomRules,
-  saveGameCustomRules,
 } from './rules/storage.ts';
 import {
   asSelected,
@@ -24,10 +19,7 @@ import {
   wizardHash,
   type WizardState,
 } from './wizardState.ts';
-
-function liveHashKey(game: GameId): string {
-  return game === 'poe1' ? 'filterpath:hash' : `filterpath:${game}:hash`;
-}
+import { buildSessionChannel, liveHashStorageKey } from './sessionKeys.ts';
 
 export interface BuildSession {
   state: WizardState;
@@ -58,9 +50,9 @@ interface Resolved {
   notices: string[];
 }
 
-function readLiveHash(game: GameId): string | null {
+function readLiveHash(): string | null {
   try {
-    return sessionStorage.getItem(liveHashKey(game));
+    return sessionStorage.getItem(liveHashStorageKey('poe1'));
   } catch {
     return null;
   }
@@ -71,7 +63,7 @@ function readLiveHash(game: GameId): string | null {
  * otherwise the persisted good state is restored, so a refresh or coming back
  * from another page discards the draft that was left in the URL.
  */
-function resolveInitial(game: GameId): Resolved {
+function resolveInitial(): Resolved {
   const hash = window.location.hash;
   const raw = hash.replace(/^#/, '');
   const params = new URLSearchParams(raw);
@@ -88,12 +80,10 @@ function resolveInitial(game: GameId): Resolved {
   }
 
   // `raw` equals what this tab last wrote only for our own live draft.
-  const external = raw !== '' && readLiveHash(game) !== raw;
+  const external = raw !== '' && readLiveHash() !== raw;
   if (external) {
     const parsed = parseWizardHash(hash);
-    const { rules, notices } = game === 'poe1'
-      ? loadCustomRulesWithNotices(ruleKey(parsed))
-      : loadGameCustomRulesWithNotices(game, ruleKey(parsed));
+    const { rules, notices } = loadCustomRulesWithNotices(ruleKey(parsed));
     return {
       state: parsed,
       customRules: rules,
@@ -102,7 +92,7 @@ function resolveInitial(game: GameId): Resolved {
     };
   }
 
-  const stored = game === 'poe1' ? loadGoodState() : loadGameGoodState(game);
+  const stored = loadGoodState();
   if (stored) {
     return {
       state: stored.state,
@@ -120,8 +110,8 @@ function resolveInitial(game: GameId): Resolved {
   };
 }
 
-export function useBuildSession(initialSharePending = false, game: GameId = 'poe1'): BuildSession {
-  const [initial] = useState(() => resolveInitial(game));
+export function useBuildSession(initialSharePending = false): BuildSession {
+  const [initial] = useState(resolveInitial);
   const [state, setState] = useState<WizardState>(initial.state);
   const [customRules, setCustomRules] = useState<Rule[]>(initial.customRules);
   const [good, setGood] = useState<GoodState>(initial.good);
@@ -135,11 +125,8 @@ export function useBuildSession(initialSharePending = false, game: GameId = 'poe
   // The good state is the durable copy; drafts never overwrite it.
   useEffect(() => {
     if (sharePending) return;
-    const saved = game === 'poe1'
-      ? saveGoodState(good)
-      : saveGameGoodState(game, good);
-    if (!saved) setStorageFailed(true);
-  }, [good, sharePending, game]);
+    if (!saveGoodState(good)) setStorageFailed(true);
+  }, [good, sharePending]);
 
   // Switching build loads that build's My rules. Loads and resets save their
   // rules under the key first, so reading them back here is a no-op.
@@ -156,12 +143,10 @@ export function useBuildSession(initialSharePending = false, game: GameId = 'poe
       setNotices([]);
       return;
     }
-    const { rules, notices: migrationNotices } = game === 'poe1'
-      ? loadCustomRulesWithNotices(key)
-      : loadGameCustomRulesWithNotices(game, key);
+    const { rules, notices: migrationNotices } = loadCustomRulesWithNotices(key);
     setCustomRules(rules);
     setNotices(migrationNotices);
-  }, [state, game]);
+  }, [state]);
 
   // Mirror the live state into the URL and session storage for the loot
   // simulator and shareable links.
@@ -169,25 +154,25 @@ export function useBuildSession(initialSharePending = false, game: GameId = 'poe
     if (sharePending) return;
     const hash = wizardHash(state);
     try {
-      sessionStorage.setItem(liveHashKey(game), hash);
+      sessionStorage.setItem(liveHashStorageKey('poe1'), hash);
     } catch {
       // Session storage can be blocked; the URL still carries the state.
     }
     if ('BroadcastChannel' in window) {
-      const channel = new BroadcastChannel(game === 'poe1' ? 'filterpath' : `filterpath:${game}`);
+      const channel = new BroadcastChannel(buildSessionChannel('poe1'));
       channel.postMessage({ type: 'state', hash });
       channel.close();
     }
     if (window.location.hash.slice(1) !== hash) {
       window.history.replaceState(null, '', `#${hash}`);
     }
-  }, [state, sharePending, game]);
+  }, [state, sharePending]);
 
   // A page restored from the bfcache keeps its DOM; discard the draft again.
   useEffect(() => {
     const onPageShow = (event: PageTransitionEvent) => {
       if (!event.persisted) return;
-      const stored = game === 'poe1' ? loadGoodState() : loadGameGoodState(game);
+      const stored = loadGoodState();
       if (!stored) return;
       setState(stored.state);
       setCustomRules(stored.customRules);
@@ -196,38 +181,36 @@ export function useBuildSession(initialSharePending = false, game: GameId = 'poe
     };
     window.addEventListener('pageshow', onPageShow);
     return () => window.removeEventListener('pageshow', onPageShow);
-  }, [game]);
+  }, []);
 
   const update = useCallback((patch: Partial<WizardState>) => {
     setState((previous) => {
       const next = { ...previous, ...patch };
-      if (next.mode === 'start' || game !== 'poe1') return next;
+      if (next.mode === 'start') return next;
       return { ...next, ...coerceSelection(asSelected(next)) };
     });
-  }, [game]);
+  }, []);
 
   const setRules = useCallback((rules: Rule[]) => {
     setCustomRules(rules);
     const current = stateRef.current;
     if (current.mode !== 'start') {
-      if (game === 'poe1') saveCustomRules(ruleKey(current), rules);
-      else saveGameCustomRules(game, ruleKey(current), rules);
+      saveCustomRules(ruleKey(current), rules);
     }
-  }, [game]);
+  }, []);
 
   const load = useCallback(
     (nextState: WizardState, rules: Rule[], nextNotices: string[] = []) => {
       setState(nextState);
       setCustomRules(rules);
       if (nextState.mode !== 'start') {
-        if (game === 'poe1') saveCustomRules(ruleKey(nextState), rules);
-        else saveGameCustomRules(game, ruleKey(nextState), rules);
+        saveCustomRules(ruleKey(nextState), rules);
       }
       setGood({ state: nextState, customRules: rules });
       setNotices(nextNotices);
       setSharePending(false);
     },
-    [game],
+    [],
   );
 
   const commit = useCallback((nextState: WizardState, rules: Rule[]) => {
@@ -238,10 +221,9 @@ export function useBuildSession(initialSharePending = false, game: GameId = 'poe
     setState(good.state);
     setCustomRules(good.customRules);
     if (good.state.mode !== 'start') {
-      if (game === 'poe1') saveCustomRules(ruleKey(good.state), good.customRules);
-      else saveGameCustomRules(game, ruleKey(good.state), good.customRules);
+      saveCustomRules(ruleKey(good.state), good.customRules);
     }
-  }, [good, game]);
+  }, [good]);
 
   const startNew = useCallback(() => {
     setState(DEFAULT_STATE);

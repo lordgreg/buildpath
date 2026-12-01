@@ -1,6 +1,5 @@
 import type { Rule } from '../core/filter/types.ts';
 import { shapeRules } from '../core/rules/sanitize.ts';
-import { sanitizeRule } from '../core/rules/sanitize.ts';
 import { coerceWizardState, type WizardState } from './wizardState.ts';
 import type { GameId } from '../core/games/types.ts';
 
@@ -19,6 +18,12 @@ export interface LoadedGoodState extends GoodState {
   notices: string[];
 }
 
+export interface OpaqueGameGoodState {
+  state: unknown;
+  customRules: unknown[];
+  notices: [];
+}
+
 const STORAGE_KEY = 'filterpath.good.v1';
 
 function storageKey(game: GameId): string {
@@ -26,12 +31,12 @@ function storageKey(game: GameId): string {
 }
 
 export function loadGoodState(): LoadedGoodState | null {
-  return loadGameGoodState('poe1');
+  return readPoe1GoodState();
 }
 
-export function loadGameGoodState(game: GameId): LoadedGoodState | null {
+function readPoe1GoodState(): LoadedGoodState | null {
   try {
-    const raw = localStorage.getItem(storageKey(game));
+    const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as {
       state?: unknown;
@@ -39,10 +44,25 @@ export function loadGameGoodState(game: GameId): LoadedGoodState | null {
     } | null;
     if (!parsed || typeof parsed !== 'object') return null;
     const state = coerceWizardState((parsed.state ?? {}) as Partial<WizardState>);
-    const shaped = game === 'poe1'
-      ? shapeRules(parsed.customRules)
-      : shapeRulesWithoutMigration(parsed.customRules);
+    const shaped = shapeRules(parsed.customRules);
     return { state, customRules: shaped.rules, notices: shaped.notices };
+  } catch {
+    return null;
+  }
+}
+
+export function loadGameGoodState(game: GameId): LoadedGoodState | OpaqueGameGoodState | null {
+  if (game === 'poe1') return readPoe1GoodState();
+  try {
+    const raw = localStorage.getItem(storageKey(game));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { state?: unknown; customRules?: unknown } | null;
+    if (!parsed || typeof parsed !== 'object') return null;
+    return {
+      state: parsed.state,
+      customRules: Array.isArray(parsed.customRules) ? parsed.customRules : [],
+      notices: [],
+    };
   } catch {
     return null;
   }
@@ -52,22 +72,10 @@ export function saveGoodState(good: GoodState): boolean {
   return saveGameGoodState('poe1', good);
 }
 
-function shapeRulesWithoutMigration(input: unknown): { rules: Rule[]; notices: string[] } {
-  if (!Array.isArray(input)) return { rules: [], notices: [] };
-  const rules: Rule[] = [];
-  const notices: string[] = [];
-  for (const entry of input) {
-    const shaped = sanitizeRule(entry);
-    if (!shaped) continue;
-    rules.push(shaped.rule);
-    if (shaped.problem) {
-      notices.push(`Rule "${shaped.rule.comment?.trim() || shaped.rule.id || 'custom rule'}" is disabled: ${shaped.problem}.`);
-    }
-  }
-  return { rules, notices };
-}
-
-export function saveGameGoodState(game: GameId, good: GoodState): boolean {
+export function saveGameGoodState(
+  game: GameId,
+  good: { state: unknown; customRules: unknown[] },
+): boolean {
   try {
     localStorage.setItem(
       storageKey(game),

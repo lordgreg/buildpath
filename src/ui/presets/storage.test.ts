@@ -7,6 +7,7 @@ import {
   listBuilds,
   listGameBuilds,
   saveGameBuild,
+  updateGameBuild,
   saveBuild,
   updateBuild,
 } from './storage.ts';
@@ -157,5 +158,16 @@ describe('saved builds', () => {
     deleteGameBuild('poe2', poe2.id);
     expect(listBuilds()).toEqual([poe1]);
     expect(data.has('filterpath.builds.v1')).toBe(false);
+  });
+
+  it('never applies the PoE 1 preset hash to PoE 2 builds', () => {
+    const state = { game: 'poe2', selection: { futureField: true } };
+    const created = saveGameBuild('poe2', 'opaque', state, [{ futureRule: true }]);
+    expect(created.presetVersion).toBeUndefined();
+    expect(created.state).toEqual(state);
+    const updated = updateGameBuild('poe2', created.id, 'updated', state, [], 'poe2-hash');
+    expect(updated?.presetVersion).toBe('poe2-hash');
+    expect(updated?.customRules).toBeUndefined();
+    expect(updateGameBuild('poe2', created.id, 'unknown version', state)?.presetVersion).toBeUndefined();
   });
 });

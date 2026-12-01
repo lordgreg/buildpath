@@ -15,6 +15,16 @@ export interface SavedBuild {
   customRules?: Rule[];
 }
 
+export interface GameSavedBuild {
+  id: string;
+  name: string;
+  createdAt: string;
+  updatedAt?: string;
+  presetVersion?: string;
+  state: unknown;
+  customRules?: unknown[];
+}
+
 const STORAGE_KEY = 'filterpath.builds.v2';
 const LEGACY_KEY = 'filterpath.builds.v1';
 
@@ -36,7 +46,7 @@ function discardLegacy(): void {
   discardLegacyBuilds();
 }
 
-function readAll(game: GameId = 'poe1'): SavedBuild[] {
+function readAll(game: GameId = 'poe1'): GameSavedBuild[] {
   if (game === 'poe1') discardLegacy();
   try {
     const raw = localStorage.getItem(storageKey(game));
@@ -44,19 +54,19 @@ function readAll(game: GameId = 'poe1'): SavedBuild[] {
     const parsed = JSON.parse(raw) as unknown;
     if (!Array.isArray(parsed)) return [];
     return parsed.filter(
-      (entry): entry is SavedBuild =>
+      (entry): entry is GameSavedBuild =>
         !!entry &&
         typeof entry === 'object' &&
-        typeof (entry as SavedBuild).id === 'string' &&
-        typeof (entry as SavedBuild).name === 'string' &&
-        typeof (entry as SavedBuild).state === 'object',
+        typeof (entry as GameSavedBuild).id === 'string' &&
+        typeof (entry as GameSavedBuild).name === 'string' &&
+        typeof (entry as GameSavedBuild).state === 'object',
     );
   } catch {
     return [];
   }
 }
 
-function writeAll(builds: SavedBuild[], game: GameId = 'poe1'): void {
+function writeAll(builds: GameSavedBuild[], game: GameId = 'poe1'): void {
   try {
     localStorage.setItem(storageKey(game), JSON.stringify(builds));
   } catch {
@@ -64,17 +74,15 @@ function writeAll(builds: SavedBuild[], game: GameId = 'poe1'): void {
   }
 }
 
-function cloneRules(rules?: Rule[]): Rule[] | undefined {
-  return rules && rules.length > 0
-    ? (JSON.parse(JSON.stringify(rules)) as Rule[])
-    : undefined;
+function versionFor(game: GameId, supplied?: string): string | undefined {
+  return game === 'poe1' ? supplied ?? PRESET_VERSION : supplied;
 }
 
 export function listBuilds(): SavedBuild[] {
-  return listGameBuilds('poe1');
+  return listGameBuilds('poe1') as SavedBuild[];
 }
 
-export function listGameBuilds(game: GameId): SavedBuild[] {
+export function listGameBuilds(game: GameId): GameSavedBuild[] {
   return readAll(game).sort((a, b) =>
     (b.updatedAt ?? b.createdAt).localeCompare(a.updatedAt ?? a.createdAt),
   );
@@ -85,23 +93,27 @@ export function saveBuild(
   state: WizardState,
   customRules?: Rule[],
 ): SavedBuild {
-  return saveGameBuild('poe1', name, state, customRules);
+  return saveGameBuild('poe1', name, state, customRules, PRESET_VERSION) as SavedBuild;
 }
 
 export function saveGameBuild(
   game: GameId,
   name: string,
-  state: WizardState,
-  customRules?: Rule[],
-  presetVersion: string = PRESET_VERSION,
-): SavedBuild {
-  const rules = cloneRules(customRules);
-  const build: SavedBuild = {
+  state: unknown,
+  customRules?: unknown[],
+  presetVersion?: string,
+): GameSavedBuild {
+  const rules = customRules && customRules.length > 0
+    ? JSON.parse(JSON.stringify(customRules)) as unknown[]
+    : undefined;
+  const build: GameSavedBuild = {
     id: `build-${Date.now()}`,
     name: name.trim() || 'Untitled build',
     createdAt: new Date().toISOString(),
-    presetVersion,
-    state: JSON.parse(JSON.stringify(state)) as WizardState,
+    ...(versionFor(game, presetVersion)
+      ? { presetVersion: versionFor(game, presetVersion) }
+      : {}),
+    state: JSON.parse(JSON.stringify(state)) as unknown,
     ...(rules ? { customRules: rules } : {}),
   };
   writeAll([...readAll(game), build], game);
@@ -115,30 +127,35 @@ export function updateBuild(
   state: WizardState,
   customRules?: Rule[],
 ): SavedBuild | null {
-  return updateGameBuild('poe1', id, name, state, customRules);
+  return updateGameBuild('poe1', id, name, state, customRules, PRESET_VERSION) as SavedBuild | null;
 }
 
 export function updateGameBuild(
   game: GameId,
   id: string,
   name: string,
-  state: WizardState,
-  customRules?: Rule[],
-  presetVersion: string = PRESET_VERSION,
-): SavedBuild | null {
+  state: unknown,
+  customRules?: unknown[],
+  presetVersion?: string,
+): GameSavedBuild | null {
   const builds = readAll(game);
   const index = builds.findIndex((build) => build.id === id);
   if (index < 0) return null;
   const previous = builds[index]!;
-  const rules = cloneRules(customRules);
-  const build: SavedBuild = {
+  const rules = customRules && customRules.length > 0
+    ? JSON.parse(JSON.stringify(customRules)) as unknown[]
+    : undefined;
+  const build: GameSavedBuild = {
     ...previous,
     name: name.trim() || 'Untitled build',
     updatedAt: new Date().toISOString(),
-    presetVersion,
-    state: JSON.parse(JSON.stringify(state)) as WizardState,
+    ...(versionFor(game, presetVersion)
+      ? { presetVersion: versionFor(game, presetVersion) }
+      : {}),
+    state: JSON.parse(JSON.stringify(state)) as unknown,
     ...(rules ? { customRules: rules } : {}),
   };
+  if (!versionFor(game, presetVersion)) delete build.presetVersion;
   if (!rules) delete build.customRules;
   builds[index] = build;
   writeAll(builds, game);

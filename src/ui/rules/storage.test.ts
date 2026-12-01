@@ -108,4 +108,10 @@ describe('custom rule storage', () => {
     expect(loadGameCustomRules('poe2', 'family:bow')).toEqual(rule);
     expect(loadCustomRules('family:bow')[0]?.action).toBe('Hide');
   });
+
+  it('round-trips PoE 2 rule fields without applying the PoE 1 sanitizer', () => {
+    const futureRules = [{ futureCondition: { tags: ['poe2-only'] }, action: 'Show' }];
+    saveGameCustomRules('poe2', 'same-key', futureRules);
+    expect(loadGameCustomRules('poe2', 'same-key')).toEqual(futureRules);
+  });
 });

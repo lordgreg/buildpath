@@ -31,22 +31,32 @@ function transaction<T>(
     (database) =>
       new Promise<T>((resolve, reject) => {
         const tx = database.transaction(STORE, mode);
-        const request = run(tx.objectStore(STORE));
+        let settled = false;
+        const settle = (error?: DOMException | null) => {
+          if (settled) return;
+          settled = true;
+          database.close();
+          if (error) reject(error);
+          else resolve(result);
+        };
         let result: T;
+        let request: IDBRequest<T>;
+        try {
+          request = run(tx.objectStore(STORE));
+        } catch (error) {
+          tx.abort();
+          reject(error);
+          return;
+        }
         const onSuccess = request.onsuccess;
         request.onsuccess = (event) => {
           onSuccess?.call(request, event);
           result = request.result;
         };
-        request.onerror = () => reject(request.error);
-        tx.oncomplete = () => {
-          database.close();
-          resolve(result);
-        };
-        tx.onerror = () => {
-          database.close();
-          reject(tx.error);
-        };
+        request.onerror = () => settle(request.error);
+        tx.oncomplete = () => settle();
+        tx.onerror = () => settle(tx.error);
+        tx.onabort = () => settle(tx.error ?? new DOMException('Transaction aborted', 'AbortError'));
       }),
   );
 }
@@ -111,7 +121,7 @@ export async function saveWriteSnapshot(snapshot: WriteSnapshot, game: GameId = 
       const request = store.get(snapshotKey);
       request.onsuccess = () => {
         const snapshots = request.result && typeof request.result === 'object'
-          ? request.result as Record<string, WriteSnapshot>
+          ? { ...request.result as Record<string, WriteSnapshot> }
           : {};
         snapshots[snapshot.fileName.toLowerCase()] = snapshot;
         store.put(snapshots, snapshotKey);
@@ -131,7 +141,7 @@ export async function clearWriteSnapshot(fileName: string, game: GameId = 'poe1'
       const request = store.get(snapshotKey);
       request.onsuccess = () => {
         const snapshots = request.result && typeof request.result === 'object'
-          ? request.result as Record<string, WriteSnapshot>
+          ? { ...request.result as Record<string, WriteSnapshot> }
           : {};
         delete snapshots[fileName.toLowerCase()];
         store.put(snapshots, snapshotKey);
