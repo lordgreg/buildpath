@@ -1,17 +1,17 @@
 # PoE 2 game-data source feasibility
 
-Status: Phase 0 research only. No PoE 2 data is added to BuildPath.
-Research performed 2026-12-01. This is a technical/source-rights assessment,
-not legal advice.
+Status: Phase 0 research plus the 2026-12-01 owner readiness decisions. No
+PoE 2 data is added to BuildPath yet. This is a technical/source-rights
+assessment, not legal advice.
 
 ## Decision
 
-- **RePoE's separately published PoE 2 dataset is the first-choice technical
-  candidate for a filter-data source**, not the PoE 1 root export. Its pinned
+- **RePoE's separately published PoE 2 dataset is the selected technical
+  source for filter data**, not the PoE 1 root export. Its pinned
   snapshot has item classes, bases, player classes, gems and tags, with a
-  reported game/export version and reproducible file hashes. It is not approved
-  for production extraction or publication until patch/client compatibility
-  and data-use terms are reviewed.
+  reported game/export version and reproducible file hashes. On 2026-12-01 the
+  owner accepted the residual risk of using it for a minimal derived registry;
+  that is a risk acceptance, not legal clearance or GGG approval.
 - The rights finding is **unresolved rights, not an observed lack of upstream
   activity**: the pinned PoE 2 repository has recent commits, but no separate
   data license/grant. RePoE's source documentation identifies GGG as owner of
@@ -20,11 +20,32 @@ not legal advice.
 - **Do not use the PoE 1 root dataset as a PoE 2 fallback.** The RePoE website
   explicitly distinguishes its PoE 1 root export from the separately
   generated PoE 2 export. Keep the two game namespaces independent.
-- Source approval gates production extraction/publication in **#57 and its
-  dependents**. It does not block independent Phase 1 architecture work in
-  **#52–#56**. This report does not implement that work or ingest data.
+- The A03 conditions, not this report, gate production extraction/publication
+  in **#57 and its dependents**. They do not block independent Phase 1
+  architecture work in **#52–#56** or synthetic fixture work. This report does
+  not implement that work or ingest data.
 - No GGG API calls, game builds scraping, ingestion, or Phase 1 extractor work
   was performed.
+
+### Owner risk acceptance (2026-12-01)
+
+Recorded in [#91](https://github.com/lordgreg/buildpath/issues/91) A03. The
+legal finding above is unchanged. The decision is to accept residual risk under
+these conditions:
+
+- Pin `repoe-fork/poe2` at `4eb0262760c83dde068921479bfa689bb9d576cd` /
+  export `0.5.5.10`.
+- Publish only the minimal derived registry needed to emit filters: reviewed,
+  client-validated base names, class names and tags actually used.
+- Do not vendor or publish raw RePoE/GGG tables, or expose a general data API.
+- Keep RePoE attribution and the GGG non-affiliation disclaimer.
+- Keep production publication off until target-build validation and the
+  remaining #91 conditions are met.
+- Keep a removal path: if GGG objects, remove the data and affected filters.
+
+The target validation reference is Steam build `26744644` (client tag `0.5.5h`,
+engine revision `329201`), paired with RePoE export `0.5.5.10`. The pairing is
+not a proven release equivalence.
 
 ## Scope and terminology
 
@@ -47,7 +68,7 @@ that a string is accepted by the filter language.
 | Candidate | Coverage observed | Version, completeness and freshness evidence | Rights and suitability |
 |---|---|---|---|
 | [GGG developer data exports](https://www.pathofexile.com/developer/docs/data) and [file formats](https://www.pathofexile.com/developer/docs/game) | Official data exports page says GGG does not officially provide in-game data outside supported APIs, except PoE 2 passive trees. The listed PoE 2 export is [`grindinggear/poe2-skilltree-export`](https://github.com/grindinggear/poe2-skilltree-export/tree/bd87e6512c92b868542eddfb1ba4ea8b6dc2da36); it does not supply item classes, bases, gems, or tags. File-format docs describe filters and the PoE 2 build planner, not those catalogs. | No official snapshot of the requested catalogs exists to count or compare. This means official target-catalog coverage is unavailable, not that those game categories have zero entries. | Best authority for what GGG publishes. No redistribution grant for the missing categories was located. Do not query undocumented endpoints or infer permission from public availability. |
-| [RePoE PoE 2 export](https://repoe-fork.github.io/poe2/) from [`repoe-fork/poe2`](https://github.com/repoe-fork/poe2/tree/4eb0262760c83dde068921479bfa689bb9d576cd) | The immutable snapshot contains all six target tables: `base_items`, `item_classes`, `characters`, `skill_gems`, `gem_tags`, and `tags`. Detailed row counts and hashes are below. The RePoE site README at pinned `repoe-fork/repoe-fork.github.io` commit `ec2ce829d57ce019bf0a8eb259df1c76909f7dc9` links `/poe2` to this separate export, and `/pob-data/poe2` to the separate PoB export. | `exported-version.txt` and `version.txt` both say `0.5.5.10`; the generated page title also reports “PoE2 version 0.5.5.10.” The data-repo commit is `4eb0262760c83dde068921479bfa689bb9d576cd`, dated 2026-11-29, two days before this report. This is a specific export/game version and observed repository update recency, **not** a measured lag from the latest live GGG patch. No independent official current-build comparison was made. | The pinned PoE 2 data repo has no separate license file or data-use grant. RePoE's source README says GGG owns the contents of data files; its MIT `LICENSE.md` explicitly conditions use/publication of generated data on GGG's terms. Attribution is not permission. Best technical candidate, conditional on patch/client validation and terms review; not cleared for production publication. |
+| [RePoE PoE 2 export](https://repoe-fork.github.io/poe2/) from [`repoe-fork/poe2`](https://github.com/repoe-fork/poe2/tree/4eb0262760c83dde068921479bfa689bb9d576cd) | The immutable snapshot contains all six target tables: `base_items`, `item_classes`, `characters`, `skill_gems`, `gem_tags`, and `tags`. Detailed row counts and hashes are below. The RePoE site README at pinned `repoe-fork/repoe-fork.github.io` commit `ec2ce829d57ce019bf0a8eb259df1c76909f7dc9` links `/poe2` to this separate export, and `/pob-data/poe2` to the separate PoB export. | `exported-version.txt` and `version.txt` both say `0.5.5.10`; the generated page title also reports “PoE2 version 0.5.5.10.” The data-repo commit is `4eb0262760c83dde068921479bfa689bb9d576cd`, dated 2026-11-29, two days before this report. This is a specific export/game version and observed repository update recency, **not** a measured lag from the latest live GGG patch. No independent official release equivalence was established. | The pinned PoE 2 data repo has no separate license file or data-use grant. RePoE's source README says GGG owns the contents of data files; its MIT `LICENSE.md` explicitly conditions use/publication of generated data on GGG's terms. Attribution is not permission. Selected technical source under the 2026-12-01 owner risk acceptance above; not legal clearance or GGG approval. |
 | [RePoE PoB data export](https://repoe-fork.github.io/pob-data/poe2/) from [`repoe-fork/pob-data`](https://github.com/repoe-fork/pob-data/tree/023a09fa89919a71dde93fd55cb1df8cd5982061) | Separate PoB-derived dataset. Pinned sample has 966 `Gems.json` rows, 347 body bases, and 16 wand bases. It is not the same schema or full base/tag registry: `Bases` is split by equipment category, and the sample does not provide RePoE's complete item-class/tag tables. | Repo commit `023a09fa89919a71dde93fd55cb1df8cd5982061` is dated 2026-11-26. The published index at research time identified “Path of Building PoE 2 v0.23.1”; that is a PoB data/export version, not a GGG game patch. The five-day repository age is not a measured game-data lag. | Export repo has no explicit license in the pinned tree. Its source is PoB code/data; rights in PoB code and GGG-derived game content remain distinct. Useful as a secondary comparison, not the primary filter registry or permission evidence. |
 | [LocalIdentity/poe2-data](https://github.com/LocalIdentity/poe2-data/tree/6a49dbd72e745d338958525c4c570b4891719c72) | Older converted dump has similarly named base/item-class/character/gem/tag files. Its one-time structural sample is superseded by the larger, versioned RePoE PoE 2 sample above. | Pinned commit date is 2025-01-21. The commit subject is `0.1.1`; there are no repository tags, version files, or game patch/build identifier in the pinned tree. README only credits `poe2-datconverter`. Thus `0.1.1` is a commit message, **not** verified converter version or game version. Its 679-day repository age is not measured game-data lag. | No license file or data-use grant was present in the pinned repository tree. The README disclaimer is not a license. Keep only as historical comparison; no need to make it a competing preferred source. |
 
