@@ -36,5 +36,19 @@ describe('site entrypoints', () => {
 
     expect(runLandingScript(legacyHash)).toEqual([`./filter.html${legacyHash}`]);
     expect(runLandingScript('')).toEqual([]);
+    expect(runLandingScript('#game=poe2&mode=start')).toEqual([
+      './filter.html#game=poe2&mode=start',
+    ]);
+  });
+
+  it('guards the builder and simulator before mounting their PoE 1 sessions', () => {
+    const wizard = read('src/ui/Wizard.tsx');
+    const demo = read('src/ui/DemoPage.tsx');
+    expect(wizard.indexOf('if (game !== \'poe1\')')).toBeLessThan(
+      wizard.indexOf('return <Poe1Wizard />'),
+    );
+    expect(demo.indexOf('if (game !== \'poe1\')')).toBeLessThan(
+      demo.indexOf('return <Poe1DemoPage />'),
+    );
   });
 });

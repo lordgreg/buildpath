@@ -55,6 +55,7 @@ import {
   wizardHash,
   type WizardState,
 } from './wizardState.ts';
+import { GameUnavailable, gameFromHash } from './gameRoute.tsx';
 
 const PHASES: { id: Phase; label: string; hint: string }[] = [
   { id: 'leveling', label: 'Leveling', hint: 'Acts, tightens by area level' },
@@ -133,7 +134,7 @@ function OptionButton({
   );
 }
 
-export default function Wizard() {
+function Poe1Wizard() {
   const {
     state,
     customRules,
@@ -261,7 +262,8 @@ export default function Wizard() {
   );
 
   const makePayload = () => ({
-    v: 1 as const,
+    v: 2 as const,
+    game: 'poe1' as const,
     label: filter?.archetype.name ?? '',
     presetVersion: PRESET_VERSION,
     state,
@@ -441,6 +443,9 @@ export default function Wizard() {
   const importCode = async (code: string): Promise<string | null> => {
     try {
       const payload = await decodeShare(code);
+      if ((payload.v === 1 ? 'poe1' : payload.game) !== 'poe1') {
+        return 'This share code is for a different or unavailable game.';
+      }
       const importedState = payload.state
         ? coerceWizardState(payload.state as Partial<WizardState>)
         : state;
@@ -1326,4 +1331,16 @@ export default function Wizard() {
       </div>
     </div>
   );
+}
+
+export default function Wizard() {
+  const [hash, setHash] = useState(() => window.location.hash);
+  useEffect(() => {
+    const onHashChange = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+  const game = gameFromHash(hash);
+  if (game !== 'poe1') return <GameUnavailable game={game} />;
+  return <Poe1Wizard />;
 }

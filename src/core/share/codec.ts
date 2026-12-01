@@ -1,5 +1,6 @@
 import type { Rule } from '../filter/types.ts';
 import { shapeRules } from '../rules/sanitize.ts';
+import type { GameId } from '../games/types.ts';
 
 export const SHARE_CODE_LIMIT = 8000;
 
@@ -10,7 +11,8 @@ export const MAX_CODE_LENGTH = 64_000;
 export const MAX_PAYLOAD_BYTES = 256 * 1024;
 
 export interface SharePayload {
-  v: 1;
+  v: 1 | 2;
+  game?: GameId;
   label: string;
   presetVersion: string;
   /** Whole build state (mode, selection, phase, strictness, theme). */
@@ -97,13 +99,17 @@ async function deflate(bytes: Uint8Array): Promise<Uint8Array> {
 export async function encodeShare(
   payload: SharePayload,
 ): Promise<{ code: string; tooLarge: boolean }> {
+  if (payload.v === 2 && payload.game === undefined) {
+    throw new Error('Invalid share code');
+  }
+  const version = payload.v === 2 ? 2 : 1;
   const json = encoder.encode(JSON.stringify(payload));
   let code: string;
 
   if (typeof CompressionStream === 'undefined') {
-    code = `r1.${bytesToBase64Url(json)}`;
+    code = `r${version}.${bytesToBase64Url(json)}`;
   } else {
-    code = `d1.${bytesToBase64Url(await deflate(json))}`;
+    code = `d${version}.${bytesToBase64Url(await deflate(json))}`;
   }
 
   return { code, tooLarge: code.length > SHARE_CODE_LIMIT };
@@ -126,14 +132,16 @@ export async function decodeShare(code: string): Promise<SharePayload> {
   }
 
   const [prefix, data] = [trimmed.slice(0, 3), trimmed.slice(3)];
+  const formatVersion = prefix === 'd1.' || prefix === 'r1.' ? 1
+    : prefix === 'd2.' || prefix === 'r2.' ? 2 : null;
 
   let bytes: Uint8Array;
-  if (prefix === 'd1.') {
+  if (prefix === 'd1.' || prefix === 'd2.') {
     if (typeof DecompressionStream === 'undefined') {
       throw new Error('This browser cannot decompress share codes');
     }
     bytes = await inflateBounded(base64UrlToBytes(data));
-  } else if (prefix === 'r1.') {
+  } else if (prefix === 'r1.' || prefix === 'r2.') {
     bytes = base64UrlToBytes(data);
     if (bytes.byteLength > MAX_PAYLOAD_BYTES) {
       throw new Error('Share code is too large');
@@ -148,9 +156,13 @@ export async function decodeShare(code: string): Promise<SharePayload> {
   } catch {
     throw new Error('Invalid share code');
   }
-  if (!isPlainObject(parsed) || parsed.v !== 1) {
+  if (!isPlainObject(parsed) || parsed.v !== formatVersion) {
     throw new Error('Invalid share code');
   }
+  if (parsed.v === 2 && parsed.game !== 'poe1' && parsed.game !== 'poe2') {
+    throw new Error('Invalid share code');
+  }
+  if (parsed.v === 1 && 'game' in parsed) throw new Error('Invalid share code');
 
   const payload = parsed as unknown as SharePayload;
   const present = RULE_KEYS.filter((key) => key in payload);
@@ -159,6 +171,7 @@ export async function decodeShare(code: string): Promise<SharePayload> {
   }
 
   for (const key of present) {
+    if (payload.v === 2 && payload.game === 'poe2') continue;
     payload[key] = shapeRules(payload[key]).rules;
   }
 

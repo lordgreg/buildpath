@@ -10,6 +10,7 @@ import {
   type WizardState,
 } from './wizardState.ts';
 import LootSimulator from './demo/LootSimulator.tsx';
+import { GameUnavailable, gameFromHash } from './gameRoute.tsx';
 
 function latestBuilderHash(): string | null {
   try {
@@ -19,7 +20,7 @@ function latestBuilderHash(): string | null {
   }
 }
 
-export default function DemoPage() {
+function Poe1DemoPage() {
   const [state, setState] = useState<WizardState>(() => {
     if (!window.location.hash) {
       const latest = latestBuilderHash();
@@ -122,4 +123,16 @@ export default function DemoPage() {
       builderHash={wizardHash(state)}
     />
   );
+}
+
+export default function DemoPage() {
+  const [hash, setHash] = useState(() => window.location.hash);
+  useEffect(() => {
+    const onHashChange = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+  const game = gameFromHash(hash);
+  if (game !== 'poe1') return <GameUnavailable game={game} />;
+  return <Poe1DemoPage />;
 }

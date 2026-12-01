@@ -74,6 +74,46 @@ describe('share codes', () => {
     expect(await decodeShare(code)).toEqual(payload);
   });
 
+  it('round-trips explicit-game rules-only and full payloads', async () => {
+    for (const payload of [
+      { v: 2 as const, game: 'poe2' as const, label: 'Rules', presetVersion: 'x', rules },
+      {
+        v: 2 as const,
+        game: 'poe1' as const,
+        label: 'Full',
+        presetVersion: 'x',
+        state: { mode: 'family' },
+        customRules: rules,
+      },
+    ]) {
+      const { code } = await encodeShare(payload);
+      expect(code.startsWith('d2.') || code.startsWith('r2.')).toBe(true);
+      expect(await decodeShare(code)).toEqual(payload);
+    }
+  });
+
+  it('rejects a payload/version prefix mismatch and missing game identity', async () => {
+    const raw = btoa(JSON.stringify({
+      v: 2, game: 'poe1', label: 'x', presetVersion: 'x', rules: [],
+    })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    await expect(decodeShare(`r1.${raw}`)).rejects.toThrow('Invalid share code');
+    await expect(encodeShare({
+      v: 2, label: 'x', presetVersion: 'x', rules: [],
+    } as SharePayload)).rejects.toThrow('Invalid share code');
+  });
+
+  it('does not apply PoE 1 rule shaping to explicit PoE 2 payloads', async () => {
+    const payload = {
+      v: 2 as const,
+      game: 'poe2' as const,
+      label: 'PoE 2',
+      presetVersion: 'x',
+      rules: [{ action: 'Invalid' }],
+    };
+    const { code } = await encodeShare(payload as unknown as SharePayload);
+    expect(await decodeShare(code)).toEqual(payload);
+  });
+
   it('marks large payloads as too large', async () => {
     const payload: SharePayload = {
       v: 1,
