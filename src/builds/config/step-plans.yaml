@@ -1987,7 +1987,7 @@ profiles:
       lookFor:
         - slot: "Weapon"
           mods: ["Spell damage", "Cast speed", "Fire or Lightning damage"]
-          note: "A rare sceptre is the first real upgrade."
+          note: "A rare wand is the first real upgrade."
         - slot: "Body Armour"
           mods: ["4-link", "Life", "Resistances"]
           note: "Four links carry the campaign."
@@ -2023,7 +2023,7 @@ profiles:
       lookFor:
         - slot: "Weapon"
           mods: ["+1 to Level of Lightning Skill Gems", "Spell damage", "Cast speed"]
-          note: "The sceptre is the damage slot."
+          note: "The wand is the damage slot."
         - slot: "Body Armour"
           mods: ["5-link", "Life", "Resistances"]
           note: "Increased Critical Strikes and Increased Critical Damage go in."

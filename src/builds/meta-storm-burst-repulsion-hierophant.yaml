@@ -171,9 +171,9 @@ tree:
   keystones:
     - Ancestral Bond
     - Mind Over Matter
-  # Trade Galvanic Hammer and Storm Weaver for Dynamo and Arcane Potency.
+  # Trade the wand plan's spare branches for Dynamo and Arcane Potency.
   planSwap:
-    remove: [24677, 27134, 32455, 40366, 58763, 60619, 61950, 63963]
+    remove: [3644, 6289, 14930, 32455, 40366, 48287, 58763, 63963]
     add: [7444, 16775, 24256, 34906, 36452, 46842, 46910, 63398]
 steps:
   leveling:
@@ -680,8 +680,21 @@ changelog:
       - "Reworked to follow the source progression: Rolling Magma and Holy Flame Totem, Firestorm at 28, base Storm Burst totem at 31, transfigured gem after the campaign."
       - "Added an endgame minmax step from the ladder loadouts."
       - "Minmax no longer runs Empower in the utility link; it raised Clarity's reservation and cost damage. The helmet carries More Duration instead of the dead Efficacy socket."
+  - season: covens
+    date: 2026-12-01
+    notes:
+      - "The damage weapon is a wand at every budget, not a sceptre; the filter now highlights wands only."
+      - "Every budget wears a Heavy Belt for the Strength implicit; the filter highlights that base only."
 filter:
   slots:
+    # Every budget wears a Heavy Belt for the Strength implicit; the class-wide
+    # Belt target would otherwise highlight Studded and Chain belts this build
+    # never equips.
+    belt:
+      itemClasses:
+        - Belt
+      bases:
+        - Heavy Belt
     offhand:
       itemClasses:
         - Shield
