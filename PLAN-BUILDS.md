@@ -1,10 +1,11 @@
 # BuildPath — Plan
 
-> Revision 26. Revision 25 removed the completed phase narratives, spike table
-> and revision history; the shipped state is summarised in §11, and the next
-> breadth pass is the 10-build backlog in §16. Revision 26 records the step
-> model (D32–D37) that shipped in 0.79.0: §7.1, §8, §9 and §10 describe the
-> three roots and their sub-steps instead of the six checkpoint keys.
+> Revision 27 records the PoE 2 guide decision (D38, §4.1). Revision 25 removed
+> the completed phase narratives, spike table and revision history; §11
+> summarises that PoE 1 milestone, and §16 records its breadth backlog.
+> Revision 26 records the step model (D32–D37) that shipped in 0.79.0:
+> §7.1, §8, §9 and §10 describe the three roots and their sub-steps instead
+> of the six checkpoint keys.
 
 Verified build guides, with the loot filter as one output instead of the whole
 product.
@@ -16,8 +17,9 @@ renderings of it.
 
 Read [PLAN.md](./PLAN.md) first for the constraints that shaped the filter
 engine (BaseType namespace, no OAuth, static hosting, deterministic emit).
-Nothing here re-litigates those. This document records what is new, what is
-deliberately re-opened, and why.
+The existing guide model, PoB tooling, rules, checkpoints, examples and
+historical evidence below describe PoE 1. D38 records the approved PoE 2 guide
+scope; it does not extend the shipped catalogue to PoE 2.
 
 ---
 
@@ -48,8 +50,8 @@ Corollaries, each of which is a test in this repo's style:
   through placeholders resolved from the build JSON (§12.2).
 - **Every published build is a PoB code that loads clean**, generated from the
   build JSON, round-tripped through PoB's parser in CI.
-- **"Best" is replaced by "passes the published gates"**, with the gate report
-  visible on the page.
+- **"Verified" means "passes the published gates"**, with the gate report
+  visible on the page. It does not mean "best".
 - **SSF is the gate, not a badge.** Trade only changes ordering and upgrade
   paths.
 
@@ -74,8 +76,8 @@ say that, not the reverse.
 | # | Decision |
 |---|---|
 | D1 | Breadth tier: per-ascendancy pages only where a gate-passing build exists. No popularity claims anywhere, because there is no population data (S2–S5). |
-| D2 | "Best possible" = passes published gates, PoB code attached. No subjective verdict. |
-| D3 | Machine gates publish; humans review prose only. |
+| D2 | Verification means passing published gates with a PoB code attached, not a verdict about gameplay quality. |
+| D3 | Machine gates decide verification. Human review of prose and editorial ratings does not replace verification (see §4.1). |
 | D4 | Spike the public ladder API and re-open PLAN.md §2.3 with evidence. **Closed:** the spike ran (S2–S5) and the recorded decision stands — no ladder ingest of any kind. |
 | D5 | No session cookies, ever. Triggered in P0: character trees answer `Forbidden`, so there is no ladder ingest. |
 | D6 | PoB pinned as a **CI-only** oracle (Lua). Never in the browser, never a runtime dependency. |
@@ -85,7 +87,7 @@ say that, not the reverse.
 | D10 | Filter phases stay `leveling \| endgame` × `soft \| strict \| uber`. A true third phase is backlog. |
 | D11 | Rename to **BuildPath**. Repo and directory already renamed; the code-side rename is two queued commits. |
 | D12 | Nightly **verification** refresh (patch facts + gates, no fetching from pathofexile.com); publisher enforces a 72h age gate per league; weekly re-verification. |
-| D13 | Site: rebrand in place at the existing Pages deploy. No second repo until 1.0, then revisit `src/core` extraction. |
+| D13 | Site: rebrand in place at the existing Pages deploy. The multi-game decision keeps one repo and site; sharing the core does not require extracting a package. |
 | D14 | Build data: reviewed YAML seeds (`src/builds/`) + pipeline output committed as JSON. |
 | D15 | Filter gains `mode=build`; a build's `SlotSpec`s override family/ascendancy. Reuses the existing resolve/emit path. |
 | D16 | Leveling gems: reviewed YAML, model-drafted, human-signed. Leveling tree: derived, never invented. No per-act quest-reward table in v1. |
@@ -100,7 +102,7 @@ say that, not the reverse.
 | D25 | `factsHash` covers a **declared** input list per guide section, not every resolvable path. |
 | D26 | One build per (main skill, ascendancy). A second seed for a pair is rejected, never published as a near-duplicate under a suffixed id. |
 | D27 | The game patch identity comes from the PoB tag. While PoB has no tag for the live patch, nothing is verified and the site says **"waiting for PoB"** rather than verifying against last patch's data. |
-| D31 | **No pathofexile.com API calls, ever** — not in CI, not in the browser, not once. Build content is hand-curated; the oracle is PoB; the only network calls in the repo remain the existing RePoE export and poe.ninja economy refresh. |
+| D31 | **No pathofexile.com API calls, ever** — not in CI, not in the browser, not once. Build content is hand-curated; PoE 1 verification uses pinned PoB, not GGG APIs. |
 | D28 | Prose is drafted at most twice, then either signed or published as `auto-retry`; breadth pages are `auto-breadth`. A build publishes when its `summary` is `signed` or `auto-breadth`. Every section records its sign-off. |
 | D29 | Ascendancy points are explicit per lab: `ascendancyOrder` entries carry `{ node, lab }`, and each checkpoint assumes the labs reachable by that act. |
 | D30 | Leveling point budgets are a reviewed per-patch YAML, never derived from quest count at runtime. |
@@ -110,8 +112,35 @@ say that, not the reverse.
 | D35 | A sub-step is measured only when it declares `measure: true`. An unmeasured sub-step requires a `reason` and renders as "not measured"; R2 applies to measured sub-steps. PoB runs do not grow with editorial steps. |
 | D36 | `watch` (what changes at this step) is authored inline in the seed. `lookFor` and `crafting` stay in `step-plans.yaml`, keyed by **checkpoint band**; a profile may add a step-id key that wins when two steps share a band and need different advice. |
 | D37 | Thresholds are per root band with per-sub-step overrides, and calibration samples **one sub-step per band per build**, so measured steps can grow without silently growing the calibration set. |
+| D38 | PoE 2 filters ship first. Verified guides require a separate, reproducible PoE 2 verification pipeline (§4.1). |
 
-## 5. Requirements
+### 4.1 PoE 2 guide verification
+
+**Approved, not implemented.** The
+[multi-game decision](./PLAN.md#11-multi-game-architecture-decision) keeps
+filters and guides on the same site but gives PoE 2 independent game data,
+patch facts, generated artifacts and build verification.
+
+- Publish a PoE 2 guide as verified only with a pinned verifier and current
+  PoE 2 patch facts. Measure the advertised progression, reproduce the
+  results within documented tolerances, and publish a report showing all
+  required calibrated gates pass at every measured checkpoint. Publish a
+  build code that round-trips through the verifier: what the player imports
+  must match the measured configuration. Missing, stale, failed or
+  unreproducible evidence means no verified publication. Do not substitute
+  PoE 1 data, thresholds or measurements, or publish estimates as verified.
+- The [#50 feasibility check](https://github.com/lordgreg/buildpath/issues/50)
+  tests pinned headless Path of Building 2 against desktop measurements,
+  repeatability and state isolation. A NO-GO blocks verified PoE 2 guides,
+  not PoE 2 filters or any PoE 1 feature. This decision does not record a
+  feasibility result or prescribe PoE 2 checkpoints, metrics or thresholds.
+- Keep gate validation (did the build meet the floors?), the deterministic
+  checkpoint grade (is the plan ready?) and editorial gameplay ratings (how
+  does it play?) separate. Neither a gate result nor a grade is a gameplay
+  rating, and ratings never move gates or grades. Follow
+  [docs/RATINGS.md](./docs/RATINGS.md#1-three-systems-three-different-jobs).
+
+## 5. PoE 1 requirements
 
 Hard rules — a PR that violates one of these is rejected, same as the existing
 "hard conventions" in AGENTS.md.
@@ -147,7 +176,8 @@ Hard rules — a PR that violates one of these is rejected, same as the existing
 
 ## 6. Non-goals
 
-- PoE 2 (unchanged from PLAN.md).
+- Publishing unverified PoE 2 guides as verified or making filters depend on
+  guide verification (D38).
 - A build planner or an in-browser PoB. We link out.
 - Editing a published build by hand on the site. Builds are data; changes are a
   PR.
@@ -410,7 +440,8 @@ the failure mode that erodes trust in a catalogue.
 
 **Build id** — `slug(mainSkill)` + `-` + `slug(ascendancy)`, e.g.
 `lightning-arrow-deadeye`. Stable across runs, leagues and renames, so a
-published `build.html#build=…` link keeps working until 1.0.
+published PoE 1 `build.html#build=…` link retains its identity when PoE 2 is
+added.
 
 **Main skill** — declared in the seed YAML, and validated against
 `src/meta/skill-names.json` so a typo cannot become a build. One build per
@@ -665,8 +696,9 @@ deploy.
   no-router rule as the builder; `step` holds a sub-step id. An id that no
   longer exists falls back to the first measured step. The `act1…act10` step
   set in the early revisions never shipped.
-- `index.html` — the existing builder, introduced as "Filter", with
-  `mode=build&build=<id>` preselecting a build.
+- `index.html` — the catalogue landing page. Legacy builder hashes forward
+  to `filter.html`.
+- `filter.html` — the builder, with `mode=build&build=<id>` preselecting a build.
 - Filter phase mapping (D10):
 
 | Root | Filter |
@@ -688,9 +720,10 @@ Penance Brand, Ice Nova and Smite of Divine Judgement) shipped in 0.75.0. The
 step model — three roots, authored sub-steps and bands — shipped in
 0.79.0.
 
-What remains is breadth: prove the 10 remaining builds in §16 through the same
-chain. A build that does not pass every gate stays a draft and is not published
-(R2). No phase is open; the backlog is the only planned work.
+The PoE 1 breadth plan at that revision was to prove the 10 remaining builds
+in §16 through the same chain. A build that does not pass every gate stays a
+draft and is not published (R2). PoE 2 is separate work under D38, not a new
+phase of that PoE 1 pipeline.
 
 ## 12. Testing
 
@@ -804,7 +837,6 @@ rounding rule:
   site; the external signals are editorial input, not page copy.
 - **True third filter phase** (D10): ~18 new preset entries, goldens, audit
   expectations, filenames. Only if the two-phase mapping proves awkward.
-- **`src/core` extraction** (D13): after 1.0, only if a second site exists.
 - **Per-act quest-reward gem data** (D16): still dropped from v1.
   `src/builds/config/gem-sources.yaml` carries a reviewed per-gem supplement for
   the gems RePoE omits or gets wrong; a full per-act table is only worth it if
@@ -904,7 +936,7 @@ per-seed history is in `CHANGELOG.md`.
 
 ## 17. Links
 
-- Builder: https://lordgreg.github.io/buildpath/
+- Builder: https://lordgreg.github.io/buildpath/filter.html
 - Builds: https://lordgreg.github.io/buildpath/builds.html
 - Loot simulator: …/demo.html
 - Behaviour audit: …/tests.html
