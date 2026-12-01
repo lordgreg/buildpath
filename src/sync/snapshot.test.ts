@@ -19,6 +19,8 @@ const HEADER = (appVersion: string, presetVersion: string) => ({
   formatVersion: 2,
   build: null,
   selection: null,
+  game: null,
+  ambiguous: false,
 });
 
 const RULES: Rule[] = [

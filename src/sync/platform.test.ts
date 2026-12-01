@@ -5,6 +5,9 @@ import {
   detectPlatform,
   isBraveNavigator,
   platformFrom,
+  POE2_LINUX_FILTER_PATH,
+  POE2_WINDOWS_FILTER_PATH,
+  poe2FilterPathHint,
   PROTON_FILTER_PATH,
   WINDOWS_FILTER_PATH,
   writeHint,
@@ -32,6 +35,15 @@ describe('platform guidance', () => {
     expect(PROTON_FILTER_PATH).toContain('compatdata/238960');
     expect(writeHint('linux')).toContain('chmod u+w');
     expect(writeHint('windows')).toContain('Properties');
+  });
+
+  it('only gives PoE 2 folder guidance for its documented Linux path', () => {
+    expect(POE2_LINUX_FILTER_PATH).toContain('compatdata/2694490');
+    expect(poe2FilterPathHint('linux')).toContain(POE2_LINUX_FILTER_PATH);
+    expect(POE2_WINDOWS_FILTER_PATH).toContain('%userprofile%');
+    expect(poe2FilterPathHint('windows')).toContain('Open Folder');
+    expect(poe2FilterPathHint('windows')).toContain(POE2_WINDOWS_FILTER_PATH);
+    expect(poe2FilterPathHint('mac')).toContain('No verified');
   });
 
   it('recognises Brave and exposes the flag url', () => {
