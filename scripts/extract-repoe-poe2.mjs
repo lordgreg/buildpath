@@ -51,6 +51,12 @@ function assertUniqueRows(rows, label) {
     if (typeof row.probe !== 'string' || !/^[a-z0-9-]+$/.test(row.probe)) {
       fail(`${label}[${index}] must have client probe evidence`);
     }
+    if (row.clientLoad !== 'accepted') {
+      fail(`${label}[${index}].clientLoad must be "accepted"`);
+    }
+    if (!['matched', 'not-tested'].includes(row.clientMatch)) {
+      fail(`${label}[${index}].clientMatch must be "matched" or "not-tested"`);
+    }
   }
 }
 

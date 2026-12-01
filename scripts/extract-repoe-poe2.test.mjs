@@ -5,8 +5,14 @@ import { buildRegistry, maintenanceCatalogue } from './extract-repoe-poe2.mjs';
 const review = {
   targetBuildId: '26744644',
   dataCommit: '4eb0262760c83dde068921479bfa689bb9d576cd',
-  classes: [{ sourceId: 'Map', name: 'Waystones', probe: 'class-known' }],
-  bases: [{ sourceId: 'gold', name: 'Gold', probe: 'basetype-known' }],
+  classes: [{
+    sourceId: 'Map', name: 'Waystones', probe: 'class-known',
+    clientLoad: 'accepted', clientMatch: 'matched',
+  }],
+  bases: [{
+    sourceId: 'gold', name: 'Gold', probe: 'basetype-known',
+    clientLoad: 'accepted', clientMatch: 'matched',
+  }],
   removedClasses: [{ name: 'Rejected Class', probe: 'class-rejected' }],
   removedBases: [{ name: 'Rejected Base', probe: 'basetype-rejected' }],
 };
@@ -41,6 +47,20 @@ test('rejects duplicate records and malformed evidence', () => {
     review: { ...review, bases: [{ ...review.bases[0], probe: '' }] },
     baseItems, itemClasses,
   }), /client probe evidence/);
+  for (const [field, value] of [
+    ['clientLoad', undefined],
+    ['clientLoad', 'rejected'],
+    ['clientMatch', undefined],
+    ['clientMatch', 'probably'],
+  ]) {
+    assert.throws(() => buildRegistry({
+      review: {
+        ...review,
+        bases: [{ ...review.bases[0], [field]: value }],
+      },
+      baseItems, itemClasses,
+    }), new RegExp(`${field}`));
+  }
   assert.throws(() => buildRegistry({
     review: { ...review, removedBases: [{ name: 'Rejected Base', probe: '' }] },
     baseItems, itemClasses,
@@ -53,7 +73,13 @@ test('rejects duplicate records and malformed evidence', () => {
 
 test('allows explicit source-less supplements without inventing their source rows', () => {
   const result = buildRegistry({
-    review: { ...review, bases: [...review.bases, { sourceId: null, name: 'Observed Base', probe: 'basetype-known' }] },
+    review: {
+      ...review,
+      bases: [...review.bases, {
+        sourceId: null, name: 'Observed Base', probe: 'basetype-known',
+        clientLoad: 'accepted', clientMatch: 'not-tested',
+      }],
+    },
     baseItems, itemClasses,
   });
   assert.deepEqual(result.bases, ['Gold', 'Observed Base']);

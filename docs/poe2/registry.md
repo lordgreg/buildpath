@@ -34,6 +34,12 @@ an ignored `*.local` file. Normal tests and builds use no RePoE network calls.
   Link each observed spelling to its source identifier where one exists.
   An explicit supplement can account for a name missing from the source if a
   recorded client probe establishes the exact value.
+- Each included row records `clientLoad` and `clientMatch` separately.
+  `accepted` means the exact-name fixture loaded on target build `26744644`;
+  `matched` means the uniquely controlled item produced the observed result.
+  `not-tested` is deliberately not a negative result: matching was not tested.
+  These fields describe owner-reported observations, not automated client
+  verification or release equivalence.
 - The pinned export labels class ID `Map` as `Waystones` and the base ID
   `Metadata/Items/Currency/GoldCoin` as `Gold`. The positive client probes
   independently establish those two spellings for the target build. This
@@ -48,18 +54,25 @@ an ignored `*.local` file. Normal tests and builds use no RePoE network calls.
 
 ## Starter preset probes (2026-12-02)
 
-The desktop owner reported that all 15 `bp57-*` probes loaded on Steam/Proton
-build `26744644`. Each [standalone fixture](filter-probes/) adds one exact
-condition. No item matches were reported for this run.
+The desktop owner reported that all 17 reviewed exact names loaded on
+Steam/Proton build `26744644`: the 15 `bp57-*` probes and the earlier
+`class-known`/`basetype-known` probes. Each
+[standalone fixture](filter-probes/) adds one exact condition. Matching was
+reported only for `Waystones` (a Tier 1 Waystone) and `Gold` (a dropped Gold
+item); no matching test was reported for the other 15 names.
 
 | Condition | Exact values accepted at load |
 |---|---|
 | `Class` | `Augment`, `Bucklers`, `Crossbows`, `Foci`, `Quest Items`, `Shields`, `Spears`, `Stackable Currency`, `Uncut Skill Gems`, `Uncut Spirit Gems`, `Uncut Support Gems`, `Wands` |
 | `BaseType` | `Divine Orb`, `Exalted Orb`, `Orb of Transmutation` |
 
-This adds 12 classes and three base types to the two earlier entries. It
-establishes parser acceptance for these names only; it does not establish
-matching, droppability, or equivalence between the client and the export.
+The 15 starter probes add 12 classes and three base types to the two earlier
+entries. Parser acceptance applies only to these 17 exact names on the stated
+build. The other 15 names have not been match-tested; none of these observations
+establishes droppability or equivalence between the client and the export.
+Unlisted names are outside this starter set, not evidence that the game rejects
+them. Future registry names and broader coverage belong to #59:
+[PoE 2 starter preset coverage](https://github.com/lordgreg/buildpath/issues/59).
 
 ## Attribution and removal
 
