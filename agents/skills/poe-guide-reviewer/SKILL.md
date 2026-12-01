@@ -141,6 +141,18 @@ verified catalogue entry.
 
 ### 5.1 Individual build review
 
+For a meta build, audit its competitive verdict separately from its gate
+grade and ratings. Use `docs/REPULSION-BENCHMARK.md` for the offline
+workflow and example. Check the original and migrated source, checkpoint
+coverage, paired inputs, unsupported mechanics, and conservative/no-flask
+scenarios. Check that materially distinct architectures were measured and
+that measured opportunity costs explain significant accepted or rejected
+external choices. Ask for the named comparator, reproducible deltas,
+stopping reason and unexplored candidates. Use `NOT_BENCHMARKED` with a
+specific reason when the evidence cannot establish comparability. Do not
+count an active-entity cap or a selected PoB skill part as observed uptime
+or sustained total damage.
+
 One build, end to end. It may be published (`status: verified`) or unpublished
 (`draft`, `rejected` or `stale`); record which. Read the seed, compiled JSON,
 gates, calibration, no-flasks result, PoB code metadata, guide prose and the
