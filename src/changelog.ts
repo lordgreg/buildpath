@@ -17,6 +17,19 @@ export const REPO_URL = 'https://github.com/lordgreg/buildpath';
 
 export const RELEASES: Release[] = [
   {
+    version: '0.93.3',
+    date: '2026-12-01',
+    title: 'Caster filters stop offering minion wands',
+    notes: [
+      '**A minion wand is no longer a caster drop.** The caster family targeted every wand, so a rare Calling Wand with a minion implicit and minion mods was highlighted for the Repulsion Hierophant, and for every other caster build. The filter cannot read the rolled mods, so the three minion wand bases — Calling, Convening and Convoking Wand — are now excluded from the caster family. The minion family still targets them by tag.',
+      '**The rest of the filter is unchanged.** Other caster wands still show, the Repulsion Hierophant\'s measured numbers, tree and PoB code do not move, and the calibration and no-flask reports stay green.',
+      '**The goldens moved with the preset version.** The family exclusion changes the preset hash, so the pinned golden filters carry the new header, and the audit report now hides the minion wand for caster families and ascendancies.',
+      '983 tests.',
+    ],
+    commits: [],
+    compare: 'v0.93.2...v0.93.3',
+  },
+  {
     version: '0.93.2',
     date: '2026-12-01',
     title: 'The Repulsion Hierophant gets legal gems and its wand-and-Heavy-Belt filter',

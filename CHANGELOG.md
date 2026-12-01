@@ -2,6 +2,24 @@
 
 All notable changes to BuildPath. The same data powers the in-site changelog.
 
+## 0.93.3 — 2026-12-01
+
+Caster filters stop offering minion wands.
+
+- **A minion wand is no longer a caster drop.** The caster family targeted every
+  wand, so a rare Calling Wand with a minion implicit and minion mods was
+  highlighted for the Repulsion Hierophant, and for every other caster build.
+  The filter cannot read the rolled mods, so the three minion wand bases —
+  Calling, Convening and Convoking Wand — are now excluded from the caster
+  family. The minion family still targets them by tag.
+- **The rest of the filter is unchanged.** Other caster wands still show, the
+  Repulsion Hierophant's measured numbers, tree and PoB code do not move, and
+  the calibration and no-flask reports stay green.
+- **The goldens moved with the preset version.** The family exclusion changes
+  the preset hash, so the pinned golden filters carry the new header, and the
+  audit report now hides the minion wand for caster families and ascendancies.
+- 983 tests.
+
 ## 0.93.2 — 2026-12-01
 
 The Repulsion Hierophant gets legal gems and its wand-and-Heavy-Belt filter.
