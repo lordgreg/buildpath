@@ -180,7 +180,8 @@ assert.equal(desktop.portableSha256, contract.portableSha256);
 for (const id of ids) {
   const entry = desktop.fixtures[id];
   assert.equal(fixtureHashes[id], entry.fixtureSha256, `${id}: evidence input digest`);
-  assert.equal(digest(readFileSync(join(spike, 'desktop-evidence', `${id}.png`))), entry.screenshotSha256);
+  assert.equal(digest(readFileSync(join(spike, 'desktop-evidence', `${id}-final.png`))), entry.screenshotSha256);
+  assert.equal(digest(Buffer.from(readFileSync(join(work, `${id}.code`)))), entry.shareCodeSha256);
   const observed = entry.metrics;
   assert.deepEqual(Object.keys(observed).sort(), Object.keys(contract.desktopMetrics[id]).sort(), id);
   for (const [key, kind] of Object.entries(contract.desktopMetrics[id])) {
