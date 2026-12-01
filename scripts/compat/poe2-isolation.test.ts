@@ -14,7 +14,6 @@ import { classifyHashRoute } from '../../src/ui/gameRoute.tsx';
 const POE1_KEY = 'filterpath.builds.v2';
 const POE2_KEY = 'filterpath.builds.v2.poe2';
 const LEGACY_KEY = 'filterpath.builds.v1';
-const BUILD_ID = 'build-1700000000000';
 
 function installStorage(): Map<string, string> {
   const data = new Map<string, string>();

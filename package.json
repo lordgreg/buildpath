@@ -9,7 +9,7 @@
     "build": "npm run presets:build && npm run builds:build && tsc -b && vite build",
     "preview": "vite preview",
     "test": "npm run presets:build && npm run builds:build && vitest run",
-    "test:compat:poe2": "vitest run --config scripts/compat/vitest.config.ts",
+    "test:compat:poe2": "vitest run --config scripts/compat/baseline.config.ts && vitest run --config scripts/compat/vitest.config.ts && vitest run --config scripts/compat/baseline.config.ts",
     "test:watch": "vitest",
     "typecheck": "tsc -b",
     "presets:build": "node scripts/build-presets.mjs",
