@@ -41,14 +41,23 @@ describe('site entrypoints', () => {
     ]);
   });
 
-  it('guards the builder and simulator before mounting their PoE 1 sessions', () => {
+  it('waits for route preflight before mounting PoE 1 sessions', () => {
     const wizard = read('src/ui/Wizard.tsx');
     const demo = read('src/ui/DemoPage.tsx');
-    expect(wizard.indexOf('if (game !== \'poe1\')')).toBeLessThan(
-      wizard.indexOf('return <Poe1Wizard />'),
+    expect(wizard).toContain('const route = useHashRoute()');
+    expect(wizard.indexOf("route.status === 'pending'")).toBeLessThan(
+      wizard.indexOf('return <Poe1Wizard key='),
     );
-    expect(demo.indexOf('if (game !== \'poe1\')')).toBeLessThan(
-      demo.indexOf('return <Poe1DemoPage />'),
+    expect(demo).toContain('const route = useHashRoute()');
+    expect(demo.indexOf("route.status === 'pending'")).toBeLessThan(
+      demo.indexOf('return <Poe1DemoPage key='),
+    );
+    expect(demo.indexOf('gameFromHash(`#${hash}`)')).toBeLessThan(
+      demo.indexOf('setState(parseWizardHash(`#${hash}`))'),
+    );
+    const loadFile = wizard.slice(wizard.indexOf('const loadFile ='));
+    expect(loadFile.indexOf('gameFromHash(window.location.hash)')).toBeLessThan(
+      loadFile.indexOf('parseWizardHash(`#${file.selection}`)'),
     );
   });
 });

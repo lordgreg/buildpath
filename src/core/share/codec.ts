@@ -1,6 +1,5 @@
 import type { Rule } from '../filter/types.ts';
 import { shapeRules } from '../rules/sanitize.ts';
-import type { GameId } from '../games/types.ts';
 
 export const SHARE_CODE_LIMIT = 8000;
 
@@ -10,22 +9,35 @@ export const MAX_CODE_LENGTH = 64_000;
 /** A decoded payload larger than this is treated as hostile, not as a build. */
 export const MAX_PAYLOAD_BYTES = 256 * 1024;
 
-export interface SharePayload {
-  v: 1 | 2;
-  game?: GameId;
+interface SharePayloadFields {
   label: string;
   presetVersion: string;
   /** Whole build state (mode, selection, phase, strictness, theme). */
   state?: unknown;
   /** Generated rules at save time. */
-  baseRules?: Rule[];
+  baseRules?: unknown;
   /** Edited rules at save time. */
-  editedRules?: Rule[];
+  editedRules?: unknown;
   /** User rules only; the preset is regenerated. */
-  customRules?: Rule[];
+  customRules?: unknown;
   /** Legacy rules-only payload. */
-  rules?: Rule[];
+  rules?: unknown;
 }
+
+type RulePayloadFields = Omit<
+  SharePayloadFields,
+  'baseRules' | 'editedRules' | 'customRules' | 'rules'
+> & {
+  baseRules?: Rule[];
+  editedRules?: Rule[];
+  customRules?: Rule[];
+  rules?: Rule[];
+};
+
+export type SharePayload =
+  | (RulePayloadFields & { v: 1; game?: 'poe1' })
+  | (RulePayloadFields & { v: 2; game: 'poe1' })
+  | (SharePayloadFields & { v: 2; game: 'poe2' });
 
 const RULE_KEYS = ['rules', 'customRules', 'baseRules', 'editedRules'] as const;
 
@@ -99,9 +111,6 @@ async function deflate(bytes: Uint8Array): Promise<Uint8Array> {
 export async function encodeShare(
   payload: SharePayload,
 ): Promise<{ code: string; tooLarge: boolean }> {
-  if (payload.v === 2 && payload.game === undefined) {
-    throw new Error('Invalid share code');
-  }
   const version = payload.v === 2 ? 2 : 1;
   const json = encoder.encode(JSON.stringify(payload));
   let code: string;
@@ -121,9 +130,8 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
 
 /**
  * Decodes a share code. The envelope is validated, decompression is bounded and
- * every rule array is structurally sanitised, so a caller never has to trust a
- * pasted code. It never throws on a bad rule: `shapeRules` repairs or disables
- * it instead.
+ * PoE 1 rule arrays are structurally sanitised. Explicit PoE 2 payloads retain
+ * unknown rules and are never applied by the PoE 1 builder.
  */
 export async function decodeShare(code: string): Promise<SharePayload> {
   const trimmed = code.trim();
@@ -159,10 +167,26 @@ export async function decodeShare(code: string): Promise<SharePayload> {
   if (!isPlainObject(parsed) || parsed.v !== formatVersion) {
     throw new Error('Invalid share code');
   }
-  if (parsed.v === 2 && parsed.game !== 'poe1' && parsed.game !== 'poe2') {
+  if (
+    (parsed.v === 2 && parsed.game !== 'poe1' && parsed.game !== 'poe2') ||
+    (parsed.v === 1 && parsed.game !== undefined && parsed.game !== 'poe1')
+  ) {
     throw new Error('Invalid share code');
   }
-  if (parsed.v === 1 && 'game' in parsed) throw new Error('Invalid share code');
+  const declaredGame = parsed.v === 1 ? 'poe1' : parsed.game;
+  for (const candidate of [parsed, parsed.state]) {
+    if (!isPlainObject(candidate)) continue;
+    const identity = [...('game' in candidate ? [candidate.game] : []),
+      ...('gameId' in candidate ? [candidate.gameId] : [])];
+    if (
+      identity.some((value) => value !== 'poe1' && value !== 'poe2') ||
+      identity.length > 1 ||
+      new Set(identity).size > 1 ||
+      identity.some((value) => value !== declaredGame)
+    ) {
+      throw new Error('Invalid share code');
+    }
+  }
 
   const payload = parsed as unknown as SharePayload;
   const present = RULE_KEYS.filter((key) => key in payload);
@@ -172,7 +196,8 @@ export async function decodeShare(code: string): Promise<SharePayload> {
 
   for (const key of present) {
     if (payload.v === 2 && payload.game === 'poe2') continue;
-    payload[key] = shapeRules(payload[key]).rules;
+    (payload as unknown as Record<string, unknown>)[key] =
+      shapeRules(payload[key]).rules;
   }
 
   return payload;

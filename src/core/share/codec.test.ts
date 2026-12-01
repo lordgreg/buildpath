@@ -97,9 +97,10 @@ describe('share codes', () => {
       v: 2, game: 'poe1', label: 'x', presetVersion: 'x', rules: [],
     })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     await expect(decodeShare(`r1.${raw}`)).rejects.toThrow('Invalid share code');
-    await expect(encodeShare({
+    const invalid = await encodeShare({
       v: 2, label: 'x', presetVersion: 'x', rules: [],
-    } as SharePayload)).rejects.toThrow('Invalid share code');
+    } as SharePayload);
+    await expect(decodeShare(invalid.code)).rejects.toThrow('Invalid share code');
   });
 
   it('does not apply PoE 1 rule shaping to explicit PoE 2 payloads', async () => {
@@ -109,9 +110,47 @@ describe('share codes', () => {
       label: 'PoE 2',
       presetVersion: 'x',
       rules: [{ action: 'Invalid' }],
-    };
-    const { code } = await encodeShare(payload as unknown as SharePayload);
+    } as unknown as SharePayload;
+    const { code } = await encodeShare(payload);
     expect(await decodeShare(code)).toEqual(payload);
+  });
+
+  it('rejects nested conflicting game identity before rule shaping', async () => {
+    const payload = {
+      v: 2 as const,
+      game: 'poe1' as const,
+      label: 'Conflict',
+      presetVersion: 'x',
+      state: { mode: 'family', gameId: 'poe2' },
+      rules: [{ action: 'Invalid' }],
+    } as unknown as SharePayload;
+    const { code } = await encodeShare(payload);
+    await expect(decodeShare(code)).rejects.toThrow('Invalid share code');
+  });
+
+  it('rejects duplicate identity aliases even when they agree', async () => {
+    const payload = {
+      v: 2 as const,
+      game: 'poe1' as const,
+      label: 'Duplicate',
+      presetVersion: 'x',
+      state: { mode: 'family', game: 'poe1', gameId: 'poe1' },
+      rules: [],
+    };
+    const { code } = await encodeShare(payload);
+    await expect(decodeShare(code)).rejects.toThrow('Invalid share code');
+  });
+
+  it('rejects non-PoE 1 identity smuggled into a legacy payload', async () => {
+    const payload = {
+      v: 1 as const,
+      label: 'Legacy',
+      presetVersion: 'x',
+      state: { mode: 'family', game: 'poe2' },
+      rules: [{ action: 'Invalid' }],
+    } as unknown as SharePayload;
+    const { code } = await encodeShare(payload);
+    await expect(decodeShare(code)).rejects.toThrow('Invalid share code');
   });
 
   it('marks large payloads as too large', async () => {

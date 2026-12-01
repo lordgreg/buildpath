@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react';
 import type { GameId } from '../core/games/types.ts';
+import { decodeShare, type SharePayload } from '../core/share/codec.ts';
 
 export type HashGame = GameId | 'invalid';
 
@@ -12,6 +14,63 @@ export function gameFromHash(hash: string): HashGame {
     (values[0] !== 'poe1' && values[0] !== 'poe2')
   ) return 'invalid';
   return values[0];
+}
+
+export type HashRoute =
+  | { status: 'pending'; hash: string }
+  | {
+      status: 'ready';
+      hash: string;
+      game: 'poe1';
+      payload?: Extract<SharePayload, { game: 'poe1' }> | Extract<SharePayload, { v: 1 }>;
+    }
+  | { status: 'unavailable'; hash: string; game: 'poe2' | 'invalid' };
+
+export async function classifyHashRoute(hash: string): Promise<HashRoute> {
+  const identity = gameFromHash(hash);
+  if (identity !== 'poe1') {
+    return { status: 'unavailable', hash, game: identity };
+  }
+  const params = new URLSearchParams(hash.replace(/^#/, ''));
+  const codes = params.getAll('code');
+  if (codes.length > 1) return { status: 'unavailable', hash, game: 'invalid' };
+  if (codes.length === 0) return { status: 'ready', hash, game: 'poe1' };
+  try {
+    const payload = await decodeShare(codes[0]!);
+    if (payload.v === 2 && payload.game !== 'poe1') {
+      return { status: 'unavailable', hash, game: 'poe2' };
+    }
+    return { status: 'ready', hash, game: 'poe1', payload };
+  } catch {
+    return { status: 'unavailable', hash, game: 'invalid' };
+  }
+}
+
+export function useHashRoute(): HashRoute {
+  const [route, setRoute] = useState<HashRoute>(() => ({
+    status: 'pending',
+    hash: window.location.hash,
+  }));
+  useEffect(() => {
+    let request = 0;
+    const classifyCurrent = () => {
+      const hash = window.location.hash;
+      const currentRequest = ++request;
+      setRoute({ status: 'pending', hash });
+      void classifyHashRoute(hash).then((next) => {
+        if (request === currentRequest && window.location.hash === hash) {
+          setRoute(next);
+        }
+      });
+    };
+    classifyCurrent();
+    window.addEventListener('hashchange', classifyCurrent);
+    return () => {
+      request += 1;
+      window.removeEventListener('hashchange', classifyCurrent);
+    };
+  }, []);
+  return route;
 }
 
 export function GameUnavailable({ game }: { game: HashGame }) {

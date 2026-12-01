@@ -107,21 +107,23 @@ function resolveInitial(): Resolved {
   };
 }
 
-export function useBuildSession(): BuildSession {
+export function useBuildSession(initialSharePending = false): BuildSession {
   const [initial] = useState(resolveInitial);
   const [state, setState] = useState<WizardState>(initial.state);
   const [customRules, setCustomRules] = useState<Rule[]>(initial.customRules);
   const [good, setGood] = useState<GoodState>(initial.good);
   const [notices, setNotices] = useState<string[]>(initial.notices);
   const [storageFailed, setStorageFailed] = useState(false);
+  const [sharePending, setSharePending] = useState(initialSharePending);
   const lastKey = useRef<string | null>(null);
   const stateRef = useRef(state);
   stateRef.current = state;
 
   // The good state is the durable copy; drafts never overwrite it.
   useEffect(() => {
+    if (sharePending) return;
     if (!saveGoodState(good)) setStorageFailed(true);
-  }, [good]);
+  }, [good, sharePending]);
 
   // Switching build loads that build's My rules. Loads and resets save their
   // rules under the key first, so reading them back here is a no-op.
@@ -146,6 +148,7 @@ export function useBuildSession(): BuildSession {
   // Mirror the live state into the URL and session storage for the loot
   // simulator and shareable links.
   useEffect(() => {
+    if (sharePending) return;
     const hash = wizardHash(state);
     try {
       sessionStorage.setItem(LIVE_HASH_KEY, hash);
@@ -160,7 +163,7 @@ export function useBuildSession(): BuildSession {
     if (window.location.hash.slice(1) !== hash) {
       window.history.replaceState(null, '', `#${hash}`);
     }
-  }, [state]);
+  }, [state, sharePending]);
 
   // A page restored from the bfcache keeps its DOM; discard the draft again.
   useEffect(() => {
@@ -198,6 +201,7 @@ export function useBuildSession(): BuildSession {
       if (nextState.mode !== 'start') saveCustomRules(ruleKey(nextState), rules);
       setGood({ state: nextState, customRules: rules });
       setNotices(nextNotices);
+      setSharePending(false);
     },
     [],
   );

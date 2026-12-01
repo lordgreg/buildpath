@@ -27,7 +27,7 @@ import {
 } from '../meta/index.ts';
 import type { BuildMode, SkillEntry } from '../meta/types.ts';
 import { APP_VERSION } from '../version.ts';
-import { decodeShare, encodeShare } from '../core/share/codec.ts';
+import { decodeShare, encodeShare, type SharePayload } from '../core/share/codec.ts';
 import { shapeRules } from '../core/rules/sanitize.ts';
 import FilterPreview from './FilterPreview.tsx';
 import SiteHeader from './SiteHeader.tsx';
@@ -55,7 +55,12 @@ import {
   wizardHash,
   type WizardState,
 } from './wizardState.ts';
-import { GameUnavailable, gameFromHash } from './gameRoute.tsx';
+import {
+  GameUnavailable,
+  gameFromHash,
+  useHashRoute,
+  type HashRoute,
+} from './gameRoute.tsx';
 
 const PHASES: { id: Phase; label: string; hint: string }[] = [
   { id: 'leveling', label: 'Leveling', hint: 'Acts, tightens by area level' },
@@ -134,7 +139,11 @@ function OptionButton({
   );
 }
 
-function Poe1Wizard() {
+function Poe1Wizard({
+  route,
+}: {
+  route: Extract<HashRoute, { status: 'ready' }>;
+}) {
   const {
     state,
     customRules,
@@ -148,7 +157,10 @@ function Poe1Wizard() {
     reset,
     startNew,
     clearNotices,
-  } = useBuildSession();
+  } = useBuildSession(
+    route.payload !== undefined &&
+      new URLSearchParams(route.hash.slice(1)).has('code'),
+  );
   const [copied, setCopied] = useState<Copied>(null);
   const [codeInput, setCodeInput] = useState('');
   const [activeBuildId, setActiveBuildId] = useState<string | null>(null);
@@ -429,6 +441,13 @@ function Poe1Wizard() {
 
   /** Loads a BuildPath file from the connected folder back into the builder. */
   const loadFile = (file: FilterFileInfo) => {
+    if (
+      new URLSearchParams(window.location.hash.slice(1)).has('code') ||
+      gameFromHash(window.location.hash) !== 'poe1'
+    ) {
+      setNotice('This link is for a different or unavailable game.');
+      return;
+    }
     if (!file.selection) {
       setNotice(`${file.name} has no saved selection, so it cannot be loaded.`);
       return;
@@ -440,9 +459,29 @@ function Poe1Wizard() {
     setActiveBuildId(null);
   };
 
-  const importCode = async (code: string): Promise<string | null> => {
+  const importSequence = useRef(0);
+  useEffect(() => () => {
+    importSequence.current += 1;
+  }, []);
+  const importCode = async (
+    code: string,
+    decoded?: SharePayload,
+    expectedHash = window.location.hash,
+  ): Promise<string | null> => {
+    const sequence = ++importSequence.current;
+    const preflightedUrlCode =
+      decoded !== undefined &&
+      expectedHash === route.hash &&
+      new URLSearchParams(route.hash.slice(1)).has('code');
+    const isCurrent = () =>
+      importSequence.current === sequence &&
+      window.location.hash === expectedHash &&
+      gameFromHash(window.location.hash) === 'poe1' &&
+      (!new URLSearchParams(window.location.hash.slice(1)).has('code') ||
+        preflightedUrlCode);
     try {
-      const payload = await decodeShare(code);
+      const payload = decoded ?? (await decodeShare(code));
+      if (!isCurrent()) return 'The page changed before the code could be imported.';
       if ((payload.v === 1 ? 'poe1' : payload.game) !== 'poe1') {
         return 'This share code is for a different or unavailable game.';
       }
@@ -467,6 +506,7 @@ function Poe1Wizard() {
           rules = existing;
         }
       }
+      if (!isCurrent()) return 'The page changed before the code could be imported.';
 
       const kept = rules === existing && importedRules.length > 0;
       const messages = [
@@ -526,7 +566,9 @@ function Poe1Wizard() {
 
   useEffect(() => {
     if (!initialCode) return;
-    void importCode(initialCode).then(() => {
+    void importCode(initialCode, route.payload, route.hash).then((error) => {
+      if (error) return;
+      if (window.location.hash !== route.hash) return;
       const params = new URLSearchParams(window.location.hash.slice(1));
       params.delete('code');
       const hash = params.toString();
@@ -1334,13 +1376,12 @@ function Poe1Wizard() {
 }
 
 export default function Wizard() {
-  const [hash, setHash] = useState(() => window.location.hash);
-  useEffect(() => {
-    const onHashChange = () => setHash(window.location.hash);
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
-  const game = gameFromHash(hash);
-  if (game !== 'poe1') return <GameUnavailable game={game} />;
-  return <Poe1Wizard />;
+  const route = useHashRoute();
+  if (route.status === 'pending') {
+    return <main className="min-h-dvh bg-ink-950" aria-busy="true" />;
+  }
+  if (route.status === 'unavailable') {
+    return <GameUnavailable game={route.game} />;
+  }
+  return <Poe1Wizard key={route.hash} route={route} />;
 }

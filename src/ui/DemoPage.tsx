@@ -10,7 +10,13 @@ import {
   type WizardState,
 } from './wizardState.ts';
 import LootSimulator from './demo/LootSimulator.tsx';
-import { GameUnavailable, gameFromHash } from './gameRoute.tsx';
+import {
+  classifyHashRoute,
+  GameUnavailable,
+  gameFromHash,
+  useHashRoute,
+  type HashRoute,
+} from './gameRoute.tsx';
 
 function latestBuilderHash(): string | null {
   try {
@@ -20,23 +26,32 @@ function latestBuilderHash(): string | null {
   }
 }
 
-function Poe1DemoPage() {
+function Poe1DemoPage({ route }: { route: Extract<HashRoute, { status: 'ready' }> }) {
   const [state, setState] = useState<WizardState>(() => {
-    if (!window.location.hash) {
-      const latest = latestBuilderHash();
-      if (latest) return parseWizardHash(`#${latest}`);
-    }
     return parseWizardHash(window.location.hash);
   });
 
   useEffect(() => {
-    const apply = (hash: string) => {
-      if (!hash) return;
+    const apply = async (hash: string) => {
+      if (!hash || gameFromHash(`#${hash}`) !== 'poe1') return;
+      const currentHash = window.location.hash;
+      const target = await classifyHashRoute(`#${hash}`);
+      if (
+        target.status !== 'ready' ||
+        new URLSearchParams(hash).has('code') ||
+        window.location.hash !== currentHash
+      ) return;
+      const current = await classifyHashRoute(currentHash);
+      if (current.status !== 'ready' || window.location.hash !== currentHash) return;
       setState(parseWizardHash(`#${hash}`));
       if (window.location.hash.slice(1) !== hash) {
         window.history.replaceState(null, '', `#${hash}`);
       }
     };
+    if (!route.hash && !window.location.hash) {
+      const latest = latestBuilderHash();
+      if (latest) void apply(latest);
+    }
 
     const channel =
       'BroadcastChannel' in window
@@ -71,7 +86,7 @@ function Poe1DemoPage() {
       window.removeEventListener('pageshow', onPageShow);
       document.removeEventListener('visibilitychange', onVisible);
     };
-  }, []);
+  }, [route.hash]);
 
   const customRules = useMemo(() => {
     if (state.mode === 'start') return [];
@@ -126,13 +141,12 @@ function Poe1DemoPage() {
 }
 
 export default function DemoPage() {
-  const [hash, setHash] = useState(() => window.location.hash);
-  useEffect(() => {
-    const onHashChange = () => setHash(window.location.hash);
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
-  const game = gameFromHash(hash);
-  if (game !== 'poe1') return <GameUnavailable game={game} />;
-  return <Poe1DemoPage />;
+  const route = useHashRoute();
+  if (route.status === 'pending') {
+    return <main className="min-h-dvh bg-ink-950" aria-busy="true" />;
+  }
+  if (route.status === 'unavailable') {
+    return <GameUnavailable game={route.game} />;
+  }
+  return <Poe1DemoPage key={route.hash} route={route} />;
 }
