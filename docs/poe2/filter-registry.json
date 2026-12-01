@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "targetBuildId": "26744644",
+    "dataCommit": "4eb0262760c83dde068921479bfa689bb9d576cd",
+    "dataExport": "0.5.5.10"
+  },
+  "classes": [
+    "Waystones"
+  ],
+  "bases": [
+    "Gold"
+  ]
+}

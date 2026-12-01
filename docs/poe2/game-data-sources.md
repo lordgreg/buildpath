@@ -1,8 +1,8 @@
 # PoE 2 game-data source feasibility
 
-Status: Phase 0 research plus the 2026-12-01 owner readiness decisions. No
-PoE 2 data is added to BuildPath yet. This is a technical/source-rights
-assessment, not legal advice.
+Status: Phase 0 research plus the 2026-12-01 owner readiness decisions.
+See the [registry review](registry.md) for the development extraction workflow.
+This is a technical/source-rights assessment, not legal advice.
 
 ## Decision
 
