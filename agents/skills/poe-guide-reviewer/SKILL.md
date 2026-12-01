@@ -110,20 +110,13 @@ disagreement is a finding.
 | Patch identity | `src/generated/patch-facts.json`, `pipeline` in the build JSON |
 | Guide review protocol | `docs/BUILD-REVIEW.md` (evidence tiers, questions, findings) |
 
-Known documentation drift at the implementation snapshot (commit `c319d47`,
-catalogue `version` `7d7236f9ce0c`):
+Enumerate the published build IDs and count from the verified index entries
+at the revision under review. Treat counts in historical rating audits as
+snapshots. Flag current documentation that conflicts with the index.
 
-- `src/generated/builds/index.json` lists 25 builds and all 25 are `verified`.
-- `README.md` still says "Thirteen published builds".
-- The generator README no longer pins a guide count; use the index for the
-  catalogue size.
-- `docs/RATINGS.md` §2 still labels campaign leveling "none yet"; the compiled
-  JSON now publishes it as the nullable `ratings.leveling`, and the site shows
-  only a measured value. Treat the field as published-but-often-null, never as
-  an invented score.
-
-The index is canonical for the published catalogue. The prose counts are stale
-and must be cited as a discrepancy, not silently corrected by the reviewer.
+Campaign leveling is a published editorial axis. Read its score and evidence
+together: a number can be an estimate, and `null` means unassessed. Apply
+`docs/RATINGS.md` §4.5 to the actual campaign route and transitions.
 
 ## 5. Review modes
 

@@ -1,24 +1,25 @@
 # Ratings implementation and validation (issue #30)
 
-> The ratings migration and the legal mana and attribute correction shipped at
-> `v0.92.0`; the legal-attribute pass in §9 completes at `v0.93.0`. The corpus,
-> the gates, the integration review and the production build pass; the browser
-> check of the final artifact is still pending. Commit, tag, push and release
-> remain.
+> The ratings migration and first mana and attribute corrections shipped in
+> [v0.92.0](https://github.com/lordgreg/buildpath/releases/tag/v0.92.0).
+> The legal-attribute follow-up in §9 shipped in
+> [v0.93.0](https://github.com/lordgreg/buildpath/releases/tag/v0.93.0).
+> This is a historical validation record. Browser smoke results apply only to
+> the tested artifacts; no smoke test of the final v0.93.0 artifact is recorded.
 
-**Status:** release-ready in the worktree · **Version:** `0.93.0` ·
-**Revision:** worktree catalogue `f61819718e656848` · **HEAD:** `414e166`
-(`v0.92.0`); the §9 changes are uncommitted · **Base:** `414e166` ·
+**Status:** shipped · **Release snapshots:** `v0.92.0` (`8a84621`,
+catalogue `40c675dfd7dd87cc`) and `v0.93.0` (`5dbcbdc`,
+catalogue `f61819718e656848`) ·
 **Patch:** 3.30.0, PoB `v2.69.0`, tree `3_30`.
 
-**Current ratings:** 125 `ESTIMATED`, 0 `UNMEASURED`, 0 `REVIEWED`, 0
-`VERIFIED`, none signed; ten of the 25 published builds report zero unmet gem
-attributes.
+**v0.93.0 snapshot:** 125 `ESTIMATED` ratings, none signed; ten of the 25
+published builds reported zero unmet gem attributes. For the current corpus
+and ratings, see `src/generated/builds/index.json` and the referenced build JSON.
 
 **Policy:** [RATINGS.md](./RATINGS.md) ·
 **First-pass audit:** [RATINGS-AUDIT.md](./RATINGS-AUDIT.md)
 
-## 1. Result
+## 1. v0.92.0 result
 
 | Measure | Result |
 |---|---|
@@ -36,7 +37,7 @@ Boneshatter Juggernaut stays the reference case for the migration: published
 
 ### Medal changes
 
-| Build | Baseline → current |
+| Build | Baseline → v0.92.0 |
 |---|---|
 | `arc-elementalist` | `S+` → `S` |
 | `arc-totem-hierophant` | `S` → `A` |
@@ -55,7 +56,7 @@ The medal formula itself is unchanged and still uses only the four endgame
 axes. Campaign leveling never enters it, and none of the corrections below
 moved a medal.
 
-## 2. Corrected final values
+## 2. v0.92.0 rating corrections
 
 The integration review changed three endgame scores and published the four
 withheld campaign scores. Everything else matches the first-pass proposal.
@@ -98,9 +99,10 @@ use, and re-measured 11 builds.
   `public/builds/` are byte-identical to the base, so existing pastes stay
   valid; ratings never appear in the generated notes.
 
-## 4. Residual defects
+## 4. Residual defects at v0.92.0
 
-These are known and disclosed; the fixes are tracked outside this release.
+These were known and disclosed at release. The v0.93.0 changes are recorded
+in §9.
 
 - **Attribute debt stays in the register, not a waiver.**
   `src/builds/config/gem-attribute-exceptions.yaml` still tolerates entries the
@@ -137,7 +139,7 @@ manifest pins the complete pre-migration baseline and refuses new ids. A
 high-score build compiles as a draft until `builds:sign-rating` binds a named
 signature to its facts.
 
-## 6. Validation
+## 6. v0.92.0 validation
 
 | Command | Result |
 |---|---|
@@ -174,17 +176,13 @@ PoB `v2.69.0` and tree `3_30`.
 
 ## 8. Release state
 
-Release metadata is prepared at `v0.92.0`: `package.json`, `README.md` and the
-paired `src/changelog.ts` / `CHANGELOG.md` entries, with compare
-`v0.91.5...v0.92.0`. The catalogue and the three corrections above are the
-release content; the corrections are uncommitted on `e24de91` in the worktree.
-
-No tag, push, GitHub release, issue close or public PoB paste has been made.
+[v0.92.0](https://github.com/lordgreg/buildpath/releases/tag/v0.92.0) shipped the
+catalogue and the corrections above, with compare `v0.91.5...v0.92.0`. It reused
+the existing public PoB pastes.
 
 ## 9. v0.93.0: the legal-attribute pass
 
-This section supersedes §4's attribute bullet and §8's release state; the
-0.92.0 record above is kept as written.
+This section records the v0.93.0 follow-up to the v0.92.0 snapshot above.
 
 | Measure | Result |
 |---|---|
@@ -221,11 +219,11 @@ This section supersedes §4's attribute bullet and §8's release state; the
 - **The register only shrank.** No name was added and no checkpoint was
   tolerated to make a build pass. The cleared builds have no entries at all;
   Repulsion keeps the largest remaining block at ten entries.
-- **Repulsion single target is authored.** The gate's proven 324,651 is one
-  totem, so the four-totem model is 1,298,604 before uptime, priced against the
-  294,645 per-totem Arc Totem comparator. The record cites
-  `gates.endgame-pinnacle.metrics.dps`; §4's "retained, not estimated" note no
-  longer applies.
+- **Repulsion single target became an authored estimate.** v0.93.0 replaced the
+  inherited 9 with an `ESTIMATED` 8. Its rationale used the selected PoB skill
+  part and a four-totem extrapolation. [PR #40](https://github.com/lordgreg/buildpath/pull/40)
+  later removed the extrapolation from the rating evidence: the selected skill
+  part does not establish sustained damage.
 - **Guide fixes.** Lightning Arrow levels with Split Arrow for levels 1–11
   instead of starting at 12, Essence Drain gets the Freezing Pulse bridge, and
   the Winter Orb trigger moves to 28 to match the gem requirement.
@@ -254,6 +252,7 @@ Validation was re-run in the worktree:
 Not claimed: no gameplay observation, no dated prices and no sign-off beyond
 the Righteous Fire and Lightning Arrow summaries above. Every campaign score
 remains an estimate, and no 9 or 10 is signed. No gate threshold, gate profile
-or checkpoint moved, and the medal formula is unchanged. Release metadata is at
-`v0.93.0` with compare `v0.92.0...v0.93.0`; no tag, push, GitHub release or
-issue close has been made.
+or checkpoint moved, and the medal formula is unchanged. The follow-up shipped
+in [v0.93.0](https://github.com/lordgreg/buildpath/releases/tag/v0.93.0), with
+compare `v0.92.0...v0.93.0`. [Issue #30](https://github.com/lordgreg/buildpath/issues/30)
+is closed.
