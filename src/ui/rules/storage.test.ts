@@ -1,9 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   discardLegacyClones,
+  loadGameCustomRules,
   loadCustomRules,
   loadCustomRulesWithNotices,
   saveCustomRules,
+  saveGameCustomRules,
 } from './storage.ts';
 
 function installStorage(): Map<string, string> {
@@ -94,5 +96,16 @@ describe('custom rule storage', () => {
     expect(discardLegacyClones()).toBe(true);
     expect(data.has('filterpath.clones.v1')).toBe(false);
     expect(discardLegacyClones()).toBe(false);
+  });
+
+  it('scopes identical rule keys and never migrates PoE 2 rules as PoE 1 classes', () => {
+    data.set('filterpath.clones.v1', 'legacy');
+    const rule = [{ action: 'Show' as const, classNames: ['Swords'] }];
+    saveGameCustomRules('poe2', 'family:bow', rule);
+    expect(loadGameCustomRules('poe2', 'family:bow')).toEqual(rule);
+    expect(data.get('filterpath.clones.v1')).toBe('legacy');
+    saveCustomRules('family:bow', [{ action: 'Hide' }]);
+    expect(loadGameCustomRules('poe2', 'family:bow')).toEqual(rule);
+    expect(loadCustomRules('family:bow')[0]?.action).toBe('Hide');
   });
 });

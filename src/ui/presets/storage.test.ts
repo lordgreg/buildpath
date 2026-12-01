@@ -2,8 +2,11 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { DEFAULT_STATE } from '../wizardState.ts';
 import {
   deleteBuild,
+  deleteGameBuild,
   discardLegacyBuilds,
   listBuilds,
+  listGameBuilds,
+  saveGameBuild,
   saveBuild,
   updateBuild,
 } from './storage.ts';
@@ -140,5 +143,19 @@ describe('saved builds', () => {
     expect(discardLegacyBuilds()).toBe(true);
     expect(data.has('filterpath.builds.v1')).toBe(false);
     expect(discardLegacyBuilds()).toBe(false);
+  });
+
+  it('keeps PoE 1 and PoE 2 builds independent for the same selection', () => {
+    data.set('filterpath.builds.v1', 'legacy');
+    const poe2 = saveGameBuild('poe2', 'same', DEFAULT_STATE, undefined, 'poe2-hash');
+
+    expect(data.get('filterpath.builds.v1')).toBe('legacy');
+    const poe1 = saveBuild('same', DEFAULT_STATE);
+    expect(listGameBuilds('poe1')).toEqual([poe1]);
+    expect(listGameBuilds('poe2')).toEqual([poe2]);
+    expect(poe2.presetVersion).toBe('poe2-hash');
+    deleteGameBuild('poe2', poe2.id);
+    expect(listBuilds()).toEqual([poe1]);
+    expect(data.has('filterpath.builds.v1')).toBe(false);
   });
 });
