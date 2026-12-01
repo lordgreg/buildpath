@@ -16,15 +16,28 @@ const EVIDENCE_STATES: readonly EvidenceState[] = [
   'target-verified',
 ];
 
+/**
+ * Invariants that hold for every game, so a new contract cannot satisfy the
+ * suite by being absent from one of the game-specific expectations below.
+ */
 function assertConsistent(capability: Capability): void {
   expect(EVIDENCE_STATES).toContain(capability.evidence);
-  if (
-    capability.state === 'beta-enabled' ||
-    capability.state === 'production-enabled'
-  ) {
-    return;
+  if (capability.state === 'production-enabled') {
+    expect(capability.evidence).toBe('target-verified');
+    expect(capability.assumption).toBeUndefined();
   }
-  expect(capability.state).toBe(capability.evidence);
+  if (capability.state === 'beta-enabled') {
+    expect(capability.assumption?.trim()).toBeTruthy();
+    // Beta is an assumption, never a verification claim.
+    expect(capability.evidence).not.toBe('target-verified');
+  }
+  if (
+    capability.state !== 'beta-enabled' &&
+    capability.state !== 'production-enabled'
+  ) {
+    expect(capability.state).toBe(capability.evidence);
+    expect(capability.assumption).toBeUndefined();
+  }
 }
 
 describe('game capability contract', () => {
@@ -42,10 +55,23 @@ describe('game capability contract', () => {
     }
   });
 
-  it('enables nothing in production for PoE 2', () => {
+  it('records the full PoE 2 target without claiming equivalence', () => {
     const contract = getGameCapabilityContract('poe2');
     expect(contract.target).toBe(POE2_TARGET);
-    expect(contract.target?.releaseEquivalenceProven).toBe(false);
+    expect(contract.target).toMatchObject({
+      steamApp: '2694490',
+      steamBuildId: '26744644',
+      clientTag: '0.5.5h',
+      engineRevision: '329201',
+      dataSource: 'repoe-fork/poe2',
+      dataCommit: '4eb0262760c83dde068921479bfa689bb9d576cd',
+      dataExport: '0.5.5.10',
+      releaseEquivalenceProven: false,
+    });
+  });
+
+  it('enables nothing in production for PoE 2', () => {
+    const contract = getGameCapabilityContract('poe2');
     const enabled = CAPABILITY_IDS.filter(
       (id) => contract.capabilities[id]?.state === 'production-enabled',
     );
@@ -69,26 +95,27 @@ describe('game capability contract', () => {
         'stack-size',
       ].sort(),
     );
-    for (const id of beta) {
-      const capability = contract.capabilities[id];
-      if (!capability) throw new Error(`${id} is missing`);
-      expect(capability.assumption?.trim()).toBeTruthy();
-      // Beta is an assumption, never a verification claim.
-      expect(capability.evidence).not.toBe('target-verified');
+  });
+
+  it('keeps target-verified capabilities disabled until a later decision', () => {
+    const contract = getGameCapabilityContract('poe2');
+    const verifiedButDisabled = CAPABILITY_IDS.filter(
+      (id) => contract.capabilities[id]?.evidence === 'target-verified',
+    ).sort();
+    expect(verifiedButDisabled).toEqual(
+      ['basetype', 'class', 'styling', 'unknown-name-rejection'].sort(),
+    );
+    for (const id of verifiedButDisabled) {
+      expect(contract.capabilities[id]?.state).toBe('target-verified');
     }
   });
 
-  it('requires target evidence before enabling production', () => {
+  it('fills the PoE 1 contract from shipped target-verified behavior', () => {
     const contract = getGameCapabilityContract('poe1');
-    for (const id of CAPABILITY_IDS) {
-      const capability = contract.capabilities[id];
-      if (capability?.state !== 'production-enabled') {
-        throw new Error(`PoE 1 ${id} should be production-enabled`);
-      }
-      expect(capability.evidence).toBe('target-verified');
-      expect(capability.assumption).toBeUndefined();
-    }
     expect(contract.target).toBeNull();
+    for (const id of CAPABILITY_IDS) {
+      expect(contract.capabilities[id]?.state).toBe('production-enabled');
+    }
   });
 
   it('allows beta only on the beta channel and production on both', () => {

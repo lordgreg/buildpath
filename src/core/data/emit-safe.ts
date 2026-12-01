@@ -11,27 +11,31 @@ function isEmitSafe(name: string): boolean {
   return /^[\x20-\x7E]+$/.test(name) && !name.includes('"');
 }
 
-const baseTypesByGame = new Map<GameId, ReadonlySet<string>>();
-const classesByGame = new Map<GameId, ReadonlySet<string>>();
-
-/** Base names the game registry owns and the emitter can write unchanged. */
-export function getGameEmitSafeBaseTypes(gameId: GameId): ReadonlySet<string> {
-  const cached = baseTypesByGame.get(gameId);
+/**
+ * Names resolve lazily per game so a game without its own data throws from the
+ * accessor that needs it, not from this module's import.
+ */
+function scoped(
+  resolveNames: (gameId: GameId) => readonly string[],
+  gameId: GameId,
+  cache: Map<GameId, ReadonlySet<string>>,
+): ReadonlySet<string> {
+  const cached = cache.get(gameId);
   if (cached) return cached;
-  const names = new Set(getGameBaseTypeNames(gameId).filter(isEmitSafe));
-  baseTypesByGame.set(gameId, names);
+  const names = new Set(resolveNames(gameId).filter(isEmitSafe));
+  cache.set(gameId, names);
   return names;
 }
 
-/** Class names the game registry owns and the emitter can write unchanged. */
+const baseTypeCache = new Map<GameId, ReadonlySet<string>>();
+const classCache = new Map<GameId, ReadonlySet<string>>();
+
+export function getGameEmitSafeBaseTypes(gameId: GameId): ReadonlySet<string> {
+  return scoped(getGameBaseTypeNames, gameId, baseTypeCache);
+}
+
 export function getGameEmitSafeClasses(gameId: GameId): ReadonlySet<string> {
-  const cached = classesByGame.get(gameId);
-  if (cached) return cached;
-  const names = new Set(
-    getGameClassRegistry(gameId).knownClasses.filter(isEmitSafe),
-  );
-  classesByGame.set(gameId, names);
-  return names;
+  return scoped((id) => getGameClassRegistry(id).knownClasses, gameId, classCache);
 }
 
 export const EMIT_SAFE_BASE_TYPES: ReadonlySet<string> =
@@ -40,16 +44,11 @@ export const EMIT_SAFE_BASE_TYPES: ReadonlySet<string> =
 export const EMIT_SAFE_CLASSES: ReadonlySet<string> =
   getGameEmitSafeClasses('poe1');
 
-export function isEmitSafeBaseType(
-  name: string,
-  gameId: GameId = 'poe1',
-): boolean {
+/** The game is required: a forgotten argument must not fall back to PoE 1. */
+export function isEmitSafeBaseType(name: string, gameId: GameId): boolean {
   return getGameEmitSafeBaseTypes(gameId).has(name);
 }
 
-export function isEmitSafeClass(
-  name: string,
-  gameId: GameId = 'poe1',
-): boolean {
+export function isEmitSafeClass(name: string, gameId: GameId): boolean {
   return getGameEmitSafeClasses(gameId).has(name);
 }

@@ -72,6 +72,7 @@ export interface CapabilityTarget {
   clientTag: string;
   engineRevision: string;
   dataSource: string;
+  dataCommit: string;
   dataExport: string;
   releaseEquivalenceProven: boolean;
 }
@@ -106,6 +107,7 @@ export const POE2_TARGET: Readonly<CapabilityTarget> = Object.freeze({
   clientTag: '0.5.5h',
   engineRevision: '329201',
   dataSource: 'repoe-fork/poe2',
+  dataCommit: '4eb0262760c83dde068921479bfa689bb9d576cd',
   dataExport: '0.5.5.10',
   releaseEquivalenceProven: false,
 });
@@ -114,8 +116,9 @@ function recorded(state: EvidenceState, note: string): Capability {
   return Object.freeze({ state, evidence: state, note });
 }
 
+/** Beta is an assumption: a target-verified capability can never take it. */
 function beta(
-  evidence: EvidenceState,
+  evidence: Exclude<EvidenceState, 'target-verified'>,
   note: string,
   assumption: string,
 ): Capability {
@@ -178,8 +181,8 @@ const POE2_CAPABILITIES: Readonly<Record<CapabilityId, Capability>> =
     ),
     continue: beta(
       'parser-accepted',
-      'The probe loaded and the following rule style matched a Tier 1 Waystone. The Continue path needs tier 15+ and is untested.',
-      'Continue is assumed; its matching path was not exercised.',
+      'The probe loaded and the following rule style matched a Tier 1 Waystone, which does not exercise the Continue path.',
+      'Continue is assumed: the rule loaded, but progress to the next rule needs tier 15+ and was not matched.',
     ),
     styling: recorded(
       'target-verified',
@@ -234,6 +237,8 @@ export function getGameCapabilityContract(gameId: GameId): GameCapabilityContrac
       return POE1_CONTRACT;
     case 'poe2':
       return POE2_CONTRACT;
+    default:
+      throw new Error(`No capability contract for "${String(gameId)}"`);
   }
 }
 

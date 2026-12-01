@@ -31,7 +31,11 @@ actions including SetFontSize, colors, PlayAlertSound, PlayEffect and
 MinimapIcon. This establishes that those lines were used in a real PoE2 filter,
 not that the live client accepted or matched each one.
 
-### Capability matrix
+### Observed evidence
+
+This table records what was observed. The authoritative evidence and enablement
+states live in `src/core/games/capabilities.ts`; when the two disagree, the
+contract wins and this table is stale.
 
 Confidence labels apply to the claim: **High** = present in the official
 PoE2-explicit documentation or exact pinned PoE2 filter; **Unknown** = no
@@ -64,6 +68,11 @@ for that build.
 assumed capabilities may be **beta-enabled** with an explicit assumption
 notice. They are not verified and not production-enabled. Production
 enablement requires target-build validation of that capability, per #64.
+
+The machine-readable form of this rule is
+`src/core/games/capabilities.ts`, described in
+[`readiness.md`](readiness.md). Do not add a capability to a doc table without
+changing the contract.
 
 ## Target-client observations (build 26744644)
 

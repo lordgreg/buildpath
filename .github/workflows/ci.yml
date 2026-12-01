@@ -26,6 +26,9 @@ jobs:
       # Offline, sub-second PoE 1 baseline and cross-game isolation gate. Runs
       # on every PR, not path-filtered, because shared code can regress it.
       - run: npm run test:compat:poe2
+      # tsc -b covers src and vite.config.ts only.
+      - name: Typecheck the compatibility gate
+        run: npx tsc -p scripts/compat/tsconfig.json
       # Build runs tsc -b before vite build.
       - run: npm run build
       # Fails on changed and on new untracked generated files alike.

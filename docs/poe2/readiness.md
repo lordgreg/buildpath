@@ -18,19 +18,20 @@ The beta validation reference is:
 | Client tag | `0.5.5h` |
 | Engine revision | `329201` |
 | Data source | `repoe-fork/poe2` |
+| Data commit | `4eb0262760c83dde068921479bfa689bb9d576cd` |
 | Data export | `0.5.5.10` |
 
 The client tag and the RePoE export are paired validation inputs, **not a
-proven release equivalence**. `releaseEquivalenceProven` is `false` in the
-capability contract for that reason. This is a validation reference, not a
-runtime client-version gate, and it does not retroactively verify the #48
-assumptions.
+proven release equivalence**. `releaseEquivalenceProven` is `false` for that
+reason. This is a validation reference, not a runtime client-version gate, and
+it does not retroactively verify the #48 assumptions.
 
 ## A02 — capability contract
 
-`src/core/games/capabilities.ts` is the machine-readable contract. It replaces
-the informal matrix in `docs/poe2/filter-syntax.md`, which now records
-observations only.
+`src/core/games/capabilities.ts` is the only machine-readable source of
+evidence and enablement states. The prose in
+[`filter-syntax.md`](filter-syntax.md) records observations; it is not a second
+copy of the states.
 
 Two axes are separate on purpose:
 
@@ -39,46 +40,29 @@ Two axes are separate on purpose:
 - **Effective state** — `beta-enabled` or `production-enabled` on top of the
   evidence states. This is what may be used.
 
-Rules the contract enforces:
+Rules the contract enforces, in the type and in the tests:
 
 - Nothing is enabled by default; a missing observation is `unverified`, not
   support.
-- `beta-enabled` requires an assumption string that reads as an assumption.
-  A `target-verified` capability may not be `beta-enabled`, because beta is
-  never a verification claim.
-- `production-enabled` requires `target-verified` evidence.
-- `isCapabilityEnabled(state, channel)` is the only enablement check. The
-  beta channel accepts `beta-enabled` and `production-enabled`; the production
+- `beta-enabled` requires an assumption string and is typed to reject
+  `target-verified` evidence, because beta is never a verification claim.
+- `production-enabled` requires `target-verified` evidence and no assumption.
+- A capability whose state is an evidence state has that state as its evidence.
+- `isCapabilityEnabled(state, channel)` is the only enablement check. The beta
+  channel accepts `beta-enabled` and `production-enabled`; the production
   channel accepts only `production-enabled`.
-- There is no PoE 1 fallback. Each game has its own contract, and PoE 2
-  contracts are never filled from PoE 1's.
+- Each game has its own frozen contract. An unknown game throws; there is no
+  PoE 1 fallback.
 
-PoE 2 state after this change:
+Current PoE 2 assignments: eight capabilities are `beta-enabled` (assumed
+only), five are `target-verified` but deliberately left disabled, and
+`socket-group` is `unverified`. The exact sets are pinned by test, so enabling
+anything is a visible edit.
 
-| Capability | Evidence | State |
-|---|---|---|
-| `class` | target-verified | not enabled |
-| `basetype` | target-verified | not enabled |
-| `styling` | target-verified | not enabled |
-| `unknown-name-rejection` | target-verified | not enabled |
-| `map-tier` | matching-verified | beta-enabled (assumed) |
-| `operators` | matching-verified | beta-enabled (assumed) |
-| `show-hide` | matching-verified | beta-enabled (assumed) |
-| `continue` | parser-accepted | beta-enabled (assumed) |
-| `sockets` | parser-accepted | beta-enabled (assumed) |
-| `linked-sockets` | parser-accepted | beta-enabled (assumed, highest risk) |
-| `quality` | parser-accepted | beta-enabled (assumed) |
-| `stack-size` | parser-accepted | beta-enabled (assumed) |
-| `socket-group` | unverified | not enabled |
-
-`target-verified` alone does not enable anything: a capability becomes usable
-only when a later change sets `beta-enabled` or `production-enabled`, and the
-test suite pins the current assignments.
-
-Any beta surface that emits an assumed capability must state that the
-capability is assumed, not verified. `LinkedSockets` loaded but never matched a
-positive item, and the PoE 2 socket model differs from PoE 1, so it must not
-reach stable without a real match test.
+Any beta surface that emits an assumed capability must state that it is
+assumed, not verified. `LinkedSockets` loaded but never matched a positive item,
+and the PoE 2 socket model differs from PoE 1, so it must not reach stable
+without a real match test.
 
 ## A03 — data source
 
@@ -110,7 +94,15 @@ consumer of a dataset file now goes through one:
 | `src/ui/rules/AdvancedRules.tsx` | `getGameEquipmentClasses`, `getGameBaseTypeNames` |
 
 All of them throw for a game without its own data instead of returning PoE 1's.
-The PoE 1 module-level exports are unchanged, so emitted bytes stay identical.
+`isEmitSafeBaseType` and `isEmitSafeClass` require the game argument, so a
+forgotten one cannot fall back to PoE 1. The PoE 1 module-level exports are
+unchanged, so emitted bytes stay identical.
+
+Still PoE 1-bound on the emit path, and therefore #58 work rather than done
+here: `src/core/filter/junk.ts` and `src/core/rules/sanitize.ts` use the PoE 1
+constant sets directly. They are correct today because PoE 2 emission does not
+exist yet; #58 must route them through the game-scoped accessors as part of
+making the compiler game-selectable.
 
 ## A07 — compatibility gate
 
@@ -119,23 +111,25 @@ cross-game saved-build/share isolation test, and the baseline again.
 
 - The baseline comparison lives in `src/compatibility/baseline.ts` so it can be
   driven with injected inputs.
-- `scripts/compat/baseline-negative-control.test.ts` proves the gate is not
-  vacuous: it first confirms the unmodified baseline passes, then fails on
-  contaminated bytes in a PoE 1 golden, then fails on a new untracked artifact
-  path.
+- `scripts/compat/baseline-negative-control.test.ts` first asserts the real
+  baseline passes, then fails on contaminated bytes and on an unowned artifact
+  path. Both contamination cases also run against a temporary fixture root with
+  the default filesystem IO, so the hash and directory enumeration are
+  exercised, not just the comparator.
 - A real appended line in a golden was verified to fail the gate locally and
   then restored; the committed artifacts are unchanged.
-- `.github/workflows/ci.yml` runs the gate on every PR, not path-filtered. It is
-  offline, sub-second, and does not need PoB2 or any PoE 2 download.
+- `.github/workflows/ci.yml` runs the gate on every PR, not path-filtered, and
+  typechecks `scripts/compat/tsconfig.json`, which `tsc -b` does not cover. It
+  is offline, sub-second, and needs no PoB2 or PoE 2 download.
 
 ## Verification
 
 | Command | Result |
 |---|---|
-| `npm test` | 105 files, 1074 tests passed |
+| `npm test` | 105 files, 1076 tests passed |
 | `npm run typecheck` | passed |
 | `npm run build` | passed |
-| `npm run test:compat:poe2` | passed (3 passes) |
+| `npm run test:compat:poe2` | passed (3 passes, 6 negative-control cases) |
 
 ## Remaining blockers
 
@@ -143,6 +137,6 @@ cross-game saved-build/share isolation test, and the baseline again.
   target before its state changes to `production-enabled`.
 - PoE 2 data publication: the #57 minimal-registry extraction is not
   implemented, so no PoE 2 name registry exists to emit against.
-- Beta emission: the compiler does not yet consume the contract. That is #58's
+- Beta emission: the compiler does not consume the contract yet. That is #58's
   scope, and it must call `isCapabilityEnabled` rather than read states
   directly.
