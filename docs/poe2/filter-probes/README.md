@@ -1,0 +1,116 @@
+# PoE 2 filter probes
+
+These are reproducible fixtures, not confirmed valid filters. The target
+release is unspecified. Installed Steam build 26744644 is an environment
+observation only, not the target and not target-release validation.
+
+## Safety and runbook
+
+1. Do not launch/update the client or touch user state without an explicitly
+   confirmed target release and the desktop owner's confirmation of a safe
+   testing session. Stop if the desktop is active or the client needs an
+   update. Use a disposable test character only after those confirmations.
+2. Record client version, platform, date, target release, and test environment.
+   On Linux Steam, the supported local filter folder documented by the
+   upstream filter project is
+   `steamapps/compatdata/2694490/pfx/drive_c/users/steamuser/My Documents/My Games/Path of Exile 2`
+   under the Steam library. In this environment the library root is
+   `/mnt/Secondary/SteamLibrary`; do not access it unless the desktop owner
+   explicitly confirms a safe test window. Create one uniquely named temporary
+   copy per fixture (for example `bp48-waystone-tier.filter`) in that folder.
+   Leave every existing filter untouched; never overwrite a file. Select the
+   temporary copy via the game's filter selector.
+3. If loading fails, stop that file's test and capture only the visible parser
+   error text. Do not collect account identifiers, credentials, or personal
+   logs. A failed file gives no matching result.
+4. If loading succeeds, test only the positive and negative item described in
+   the table. Record load acceptance separately from which style appears.
+   Restore the previously selected filter, then remove only the uniquely named
+   temporary copy. If the previous selection is unknown or restoration is
+   unsafe, stop and leave the temporary file in place for the owner.
+5. Repeat the full set on the explicitly named target release. Until then,
+   mark target release unverified.
+
+The harness used for this commit cannot carry out those GUI steps. All actual
+results are therefore **not run**, not inferred from documentation.
+
+## Fixtures and expected outcomes
+
+Fixtures are individual candidate tests. Expected results are hypotheses, not
+assertions. Control styles use magenta borders on candidate misses. Use the
+specific matched item pairs named below; do not substitute Waystones for
+gear-socket probes.
+
+| File | Variable | Source / patch | Expected |
+|---|---|---|---|
+| `operators.filter` | `WaystoneTier <= 14` | Pinned blob line 2927 uses `WaystoneTier <= 14` | Tier 14 or lower Waystone green; tier 15+ blue. |
+| `class-known.filter` | `Class "Waystones"` | Pinned blob uses `Class == "Waystones"` | Waystone gets green border; non-Waystone control gets magenta. |
+| `class-unknown.filter` | Unknown Class value | Synthetic `BuildPath Definitely Not A Class` | Record load/rejection only; runtime rejection is not presumed. |
+| `basetype-known.filter` | `BaseType == "Gold"` | Exact BaseType appears in pinned PoE2 blob | Gold currency item gets green; non-Gold control gets magenta. Confirm item tooltip base name exactly `Gold`; do not test an item merely named/unique Gold. |
+| `basetype-unknown.filter` | Unknown BaseType | Synthetic invalid value | Record load/rejection only; runtime rejection is not presumed. |
+| `waystone-tier.filter` | `WaystoneTier >= 15` plus Class control | Official PoE2-only docs; pinned blob | Tier 15+ gets green; lower-tier Waystone gets magenta. |
+| `sockets.filter` | `Sockets >= 3` with pinned exact class/base guards | Pinned blob lines 319-324 uses `Sockets >= 3`, class `Crossbows`, base `Desolate Crossbow` | Same-base `Desolate Crossbow` with 3+ sockets green; same base with 2 or fewer blue. This source evidence is not client verification. |
+| `linked-sockets.filter` | `LinkedSockets >= 2` | Generic docs only; PoE2 evidence absent | Parser/load probe only. No positive matching item is specified; do not infer match or emit support. |
+| `quality.filter` | `Quality >= 1` | Pinned blob contains `Quality 0` | Compare same-class quality 0 and positive-quality items. |
+| `stack-size.filter` | `StackSize >= 2` | Pinned blob uses StackSize | Compare same-base stack sizes 1 and 2+. |
+| `operator-equal.filter` | `Class ==` | Pinned blob uses `Class == "Waystones"` | Waystone green; non-Waystone control magenta. |
+| `continue.filter` | Continue on first matching Waystone rule | Pinned blob uses Continue | Tier 15+ Waystone should retain green border and get blue background from second rule; lower-tier Waystone gets blue background only. Compare styles independently. |
+| `show-hide.filter` | Show then Hide ordering | Both directives occur in pinned PoE2 filter | Tier 15+ Waystone shown green; lower-tier Waystone hidden; non-Waystone shown by fallback. Only test harmless ground drops in a disposable session. |
+| `set-font-size.filter` | SetFontSize 42 | Pinned blob uses 42 | Waystone label appears larger than baseline control; visual rendering only. |
+| `set-text-color.filter` | SetTextColor | Pinned blob uses this action | Waystone text teal; control unchanged. |
+| `set-border-color.filter` | SetBorderColor | Pinned blob uses this action | Waystone border teal; control magenta. |
+| `set-background-color.filter` | SetBackgroundColor | Pinned blob uses this action | Waystone background green; control unchanged. |
+| `play-alert-sound.filter` | PlayAlertSound | Pinned blob uses `PlayAlertSound 3 300` | Audible alert on matching Waystone; sound depends on game settings. |
+| `play-effect.filter` | PlayEffect Blue | Pinned blob uses PlayEffect | Blue effect on matching Waystone; record whether visible. |
+| `minimap-icon.filter` | MinimapIcon | Pinned blob uses MinimapIcon | Blue diamond on matching Waystone minimap marker. |
+
+Use actual dropped items as inputs. For gear sockets use the exact source
+fixture selectors `Class == "Crossbows"` and `BaseType == "Desolate Crossbow"`
+with 3+ versus 2-or-fewer sockets. The pinned source condition at lines 319-324
+confirms those names in that filter only; it does not verify obtainability or
+matching in the target client. Waystones must be confirmed in-game by class
+and tier. The BaseType probe positive must have exact displayed base `Gold`.
+Unknown-name probes have no matching item; their only result is load outcome.
+The pinned filter's `Class == "Waystones"` and `WaystoneTier >= 15` example is
+at blob lines 2918-2923; `WaystoneTier <= 14` is at line 2927; more socket
+examples are at lines 4453-4468.
+
+The comparator fixtures test `<=`, `==`, and `>=`; do not claim coverage for
+`!`, `!=`, `<`, `=`, or `>` from them. Avoid editing fixtures.
+
+## Observation record
+
+Copy this per fixture. Mark `BLOCKED` when target/safety prerequisites are
+unmet; `NOT RUN` when no attempt was made; `NO MATCH` only after a successfully
+loaded filter was tested on a valid input item and the candidate did not match.
+A parser/load failure is neither a no-match nor proof of runtime rejection.
+
+```text
+Fixture:
+Expected target release:
+Observed client version/build (if run):
+Platform/date:
+Target and safe-session confirmation: yes / no
+Load: accepted / rejected / blocked / not run
+Visible parser error only:
+Positive input (exact displayed base/class/tier/property):
+Positive: matched / no match / unavailable / not run
+Negative control (exact displayed base/class/tier/property):
+Negative: did not match / matched / unavailable / not run
+Rendered effect (separate from matching):
+Original filter restored: yes / no / not applicable
+Temporary copy removed: yes / no / not applicable
+Notes:
+```
+
+For `show-hide.filter`, test only harmless ground drops in a disposable
+session: tier 15+ Waystone shown, lower-tier Waystone hidden, and non-Waystone
+control shown by fallback. Do not run if any valuable loot could be hidden.
+Restore the previous filter immediately after observation.
+
+## Probe limitations
+
+The official docs and exact pinned filter blob are cited in
+[`../filter-syntax.md`](../filter-syntax.md). Do not label a candidate
+runtime-rejected based on missing evidence. Until successful target-release
+load and matching are recorded, it is unsupported for BuildPath emission.

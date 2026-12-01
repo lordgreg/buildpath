@@ -1,0 +1,6 @@
+Show
+    Class == "Waystones"
+    SetBackgroundColor 0 75 30 255
+
+Show
+    SetBorderColor 255 0 255 255

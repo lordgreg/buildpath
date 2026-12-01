@@ -1,0 +1,10 @@
+Show
+    Class == "Waystones"
+    WaystoneTier >= 15
+    SetBorderColor 0 255 0 255
+
+Hide
+    Class == "Waystones"
+
+Show
+    SetBorderColor 255 0 255 255
