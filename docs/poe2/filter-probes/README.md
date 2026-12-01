@@ -31,8 +31,10 @@ observation only, not the target and not target-release validation.
 5. Repeat the full set on the explicitly named target release. Until then,
    mark target release unverified.
 
-The harness used for this commit cannot carry out those GUI steps. All actual
-results are therefore **not run**, not inferred from documentation.
+The harness used for this commit cannot carry out those GUI steps. A manual
+current-build run from 2026-12-01 is recorded in
+[`../filter-syntax.md`](../filter-syntax.md); target-release results remain
+**not run**.
 
 ## Fixtures and expected outcomes
 

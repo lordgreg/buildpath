@@ -1,9 +1,10 @@
 # PoE 2 filter syntax feasibility (Phase 0, #48)
 
-Status: **documentary evidence only; live validation not run**. This is not a
-PoE 1 compatibility claim or an implementation specification. Target release
-was not specified. Installed client reports Steam app 2694490, build 26744644;
-that build cannot establish support in an unspecified target release.
+Status: **documentary evidence plus current-build probe observations;
+target-release validation not run**. This is not a PoE 1 compatibility claim or
+an implementation specification. Target release was not specified. Installed
+client reports Steam app 2694490, build 26744644; that build cannot establish
+support in an unspecified target release.
 
 ## What the sources establish
 
@@ -36,21 +37,53 @@ PoE2-specific evidence. All are live and target-release unverified.
 
 | Probe area | Current documentary result | Confidence |
 |---|---|---|
-| WaystoneTier | Official page explicitly identifies condition as PoE2-only, with `WaystoneTier >= 15`. | High |
-| Class | Pinned PoE2 file uses `Class == "Waystones"`; not a full registry. | High (this value) |
-| BaseType | Pinned PoE2 filter has `BaseType == "Gold"`; exact acceptance/matching still unverified in live client. | High (this value) |
+| WaystoneTier | Official page explicitly identifies condition as PoE2-only, with `WaystoneTier >= 15`. Live current build matched `<= 14`; `>= 15` untested. | High |
+| Class | Pinned PoE2 file uses `Class == "Waystones"`; not a full registry. Live current build matched a Tier 1 Waystone. | High (this value) |
+| BaseType | Pinned PoE2 filter has `BaseType == "Gold"`. Live current build matched a dropped Gold item. | High (this value) |
 | Sockets | Pinned file uses `Sockets >= 3` and `Sockets >= 2`. | High |
 | LinkedSockets / SocketGroup | Generic official condition listings are not PoE2-specific proof; absent from evidence assessed here. | Unknown |
 | Quality | Pinned file uses `Quality 0`. | High |
 | StackSize | Pinned file uses StackSize conditions. | High |
-| Operators | Pinned file proves `>=` in StackSize/Sockets and WaystoneTier, `<=` in WaystoneTier, and `==` in Class. `=`, `!`, `!=`, `<`, `>` not established by that evidence. | High (`>=`, `<=`, `==`); Unknown (others) |
-| Show / Hide / Minimal | Show and Hide appear in pinned PoE2 filter. Minimal is documented Ruthless-only, not established for PoE2. | High (Show/Hide); unsupported for BuildPath until proven (Minimal) |
-| Continue | Appears in pinned PoE2 filter; behavior itself remains live unverified. | High |
-| Styling | Pinned filter uses SetFontSize, SetTextColor, SetBorderColor, SetBackgroundColor, PlayAlertSound, PlayEffect, MinimapIcon. | High |
-| Unknown Class/BaseType names | No live rejection evidence; unknown names are unsupported for BuildPath until proven, not classified as runtime-rejected. | Unknown |
+| Operators | Pinned file proves `>=` in StackSize/Sockets and WaystoneTier, `<=` in WaystoneTier, and `==` in Class. Live current build matched `==` and `<= 14`; `>=` untested. `=`, `!`, `!=`, `<`, `>` not established by that evidence. | High (`>=`, `<=`, `==`); Unknown (others) |
+| Show / Hide / Minimal | Show and Hide appear in pinned PoE2 filter. Live current build hid a Tier 1 Waystone; the tier 15+ Show rule was untested. Minimal is documented Ruthless-only, not established for PoE2. | High (Show/Hide); unsupported for BuildPath until proven (Minimal) |
+| Continue | Appears in pinned PoE2 filter. Live current build confirmed the following rule's style on a Tier 1 Waystone; the `Continue` path itself needs tier 15+ and is untested. | High |
+| Styling | Pinned filter uses SetFontSize, SetTextColor, SetBorderColor, SetBackgroundColor, PlayAlertSound, PlayEffect, MinimapIcon. All seven actions were observed on a Tier 1 Waystone in the live current build. | High |
+| Unknown Class/BaseType names | Live current build rejected both unknown-name probes at load with parser errors. Target-release behavior remains unverified. | High (current build) |
 
-No runtime rejection is claimed. "Unsupported for BuildPath until proven" is a
-conservative implementation gate, not a claim that the game rejects syntax.
+Unknown-name load rejection is now observed on build 26744644, so it is no
+longer only a conservative implementation gate. It does not establish
+target-release behavior.
+
+## Current-build observations (build 26744644)
+
+On 2026-12-01 the desktop owner manually loaded the probes in the installed
+Steam/Proton client (build 26744644). This is current-build evidence only; the
+target release remains unverified. Filter selection was checked in the
+client's `poe2_production_Config.ini` after each switch.
+
+| Probe | Observed |
+|---|---|
+| `basetype-known` | PASS. A dropped Gold item had a green border. |
+| `basetype-unknown` | REJECTED at load. Parser reported no base types matching the synthetic value. |
+| `class-known` | PASS. A Tier 1 Waystone had a green border. |
+| `class-unknown` | REJECTED at load with the class-rule parser error. |
+| `operators` | PASS for `Class == "Waystones"` + `WaystoneTier <= 14` on a Tier 1 Waystone. The `>= 15` branch is untested. |
+| `waystone-tier` | PARTIAL. Tier 1 produced the expected lower-tier magenta fallback; `>= 15` is untested. |
+| `continue` | PARTIAL. Tier 1 received the following rule's blue background; the `Continue` path needs tier 15+ and is untested. |
+| `set-font-size` | PASS. Label rendered larger. |
+| `set-border-color` | PASS. Green border. |
+| `set-text-color` | PASS. Green text. |
+| `set-background-color` | PASS. Green background. |
+| `play-alert-sound` | PASS. Audible alert. |
+| `play-effect` | PASS. Visible effect. |
+| `minimap-icon` | PASS. Visible icon. |
+| `show-hide` | PARTIAL. The `Hide` rule hid a Tier 1 Waystone; the tier 15+ `Show` rule is untested. |
+| `linked-sockets`, `quality`, `stack-size`, `sockets` | Loaded successfully; matching was not tested because the required items were unavailable. |
+
+Eighteen of the twenty probes loaded. The two unknown-name probes were the
+only load rejections. One early `class-known` run appeared to fail because
+`waystone-tier` was still selected; re-selecting `class-known` produced the
+expected green border. Do not treat that selection error as a class failure.
 
 ## Reproducible probes
 
@@ -66,12 +99,13 @@ paired controls, and runbook. Do not replace or edit an existing filter.
 ## Environment and validation boundary
 
 The supplied environment has an installed Steam client (app 2694490, build
-26744644) and Wayland display `:0`, but this harness has no GUI interaction or
-screen-observation tools. Opening the client or altering its filter directory
-could disturb an active desktop or existing state. Therefore no client was
-launched and no files were written to its directories. Live load acceptance,
-matching behavior, and target-release behavior are three distinct unresolved
-checks; all are unverified.
+26744644) and Wayland display `:0`. This harness has no GUI interaction or
+screen-observation tools, so it did not launch the client or write filter
+files. The desktop owner ran the probes manually on 2026-12-01 and reported
+the observations above. Live load acceptance and selected matching/effect
+behavior were observed for that build only; target-release behavior remains
+unverified. Load acceptance, matching behavior, and target-release behavior
+remain distinct checks.
 
 ## Sources
 
