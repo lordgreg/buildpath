@@ -7,6 +7,12 @@ import {
 } from '../../src/sync/handles.ts';
 import { snapshotFor } from '../../src/sync/snapshot.ts';
 import { ensurePermission, removeFilterFile, writeFilter } from '../../src/sync/fileSystem.ts';
+import {
+  classifyHashRoute,
+  classifyHashRouteForLocalCandidate,
+} from '../../src/ui/gameRouteCore.ts';
+import { encodePoe2CandidateShare } from '../../src/ui/poe2/candidateState.ts';
+import { decodePoe2Share } from '../../src/ui/poe2/share.ts';
 
 const stateKey = 'buildpath-browser-persistence-phase';
 const fileName = 'BuildPath-synthetic.filter';
@@ -265,6 +271,67 @@ async function run() {
     (await loadWriteSnapshot(fileName, 'poe2'))?.textHash === poe2SnapshotBeforeClear?.textHash,
     'Clearing PoE 1 removed or changed the PoE 2 snapshot',
   );
+
+  const catalogue = {
+    families: ['crossbow'],
+    ascendancies: ['stormweaver'],
+  };
+  const candidateHash =
+    '#game=poe2&mode=family&familyId=crossbow&phase=leveling&strictness=soft';
+  const publicRoute = await classifyHashRoute(candidateHash);
+  assert(
+    publicRoute.status === 'unavailable' && publicRoute.game === 'poe2',
+    'The public route accepted a PoE 2 beta hash',
+  );
+  const candidateRoute = await classifyHashRouteForLocalCandidate(candidateHash, {
+    enabled: true,
+    catalogue,
+  });
+  assert(
+    candidateRoute.status === 'candidate' &&
+      candidateRoute.game === 'poe2' &&
+      candidateRoute.state?.mode === 'family',
+    'The local candidate route did not restore the PoE 2 selection',
+  );
+  const legacyRoute = await classifyHashRoute('#mode=start');
+  assert(
+    legacyRoute.status === 'ready' && legacyRoute.game === 'poe1',
+    'A legacy hash no longer selects PoE 1',
+  );
+
+  const state = {
+    mode: 'family',
+    familyId: 'crossbow',
+    phase: 'leveling',
+    strictness: 'soft',
+  } as const;
+  const share = await encodePoe2CandidateShare(
+    {
+      label: 'browser route test',
+      presetVersion: 'browser-test',
+      state,
+      customRules: [{ action: 'Show', BaseType: 'Gold' }],
+    },
+    catalogue,
+  );
+  const decoded = await decodePoe2Share(share.code, catalogue);
+  assert(
+    decoded.ok &&
+      decoded.payload.state.mode === 'family' &&
+      decoded.payload.customRules?.[0]?.BaseType === 'Gold',
+    'The PoE 2 share round trip lost the selection or My rules',
+  );
+  const crossGame = await classifyHashRoute(`#game=poe1&code=${share.code}`);
+  assert(
+    crossGame.status === 'unavailable' && crossGame.game === 'invalid',
+    'A PoE 2 share code was accepted under the PoE 1 identity',
+  );
+  const wrongCatalogue = await decodePoe2Share(share.code, {
+    families: ['spear-shield'],
+    ascendancies: ['amazon'],
+  });
+  assert(!wrongCatalogue.ok, 'A PoE 2 share code ignored the catalogue ids');
+
   report();
 }
 
