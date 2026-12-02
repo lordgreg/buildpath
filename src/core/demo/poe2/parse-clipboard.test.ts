@@ -1,0 +1,155 @@
+import { describe, expect, it } from 'vitest';
+import { parsePoe2ClipboardText } from './parse-clipboard.ts';
+
+describe('parsePoe2ClipboardText', () => {
+  it('parses the evidenced rare Waystone layout, including separators and CRLF', () => {
+    const [result] = parsePoe2ClipboardText(
+      'Item Class: Waystones\r\nRarity: Rare\r\nSynthetic Bearings\r\nWaystone (Tier 1)\r\n--------\r\nWaystone Tier: 1\r\nRevives Available: 2 (augmented)',
+    );
+    expect(result).toMatchObject({ usable: true, item: {
+      className: 'Waystones',
+      baseType: 'Waystone (Tier 1)',
+      waystoneTier: 1,
+    } });
+    expect(result?.diagnostics).toEqual([
+      { line: 7, value: 'Revives Available: 2 (augmented)', message: 'Unsupported clipboard data; ignored.' },
+    ]);
+  });
+
+  it('extracts one currency name after the evidenced currency header', () => {
+    const [result] = parsePoe2ClipboardText(
+      'Item Class: Stackable Currency\nRarity: Currency\nSynthetic Currency\n--------\nStack Size: 1/10',
+    );
+    expect(result).toMatchObject({ usable: true, item: {
+      className: 'Stackable Currency',
+      baseType: 'Synthetic Currency',
+    } });
+    expect(result?.diagnostics[0]?.message).toBe('Unsupported clipboard data; ignored.');
+  });
+
+  it('does not infer a Waystone tier when its explicit property is absent', () => {
+    const [result] = parsePoe2ClipboardText(
+      'Item Class: Waystones\nRarity: Rare\nSynthetic Bearings\nWaystone (Tier 2)',
+    );
+    expect(result).toMatchObject({ usable: true, item: {
+      className: 'Waystones',
+      baseType: 'Waystone (Tier 2)',
+    } });
+    expect(result?.diagnostics).toContainEqual({
+      line: 2,
+      value: 'Rarity: Rare',
+      message: 'Waystone Tier field is missing; tier was not inferred.',
+    });
+  });
+
+  it('diagnoses unsupported headers and malformed tiers', () => {
+    const [result] = parsePoe2ClipboardText(
+      'Item Class: Waystones\nRarity: Rare\nSynthetic Bearings\nWaystone (Tier 1)\nWaystone Tier: one',
+    );
+    expect(result?.usable).toBe(true);
+    expect(result?.item.waystoneTier).toBeUndefined();
+    expect(result?.diagnostics).toContainEqual({
+      line: 5,
+      value: 'Waystone Tier: one',
+      message: 'Invalid or unsupported Waystone Tier; tier omitted.',
+    });
+  });
+
+  it('keeps blank-line-separated items independent', () => {
+    expect(parsePoe2ClipboardText(
+      'Item Class: Stackable Currency\nRarity: Currency\nSynthetic Currency\n\nItem Class: Waystones\nRarity: Rare\nSynthetic Bearings\nWaystone (Tier 1)\nWaystone Tier: 1',
+    ).map(({ item, usable }) => ({ item, usable }))).toEqual([
+      { item: { className: 'Stackable Currency', baseType: 'Synthetic Currency' }, usable: true },
+      { item: { className: 'Waystones', baseType: 'Waystone (Tier 1)', waystoneTier: 1 }, usable: true },
+    ]);
+  });
+
+  it('does not use later sections as header names', () => {
+    const [result] = parsePoe2ClipboardText(
+      'Item Class: Waystones\nRarity: Rare\nSynthetic Bearings\n--------\nLater Description\nWaystone Tier: 1',
+    );
+    expect(result?.usable).toBe(false);
+    expect(result?.item).toEqual({});
+    expect(result?.diagnostics.map(({ line }) => line)).toContain(6);
+  });
+
+  it('rejects duplicate class and rarity fields', () => {
+    const [result] = parsePoe2ClipboardText(
+      'Item Class: Waystones\nRarity: Rare\nItem Class: Waystones\nRarity: Rare\nSynthetic Bearings\nWaystone (Tier 1)',
+    );
+    expect(result?.usable).toBe(false);
+    expect(result?.item).toEqual({});
+    expect(result?.diagnostics).toContainEqual({
+      line: 3,
+      value: 'Item Class: Waystones',
+      message: 'Expected exactly one Item Class field.',
+    });
+  });
+
+  it.each(['0', '-1', '1.5', '9007199254740992', '1x'])(
+    'omits malformed or unsafe tier %s',
+    (tier) => {
+      const [result] = parsePoe2ClipboardText(
+        `Item Class: Waystones\nRarity: Rare\nSynthetic Bearings\nWaystone (Tier 1)\n--------\nWaystone Tier: ${tier}`,
+      );
+      expect(result?.usable).toBe(true);
+      expect(result?.item.waystoneTier).toBeUndefined();
+      expect(result?.diagnostics[0]?.message).toBe('Invalid or unsupported Waystone Tier; tier omitted.');
+    },
+  );
+
+  it('accepts a safe positive tier without asserting a game-generation maximum', () => {
+    const [result] = parsePoe2ClipboardText(
+      'Item Class: Waystones\nRarity: Rare\nSynthetic Bearings\nWaystone (Tier 1)\nWaystone Tier: 17',
+    );
+    expect(result?.item.waystoneTier).toBe(17);
+  });
+
+  it.each([
+    ['Uncut Spirit Gems', 'Uncut Spirit Gem (Level 16)'],
+    ['Uncut Support Gems', 'Uncut Support Gem (Level 3)'],
+    ['Uncut Skill Gems', 'Uncut Skill Gem (Level 9)'],
+  ])('extracts the evidenced single-line base for %s', (itemClass, baseType) => {
+    const [result] = parsePoe2ClipboardText(
+      `Item Class: ${itemClass}\nRarity: Currency\n${baseType}`,
+    );
+    expect(result).toMatchObject({
+      usable: true,
+      item: { className: itemClass, baseType },
+    });
+  });
+
+  it.each([
+    ['Augment', 'Currency'],
+    ['Crossbows', 'Rare'],
+    ['Spears', 'Magic'],
+    ['Spears', 'Rare'],
+    ['Bucklers', 'Magic'],
+  ])('extracts supported class %s without guessing its base', (itemClass, rarity) => {
+    const [result] = parsePoe2ClipboardText(
+      `Item Class: ${itemClass}\nRarity: ${rarity}\nSynthetic title`,
+    );
+    expect(result).toMatchObject({ usable: true, item: { className: itemClass } });
+    expect(result?.item.baseType).toBeUndefined();
+    expect(result?.diagnostics[0]?.message).toContain('not interpreted');
+  });
+
+  it('omits repeated tier values and does not accept a tier on currency', () => {
+    const [repeated] = parsePoe2ClipboardText(
+      'Item Class: Waystones\nRarity: Rare\nSynthetic Bearings\nWaystone (Tier 1)\nWaystone Tier: 1\nWaystone Tier: 2',
+    );
+    expect(repeated?.item.waystoneTier).toBeUndefined();
+    expect(repeated?.diagnostics[0]?.message).toBe('Repeated Waystone Tier field; tier omitted.');
+
+    const [currency] = parsePoe2ClipboardText(
+      'Item Class: Stackable Currency\nRarity: Currency\nSynthetic Currency\nWaystone Tier: 1',
+    );
+    expect(currency?.item.waystoneTier).toBeUndefined();
+  });
+
+  it('diagnoses an unmatched Item Class header instead of returning an empty result', () => {
+    const [result] = parsePoe2ClipboardText('Item Class: Waystones\nSynthetic Bearings');
+    expect(result?.usable).toBe(false);
+    expect(result?.diagnostics.some(({ message }) => message.includes('Item Class and Rarity'))).toBe(true);
+  });
+});
