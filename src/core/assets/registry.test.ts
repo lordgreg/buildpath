@@ -1,0 +1,760 @@
+import { describe, expect, it } from 'vitest';
+import Ajv from 'ajv';
+import addFormats from 'ajv-formats';
+import {
+  AssetErrorCode,
+  validateAsset as vA,
+  validateRegistry as vR,
+  compileRegistry as cR,
+  createEmptyRegistry as crFn,
+  addAssetToRegistry,
+  assetChecksum,
+  resolveAssetByQualifiedId,
+  resolveAlias,
+  buildRegistry as bR,
+  qualifyAssetId,
+  parseQualifiedAssetId,
+  areSameAsset,
+  isQualifiedAssetId,
+  assetRegistrySchema,
+} from './index';
+import type { Asset, AssetRepresentationMeta, AssetRegistry } from './index';
+import type { GameId } from '../games/types';
+
+const poe1: GameId = 'poe1';
+const poe2: GameId = 'poe2';
+
+const validRepresentation: AssetRepresentationMeta = { kind: 'sprite', size: [64, 64], format: 'png' };
+
+const createAsset = (overrides: Partial<Asset> = {}): Asset => ({
+  game: poe1,
+  id: 'test-asset',
+  name: 'Test Asset',
+  description: 'A test asset',
+  representation: validRepresentation,
+  aliases: [],
+  variants: [],
+  provenance: { source: 'synthetic' },
+  tags: undefined,
+  ...overrides,
+});
+
+const createPoe1Asset = (overrides: Partial<Asset> = {}): Asset => ({
+  ...createAsset(overrides),
+  ...overrides,
+  game: poe1,
+});
+
+const createPoe2Asset = (overrides: Partial<Asset> = {}): Asset => ({
+  ...createAsset(overrides),
+  ...overrides,
+  game: poe2,
+});
+
+type ExistingAssets = {
+  poe1: Map<string, Asset>;
+  poe2: Map<string, Asset>;
+};
+
+const buildExistingAssets = (poe1Map: Map<string, Asset> = new Map(), poe2Map: Map<string, Asset> = new Map()): ExistingAssets => ({
+  poe1: poe1Map,
+  poe2: poe2Map,
+});
+
+describe('asset registry: basic utilities', () => {
+  it('qualifyAssetId produces game-qualified identifier', () => {
+    expect(qualifyAssetId(poe1, 'test')).toBe('poe1:test');
+    expect(qualifyAssetId(poe2, 'test')).toBe('poe2:test');
+  });
+
+  it('parseQualifiedAssetId parses correctly', () => {
+    const result = parseQualifiedAssetId('poe1:test');
+    expect(result).toEqual({ game: poe1, id: 'test' });
+    expect(parseQualifiedAssetId('invalid')).toBeNull();
+    expect(parseQualifiedAssetId('poe3:test')).toBeNull();
+  });
+
+  it('areSameAsset detects same vs different', () => {
+    expect(areSameAsset([poe1, 'test'], [poe1, 'test'])).toBe(true);
+    expect(areSameAsset([poe1, 'test'], [poe1, 'different'])).toBe(false);
+    expect(areSameAsset([poe1, 'test'], [poe2, 'test'])).toBe(false);
+  });
+
+  it('isQualifiedAssetId recognizes game-qualified identifiers', () => {
+    expect(isQualifiedAssetId('poe1:test')).toBe(true);
+    expect(isQualifiedAssetId('poe2:test')).toBe(true);
+    expect(isQualifiedAssetId('')).toBe(false);
+    expect(isQualifiedAssetId('test')).toBe(false);
+    expect(isQualifiedAssetId('poe3:test')).toBe(false);
+  });
+});
+
+describe('asset registry: createEmptyRegistry', () => {
+  it('creates an empty registry with meta', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    expect(registry.assets.get(poe1)?.size).toBe(0);
+    expect(registry.assets.get(poe2)?.size).toBe(0);
+    expect(registry.meta.version).toBe('1.0.0');
+    expect(registry.meta.generatedAt).toBe('2024-01-01T00:00:00Z');
+    expect(registry.aliasMap.size).toBe(0);
+  });
+});
+
+describe('asset registry: validateAsset', () => {
+  const existing = buildExistingAssets();
+
+  it('accepts a minimal valid asset', () => {
+    const asset: Asset = {
+      game: poe1,
+      id: 'test',
+      name: 'Test',
+      representation: validRepresentation,
+      provenance: { source: 'synthetic' },
+    };
+    const errors = vA(asset, existing);
+    expect(errors).toEqual([]);
+  });
+
+  it('requires formats for sprite and texture representations', () => {
+    const spriteErrors = vA(
+      createAsset({ representation: { kind: 'sprite' } }),
+      buildExistingAssets(),
+    );
+    const textureErrors = vA(
+      createAsset({ representation: { kind: 'texture' } }),
+      buildExistingAssets(),
+    );
+    expect(spriteErrors.some((error) => error.code === AssetErrorCode.InvalidRepresentation)).toBe(
+      true,
+    );
+    expect(textureErrors.some((error) => error.code === AssetErrorCode.InvalidRepresentation)).toBe(
+      true,
+    );
+  });
+
+  it('rejects malformed representation sizes and unknown fields', () => {
+    const fractionalSize = vA(
+      createAsset({
+        representation: {
+          kind: 'sprite',
+          format: 'png',
+          size: [32.5, 64] as unknown as readonly [number, number],
+        },
+      }),
+      buildExistingAssets(),
+    );
+    const unknownField = vA(
+      createAsset({
+        representation: { ...validRepresentation, url: '/unreviewed.png' } as AssetRepresentationMeta,
+      }),
+      buildExistingAssets(),
+    );
+    expect(fractionalSize.some((error) => error.code === AssetErrorCode.InvalidRepresentation)).toBe(
+      true,
+    );
+    expect(unknownField.some((error) => error.code === AssetErrorCode.InvalidRepresentation)).toBe(
+      true,
+    );
+  });
+
+  it('validates representation metadata on variants', () => {
+    const errors = vA(
+      createAsset({
+        variants: [{ id: 'alternate', representation: { kind: 'sprite' } }],
+      }),
+      buildExistingAssets(),
+    );
+    expect(errors.some((error) => error.code === AssetErrorCode.InvalidRepresentation)).toBe(true);
+  });
+
+  it('rejects malformed provenance checksums', () => {
+    const errors = vA(
+      createAsset({ provenance: { source: 'synthetic', checksum: 'not-a-sha256' } }),
+      buildExistingAssets(),
+    );
+    expect(errors.some((error) => error.code === AssetErrorCode.InvalidProvenance)).toBe(true);
+  });
+
+  it('rejects asset without game', () => {
+    const asset = {
+      id: 'test',
+      name: 'Test',
+      representation: validRepresentation,
+      provenance: { source: 'synthetic' },
+    } as Asset;
+    const errors = vA(asset, buildExistingAssets());
+    expect(errors.some((e) => e.code === AssetErrorCode.MissingRequiredField && e.message.includes('asset.game'))).toBe(true);
+  });
+
+  it('rejects asset with invalid game', () => {
+    const asset: Asset = {
+      game: 'poe3' as GameId,
+      id: 'test',
+      name: 'Test',
+      representation: validRepresentation,
+      provenance: { source: 'synthetic' },
+    };
+    const errors = vA(asset, buildExistingAssets());
+    expect(errors.some((e) => e.code === AssetErrorCode.InvalidIdentifier)).toBe(true);
+  });
+
+  it('rejects asset without id', () => {
+    const asset = {
+      game: poe1,
+      name: 'Test',
+      representation: validRepresentation,
+      provenance: { source: 'synthetic' },
+    } as Asset;
+    const errors = vA(asset, buildExistingAssets());
+    expect(errors.some((e) => e.code === AssetErrorCode.MissingRequiredField && e.message.includes('asset.id'))).toBe(true);
+  });
+
+  it('rejects asset id with invalid characters', () => {
+    const asset: Asset = {
+      game: poe1,
+      id: 'invalid name',
+      name: 'Test',
+      representation: validRepresentation,
+      provenance: { source: 'synthetic' },
+    };
+    const errors = vA(asset, buildExistingAssets());
+    expect(errors.some((e) => e.code === AssetErrorCode.InvalidIdentifier)).toBe(true);
+  });
+
+  it('rejects duplicate id within same game', () => {
+    const existing = buildExistingAssets(new Map().set('test', createAsset()), new Map());
+    const asset: Asset = {
+      game: poe1,
+      id: 'test',
+      name: 'Test',
+      representation: validRepresentation,
+      provenance: { source: 'synthetic' },
+    };
+    const errors = vA(asset, existing);
+    expect(errors.some((e) => e.code === AssetErrorCode.DuplicateId)).toBe(true);
+  });
+
+  it('allows same id in different game', () => {
+    const existing = buildExistingAssets(new Map(), new Map());
+    const asset: Asset = {
+      game: poe2,
+      id: 'test',
+      name: 'Test',
+      representation: validRepresentation,
+      provenance: { source: 'synthetic' },
+    };
+    const errors = vA(asset, existing);
+    expect(errors.filter((e) => e.code === AssetErrorCode.DuplicateId).length).toBe(0);
+  });
+
+  it('rejects duplicate aliases within same asset', () => {
+    const asset: Asset = {
+      game: poe1,
+      id: 'test',
+      name: 'Test',
+      representation: validRepresentation,
+      aliases: ['same', 'same'],
+      provenance: { source: 'synthetic' },
+    };
+    const errors = vA(asset, buildExistingAssets());
+    expect(errors.some((e) => e.code === AssetErrorCode.DuplicateAlias)).toBe(true);
+  });
+
+  it('rejects duplicate alias against existing asset in same game', () => {
+    const existing = buildExistingAssets(
+      new Map().set('other', createAsset({ id: 'other', name: 'Other', aliases: [] })),
+      new Map()
+    );
+    const asset: Asset = {
+      game: poe1,
+      id: 'test',
+      name: 'Test',
+      representation: validRepresentation,
+      aliases: ['other'],
+      provenance: { source: 'synthetic' },
+    };
+    const errors = vA(asset, existing);
+    expect(errors.some((e) => e.code === AssetErrorCode.DuplicateAlias)).toBe(true);
+  });
+
+  it('allows same alias in different game', () => {
+    const existing = buildExistingAssets(
+      new Map().set('other', createAsset({ id: 'other', name: 'Other', aliases: [] })),
+      new Map()
+    );
+    const asset: Asset = {
+      game: poe2,
+      id: 'test',
+      name: 'Test',
+      representation: validRepresentation,
+      aliases: ['other'],
+      provenance: { source: 'synthetic' },
+    };
+    const errors = vA(asset, existing);
+    // Cross-game same alias is allowed
+    expect(errors.filter((e) => e.code === AssetErrorCode.DuplicateAlias).length).toBe(0);
+  });
+
+  it('validates provenance source is required', () => {
+    const asset: Asset = {
+      game: poe1,
+      id: 'test',
+      name: 'Test',
+      representation: validRepresentation,
+      provenance: {} as Asset['provenance'],
+    };
+    const errors = vA(asset, buildExistingAssets());
+    expect(errors.some((e) => e.code === AssetErrorCode.MissingRequiredField && e.message.includes('provenance.source'))).toBe(true);
+  });
+
+  it('validates provenance license field type', () => {
+    const asset: Asset = {
+      game: poe1,
+      id: 'test',
+      name: 'Test',
+      representation: validRepresentation,
+      provenance: { source: 'synthetic', license: 123 as any },
+    };
+    const errors = vA(asset, buildExistingAssets());
+    expect(errors.some((e) => e.code === AssetErrorCode.InvalidProvenance)).toBe(true);
+  });
+
+  it('accepts provenance license set to unset', () => {
+    const asset: Asset = {
+      game: poe1,
+      id: 'test',
+      name: 'Test',
+      representation: validRepresentation,
+      provenance: { source: 'synthetic', license: 'unset' },
+    };
+    const errors = vA(asset, buildExistingAssets());
+    expect(errors).toEqual([]);
+  });
+
+  it('validates variant representation kind', () => {
+    const asset: Asset = {
+      game: poe1,
+      id: 'test',
+      name: 'Test',
+      representation: validRepresentation,
+      variants: [{ id: 'v1', representation: { kind: 'invalid-type' as AssetRepresentationMeta['kind'] } }],
+      provenance: { source: 'synthetic' },
+    };
+    const errors = vA(asset, buildExistingAssets());
+    expect(errors.some((e) => e.code === AssetErrorCode.InvalidRepresentation)).toBe(true);
+  });
+
+  it('allows variants with valid representation kinds', () => {
+    const asset: Asset = {
+      game: poe1,
+      id: 'test',
+      name: 'Test',
+      representation: validRepresentation,
+      variants: [
+        { id: 'v1', representation: { kind: 'sprite', size: [64, 64], format: 'png' } },
+        { id: 'v2', representation: { kind: 'texture', format: 'webp' } },
+      ],
+      provenance: { source: 'synthetic' },
+    };
+    const errors = vA(asset, buildExistingAssets());
+    expect(errors).toEqual([]);
+  });
+
+  it('rejects asset without name', () => {
+    const asset: Asset = {
+      game: poe1,
+      id: 'test',
+      name: '',
+      representation: validRepresentation,
+      provenance: { source: 'synthetic' },
+    };
+    const errors = vA(asset, buildExistingAssets());
+    expect(errors.some((e) => e.code === AssetErrorCode.MissingRequiredField && e.message.includes('asset.name'))).toBe(true);
+  });
+});
+
+describe('asset registry JSON schema representation constraints', () => {
+  const ajv = new Ajv({ allErrors: true, strict: false });
+  addFormats(ajv);
+  const validate = ajv.compile(assetRegistrySchema);
+
+  const registryWithRepresentation = (
+    game: GameId,
+    representation: unknown,
+    provenance: unknown = { source: 'synthetic' },
+  ) => ({
+    meta: { version: '1.0.0', generatedAt: '2026-01-01T00:00:00Z' },
+    assets: {
+      [game]: {
+        sample: {
+          game,
+          id: 'sample',
+          name: 'Synthetic sample',
+          representation,
+          provenance,
+        },
+      },
+    },
+  });
+
+  it('requires format for sprites and textures in both game schemas', () => {
+    for (const game of [poe1, poe2]) {
+      expect(validate(registryWithRepresentation(game, { kind: 'sprite' }))).toBe(false);
+      expect(validate(registryWithRepresentation(game, { kind: 'texture' }))).toBe(false);
+      expect(
+        validate(registryWithRepresentation(game, { kind: 'sprite', format: 'png' })),
+      ).toBe(true);
+    }
+  });
+
+  it('rejects non-positive or fractional dimensions in both game schemas', () => {
+    for (const game of [poe1, poe2]) {
+      expect(
+        validate(
+          registryWithRepresentation(game, {
+            kind: 'sprite',
+            format: 'png',
+            size: [32.5, 64],
+          }),
+        ),
+      ).toBe(false);
+      expect(
+        validate(
+          registryWithRepresentation(game, {
+            kind: 'sprite',
+            format: 'png',
+            size: [0, 64],
+          }),
+        ),
+      ).toBe(false);
+    }
+  });
+
+  it('requires source checksums to be SHA-256 hex strings in both schemas', () => {
+    for (const game of [poe1, poe2]) {
+      expect(
+        validate(
+          registryWithRepresentation(game, validRepresentation, {
+            source: 'synthetic',
+            checksum: 'not-a-sha256',
+          }),
+        ),
+      ).toBe(false);
+    }
+  });
+});
+
+describe('asset registry: validateRegistry', () => {
+  it('validates an empty registry', () => {
+    const registry: AssetRegistry = {
+      assets: new Map([[poe1, new Map()], [poe2, new Map()]]),
+      meta: { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' },
+      aliasMap: new Map(),
+    };
+    const errors = vR(registry);
+    expect(errors).toEqual([]);
+  });
+
+  it('rejects registry with invalid game', () => {
+    const registry: AssetRegistry = {
+      assets: new Map([[ 'poe3' as GameId, new Map() ]]),
+      meta: { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' },
+      aliasMap: new Map(),
+    };
+    const errors = vR(registry);
+    expect(errors.some((e) => e.code === AssetErrorCode.InvalidIdentifier && e.message.includes('invalid game'))).toBe(true);
+  });
+
+  it('allows same alias in different games (no CrossGameResolution)', () => {
+    const poe1Asset = createPoe1Asset({ id: 'a1', aliases: ['test-alias'] });
+    const poe2Asset = createPoe2Asset({ id: 'a2', aliases: ['test-alias'] });
+
+    const registry: AssetRegistry = {
+      assets: new Map([[poe1, new Map([['a1', poe1Asset]])], [poe2, new Map([['a2', poe2Asset]])]]),
+      meta: { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' },
+      aliasMap: new Map([['test-alias', [poe1, 'a1']], ['test-alias', [poe2, 'a2']]]),
+    };
+    const errors = vR(registry);
+    const crossGameErrors = errors.filter((e) => e.code === AssetErrorCode.CrossGameResolution);
+    expect(crossGameErrors.length).toBe(0);
+  });
+
+  it('detects duplicate aliases across assets in same game', () => {
+    const poe1Asset1 = createPoe1Asset({ id: 'a1', aliases: ['shared-alias'] });
+    const poe1Asset2 = createPoe1Asset({ id: 'a2', aliases: ['shared-alias'] });
+
+    const registry: AssetRegistry = {
+      assets: new Map([[poe1, new Map([['a1', poe1Asset1], ['a2', poe1Asset2]])], [poe2, new Map()]]),
+      meta: { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' },
+      aliasMap: new Map(),
+    };
+    const errors = vR(registry);
+    expect(errors.some((e) => e.code === AssetErrorCode.DuplicateAlias)).toBe(true);
+  });
+
+  it('allows the same alias across games as game-scoped data', () => {
+    const first = createPoe1Asset({ id: 'a1', aliases: ['shared'] });
+    const second = createPoe2Asset({ id: 'a2', aliases: ['shared'] });
+    const registry: AssetRegistry = {
+      assets: new Map([[poe1, new Map([['a1', first]])], [poe2, new Map([['a2', second]])]]),
+      meta: { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' },
+      aliasMap: new Map(),
+    };
+    expect(vR(registry).filter((e) => e.code === AssetErrorCode.DuplicateAlias)).toEqual([]);
+  });
+});
+
+describe('asset registry: addAssetToRegistry', () => {
+  it('leaves maps unchanged when any alias conflicts', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    const existing = createPoe1Asset({ id: 'existing', aliases: ['taken'] });
+    registry.assets.get(poe1)!.set(existing.id, existing);
+    registry.aliasMap.set('taken', [poe1, 'existing']);
+    const assetsBefore = new Map([...registry.assets].map(([game, assets]) => [game, new Map(assets)]));
+    const aliasesBefore = new Map(registry.aliasMap);
+    const errors = addAssetToRegistry(registry, createPoe1Asset({
+      id: 'new', aliases: ['fresh', 'taken'],
+    }));
+    expect(errors.some((e) => e.code === AssetErrorCode.DuplicateAlias)).toBe(true);
+    expect(registry.assets).toEqual(assetsBefore);
+    expect(registry.aliasMap).toEqual(aliasesBefore);
+  });
+
+  it('rejects same-game alias collisions without mutating either map', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    const existing = createPoe1Asset({ id: 'existing', aliases: ['shared'] });
+    registry.assets.get(poe1)!.set(existing.id, existing);
+    registry.aliasMap.set('shared', [poe1, existing.id]);
+    const beforeAssets = new Map([...registry.assets].map(([game, assets]) => [game, new Map(assets)]));
+    const beforeAliases = new Map(registry.aliasMap);
+
+    expect(addAssetToRegistry(registry, createPoe1Asset({ id: 'other', aliases: ['shared'] }))).toEqual(
+      expect.arrayContaining([expect.objectContaining({ code: AssetErrorCode.DuplicateAlias })]),
+    );
+    expect(registry.assets).toEqual(beforeAssets);
+    expect(registry.aliasMap).toEqual(beforeAliases);
+  });
+
+  it('allows cross-game aliases but resolves ambiguous aliases to null', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    expect(addAssetToRegistry(registry, createPoe1Asset({ id: 'one', aliases: ['shared'] }))).toEqual([]);
+    expect(registry.aliasMap.get('shared')).toEqual([poe1, 'one']);
+    expect(addAssetToRegistry(registry, createPoe2Asset({ id: 'two', aliases: ['shared'] }))).toEqual([]);
+    expect(registry.aliasMap.has('shared')).toBe(false);
+    expect(resolveAlias(registry, 'shared')).toBeNull();
+  });
+
+  it('indexes a unique alias after adding its asset', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    expect(
+      addAssetToRegistry(registry, createPoe1Asset({ id: 'one', aliases: ['one-old-name'] })),
+    ).toEqual([]);
+    expect(registry.aliasMap.get('one-old-name')).toEqual([poe1, 'one']);
+    expect(resolveAlias(registry, 'one-old-name')).toEqual([poe1, 'one']);
+  });
+});
+
+describe('asset registry: compileRegistry', () => {
+  it('produces deterministic output', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    const a1 = createPoe1Asset({ id: 'first', aliases: ['z-alias'], name: 'First' });
+    const a2 = createPoe1Asset({ id: 'second', aliases: ['a-alias'], name: 'Second' });
+    registry.assets.get('poe1')!.set('first', a1);
+    registry.assets.get('poe1')!.set('second', a2);
+
+    const result1 = cR(registry);
+    const result2 = cR(registry);
+    // result1 and result2 are both { registry: AssetRegistry, errors: AssetError[] }
+    expect(result1.errors).toEqual([]);
+    expect(result2.errors).toEqual([]);
+    // Access the registry property directly
+    expect(result1.registry.assets.get('poe1')?.get('first')?.aliases).toEqual(result2.registry.assets.get('poe1')?.get('first')?.aliases);
+    expect(result1.registry.assets.get('poe1')?.get('second')?.aliases).toEqual(result2.registry.assets.get('poe1')?.get('second')?.aliases);
+  });
+
+  it('sorts assets by game then id', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    const zAsset: Asset = {
+      game: poe1, id: 'z-asset', name: 'Z',
+      representation: validRepresentation,
+      provenance: { source: 'synthetic' },
+    };
+    const aAsset: Asset = {
+      game: poe1, id: 'a-asset', name: 'A',
+      representation: validRepresentation,
+      provenance: { source: 'synthetic' },
+    };
+    const z2Asset: Asset = {
+      game: poe2, id: 'z-asset', name: 'Z',
+      representation: validRepresentation,
+      provenance: { source: 'synthetic' },
+    };
+    registry.assets.get('poe1')!.set(zAsset.id, zAsset);
+    registry.assets.get('poe1')!.set(aAsset.id, aAsset);
+    registry.assets.get('poe2')!.set(z2Asset.id, z2Asset);
+
+    const result = cR(registry);
+    expect(result.errors).toEqual([]);
+    const poe1Ids = Array.from(result.registry.assets.get('poe1')!.keys());
+    expect(poe1Ids).toEqual(['a-asset', 'z-asset']);
+  });
+
+  it('sorts aliases within each asset', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    const asset = createPoe1Asset({ id: 'test', aliases: ['z-alias', 'a-alias'] });
+    registry.assets.get('poe1')!.set('test', asset);
+
+    const result = cR(registry);
+    expect(result.errors).toEqual([]);
+    expect(result.registry.assets.get('poe1')?.get('test')?.aliases).toEqual(['a-alias', 'z-alias']);
+  });
+
+  it('sorts variants by id', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    const asset = createPoe1Asset({
+      id: 'test',
+      variants: [
+        { id: 'z-variant', representation: validRepresentation },
+        { id: 'a-variant', representation: validRepresentation },
+      ],
+    });
+    registry.assets.get('poe1')!.set('test', asset);
+
+    const result = cR(registry);
+    expect(result.errors).toEqual([]);
+    expect(result.registry.assets.get('poe1')?.get('test')?.variants?.map((v) => v.id)).toEqual(['a-variant', 'z-variant']);
+  });
+
+  it('computes deterministic asset checksum', () => {
+    const asset: Asset = {
+      game: poe1,
+      id: 'test-asset',
+      name: 'Test',
+      representation: { kind: 'sprite', size: [64, 64], format: 'png' },
+      aliases: ['alias1', 'alias2'],
+      variants: [{ id: 'v1', representation: validRepresentation }],
+      provenance: { source: 'synthetic', sourceVersion: '1.0', checksum: 'abc123', license: 'MIT' },
+    };
+    const aliasesBefore = [...asset.aliases!];
+    const variantsBefore = [...asset.variants!];
+    const c1 = assetChecksum(asset);
+    const c2 = assetChecksum(asset);
+    expect(c1).toEqual(c2);
+    expect(asset.aliases).toEqual(aliasesBefore);
+    expect(asset.variants).toEqual(variantsBefore);
+    expect(
+      assetChecksum({
+        ...asset,
+        representation: { kind: 'sprite', size: [32, 64], format: 'png' },
+      }),
+    ).not.toEqual(c1);
+  });
+});
+
+describe('asset registry: resolveAssetByQualifiedId', () => {
+  it('resolves asset by game-qualified id', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    registry.assets.get('poe1')!.set('test', createPoe1Asset({ id: 'test', name: 'Test' }));
+    const result = resolveAssetByQualifiedId(registry, 'poe1:test');
+    expect(result).not.toBeNull();
+    expect(result?.id).toBe('test');
+    expect(result?.game).toBe('poe1');
+  });
+
+  it('returns null for wrong game', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    registry.assets.get('poe1')!.set('test', createPoe1Asset({ id: 'test', name: 'Test' }));
+    const result = resolveAssetByQualifiedId(registry, 'poe2:test');
+    expect(result).toBeNull();
+  });
+
+  it('returns null for unknown id', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    const result = resolveAssetByQualifiedId(registry, 'poe1:unknown');
+    expect(result).toBeNull();
+  });
+
+  it('returns null for invalid format', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    const result1 = resolveAssetByQualifiedId(registry, 'invalid');
+    const result2 = resolveAssetByQualifiedId(registry, 'poe3:test');
+    expect(result1).toBeNull();
+    expect(result2).toBeNull();
+  });
+});
+
+describe('asset registry: resolveAlias', () => {
+  it('resolves alias to (game, id)', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    registry.assets.get('poe1')!.set(
+      'test',
+      createPoe1Asset({ id: 'test', name: 'Test', aliases: ['my-alias'] }),
+    );
+    registry.aliasMap.set('my-alias', [poe1, 'test']);
+    const result = resolveAlias(registry, 'my-alias');
+    expect(result).toEqual([poe1, 'test']);
+  });
+
+  it('rejects stale alias map entries that are not declared on their target', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    registry.assets.get('poe1')!.set('test', createPoe1Asset({ id: 'test', aliases: [] }));
+    registry.aliasMap.set('stale-alias', [poe1, 'test']);
+    expect(resolveAlias(registry, 'stale-alias')).toBeNull();
+  });
+
+  it('returns null for unknown alias', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    const result = resolveAlias(registry, 'unknown-alias');
+    expect(result).toBeNull();
+  });
+});
+
+describe('asset registry: buildRegistry', () => {
+  it('builds a registry from raw assets', () => {
+    const rawAssets = [
+      { game: poe1, id: 'gem', name: 'Gem', representation: validRepresentation, provenance: { source: 'synthetic' } },
+    ];
+    const { registry, errors: buildErrors } = bR(rawAssets);
+    expect(buildErrors).toEqual([]);
+    expect(registry.assets.get(poe1)?.has('gem')).toBe(true);
+  });
+
+  it('rejects build when asset has validation errors', () => {
+    const rawAssets = [
+      { game: poe1, id: 'invalid name', name: 'Gem', representation: validRepresentation, provenance: { source: 'synthetic' } },
+    ];
+    const { registry, errors: buildErrors } = bR(rawAssets);
+    expect(buildErrors.length).toBeGreaterThan(0);
+    expect(registry.assets.get(poe1)?.has('invalid name')).toBe(false);
+  });
+
+  it('recompiles for deterministic ordering', () => {
+    const rawAssets = [
+      { game: poe1, id: 'z-asset', name: 'Z', representation: validRepresentation, provenance: { source: 'synthetic' } },
+      { game: poe1, id: 'a-asset', name: 'A', representation: validRepresentation, provenance: { source: 'synthetic' } },
+    ];
+    const { registry, errors: buildErrors } = bR(rawAssets);
+    expect(buildErrors).toEqual([]);
+    const result = cR(registry);
+    expect(result.errors).toEqual([]);
+    const poe1Ids = Array.from(result.registry.assets.get(poe1)!.keys());
+    expect(poe1Ids).toEqual(['a-asset', 'z-asset']);
+  });
+});
+
+describe('asset registry: synthetic fixtures only', () => {
+  it('uses only synthetic test fixtures without real asset records', () => {
+    const syntheticAsset: Asset = {
+      game: poe1,
+      id: 'synthetic-test',
+      name: 'Synthetic Test',
+      representation: validRepresentation,
+      provenance: { source: 'synthetic' },
+      aliases: [],
+      variants: [],
+      tags: [],
+    };
+    const errors = vA(syntheticAsset, buildExistingAssets());
+    expect(errors).toEqual([]);
+  });
+});
