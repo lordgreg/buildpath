@@ -31,6 +31,7 @@ import StepPicker from './build/StepPicker.tsx';
 import { catalogueStep } from './buildsCatalogue.ts';
 import { buildGuideTitle } from './buildTitle.ts';
 import { APP_VERSION } from '../version.ts';
+import Tooltip from './Tooltip.tsx';
 
 const builds = import.meta.glob<{ default: Build }>(
   '../generated/builds/*.json',
@@ -217,32 +218,6 @@ function tradeoffClass(kind: 'pro' | 'con', weight: number): string {
   if (weight >= 3) return 'font-semibold text-rose-200';
   if (weight === 2) return 'text-rose-300/90';
   return 'text-rose-400/70';
-}
-
-function Tooltip({
-  children,
-  label,
-  placement = 'above',
-  align = 'left',
-}: {
-  children: React.ReactNode;
-  label: React.ReactNode;
-  placement?: 'above' | 'below';
-  align?: 'left' | 'right';
-}) {
-  const position = placement === 'above' ? 'bottom-full mb-1' : 'top-full mt-1';
-  const side = align === 'right' ? 'right-0' : 'left-0';
-  return (
-    <span className="group relative inline-flex">
-      {children}
-      <span
-        role="tooltip"
-        className={`pointer-events-none absolute ${side} z-30 hidden max-h-80 w-64 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-md border border-ink-600 bg-ink-950/95 p-2 text-left text-[11px] leading-snug text-zinc-300 shadow-xl group-hover:block group-focus-within:block ${position}`}
-      >
-        {label}
-      </span>
-    </span>
-  );
 }
 
 export default function BuildPage() {
@@ -597,8 +572,9 @@ export default function BuildPage() {
                                 <span key={gem.name}>
                                   {index > 0 && <span className="text-zinc-600"> · </span>}
                                   <Tooltip
-                                    align="right"
-                                    label={
+                                    preferredSide="above"
+                                    className="w-64"
+                                    content={
                                       <>
                                         <strong className="block text-gold-200">{gem.name}</strong>
                                         <span className="block text-zinc-500">
