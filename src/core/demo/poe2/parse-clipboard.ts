@@ -24,12 +24,13 @@ interface ClipboardLine {
 }
 
 const SUPPORTED_CLASS_RARITIES = new Map<string, Set<string>>([
-  ['Waystones', new Set(['Rare'])],
+  ['Waystones', new Set(['Normal', 'Rare'])],
   ['Stackable Currency', new Set(['Currency'])],
   ['Uncut Spirit Gems', new Set(['Currency'])],
   ['Uncut Support Gems', new Set(['Currency'])],
   ['Uncut Skill Gems', new Set(['Currency'])],
   ['Augment', new Set(['Currency'])],
+  ['Body Armours', new Set(['Rare'])],
   ['Crossbows', new Set(['Rare'])],
   ['Spears', new Set(['Magic', 'Rare'])],
   ['Bucklers', new Set(['Magic'])],
@@ -133,13 +134,21 @@ function parseItem(entries: ClipboardLine[]): Poe2ClipboardResult {
     for (const entry of headerLines) {
       diagnostics.push(diag(entry, 'Item name/base not interpreted for this class.'));
     }
-  } else if (className === 'Waystones' && rarity === 'Rare' && headerLines.length === 2) {
-    if (/^Waystone \(Tier \d+\)$/.test(headerLines[1]!.value)) {
-      item.baseType = headerLines[1]!.value;
-    } else {
-      diagnostics.push(diag(headerLines[1]!, 'Unsupported Waystone base line; header is unusable.'));
+  } else if (className === 'Waystones') {
+    const expectedLines = rarity === 'Rare' ? 2 : 1;
+    const baseLine = headerLines.at(-1);
+    if (
+      headerLines.length !== expectedLines ||
+      !baseLine ||
+      !/^Waystone \(Tier \d+\)$/.test(baseLine.value)
+    ) {
+      diagnostics.push(diag(baseLine ?? rarityLine!, 'Unsupported Waystone base line; header is unusable.'));
       usable = false;
+    } else {
+      item.baseType = baseLine.value;
     }
+  } else if (className === 'Body Armours' && headerLines.length === 2) {
+    item.baseType = headerLines[1]!.value;
   } else {
     diagnostics.push(diag(rarityLine!, 'Unsupported class/rarity/name layout; header is unusable.'));
     usable = false;
@@ -166,7 +175,12 @@ function parseItem(entries: ClipboardLine[]): Poe2ClipboardResult {
       item.waystoneTier = parsed;
     }
   } else if (className === 'Waystones' && item.baseType) {
-    diagnostics.push(diag(rarityLine!, 'Waystone Tier field is missing; tier was not inferred.'));
+    const namedTier = /^Waystone \(Tier (\d+)\)$/.exec(item.baseType);
+    if (namedTier) {
+      item.waystoneTier = Number(namedTier[1]);
+    } else {
+      diagnostics.push(diag(rarityLine!, 'Waystone Tier field is missing; tier was not inferred.'));
+    }
   }
 
   const knownLines = new Set([classLine!, rarityLine!, ...headerLines, ...tierFields]);

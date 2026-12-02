@@ -27,19 +27,18 @@ describe('parsePoe2ClipboardText', () => {
     expect(result?.diagnostics[0]?.message).toBe('Unsupported clipboard data; ignored.');
   });
 
-  it('does not infer a Waystone tier when its explicit property is absent', () => {
+  it('derives a Waystone tier from the evidenced base name when the property is absent', () => {
     const [result] = parsePoe2ClipboardText(
       'Item Class: Waystones\nRarity: Rare\nSynthetic Bearings\nWaystone (Tier 2)',
     );
     expect(result).toMatchObject({ usable: true, item: {
       className: 'Waystones',
       baseType: 'Waystone (Tier 2)',
+      waystoneTier: 2,
     } });
-    expect(result?.diagnostics).toContainEqual({
-      line: 2,
-      value: 'Rarity: Rare',
-      message: 'Waystone Tier field is missing; tier was not inferred.',
-    });
+    expect(result?.diagnostics.some(({ message }) =>
+      message.includes('tier was not inferred'),
+    )).toBe(false);
   });
 
   it('diagnoses unsupported headers and malformed tiers', () => {
