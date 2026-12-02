@@ -27,23 +27,39 @@ async function listJsonFiles(directory) {
   }
 }
 
-function isEligibleVerification(report, seedHash) {
+function isEligibleVerification(report, seedHash, seed) {
+  const stepIds = new Set();
+  const validHumanEvidence = (item) => item && typeof item.reviewer === 'string' &&
+    item.reviewer.trim().length > 0 && typeof item.evidence === 'string' &&
+    /^https:\/\/\S+/.test(item.evidence) && item.seedSha256 === seedHash &&
+    item.oracleSha256 === report.oracleSha256;
   return report?.status === 'pass' &&
     report.gameVersion === contract.approval.gameVersion &&
     report.pobCommit === contract.commit &&
     report.seedSha256 === seedHash &&
-    report.allCheckpointsPassed === true &&
-    report.codeRoundTripPassed === true &&
-    report.independentReview === true &&
-    report.ratingsEvidence === true &&
+    typeof report.oracleSha256 === 'string' && /^[a-f0-9]{64}$/.test(report.oracleSha256) &&
+    validHumanEvidence(report.review) &&
+    Array.isArray(report.ratings) && report.ratings.length === 5 &&
+    report.ratings.every((rating) => ['tankiness', 'singleTarget', 'mapClear', 'cost', 'campaignLeveling'].includes(rating.axis) &&
+      Number.isFinite(rating.score) && rating.score >= 1 && rating.score <= 5 &&
+      validHumanEvidence(rating)) &&
+    new Set(report.ratings.map((rating) => rating.axis)).size === 5 &&
     Array.isArray(report.checkpoints) &&
-    report.checkpoints.length > 0 &&
-    report.checkpoints.every((checkpoint) =>
+    report.checkpoints.length === seed.progression.length &&
+    report.checkpoints.every((checkpoint) => {
+      if (stepIds.has(checkpoint?.id)) return false;
+      stepIds.add(checkpoint?.id);
+      return checkpoint?.passed === true &&
+      Array.isArray(checkpoint.allocatedNodeIds) &&
+      Array.isArray(checkpoint.weaponSetAssignments) &&
+      checkpoint.measurements && typeof checkpoint.measurements === 'object' &&
+      Array.isArray(checkpoint.gateChecks) && checkpoint.gateChecks.length > 0 &&
       checkpoint?.passed === true &&
-      Array.isArray(checkpoint.nodes) &&
-      checkpoint.nodes.length > 0 &&
       typeof checkpoint.pobCode === 'string' &&
-      checkpoint.pobCode.length > 0);
+      /^[A-Za-z0-9_-]+={0,2}$/.test(checkpoint.pobCode) &&
+      /^[a-f0-9]{64}$/.test(checkpoint.inputSha256) &&
+      /^[a-f0-9]{64}$/.test(checkpoint.codeSha256);
+    });
 }
 
 export async function compilePoe2Seeds({
@@ -84,7 +100,17 @@ export async function compilePoe2Seeds({
     } catch (error) {
       if (error.code !== 'ENOENT' && !(error instanceof SyntaxError)) throw error;
     }
-    const verified = isEligibleVerification(report, seedSha256);
+    const verified = isEligibleVerification(report, seedSha256, seed) &&
+      report.checkpoints.every((checkpoint) => {
+        const step = seed.progression.find(({ id }) => id === checkpoint.id);
+        if (!step) return false;
+        return checkpoint.id === step.id &&
+          Array.isArray(step.gates) && step.gates.length > 0 &&
+          Array.isArray(step.expectedNodeIds) &&
+          Array.isArray(step.expectedWeaponSetAssignments) &&
+          JSON.stringify(checkpoint.allocatedNodeIds) === JSON.stringify(step.expectedNodeIds) &&
+          JSON.stringify(checkpoint.weaponSetAssignments) === JSON.stringify(step.expectedWeaponSetAssignments);
+      });
     const artifact = {
       ...seed,
       evidence: {

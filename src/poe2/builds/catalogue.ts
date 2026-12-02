@@ -14,8 +14,11 @@ export const POE2_SUPPORTED_CLASSES = [
 export interface Poe2CheckpointEvidence {
   id: string;
   passed: boolean;
-  metrics?: Readonly<Record<string, number>>;
   nodes?: readonly string[];
+  metrics?: Readonly<Record<string, number>>;
+  allocatedNodeIds?: readonly number[];
+  weaponSetAssignments?: readonly { weaponSet: 1 | 2; nodeIds: readonly number[] }[];
+  gateChecks?: readonly { metric: string; minimum: number; actual: number | null; passed: boolean }[];
   pobCode?: string;
 }
 
@@ -41,6 +44,9 @@ export interface Poe2BuildArtifact {
     kind: 'campaign' | 'endgame';
     trigger: string;
     description: string;
+    gates?: readonly { metric: string; category: string; minimum: number }[];
+    expectedNodeIds?: readonly number[];
+    expectedWeaponSetAssignments?: readonly { weaponSet: 1 | 2; nodeIds: readonly number[] }[];
   }[];
   evidence: {
     gameVersion: string;
@@ -119,14 +125,26 @@ function isEligibleArtifact(
     evidence.pobVersion === 'v0.23.1' &&
     evidence.pobCommit === POE2_POB_COMMIT &&
     evidence.seedSha256 === seedSha256 &&
+    isHash(evidence.oracleSha256) &&
+    isHumanEvidence(evidence.review, seedSha256, evidence.oracleSha256) &&
+    Array.isArray(evidence.ratings) && evidence.ratings.length === 5 &&
+    new Set(evidence.ratings.map((rating: any) => rating.axis)).size === 5 &&
+    evidence.ratings.every((rating: any) =>
+      ['tankiness', 'singleTarget', 'mapClear', 'cost', 'campaignLeveling'].includes(rating.axis) &&
+      Number.isFinite(rating.score) && rating.score >= 1 && rating.score <= 5 &&
+      isHumanEvidence(rating, seedSha256, evidence.oracleSha256)) &&
     Array.isArray(evidence.checkpoints) &&
-    evidence.checkpoints.length > 0 &&
+    evidence.checkpoints.length === value.progression?.length &&
     evidence.checkpoints.every((checkpoint) =>
       isRecord(checkpoint) &&
       checkpoint.passed === true &&
-      Array.isArray(checkpoint.nodes) &&
-      checkpoint.nodes.length > 0 &&
-      checkpoint.nodes.every((node) => typeof node === 'string') &&
+      Array.isArray(checkpoint.allocatedNodeIds) &&
+      Array.isArray(checkpoint.weaponSetAssignments) &&
+      Array.isArray(checkpoint.gateChecks) && checkpoint.gateChecks.length > 0 &&
+      checkpoint.gateChecks.every((gate: any) => typeof gate.metric === 'string' &&
+        Number.isFinite(gate.minimum) && Number.isFinite(gate.actual) && gate.passed === true &&
+        gate.actual >= gate.minimum) &&
+      isHash(checkpoint.inputSha256) && isHash(checkpoint.codeSha256) &&
       typeof checkpoint.pobCode === 'string' &&
       checkpoint.pobCode.length > 0) &&
     Array.isArray(value.skills) &&
@@ -136,8 +154,24 @@ function isEligibleArtifact(
       (skill.weaponSet === null || skill.weaponSet === 1 || skill.weaponSet === 2)) &&
     Array.isArray(value.equipment) &&
     Array.isArray(value.progression) &&
-    value.progression.every((step) => isRecord(step) &&
-      typeof step.id === 'string' && typeof step.description === 'string');
+    value.progression.every((step, index) => isRecord(step) &&
+      typeof step.id === 'string' && typeof step.description === 'string' &&
+      evidence.checkpoints[index]?.id === step.id &&
+      Array.isArray(step.gates) && step.gates.length > 0 &&
+      Array.isArray(step.gates) && step.gates.length > 0 &&
+      Array.isArray(step.expectedNodeIds) &&
+      JSON.stringify(evidence.checkpoints[index]?.allocatedNodeIds) === JSON.stringify(step.expectedNodeIds) &&
+      JSON.stringify(evidence.checkpoints[index]?.weaponSetAssignments) === JSON.stringify(step.expectedWeaponSetAssignments));
+}
+
+function isHash(value: unknown): value is string {
+  return typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+}
+
+function isHumanEvidence(value: any, seedSha256: string, oracleSha256: string): boolean {
+  return isRecord(value) && typeof value.reviewer === 'string' && value.reviewer.trim().length > 0 &&
+    typeof value.evidence === 'string' && /^https:\/\/\S+/.test(value.evidence) &&
+    value.seedSha256 === seedSha256 && value.oracleSha256 === oracleSha256;
 }
 
 function isRecord(value: unknown): value is Record<string, any> {

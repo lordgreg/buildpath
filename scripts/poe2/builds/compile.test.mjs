@@ -9,7 +9,7 @@ import { compilePoe2Seeds } from './compile.mjs';
 const ROOT = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
 const readJson = async (path) => JSON.parse(await readFile(resolve(ROOT, path), 'utf8'));
 
-test('compiles deterministic artifacts and only lists evidence-matched verified builds', async () => {
+test('legacy booleans and placeholder code cannot publish a build', async () => {
   const temp = await mkdtemp(join(tmpdir(), 'poe2-compile-'));
   try {
     const seedsDir = join(temp, 'seeds');
@@ -38,7 +38,8 @@ test('compiles deterministic artifacts and only lists evidence-matched verified 
     const second = await compilePoe2Seeds({ seedsDir, verificationDir, outputDir });
     assert.deepEqual(first, second);
     assert.equal(await readFile(join(outputDir, `${seed.id}.json`), 'utf8'), firstArtifact);
-    assert.deepEqual(first.index.builds.map(({ id }) => id), [seed.id]);
+    assert.deepEqual(first.index.builds, []);
+    assert.equal(first.artifacts[0].evidence.status, 'draft');
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
