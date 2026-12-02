@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "families": [
+    {
+      "id": "spear-shield",
+      "kind": "gear-focus",
+      "name": "Spear & Shield",
+      "summary": "Prioritizes Spears with Bucklers or Shields; does not infer a build from rolled mods.",
+      "gearFocus": {
+        "weaponClasses": [
+          "Spears"
+        ],
+        "offhandClasses": [
+          "Bucklers",
+          "Shields"
+        ]
+      }
+    },
+    {
+      "id": "crossbow",
+      "kind": "gear-focus",
+      "name": "Crossbow",
+      "summary": "Prioritizes Crossbows; other equipment remains visible.",
+      "gearFocus": {
+        "weaponClasses": [
+          "Crossbows"
+        ]
+      }
+    },
+    {
+      "id": "wand-focus",
+      "kind": "gear-focus",
+      "name": "Wand & Focus",
+      "summary": "Prioritizes Wands with Foci; does not infer a build from rolled mods.",
+      "gearFocus": {
+        "weaponClasses": [
+          "Wands"
+        ],
+        "offhandClasses": [
+          "Foci"
+        ]
+      }
+    }
+  ],
+  "ascendancies": [
+    {
+      "id": "amazon",
+      "kind": "ascendancy",
+      "name": "Amazon",
+      "characterClass": "Huntress",
+      "defaultFamily": "spear-shield",
+      "availabilityEvidence": {
+        "source": "https://www.poe2wiki.net/wiki/Ascendancy_class",
+        "sourceKind": "community-reference",
+        "targetClient": "unverified"
+      }
+    },
+    {
+      "id": "witchhunter",
+      "kind": "ascendancy",
+      "name": "Witchhunter",
+      "characterClass": "Mercenary",
+      "defaultFamily": "crossbow",
+      "availabilityEvidence": {
+        "source": "https://www.poe2wiki.net/wiki/Ascendancy_class",
+        "sourceKind": "community-reference",
+        "targetClient": "unverified"
+      }
+    },
+    {
+      "id": "stormweaver",
+      "kind": "ascendancy",
+      "name": "Stormweaver",
+      "characterClass": "Sorceress",
+      "defaultFamily": "wand-focus",
+      "availabilityEvidence": {
+        "source": "https://www.poe2wiki.net/wiki/Ascendancy_class",
+        "sourceKind": "community-reference",
+        "targetClient": "unverified"
+      }
+    }
+  ],
+  "fromScratch": {
+    "id": "from-scratch",
+    "name": "From Scratch",
+    "kind": "from-scratch"
+  },
+  "meta": null,
+  "phases": [
+    {
+      "id": "leveling",
+      "name": "Leveling"
+    },
+    {
+      "id": "endgame",
+      "name": "Endgame"
+    }
+  ],
+  "strictness": [
+    {
+      "id": "soft",
+      "name": "Soft"
+    },
+    {
+      "id": "strict",
+      "name": "Strict"
+    },
+    {
+      "id": "uber",
+      "name": "Uber"
+    }
+  ],
+  "visibility": {
+    "fallback": "show",
+    "hideUnlisted": false,
+    "priorities": [
+      {
+        "id": "gold",
+        "condition": {
+          "baseTypes": [
+            "Gold"
+          ]
+        },
+        "alwaysVisible": true
+      },
+      {
+        "id": "known-currency-bases",
+        "condition": {
+          "baseTypes": [
+            "Divine Orb",
+            "Exalted Orb",
+            "Orb of Transmutation"
+          ]
+        },
+        "alwaysVisible": true
+      },
+      {
+        "id": "currency-stack-class",
+        "condition": {
+          "classes": [
+            "Stackable Currency"
+          ]
+        },
+        "alwaysVisible": true
+      },
+      {
+        "id": "skill-gem-materials",
+        "condition": {
+          "classes": [
+            "Uncut Skill Gems",
+            "Uncut Support Gems",
+            "Uncut Spirit Gems"
+          ]
+        },
+        "alwaysVisible": true
+      },
+      {
+        "id": "socketables",
+        "condition": {
+          "classes": [
+            "Augment"
+          ]
+        },
+        "alwaysVisible": true
+      },
+      {
+        "id": "waystones",
+        "condition": {
+          "classes": [
+            "Waystones"
+          ]
+        },
+        "alwaysVisible": true
+      },
+      {
+        "id": "quest-items",
+        "condition": {
+          "classes": [
+            "Quest Items"
+          ]
+        },
+        "alwaysVisible": true
+      },
+      {
+        "id": "gear-focus",
+        "familySpecific": true,
+        "alwaysVisible": true
+      }
+    ]
+  },
+  "presentation": {
+    "leveling": "prioritize-progression",
+    "endgame": "prioritize-endgame",
+    "soft": "balanced",
+    "strict": "emphasize-selected-focus",
+    "uber": "strongly-emphasize-selected-focus"
+  },
+  "version": "ad7698b960eb"
+}

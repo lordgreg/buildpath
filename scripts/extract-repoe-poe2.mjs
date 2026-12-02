@@ -60,7 +60,7 @@ function assertUniqueRows(rows, label) {
   }
 }
 
-function validateReview(review) {
+export function validateReview(review) {
   if (!isRecord(review)) fail('Review must be an object');
   if (review.targetBuildId !== PIN.targetBuildId || review.dataCommit !== PIN.dataCommit) {
     fail('Review target build or data commit does not match the pinned source');
