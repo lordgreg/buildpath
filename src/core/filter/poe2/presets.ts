@@ -1,4 +1,5 @@
 import catalogue from '../../../generated/poe2/presets.json';
+import type { Poe2Filter, Poe2Rule, Poe2StyleAction } from './types.ts';
 
 type PresetPhase = 'leveling' | 'endgame';
 type PresetStrictness = 'soft' | 'strict' | 'uber';
@@ -12,16 +13,6 @@ export type Poe2PresetSelection = Poe2PresetProfile & {
   phase: PresetPhase;
   strictness: PresetStrictness;
 };
-
-type Style =
-  | { action: 'SetBorderColor' | 'SetTextColor'; values: [number, number, number, number] }
-  | { action: 'SetFontSize'; values: [number] };
-
-interface PresetRule {
-  action: 'Show';
-  conditions: { condition: 'Class' | 'BaseType'; operator: '=='; value: string }[];
-  styles: Style[];
-}
 
 function gearClasses(selection: Poe2PresetSelection): string[] {
   if (selection.mode === 'from-scratch') return [];
@@ -38,14 +29,14 @@ function gearClasses(selection: Poe2PresetSelection): string[] {
   return [...family.gearFocus.weaponClasses, ...(family.gearFocus.offhandClasses ?? [])];
 }
 
-function stylesFor(priority: string, selection: Poe2PresetSelection): Style[] {
+function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleAction[] {
   const progression = priority === 'quest-items' || priority === 'skill-gem-materials';
   const endgame = priority === 'waystones' || priority === 'socketables';
   const focus = priority === 'gear-focus' || (selection.phase === 'leveling' ? progression : endgame);
   if (!focus && priority !== 'known-currency-bases') return [];
 
   // Use only arguments from the individual target-client style probes.
-  const styles: Style[] = [{ action: 'SetBorderColor', values: [0, 240, 190, 255] }];
+  const styles: Poe2StyleAction[] = [{ action: 'SetBorderColor', values: [0, 240, 190, 255] }];
   if (focus && selection.strictness !== 'soft') {
     styles.push({ action: 'SetTextColor', values: [0, 240, 190, 255] });
   }
@@ -56,7 +47,7 @@ function stylesFor(priority: string, selection: Poe2PresetSelection): Style[] {
 }
 
 /** Starter presets prioritize exact reviewed names, then show all other drops. */
-export function buildPoe2Preset(selection: Poe2PresetSelection): { rules: PresetRule[] } {
+export function buildPoe2Preset(selection: Poe2PresetSelection): Poe2Filter {
   if (!catalogue.phases.some(({ id }) => id === selection.phase)) {
     throw new Error(`Unknown PoE 2 preset phase: ${selection.phase}`);
   }
@@ -65,7 +56,7 @@ export function buildPoe2Preset(selection: Poe2PresetSelection): { rules: Preset
   }
 
   const equipment = gearClasses(selection);
-  const rules: PresetRule[] = [];
+  const rules: Poe2Rule[] = [];
   for (const priority of catalogue.visibility.priorities) {
     const classes = priority.familySpecific ? equipment : priority.condition?.classes ?? [];
     for (const [condition, names] of [
@@ -81,6 +72,10 @@ export function buildPoe2Preset(selection: Poe2PresetSelection): { rules: Preset
       }
     }
   }
-  rules.push({ action: 'Show', conditions: [], styles: [] });
+  rules.push({
+    action: 'Show',
+    conditions: [],
+    styles: [{ action: 'SetBorderColor', values: [255, 0, 255, 255] }],
+  });
   return { rules };
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import registry from '../../../../docs/poe2/filter-registry.json';
 import catalogue from '../../../generated/poe2/presets.json';
+import { compilePoe2StarterCandidate, matchPoe2StarterCandidate, validatePoe2StarterCandidate } from './candidate.ts';
 import { buildPoe2Preset, type Poe2PresetProfile } from './presets.ts';
 
 const selections: Poe2PresetProfile[] = [
@@ -15,8 +16,9 @@ describe('PoE 2 starter preset rule composition', () => {
       const variants = new Set<string>();
       for (const phase of ['leveling', 'endgame'] as const) {
         for (const strictness of ['soft', 'strict', 'uber'] as const) {
-          const rules = buildPoe2Preset({ ...selection, phase, strictness }).rules;
-          expect(rules.at(-1)).toEqual({ action: 'Show', conditions: [], styles: [] });
+          const filter = buildPoe2Preset({ ...selection, phase, strictness });
+          const { rules } = filter;
+          expect(rules.at(-1)).toMatchObject({ action: 'Show', conditions: [] });
           const specific = rules.slice(0, -1);
           expect(specific.every((rule) => rule.action === 'Show' && rule.conditions.length === 1)).toBe(true);
 
@@ -34,7 +36,20 @@ describe('PoE 2 starter preset rule composition', () => {
           ]));
           expect(specific.findIndex(({ conditions: [condition] }) => condition.value === 'Divine Orb'))
             .toBeLessThan(specific.findIndex(({ conditions: [condition] }) => condition.value === 'Stackable Currency'));
-          variants.add(JSON.stringify(rules));
+          const compiled = compilePoe2StarterCandidate(filter);
+          expect(compiled.ok, compiled.diagnostics[0]?.message).toBe(true);
+          expect(validatePoe2StarterCandidate(compiled.value).value).toEqual(filter);
+          const currency = matchPoe2StarterCandidate(filter, {
+            className: 'Stackable Currency',
+            baseType: 'Divine Orb',
+          });
+          expect(currency.match?.ruleIndex).toBe(specific.findIndex(({ conditions: [condition] }) => condition.value === 'Divine Orb'));
+          const unlisted = matchPoe2StarterCandidate(filter, {
+            className: 'Synthetic class',
+            baseType: 'Synthetic unlisted item',
+          });
+          expect(unlisted.match).toMatchObject({ action: 'Show', ruleIndex: rules.length - 1 });
+          variants.add(compiled.value!);
         }
       }
       expect(variants.size).toBe(6);
