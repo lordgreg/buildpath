@@ -33,12 +33,13 @@ function currentBuildId(): string | null {
   return match ? decodeURIComponent(match[1]) : null;
 }
 
-function Checkpoint({
+export function Checkpoint({
   checkpoint,
 }: {
   checkpoint: Poe2CheckpointEvidence;
 }) {
-  const entries = Object.entries(checkpoint.metrics ?? {}).filter(([, value]) => Number.isFinite(value));
+  const entries = Object.entries(checkpoint.measurements ?? {}).filter(([, value]) => Number.isFinite(value));
+  const allocatedNodes = checkpoint.allocatedNodeIds?.map(String) ?? [];
   return (
     <section id={`checkpoint-${checkpoint.id}`} className="scroll-mt-24 rounded-lg border border-ink-700 bg-ink-900/40 p-4">
       <h3 className="font-semibold text-white">{checkpoint.id}</h3>
@@ -53,9 +54,9 @@ function Checkpoint({
           ))}
         </dl>
       )}
-      {checkpoint.nodes && checkpoint.nodes.length > 0 && (
+      {allocatedNodes.length > 0 && (
         <div className="mt-4">
-          <Poe2TreeThumbnail nodes={checkpoint.nodes} label={`${checkpoint.id} passive tree`} />
+          <Poe2TreeThumbnail nodes={allocatedNodes} label={`${checkpoint.id} passive tree`} />
         </div>
       )}
       <div className="mt-4"><CopyPoBCode code={checkpoint.pobCode} /></div>

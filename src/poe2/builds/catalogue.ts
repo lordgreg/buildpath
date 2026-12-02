@@ -14,8 +14,6 @@ export const POE2_SUPPORTED_CLASSES = [
 export interface Poe2CheckpointEvidence {
   id: string;
   passed: boolean;
-  nodes?: readonly string[];
-  metrics?: Readonly<Record<string, number>>;
   measurements?: Readonly<Record<string, number>>;
   allocatedNodeIds?: readonly number[];
   weaponSetAssignments?: readonly { weaponSet: 1 | 2; nodeIds: readonly number[] }[];
