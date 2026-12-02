@@ -10,6 +10,15 @@ import {
   type WizardState,
 } from './wizardState.ts';
 import LootSimulator from './demo/LootSimulator.tsx';
+import Poe2ClipboardView from './demo/poe2/Poe2ClipboardView.tsx';
+import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
+import {
+  POE2_LOCAL_CATALOGUE,
+  POE2_LOCAL_CATALOGUE_IDS,
+  compileLocalPoe2Filter,
+} from './poe2/localCandidate.ts';
+import { defaultPoe2State } from './poe2/catalogue.ts';
+import type { Poe2CandidateState } from './poe2/candidateState.ts';
 import {
   classifyHashRoute,
   GameUnavailable,
@@ -141,10 +150,54 @@ function Poe1DemoPage({ route }: { route: Extract<HashRoute, { status: 'ready' }
   );
 }
 
+function Poe2DemoPage({
+  state,
+  rules = [],
+}: {
+  state?: Poe2CandidateState;
+  rules?: readonly Record<string, unknown>[];
+}) {
+  if (!POE2_LOCAL_CATALOGUE) {
+    return (
+      <main className="mx-auto flex min-h-dvh max-w-2xl items-center px-6">
+        <p className="text-sm text-red-300">
+          The local PoE 2 starter catalogue is unavailable.
+        </p>
+      </main>
+    );
+  }
+  const compiled = compileLocalPoe2Filter({
+    state: state ?? defaultPoe2State(POE2_LOCAL_CATALOGUE),
+    rules,
+  });
+  if (compiled.ok === false) {
+    return (
+      <main className="mx-auto flex min-h-dvh max-w-2xl items-center px-6">
+        <p className="text-sm text-red-300">
+          The local PoE 2 preview could not compile: {compiled.diagnostics[0]?.message}
+        </p>
+      </main>
+    );
+  }
+  return <Poe2ClipboardView evaluator={compiled.evaluate} />;
+}
+
 export default function DemoPage() {
-  const route = useHashRoute();
+  const route = useHashRoute(
+    POE2_LOCAL_CANDIDATE
+      ? { enabled: true, catalogue: POE2_LOCAL_CATALOGUE_IDS }
+      : undefined,
+  );
   if (route.status === 'pending') {
     return <main className="min-h-dvh bg-ink-950" aria-busy="true" />;
+  }
+  if (route.status === 'candidate') {
+    return (
+      <Poe2DemoPage
+        state={route.state}
+        rules={route.payload?.customRules ?? route.payload?.rules}
+      />
+    );
   }
   if (route.status === 'unavailable') {
     return <GameUnavailable game={route.game} />;

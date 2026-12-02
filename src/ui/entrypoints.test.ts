@@ -44,11 +44,11 @@ describe('site entrypoints', () => {
   it('waits for route preflight before mounting PoE 1 sessions', () => {
     const wizard = read('src/ui/Wizard.tsx');
     const demo = read('src/ui/DemoPage.tsx');
-    expect(wizard).toContain('const route = useHashRoute()');
+    expect(wizard).toContain('const route = useHashRoute(');
     expect(wizard.indexOf("route.status === 'pending'")).toBeLessThan(
       wizard.indexOf('return <Poe1Wizard key='),
     );
-    expect(demo).toContain('const route = useHashRoute()');
+    expect(demo).toContain('const route = useHashRoute(');
     expect(demo.indexOf("route.status === 'pending'")).toBeLessThan(
       demo.indexOf('return <Poe1DemoPage key='),
     );

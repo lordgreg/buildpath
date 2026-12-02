@@ -1,0 +1,135 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { loadCustomRules, saveCustomRules } from '../rules/storage.ts';
+import { poe2SelectionKey, type Poe2CandidateState } from './candidateState.ts';
+import { clearPoe2Rules, loadPoe2Rules, savePoe2Rules } from './rules.ts';
+
+function installStorage(): Map<string, string> {
+  const data = new Map<string, string>();
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: {
+      getItem: (key: string) => data.get(key) ?? null,
+      setItem: (key: string, value: string) => void data.set(key, value),
+      removeItem: (key: string) => void data.delete(key),
+    },
+  });
+  return data;
+}
+
+let data: Map<string, string>;
+
+beforeEach(() => {
+  data = installStorage();
+});
+
+const crossbow: Poe2CandidateState = {
+  mode: 'family',
+  familyId: 'crossbow',
+  phase: 'endgame',
+  strictness: 'strict',
+};
+
+describe('PoE 2 My rules', () => {
+  it('round-trips valid registry rules under the game-scoped selection key', () => {
+    const rules = [
+      { action: 'Show' as const, Class: 'Crossbows' },
+      { action: 'Show' as const, BaseType: 'Gold' },
+    ];
+    expect(savePoe2Rules(crossbow, rules)).toEqual({ ok: true });
+    expect(loadPoe2Rules(crossbow)).toEqual({ rules, notices: [] });
+    expect(
+      JSON.parse(data.get('filterpath.custom-rules.v2.poe2') ?? '{}'),
+    ).toEqual({ [poe2SelectionKey(crossbow)]: rules });
+    expect(data.has('filterpath.custom-rules.v2')).toBe(false);
+  });
+
+  it('keeps PoE 1 rules separate even for the same human-readable selection', () => {
+    saveCustomRules(poe2SelectionKey(crossbow), [
+      { action: 'Show', id: 'poe1-rule' },
+    ]);
+    savePoe2Rules(crossbow, [{ action: 'Show' as const, Class: 'Crossbows' }]);
+    expect(loadPoe2Rules(crossbow).rules).toEqual([
+      { action: 'Show', Class: 'Crossbows' },
+    ]);
+    expect(loadCustomRules(poe2SelectionKey(crossbow))).toEqual([
+      { action: 'Show', id: 'poe1-rule' },
+    ]);
+  });
+
+  it('rejects non-JSON rules without overwriting the stored record', () => {
+    const rules = [{ action: 'Show' as const, Class: 'Crossbows' }];
+    savePoe2Rules(crossbow, rules);
+    const result = savePoe2Rules(crossbow, [
+      { futureRule: undefined } as unknown as Record<string, unknown>,
+    ]);
+    expect(result.ok).toBe(false);
+    expect(loadPoe2Rules(crossbow).rules).toEqual(rules);
+  });
+
+  it('rejects registry-invalid rules on save with clear diagnostics', () => {
+    const rules = [
+      { action: 'Show' as const, Class: 'Waystones' },
+      { action: 'Hide' as const, Class: 'Crossbows' },
+      { action: 'Show' as const, BaseType: 'NotABase' },
+    ];
+    const result = savePoe2Rules(crossbow, rules);
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.message).toContain('Rule 2:');
+      expect(result.message).toContain('Rule 3:');
+      expect(result.message).toContain('Hide');
+      expect(result.message).toContain('NotABase');
+    }
+    // Storage unchanged
+    expect(loadPoe2Rules(crossbow).rules).toEqual([]);
+  });
+
+  it('reports malformed stored rules and leaves them untouched', () => {
+    const key = poe2SelectionKey(crossbow);
+    data.set(
+      'filterpath.custom-rules.v2.poe2',
+      JSON.stringify({ [key]: [null] }),
+    );
+    const loaded = loadPoe2Rules(crossbow);
+    expect(loaded.rules).toEqual([]);
+    expect(loaded.notices[0]).toContain('could not be read safely');
+    expect(data.get('filterpath.custom-rules.v2.poe2')).toContain(key);
+  });
+
+  it('loads stored rules but reports registry-invalid ones and leaves storage untouched', () => {
+    const key = poe2SelectionKey(crossbow);
+    const storedRules = [
+      { action: 'Show', Class: 'Waystones' },
+      { action: 'Hide', Class: 'Crossbows' },
+      { action: 'Show', BaseType: 'NotABase' },
+    ];
+    data.set(
+      'filterpath.custom-rules.v2.poe2',
+      JSON.stringify({ [key]: storedRules }),
+    );
+    const loaded = loadPoe2Rules(crossbow);
+    expect(loaded.rules).toEqual([{ action: 'Show', Class: 'Waystones' }]);
+    expect(loaded.notices.some((n) => n.includes('Rule 2:'))).toBe(true);
+    expect(loaded.notices.some((n) => n.includes('Rule 3:'))).toBe(true);
+    expect(loaded.notices.some((n) => n.includes('left in storage'))).toBe(true);
+    // Storage unchanged
+    expect(data.get('filterpath.custom-rules.v2.poe2')).toContain('Hide');
+  });
+
+  it('clears only the current selection and does not touch PoE 1', () => {
+    savePoe2Rules(crossbow, [{ action: 'Show' as const, Class: 'Crossbows' }]);
+    savePoe2Rules(
+      { mode: 'from-scratch', phase: 'leveling', strictness: 'soft' },
+      [{ action: 'Show' as const, BaseType: 'Gold' }],
+    );
+    saveCustomRules('same', [{ action: 'Show', id: 'poe1' }]);
+
+    clearPoe2Rules(crossbow);
+    expect(loadPoe2Rules(crossbow).rules).toEqual([]);
+    expect(
+      loadPoe2Rules({ mode: 'from-scratch', phase: 'leveling', strictness: 'soft' })
+        .rules,
+    ).toHaveLength(1);
+    expect(loadCustomRules('same')).toHaveLength(1);
+  });
+});
