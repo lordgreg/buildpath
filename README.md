@@ -11,8 +11,10 @@
 </p>
 
 ExileFoundry publishes verified Path of Exile 1 build guides measured by Path
-of Building, plus build-specific loot filters. Path of Exile 2 filters are in
-beta. The site is static and account-free, with no runtime network calls.
+of Building, plus build-specific loot filters. Path of Exile 2 filter work
+exists as an explicitly gated local beta candidate and is not enabled on the
+public site. The site is static and account-free, with no runtime network
+calls.
 
 ## Explore
 
@@ -27,8 +29,9 @@ beta. The site is static and account-free, with no runtime network calls.
 
 - **Path of Exile 1:** live — verified build guides and build-specific
   filters.
-- **Path of Exile 2:** filters in beta; verified guides remain gated on PoB2
-  feasibility.
+- **Path of Exile 2:** filter work is an explicitly gated local beta candidate
+  (`VITE_POE2_BETA_CANDIDATE` in a dev build) and is not enabled on the public
+  site; verified guides stay gated on PoB2 feasibility.
 - **Verification:** each guide links the Path of Building code its gates
   measured; methods, limits and ratings are in the documentation.
 - **Licence:** [MIT](https://exilefoundry.app/docs/licence.html).

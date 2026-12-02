@@ -1,13 +1,13 @@
 # Supported games
 
-ExileFoundry supports Path of Exile 1 in production and Path of Exile 2 loot filters in beta on the same static site, while keeping each game's data, capabilities, and verification strictly isolated.
+ExileFoundry serves Path of Exile 1 in production. Path of Exile 2 filter work is an explicitly gated local beta candidate that is not enabled on the public site; each game's data, capabilities, and verification stay strictly isolated.
 
 ## Current status
 
 | Game | Loot filters | Verified build guides |
 |---|---|---|
 | **Path of Exile 1** | Live | Live (pinned PoB oracle + calibrated gates) |
-| **Path of Exile 2** | Beta (assumed capabilities only) | Gated on [PoB2 feasibility check](https://github.com/lordgreg/exilefoundry/blob/master/docs/poe2/pob2-feasibility.md) and a dedicated PoE 2 verification pipeline |
+| **Path of Exile 2** | Gated local beta candidate, not enabled on the public site (assumed capabilities only) | Gated on [PoB2 feasibility check](https://github.com/lordgreg/exilefoundry/blob/master/docs/poe2/pob2-feasibility.md) and a dedicated PoE 2 verification pipeline |
 
 No dates or unimplemented features are promised for Path of Exile 2 verified guides.
 
@@ -50,7 +50,7 @@ Per the multi-game architecture decision in [Architecture plan](./plan.html) and
 - Calibrated PoE 2 gates pass at every measured checkpoint.
 - The published PoE 2 build code round-trips through the verifier with matching configuration.
 
-The [PoB2 feasibility spike](https://github.com/lordgreg/exilefoundry/blob/master/docs/poe2/pob2-feasibility.md) recorded a bounded feasibility GO for offline fixtures but a **production NO-GO** for publishing PoE 2 player guides from that evidence. A PoE 2 NO-GO blocks verified Path of Exile 2 guides only: PoE 1 guides and PoE 2 filter support are unaffected. Path of Exile 1 data, thresholds, or measurements are never substituted for Path of Exile 2.
+The [PoB2 feasibility spike](https://github.com/lordgreg/exilefoundry/blob/master/docs/poe2/pob2-feasibility.md) recorded a bounded feasibility GO for offline fixtures but a **production NO-GO** for publishing PoE 2 player guides from that evidence. A PoE 2 NO-GO blocks verified Path of Exile 2 guides only: PoE 1 guides and PoE 2 filter work are unaffected. Path of Exile 1 data, thresholds, or measurements are never substituted for Path of Exile 2.
 
 ## Further reading
 
