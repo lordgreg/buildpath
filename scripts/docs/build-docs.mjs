@@ -7,6 +7,25 @@ const SITE_ORIGIN = 'https://exilefoundry.app';
 const REPO_URL = 'https://github.com/lordgreg/exilefoundry';
 const REPO_BLOB_BASE = `${REPO_URL}/blob/master`;
 
+/**
+ * Same contract as vite.config.ts: default to production, accept only the two
+ * known environment names, and fail loudly on anything else. Read per call so
+ * tests can run the generator under a different environment.
+ */
+function readDeployEnv() {
+  const rawDeployEnv = process.env.DEPLOY_ENV;
+  if (
+    rawDeployEnv &&
+    rawDeployEnv !== 'production' &&
+    rawDeployEnv !== 'development'
+  ) {
+    throw new Error(
+      `Invalid DEPLOY_ENV "${rawDeployEnv}": expected "production" or "development".`,
+    );
+  }
+  return rawDeployEnv === 'development' ? 'development' : 'production';
+}
+
 function escapeHtml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
@@ -737,6 +756,7 @@ function renderDocument({
   title,
   description,
   canonicalUrl,
+  deployEnv,
   tagline,
   sections,
   currentSlug,
@@ -744,6 +764,14 @@ function renderDocument({
 }) {
   const fullTitle = `ExileFoundry docs - ${title}`;
   const sidebarHtml = renderSidebar(sections, currentSlug);
+  // A dev deployment must never be indexable or point search engines at the
+  // production URL, so it swaps the canonical for a noindex directive.
+  const robotsHtml = deployEnv === 'production'
+    ? ''
+    : '    <meta name="robots" content="noindex, nofollow" />\n';
+  const canonicalHtml = deployEnv === 'production'
+    ? `    <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />\n`
+    : '';
 
   return `<!doctype html>
 <html lang="en">
@@ -752,8 +780,7 @@ function renderDocument({
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="${escapeHtml(description)}" />
     <meta name="theme-color" content="#0f1115" />
-    <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
-    <link rel="icon" href="/brand/favicon.ico" sizes="any" />
+${robotsHtml}${canonicalHtml}    <link rel="icon" href="/brand/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16.png" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
@@ -844,6 +871,7 @@ export async function buildDocs({
   outDir,
 } = {}) {
   const targetDir = outDir ?? resolve(rootDir, 'public/docs');
+  const deployEnv = readDeployEnv();
   const manifestPath = resolve(rootDir, 'docs/site/manifest.json');
   const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 
@@ -873,6 +901,7 @@ export async function buildDocs({
       title: page.title,
       description: page.description,
       canonicalUrl: `${SITE_ORIGIN}/docs/${page.slug}.html`,
+      deployEnv,
       tagline: manifest.tagline,
       sections: manifest.sections,
       currentSlug: page.slug,
@@ -889,6 +918,7 @@ export async function buildDocs({
     description:
       'ExileFoundry documentation: verified Path of Exile build guides, loot filter engine, architecture, and legal information.',
     canonicalUrl: `${SITE_ORIGIN}/docs/`,
+    deployEnv,
     tagline: manifest.tagline,
     sections: manifest.sections,
     currentSlug: null,

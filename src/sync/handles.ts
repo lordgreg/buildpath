@@ -117,7 +117,7 @@ async function readSnapshots(game: GameId): Promise<Record<string, WriteSnapshot
   }
 }
 
-/** What BuildPath last wrote to this file, if it is still remembered. */
+/** What ExileFoundry last wrote to this file, if it is still remembered. */
 export async function loadWriteSnapshot(
   fileName: string,
   game: GameId = 'poe1',

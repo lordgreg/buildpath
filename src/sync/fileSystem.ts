@@ -35,8 +35,9 @@ export interface FilterHeader {
 }
 
 /**
- * The comment block at the very top of the file. An ExileFoundry/BuildPath/FilterPath header only
- * counts there, so a foreign filter that quotes one further down is not ours.
+ * The comment block at the very top of the file. An ExileFoundry header, or a
+ * legacy BuildPath/FilterPath one, only counts there, so a foreign filter that
+ * quotes one further down is not ours.
  */
 function leadingComments(text: string): string {
   const lines: string[] = [];
@@ -111,7 +112,7 @@ export type FilterUpdateKind = 'presets' | 'version' | null;
 
 /**
  * Presets take precedence: an old preset hash means the rules are out of date.
- * Only files BuildPath wrote can be outdated, and never one written by a newer
+ * Only files ExileFoundry wrote can be outdated, and never one written by a newer
  * or unrecognised release: an older open tab must not replace it. A different
  * preset hash within the same release cannot be ordered, so it is reported but
  * never removed in bulk (see `staleFilterFiles`).
@@ -142,8 +143,9 @@ export function isFilterFileName(name: string): boolean {
 }
 
 /**
- * Files named like ExileFoundry/BuildPath/FilterPath's own. The name alone does not prove
- * ExileFoundry wrote the file; use `isOwnedFilterFile` before deleting or overwriting.
+ * Files named like ExileFoundry's own, including the legacy BuildPath/FilterPath
+ * names. The name alone does not prove ExileFoundry wrote the file; use
+ * `isOwnedFilterFile` before deleting or overwriting.
  * Accepts all legacy prefixes for reads; writes use the current prefix.
  */
 export function isOwnedFilterName(name: string, game: GameId = 'poe1'): boolean {
@@ -155,7 +157,7 @@ export function isOwnedFilterName(name: string, game: GameId = 'poe1'): boolean 
 }
 
 /**
- * A file BuildPath wrote: its name and its leading header both say so. Only
+ * A file ExileFoundry wrote: its name and its leading header both say so. Only
  * these are overwritten without asking or offered for removal.
  */
 export function isOwnedFilterFile(
@@ -173,7 +175,7 @@ export function sameFileName(a: string, b: string): boolean {
 }
 
 /**
- * Outdated BuildPath files that may be bulk-removed: written by a strictly
+ * Outdated ExileFoundry files that may be bulk-removed: written by a strictly
  * older release, and never the current file.
  */
 export function staleFilterFiles<
@@ -196,13 +198,13 @@ export function staleFilterFiles<
   );
 }
 
-/** The `.bak` next to a filter holds a file BuildPath did not write. */
+/** The `.bak` next to a filter holds a file ExileFoundry did not write. */
 export class ForeignBackupError extends Error {
   readonly backup: string;
 
   constructor(backup: string) {
     super(
-      `${backup} holds a filter BuildPath did not write. Move or rename it, then try again.`,
+      `${backup} holds a filter ExileFoundry did not write. Move or rename it, then try again.`,
     );
     this.name = 'ForeignBackupError';
     this.backup = backup;
@@ -292,11 +294,11 @@ export async function probeFilterDirectory(
     readable = false;
   }
 
-  const probeName = `.buildpath-write-test-${Date.now()}`;
+  const probeName = `.exilefoundry-write-test-${Date.now()}`;
   try {
     const file = await handle.getFileHandle(probeName, { create: true });
     const stream = await file.createWritable();
-    await stream.write('BuildPath write test');
+    await stream.write('ExileFoundry write test');
     await stream.close();
   } catch {
     return { read: readable, write: readable ? 'read-only' : 'error' };

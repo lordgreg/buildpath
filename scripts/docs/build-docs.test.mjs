@@ -66,6 +66,16 @@ test('docs generator builds all manifest pages with valid links and metadata', a
       const titleMatch = html.match(/<title>([^<]+)<\/title>/);
       assert.ok(titleMatch && titleMatch[1].trim().length > 0, `${file}: missing <title>`);
 
+      assert.match(
+        html,
+        /<link rel="canonical" href="https:\/\/exilefoundry\.app\/docs\//,
+        `${file}: expected the production canonical URL`,
+      );
+      assert.ok(
+        !html.includes('name="robots"'),
+        `${file}: production pages must not carry a robots directive`,
+      );
+
       const descMatch = html.match(
         /<meta name="description" content="([^"]+)"/,
       );
@@ -141,4 +151,56 @@ test('docs generator builds all manifest pages with valid links and metadata', a
   } finally {
     await rm(outDir, { recursive: true, force: true });
   }
+});
+
+async function withDeployEnv(value, run) {
+  const previous = process.env.DEPLOY_ENV;
+  if (value === undefined) delete process.env.DEPLOY_ENV;
+  else process.env.DEPLOY_ENV = value;
+  try {
+    return await run();
+  } finally {
+    if (previous === undefined) delete process.env.DEPLOY_ENV;
+    else process.env.DEPLOY_ENV = previous;
+  }
+}
+
+test('development builds are noindex and omit the production canonical', async () => {
+  const manifest = JSON.parse(
+    await readFile(resolve(ROOT, 'docs/site/manifest.json'), 'utf8'),
+  );
+  const allPages = manifest.sections.flatMap((s) => s.pages);
+  const outDir = await mkdtemp(join(tmpdir(), 'exilefoundry-docs-dev-'));
+  try {
+    await withDeployEnv('development', () => buildDocs({ rootDir: ROOT, outDir }));
+
+    const expectedFiles = ['index.html', ...allPages.map((p) => `${p.slug}.html`)];
+    for (const file of expectedFiles) {
+      const html = await readFile(join(outDir, file), 'utf8');
+      assert.match(
+        html,
+        /<meta name="robots" content="noindex, nofollow" \/>/,
+        `${file}: development page must be noindex`,
+      );
+      assert.ok(
+        !html.includes('rel="canonical"'),
+        `${file}: development page must not declare a production canonical`,
+      );
+    }
+  } finally {
+    await rm(outDir, { recursive: true, force: true });
+  }
+});
+
+test('rejects an unknown DEPLOY_ENV', async () => {
+  await assert.rejects(
+    () =>
+      withDeployEnv('staging', () =>
+        buildDocs({
+          rootDir: ROOT,
+          outDir: join(tmpdir(), 'exilefoundry-docs-invalid-env'),
+        }),
+      ),
+    /Invalid DEPLOY_ENV "staging": expected "production" or "development"\./,
+  );
 });

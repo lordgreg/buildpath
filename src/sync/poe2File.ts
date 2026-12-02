@@ -25,7 +25,7 @@ const VALIDATED = Symbol('validated PoE 2 artifact');
 
 /**
  * A PoE 2 filter artifact whose *file ownership* metadata is consistent:
- * portable name, leading BuildPath header, explicit `# Game: poe2` and
+ * portable name, leading ExileFoundry header, explicit `# Game: poe2` and
  * matching app/preset/format values.
  *
  * This is deliberately not the compiler's grammar check. `compiled` may only
@@ -207,7 +207,7 @@ type FilterIdentity = Pick<
   'name' | 'appVersion' | 'game' | 'ambiguous'
 >;
 
-/** Filters BuildPath wrote for PoE 2, and only those. */
+/** Filters ExileFoundry wrote for PoE 2, and only those. */
 export function poe2OwnedFiles<T extends FilterIdentity>(
   files: readonly T[],
 ): T[] {
@@ -215,7 +215,7 @@ export function poe2OwnedFiles<T extends FilterIdentity>(
 }
 
 /**
- * A same-name file BuildPath did not write for PoE 2. It is never overwritten
+ * A same-name file ExileFoundry did not write for PoE 2. It is never overwritten
  * without the user moving or renaming it first. Lookup ignores case because
  * Windows and macOS file systems do too.
  */
