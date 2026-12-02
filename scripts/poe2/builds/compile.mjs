@@ -16,14 +16,15 @@ const SCHEMA_PATH = resolve(ROOT, 'src/poe2/builds/schema/build.schema.json');
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
-async function listJsonFiles(directory) {
+async function listJsonFiles(directory, { allowMissing = false } = {}) {
   try {
     return (await readdir(directory, { withFileTypes: true }))
       .filter((entry) => entry.isFile() && entry.name.endsWith('.json'))
       .map((entry) => entry.name)
       .sort();
   } catch (error) {
-    if (error.code === 'ENOENT') return [];
+    if (error.code === 'ENOENT' && allowMissing) return [];
+    if (error.code === 'ENOENT') throw new Error(`Required directory does not exist: ${directory}`);
     throw error;
   }
 }
@@ -83,7 +84,7 @@ export async function compilePoe2Seeds({
     listJsonFiles(seedsDir),
   ]);
   const schema = JSON.parse(schemaText);
-  const inputNames = new Set(await listJsonFiles(inputsDir));
+  const inputNames = new Set(await listJsonFiles(inputsDir, { allowMissing: true }));
   const hasCompleteInputs = names.length > 0 && names.every((filename) => inputNames.has(filename));
   if (hasCompleteInputs) {
     await verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir: verificationDir });

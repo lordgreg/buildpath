@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { createHash } from 'node:crypto';
 import {
   POE2_POB_COMMIT,
   selectVerifiedPoe2Builds,
@@ -6,9 +7,21 @@ import {
   type Poe2BuildIndex,
 } from './catalogue.ts';
 
+const hash = (value: string) => createHash('sha256').update(value).digest('hex');
+
 const artifact = (patch = '0.5.0', className = 'Ranger'): Poe2BuildArtifact => {
-  const hash = 'a'.repeat(64);
-  const human = { reviewer: 'fixture reviewer', evidence: 'https://example.test/review', seedSha256: 'abc', oracleSha256: hash };
+  const checkpoint = {
+    id: 'campaign', passed: true, allocatedNodeIds: [1],
+    weaponSetAssignments: [{ weaponSet: 1 as const, nodeIds: [] }, { weaponSet: 2 as const, nodeIds: [] }],
+    measurements: { life: 1 },
+    gateChecks: [{ metric: 'life', minimum: 1, actual: 1, passed: true }],
+    inputSha256: 'a'.repeat(64),
+    codeSha256: hash('AA'),
+    pobCode: 'AA',
+  };
+  const facts = { seedSha256: 'abc', gameVersion: '0.5.0', pobCommit: POE2_POB_COMMIT, checkpoints: [checkpoint] };
+  const oracleSha256 = hash(JSON.stringify(facts));
+  const human = { reviewer: 'fixture reviewer', evidence: 'https://example.test/review', seedSha256: 'abc', oracleSha256 };
   return ({
   game: 'poe2',
   gameVersion: patch,
@@ -31,18 +44,12 @@ const artifact = (patch = '0.5.0', className = 'Ranger'): Poe2BuildArtifact => {
     pobCommit: POE2_POB_COMMIT,
     seedSha256: 'abc',
     status: 'verified',
-    oracleSha256: hash,
+    oracleSha256,
     review: human,
     ratings: ['tankiness', 'singleTarget', 'mapClear', 'cost', 'campaignLeveling'].map((axis) => ({
       ...human, axis, score: 3,
     })),
-    checkpoints: [{
-      id: 'campaign', passed: true, allocatedNodeIds: [1],
-      weaponSetAssignments: [{ weaponSet: 1, nodeIds: [] }, { weaponSet: 2, nodeIds: [] }],
-      measurements: { life: 1 },
-      gateChecks: [{ metric: 'life', minimum: 1, actual: 1, passed: true }],
-      inputSha256: hash, codeSha256: hash, pobCode: 'AA',
-    }],
+    checkpoints: [checkpoint],
   },
 });
 };
@@ -56,8 +63,10 @@ const index: Poe2BuildIndex = {
 };
 
 describe('selectVerifiedPoe2Builds', () => {
-  it('lists only artifacts matching the scoped pin and passing evidence', () => {
-    expect(selectVerifiedPoe2Builds(index, { 'example.json': artifact() }).builds).toHaveLength(1);
+  it('lists only artifacts matching the scoped pin and passing evidence', async () => {
+    await expect(selectVerifiedPoe2Builds(index, { 'example.json': artifact() })).resolves.toMatchObject({
+      builds: [expect.objectContaining({ id: 'example' })],
+    });
   });
 
   it.each([
@@ -65,13 +74,25 @@ describe('selectVerifiedPoe2Builds', () => {
     ['unsupported class', artifact('0.5.0', 'Marauder')],
     ['draft state', { ...artifact(), evidence: { ...artifact().evidence, status: 'draft' } }],
     ['failed checkpoint', { ...artifact(), evidence: { ...artifact().evidence, checkpoints: [{ id: 'campaign', passed: false }] } }],
-  ])('delists %s', (_label, value) => {
-    const result = selectVerifiedPoe2Builds(index, { 'example.json': value });
+    ['altered metrics with self-consistent gate checks but stale digest', (() => {
+      const value = artifact();
+      const cp = { ...value.evidence.checkpoints[0], measurements: { life: 99 },
+        gateChecks: [{ metric: 'life', minimum: 1, actual: 99, passed: true }] };
+      return { ...value, evidence: { ...value.evidence, checkpoints: [cp] } };
+    })()],
+    ['changed code with stale code digest', (() => {
+      const value = artifact();
+      const cp = { ...value.evidence.checkpoints[0], pobCode: 'different-code' };
+      return { ...value, evidence: { ...value.evidence, checkpoints: [cp] } };
+    })()],
+  ])('delists %s', async (_label, value) => {
+    const result = await selectVerifiedPoe2Builds(index, { 'example.json': value });
     expect(result.builds).toHaveLength(0);
     expect(result.rejected).toHaveLength(1);
   });
 
-  it('rejects a catalogue pinned to another PoB tree', () => {
-    expect(selectVerifiedPoe2Builds({ ...index, pobCommit: 'other' }, {}).builds).toHaveLength(0);
+  it('rejects a catalogue pinned to another PoB tree', async () => {
+    await expect(selectVerifiedPoe2Builds({ ...index, pobCommit: 'other' }, {}))
+      .resolves.toMatchObject({ builds: [] });
   });
 });

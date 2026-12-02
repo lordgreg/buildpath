@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import buildIndex from '../../generated/poe2/builds/index.json';
 import SiteFooter from '../SiteFooter.tsx';
 import SiteHeader from '../SiteHeader.tsx';
@@ -8,6 +8,7 @@ import {
   type Poe2BuildArtifact,
   type Poe2BuildIndex,
   type Poe2CheckpointEvidence,
+  type Poe2CatalogueResult,
 } from '../../poe2/builds/catalogue.ts';
 import Poe2TreeThumbnail from './Poe2TreeThumbnail.tsx';
 
@@ -22,7 +23,7 @@ const files = Object.fromEntries(
     .map(([path, value]) => [path.slice(path.lastIndexOf('/') + 1), value]),
 );
 
-const catalogue = selectVerifiedPoe2Builds(buildIndex as unknown as Poe2BuildIndex, files);
+const emptyCatalogue: Poe2CatalogueResult = { builds: [], rejected: [] };
 const dps = (value: number) => value >= 1_000_000
   ? `${(value / 1_000_000).toFixed(2)}M`
   : value >= 1_000 ? `${(value / 1_000).toFixed(1)}k` : String(value);
@@ -179,12 +180,19 @@ function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
 
 export default function Poe2GuidesPage() {
   const [buildId, setBuildId] = useState(currentBuildId);
-  const builds = useMemo(() => catalogue.builds, []);
+  const [catalogue, setCatalogue] = useState(emptyCatalogue);
+  const builds = catalogue.builds;
   const selected = builds.find((build) => build.id === buildId);
   useEffect(() => {
+    let active = true;
+    void selectVerifiedPoe2Builds(buildIndex as unknown as Poe2BuildIndex, files)
+      .then((result) => { if (active) setCatalogue(result); });
     const update = () => setBuildId(currentBuildId());
     window.addEventListener('hashchange', update);
-    return () => window.removeEventListener('hashchange', update);
+    return () => {
+      active = false;
+      window.removeEventListener('hashchange', update);
+    };
   }, []);
 
   return (

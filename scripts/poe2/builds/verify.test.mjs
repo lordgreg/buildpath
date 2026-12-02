@@ -4,9 +4,20 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { verifyPoe2Seeds } from './verify.mjs';
+import { matchesAuthoredIdentity, verifyPoe2Seeds } from './verify.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
+
+test('normalizes PoB2 no-ascendancy identity to the authored null', () => {
+  assert.equal(matchesAuthoredIdentity({
+    class: 'Sorceress',
+    ascendancy: 'None',
+    tree: '0_5',
+  }, {
+    class: 'Sorceress',
+    ascendancy: null,
+  }), true);
+});
 
 test('verification rejects checkpoint code that differs from the authored step code', async () => {
   const temp = await mkdtemp(join(tmpdir(), 'poe2-verify-'));
@@ -43,14 +54,17 @@ test('verification rejects checkpoint code that differs from the authored step c
   }
 });
 
-test('verification with no authored seeds is an empty no-op', async () => {
+test('verification fails clearly when the configured seeds directory is missing', async () => {
   const temp = await mkdtemp(join(tmpdir(), 'poe2-verify-'));
   try {
-    await verifyPoe2Seeds({
-      seedsDir: join(temp, 'no-seeds'),
-      inputsDir: join(temp, 'no-inputs'),
-      reportsDir: join(temp, 'reports'),
-    });
+    await assert.rejects(
+      verifyPoe2Seeds({
+        seedsDir: join(temp, 'no-seeds'),
+        inputsDir: join(temp, 'no-inputs'),
+        reportsDir: join(temp, 'reports'),
+      }),
+      /PoE 2 seed directory does not exist/,
+    );
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

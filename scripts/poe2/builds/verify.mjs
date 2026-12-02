@@ -11,6 +11,13 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 const stable = (value) => JSON.stringify(value);
 
+export function matchesAuthoredIdentity(result, seed) {
+  const ascendancy = result.ascendancy === 'None' ? null : result.ascendancy;
+  return result.class === seed.class &&
+    ascendancy === seed.ascendancy &&
+    result.tree === '0_5';
+}
+
 export async function verifyPoe2Seeds({
   seedsDir = resolve(ROOT, 'src/poe2/builds/seeds'),
   inputsDir = resolve(ROOT, 'src/poe2/builds/verification-inputs'),
@@ -22,9 +29,10 @@ export async function verifyPoe2Seeds({
   try {
     files = (await readdir(seedsDir)).filter((file) => file.endsWith('.json')).sort();
   } catch (error) {
-    if (error.code === 'ENOENT') return;
+    if (error.code === 'ENOENT') throw new Error(`PoE 2 seed directory does not exist: ${seedsDir}`);
     throw error;
   }
+  if (files.length === 0) throw new Error(`No PoE 2 build seeds found in ${seedsDir}`);
   await mkdir(reportsDir, { recursive: true });
   for (const file of files) {
     const seedBytes = await readFile(join(seedsDir, file));
@@ -46,7 +54,7 @@ export async function verifyPoe2Seeds({
         throw new Error(`${file}/${step.id}: verification code must exactly match the authored progression code`);
       }
       const result = checkExportedCode(authored.pobCode, oracleOptions);
-      if (result.class !== seed.class || result.ascendancy !== seed.ascendancy || result.tree !== '0_5') {
+      if (!matchesAuthoredIdentity(result, seed)) {
         throw new Error(`${file}/${step.id}: PoB2 code class, ascendancy, or tree mismatch`);
       }
       const gates = evaluatePoe2Gates(result.metrics, step.gates);

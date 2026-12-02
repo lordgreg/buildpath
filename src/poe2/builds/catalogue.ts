@@ -90,10 +90,10 @@ export interface Poe2CatalogueResult {
 }
 
 /** Rechecks generated catalogue membership in the browser; it never trusts the index alone. */
-export function selectVerifiedPoe2Builds(
+export async function selectVerifiedPoe2Builds(
   index: Poe2BuildIndex,
   artifacts: Readonly<Record<string, unknown>>,
-): Poe2CatalogueResult {
+): Promise<Poe2CatalogueResult> {
   const rejected: string[] = [];
   const builds: Poe2BuildArtifact[] = [];
   if (
@@ -112,13 +112,34 @@ export function selectVerifiedPoe2Builds(
     }
     seen.add(entry.id);
     const candidate = artifacts[entry.file];
-    if (!isEligibleArtifact(candidate, entry.id, entry.seedSha256)) {
+    if (!isEligibleArtifact(candidate, entry.id, entry.seedSha256) ||
+        !(await hasValidEvidenceDigests(candidate))) {
       rejected.push(`Build "${entry.id}" failed the production evidence check.`);
       continue;
     }
     builds.push(candidate);
   }
   return { builds, rejected };
+}
+
+async function hasValidEvidenceDigests(value: Poe2BuildArtifact): Promise<boolean> {
+  const digest = async (text: string) => {
+    const bytes = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+  };
+  const { evidence } = value;
+  const facts = {
+    seedSha256: evidence.seedSha256,
+    gameVersion: evidence.gameVersion,
+    pobCommit: evidence.pobCommit,
+    checkpoints: evidence.checkpoints,
+  };
+  if (await digest(JSON.stringify(facts)) !== evidence.oracleSha256) return false;
+  for (const checkpoint of evidence.checkpoints) {
+    if (typeof checkpoint.pobCode !== 'string' ||
+        await digest(checkpoint.pobCode) !== checkpoint.codeSha256) return false;
+  }
+  return true;
 }
 
 function isEligibleArtifact(
