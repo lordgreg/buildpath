@@ -8,8 +8,13 @@ import {
 } from './catalogue.ts';
 
 const hash = (value: string) => createHash('sha256').update(value).digest('hex');
+const patchHash = 'b'.repeat(64);
 
-const artifact = (patch = '0.5.0', className = 'Ranger'): Poe2BuildArtifact => {
+const artifact = (
+  patch = '0.5.0',
+  className = 'Ranger',
+  measuredPatchHash = patchHash,
+): Poe2BuildArtifact => {
   const checkpoint = {
     id: 'campaign', passed: true, allocatedNodeIds: [1],
     weaponSetAssignments: [{ weaponSet: 1 as const, nodeIds: [] }, { weaponSet: 2 as const, nodeIds: [] }],
@@ -19,7 +24,13 @@ const artifact = (patch = '0.5.0', className = 'Ranger'): Poe2BuildArtifact => {
     codeSha256: hash('AA'),
     pobCode: 'AA',
   };
-  const facts = { seedSha256: 'abc', gameVersion: '0.5.0', pobCommit: POE2_POB_COMMIT, checkpoints: [checkpoint] };
+  const facts = {
+    seedSha256: 'abc',
+    gameVersion: '0.5.0',
+    pobCommit: POE2_POB_COMMIT,
+    patchHash: measuredPatchHash,
+    checkpoints: [checkpoint],
+  };
   const oracleSha256 = hash(JSON.stringify(facts));
   const human = { reviewer: 'fixture reviewer', evidence: 'https://example.test/review', seedSha256: 'abc', oracleSha256 };
   return ({
@@ -42,6 +53,7 @@ const artifact = (patch = '0.5.0', className = 'Ranger'): Poe2BuildArtifact => {
     gameVersion: '0.5.0',
     pobVersion: 'v0.23.1',
     pobCommit: POE2_POB_COMMIT,
+    patchHash: measuredPatchHash,
     seedSha256: 'abc',
     status: 'verified',
     oracleSha256,
@@ -59,6 +71,7 @@ const index: Poe2BuildIndex = {
   gameVersion: '0.5.0',
   pobVersion: 'v0.23.1',
   pobCommit: POE2_POB_COMMIT,
+  patchHash,
   builds: [{ id: 'example', file: 'example.json', seedSha256: 'abc' }],
 };
 
@@ -94,6 +107,15 @@ describe('selectVerifiedPoe2Builds', () => {
   it('rejects a catalogue pinned to another PoB tree', async () => {
     await expect(selectVerifiedPoe2Builds({ ...index, pobCommit: 'other' }, {}))
       .resolves.toMatchObject({ builds: [] });
+  });
+
+  it('delists artifacts measured against stale PoE 2 patch facts', async () => {
+    const result = await selectVerifiedPoe2Builds(
+      index,
+      { 'example.json': artifact('0.5.0', 'Ranger', 'c'.repeat(64)) },
+    );
+    expect(result.builds).toHaveLength(0);
+    expect(result.rejected).toHaveLength(1);
   });
 
   it('fails closed when browser digest support rejects', async () => {

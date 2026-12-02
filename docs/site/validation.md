@@ -15,6 +15,10 @@ Numeric comparisons use explicit tolerances: integers must match exactly, and pe
 
 The `builds:patch-facts` step hashes the pinned Path of Building tree and gem data into `patch-facts.json`. When pinned game data moves, builds with stale patch hashes or stale signed prose facts are delisted from the verified catalogue (`src/generated/builds/index.json`) until re-verified and re-signed.
 
+PoE 2 records its independent tree/gem hashes in `src/generated/poe2/builds/patch-facts.json`. Each PoE 2 verification report and catalogue index binds to that patch hash; changing PoE 2 facts rejects stale evidence without changing the PoE 1 catalogue. Run `npm run builds:patch-facts:poe2` against the clean pinned checkout in `POB2_SOURCE`.
+
+The shared `builds:*` lifecycle dispatcher accepts `--game=poe2` for operations that have an approved PoE 2 implementation. Unsupported PoE 2 operations fail explicitly; they never fall through to PoE 1.
+
 In addition, the publisher enforces a 72-hour age gate at the start of a new league so unverified early-league assumptions are not published prematurely.
 
 ## PoB code read-back, no-flasks, and ablation
@@ -39,13 +43,16 @@ npm run builds:calibrate  # run must-pass + must-fail gate calibration
 npm run builds:verify     # verify all checkpoints against the pinned PoB oracle
 npm run builds:no-flasks  # measure all builds with flasks disabled
 npm run builds:check      # round-trip every published PoB code through PoB
+npm run builds:build:poe2 # compile PoE 2 seeds against its own patch facts
+npm run builds:verify:poe2 # verify authored PoE 2 checkpoints with pinned PoB2
+npm run builds:patch-facts:poe2 # hash pinned PoE 2 tree and gem data
 ```
 
 Pooled variants (`:pool`, such as `npm run builds:verify:pool`) run one seed per child process and merge shards in deterministic order to produce byte-identical reports.
 
 ## Pipeline locking and single-writer guarantees
 
-To prevent concurrent pipeline runs from corrupting `src/generated/builds/`, every pipeline script acquires `.cache/builds/pipeline.lock` (a PID lock file). A second run exits with the holder's name instead of overwriting output, and a pooled run holds the lock once across all child workers.
+To prevent concurrent pipeline runs from corrupting generated artifacts, PoE 1 scripts acquire `.cache/builds/pipeline.lock` and PoE 2 build, verify, and patch-fact commands acquire `.cache/poe2-builds/pipeline.lock`. A second run exits with the holder's name instead of overwriting output. The games can run independently without sharing mutable artifacts or lock state.
 
 ## Further reading
 

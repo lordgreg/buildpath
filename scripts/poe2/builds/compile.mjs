@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { contract } from '../pob/oracle.mjs';
 import { validatePoe2Build } from './validate.mjs';
 import { verifyPoe2Seeds } from './verify.mjs';
+import { holdPipelineLock } from '../../builds/lock.mjs';
+import { validatePoe2PatchFacts } from './patch-facts.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const DEFAULT_SEEDS = resolve(ROOT, 'src/poe2/builds/seeds');
@@ -29,7 +31,7 @@ async function listJsonFiles(directory, { allowMissing = false } = {}) {
   }
 }
 
-function isEligibleVerification(report, seedHash, seed) {
+function isEligibleVerification(report, seedHash, seed, patchHash) {
   const stepIds = new Set();
   const facts = report && {
     seedSha256: report.seedSha256,
@@ -45,6 +47,7 @@ function isEligibleVerification(report, seedHash, seed) {
   return report?.status === 'pass' &&
     report.gameVersion === contract.approval.gameVersion &&
     report.pobCommit === contract.commit &&
+    report.patchHash === patchHash &&
     report.seedSha256 === seedHash &&
     typeof report.oracleSha256 === 'string' && /^[a-f0-9]{64}$/.test(report.oracleSha256) &&
     report.oracleSha256 === expectedOracleHash &&
@@ -78,17 +81,23 @@ export async function compilePoe2Seeds({
   verificationDir = DEFAULT_VERIFICATION,
   outputDir = DEFAULT_OUTPUT,
   schemaPath = SCHEMA_PATH,
+  patchFactsPath = resolve(ROOT, 'src/generated/poe2/builds/patch-facts.json'),
   allowDrafts = false,
 } = {}) {
-  const [schemaText, names] = await Promise.all([
+  const [schemaText, names, patchFactsText] = await Promise.all([
     readFile(schemaPath, 'utf8'),
     listJsonFiles(seedsDir),
+    readFile(patchFactsPath, 'utf8'),
   ]);
+  const patchFacts = JSON.parse(patchFactsText);
+  if (!validatePoe2PatchFacts(patchFacts)) {
+    throw new Error('Current PoE 2 patch facts do not match the pinned production contract');
+  }
   const schema = JSON.parse(schemaText);
   const inputNames = new Set(await listJsonFiles(inputsDir, { allowMissing: true }));
   const hasCompleteInputs = names.length > 0 && names.every((filename) => inputNames.has(filename));
   if (hasCompleteInputs) {
-    await verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir: verificationDir });
+    await verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir: verificationDir, patchFacts });
   } else if (names.length > 0 && !allowDrafts) {
     throw new Error('Verification inputs are incomplete; use the explicit drafts mode to compile unpublished drafts.');
   }
@@ -119,7 +128,7 @@ export async function compilePoe2Seeds({
     } catch (error) {
       if (error.code !== 'ENOENT' && !(error instanceof SyntaxError)) throw error;
     }
-    const verified = hasCompleteInputs && isEligibleVerification(report, seedSha256, seed) &&
+    const verified = hasCompleteInputs && isEligibleVerification(report, seedSha256, seed, patchFacts.patchHash) &&
       report.checkpoints.every((checkpoint) => {
       const step = seed.progression.find(({ id }) => id === checkpoint.id);
       if (!step) return false;
@@ -151,6 +160,7 @@ export async function compilePoe2Seeds({
         gameVersion: contract.approval.gameVersion,
         pobVersion: contract.approval.pobVersion,
         pobCommit: contract.commit,
+        patchHash: patchFacts.patchHash,
         seedSha256,
         status: verified ? 'verified' : 'draft',
         checkpoints: verified ? report.checkpoints : [],
@@ -173,6 +183,7 @@ export async function compilePoe2Seeds({
     gameVersion: contract.approval.gameVersion,
     pobVersion: contract.approval.pobVersion,
     pobCommit: contract.commit,
+    patchHash: patchFacts.patchHash,
     builds: eligible,
   };
   await writeFile(join(outputDir, 'index.json'), json(index));
@@ -181,6 +192,7 @@ export async function compilePoe2Seeds({
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
+    holdPipelineLock('poe2:builds:build', { game: 'poe2' });
     const { artifacts, index } = await compilePoe2Seeds({
       allowDrafts: process.argv.includes('--drafts'),
     });

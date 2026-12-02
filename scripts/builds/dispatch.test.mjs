@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { resolveBuildCommand } from './dispatch.mjs';
+
+test('game selector routes supported operations without changing the PoE 1 targets', () => {
+  assert.equal(resolveBuildCommand('build', 'poe1'), 'compile-builds.mjs');
+  assert.equal(resolveBuildCommand('verify', 'poe1'), 'verify.mjs');
+  assert.equal(resolveBuildCommand('patch-facts', 'poe1'), 'patch-facts.mjs');
+  assert.equal(resolveBuildCommand('build', 'poe2'), '../poe2/builds/compile.mjs');
+  assert.equal(resolveBuildCommand('verify', 'poe2'), '../poe2/builds/verify.mjs');
+  assert.equal(resolveBuildCommand('patch-facts', 'poe2'), '../poe2/builds/patch-facts.mjs');
+});
+
+test('unsupported game/operation combinations fail instead of falling back to PoE 1', () => {
+  assert.throws(() => resolveBuildCommand('calibrate', 'poe2'), /not implemented for poe2/);
+  assert.throws(() => resolveBuildCommand('build', 'poe3'), /unsupported game/);
+});

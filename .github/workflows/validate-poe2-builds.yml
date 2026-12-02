@@ -30,6 +30,10 @@ jobs:
           node-version: 22.23.1
           cache: npm
       - run: npm ci
+      - name: Pinned PoB2 runtime integration
+        run: npm run poe2:pob:integration
+      - name: Regenerate the pinned PoE 2 patch facts
+        run: npm run builds:patch-facts:poe2
       - name: Validate PoE 2 schemas, gates, topology and artifact eligibility
         run: |
           node --experimental-strip-types --test \
@@ -38,10 +42,11 @@ jobs:
             scripts/poe2/builds/gates.test.mjs \
             scripts/poe2/builds/compile.test.mjs \
             scripts/poe2/builds/verify.test.mjs \
+            scripts/poe2/builds/patch-facts.test.mjs \
             scripts/poe2/tree/validate.test.mjs \
             scripts/poe2/tree/geometry.test.mjs
-          npm run poe2:builds:build
+          npm run builds:build:poe2
       - name: Generated PoE 2 build index is current
         run: git diff --exit-code -- src/generated/poe2/builds
-      - name: Pinned PoB2 runtime integration
-        run: npm run poe2:pob:integration
+      - name: Committed PoE 2 patch facts are current
+        run: git diff --exit-code -- src/generated/poe2/builds/patch-facts.json

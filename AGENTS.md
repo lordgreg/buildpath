@@ -74,7 +74,14 @@ npm run builds:no-flasks:pool # same, measured in parallel and merged in seed or
 npm run builds:publish-pobs # release only: create pobb.in pastes and link map
 npm run builds:check      # every published code loads in PoB with the same counts
 npm run builds:check:pool # same, one build per child process
+npm run builds:build:poe2       # compile PoE 2 seeds against its own patch facts
+npm run builds:verify:poe2      # verify PoE 2 checkpoints with pinned PoB2
+npm run builds:patch-facts:poe2 # refresh pinned PoE 2 tree/gem hashes
 ```
+
+The shared `builds:*` lifecycle dispatcher defaults to PoE 1 and accepts
+`--game=poe2` for operations implemented by the PoE 2 pipeline. Unsupported
+PoE 2 operations fail explicitly instead of running the PoE 1 command.
 
 Each oracle call costs ~1.9 s cold, of which ~1.6 s is PoB booting, so the
 oracle stays warm: `runOracle` keeps one LuaJIT process per Node process

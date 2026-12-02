@@ -54,6 +54,7 @@ export interface Poe2BuildArtifact {
     gameVersion: string;
     pobVersion: string;
     pobCommit: string;
+    patchHash: string;
     seedSha256: string;
     status: 'draft' | 'verified';
     checkpoints: readonly Poe2CheckpointEvidence[];
@@ -75,6 +76,7 @@ export interface Poe2BuildIndex {
   gameVersion: string;
   pobVersion: string;
   pobCommit: string;
+  patchHash: string;
   builds: readonly {
     id: string;
     file: string;
@@ -99,6 +101,7 @@ export async function selectVerifiedPoe2Builds(
     index?.game !== 'poe2' ||
     index.gameVersion !== POE2_PRODUCTION_VERSION ||
     index.pobCommit !== POE2_POB_COMMIT ||
+    !isHash(index.patchHash) ||
     !Array.isArray(index.builds)
   ) {
     return { builds, rejected: ['PoE 2 catalogue pin or shape is unsupported.'] };
@@ -111,8 +114,8 @@ export async function selectVerifiedPoe2Builds(
     }
     seen.add(entry.id);
     const candidate = artifacts[entry.file];
-    if (!isEligibleArtifact(candidate, entry.id, entry.seedSha256) ||
-        !(await hasValidEvidenceDigests(candidate, digestText))) {
+    if (!isEligibleArtifact(candidate, entry.id, entry.seedSha256, index.patchHash) ||
+      !(await hasValidEvidenceDigests(candidate, digestText))) {
       rejected.push(`Build "${entry.id}" failed the production evidence check.`);
       continue;
     }
@@ -136,6 +139,7 @@ async function hasValidEvidenceDigests(
       seedSha256: evidence.seedSha256,
       gameVersion: evidence.gameVersion,
       pobCommit: evidence.pobCommit,
+      patchHash: evidence.patchHash,
       checkpoints: evidence.checkpoints,
     };
     if (await digest(JSON.stringify(facts)) !== evidence.oracleSha256) return false;
@@ -153,6 +157,7 @@ function isEligibleArtifact(
   value: unknown,
   id: string,
   seedSha256: string,
+  patchHash: string,
 ): value is Poe2BuildArtifact {
   if (!isRecord(value) || !isRecord(value.evidence)) return false;
   const { evidence } = value;
@@ -166,6 +171,7 @@ function isEligibleArtifact(
     evidence.gameVersion === POE2_PRODUCTION_VERSION &&
     evidence.pobVersion === 'v0.23.1' &&
     evidence.pobCommit === POE2_POB_COMMIT &&
+    evidence.patchHash === patchHash &&
     evidence.seedSha256 === seedSha256 &&
     isHash(evidence.oracleSha256) &&
     isHumanEvidence(evidence.review, seedSha256, evidence.oracleSha256) &&
