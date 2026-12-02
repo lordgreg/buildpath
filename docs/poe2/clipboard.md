@@ -4,15 +4,17 @@
 probe. It recognizes externally evidenced English headers and returns
 `{ className?, baseType?, waystoneTier? }`:
 
-- `Item Class: Waystones`, `Rarity: Rare`, display-name line, then a
-  `Waystone (Tier N)` base line. Tier is extracted only from an explicit
-  `Waystone Tier: N` property; it is never inferred from the base line.
+- `Item Class: Waystones`, `Rarity: Normal` with one `Waystone (Tier N)` base
+  line, or `Rarity: Rare` with a display-name line then that base line. Tier is
+  taken from an explicit `Waystone Tier: N` property when present, otherwise
+  from the evidenced `Waystone (Tier N)` base name.
 - `Item Class: Stackable Currency`, `Rarity: Currency`, then one currency name
   line.
 - Uncut Spirit/Support/Skill Gems with `Rarity: Currency` and one matching
   `Uncut ... Gem (Level N)` line; this line is retained as `baseType`.
-- Augment/Currency, Crossbows/Rare, Spears/Magic or Rare, and Bucklers/Magic
-  headers. Their class is extracted, but the display name/base is left unset.
+- Augment/Currency, Crossbows/Rare, Spears/Magic or Rare, Bucklers/Magic and
+  Body Armours/Rare headers. Crossbows/Spears/Bucklers only extract the class;
+  a rare Body Armours header extracts the second line as `baseType`.
 
 The parser preserves separator sections and only considers header names before
 the first item-property separator. `usable` is false when a header is missing,
@@ -37,8 +39,9 @@ and [CurrencyParsing.cs](https://github.com/Sidekick-Poe/Sidekick/blob/79a5f0ce6
 [AugmentParsing.cs](https://github.com/Sidekick-Poe/Sidekick/blob/79a5f0ce6121ba3d17a408e3b5f1b7eb22d686e7/tests/Sidekick.Game.Parser.Tests/Poe2/Parser/AugmentParsing.cs),
 [WeaponParsing.cs](https://github.com/Sidekick-Poe/Sidekick/blob/79a5f0ce6121ba3d17a408e3b5f1b7eb22d686e7/tests/Sidekick.Game.Parser.Tests/Poe2/Parser/WeaponParsing.cs),
 and [OffhandParsing.cs](https://github.com/Sidekick-Poe/Sidekick/blob/79a5f0ce6121ba3d17a408e3b5f1b7eb22d686e7/tests/Sidekick.Game.Parser.Tests/Poe2/Parser/OffhandParsing.cs).
-The parser tests here use explicitly synthetic contrast probes, not copied
-third-party fixtures. This independent source establishes public format
-evidence, not validation against the owner's target client; real samples are
-still needed in a beta session. Matching and style application are outside
-this offline parser slice.
+The parser tests also include four owner clipboard samples captured from the
+Steam/Proton target (`0.5.5h`): currency, an uncut skill gem, a rare
+`Body Armours` item and a Normal Tier 1 Waystone. Those samples establish
+these concrete layouts; they do not establish in-game visibility or every
+property mapping. Matching and style application are outside this offline
+parser slice and are covered by the candidate compiler tests.
