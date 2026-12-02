@@ -232,24 +232,22 @@ function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
       return null;
     },
     authorizeFilter(filter: Poe2Filter) {
-      const hasFallback = filter.rules.some((rule) => rule.conditions.length === 0);
-      if (!hasFallback) {
-        return 'Starter candidate requires an unconditional magenta fallback rule at the end';
-      }
-      // Ensure fallback is the last rule
       const lastRule = filter.rules[filter.rules.length - 1]!;
       if (lastRule.conditions.length !== 0) {
-        return 'Unconditional magenta fallback must be the last rule';
+        return 'Starter candidate requires an unconditional magenta fallback rule at the end';
       }
-      const isMagenta = lastRule.styles.some((s) => exactVariant(s) === MAGENTA_FALLBACK);
-      if (!isMagenta) {
+      if (lastRule.styles.length !== 1 || exactVariant(lastRule.styles[0]!) !== MAGENTA_FALLBACK) {
         return 'Unconditional fallback must use the magenta border (255,0,255,255)';
+      }
+      if (filter.rules.slice(0, -1).some((rule) => rule.conditions.length === 0)) {
+        return 'An unconditional fallback may only appear as the last rule';
       }
       return null;
     },
     notices(filter: Poe2Filter) {
       const notices = new Set<string>([
         'OFFLINE STARTER CANDIDATE ONLY. Test-only, not verified, no production or site/runtime enablement.',
+        'These Show-only rules combine reviewed filter names and style arguments. The combinations still need target-client testing.',
       ]);
       let hasFallback = false;
       for (const rule of filter.rules) {

@@ -89,17 +89,17 @@ function sourceFiles(directory: string): string[] {
 
 describe('PoE 2 filter compiler', () => {
   it('emits deterministic ASCII, and parse-back matches the same filter', () => {
-    const first = compilePoe2Filter(betaFilter, 'beta');
-    expect(first).toEqual(compilePoe2Filter(betaFilter, 'beta'));
-    expect(first.ok).toBe(true);
-    expect(first.value).toBe('Show\n    Class == "Waystones"\n    WaystoneTier >= 15\n\nHide\n    Class == "Waystones"\n    WaystoneTier <= 14\n');
-    expect(first.value).toMatch(/^[\x20-\x7E\n]*$/);
-    expect(first.notices.join('\n')).toContain('assumed');
-    const parsed = parsePoe2Filter(first.value!);
+    const text = fixture('show-hide.filter');
+    const parsed = parsePoe2Filter(text);
     expect(parsed.ok).toBe(true);
-    expect(parsed.value).toEqual(betaFilter);
-    expect(matchPoe2Filter(parsed.value, { className: 'Waystones', waystoneTier: 1 }).match?.action).toBe('Hide');
-    expect(matchPoe2Filter(parsed.value, { className: 'Waystones', waystoneTier: 15 }).match?.action).toBe('Show');
+    const first = compilePoe2Candidate(parsed.value);
+    expect(first).toEqual(compilePoe2Candidate(parsed.value));
+    expect(first.ok).toBe(true);
+    expect(first.value).toBe(text);
+    expect(first.value).toMatch(/^[\x20-\x7E\n]*$/);
+    expect(first.notices.join('\n')).toContain('beta assumptions');
+    expect(matchPoe2Candidate(parsed.value, { className: 'Waystones', waystoneTier: 1 }).match?.action).toBe('Hide');
+    expect(matchPoe2Candidate(parsed.value, { className: 'Waystones', waystoneTier: 15 }).match?.action).toBe('Show');
   });
 
   it('treats Continue as a rule modifier and preserves the last continued action', () => {
@@ -140,6 +140,7 @@ describe('PoE 2 filter compiler', () => {
         styles: [],
       }],
     }, 'beta').ok).toBe(false);
+    expect(compilePoe2Filter(betaFilter, 'beta').ok).toBe(false);
     expect(compilePoe2Filter(betaFilter, 'production').ok).toBe(false);
     expect(resolveGame('poe2').available).toBe(false);
   });
@@ -148,20 +149,20 @@ describe('PoE 2 filter compiler', () => {
     expect(parsePoe2Filter('Show\n    Rarity >= Rare\n').ok).toBe(false);
     expect(parsePoe2Filter('Show\n    BaseType == "Synthetic Orb"\n').ok).toBe(false);
     expect(parsePoe2Filter('Show\n    BaseType == "Orb of Transmutation"\n').ok).toBe(true);
-    const validated = validatePoe2Filter('Show\n    Class == "Waystones"\n    WaystoneTier >= 15\n', 'beta');
-    if (!validated.ok) console.log('Validate diagnostics:', validated.diagnostics);
-    expect(validated.ok).toBe(true);
-    expect(validatePoe2Filter('Show\n    Class == "Waystones"\n    WaystoneTier >= 15\n\n', 'beta').ok).toBe(false);
+    expect(validatePoe2Filter(fixture('show-hide.filter'), 'beta').ok).toBe(false);
+    expect(validatePoe2Candidate(fixture('show-hide.filter')).ok).toBe(true);
+    expect(validatePoe2Candidate(`${fixture('show-hide.filter')}\n`).ok).toBe(false);
     expect(parsePoe2Filter('Show\n    WaystoneTier > 15\n').ok).toBe(false);
     expect(parsePoe2Filter('Show\n    WaystoneTier >= 15\nHide\n').ok).toBe(false);
     expect(parsePoe2Filter('Show\n    BaseType "Gold"\n').ok).toBe(false);
   });
 
   it('accepts CRLF input but rejects lone carriage returns and non-canonical text', () => {
-    expect(validatePoe2Filter('Show\r\n    Class == "Waystones"\r\n    WaystoneTier >= 15\r\n', 'beta').ok).toBe(true);
+    const text = fixture('show-hide.filter');
+    expect(validatePoe2Candidate(text.replaceAll('\n', '\r\n')).ok).toBe(true);
     expect(parsePoe2Filter('Show\r    WaystoneTier >= 15\n').ok).toBe(false);
     expect(parsePoe2Filter('Show\n    WaystoneTier >= 15').ok).toBe(true);
-    expect(validatePoe2Filter('Show\n    Class == "Waystones"\n    WaystoneTier >= 15', 'beta').ok).toBe(false);
+    expect(validatePoe2Candidate(text.trimEnd()).ok).toBe(false);
   });
 
   it('rejects non-canonical integer literals, tabs and doubled spaces', () => {
@@ -170,20 +171,16 @@ describe('PoE 2 filter compiler', () => {
       'Show\n    WaystoneTier >= 15\t\n',
       'Show\n    SetTextColor 0  255 0 255\n',
       'Show\n    SetFontSize 0042\n',
+      'Show\n    SetFontSize 9007199254740993\n',
     ]) {
       expect(parsePoe2Filter(text).ok, text).toBe(false);
     }
   });
 
   it('supports only safe metadata comments and rejects whitespace or injection', () => {
-    const safeHeader = '# BuildPath: test=1\n\nShow\n    Class == "Waystones"\n    WaystoneTier >= 15\n';
-    const parsed = parsePoe2Filter(safeHeader);
-    if (!parsed.ok) console.log('Parse diagnostics:', parsed.diagnostics);
-    expect(parsed.ok).toBe(true);
-    // validatePoe2Filter requires canonical form with trailing newline
-    const validated = validatePoe2Filter(safeHeader, 'beta');
-    if (!validated.ok) console.log('Validate diagnostics:', validated.diagnostics);
-    expect(validated.ok).toBe(true);
+    const safeHeader = `# BuildPath: test=1\n\n${fixture('show-hide.filter')}`;
+    expect(parsePoe2Filter(safeHeader).ok).toBe(true);
+    expect(validatePoe2Candidate(safeHeader).ok).toBe(true);
     for (const text of [
       ' Show\n    WaystoneTier >= 15\n',
       'Show \n    WaystoneTier >= 15\n',
@@ -231,7 +228,7 @@ describe('PoE 2 filter compiler', () => {
       rules: [{
         action: 'Show',
         conditions: [{ condition: 'WaystoneTier', operator: '>=', value: 15 }],
-        styles: [],
+        styles: [{ action: 'SetBorderColor', values: [0, 255, 0, 255] }],
         [Symbol('injected')]: true,
       }],
     };
@@ -461,12 +458,13 @@ describe('isolated PoE 2 offline candidate', () => {
       rules: [{
         action: 'Show',
         conditions: [{ condition: 'Class', operator: '==', value: 'Waystones' }, { condition: 'WaystoneTier', operator: '>=', value: 15 }],
-        styles: [],
+        styles: [{ action: 'SetBorderColor', values: [0, 255, 0, 255] }],
       }],
     };
-    expect(matchPoe2Filter(tierFilter, {}).ok).toBe(false);
-    expect(matchPoe2Filter(tierFilter, { className: 'Waystones', waystoneTier: 15 }).match?.action).toBe('Show');
-    expect(matchPoe2Filter(tierFilter, { className: 'Waystones', waystoneTier: 14 })).toMatchObject({ ok: true, match: null });
+    expect(matchPoe2Filter(tierFilter, { className: 'Waystones', waystoneTier: 15 }).ok).toBe(false);
+    expect(matchPoe2Candidate(tierFilter, {}).ok).toBe(false);
+    expect(matchPoe2Candidate(tierFilter, { className: 'Waystones', waystoneTier: 15 }).match?.action).toBe('Show');
+    expect(matchPoe2Candidate(tierFilter, { className: 'Waystones', waystoneTier: 14 })).toMatchObject({ ok: true, match: null });
   });
 
   describe('isolated PoE 2 offline starter-candidate', () => {
@@ -486,7 +484,6 @@ describe('isolated PoE 2 offline candidate', () => {
         ],
       };
       const result = compilePoe2StarterCandidate(validStarter);
-      if (!result.ok) console.log('Starter diagnostics:', result.diagnostics);
       expect(result.ok).toBe(true);
       expect(result.notices[0]).toContain('OFFLINE STARTER CANDIDATE ONLY');
       expect(validatePoe2StarterCandidate(result.value!).ok).toBe(true);
@@ -573,6 +570,15 @@ describe('isolated PoE 2 offline candidate', () => {
         ],
       };
       expect(compilePoe2StarterCandidate(invalid).ok).toBe(false);
+    });
+
+    it('rejects an early fallback that would shadow later rules', () => {
+      const fallback = {
+        action: 'Show',
+        conditions: [],
+        styles: [{ action: 'SetBorderColor', values: [255, 0, 255, 255] }],
+      };
+      expect(compilePoe2StarterCandidate({ rules: [fallback, fallback] }).ok).toBe(false);
     });
 
     it('rejects non-magenta fallback', () => {
