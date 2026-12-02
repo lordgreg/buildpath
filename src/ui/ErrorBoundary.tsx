@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { SITE_NAME } from '../core/site.ts';
 
 interface Props {
   children: ReactNode;
@@ -21,7 +22,7 @@ export default class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
-    console.error('BuildPath crashed while rendering', error, info);
+    console.error(`${SITE_NAME} crashed while rendering`, error, info);
   }
 
   render() {

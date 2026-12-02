@@ -14,7 +14,8 @@ import {
 import { lootLabelStyle, RARITY_COLOR } from './lootLabel.ts';
 import SoundLegend from './SoundLegend.tsx';
 import SiteHeader from '../SiteHeader.tsx';
-import { LEGACY_STORAGE_PREFIX, STORAGE_PREFIX } from '../../core/site.ts';
+import SiteFooter from '../SiteFooter.tsx';
+import { LEGACY_STORAGE_PREFIX, SITE_NAME, STORAGE_PREFIX } from '../../core/site.ts';
 import { readMigratedItem, writeItem } from '../legacyStorage.ts';
 
 const SOUND_KEY = 'demo-sound.v1';
@@ -214,7 +215,7 @@ export default function LootSimulator({
           <p className="mt-2 max-w-xl text-sm text-zinc-400">
             Simulating <span className="text-zinc-200">{label}</span>. Drops are
             scattered like in-game labels; paste one from the game to see it
-            here. Audio previews and voice labels are BuildPath's own.
+            here. Audio previews and voice labels are {SITE_NAME}&apos;s own.
           </p>
           <p className="mt-2 max-w-xl text-[11px] text-zinc-600">
             Editing{' '}
@@ -251,7 +252,7 @@ export default function LootSimulator({
           </button>
           <label
             className="flex items-center gap-2 rounded-lg border border-ink-600 px-3 py-2 text-xs text-zinc-400"
-            title="Play the BuildPath preview cue, not the in-game sound"
+            title={`Play the ${SITE_NAME} preview cue, not the in-game sound`}
           >
             <input
               type="checkbox"
@@ -505,19 +506,16 @@ export default function LootSimulator({
 
       <SoundLegend />
 
-      <footer className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-500">
+      <div className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-500">
         <p>
-          Simulation only. Background is original BuildPath art. Labels
+          Simulation only. Background is original ExileFoundry art. Labels
           approximate the in-game filter and do not imply real stat rolls.
-          Preview cues and voice labels are BuildPath's own; the game plays
-          its own alert sounds.
+          Preview cues and voice labels are ExileFoundry&apos;s own; the game
+          plays its own alert sounds.
         </p>
-        <p className="mt-1">
-          This product isn't affiliated with or endorsed by Grinding Gear Games
-          in any way.
-        </p>
-      </footer>
       </div>
+      </div>
+      <SiteFooter />
     </div>
   );
 }

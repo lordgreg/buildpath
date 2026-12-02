@@ -9,6 +9,7 @@ import {
 } from '../core/audit/report.ts';
 import { STRICTNESS_LABELS_PUBLIC } from '../core/filter/presets.ts';
 import SiteHeader from './SiteHeader.tsx';
+import SiteFooter from './SiteFooter.tsx';
 
 const CASE_BY_ID = new Map(AUDIT_CASES.map((entry) => [entry.id, entry]));
 
@@ -322,12 +323,12 @@ export default function TestsPage() {
         )}
       </main>
 
-      <footer className="mt-10 border-t border-ink-700 pt-4 text-[11px] text-zinc-600">
+      <p className="mt-10 border-t border-ink-700 pt-4 text-[11px] text-zinc-600">
         Generated from the same rule set the builder downloads; the page never
-        calls the network. This product isn't affiliated with or endorsed by
-        Grinding Gear Games in any way.
-      </footer>
+        calls the network.
+      </p>
       </div>
+      <SiteFooter />
     </div>
   );
 }

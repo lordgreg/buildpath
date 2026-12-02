@@ -12,6 +12,11 @@ import {
 } from '../sync/fileSystem.ts';
 import { autoBuildName } from '../core/filter/name.ts';
 import { THEMES } from '../core/filter/themes.ts';
+import {
+  FILTER_PREFIX,
+  LEGACY_FILTER_PREFIXES,
+  SITE_NAME,
+} from '../core/site.ts';
 import { ASCENDANCIES, getAscendancy } from '../meta/ascendancies.ts';
 import { BUILDS, getBuildEntry } from '../meta/builds.ts';
 import { catalogueDps, sortBuilds, type CatalogueSort } from './buildsCatalogue.ts';
@@ -395,7 +400,7 @@ function Poe1Wizard({
         }
         setNotice(
           `${filter.fileName} in ${folder.handle?.name} was made with ${
-            updateKind === 'presets' ? 'older presets' : 'an older BuildPath'
+            updateKind === 'presets' ? 'older presets' : `an older ${SITE_NAME}`
           }. Check the build, then Save to update it; the old file is kept as .bak.`,
         );
       })
@@ -449,7 +454,7 @@ function Poe1Wizard({
     setActiveBuildId(build.id);
   };
 
-  /** Loads a BuildPath file from the connected folder back into the builder. */
+  /** Loads an ExileFoundry file from the connected folder back into the builder. */
   const loadFile = (file: FilterFileInfo) => {
     if (
       new URLSearchParams(window.location.hash.slice(1)).has('code') ||
@@ -1326,13 +1331,16 @@ function Poe1Wizard({
             <li>Put it in the game's filter folder (paths below).</li>
             <li>
               In game: Options → UI → Item Filter, then pick{' '}
-              <span className="text-zinc-300">BuildPath</span>.
+              <span className="text-zinc-300">{SITE_NAME}</span>.
             </li>
           </ol>
           <p className="mt-3 text-xs text-zinc-500">
             Online filters synced to your PoE account appear in the same
-            dropdown but are separate files. The entry starts with{' '}
-            <span className="text-zinc-300">buildpath-</span>.
+            dropdown but are separate files. New entries start with{' '}
+            <span className="text-zinc-300">{FILTER_PREFIX}</span>, and files
+            written by older versions still work under their{' '}
+            <span className="text-zinc-300">{LEGACY_FILTER_PREFIXES[0]}</span>{' '}
+            name.
           </p>
           <p className="mt-2 text-xs text-zinc-500">
             Seeing items that should be hidden? Check which filter is selected;
@@ -1342,18 +1350,11 @@ function Poe1Wizard({
         </details>
       </main>
 
-      <footer className="mt-12 border-t border-ink-700 pt-5 text-xs leading-relaxed text-zinc-500">
-        <p>
-          This product isn't affiliated with or endorsed by Grinding Gear Games
-          in any way.
-        </p>
-        <p className="mt-1">
-          Base item data from RePoE. Economy tiers from poe.ninja.{' '}
-          {seed
-            ? 'Meta snapshots are curated seeds, not measured builds.'
-            : 'Meta snapshots from poe.ninja.'}
-        </p>
-      </footer>
+      <p className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-500">
+        {seed
+          ? 'Meta snapshots are curated seeds, not measured builds.'
+          : 'Meta snapshots come from poe.ninja.'}
+      </p>
 
       {filter && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink-700 bg-ink-900/95 px-4 py-3 backdrop-blur lg:hidden">

@@ -18,6 +18,7 @@ import InventoryPanel from './InventoryPanel.tsx';
 import PantheonPanel from './PantheonPanel.tsx';
 import RatingPanel from './RatingPanel.tsx';
 import SiteHeader from './SiteHeader.tsx';
+import SiteFooter from './SiteFooter.tsx';
 import TreeThumbnail from './TreeThumbnail.tsx';
 import WickermanPanel, { wickermanPhase } from './WickermanPanel.tsx';
 import StepPlanPanel from './StepPlanPanel.tsx';
@@ -956,17 +957,15 @@ export default function BuildPage() {
               <BuildChangelog changelog={build.changelog} />
             )}
 
-            <footer className="mt-auto border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-600">
+            <div className="mt-auto border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-600">
               <p>
-                Provenance: seed <code>{build.seedHash}</code> · builds {BUILD_VERSION} · app{' '}
-                {APP_VERSION}
-                {build.pipeline?.checkedAt ? ` · checked ${build.pipeline.checkedAt.slice(0, 10)}` : ''}
+                Provenance: seed <code>{build.seedHash}</code> · builds{' '}
+                {BUILD_VERSION} · app {APP_VERSION}
+                {build.pipeline?.checkedAt
+                  ? ` · checked ${build.pipeline.checkedAt.slice(0, 10)}`
+                  : ''}
               </p>
-              <p className="mt-2">
-                This product isn&apos;t affiliated with or endorsed by Grinding Gear Games
-                in any way.
-              </p>
-            </footer>
+            </div>
           </div>
 
           <aside className="order-first mb-6 lg:order-none lg:mb-0">
@@ -1029,6 +1028,7 @@ export default function BuildPage() {
           </aside>
         </div>
       </div>
+      <SiteFooter />
     </div>
   );
 }

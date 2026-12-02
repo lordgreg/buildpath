@@ -6,6 +6,7 @@ import type {
 import { BUILDS, BUILD_VERSION } from '../meta/builds.ts';
 import { APP_VERSION } from '../version.ts';
 import SiteHeader from './SiteHeader.tsx';
+import SiteFooter from './SiteFooter.tsx';
 import BuildChips from './build/BuildChips.tsx';
 import { MedalBadge, CatalogueRatings } from './RatingPanel.tsx';
 import { RATING_METHODOLOGY_URL } from './ratingView.ts';
@@ -527,17 +528,12 @@ export default function BuildsPage() {
         </ul>
       </section>
 
-      <footer className="mt-10 border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-600">
-        <p>
-          builds {BUILD_VERSION} · app {APP_VERSION} · presets and build data are
-          committed, so a link keeps meaning the same thing.
-        </p>
-        <p className="mt-2">
-          This product isn&apos;t affiliated with or endorsed by Grinding Gear
-          Games in any way.
-        </p>
-      </footer>
+      <p className="mt-10 border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-600">
+        builds {BUILD_VERSION} · app {APP_VERSION} · presets and build data are
+        committed, so a link keeps meaning the same thing.
+      </p>
       </div>
+      <SiteFooter />
     </div>
   );
 }

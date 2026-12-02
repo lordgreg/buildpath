@@ -19,7 +19,7 @@ import {
  * the site links to it on GitHub so the rules stay next to the data.
  */
 export const RATING_METHODOLOGY_URL =
-  'https://github.com/lordgreg/buildpath/blob/master/docs/RATINGS.md';
+  'https://github.com/lordgreg/exilefoundry/blob/master/docs/RATINGS.md';
 
 export interface RatingSource {
   ratings?: BuildRatings;

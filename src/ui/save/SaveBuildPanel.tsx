@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Rule } from '../../core/filter/types.ts';
+import { SITE_NAME } from '../../core/site.ts';
 import { PRESET_VERSION } from '../../meta/index.ts';
 import {
   filterUpdateKind,
@@ -56,7 +57,7 @@ export default function SaveBuildPanel({
   folder: FiltersFolder;
   onNameChange: (name: string) => void;
   onLoad: (build: SavedBuild) => void;
-  /** Loads a BuildPath filter from the connected folder into the builder. */
+  /** Loads an ExileFoundry filter from the connected folder into the builder. */
   onLoadFile: (file: FilterFileInfo) => void;
   onSaved: (build: SavedBuild) => void;
   onUpdated: (build: SavedBuild) => void;
@@ -453,9 +454,9 @@ export default function SaveBuildPanel({
               onClick={() => {
                 if (
                   window.confirm(
-                    `Remove ${staleFiles.length} outdated BuildPath filter${
+                    `Remove ${staleFiles.length} outdated ${SITE_NAME} filter${
                       staleFiles.length === 1 ? '' : 's'
-                    }? Their BuildPath .bak copies go too.\n\n${staleFiles
+                    }? Their ${SITE_NAME} .bak copies go too.\n\n${staleFiles
                       .map((file) => file.name)
                       .join('\n')}`,
                   )
@@ -508,7 +509,7 @@ export default function SaveBuildPanel({
                             onClick={() => {
                               if (
                                 window.confirm(
-                                  `Remove ${file.name} and its BuildPath .bak copy from ${folder.handle?.name}?`,
+                                  `Remove ${file.name} and its ${SITE_NAME} .bak copy from ${folder.handle?.name}?`,
                                 )
                               ) {
                                 void folder.remove([file.name]);

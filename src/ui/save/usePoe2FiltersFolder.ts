@@ -25,6 +25,7 @@ import {
   type ValidatedPoe2Artifact,
 } from '../../sync/poe2File.ts';
 import { detectPlatform, type Platform } from '../../sync/platform.ts';
+import { SITE_NAME } from '../../core/site.ts';
 
 const GAME = 'poe2' as const;
 
@@ -49,7 +50,7 @@ export interface Poe2FiltersFolder {
   grant: () => Promise<void>;
   test: () => Promise<void>;
   write: (artifact: ValidatedPoe2Artifact) => Promise<Poe2WriteResult>;
-  /** Removes only PoE 2 files BuildPath wrote; PoE 1 files are skipped. */
+  /** Removes only PoE 2 files ExileFoundry wrote; PoE 1 files are skipped. */
   remove: (names: string[]) => Promise<void>;
   forget: () => Promise<void>;
 }
@@ -101,7 +102,7 @@ export function usePoe2FiltersFolder(): Poe2FiltersFolder {
           setStatus('The folder could not be read. Choose it again.');
         } else if (result.write === 'ok') {
           setStatus(
-            `Using ${directory.name}: read/write OK. BuildPath cannot confirm this is the game's folder.`,
+            `Using ${directory.name}: read/write OK. ${SITE_NAME} cannot confirm this is the game's folder.`,
           );
         } else {
           setStatus(
@@ -277,7 +278,7 @@ export function usePoe2FiltersFolder(): Poe2FiltersFolder {
         if (foreign) {
           return {
             ok: false,
-            message: `${checked.artifact.fileName} already exists and was not written by BuildPath for Path of Exile 2. Rename or move it, then try again.`,
+            message: `${checked.artifact.fileName} already exists and was not written by ${SITE_NAME} for Path of Exile 2. Rename or move it, then try again.`,
           };
         }
 
@@ -350,7 +351,7 @@ export function usePoe2FiltersFolder(): Poe2FiltersFolder {
         await refreshFiles(handle);
         setStatus(
           removed < names.length
-            ? `Removed ${removed} of ${names.length} Path of Exile 2 filters; PoE 1 files and files BuildPath did not write were left alone.`
+            ? `Removed ${removed} of ${names.length} Path of Exile 2 filters; PoE 1 files and files ${SITE_NAME} did not write were left alone.`
             : names.length === 1
               ? `Removed ${names[0]}.`
               : `Removed ${names.length} Path of Exile 2 filters.`,
