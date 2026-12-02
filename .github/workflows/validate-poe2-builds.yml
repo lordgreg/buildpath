@@ -37,6 +37,7 @@ jobs:
             scripts/poe2/builds/validate.test.ts \
             scripts/poe2/builds/gates.test.mjs \
             scripts/poe2/builds/compile.test.mjs \
+            scripts/poe2/builds/verify.test.mjs \
             scripts/poe2/tree/validate.test.mjs \
             scripts/poe2/tree/geometry.test.mjs
           npm run poe2:builds:build
