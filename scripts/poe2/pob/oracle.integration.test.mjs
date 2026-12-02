@@ -19,6 +19,8 @@ const samples = {
   },
 };
 const tempRoot = process.env.POE2_ORACLE_TEST_ROOT;
+const METRIC_ABSOLUTE_TOLERANCE = 1e-6;
+const METRIC_RELATIVE_TOLERANCE = 1e-6;
 
 function measure(kind) {
   const sample = samples[kind];
@@ -45,7 +47,8 @@ function measure(kind) {
 }
 
 if (process.argv.includes('--worker')) {
-  measure(process.argv[process.argv.indexOf('--worker') + 1] ?? 'spell');
+  const kind = process.argv[process.argv.indexOf('--worker') + 1] ?? 'spell';
+  process.stdout.write(`${JSON.stringify({ kind, result: measure(kind) })}\n`);
 } else {
   test('pinned PoB2 reloads distinct builds safely in parallel and reports unsupported gems', async () => {
     const cache = join(repo, '.cache');
@@ -63,14 +66,47 @@ if (process.argv.includes('--worker')) {
         const child = spawn(process.execPath, [fileURLToPath(import.meta.url), '--worker', kind], {
           cwd: repo,
           env: { ...process.env, POE2_ORACLE_TEST_ROOT: root },
-          stdio: 'inherit',
+          stdio: ['ignore', 'pipe', 'inherit'],
         });
+        let output = '';
+        child.stdout.setEncoding('utf8');
+        child.stdout.on('data', chunk => { output += chunk; });
         child.once('error', reject);
-        child.once('exit', codeValue => codeValue === 0
-          ? resolvePromise()
-          : reject(new Error(`parallel oracle worker exited ${codeValue}`)));
+        child.once('close', codeValue => {
+          if (codeValue !== 0) {
+            reject(new Error(`parallel oracle worker exited ${codeValue}`));
+            return;
+          }
+          try {
+            const lines = output.trim().split('\n');
+            assert.equal(lines.length, 1, `expected one JSON result from ${kind} worker`);
+            const payload = JSON.parse(lines[0]);
+            assert.equal(payload.kind, kind, `worker payload kind for ${kind}`);
+            resolvePromise(payload);
+          } catch (error) {
+            reject(error);
+          }
+        });
       }));
-      await Promise.all(workers);
+      const parallelResults = await Promise.all(workers);
+      for (const { kind, result } of parallelResults) {
+        const baseline = kind === 'spell' ? spell : kind === 'spellAlternate' ? alternate : null;
+        assert(baseline, `unexpected parallel worker fixture: ${kind}`);
+        assert.equal(result.inputSha256, baseline.inputSha256, `${kind} input hash`);
+        assert.equal(result.exportedCodeSha256, baseline.exportedCodeSha256, `${kind} exported code hash`);
+        assert.deepEqual(result.allocatedNodeIds, baseline.allocatedNodeIds, `${kind} allocated nodes`);
+        assert.deepEqual(result.weaponSetAssignments, baseline.weaponSetAssignments, `${kind} weapon sets`);
+        assert.deepEqual(Object.keys(result.metrics).sort(), Object.keys(baseline.metrics).sort(), `${kind} metric names`);
+        for (const [name, value] of Object.entries(baseline.metrics)) {
+          if (!Number.isFinite(value)) continue;
+          const actual = result.metrics[name];
+          assert(Number.isFinite(actual), `${kind} ${name} must be finite`);
+          const tolerance = METRIC_ABSOLUTE_TOLERANCE +
+            METRIC_RELATIVE_TOLERANCE * Math.max(Math.abs(value), Math.abs(actual));
+          assert(Math.abs(actual - value) <= tolerance,
+            `${kind} ${name}: expected ${value}, got ${actual} (tolerance ${tolerance})`);
+        }
+      }
       assert.deepEqual(readdirSync(root), []);
 
       const unsupportedXml = samples.spell.xml
