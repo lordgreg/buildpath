@@ -602,6 +602,11 @@ export default function TreeThumbnail({
     drag.current = null;
   }, []);
 
+  const onPointerCancel = useCallback(() => {
+    drag.current = null;
+    down.current = null;
+  }, []);
+
   const onClick = useCallback(
     (event: ReactMouseEvent<SVGSVGElement>) => {
       const start = down.current;
@@ -654,6 +659,7 @@ export default function TreeThumbnail({
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
+        onPointerCancel={onPointerCancel}
         onPointerLeave={onPointerLeave}
         onClick={onClick}
       >
