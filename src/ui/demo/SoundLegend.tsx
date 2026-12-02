@@ -1,4 +1,5 @@
 import type { MinimapColor } from '../../core/filter/types.ts';
+import { SITE_NAME } from '../../core/site.ts';
 import {
   alertSoundName,
   playAlertCue,
@@ -162,7 +163,7 @@ export default function SoundLegend() {
                               key={alertSoundName(sound)}
                               type="button"
                               onClick={() => playAlertCue(sound)}
-                              title="Play the BuildPath preview cue"
+                              title={`Play the ${SITE_NAME} preview cue`}
                               className="rounded bg-ink-950 px-1.5 py-0.5 text-[10px] text-gold-300 ring-1 ring-inset ring-ink-600 hover:text-gold-200 hover:ring-gold-400"
                             >
                               {alertSoundName(sound)}
@@ -184,7 +185,7 @@ export default function SoundLegend() {
       </div>
 
       <p className="mt-3 text-[11px] leading-relaxed text-zinc-600">
-        Preview cues and spoken labels are BuildPath's own sounds, not the
+        Preview cues and spoken labels are {SITE_NAME}&apos;s own sounds, not the
         game's audio files. The downloaded filter stores only{' '}
         <code>PlayAlertSound</code> ids; Path of Exile plays its own sounds,
         which are copyright Grinding Gear Games. Ids, names and icon values are

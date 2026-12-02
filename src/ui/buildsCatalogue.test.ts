@@ -280,4 +280,19 @@ describe('catalogue order', () => {
     sortBuilds(builds, 'dps', 'asc');
     expect(builds.map((b) => b.id)).toEqual(original);
   });
+
+  it('migrates legacy catalogue state to the new key', () => {
+    const data = installStorage();
+    const legacyState: CatalogueState = {
+      view: 'list',
+      sort: 'dps',
+      direction: 'asc',
+      classes: ['Witch'],
+      tags: ['SSF'],
+    };
+    data.set('filterpath.catalogue.v1', JSON.stringify(legacyState));
+    expect(readCatalogueState()).toEqual(legacyState);
+    expect(data.get('exilefoundry.catalogue.v1')).toBe(JSON.stringify(legacyState));
+    expect(data.has('filterpath.catalogue.v1')).toBe(false);
+  });
 });

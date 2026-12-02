@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://github.com/lordgreg/buildpath/build.schema.json",
+  "$id": "https://github.com/lordgreg/exilefoundry/build.schema.json",
   "title": "Build seed",
   "description": "A hand-curated build seed under src/builds/. The pipeline proves it against Path of Building and either publishes it or rejects it; it never invents one.",
   "type": "object",

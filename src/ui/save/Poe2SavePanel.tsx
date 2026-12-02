@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { SITE_NAME } from '../../core/site.ts';
 import {
   BRAVE_FILE_ACCESS_FLAG,
   browserKind,
@@ -84,7 +85,7 @@ export default function Poe2SavePanel({
   const remove = async (name: string) => {
     if (
       !window.confirm(
-        `Remove ${name} and its BuildPath .bak copy? PoE 1 filters and files BuildPath did not write are not touched.`,
+        `Remove ${name} and its ${SITE_NAME} .bak copy? PoE 1 filters and files ${SITE_NAME} did not write are not touched.`,
       )
     ) {
       return;
@@ -233,7 +234,7 @@ export default function Poe2SavePanel({
             </div>
             {conflict && (
               <p className="mt-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-amber-200">
-                {conflict.name} already exists and was not written by BuildPath
+                {conflict.name} already exists and was not written by {SITE_NAME}{' '}
                 for Path of Exile 2. It will not be overwritten. Rename or move
                 it first.
               </p>
@@ -254,7 +255,7 @@ export default function Poe2SavePanel({
           </h3>
           {cleanup.length === 0 ? (
             <p className="mt-1 text-[11px] text-zinc-500">
-              No other PoE 2 filters written by BuildPath.
+              No other PoE 2 filters written by {SITE_NAME}.
             </p>
           ) : (
             <ul className="mt-2 space-y-1.5">
@@ -279,7 +280,7 @@ export default function Poe2SavePanel({
             </ul>
           )}
           <p className="mt-1 text-[10px] text-zinc-600">
-            Only files BuildPath wrote for Path of Exile 2 are listed. PoE 1
+            Only files {SITE_NAME} wrote for Path of Exile 2 are listed. PoE 1
             filters and foreign files are left alone.
           </p>
         </div>

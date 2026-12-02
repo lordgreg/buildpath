@@ -2,6 +2,8 @@ import type { Rule } from '../../core/filter/types.ts';
 import { PRESET_VERSION } from '../../meta/index.ts';
 import type { WizardState } from '../wizardState.ts';
 import type { GameId } from '../../core/games/types.ts';
+import { STORAGE_PREFIX, LEGACY_STORAGE_PREFIX } from '../../core/site.ts';
+import { readMigratedItem, writeItem } from '../legacyStorage.ts';
 
 export interface SavedBuild {
   id: string;
@@ -25,31 +27,30 @@ export interface GameSavedBuild {
   customRules?: unknown[];
 }
 
-const STORAGE_KEY = 'filterpath.builds.v2';
-const LEGACY_KEY = 'filterpath.builds.v1';
+const STORAGE_KEY = `${STORAGE_PREFIX}builds.v2`;
+const LEGACY_KEY = `${LEGACY_STORAGE_PREFIX}builds.v2`;
+const LEGACY_KEY_V1 = `${LEGACY_STORAGE_PREFIX}builds.v1`;
 
 function storageKey(game: GameId): string {
   return game === 'poe1' ? STORAGE_KEY : `${STORAGE_KEY}.${game}`;
 }
-
+function legacyStorageKey(game: GameId): string {
+  return game === 'poe1' ? LEGACY_KEY : `${LEGACY_KEY}.${game}`;
+}
 export function discardLegacyBuilds(): boolean {
   try {
-    if (localStorage.getItem(LEGACY_KEY) === null) return false;
-    localStorage.removeItem(LEGACY_KEY);
+    if (localStorage.getItem(LEGACY_KEY_V1) === null) return false;
+    localStorage.removeItem(LEGACY_KEY_V1);
     return true;
   } catch {
     return false;
   }
 }
 
-function discardLegacy(): void {
-  discardLegacyBuilds();
-}
-
 function readAll(game: GameId = 'poe1'): GameSavedBuild[] {
-  if (game === 'poe1') discardLegacy();
+  if (game === 'poe1') discardLegacyBuilds();
   try {
-    const raw = localStorage.getItem(storageKey(game));
+    const raw = readMigratedItem(storageKey(game), [legacyStorageKey(game)]);
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
     if (!Array.isArray(parsed)) return [];
@@ -75,11 +76,7 @@ function readAll(game: GameId = 'poe1'): GameSavedBuild[] {
 }
 
 function writeAll(builds: GameSavedBuild[], game: GameId = 'poe1'): void {
-  try {
-    localStorage.setItem(storageKey(game), JSON.stringify(builds));
-  } catch {
-    // Ignore storage failures; the in-memory list still works.
-  }
+  writeItem(storageKey(game), JSON.stringify(builds));
 }
 
 function versionFor(game: GameId, supplied?: string): string | undefined {

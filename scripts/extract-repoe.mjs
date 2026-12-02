@@ -58,7 +58,7 @@ const SKILLS_EXTRA = fileURLToPath(
   new URL('../src/meta/skill-names-extra.json', import.meta.url),
 );
 const GEMS_SOURCE = `${DATA_ROOT}/gems.json`;
-const USER_AGENT = 'BuildPath/0.1 (+https://github.com/lordgreg/buildpath)';
+const USER_AGENT = 'ExileFoundry/0.1 (+https://exilefoundry.app)';
 
 /** Reads a JSON array, treating a missing or malformed file as empty. */
 async function readJsonList(path) {

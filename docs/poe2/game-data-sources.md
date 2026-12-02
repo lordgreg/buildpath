@@ -29,7 +29,7 @@ This is a technical/source-rights assessment, not legal advice.
 
 ### Owner risk acceptance (2026-12-01)
 
-Recorded in [#91](https://github.com/lordgreg/buildpath/issues/91) A03. The
+Recorded in [#91](https://github.com/lordgreg/exilefoundry/issues/91) A03. The
 legal finding above is unchanged. The decision is to accept residual risk under
 these conditions:
 

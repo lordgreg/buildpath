@@ -1,0 +1,206 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import test from 'node:test';
+import { buildDocs } from './build-docs.mjs';
+
+const ROOT = resolve(import.meta.dirname, '../..');
+
+const ROOT_SITE_PAGES = new Set([
+  '/',
+  '/index.html',
+  '/filter.html',
+  '/builds.html',
+  '/build.html',
+  '/changelog.html',
+  '/demo.html',
+  '/tests.html',
+]);
+
+const ALLOWED_EXTERNAL_PREFIXES = [
+  'https://github.com/lordgreg/exilefoundry',
+  'https://exilefoundry.app',
+];
+
+function stripHash(href) {
+  const idx = href.indexOf('#');
+  return idx === -1 ? href : href.slice(0, idx);
+}
+
+test('docs generator builds all manifest pages with valid links and metadata', async () => {
+  const manifest = JSON.parse(
+    await readFile(resolve(ROOT, 'docs/site/manifest.json'), 'utf8'),
+  );
+  const allPages = manifest.sections.flatMap((s) => s.pages);
+  const authoredSlugs = new Set(
+    allPages.filter((p) => p.source.startsWith('docs/site/')).map((p) => p.slug),
+  );
+  assert.equal(authoredSlugs.size, 10, 'expected 10 authored docs/site/*.md pages');
+
+  const outDir = await mkdtemp(join(tmpdir(), 'exilefoundry-docs-'));
+  try {
+    const result = await buildDocs({ rootDir: ROOT, outDir });
+    assert.equal(result.count, allPages.length + 1);
+
+    const expectedFiles = ['index.html', ...allPages.map((p) => `${p.slug}.html`)];
+    for (const file of expectedFiles) {
+      assert.ok(existsSync(join(outDir, file)), `missing generated file: ${file}`);
+    }
+
+    for (const file of expectedFiles) {
+      const slug = file === 'index.html' ? null : file.replace(/\.html$/, '');
+      const html = await readFile(join(outDir, file), 'utf8');
+
+      assert.ok(!html.includes('\r\n'), `${file}: expected LF line endings`);
+      assert.match(html, /<html lang="en">/, `${file}: missing lang="en"`);
+
+      const h1Matches = html.match(/<h1[\s>]/g) ?? [];
+      assert.equal(
+        h1Matches.length,
+        1,
+        `${file}: expected exactly 1 <h1>, found ${h1Matches.length}`,
+      );
+
+      const titleMatch = html.match(/<title>([^<]+)<\/title>/);
+      assert.ok(titleMatch && titleMatch[1].trim().length > 0, `${file}: missing <title>`);
+
+      assert.match(
+        html,
+        /<link rel="canonical" href="https:\/\/exilefoundry\.app\/docs\//,
+        `${file}: expected the production canonical URL`,
+      );
+      assert.ok(
+        !html.includes('name="robots"'),
+        `${file}: production pages must not carry a robots directive`,
+      );
+
+      const descMatch = html.match(
+        /<meta name="description" content="([^"]+)"/,
+      );
+      assert.ok(
+        descMatch && descMatch[1].trim().length > 0,
+        `${file}: missing meta description`,
+      );
+
+      // Historical/technical reference pages (PLAN.md, PLAN-BUILDS.md, docs/RATINGS.md,
+      // docs/STEPS.md, docs/BUILD-REVIEW.md, docs/DEPLOYMENT.md, docs/REBRANDING.md,
+      // docs/BRAND.md, CHANGELOG.md, LICENSE) still contain the old brand name because
+      // renaming their prose is a separate task. Enforce the brand check on the ten
+      // authored docs/site/*.md pages and the generated hub index.html.
+      if (slug === null || authoredSlugs.has(slug)) {
+        assert.ok(
+          !html.includes('BuildPath') && !html.includes('buildpath'),
+          `${file}: authored docs page must not contain legacy brand name`,
+        );
+      }
+
+      const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+      for (const rawHref of hrefs) {
+        if (rawHref.startsWith('#')) {
+          continue;
+        }
+
+        if (/^https?:\/\//i.test(rawHref)) {
+          if (slug === null || authoredSlugs.has(slug)) {
+            assert.ok(
+              ALLOWED_EXTERNAL_PREFIXES.some((prefix) => rawHref.startsWith(prefix)),
+              `${file}: unexpected external URL on authored page: ${rawHref}`,
+            );
+          }
+          continue;
+        }
+
+        const pathOnly = stripHash(rawHref);
+        if (pathOnly.startsWith('./')) {
+          const targetFile = pathOnly.slice(2);
+          assert.ok(
+            existsSync(join(outDir, targetFile)),
+            `${file}: broken relative docs link ${rawHref}`,
+          );
+          continue;
+        }
+
+        if (pathOnly === '/docs/' || pathOnly === '/docs/index.html') {
+          assert.ok(existsSync(join(outDir, 'index.html')), `${file}: broken /docs/ link`);
+          continue;
+        }
+
+        if (pathOnly.startsWith('/docs/')) {
+          const targetFile = pathOnly.slice('/docs/'.length);
+          assert.ok(
+            existsSync(join(outDir, targetFile)),
+            `${file}: broken /docs/ link ${rawHref}`,
+          );
+          continue;
+        }
+
+        if (pathOnly.startsWith('/brand/')) {
+          const brandPath = resolve(ROOT, 'public', pathOnly.slice(1));
+          assert.ok(existsSync(brandPath), `${file}: missing brand asset ${rawHref}`);
+          continue;
+        }
+
+        assert.ok(
+          ROOT_SITE_PAGES.has(pathOnly),
+          `${file}: unresolved internal href ${rawHref}`,
+        );
+      }
+    }
+  } finally {
+    await rm(outDir, { recursive: true, force: true });
+  }
+});
+
+async function withDeployEnv(value, run) {
+  const previous = process.env.DEPLOY_ENV;
+  if (value === undefined) delete process.env.DEPLOY_ENV;
+  else process.env.DEPLOY_ENV = value;
+  try {
+    return await run();
+  } finally {
+    if (previous === undefined) delete process.env.DEPLOY_ENV;
+    else process.env.DEPLOY_ENV = previous;
+  }
+}
+
+test('development builds are noindex and omit the production canonical', async () => {
+  const manifest = JSON.parse(
+    await readFile(resolve(ROOT, 'docs/site/manifest.json'), 'utf8'),
+  );
+  const allPages = manifest.sections.flatMap((s) => s.pages);
+  const outDir = await mkdtemp(join(tmpdir(), 'exilefoundry-docs-dev-'));
+  try {
+    await withDeployEnv('development', () => buildDocs({ rootDir: ROOT, outDir }));
+
+    const expectedFiles = ['index.html', ...allPages.map((p) => `${p.slug}.html`)];
+    for (const file of expectedFiles) {
+      const html = await readFile(join(outDir, file), 'utf8');
+      assert.match(
+        html,
+        /<meta name="robots" content="noindex, nofollow" \/>/,
+        `${file}: development page must be noindex`,
+      );
+      assert.ok(
+        !html.includes('rel="canonical"'),
+        `${file}: development page must not declare a production canonical`,
+      );
+    }
+  } finally {
+    await rm(outDir, { recursive: true, force: true });
+  }
+});
+
+test('rejects an unknown DEPLOY_ENV', async () => {
+  await assert.rejects(
+    () =>
+      withDeployEnv('staging', () =>
+        buildDocs({
+          rootDir: ROOT,
+          outDir: join(tmpdir(), 'exilefoundry-docs-invalid-env'),
+        }),
+      ),
+    /Invalid DEPLOY_ENV "staging": expected "production" or "development"\./,
+  );
+});

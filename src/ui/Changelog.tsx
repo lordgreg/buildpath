@@ -5,6 +5,7 @@ import {
   RELEASES,
 } from '../changelog.ts';
 import SiteHeader from './SiteHeader.tsx';
+import SiteFooter from './SiteFooter.tsx';
 
 export default function Changelog() {
   return (
@@ -96,14 +97,8 @@ export default function Changelog() {
           </article>
         ))}
       </main>
-
-      <footer className="mt-10 border-t border-ink-700 pt-5 text-xs leading-relaxed text-zinc-500">
-        <p>
-          This product isn't affiliated with or endorsed by Grinding Gear Games
-          in any way.
-        </p>
-      </footer>
       </div>
+      <SiteFooter />
     </div>
   );
 }

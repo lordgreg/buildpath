@@ -6,21 +6,26 @@ import {
   type FilterFileInfo,
 } from './fileSystem.ts';
 import { poe2FilterPathHint, type Platform } from './platform.ts';
+import { POE2_FILTER_PREFIX } from '../core/site.ts';
 
-/** PoE 2 filters never share the PoE 1 `buildpath-` namespace. */
-export const POE2_FILTER_PREFIX = 'buildpath2-';
+/** PoE 2 filters never share the PoE 1 namespace. */
+export { POE2_FILTER_PREFIX };
 
 /**
  * Portable, lowercase slug. It cannot contain a separator, wildcard, colon
  * (NTFS ADS), angle bracket, pipe, quote, trailing dot/space or backup suffix.
+ * Only the current prefix is accepted for writes; legacy prefixes are handled
+ * by the file system layer's ownership checks.
  */
-const POE2_FILE_NAME = /^buildpath2-[a-z0-9]+(?:-[a-z0-9]+)*\.filter$/;
+const POE2_FILE_NAME = new RegExp(
+  `^${POE2_FILTER_PREFIX}[a-z0-9]+(?:-[a-z0-9]+)*\\.filter$`,
+);
 
 const VALIDATED = Symbol('validated PoE 2 artifact');
 
 /**
  * A PoE 2 filter artifact whose *file ownership* metadata is consistent:
- * portable name, leading BuildPath header, explicit `# Game: poe2` and
+ * portable name, leading ExileFoundry header, explicit `# Game: poe2` and
  * matching app/preset/format values.
  *
  * This is deliberately not the compiler's grammar check. `compiled` may only
@@ -202,7 +207,7 @@ type FilterIdentity = Pick<
   'name' | 'appVersion' | 'game' | 'ambiguous'
 >;
 
-/** Filters BuildPath wrote for PoE 2, and only those. */
+/** Filters ExileFoundry wrote for PoE 2, and only those. */
 export function poe2OwnedFiles<T extends FilterIdentity>(
   files: readonly T[],
 ): T[] {
@@ -210,7 +215,7 @@ export function poe2OwnedFiles<T extends FilterIdentity>(
 }
 
 /**
- * A same-name file BuildPath did not write for PoE 2. It is never overwritten
+ * A same-name file ExileFoundry did not write for PoE 2. It is never overwritten
  * without the user moving or renaming it first. Lookup ignores case because
  * Windows and macOS file systems do too.
  */

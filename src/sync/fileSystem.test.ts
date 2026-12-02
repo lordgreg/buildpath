@@ -558,9 +558,15 @@ describe('filter files', () => {
       ['buildpath-a.filter', `${HEADER}mine`],
       ['buildpath-a.filter.bak', 'my original hand-made filter'],
     ]);
-    await expect(
-      writeFilter(directory(files), 'buildpath-a.filter', `${HEADER}new`),
-    ).rejects.toBeInstanceOf(ForeignBackupError);
+    const attempt = writeFilter(
+      directory(files),
+      'buildpath-a.filter',
+      `${HEADER}new`,
+    );
+    await expect(attempt).rejects.toBeInstanceOf(ForeignBackupError);
+    await expect(attempt).rejects.toThrow(
+      'buildpath-a.filter.bak holds a filter ExileFoundry did not write.',
+    );
     expect(files.get('buildpath-a.filter.bak')).toBe(
       'my original hand-made filter',
     );
@@ -655,8 +661,21 @@ describe('ensurePermission', () => {
 describe('directory write probe', () => {
   it('writes and removes a temporary file', async () => {
     const files = new Map<string, string>();
-    const result = await probeFilterDirectory(directory(files));
+    const base = directory(files);
+    const removed: Array<{ name: string; content: string }> = [];
+    const handle = {
+      ...base,
+      async removeEntry(name: string) {
+        removed.push({ name, content: files.get(name) ?? '' });
+        await base.removeEntry(name);
+      },
+    } as unknown as FileSystemDirectoryHandle;
+
+    const result = await probeFilterDirectory(handle);
     expect(result).toEqual({ read: true, write: 'ok' });
+    expect(removed).toHaveLength(1);
+    expect(removed[0].name).toMatch(/^\.exilefoundry-write-test-\d+$/);
+    expect(removed[0].content).toBe('ExileFoundry write test');
     expect([...files.keys()]).toEqual([]);
   });
 
@@ -686,5 +705,38 @@ describe('directory write probe', () => {
       read: false,
       write: 'error',
     });
+  });
+
+  it('acquires both legacy and new Web Lock keys when writing a filter', async () => {
+    const acquired: { name: string; mode: string }[] = [];
+    const originalNavigator = globalThis.navigator;
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      value: {
+        locks: {
+          request: async (
+            name: string,
+            options: { mode: string },
+            callback: () => Promise<unknown>,
+          ) => {
+            acquired.push({ name, mode: options.mode });
+            return callback();
+          },
+        },
+      },
+    });
+    try {
+      const files = new Map<string, string>();
+      await writeFilter(directory(files), 'exilefoundry-a.filter', `${HEADER}Show\n`);
+      expect(acquired).toEqual([
+        { name: 'buildpath-filter-file:exilefoundry-a.filter', mode: 'shared' },
+        { name: 'exilefoundry-filter-file:exilefoundry-a.filter', mode: 'exclusive' },
+      ]);
+    } finally {
+      Object.defineProperty(globalThis, 'navigator', {
+        configurable: true,
+        value: originalNavigator,
+      });
+    }
   });
 });

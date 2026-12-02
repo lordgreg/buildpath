@@ -27,8 +27,8 @@ export interface FeedbackData {
 }
 
 export const FEEDBACK_LABEL = 'guide-feedback';
-export const FEEDBACK_REPO = 'lordgreg/buildpath';
-export const SITE_URL = 'https://lordgreg.github.io/buildpath';
+export const FEEDBACK_REPO = 'lordgreg/exilefoundry';
+export const SITE_URL = 'https://exilefoundry.app';
 
 /** GitHub reaction content values: thumbs up and thumbs down only. */
 export function summariseReactions(contents: readonly string[]): FeedbackCounts {

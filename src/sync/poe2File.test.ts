@@ -18,7 +18,7 @@ function text(
   appVersion = '1.0.0',
   presetVersion = 'abc123',
 ): string {
-  return `# BuildPath ${appVersion} - filter format 1\n# Game: ${game}\n# Presets: ${presetVersion}\nShow\n`;
+  return `# ExileFoundry ${appVersion} - filter format 1\n# Game: ${game}\n# Presets: ${presetVersion}\nShow\n`;
 }
 
 function candidate(
@@ -27,7 +27,7 @@ function candidate(
   return {
     compiled: true,
     game: 'poe2',
-    fileName: 'buildpath2-sorceress.filter',
+    fileName: 'exilefoundry2-sorceress.filter',
     text: text(),
     appVersion: '1.0.0',
     presetVersion: 'abc123',
@@ -45,7 +45,7 @@ function file(name: string, contents: string): FilterFileInfo {
   };
 }
 
-const STRICT_NAME = /^buildpath2-[a-z0-9]+(?:-[a-z0-9]+)*\.filter$/;
+const STRICT_NAME = /^exilefoundry2-[a-z0-9]+(?:-[a-z0-9]+)*\.filter$/;
 
 describe('validatePoe2ArtifactOwnership', () => {
   it('rejects malformed candidate metadata without throwing', () => {
@@ -66,7 +66,7 @@ describe('validatePoe2ArtifactOwnership', () => {
     expect(result.artifact).toMatchObject({
       compiled: true,
       game: 'poe2',
-      fileName: 'buildpath2-sorceress.filter',
+      fileName: 'exilefoundry2-sorceress.filter',
       appVersion: '1.0.0',
       presetVersion: 'abc123',
       formatVersion: 1,
@@ -89,24 +89,24 @@ describe('validatePoe2ArtifactOwnership', () => {
 
   it('requires the portable lowercase slug with no separators or variants', () => {
     for (const fileName of [
-      'buildpath-sorceress.filter',
-      'BuildPath2-sorceress.filter',
-      'buildpath2-Sorceress.filter',
-      'buildpath2-sorceress.filter.bak',
-      'buildpath2-sorceress.filter ',
-      'buildpath2-sorceress.filter.',
-      'buildpath2-../sorceress.filter',
-      'buildpath2-..\\sorceress.filter',
-      'buildpath2-sorceress:evil.filter',
-      'buildpath2-sorceress?.filter',
-      'buildpath2-sorceress*.filter',
-      'buildpath2-sorceress<.filter',
-      'buildpath2-sorceress>.filter',
-      'buildpath2-sorceress|.filter',
-      'buildpath2-sorceress".filter',
-      'buildpath2--sorceress.filter',
-      'buildpath2-sorceress-.filter',
-      'buildpath2-.filter',
+      'exilefoundry-sorceress.filter',
+      'ExileFoundry2-sorceress.filter',
+      'exilefoundry2-Sorceress.filter',
+      'exilefoundry2-sorceress.filter.bak',
+      'exilefoundry2-sorceress.filter ',
+      'exilefoundry2-sorceress.filter.',
+      'exilefoundry2-../sorceress.filter',
+      'exilefoundry2-..\\sorceress.filter',
+      'exilefoundry2-sorceress:evil.filter',
+      'exilefoundry2-sorceress?.filter',
+      'exilefoundry2-sorceress*.filter',
+      'exilefoundry2-sorceress<.filter',
+      'exilefoundry2-sorceress>.filter',
+      'exilefoundry2-sorceress|.filter',
+      'exilefoundry2-sorceress".filter',
+      'exilefoundry2--sorceress.filter',
+      'exilefoundry2-sorceress-.filter',
+      'exilefoundry2-.filter',
       '',
     ]) {
       expect(validatePoe2ArtifactOwnership(candidate({ fileName }))).toEqual({
@@ -167,23 +167,23 @@ describe('validatePoe2ArtifactOwnership', () => {
     ).toEqual({ ok: false, reason: 'no-rules' });
   });
 
-  it('requires the leading BuildPath header and an explicit PoE 2 game line', () => {
+  it('requires the leading ExileFoundry header and an explicit PoE 2 game line', () => {
     expect(
       validatePoe2ArtifactOwnership(
-        candidate({ text: '# BuildPath 1.0.0 - filter format 1\nShow\n' }),
+        candidate({ text: '# ExileFoundry 1.0.0 - filter format 1\nShow\n' }),
       ),
     ).toEqual({ ok: false, reason: 'header-missing' });
     expect(
       validatePoe2ArtifactOwnership(
         candidate({
-          text: '# BuildPath 1.0.0 - filter format 1\n# Game: poe2\nShow\n',
+          text: '# ExileFoundry 1.0.0 - filter format 1\n# Game: poe2\nShow\n',
         }),
       ),
     ).toEqual({ ok: false, reason: 'header-missing' });
     expect(
       validatePoe2ArtifactOwnership(
         candidate({
-          text: '# BuildPath 1.0.0 - filter format 1\n# Presets: abc123\nShow\n',
+          text: '# ExileFoundry 1.0.0 - filter format 1\n# Presets: abc123\nShow\n',
         }),
       ),
     ).toEqual({ ok: false, reason: 'header-game' });
@@ -194,18 +194,18 @@ describe('validatePoe2ArtifactOwnership', () => {
 
   it('rejects a header that contradicts itself', () => {
     const ambiguous =
-      '# BuildPath 1.0.0 - filter format 1\n# Game: poe2\n# Game: poe1\n# Presets: abc123\nShow\n';
+      '# ExileFoundry 1.0.0 - filter format 1\n# Game: poe2\n# Game: poe1\n# Presets: abc123\nShow\n';
     expect(
       validatePoe2ArtifactOwnership(candidate({ text: ambiguous })),
     ).toEqual({ ok: false, reason: 'header-ambiguous' });
   });
 
-  it('accepts a file with valid BuildPath PoE 2 identity regardless of provenance', () => {
+  it('accepts a file with valid ExileFoundry PoE 2 identity regardless of provenance', () => {
     const validIdentity =
-      '# BuildPath 1.0.0 - filter format 1\n# Game: poe2\n# Presets: abc123\nShow\n';
+      '# ExileFoundry 1.0.0 - filter format 1\n# Game: poe2\n# Presets: abc123\nShow\n';
     expect(
       validatePoe2ArtifactOwnership(
-        candidate({ fileName: 'buildpath2-foreign.filter', text: validIdentity }),
+        candidate({ fileName: 'exilefoundry2-foreign.filter', text: validIdentity }),
       ).ok,
     ).toBe(true);
   });
@@ -224,14 +224,14 @@ describe('validatePoe2ArtifactOwnership', () => {
 });
 
 describe('poe2FilterFileName', () => {
-  it('always uses the buildpath2- prefix and a strict portable slug', () => {
+  it('always uses the exilefoundry2- prefix and a strict portable slug', () => {
     expect(poe2FilterFileName('Sorceress Spark')).toBe(
-      'buildpath2-sorceress-spark.filter',
+      'exilefoundry2-sorceress-spark.filter',
     );
     expect(poe2FilterFileName('Sorceress ✓')).toBe(
-      'buildpath2-sorceress.filter',
+      'exilefoundry2-sorceress.filter',
     );
-    expect(poe2FilterFileName('  ...  ')).toBe('buildpath2-filter.filter');
+    expect(poe2FilterFileName('  ...  ')).toBe('exilefoundry2-filter.filter');
     for (const label of ['Sorceress Spark', 'A'.repeat(200), '✓']) {
       expect(poe2FilterFileName(label)).toMatch(STRICT_NAME);
     }
@@ -250,35 +250,35 @@ describe('poe2PermissionHint', () => {
 });
 
 describe('PoE 2 folder ownership selectors', () => {
-  const owned = file('buildpath2-owned.filter', text());
-  const poe1 = file('buildpath-poe1.filter', text('poe1'));
-  const foreign = file('buildpath2-foreign.filter', '# NeverSink\nShow\n');
-  const crossTagged = file('buildpath2-cross.filter', text('poe1'));
+  const owned = file('exilefoundry2-owned.filter', text());
+  const poe1 = file('exilefoundry-poe1.filter', text('poe1'));
+  const foreign = file('exilefoundry2-foreign.filter', '# NeverSink\nShow\n');
+  const crossTagged = file('exilefoundry2-cross.filter', text('poe1'));
   const ambiguous = file(
-    'buildpath2-ambiguous.filter',
-    '# BuildPath 1.0.0 - filter format 1\n# Game: poe2\n# Game: poe1\n# Presets: abc123\n',
+    'exilefoundry2-ambiguous.filter',
+    '# ExileFoundry 1.0.0 - filter format 1\n# Game: poe2\n# Game: poe1\n# Presets: abc123\n',
   );
   const all = [owned, poe1, foreign, crossTagged, ambiguous];
 
-  it('lists only files BuildPath wrote for PoE 2', () => {
+  it('lists only files ExileFoundry wrote for PoE 2', () => {
     expect(poe2OwnedFiles(all).map((entry) => entry.name)).toEqual([
-      'buildpath2-owned.filter',
+      'exilefoundry2-owned.filter',
     ]);
   });
 
   it('detects a same-name foreign file case-insensitively', () => {
-    expect(foreignPoe2Target(all, 'BUILDPATH2-FOREIGN.filter')).toBe(foreign);
-    expect(foreignPoe2Target(all, 'buildpath2-owned.filter')).toBeNull();
+    expect(foreignPoe2Target(all, 'EXILEFOUNDRY2-FOREIGN.filter')).toBe(foreign);
+    expect(foreignPoe2Target(all, 'exilefoundry2-owned.filter')).toBeNull();
   });
 
   it('never offers PoE 1 or foreign files for cleanup', () => {
     expect(poe2CleanupCandidates(all)).toEqual([owned]);
-    expect(poe2CleanupCandidates(all, 'BUILDPATH2-OWNED.FILTER')).toEqual([]);
+    expect(poe2CleanupCandidates(all, 'EXILEFOUNDRY2-OWNED.FILTER')).toEqual([]);
     expect(poe2CleanupCandidates(all).map((entry) => entry.name)).not.toContain(
-      'buildpath-poe1.filter',
+      'exilefoundry-poe1.filter',
     );
     expect(poe2CleanupCandidates(all).map((entry) => entry.name)).not.toContain(
-      'buildpath2-cross.filter',
+      'exilefoundry2-cross.filter',
     );
   });
 });

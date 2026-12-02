@@ -51,7 +51,7 @@ gear-socket probes.
 |---|---|---|---|
 | `operators.filter` | `WaystoneTier <= 14` | Pinned blob line 2927 uses `WaystoneTier <= 14` | Tier 14 or lower Waystone green; tier 15+ blue. |
 | `class-known.filter` | `Class "Waystones"` | Pinned blob uses `Class == "Waystones"` | Waystone gets green border; non-Waystone control gets magenta. |
-| `class-unknown.filter` | Unknown Class value | Synthetic `BuildPath Definitely Not A Class` | Record load/rejection only; the observed target-build load rejection is in `../filter-syntax.md`. |
+| `class-unknown.filter` | Unknown Class value | Synthetic `BuildPath Definitely Not A Class` (probe fixture text, kept verbatim) | Record load/rejection only; the observed target-build load rejection is in `../filter-syntax.md`. |
 | `basetype-known.filter` | `BaseType == "Gold"` | Exact BaseType appears in pinned PoE2 blob | Gold currency item gets green; non-Gold control gets magenta. Confirm item tooltip base name exactly `Gold`; do not test an item merely named/unique Gold. |
 | `basetype-unknown.filter` | Unknown BaseType | Synthetic invalid value | Record load/rejection only; the observed target-build load rejection is in `../filter-syntax.md`. |
 | `waystone-tier.filter` | `WaystoneTier >= 15` plus Class control | Official PoE2-only docs; pinned blob | Tier 15+ gets green; lower-tier Waystone gets magenta. |
@@ -119,6 +119,6 @@ Restore the previous filter immediately after observation.
 The official docs and exact pinned filter blob are cited in
 [`../filter-syntax.md`](../filter-syntax.md). Do not label a candidate
 runtime-rejected based on missing evidence. Until a capability has a recorded
-load and match test, it is not production-enabled for BuildPath. Beta emission
-requires the capability contract to mark it `beta-enabled` with an explicit
-assumption notice.
+load and match test, it is not production-enabled for ExileFoundry. Beta
+emission requires the capability contract to mark it `beta-enabled` with an
+explicit assumption notice.

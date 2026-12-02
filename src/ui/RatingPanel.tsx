@@ -5,6 +5,7 @@ import type {
   BuildRatingSummary,
   BuildRatings,
 } from '../core/builds/ratings.ts';
+import { SITE_NAME } from '../core/site.ts';
 import {
   RATING_METHODOLOGY_URL,
   evidenceHeadline,
@@ -28,7 +29,7 @@ const MEDAL_STYLE: Record<BuildMedal, string> = {
 export function MedalBadge({ medal, small = false }: { medal: BuildMedal; small?: boolean }) {
   return (
     <span
-      title={`BuildPath medal ${medal}. Derived from the four endgame axes; campaign leveling never changes it.`}
+      title={`${SITE_NAME} medal ${medal}. Derived from the four endgame axes; campaign leveling never changes it.`}
       className={`inline-flex items-center justify-center rounded-full border font-semibold tracking-wide ${
         MEDAL_STYLE[medal]
       } ${small ? 'h-7 min-w-7 px-1.5 text-[11px]' : 'h-12 min-w-12 px-2 text-lg'}`}

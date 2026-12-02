@@ -338,7 +338,7 @@ describe('selection filters', () => {
           expect(validateFilter(filter.text), label).toEqual([]);
           expect(filter.warnings, label).toEqual([]);
           expect(filter.fileName, label).toMatch(
-            /^buildpath-[a-z0-9-]+-(leveling|endgame)-(soft|strict|uber)\.filter$/,
+            /^exilefoundry-[a-z0-9-]+-(leveling|endgame)-(soft|strict|uber)\.filter$/,
           );
           expect(filter.text, label).not.toMatch(/[^\x09\x0a\x20-\x7e]/);
 
@@ -363,7 +363,7 @@ describe('selection filters', () => {
       strictness: 'soft',
     });
     expect(filter.fileName).toBe(
-      'buildpath-necro-minions-leveling-soft.filter',
+      'exilefoundry-necro-minions-leveling-soft.filter',
     );
   });
 });

@@ -75,7 +75,7 @@ and should normally be left unmeasured.
 Prefer evidence in this order, while weighing relevance to the specific claim:
 
 1. Reproducible calculations from the project's PoB tooling.
-2. BuildPath source data and deterministic validation output.
+2. ExileFoundry source data and deterministic validation output.
 3. Current, authoritative game data and documented mechanics.
 4. Direct gameplay observations with setup and scope recorded.
 5. Credible community testing and reports.

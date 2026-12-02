@@ -1,3 +1,4 @@
+import { SITE_NAME } from '../../site.ts';
 import { compilePoe2StarterCandidate, matchPoe2StarterCandidate } from './candidate.ts';
 import { buildPoe2Preset, type Poe2PresetSelection } from './presets.ts';
 import type { Poe2Rule } from './types.ts';
@@ -10,7 +11,7 @@ export function poe2CandidateHeader(
   presetVersion: string,
 ): string[] {
   return [
-    `# BuildPath ${appVersion} - filter format ${POE2_CANDIDATE_FORMAT_VERSION}`,
+    `# ${SITE_NAME} ${appVersion} - filter format ${POE2_CANDIDATE_FORMAT_VERSION}`,
     '# Game: poe2',
     `# Presets: ${presetVersion}`,
     '# Candidate: local-only',

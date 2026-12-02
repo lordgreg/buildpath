@@ -13,9 +13,26 @@ export interface Release {
   compare?: string;
 }
 
-export const REPO_URL = 'https://github.com/lordgreg/buildpath';
+export const REPO_URL = 'https://github.com/lordgreg/exilefoundry';
 
 export const RELEASES: Release[] = [
+  {
+    version: '0.94.0',
+    date: '2026-12-02',
+    title: 'The site is ExileFoundry at exilefoundry.app',
+    notes: [
+      '**The project is ExileFoundry.** The site, package, documentation and every newly generated filter carry the new name and the tagline "Forged by AI. Validated by data.", with a new icon, favicon set and Open Graph image in `public/brand/`. No build, rating or gate changed.',
+      '**Production serves the root of its own domain.** The site is built at base `/` for `https://exilefoundry.app`, so pages request `/assets/...` instead of the `/buildpath/assets/...` paths that 404ed on the custom domain. Requests to the old `lordgreg.github.io/buildpath/` project URLs redirect to the new origin, and the inline forward from `index.html#<state>` to `filter.html#<state>` is unchanged.',
+      '**Documentation is a site of its own.** `docs/site/manifest.json` compiles 20 pages into `/docs/` with a sidebar, a previous/next pager, canonical URLs and link tests, and the README is reduced to a landing page whose workflow badges are GitHub\'s own.',
+      '**One header, one footer, one set of metadata.** Every page shares the rebranded header and footer plus page titles, descriptions and Open Graph tags; production adds a canonical link per page, `sitemap.xml` and `robots.txt`.',
+      '**Old names still read.** New filters are written as `exilefoundry-*` and `exilefoundry2-*` with an `ExileFoundry` header, while `buildpath-*`/`filterpath-*` files, their headers, the old storage keys and folder write locks are still recognised and migrated. PoE 1 URL hashes, both share-code types and emitted rule bytes for fixed inputs are unchanged apart from the brand line.',
+      '**A development build cannot pass for production.** `DEPLOY_ENV` selects the artifact: GitHub Pages builds production with canonical links and a sitemap, and the documented Cloudflare Pages development build carries `noindex, nofollow` on every page, a `Disallow: /` robots file and a banner naming the short commit.',
+      '**No new game support.** PoE 1 guides and filters are unchanged, and PoE 2 filter work remains an explicitly gated local beta candidate that the public site does not enable; verified PoE 2 guides stay gated on the PoB2 feasibility check.',
+      '1253 tests.',
+    ],
+    commits: [],
+    compare: 'v0.93.3...v0.94.0',
+  },
   {
     version: '0.93.3',
     date: '2026-12-01',

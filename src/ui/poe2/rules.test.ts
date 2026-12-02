@@ -38,9 +38,9 @@ describe('PoE 2 My rules', () => {
     expect(savePoe2Rules(crossbow, rules)).toEqual({ ok: true });
     expect(loadPoe2Rules(crossbow)).toEqual({ rules, notices: [] });
     expect(
-      JSON.parse(data.get('filterpath.custom-rules.v2.poe2') ?? '{}'),
+      JSON.parse(data.get('exilefoundry.custom-rules.v2.poe2') ?? '{}'),
     ).toEqual({ [poe2SelectionKey(crossbow)]: rules });
-    expect(data.has('filterpath.custom-rules.v2')).toBe(false);
+    expect(data.has('exilefoundry.custom-rules.v2')).toBe(false);
   });
 
   it('keeps PoE 1 rules separate even for the same human-readable selection', () => {
@@ -87,13 +87,13 @@ describe('PoE 2 My rules', () => {
   it('reports malformed stored rules and leaves them untouched', () => {
     const key = poe2SelectionKey(crossbow);
     data.set(
-      'filterpath.custom-rules.v2.poe2',
+      'exilefoundry.custom-rules.v2.poe2',
       JSON.stringify({ [key]: [null] }),
     );
     const loaded = loadPoe2Rules(crossbow);
     expect(loaded.rules).toEqual([]);
     expect(loaded.notices[0]).toContain('could not be read safely');
-    expect(data.get('filterpath.custom-rules.v2.poe2')).toContain(key);
+    expect(data.get('exilefoundry.custom-rules.v2.poe2')).toContain(key);
   });
 
   it('loads stored rules but reports registry-invalid ones and leaves storage untouched', () => {
@@ -104,7 +104,7 @@ describe('PoE 2 My rules', () => {
       { action: 'Show', BaseType: 'NotABase' },
     ];
     data.set(
-      'filterpath.custom-rules.v2.poe2',
+      'exilefoundry.custom-rules.v2.poe2',
       JSON.stringify({ [key]: storedRules }),
     );
     const loaded = loadPoe2Rules(crossbow);
@@ -113,7 +113,16 @@ describe('PoE 2 My rules', () => {
     expect(loaded.notices.some((n) => n.includes('Rule 3:'))).toBe(true);
     expect(loaded.notices.some((n) => n.includes('left in storage'))).toBe(true);
     // Storage unchanged
-    expect(data.get('filterpath.custom-rules.v2.poe2')).toContain('Hide');
+    expect(data.get('exilefoundry.custom-rules.v2.poe2')).toContain('Hide');
+  });
+
+  it('migrates legacy PoE 2 custom rules to the new key', () => {
+    const key = poe2SelectionKey(crossbow);
+    const rules = [{ action: 'Show' as const, Class: 'Crossbows' }];
+    data.set('filterpath.custom-rules.v2.poe2', JSON.stringify({ [key]: rules }));
+    expect(loadPoe2Rules(crossbow)).toEqual({ rules, notices: [] });
+    expect(data.get('exilefoundry.custom-rules.v2.poe2')).toBe(JSON.stringify({ [key]: rules }));
+    expect(data.has('filterpath.custom-rules.v2.poe2')).toBe(false);
   });
 
   it('clears only the current selection and does not touch PoE 1', () => {

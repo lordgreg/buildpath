@@ -1410,7 +1410,7 @@ describe('build mode', () => {
           expect(filter.warnings, label).toEqual([]);
           expect(validateFilter(filter.text), label).toEqual([]);
           expect(filter.fileName, label).toBe(
-            `buildpath-${entry.id}-${phase}-${strictness}.filter`,
+            `exilefoundry-${entry.id}-${phase}-${strictness}.filter`,
           );
           expect(filter.text, label).not.toMatch(/[^\x09\x0a\x20-\x7e]/);
         }

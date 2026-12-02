@@ -30,7 +30,7 @@ const ref = base.meta.ref;
 const source = `https://raw.githubusercontent.com/repoe-fork/repoe-fork.github.io/${ref}/data/gems.json`;
 
 const response = await fetch(source, {
-  headers: { 'user-agent': 'BuildPath/0.1 (+https://github.com/lordgreg/buildpath)' },
+  headers: { 'user-agent': 'ExileFoundry/0.1 (+https://exilefoundry.app)' },
 });
 if (!response.ok) {
   console.error(`gems: ${response.status} ${response.statusText} from ${source}`);

@@ -1,4 +1,4 @@
-# BuildPath — Plan
+# ExileFoundry — Plan
 
 Build-specific loot filters in three clicks. Path of Exile 1 is shipped;
 Path of Exile 2 is approved for phased support, not yet available.
@@ -11,10 +11,10 @@ download a `.filter`. No account or general-purpose filter editor.
 ## 1. Positioning
 
 FilterBlade already has "Auto-Adjust for build", but it requires a PoE login
-and a character import, and it is a general filter editor. BuildPath competes
+and a character import, and it is a general filter editor. ExileFoundry competes
 on **time to a working filter**, not on features.
 
-| | FilterBlade | BuildPath |
+| | FilterBlade | ExileFoundry |
 |---|---|---|
 | Account required | yes, for build adjust and sync | no |
 | Input | character import or manual | 3 clicks |
@@ -31,10 +31,10 @@ on **time to a working filter**, not on features.
 
 ### 1.1 Multi-game architecture decision
 
-**Approved, not implemented** ([#47](https://github.com/lordgreg/buildpath/issues/47),
-Phase 0 of [#41](https://github.com/lordgreg/buildpath/issues/41)). This
-decision supersedes the earlier PoE 2 non-goal. BuildPath remains one
-repository and one static GitHub Pages site at `/buildpath/`. The shipped
+**Approved, not implemented** ([#47](https://github.com/lordgreg/exilefoundry/issues/47),
+Phase 0 of [#41](https://github.com/lordgreg/exilefoundry/issues/41)). This
+decision supersedes the earlier PoE 2 non-goal. ExileFoundry remains one
+repository and one static site at `https://exilefoundry.app/`. The shipped
 filter and guide pipelines are PoE 1 only.
 
 - **Share the framework-free core, not game assumptions.** Game adapters
@@ -48,17 +48,21 @@ filter and guide pipelines are PoE 1 only.
   patch facts or verification cannot stand in for the other's.
 - **Ship PoE 2 filters before guides.** Filter delivery depends on its own
   data and filter validation, not on Path of Building 2 feasibility. A
-  [#50](https://github.com/lordgreg/buildpath/issues/50) NO-GO blocks verified
-  PoE 2 guides only. The guide publication contract is in
+  [#50](https://github.com/lordgreg/exilefoundry/issues/50) NO-GO blocks
+  verified PoE 2 guides only. The guide publication contract is in
   [PLAN-BUILDS.md §4.1](./PLAN-BUILDS.md#41-poe-2-guide-verification).
 - **Preserve PoE 1 compatibility.** Existing URL hashes (including legacy
   links) still resolve to PoE 1; full-build and rules-only codes still import
   with their existing meaning. Saved builds, selection-keyed My rules and
   folder-sync state (directory handles and write snapshots) remain usable and
-  isolated from PoE 2. Existing filter filenames stay the same; fixed inputs,
-  including app version, format version and preset/economy data, must produce
-  identical PoE 1 filter bytes. This does not freeze output across legitimate
-  PoE 1 preset or economy changes.
+  isolated from PoE 2. Existing filter file names keep their shape — name,
+  phase and strictness, never the version — so an in-game selection survives
+  releases, and files written under the earlier legacy names are still
+  recognised and updated in place (see
+  [docs/REBRANDING.md](./docs/REBRANDING.md)). For fixed inputs, including app
+  version, format version and preset/economy data, the emitted PoE 1 filter
+  bytes must not change beyond the brand lines. This does not freeze output
+  across legitimate PoE 1 preset or economy changes.
 - **Keep runtime local.** No client runtime network calls or automated
   requests to GGG APIs for either game, including in CI. Folder sync stays
   local; neither game requires an account.
@@ -160,16 +164,17 @@ dropdown only shows the file name.
   (Vite `define`); the UI shows the same value.
 - `FILTER_FORMAT_VERSION` in `src/core/filter/version.ts` tracks the emitted
   structure. Bump it when a consumer must notice a change.
-- Header: `# BuildPath <app version> - filter format <n>` plus
+- Header: `# ExileFoundry <app version> - filter format <n>` plus
   `# Presets: <preset hash>`.
-- File name: `buildpath-<name>-<phase>-<strictness>.filter`; the version is
+- File name: `exilefoundry-<name>-<phase>-<strictness>.filter`; the version is
   deliberately **not** in the name, so the in-game selection survives releases.
+  Legacy `buildpath-` and `filterpath-` names are only read, never written.
 - The header is the source of truth for staleness. Directory sync reads the
   preset hash and app version of the current file and tells the user it is
   outdated; Save rewrites it (keeping a `.bak`). An automatic rewrite happens
   only from a verified per-file snapshot stored next to the directory handle:
   the builder must still hold the exact selection and My rules the file was
-  written with, the file must still hash to what BuildPath wrote, and the
+  written with, the file must still hash to what ExileFoundry wrote, and the
   header must read back as expected. Anything else is reported for the user to
   check and save.
 - Saved builds and imported codes carry the preset hash at creation time; an
@@ -204,7 +209,7 @@ build instead of the user's filter.
 | RePoE missing `Fracturing Orb`, `Hinekora's Lock` | Reviewed supplement merged into the registry |
 | RePoE has no `int_shield` tag | Intersect broader tags with `Class` (e.g. `int_armour` + `Shields`) |
 | Non-ASCII text in comments is pointless risk | Filters are ASCII-only, asserted in tests |
-| Reported leaks (normal gloves, magic axe, low magic armour) | All four items were from an **online filter still selected** (`item_filter` in `production_Config.ini` pointed at `OnlineFilters/PVzj7BcL`), not BuildPath. Added matcher fixtures proving BuildPath hides them and surfaced the exact in-game name |
+| Reported leaks (normal gloves, magic axe, low magic armour) | All four items were from an **online filter still selected** (`item_filter` in `production_Config.ini` pointed at `OnlineFilters/PVzj7BcL`), not ExileFoundry. Added matcher fixtures proving ExileFoundry hides them and surfaced the exact in-game name |
 | Client caches the filter list after a file changes | Reopen the dropdown or restart; documented in install steps |
 | "changelog" did nothing | The link used a hash route inside an app that owns the hash. The changelog is now a separate `changelog.html` Vite entry |
 | Pages workflow used Node 20-era actions | Action majors kept current (`checkout@v7`, etc.) |
@@ -215,7 +220,7 @@ build instead of the user's filter.
 The dropdown mixes local files and online filters, so "the filter loaded" does
 not prove the right one is selected.
 
-- The selected local filter appears as `buildpath-...filter` in the in-game
+- The selected local filter appears as `exilefoundry-...filter` in the in-game
   dropdown; the header, not the filename, carries the version and preset hash.
 - Online filters live in `OnlineFilters/` under
   `Documents/My Games/Path of Exile` and use opaque IDs. `item_filter=<id>` in
@@ -259,9 +264,9 @@ Common:
 
 - Phase and strictness apply in every mode; sections are always included.
 - File names are stable across releases:
-  - `buildpath-family-<family>-<lev|end>-<strictness>.filter`
-  - `buildpath-<ascendancy>-<lev|end>-<strictness>.filter`
-  - `buildpath-<skill>-<ascendancy>-<lev|end>-<strictness>.filter`
+  - `exilefoundry-family-<family>-<lev|end>-<strictness>.filter`
+  - `exilefoundry-<ascendancy>-<lev|end>-<strictness>.filter`
+  - `exilefoundry-<skill>-<ascendancy>-<lev|end>-<strictness>.filter`
 - URL: `#mode=family|ascendancy|meta&...`.
 - Old cascade links and the 12 interim links resolve to the closest mode.
 
@@ -321,7 +326,7 @@ The preset is **locked and never cloned**. Users add rules on top of it.
 - **One identity** — the builder and the loot simulator show the exact filename
   being edited. The build name travels in the share hash, so the loot simulator
   never shows a stale filter.
-- **Filename pattern** — `buildpath-<name>-<phase>-<strictness>.filter`. The
+- **Filename pattern** — `exilefoundry-<name>-<phase>-<strictness>.filter`. The
   version and preset hash live in the header. From Scratch collapses
   phase/strictness into `hide-all` or `show-all`.
 - **Automatic name** — an empty name resolves from the selection: family id,
@@ -342,12 +347,14 @@ The preset is **locked and never cloned**. Users add rules on top of it.
   file is untouched; otherwise the panel reports it and Save rewrites it with
   the latest presets (keeping a `.bak`). See 2.5. Saved builds and imported
   codes with an older preset hash show a refresh notice.
-- **Stale cleanup** — when the connected folder holds stale BuildPath filters,
-  the sync panel offers a confirmed "Remove N outdated" action that deletes
-  those files and their own `.bak` copies. Ownership means a `buildpath-` name
-  and a BuildPath header in the leading comment block; the current file, newer
-  or unrecognised versions, and a `.bak` BuildPath did not write are never
-  touched, and neither are unrelated files.
+- **Stale cleanup** — when the connected folder holds stale ExileFoundry
+  filters, the sync panel offers a confirmed "Remove N outdated" action that
+  deletes those files and their own `.bak` copies. Ownership means an
+  `exilefoundry-` name, or a legacy `buildpath-`/`filterpath-` name, and a
+  matching header in the leading comment block — the current brand or a legacy
+  BuildPath/FilterPath one; the current file, newer or unrecognised versions,
+  and a `.bak` ExileFoundry did not write are never touched, and neither are
+  unrelated files.
 - **Saved builds** — loading marks a build as active; its row gets `Update`,
   which overwrites name, selection and My rules. Top-level Save creates a copy.
 
@@ -364,7 +371,7 @@ cannot be an on-site button that posts to a counter. Feedback is instead a
   `src/generated/feedback.json`; the build page only reads that file.
 - Votes are **feedback, not a ranking**: they never change the catalogue order
   or the editorial ratings, and every page that shows them says so.
-- Voting needs a GitHub account and is public; BuildPath stores nothing about
+- Voting needs a GitHub account and is public; ExileFoundry stores nothing about
   the visitor. The panel shows the last count change, not a live total.
 
 This is the same "GitHub Actions is the own backend" pattern as the economy
@@ -381,7 +388,7 @@ tiers, and it keeps the no-account, no-analytics promise for using the site.
 - YAML presets compiled to JSON by a build script; JSON Schema validation with
   Ajv. No YAML parser in the browser.
 - Vitest for unit and golden-file tests
-- GitHub Pages via Actions, project path `/buildpath/`
+- GitHub Pages via Actions at `https://exilefoundry.app/` (base `/`)
 - No router: wizard state lives in the URL hash (shareable links for free)
 - No secrets in the client, ever
 
@@ -659,13 +666,13 @@ noisy).
 | Unknown `BaseType` aborts the whole filter | `known-base-types.json` + CI test + reviewed supplement/removal files |
 | Filter placed in a folder the game does not scan | Install docs with the Proton path; folder picker |
 | Online filters mistaken for local files | Docs call out `OnlineFilters/`; the site shows the exact in-game name |
-| A different filter stays selected and looks like a leak | Verify section 2.8; matcher fixtures prove BuildPath's behaviour |
+| A different filter stays selected and looks like a leak | Verify section 2.8; matcher fixtures prove ExileFoundry's behaviour |
 | poe.ninja schema drift | schema validation, keep-last-good, PR review |
 | Actions schedule delayed or disabled after inactivity | `workflow_dispatch`; economy drift only affects tiering |
 | Chromium-only folder sync | download fallback everywhere |
 | Stored directory handle loses permission | explicit re-request flow, no silent writes |
 | Flatpak browser cannot see the Proton prefix | manual download fallback, documented |
-| Versioned files accumulate in the filters folder | sync flags stale versions and writes `.bak`; removal is a deliberate, confirmed user action over listed BuildPath files only |
+| Versioned files accumulate in the filters folder | sync flags stale versions and writes `.bak`; removal is a deliberate, confirmed user action over listed ExileFoundry files only |
 | RePoE dataset changes | commit output, pin `REPOE_REF`, diff in review |
 | GGG policy changes | static, non-commercial, disclaimer, no internal endpoints |
 
@@ -691,7 +698,7 @@ that cannot be emitted safely is disabled with a notice, never written with a
 condition removed or a name altered.
 
 **Phase 0 - hotfix (done, 0.33.1 and 0.33.2).** CI on every PR with a
-generated-data drift check; folder sync only touches files BuildPath wrote;
+generated-data drift check; folder sync only touches files ExileFoundry wrote;
 automatic folder writes paused; empty or all-unknown list conditions are
 skipped instead of becoming catch-alls; custom rules validated fail-closed in
 `compileFilter`; MinimapIcon/PlayEffect colours per GGG; loot simulator links
@@ -726,12 +733,12 @@ the in-game smoke test).**
 
 **Release gate for 0.34.0 - passed.** Exact matching and format 2 are the first
 change the game can reject outright, so 0.34.0 shipped behind an in-game smoke
-test. BuildPath's maintainer has run the current filter in game with no issues,
-which settles the whole-filter-rejection risk: the client accepts `Class ==` and
-`BaseType ==`. The narrower spot checks (`Class == "Viscera"` styling and a
-`Hide BaseType == "Gold"` rule leaving Gold Flask, Golden Mask and Gold Ring
-alone) were not reported separately; they are the checks to reach for if a
-substring regression is ever suspected.
+test. ExileFoundry's maintainer has run the current filter in game with no
+issues, which settles the whole-filter-rejection risk: the client accepts
+`Class ==` and `BaseType ==`. The narrower spot checks (`Class == "Viscera"`
+styling and a `Hide BaseType == "Gold"` rule leaving Gold Flask, Golden Mask and
+Gold Ring alone) were not reported separately; they are the checks to reach for
+if a substring regression is ever suspected.
 
 **Phase 2 - base data source (0.35.0). Done.** `extract:repoe` now reads the
 maintained `repoe-fork` export pinned to a commit of
@@ -865,6 +872,6 @@ All previously open product decisions are settled:
 
 ### Links
 
-- Builder: https://lordgreg.github.io/buildpath/filter.html
-- Loot simulator: https://lordgreg.github.io/buildpath/demo.html
-- Changelog: https://lordgreg.github.io/buildpath/changelog.html
+- Builder: https://exilefoundry.app/filter.html
+- Loot simulator: https://exilefoundry.app/demo.html
+- Changelog: https://exilefoundry.app/changelog.html

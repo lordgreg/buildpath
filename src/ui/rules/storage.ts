@@ -1,12 +1,18 @@
 import type { Rule } from '../../core/filter/types.ts';
 import { shapeRules } from '../../core/rules/sanitize.ts';
 import type { GameId } from '../../core/games/types.ts';
+import { STORAGE_PREFIX, LEGACY_STORAGE_PREFIX } from '../../core/site.ts';
+import { readMigratedItem, writeItem } from '../legacyStorage.ts';
 
-const STORAGE_KEY = 'filterpath.custom-rules.v2';
-const LEGACY_CLONES = 'filterpath.clones.v1';
+const STORAGE_KEY = `${STORAGE_PREFIX}custom-rules.v2`;
+const LEGACY_KEY = `${LEGACY_STORAGE_PREFIX}custom-rules.v2`;
+const LEGACY_CLONES = `${LEGACY_STORAGE_PREFIX}clones.v1`;
 
 function storageKey(game: GameId): string {
   return game === 'poe1' ? STORAGE_KEY : `${STORAGE_KEY}.${game}`;
+}
+function legacyStorageKey(game: GameId): string {
+  return game === 'poe1' ? LEGACY_KEY : `${LEGACY_KEY}.${game}`;
 }
 
 export function discardLegacyClones(): boolean {
@@ -19,14 +25,10 @@ export function discardLegacyClones(): boolean {
   }
 }
 
-function discardLegacy(): void {
-  discardLegacyClones();
-}
-
 function readAll(game: GameId = 'poe1'): Record<string, Rule[]> {
-  if (game === 'poe1') discardLegacy();
+  if (game === 'poe1') discardLegacyClones();
   try {
-    const raw = localStorage.getItem(storageKey(game));
+    const raw = readMigratedItem(storageKey(game), [legacyStorageKey(game)]);
     if (!raw) return {};
     const parsed = JSON.parse(raw) as Record<string, unknown>;
     const rules: Record<string, Rule[]> = {};
@@ -47,16 +49,12 @@ function readAll(game: GameId = 'poe1'): Record<string, Rule[]> {
 }
 
 function writeAll(rules: Record<string, Rule[]>, game: GameId = 'poe1'): void {
-  try {
-    localStorage.setItem(storageKey(game), JSON.stringify(rules));
-  } catch {
-    // Ignore quota/blocked storage.
-  }
+  writeItem(storageKey(game), JSON.stringify(rules));
 }
 
 function readOpaqueMap(game: GameId): Record<string, unknown> {
   try {
-    const raw = localStorage.getItem(storageKey(game));
+    const raw = readMigratedItem(storageKey(game), [legacyStorageKey(game)]);
     if (!raw) return Object.create(null) as Record<string, unknown>;
     const parsed = JSON.parse(raw) as unknown;
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
@@ -73,11 +71,7 @@ function readOpaqueMap(game: GameId): Record<string, unknown> {
 }
 
 function writeOpaqueMap(game: GameId, map: Record<string, unknown>): void {
-  try {
-    localStorage.setItem(storageKey(game), JSON.stringify(map));
-  } catch {
-    // Ignore quota/blocked storage.
-  }
+  writeItem(storageKey(game), JSON.stringify(map));
 }
 
 export function loadCustomRulesWithNotices(key: string): {

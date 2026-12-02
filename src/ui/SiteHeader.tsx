@@ -1,5 +1,6 @@
 import { APP_VERSION } from '../version.ts';
 import type { GameId } from '../core/games/types.ts';
+import { REPO_URL, SITE_NAME } from '../core/site.ts';
 import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
 import SiteSearch from './SiteSearch.tsx';
 
@@ -49,11 +50,19 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3 sm:px-8">
         <a
           href="./"
-          className="group flex items-baseline gap-3"
-          aria-label="BuildPath home"
+          className="group flex items-center gap-2.5"
+          aria-label={`${SITE_NAME} home`}
         >
+          <img
+            src="/brand/exilefoundry-icon-192.png"
+            alt=""
+            width={28}
+            height={28}
+            aria-hidden="true"
+            className="size-7 shrink-0 rounded-md"
+          />
           <span className="text-lg font-semibold tracking-tight text-white transition-colors group-hover:text-gold-200">
-            BuildPath
+            {SITE_NAME}
           </span>
           <span className="hidden text-[9px] font-semibold uppercase tracking-[0.24em] text-gold-400/90 sm:inline">
             {gameHash ? 'Path of Exile 2 beta' : 'Path of Exile 1'}
@@ -86,13 +95,19 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
               </a>
             );
           })}
+          <a
+            href="/docs/"
+            className="rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200"
+          >
+            Docs
+          </a>
           {!gameHash && <SiteSearch />}
           <a
-            href="https://github.com/lordgreg/buildpath"
+            href={REPO_URL}
             target="_blank"
             rel="noreferrer noopener"
-            aria-label="BuildPath on GitHub"
-            title="BuildPath on GitHub"
+            aria-label={`${SITE_NAME} on GitHub`}
+            title={`${SITE_NAME} on GitHub`}
             className="rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200"
           >
             <GitHubIcon />

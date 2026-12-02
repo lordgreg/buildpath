@@ -1,6 +1,6 @@
 # Alert voice clips
 
-These are BuildPath's own spoken alert labels, generated with
+These are ExileFoundry's own spoken alert labels, generated with
 [Piper](https://github.com/rhasspy/piper) and the `en_US-john-medium` voice.
 The John dataset is public domain (LibriVox) and the Piper voice model is MIT,
 so the clips contain no game audio and no GGG voice work.

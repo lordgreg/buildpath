@@ -20,7 +20,7 @@ describe('feedback issue text', () => {
   it('carries a stable build marker and links the guide', () => {
     const body = feedbackIssueBody({ id: 'boneshatter-juggernaut', name: 'Boneshatter' });
     expect(body).toContain(feedbackIssueMarker('boneshatter-juggernaut'));
-    expect(body).toContain('https://lordgreg.github.io/buildpath/build.html#build=boneshatter-juggernaut');
+    expect(body).toContain('https://exilefoundry.app/build.html#build=boneshatter-juggernaut');
     expect(body).toContain('not a popularity ranking');
   });
 

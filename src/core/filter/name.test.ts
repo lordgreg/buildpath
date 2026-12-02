@@ -44,7 +44,7 @@ describe('filter naming', () => {
         phase: 'leveling',
         strictness: 'soft',
       }),
-    ).toBe('buildpath-minion-leveling-soft.filter');
+    ).toBe('exilefoundry-minion-leveling-soft.filter');
 
     expect(
       buildFileName({
@@ -53,7 +53,7 @@ describe('filter naming', () => {
         strictness: 'uber',
         name: 'My LA',
       }),
-    ).toBe('buildpath-my-la-endgame-uber.filter');
+    ).toBe('exilefoundry-my-la-endgame-uber.filter');
   });
 
   it('collapses phase and strictness for from-scratch filters', () => {
@@ -63,7 +63,7 @@ describe('filter naming', () => {
         phase: 'leveling',
         strictness: 'soft',
       }),
-    ).toBe('buildpath-custom-hide-all.filter');
+    ).toBe('exilefoundry-custom-hide-all.filter');
 
     expect(
       buildFileName({
@@ -72,6 +72,6 @@ describe('filter naming', () => {
         strictness: 'strict',
         name: 'Show me loot',
       }),
-    ).toBe('buildpath-show-me-loot-show-all.filter');
+    ).toBe('exilefoundry-show-me-loot-show-all.filter');
   });
 });

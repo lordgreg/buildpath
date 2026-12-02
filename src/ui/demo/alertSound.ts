@@ -13,7 +13,7 @@ export interface CueNote {
 }
 
 /**
- * BuildPath's own alert motif. Nothing here is sampled from the game: every
+ * ExileFoundry's own alert motif. Nothing here is sampled from the game: every
  * cue is a few oscillator notes, so the simulator can preview a filter without
  * shipping or redistributing GGG's audio.
  */
@@ -190,7 +190,7 @@ const NAMED_VOICE_FILES: Record<NamedAlertSound, string> = {
   ShVaal: 'ShVaal.mp3',
 };
 
-/** URL of BuildPath's spoken label for an alert, or null when it is silent. */
+/** URL of ExileFoundry's spoken label for an alert, or null when it is silent. */
 export function alertVoiceFile(sound: AlertSound | undefined): string | null {
   if (sound === undefined || sound === 'None') return null;
   if (typeof sound === 'number') {
@@ -248,7 +248,7 @@ function stopCurrent(ctx: AudioContext): void {
 }
 
 /**
- * Plays the BuildPath cue for an alert. Called from a click, so the browser
+ * Plays the ExileFoundry cue for an alert. Called from a click, so the browser
  * allows audio. The game's own sounds are never loaded or copied.
  */
 export function playAlertCue(
@@ -323,7 +323,7 @@ export function stopAlertVoice(): void {
   playingVoice = null;
 }
 
-/** Plays BuildPath's spoken label for an alert. */
+/** Plays ExileFoundry's spoken label for an alert. */
 export function playAlertVoice(
   sound: AlertSound | undefined,
   volume = 100,

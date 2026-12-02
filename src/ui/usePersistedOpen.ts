@@ -1,25 +1,22 @@
 import { useCallback, useState } from 'react';
+import { STORAGE_PREFIX, LEGACY_STORAGE_PREFIX } from '../core/site.ts';
+import { readMigratedItem, writeItem } from './legacyStorage.ts';
 
-const PREFIX = 'filterpath.ui.';
+const PREFIX = `${STORAGE_PREFIX}ui.`;
+const LEGACY_PREFIX = `${LEGACY_STORAGE_PREFIX}ui.`;
 
 /** Reads a remembered collapse flag, falling back when nothing is stored. */
 export function readOpenFlag(key: string, fallback = false): boolean {
-  try {
-    const raw = localStorage.getItem(PREFIX + key);
-    if (raw === null) return fallback;
-    return raw === '1';
-  } catch {
-    return fallback;
-  }
+  const newKey = PREFIX + key;
+  const legacyKey = LEGACY_PREFIX + key;
+  const raw = readMigratedItem(newKey, [legacyKey]);
+  if (raw === null) return fallback;
+  return raw === '1';
 }
 
 /** Remembers a collapse flag; storage failures are ignored. */
 export function writeOpenFlag(key: string, value: boolean): void {
-  try {
-    localStorage.setItem(PREFIX + key, value ? '1' : '0');
-  } catch {
-    // Ignore storage failures; the in-memory state still works.
-  }
+  writeItem(PREFIX + key, value ? '1' : '0');
 }
 
 /**

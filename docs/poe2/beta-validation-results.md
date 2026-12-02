@@ -14,11 +14,18 @@ Windows validation and not production approval.
 
 | Stage | File | SHA-256 | Load |
 |---|---|---|---|
-| Campaign | `buildpath2-validation-campaign.filter` | `5563436fa055db0885f2e542ea111cdefb52655cbfacde7828cdd8541a5bb172` | PASS |
-| Endgame | `buildpath2-validation-endgame.filter` | `a4a94c89d43254f25bb26c3c4f39cd3b7f61f4cfddf671f81608d10b68da4773` | PASS |
+| Campaign | `exilefoundry2-validation-campaign.filter` | `fdca1bb2a521287c937ec6b6c3285fd692833060c9a16d1650c89c780f94bf9d` | PASS |
+| Endgame | `exilefoundry2-validation-endgame.filter` | `5d948b7dac2e4ec86e30d4914576fcdb6a48cbbdca926ef0c883ef7eb7f3bae9` | PASS |
 
 Both files loaded without a parser error. No `Hide` or `Continue` rules were
 present; unlisted drops reached the magenta Show-all fallback.
+
+The session ran on the pre-rebrand bytes, recorded then under the legacy names
+`buildpath2-validation-campaign.filter` (`5563436f…`) and
+`buildpath2-validation-endgame.filter` (`a4a94c89…`). The rebrand changed only
+the brand header and file name
+([`../REBRANDING.md`](../REBRANDING.md)), so the recorded loads and matches
+still describe the pinned files above.
 
 ## Campaign observations
 

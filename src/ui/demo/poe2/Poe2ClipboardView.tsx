@@ -1,6 +1,7 @@
 import { useState, useCallback, useMemo } from 'react';
 import { parsePoe2ClipboardText, type Poe2ClipboardResult, type Poe2ClipboardItem, type Poe2ClipboardDiagnostic } from '../../../core/demo/poe2/parse-clipboard.ts';
 import SiteHeader from '../../SiteHeader.tsx';
+import SiteFooter from '../../SiteFooter.tsx';
 
 /**
  * Discriminated union for PoE2 rule evaluation results.
@@ -348,17 +349,13 @@ export default function Poe2ClipboardView({
           </section>
         )}
 
-        <footer className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-500">
-          <p>
-            Parser covers only evidenced PoE 2 item headers (Waystones, Stackable Currency,
-            Uncut Gems, Augment, Crossbows, Spears, Bucklers). Unknown fields are diagnosed
-            and ignored. Unusable items are never evaluated.
-          </p>
-          <p className="mt-1">
-            This product isn't affiliated with or endorsed by Grinding Gear Games in any way.
-          </p>
-        </footer>
+        <p className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-500">
+          Parser covers only evidenced PoE 2 item headers (Waystones, Stackable Currency,
+          Uncut Gems, Augment, Crossbows, Spears, Bucklers). Unknown fields are diagnosed
+          and ignored. Unusable items are never evaluated.
+        </p>
       </div>
+      <SiteFooter />
     </div>
   );
 }

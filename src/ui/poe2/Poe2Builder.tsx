@@ -394,16 +394,10 @@ export function Poe2Builder({
           )}
         </main>
 
-        <footer className="mt-10 border-t border-ink-700 pt-5 text-xs leading-relaxed text-zinc-500">
-          <p>
-            This product isn't affiliated with or endorsed by Grinding Gear Games
-            in any way.
-          </p>
-          <p className="mt-1">
-            Base item data from RePoE. PoE 2 economy tiers from poe.ninja.
-            No PoE 2 guides are published.
-          </p>
-        </footer>
+        <p className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-500">
+          Base item data from RePoE. PoE 2 economy tiers from poe.ninja. No PoE 2
+          guides are published.
+        </p>
       </div>
     </div>
   );

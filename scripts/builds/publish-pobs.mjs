@@ -46,7 +46,7 @@ async function publish(buildId, checkpoint, code) {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        'user-agent': 'BuildPath release publisher (+https://github.com/lordgreg/buildpath)',
+        'user-agent': 'ExileFoundry release publisher (+https://exilefoundry.app)',
       },
       body: JSON.stringify({ content: code }),
     });
