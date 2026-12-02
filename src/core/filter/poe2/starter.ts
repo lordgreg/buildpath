@@ -2,6 +2,21 @@ import { compilePoe2StarterCandidate, matchPoe2StarterCandidate } from './candid
 import { buildPoe2Preset, type Poe2PresetSelection } from './presets.ts';
 import type { Poe2Rule } from './types.ts';
 
+export const POE2_CANDIDATE_FORMAT_VERSION = 1;
+
+/** Shared header for local candidate compilation and the pinned smoke filters. */
+export function poe2CandidateHeader(
+  appVersion: string,
+  presetVersion: string,
+): string[] {
+  return [
+    `# BuildPath ${appVersion} - filter format ${POE2_CANDIDATE_FORMAT_VERSION}`,
+    '# Game: poe2',
+    `# Presets: ${presetVersion}`,
+    '# Candidate: local-only',
+  ];
+}
+
 /** Composes and checks the same Show-only rules for local export and preview. */
 export function preparePoe2StarterFilter(
   selection: Poe2PresetSelection,
