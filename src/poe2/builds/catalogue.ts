@@ -50,6 +50,7 @@ export interface Poe2BuildArtifact {
     gates?: readonly { metric: string; category: string; minimum: number }[];
     expectedNodeIds?: readonly number[];
     expectedWeaponSetAssignments?: readonly { weaponSet: 1 | 2; nodeIds: readonly number[] }[];
+    pobCode?: string;
   }[];
   evidence: {
     gameVersion: string;
@@ -185,6 +186,8 @@ function isEligibleArtifact(
       Array.isArray(step.gates) && step.gates.length > 0 &&
       Array.isArray(step.expectedNodeIds) &&
       Array.isArray(step.expectedWeaponSetAssignments) &&
+      typeof step.pobCode === 'string' &&
+      evidence.checkpoints[index]?.pobCode === step.pobCode &&
       JSON.stringify(evidence.checkpoints[index]?.allocatedNodeIds) === JSON.stringify(step.expectedNodeIds) &&
       JSON.stringify(evidence.checkpoints[index]?.weaponSetAssignments) === JSON.stringify(step.expectedWeaponSetAssignments));
 }

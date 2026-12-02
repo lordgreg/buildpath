@@ -51,6 +51,10 @@ export interface Poe2BuildSeed {
     kind: Poe2ProgressionKind;
     trigger: string;
     description: string;
+    gates?: Array<{ metric: string; category: string; minimum: number }>;
+    expectedNodeIds?: number[];
+    expectedWeaponSetAssignments?: Array<{ weaponSet: 1 | 2; nodeIds: number[] }>;
+    pobCode?: string;
     notes?: string;
   }>;
 }

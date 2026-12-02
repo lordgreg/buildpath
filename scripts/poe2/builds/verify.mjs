@@ -18,8 +18,14 @@ export async function verifyPoe2Seeds({
   oracleOptions,
 } = {}) {
   if (contract.approval.productionEnabled !== true) throw new Error('PoE 2 production verification is disabled');
+  let files;
+  try {
+    files = (await readdir(seedsDir)).filter((file) => file.endsWith('.json')).sort();
+  } catch (error) {
+    if (error.code === 'ENOENT') return;
+    throw error;
+  }
   await mkdir(reportsDir, { recursive: true });
-  const files = (await readdir(seedsDir)).filter((file) => file.endsWith('.json')).sort();
   for (const file of files) {
     const seedBytes = await readFile(join(seedsDir, file));
     const seed = JSON.parse(seedBytes);
@@ -36,6 +42,9 @@ export async function verifyPoe2Seeds({
         throw new Error(`${file}/${step.id}: publication requires authored gates and allocation expectations`);
       }
       const authored = input.checkpoints.find((c) => c.id === step.id);
+      if (typeof step.pobCode !== 'string' || authored.pobCode !== step.pobCode) {
+        throw new Error(`${file}/${step.id}: verification code must exactly match the authored progression code`);
+      }
       const result = checkExportedCode(authored.pobCode, oracleOptions);
       if (result.class !== seed.class || result.ascendancy !== seed.ascendancy || result.tree !== '0_5') {
         throw new Error(`${file}/${step.id}: PoB2 code class, ascendancy, or tree mismatch`);

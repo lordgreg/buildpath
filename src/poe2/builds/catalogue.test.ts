@@ -23,6 +23,7 @@ const artifact = (patch = '0.5.0', className = 'Ranger'): Poe2BuildArtifact => {
     gates: [{ metric: 'life', category: 'survivability', minimum: 1 }],
     expectedNodeIds: [1],
     expectedWeaponSetAssignments: [{ weaponSet: 1, nodeIds: [] }, { weaponSet: 2, nodeIds: [] }],
+    pobCode: 'AA',
   }],
   evidence: {
     gameVersion: '0.5.0',

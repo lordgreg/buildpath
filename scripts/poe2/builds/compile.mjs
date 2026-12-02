@@ -5,6 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { contract } from '../pob/oracle.mjs';
 import { validatePoe2Build } from './validate.mjs';
+import { verifyPoe2Seeds } from './verify.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const DEFAULT_SEEDS = resolve(ROOT, 'src/poe2/builds/seeds');
@@ -72,6 +73,7 @@ function isEligibleVerification(report, seedHash, seed) {
 
 export async function compilePoe2Seeds({
   seedsDir = DEFAULT_SEEDS,
+  inputsDir = resolve(ROOT, 'src/poe2/builds/verification-inputs'),
   verificationDir = DEFAULT_VERIFICATION,
   outputDir = DEFAULT_OUTPUT,
   schemaPath = SCHEMA_PATH,
@@ -81,6 +83,11 @@ export async function compilePoe2Seeds({
     listJsonFiles(seedsDir),
   ]);
   const schema = JSON.parse(schemaText);
+  const inputNames = new Set(await listJsonFiles(inputsDir));
+  const hasCompleteInputs = names.length > 0 && names.every((filename) => inputNames.has(filename));
+  if (hasCompleteInputs) {
+    await verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir: verificationDir });
+  }
 
   const artifacts = [];
   const eligible = [];
@@ -108,7 +115,7 @@ export async function compilePoe2Seeds({
     } catch (error) {
       if (error.code !== 'ENOENT' && !(error instanceof SyntaxError)) throw error;
     }
-    const verified = isEligibleVerification(report, seedSha256, seed) &&
+    const verified = hasCompleteInputs && isEligibleVerification(report, seedSha256, seed) &&
       report.checkpoints.every((checkpoint) => {
       const step = seed.progression.find(({ id }) => id === checkpoint.id);
       if (!step) return false;
@@ -128,6 +135,8 @@ export async function compilePoe2Seeds({
           Array.isArray(step.gates) && step.gates.length > 0 &&
           Array.isArray(step.expectedNodeIds) &&
           Array.isArray(step.expectedWeaponSetAssignments) &&
+          typeof step.pobCode === 'string' &&
+          checkpoint.pobCode === step.pobCode &&
           JSON.stringify(checkpoint.allocatedNodeIds) === JSON.stringify(step.expectedNodeIds) &&
           JSON.stringify(checkpoint.weaponSetAssignments) === JSON.stringify(step.expectedWeaponSetAssignments) &&
           checkpoint.codeSha256 === sha256(Buffer.from(checkpoint.pobCode));
