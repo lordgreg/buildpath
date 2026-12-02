@@ -28,7 +28,7 @@ export function pipelineLockPath(game = 'poe1', root = repoRoot) {
   throw new Error(`unsupported build-pipeline game "${game}"`);
 }
 
-function readHolder() {
+function readHolder(lockPath) {
   try {
     return JSON.parse(readFileSync(lockPath, 'utf8'));
   } catch {
@@ -49,7 +49,7 @@ function isRunning(pid) {
   }
 }
 
-function describe(holder) {
+function describe(holder, lockPath) {
   if (!holder) return `an unreadable lock file (${lockPath})`;
   const since = holder.startedAt
     ? new Date(holder.startedAt).toLocaleTimeString('en-GB')
@@ -62,9 +62,12 @@ function describe(holder) {
  * interrupt handlers release it too, so a failing run does not leave a lock
  * behind for the next person.
  */
-export function holdPipelineLock(label, { game = 'poe1' } = {}) {
-  if (process.env[HELD] === '1') return () => {};
-  const lockPath = pipelineLockPath(game);
+export function holdPipelineLock(label, { game = 'poe1', root = repoRoot } = {}) {
+  const inherited = game === 'poe1'
+    ? process.env[HELD] === '1'
+    : process.env[`${HELD}_POE2`] === '1';
+  if (inherited) return () => {};
+  const lockPath = pipelineLockPath(game, root);
   mkdirSync(dirname(lockPath), { recursive: true });
 
   for (let attempt = 0; attempt < 3; attempt += 1) {
@@ -103,13 +106,13 @@ export function holdPipelineLock(label, { game = 'poe1' } = {}) {
       return release;
     } catch (error) {
       if (error.code !== 'EEXIST') throw error;
-      const holder = readHolder();
+      const holder = readHolder(lockPath);
       if (holder && isRunning(holder.pid)) {
         // Contention is a normal thing to hit with several terminals open, not
         // a crash: say who holds it and stop, without a stack trace.
         console.error(
           `${label}: another build-pipeline run is writing src/generated/builds:\n` +
-            `  ${describe(holder)}\n` +
+            `  ${describe(holder, lockPath)}\n` +
             `wait for it to finish. If that process is gone, remove ${lockPath}.`,
         );
         process.exit(1);

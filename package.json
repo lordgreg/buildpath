@@ -9,7 +9,7 @@
     "build": "npm run presets:build && npm run builds:build && npm run docs:build && tsc -b && vite build",
     "docs:build": "node scripts/docs/build-docs.mjs",
     "preview": "vite preview",
-    "test": "npm run presets:build && npm run presets:build:poe2 && npm run builds:build && vitest run && node --experimental-strip-types --test scripts/builds/dispatch.test.mjs scripts/build-poe2-presets.test.mjs scripts/extract-repoe-poe2.test.mjs scripts/refresh-economy-poe2.test.mjs scripts/docs/build-docs.test.mjs scripts/poe2/pob/oracle.test.mjs scripts/poe2/builds/validate.test.ts scripts/poe2/builds/gates.test.mjs scripts/poe2/builds/compile.test.mjs scripts/poe2/builds/verify.test.mjs scripts/poe2/builds/patch-facts.test.mjs scripts/poe2/tree/validate.test.mjs scripts/poe2/tree/geometry.test.mjs",
+    "test": "npm run presets:build && npm run presets:build:poe2 && npm run builds:build && vitest run && node --experimental-strip-types --test scripts/builds/lock.test.mjs scripts/builds/dispatch.test.mjs scripts/build-poe2-presets.test.mjs scripts/extract-repoe-poe2.test.mjs scripts/refresh-economy-poe2.test.mjs scripts/docs/build-docs.test.mjs scripts/poe2/pob/oracle.test.mjs scripts/poe2/builds/validate.test.ts scripts/poe2/builds/gates.test.mjs scripts/poe2/builds/compile.test.mjs scripts/poe2/builds/verify.test.mjs scripts/poe2/builds/patch-facts.test.mjs scripts/poe2/tree/validate.test.mjs scripts/poe2/tree/geometry.test.mjs",
     "test:compat:poe2": "vitest run --config scripts/compat/baseline.config.ts && vitest run --config scripts/compat/vitest.config.ts && vitest run --config scripts/compat/baseline.config.ts",
     "test:watch": "vitest",
     "typecheck": "tsc -b",
