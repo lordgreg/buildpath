@@ -1,0 +1,119 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import {
+  deleteGameBuild,
+  listGameBuilds,
+  saveGameBuild,
+} from '../presets/storage.ts';
+import {
+  deletePoe2Build,
+  listPoe2SavedBuilds,
+  savePoe2Build,
+  updatePoe2Build,
+} from './savedBuilds.ts';
+import { testCatalogue } from './catalogueFixture.ts';
+import { poe2CatalogueIds } from './catalogue.ts';
+import type { Poe2CandidateState } from './candidateState.ts';
+
+function installStorage(): Map<string, string> {
+  const data = new Map<string, string>();
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: {
+      getItem: (key: string) => data.get(key) ?? null,
+      setItem: (key: string, value: string) => void data.set(key, value),
+      removeItem: (key: string) => void data.delete(key),
+    },
+  });
+  return data;
+}
+
+let data: Map<string, string>;
+const ids = poe2CatalogueIds(testCatalogue);
+const state: Poe2CandidateState = {
+  mode: 'family',
+  familyId: 'crossbow',
+  phase: 'leveling',
+  strictness: 'soft',
+};
+
+beforeEach(() => {
+  data = installStorage();
+});
+
+describe('PoE 2 saved builds', () => {
+  it('saves, lists and updates only in the PoE 2 storage scope', () => {
+    const poe1 = saveGameBuild('poe1', 'PoE 1 build', {
+      mode: 'start',
+      familyId: 'bow',
+    });
+    const saved = savePoe2Build(
+      {
+        name: 'Crossbow beta',
+        state,
+        rules: [{ futureRule: { main: 'crossbow' } }],
+        presetVersion: 'poe2-hash',
+      },
+      ids,
+    );
+    expect(saved).toMatchObject({
+      name: 'Crossbow beta',
+      state,
+      rules: [{ futureRule: { main: 'crossbow' } }],
+      presetVersion: 'poe2-hash',
+    });
+    expect(listPoe2SavedBuilds(ids).map((build) => build.id)).toEqual([saved!.id]);
+    expect(listGameBuilds('poe1').map((build) => build.id)).toEqual([poe1.id]);
+
+    const updated = updatePoe2Build(
+      saved!.id,
+      { name: 'Renamed', state: { ...state, phase: 'endgame' }, rules: [] },
+      ids,
+    );
+    expect(updated).toMatchObject({ id: saved!.id, name: 'Renamed' });
+    expect(updated?.state).toMatchObject({ phase: 'endgame' });
+    expect(listGameBuilds('poe1')).toHaveLength(1);
+  });
+
+  it('marks unsupported selections and unreadable rules instead of hiding them', () => {
+    const invalidSelection = saveGameBuild('poe2', 'Old selection', {
+      mode: 'family',
+      familyId: 'poe1-minion',
+      phase: 'leveling',
+      strictness: 'soft',
+    });
+    const invalidRules = saveGameBuild('poe2', 'Bad rules', state, [null]);
+    const view = listPoe2SavedBuilds(ids);
+    expect(view.find((build) => build.id === invalidSelection.id)).toMatchObject({
+      state: null,
+      problem: 'This saved selection is no longer supported by the PoE 2 beta.',
+    });
+    expect(view.find((build) => build.id === invalidRules.id)).toMatchObject({
+      problem: 'This saved build has unreadable My rules.',
+    });
+  });
+
+  it('rejects invalid saves and deletes only the requested PoE 2 build', () => {
+    const poe1 = saveGameBuild('poe1', 'PoE 1 build', { mode: 'start' });
+    const saved = savePoe2Build({ name: 'Keep', state, rules: [] }, ids);
+    const doomed = savePoe2Build({ name: 'Delete', state, rules: [] }, ids);
+    expect(
+      savePoe2Build(
+        { name: 'Bad', state: { ...state, familyId: 'missing' } as never, rules: [] },
+        ids,
+      ),
+    ).toBeNull();
+    expect(
+      savePoe2Build(
+        { name: 'Bad rules', state, rules: [null as unknown as Record<string, unknown>] },
+        ids,
+      ),
+    ).toBeNull();
+
+    deletePoe2Build(doomed!.id);
+    expect(listPoe2SavedBuilds(ids).map((build) => build.id)).toEqual([saved!.id]);
+    expect(listGameBuilds('poe1').map((build) => build.id)).toEqual([poe1.id]);
+
+    deleteGameBuild('poe1', poe1.id);
+    expect(data.get('filterpath.builds.v2.poe2')).toContain(saved!.id);
+  });
+});

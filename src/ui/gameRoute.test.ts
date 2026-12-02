@@ -1,10 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { encodeShare } from '../core/share/codec.ts';
+import { encodePoe2CandidateHash } from './poe2/candidateState.ts';
 import {
   classifyHashRoute,
+  classifyHashRouteForLocalCandidate,
   gameFromHash,
   isPoe1SelectionHash,
 } from './gameRoute.tsx';
+
+const poe2Catalogue = {
+  families: ['spear-shield', 'crossbow', 'wand-focus'],
+  ascendancies: ['amazon', 'witchhunter', 'stormweaver'],
+};
 
 describe('game hash routing', () => {
   it('defaults only an absent identity to PoE 1', () => {
@@ -49,6 +56,140 @@ describe('game hash routing', () => {
     await expect(
       classifyHashRoute(`#game=poe1&code=${code}`),
     ).resolves.toMatchObject({ status: 'unavailable', game: 'invalid' });
+  });
+
+  it('keeps PoE 2 unavailable unless the local candidate opt-in is enabled', async () => {
+    const payload = {
+      v: 2 as const,
+      game: 'poe2' as const,
+      label: 'PoE 2',
+      presetVersion: 'x',
+      state: {
+        mode: 'family',
+        familyId: 'crossbow',
+        phase: 'leveling',
+        strictness: 'soft',
+      },
+      customRules: [{ opaque: { futureCondition: 'preserved' } }],
+    };
+    const { code } = await encodeShare(payload);
+
+    await expect(classifyHashRouteForLocalCandidate('#game=poe2', {
+      enabled: false,
+      catalogue: poe2Catalogue,
+    })).resolves.toMatchObject({ status: 'unavailable', game: 'poe2' });
+    await expect(classifyHashRoute('#game=poe2')).resolves.toMatchObject({
+      status: 'unavailable',
+      game: 'poe2',
+    });
+
+    await expect(classifyHashRouteForLocalCandidate('#game=poe2', {
+      enabled: true,
+      catalogue: poe2Catalogue,
+    })).resolves.toMatchObject({ status: 'candidate', game: 'poe2' });
+    await expect(classifyHashRouteForLocalCandidate(
+      '#game=poe2&mode=family&family=crossbow&phase=endgame&strictness=uber',
+      { enabled: true, catalogue: poe2Catalogue },
+    )).resolves.toMatchObject({
+      status: 'candidate',
+      state: {
+        mode: 'family',
+        familyId: 'crossbow',
+        phase: 'endgame',
+        strictness: 'uber',
+      },
+    });
+    const candidate = await classifyHashRouteForLocalCandidate(`#code=${code}`, {
+      enabled: true,
+      catalogue: poe2Catalogue,
+    });
+    expect(candidate).toMatchObject({
+      status: 'candidate',
+      game: 'poe2',
+      payload: {
+        v: 2,
+        game: 'poe2',
+        state: payload.state,
+        customRules: payload.customRules,
+      },
+    });
+    if (candidate.status !== 'candidate') throw new Error('Expected candidate route');
+    expect(candidate.payload?.customRules).toEqual(payload.customRules);
+  });
+
+  it('rejects invalid and unsupported PoE 2 share state instead of falling back', async () => {
+    const unsupported = await encodeShare({
+      v: 2,
+      game: 'poe2',
+      label: 'Unknown family',
+      presetVersion: 'x',
+      state: {
+        mode: 'family',
+        familyId: 'poe1-minion',
+        phase: 'leveling',
+        strictness: 'soft',
+      },
+      customRules: [{ condition: { future: true } }],
+    });
+    await expect(classifyHashRouteForLocalCandidate(`#code=${unsupported.code}`, {
+      enabled: true,
+      catalogue: poe2Catalogue,
+    })).resolves.toMatchObject({ status: 'unavailable', game: 'invalid' });
+    await expect(classifyHashRouteForLocalCandidate(
+      '#game=poe2&mode=family&family=unknown&phase=leveling&strictness=soft',
+      { enabled: true, catalogue: poe2Catalogue },
+    )).resolves.toMatchObject({ status: 'unavailable', game: 'invalid' });
+    await expect(classifyHashRouteForLocalCandidate('#game=poe2', {
+      enabled: true,
+    })).resolves.toMatchObject({ status: 'candidate', game: 'poe2' });
+  });
+
+  it('rejects explicit and embedded game identity conflicts', async () => {
+    const payload = {
+      v: 2 as const,
+      game: 'poe1' as const,
+      label: 'PoE 1',
+      presetVersion: 'x',
+      state: { mode: 'family', familyId: 'bow' },
+    };
+    const { code } = await encodeShare(payload);
+    await expect(
+      classifyHashRoute(`#game=poe2&code=${code}`),
+    ).resolves.toMatchObject({ status: 'unavailable', game: 'invalid' });
+
+    const legacy = await encodeShare({
+      v: 1,
+      label: 'Legacy rules',
+      presetVersion: 'x',
+      rules: [],
+    });
+    await expect(classifyHashRouteForLocalCandidate(
+      `#game=poe2&code=${legacy.code}`,
+      { enabled: true, catalogue: poe2Catalogue },
+    )).resolves.toMatchObject({ status: 'unavailable', game: 'invalid' });
+  });
+
+  it('round-trips the candidate builder hash through the local preflight', async () => {
+    const state = {
+      mode: 'ascendancy' as const,
+      ascendancyId: 'amazon',
+      familyId: 'spear-shield',
+      phase: 'endgame' as const,
+      strictness: 'strict' as const,
+    };
+    const hash = encodePoe2CandidateHash(state);
+    expect(gameFromHash(hash)).toBe('poe2');
+    await expect(
+      classifyHashRouteForLocalCandidate(hash, {
+        enabled: true,
+        catalogue: poe2Catalogue,
+      }),
+    ).resolves.toMatchObject({ status: 'candidate', game: 'poe2', state });
+    await expect(classifyHashRoute(hash)).resolves.toMatchObject({
+      status: 'unavailable',
+      game: 'poe2',
+    });
+    expect(hash).toContain('game=poe2');
   });
 
   it('preloads valid PoE 1 code and retains ordinary fallback routes', async () => {

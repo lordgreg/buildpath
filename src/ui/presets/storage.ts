@@ -114,8 +114,18 @@ export function saveGameBuild(
   const rules = customRules && customRules.length > 0
     ? JSON.parse(JSON.stringify(customRules)) as unknown[]
     : undefined;
+  const builds = readAll(game);
+  const baseId = `build-${Date.now()}`;
+  let id = baseId;
+  // Keep the legacy ID format. Disambiguate same-millisecond saves only in
+  // the PoE 2 namespace; another game's ID is never a collision.
+  if (game === 'poe2') {
+    for (let suffix = 1; builds.some((saved) => saved.id === id); suffix += 1) {
+      id = `${baseId}-${suffix}`;
+    }
+  }
   const build: GameSavedBuild = {
-    id: `build-${Date.now()}`,
+    id,
     name: name.trim() || 'Untitled build',
     createdAt: new Date().toISOString(),
     ...(versionFor(game, presetVersion)
@@ -124,7 +134,7 @@ export function saveGameBuild(
     state: JSON.parse(JSON.stringify(state)) as unknown,
     ...(rules ? { customRules: rules } : {}),
   };
-  writeAll([...readAll(game), build], game);
+  writeAll([...builds, build], game);
   return build;
 }
 
