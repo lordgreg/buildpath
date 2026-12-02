@@ -28,9 +28,26 @@ const dps = (value: number) => value >= 1_000_000
   ? `${(value / 1_000_000).toFixed(2)}M`
   : value >= 1_000 ? `${(value / 1_000).toFixed(1)}k` : String(value);
 
-function currentBuildId(): string | null {
-  const match = window.location.hash.match(/(?:^#|&)build=([^&]+)/);
-  return match ? decodeURIComponent(match[1]) : null;
+export function parsePoe2GuideHash(hash: string): { buildId: string | null; anchorId: string | null } {
+  const parts = hash.replace(/^#/, '').split('&').filter(Boolean);
+  const buildPart = parts.find((part) => part.startsWith('build='));
+  const anchorPart = parts.find((part) => !part.startsWith('build='));
+  const decode = (value: string | undefined) => {
+    if (!value) return null;
+    try {
+      return decodeURIComponent(value);
+    } catch {
+      return null;
+    }
+  };
+  return {
+    buildId: decode(buildPart?.slice('build='.length)),
+    anchorId: decode(anchorPart),
+  };
+}
+
+export function guideAnchorHash(buildId: string, anchorId: string): string {
+  return `#${encodeURIComponent(anchorId)}&build=${encodeURIComponent(buildId)}`;
 }
 
 export function Checkpoint({
@@ -110,7 +127,7 @@ function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
         <h2 id="progression-heading" className="text-xl font-semibold text-white">Progression</h2>
         <nav aria-label="Guide steps" className="mt-3 flex flex-wrap gap-2">
           {steps.map((step) => (
-            <a key={step.id} href={`#step-${step.id}`}
+            <a key={step.id} href={guideAnchorHash(build.id, `step-${step.id}`)}
               className="rounded border border-ink-700 px-3 py-1.5 text-sm text-zinc-300 hover:border-gold-400/50">
               {step.id}
             </a>
@@ -160,7 +177,7 @@ function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
         <h2 id="evidence-heading" className="text-xl font-semibold text-white">Measured checkpoints</h2>
         <nav aria-label="Measured checkpoints" className="flex flex-wrap gap-2">
           {build.evidence.checkpoints.map((entry) => (
-            <a key={entry.id} href={`#checkpoint-${entry.id}`}
+            <a key={entry.id} href={guideAnchorHash(build.id, `checkpoint-${entry.id}`)}
               className="rounded border border-ink-700 px-3 py-1 text-xs text-zinc-300 hover:border-gold-400/50">
               {entry.id}
             </a>
@@ -180,21 +197,26 @@ function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
 }
 
 export default function Poe2GuidesPage() {
-  const [buildId, setBuildId] = useState(currentBuildId);
+  const [route, setRoute] = useState(() => parsePoe2GuideHash(window.location.hash));
   const [catalogue, setCatalogue] = useState(emptyCatalogue);
   const builds = catalogue.builds;
-  const selected = builds.find((build) => build.id === buildId);
+  const selected = builds.find((build) => build.id === route.buildId);
   useEffect(() => {
     let active = true;
     void selectVerifiedPoe2Builds(buildIndex as unknown as Poe2BuildIndex, files)
       .then((result) => { if (active) setCatalogue(result); });
-    const update = () => setBuildId(currentBuildId());
+    const update = () => setRoute(parsePoe2GuideHash(window.location.hash));
     window.addEventListener('hashchange', update);
     return () => {
       active = false;
       window.removeEventListener('hashchange', update);
     };
   }, []);
+  useEffect(() => {
+    if (selected && route.anchorId) {
+      document.getElementById(route.anchorId)?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [selected, route.anchorId]);
 
   return (
     <>
