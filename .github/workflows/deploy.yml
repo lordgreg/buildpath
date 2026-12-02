@@ -28,6 +28,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          DEPLOY_ENV: production
       # Fails on changed and on new untracked generated files alike.
       - name: Committed generated data matches the sources
         run: |
@@ -37,6 +39,8 @@ jobs:
         with:
           path: dist
 
+  # Deployment runs only after the `build` job (tests, typecheck, build, and
+  # generated-data verification) passes; any failed validation blocks deployment.
   deploy:
     needs: build
     runs-on: ubuntu-latest
