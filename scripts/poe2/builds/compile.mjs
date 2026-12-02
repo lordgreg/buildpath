@@ -29,6 +29,13 @@ async function listJsonFiles(directory) {
 
 function isEligibleVerification(report, seedHash, seed) {
   const stepIds = new Set();
+  const facts = report && {
+    seedSha256: report.seedSha256,
+    gameVersion: report.gameVersion,
+    pobCommit: report.pobCommit,
+    checkpoints: report.checkpoints,
+  };
+  const expectedOracleHash = facts ? sha256(Buffer.from(JSON.stringify(facts))) : '';
   const validHumanEvidence = (item) => item && typeof item.reviewer === 'string' &&
     item.reviewer.trim().length > 0 && typeof item.evidence === 'string' &&
     /^https:\/\/\S+/.test(item.evidence) && item.seedSha256 === seedHash &&
@@ -38,6 +45,7 @@ function isEligibleVerification(report, seedHash, seed) {
     report.pobCommit === contract.commit &&
     report.seedSha256 === seedHash &&
     typeof report.oracleSha256 === 'string' && /^[a-f0-9]{64}$/.test(report.oracleSha256) &&
+    report.oracleSha256 === expectedOracleHash &&
     validHumanEvidence(report.review) &&
     Array.isArray(report.ratings) && report.ratings.length === 5 &&
     report.ratings.every((rating) => ['tankiness', 'singleTarget', 'mapClear', 'cost', 'campaignLeveling'].includes(rating.axis) &&
@@ -102,14 +110,27 @@ export async function compilePoe2Seeds({
     }
     const verified = isEligibleVerification(report, seedSha256, seed) &&
       report.checkpoints.every((checkpoint) => {
-        const step = seed.progression.find(({ id }) => id === checkpoint.id);
-        if (!step) return false;
-        return checkpoint.id === step.id &&
+      const step = seed.progression.find(({ id }) => id === checkpoint.id);
+      if (!step) return false;
+      const gateChecks = Array.isArray(checkpoint.gateChecks) ? checkpoint.gateChecks : [];
+      const measurements = checkpoint.measurements;
+      if (!measurements || gateChecks.length !== step.gates?.length ||
+          gateChecks.some((check, index) => {
+            const requirement = step.gates[index];
+            const actual = measurements[requirement.metric];
+            return check.metric !== requirement.metric ||
+              check.minimum !== requirement.minimum ||
+              !Number.isFinite(actual) ||
+              check.actual !== actual ||
+              check.passed !== (actual >= requirement.minimum);
+          })) return false;
+      return checkpoint.id === step.id &&
           Array.isArray(step.gates) && step.gates.length > 0 &&
           Array.isArray(step.expectedNodeIds) &&
           Array.isArray(step.expectedWeaponSetAssignments) &&
           JSON.stringify(checkpoint.allocatedNodeIds) === JSON.stringify(step.expectedNodeIds) &&
-          JSON.stringify(checkpoint.weaponSetAssignments) === JSON.stringify(step.expectedWeaponSetAssignments);
+          JSON.stringify(checkpoint.weaponSetAssignments) === JSON.stringify(step.expectedWeaponSetAssignments) &&
+          checkpoint.codeSha256 === sha256(Buffer.from(checkpoint.pobCode));
       });
     const artifact = {
       ...seed,
