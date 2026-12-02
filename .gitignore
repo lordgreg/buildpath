@@ -12,6 +12,9 @@ coverage
 __pycache__/
 *.pyc
 
+# Generated documentation site (built by npm run docs:build)
+public/docs/
+
 # Generated calibration reports and run directories from the build-generator skill:
 # both are reproducible output (and a run directory is rewritten by the next run)
 agents/skills/poe-build-generator/reports/
