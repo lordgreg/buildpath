@@ -1,9 +1,13 @@
 # PoE 2 beta filter validation runbook
 
-Status: **candidate ready, session pending**. The pinned candidate filters
-below are the exact reviewable bytes; no live result is recorded yet. Use this
-checklist for one supervised manual Steam/Proton session against the reference
-below. It is not Windows validation or production approval.
+Status: **session completed with documented limitations**. The pinned
+candidate filters below are the exact reviewable bytes. The one bundled
+Steam/Proton session verified both loads and campaign matching; endgame
+matching, Windows and the observed client build remain untested. This is not
+production approval.
+
+Completed session evidence is recorded in
+[`beta-validation-results.md`](beta-validation-results.md).
 
 ## Pinned candidate filters
 
