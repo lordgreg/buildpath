@@ -69,3 +69,17 @@ test('verification fails clearly when the configured seeds directory is missing'
     await rm(temp, { recursive: true, force: true });
   }
 });
+
+test('verification fails clearly when the configured seeds directory is empty', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'poe2-verify-'));
+  try {
+    const seedsDir = join(temp, 'seeds');
+    await mkdir(seedsDir);
+    await assert.rejects(
+      verifyPoe2Seeds({ seedsDir, inputsDir: join(temp, 'inputs'), reportsDir: join(temp, 'reports') }),
+      /No PoE 2 build seeds found/,
+    );
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
