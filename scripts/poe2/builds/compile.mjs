@@ -78,6 +78,7 @@ export async function compilePoe2Seeds({
   verificationDir = DEFAULT_VERIFICATION,
   outputDir = DEFAULT_OUTPUT,
   schemaPath = SCHEMA_PATH,
+  allowDrafts = false,
 } = {}) {
   const [schemaText, names] = await Promise.all([
     readFile(schemaPath, 'utf8'),
@@ -88,6 +89,8 @@ export async function compilePoe2Seeds({
   const hasCompleteInputs = names.length > 0 && names.every((filename) => inputNames.has(filename));
   if (hasCompleteInputs) {
     await verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir: verificationDir });
+  } else if (names.length > 0 && !allowDrafts) {
+    throw new Error('Verification inputs are incomplete; use the explicit drafts mode to compile unpublished drafts.');
   }
 
   const artifacts = [];
@@ -178,7 +181,9 @@ export async function compilePoe2Seeds({
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const { artifacts, index } = await compilePoe2Seeds();
+    const { artifacts, index } = await compilePoe2Seeds({
+      allowDrafts: process.argv.includes('--drafts'),
+    });
     console.log(`Compiled ${artifacts.length} PoE 2 build seed(s); ${index.builds.length} verified and catalogue-eligible.`);
   } catch (error) {
     console.error(error.message);

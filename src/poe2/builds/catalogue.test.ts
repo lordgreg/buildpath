@@ -95,4 +95,15 @@ describe('selectVerifiedPoe2Builds', () => {
     await expect(selectVerifiedPoe2Builds({ ...index, pobCommit: 'other' }, {}))
       .resolves.toMatchObject({ builds: [] });
   });
+
+  it('fails closed when browser digest support rejects', async () => {
+    const unavailableDigest = async () => { throw new Error('crypto unavailable'); };
+    const result = await selectVerifiedPoe2Builds(
+      index,
+      { 'example.json': artifact() },
+      unavailableDigest,
+    );
+    expect(result.builds).toHaveLength(0);
+    expect(result.rejected).toHaveLength(1);
+  });
 });

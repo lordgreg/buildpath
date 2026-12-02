@@ -93,6 +93,7 @@ export interface Poe2CatalogueResult {
 export async function selectVerifiedPoe2Builds(
   index: Poe2BuildIndex,
   artifacts: Readonly<Record<string, unknown>>,
+  digestText = hashEvidenceText,
 ): Promise<Poe2CatalogueResult> {
   const rejected: string[] = [];
   const builds: Poe2BuildArtifact[] = [];
@@ -113,7 +114,7 @@ export async function selectVerifiedPoe2Builds(
     seen.add(entry.id);
     const candidate = artifacts[entry.file];
     if (!isEligibleArtifact(candidate, entry.id, entry.seedSha256) ||
-        !(await hasValidEvidenceDigests(candidate))) {
+        !(await hasValidEvidenceDigests(candidate, digestText))) {
       rejected.push(`Build "${entry.id}" failed the production evidence check.`);
       continue;
     }
@@ -122,22 +123,30 @@ export async function selectVerifiedPoe2Builds(
   return { builds, rejected };
 }
 
-async function hasValidEvidenceDigests(value: Poe2BuildArtifact): Promise<boolean> {
-  const digest = async (text: string) => {
-    const bytes = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-    return [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
-  };
+async function hashEvidenceText(text: string): Promise<string> {
+  const bytes = await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+async function hasValidEvidenceDigests(
+  value: Poe2BuildArtifact,
+  digest: (text: string) => Promise<string>,
+): Promise<boolean> {
   const { evidence } = value;
-  const facts = {
-    seedSha256: evidence.seedSha256,
-    gameVersion: evidence.gameVersion,
-    pobCommit: evidence.pobCommit,
-    checkpoints: evidence.checkpoints,
-  };
-  if (await digest(JSON.stringify(facts)) !== evidence.oracleSha256) return false;
-  for (const checkpoint of evidence.checkpoints) {
-    if (typeof checkpoint.pobCode !== 'string' ||
-        await digest(checkpoint.pobCode) !== checkpoint.codeSha256) return false;
+  try {
+    const facts = {
+      seedSha256: evidence.seedSha256,
+      gameVersion: evidence.gameVersion,
+      pobCommit: evidence.pobCommit,
+      checkpoints: evidence.checkpoints,
+    };
+    if (await digest(JSON.stringify(facts)) !== evidence.oracleSha256) return false;
+    for (const checkpoint of evidence.checkpoints) {
+      if (typeof checkpoint.pobCode !== 'string' ||
+          await digest(checkpoint.pobCode) !== checkpoint.codeSha256) return false;
+    }
+  } catch {
+    return false;
   }
   return true;
 }

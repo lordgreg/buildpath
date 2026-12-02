@@ -33,9 +33,9 @@ test('legacy booleans and placeholder code cannot publish a build', async () => 
       ratingsEvidence: true,
       checkpoints: [{ id: 'campaign', passed: true, nodes: ['1'], pobCode: 'code' }],
     })}\n`);
-    const first = await compilePoe2Seeds({ seedsDir, verificationDir, outputDir });
+    const first = await compilePoe2Seeds({ seedsDir, verificationDir, outputDir, allowDrafts: true });
     const firstArtifact = await readFile(join(outputDir, `${seed.id}.json`), 'utf8');
-    const second = await compilePoe2Seeds({ seedsDir, verificationDir, outputDir });
+    const second = await compilePoe2Seeds({ seedsDir, verificationDir, outputDir, allowDrafts: true });
     assert.deepEqual(first, second);
     assert.equal(await readFile(join(outputDir, `${seed.id}.json`), 'utf8'), firstArtifact);
     assert.deepEqual(first.index.builds, []);
@@ -57,10 +57,29 @@ test('stale or absent evidence keeps a build out of the verified catalogue', asy
       seedsDir,
       verificationDir: join(temp, 'no-evidence'),
       outputDir,
+      allowDrafts: true,
     });
     assert.deepEqual(index.builds, []);
     const artifact = await readJsonFrom(join(outputDir, `${seed.id}.json`));
     assert.equal(artifact.evidence.status, 'draft');
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+test('production compilation refuses seeds without exact verification inputs', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'poe2-compile-'));
+  try {
+    const seedsDir = join(temp, 'seeds');
+    await mkdir(seedsDir);
+    const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+    await writeFile(join(seedsDir, `${seed.id}.json`), `${JSON.stringify(seed, null, 2)}\n`);
+    await assert.rejects(compilePoe2Seeds({
+      seedsDir,
+      inputsDir: join(temp, 'missing-inputs'),
+      verificationDir: join(temp, 'verification'),
+      outputDir: join(temp, 'generated'),
+    }), /Verification inputs are incomplete/);
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
