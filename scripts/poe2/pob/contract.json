@@ -12,6 +12,7 @@
     "productionEnabled": true,
     "feasibilityIssue": 50,
     "productionIssue": 65,
+    "approvalPermalink": "https://github.com/lordgreg/exilefoundry/issues/65#issuecomment-7358636634",
     "recordedAt": "2026-12-02",
     "approvedBy": "lordgreg",
     "gameVersion": "0.5.0",

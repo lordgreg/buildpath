@@ -2,6 +2,13 @@
 
 ## Decision: scoped production GO
 
+The production GO is the owner authorization recorded in the exact
+[issue #65 approval comment](https://github.com/lordgreg/exilefoundry/issues/65#issuecomment-7358636634).
+The oracle freezes this provenance together with the approved 0.5.0,
+PoB2 v0.23.1 commit and eight-class scope. Missing or changed provenance or a
+wider scope disables production. This approval makes no claim of support for a
+later game patch; unsupported mechanics remain fail-closed.
+
 ## Qualification against the current target (checked 2026-12-02)
 
 The pinned Docker run establishes technical feasibility for the PoB2 measurement

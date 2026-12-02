@@ -11,6 +11,7 @@ test('recorded owner GO enables only the scoped production oracle', () => {
   assert.equal(contract.approval.productionEnabled, true);
   assert.equal(contract.approval.gameVersion, '0.5.0');
   assert.equal(contract.approval.pobVersion, 'v0.23.1');
+  assert.equal(contract.approval.approvalPermalink, 'https://github.com/lordgreg/exilefoundry/issues/65#issuecomment-7358636634');
   assert.equal(contract.approval.classes.length, 8);
   assert.doesNotThrow(() => assertProductionApproval());
 });
@@ -29,6 +30,28 @@ test('changing the recorded owner approval invalidates production', () => {
   contract.approval.productionEnabled = false;
   assert.throws(() => assertProductionApproval(), { code: 'PRODUCTION_NOT_APPROVED' });
   contract.approval.productionEnabled = saved;
+});
+
+test('missing or changed approval provenance fails closed', () => {
+  const saved = contract.approval.approvalPermalink;
+  for (const value of [undefined, 'https://github.com/lordgreg/exilefoundry/issues/65']) {
+    contract.approval.approvalPermalink = value;
+    assert.throws(() => assertProductionApproval(), { code: 'PRODUCTION_NOT_APPROVED' });
+  }
+  contract.approval.approvalPermalink = saved;
+  assert.doesNotThrow(() => assertProductionApproval());
+});
+
+test('scope widening fails closed', () => {
+  const savedClasses = contract.approval.classes;
+  contract.approval.classes = [...savedClasses, 'Marauder'];
+  assert.throws(() => assertProductionApproval(), { code: 'PRODUCTION_NOT_APPROVED' });
+  contract.approval.classes = savedClasses;
+  const savedCommit = contract.commit;
+  contract.commit = 'another-commit';
+  assert.throws(() => assertProductionApproval(), { code: 'PRODUCTION_NOT_APPROVED' });
+  contract.commit = savedCommit;
+  assert.doesNotThrow(() => assertProductionApproval());
 });
 
 test('feasibility issue #50 alone cannot change the approved scope', () => {

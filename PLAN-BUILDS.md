@@ -146,6 +146,11 @@ patch facts, generated artifacts and build verification.
   measurement oracle, as for PoE 1; do not require independent reimplementation
   or client-by-client certification of every calculation. Its output is not
   gameplay validation and does not prove item or quest availability.
+- Production authorization is the owner GO recorded in the exact
+  [approval comment](https://github.com/lordgreg/exilefoundry/issues/65#issuecomment-7358636634).
+  The oracle requires that provenance and the frozen version/class/limitation
+  scope to match; missing or changed approval data fails closed. This does not
+  approve later patches or broader mechanics.
 - Keep gate validation (did the build meet the floors?), the deterministic
   checkpoint grade (is the plan ready?) and editorial gameplay ratings (how
   does it play?) separate. Neither a gate result nor a grade is a gameplay

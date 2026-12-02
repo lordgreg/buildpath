@@ -8,9 +8,11 @@ import { fileURLToPath } from 'node:url';
 const moduleDir = dirname(fileURLToPath(import.meta.url));
 export const contract = JSON.parse(readFileSync(join(moduleDir, 'contract.json'), 'utf8'));
 const productionApproval = Object.freeze({
+  commit: '7d6f530cbdab20389ff8bc6ba97a37ac27f74e41',
   productionEnabled: true,
   productionIssue: 65,
   feasibilityIssue: 50,
+  approvalPermalink: 'https://github.com/lordgreg/exilefoundry/issues/65#issuecomment-7358636634',
   recordedAt: '2026-12-02',
   approvedBy: 'lordgreg',
   gameVersion: '0.5.0',
@@ -33,15 +35,22 @@ export class OracleError extends Error {
 export function assertProductionApproval() {
   const approval = productionApproval;
   const recorded = contract.approval;
-  if (approval.productionEnabled !== true || approval.productionIssue !== 65 ||
+  if (contract.commit !== approval.commit ||
+      approval.productionEnabled !== true || approval.productionIssue !== 65 ||
       approval.feasibilityIssue !== 50 || recorded.productionEnabled !== true ||
       recorded.productionIssue !== approval.productionIssue ||
       recorded.feasibilityIssue !== approval.feasibilityIssue ||
+      recorded.approvalPermalink !== approval.approvalPermalink ||
       recorded.recordedAt !== approval.recordedAt ||
       recorded.approvedBy !== approval.approvedBy ||
       recorded.gameVersion !== approval.gameVersion ||
       recorded.pobVersion !== approval.pobVersion ||
-      JSON.stringify(recorded.classes) !== JSON.stringify(approval.classes)) {
+      JSON.stringify(recorded.classes) !== JSON.stringify(approval.classes) ||
+      JSON.stringify(recorded.limitations) !== JSON.stringify([
+        'No claim of support for PoE 2 versions after 0.5.0.',
+        'Unsupported or unrecognized enabled gems and item modifiers fail closed.',
+        'PoB measurements do not establish gameplay quality, quest availability, or live-game legality.',
+      ])) {
     throw new OracleError('PRODUCTION_NOT_APPROVED',
       'PoE 2 oracle approval does not match the recorded 0.5.0 / PoB2 v0.23.1 scope');
   }
