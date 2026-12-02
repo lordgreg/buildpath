@@ -1,0 +1,42 @@
+name: Validate PoE 2 build artifacts
+
+on:
+  pull_request:
+    paths:
+      - 'src/poe2/builds/**'
+      - 'src/generated/poe2/builds/**'
+      - 'scripts/poe2/**'
+      - 'package.json'
+      - '.github/workflows/validate-poe2-builds.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-poe2-builds-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validate PoE 2 schemas, gates, topology and artifact eligibility
+        run: |
+          node --experimental-strip-types --test \
+            scripts/poe2/pob/oracle.test.mjs \
+            scripts/poe2/builds/validate.test.ts \
+            scripts/poe2/builds/gates.test.mjs \
+            scripts/poe2/builds/compile.test.mjs \
+            scripts/poe2/tree/validate.test.mjs \
+            scripts/poe2/tree/geometry.test.mjs
+          npm run poe2:builds:build
+      - name: Generated PoE 2 build index is current
+        run: git diff --exit-code -- src/generated/poe2/builds

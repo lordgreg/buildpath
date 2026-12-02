@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://exilefoundry.app/schemas/poe2/build.schema.json",
+  "title": "PoE 2 authored build seed",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "game", "gameVersion", "id", "name", "class", "ascendancy", "spirit", "charms", "weaponSets", "skills", "equipment", "requirements", "progression"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "game": { "const": "poe2" },
+    "gameVersion": { "const": "0.5.0" },
+    "id": { "$ref": "#/$defs/id" },
+    "name": { "type": "string", "minLength": 1 },
+    "class": { "type": "string", "enum": ["Ranger", "Huntress", "Warrior", "Mercenary", "Druid", "Witch", "Sorceress", "Monk"] },
+    "ascendancy": { "type": ["string", "null"], "minLength": 1 },
+    "spirit": {
+      "type": "object", "additionalProperties": false, "required": ["enabled"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "allocationNotes": { "type": "string" }
+      }
+    },
+    "charms": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["slot", "item"],
+        "properties": {
+          "slot": { "type": "integer", "minimum": 1 },
+          "item": { "type": "string", "minLength": 1 },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "weaponSets": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["set", "mainHand", "offHand"],
+        "properties": {
+          "set": { "type": "integer", "enum": [1, 2] },
+          "mainHand": { "type": ["string", "null"], "minLength": 1 },
+          "offHand": { "type": ["string", "null"], "minLength": 1 },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "supports", "weaponSet"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "supports": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+          "weaponSet": { "type": ["integer", "null"], "enum": [1, 2, null] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "equipment": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["slot", "item"],
+        "properties": {
+          "slot": { "type": "string", "enum": ["helmet", "bodyArmour", "gloves", "boots", "belt", "amulet", "ring", "weaponSet1MainHand", "weaponSet1OffHand", "weaponSet2MainHand", "weaponSet2OffHand"] },
+          "item": { "type": "string", "minLength": 1 },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "requirements": {
+      "type": "object", "additionalProperties": false, "required": ["attributes", "resources"],
+      "properties": {
+        "attributes": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["attribute", "amount", "appliesTo"],
+            "properties": {
+              "attribute": { "type": "string", "enum": ["strength", "dexterity", "intelligence"] },
+              "amount": { "type": "number", "minimum": 0 },
+              "appliesTo": { "type": "string", "minLength": 1 },
+              "notes": { "type": "string" }
+            }
+          }
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["resource", "amount", "appliesTo"],
+            "properties": {
+              "resource": { "type": "string", "minLength": 1 },
+              "amount": { "type": "number", "minimum": 0 },
+              "appliesTo": { "type": "string", "minLength": 1 },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "progression": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "order", "kind", "trigger", "description"],
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "order": { "type": "integer", "minimum": 1 },
+          "kind": { "type": "string", "enum": ["campaign", "endgame"] },
+          "trigger": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }
+  }
+}

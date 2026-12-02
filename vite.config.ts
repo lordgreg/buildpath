@@ -30,6 +30,7 @@ const PAGE_FILES = {
   tests: 'tests.html',
   build: 'build.html',
   builds: 'builds.html',
+  poe2builds: 'poe2-builds.html',
 } as const;
 
 const NOINDEX_PAGES = new Set<string>(['tests.html']);

@@ -1,0 +1,71 @@
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { validatePoe2Build } from './validate.mjs';
+
+const ROOT = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
+const readJson = async (path: string) => JSON.parse(await readFile(resolve(ROOT, path), 'utf8'));
+const schema = await readJson('src/poe2/builds/schema/build.schema.json');
+
+for (const name of ['valid-campaign.json', 'valid-endgame.json']) {
+  test(`accepts fixture shape: ${name}`, async () => {
+    const seed = await readJson(`scripts/poe2/builds/fixtures/${name}`);
+    assert.deepEqual(validatePoe2Build(seed, schema), { valid: true, errors: [] });
+  });
+}
+
+for (const field of ['flasks', 'pantheon']) {
+  test(`rejects PoE 1-only field: ${field}`, async () => {
+    const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+    seed[field] = [];
+    const result = validatePoe2Build(seed, schema);
+    assert.equal(result.valid, false);
+    assert.match(result.errors.join(' '), new RegExp(field));
+  });
+}
+
+test('rejects nested unknown properties', async () => {
+  const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+  seed.progression[0].unknown = true;
+  const result = validatePoe2Build(seed, schema);
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join(' '), /unknown/i);
+});
+
+test('rejects classes and game versions outside the scoped production approval', async () => {
+  const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+  seed.class = 'Marauder';
+  seed.gameVersion = '0.5.5h';
+  const result = validatePoe2Build(seed, schema);
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join('\n'), /class.*must be equal to one of the allowed values/i);
+  assert.match(result.errors.join('\n'), /gameVersion.*must be equal to constant/i);
+});
+
+test('returns validation errors for malformed progression entries', async () => {
+  const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+  seed.progression = [null, 'not a step', 42, []];
+  assert.doesNotThrow(() => validatePoe2Build(seed, schema));
+  const result = validatePoe2Build(seed, schema);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.length > 0);
+});
+
+test('rejects missing and duplicate authored step IDs and invalid order', async () => {
+  const seed = await readJson('scripts/poe2/builds/fixtures/invalid-progression.json');
+  const result = validatePoe2Build(seed, schema);
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join('\n'), /required property 'id'/i);
+  assert.match(result.errors.join('\n'), /duplicate step id/);
+  assert.match(result.errors.join('\n'), /expected 2 in authored sequence/);
+});
+
+test('never derives IDs from progression triggers', async () => {
+  const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+  seed.progression[0].trigger = 'completely changed trigger';
+  assert.equal(validatePoe2Build(seed, schema).valid, true);
+  seed.progression[0].id = '';
+  assert.equal(validatePoe2Build(seed, schema).valid, false);
+});
