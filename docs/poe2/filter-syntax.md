@@ -74,6 +74,32 @@ The machine-readable form of this rule is
 [`readiness.md`](readiness.md). Do not add a capability to a doc table without
 changing the contract.
 
+### Isolated offline candidate compiler
+
+`src/core/filter/poe2/candidate.ts` provides development/test entry points
+separate from the public game adapter. It does not change `resolveGame()` or
+the capability contract and has no production channel.
+
+The candidate policy is variant-based rather than capability-bucket based. It
+permits only reviewed probe forms: exact `Class`/`BaseType` registry names,
+`WaystoneTier <= 14` and `WaystoneTier >= 15` forms, the observed Show/Hide and
+Continue fixtures, and exact action arguments from the named style probes.
+Unmatched forms fail; no condition or style is dropped or widened. The result
+always carries an offline-beta notice and explicit assumptions.
+
+The registry contains 13 loaded Class names and four loaded BaseType names.
+Only `Waystones` and `Gold` have target match evidence; the other 12 classes and
+three bases are load-accepted only. Candidate notices preserve that distinction.
+`WaystoneTier <= 14` was matched; `>= 15`, its Show branch, and Continue remain
+assumptions.
+This candidate path does not promote those observations or assumptions in the
+shared capability contract and cannot enable production publication.
+
+The starter candidate accepts only Show rules with one exact reviewed name,
+the reviewed teal style arguments, and a single final magenta Show fallback.
+The composed rules still need target-client tests; this is a separate policy
+from exact probe replay and from the public capability contract.
+
 ## Target-client observations (build 26744644)
 
 On 2026-12-01 the desktop owner manually loaded the probes in the Steam/Proton
