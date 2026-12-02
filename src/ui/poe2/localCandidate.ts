@@ -1,5 +1,9 @@
 import generated from '../../generated/poe2/presets.json';
-import { preparePoe2StarterFilter } from '../../core/filter/poe2/starter.ts';
+import {
+  POE2_CANDIDATE_FORMAT_VERSION,
+  poe2CandidateHeader,
+  preparePoe2StarterFilter,
+} from '../../core/filter/poe2/starter.ts';
 import type { Poe2Rule } from '../../core/filter/poe2/types.ts';
 import { poe2FilterFileName, validatePoe2ArtifactOwnership } from '../../sync/poe2File.ts';
 import { APP_VERSION } from '../../version.ts';
@@ -14,8 +18,6 @@ export const POE2_LOCAL_CATALOGUE_IDS = POE2_LOCAL_CATALOGUE
   ? poe2CatalogueIds(POE2_LOCAL_CATALOGUE)
   : undefined;
 export const POE2_PRESET_VERSION = generated.version;
-
-const FORMAT_VERSION = 1;
 
 function failure(message: string) {
   return { ok: false as const, diagnostics: [{ line: 0, message }] };
@@ -39,12 +41,7 @@ export function compileLocalPoe2Filter(input: {
       : [{ condition: 'BaseType', operator: '==', value: rule.BaseType as string }],
     styles: [{ action: 'SetBorderColor', values: [0, 240, 190, 255] }],
   }));
-  const header = [
-    `# BuildPath ${APP_VERSION} - filter format ${FORMAT_VERSION}`,
-    '# Game: poe2',
-    `# Presets: ${POE2_PRESET_VERSION}`,
-    '# Candidate: local-only',
-  ];
+  const header = poe2CandidateHeader(APP_VERSION, POE2_PRESET_VERSION);
   const prepared = preparePoe2StarterFilter(state, custom, header);
   if (!prepared.ok) return prepared;
 
@@ -53,7 +50,7 @@ export function compileLocalPoe2Filter(input: {
     compiled: true,
     game: 'poe2',
     appVersion: APP_VERSION,
-    formatVersion: FORMAT_VERSION,
+    formatVersion: POE2_CANDIDATE_FORMAT_VERSION,
     presetVersion: POE2_PRESET_VERSION,
     fileName: poe2FilterFileName(`${title}-${state.phase}-${state.strictness}`),
     text: prepared.text,
