@@ -71,6 +71,16 @@ If a declared fact moves, the section becomes `stale` and the build compiles bac
 3. Commit, tag `v<version>` (annotated), and push both the commit and tag with `git push origin master --follow-tags`. An unpushed tag is not visible to GitHub.
 4. The release workflow (`.github/workflows/release.yml`) creates the GitHub Release from the matching `CHANGELOG.md` section. The deploy workflow runs `npm test` and `npm run build`, then publishes to Pages.
 
+## Repository status badges
+
+The README shows three GitHub Actions badges at the top:
+
+- **CI** (`.github/workflows/ci.yml`) — the test suite on a pull request.
+- **Validate builds** (`.github/workflows/validate-builds.yml`) — the PoB drift and build-pipeline checks, run when a build input changes.
+- **Deploy to GitHub Pages** (`.github/workflows/deploy.yml`) — the publish run for `master`. It reflects the last deployment from `master`, not the last pull request, so a red badge means the live site is behind its source.
+
+All three are native GitHub badges linked to the workflow's Actions page; no third-party badge service is used.
+
 ## Coding conventions
 
 - **Framework boundary** — `src/core/` must not import React.
