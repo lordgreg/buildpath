@@ -185,17 +185,10 @@ export function contractPoe2Policy(channel: 'beta' | 'production'): Poe2Policy {
     id: 'contract',
     channel,
     authorizeCondition(condition) {
-      // Class and BaseType are target-verified but not beta-enabled.
-      // They are allowed only in specific rule combinations (checked in authorizeRuleAction).
-      if (condition.condition === 'Class' || condition.condition === 'BaseType') {
-        if (!isPoe2RegistryName(condition.condition, condition.value)) {
-          return `Unknown ${condition.condition} value "${condition.value}" fails closed`;
-        }
-        // Allow registry-validated names; rule-level policy restricts combinations.
-        return null;
+      if (!enabled(CAPABILITY[condition.condition])) {
+        return `${condition.condition} is not enabled on the ${channel} contract`;
       }
       if (condition.condition === 'WaystoneTier') {
-        if (!enabled('map-tier')) return 'WaystoneTier is not enabled on the ${channel} contract';
         if (!((condition.operator === '<=' && condition.value === 14) ||
               (condition.operator === '>=' && condition.value === 15))) {
           return 'WaystoneTier operator/value variant is not enabled by the evidence contract';
@@ -212,21 +205,18 @@ export function contractPoe2Policy(channel: 'beta' | 'production'): Poe2Policy {
         return 'A rule without conditions is not enabled by the evidence contract';
       }
       // Class and BaseType are only allowed in specific reviewed combinations.
-      const hasClass = rule.conditions.some((c) => c.condition === 'Class');
-      const hasBaseType = rule.conditions.some((c) => c.condition === 'BaseType');
       const hasWaystoneTier = rule.conditions.some((c) => c.condition === 'WaystoneTier');
       const hasWaystoneClass = rule.conditions.some(
         (c) => c.condition === 'Class' && c.value === 'Waystones',
       );
       // WaystoneTier conditions must be paired with Class==Waystones.
-      if (hasWaystoneTier && !hasWaystoneClass) {
-        return 'WaystoneTier condition requires Class == "Waystones" in the same rule';
+      if (hasWaystoneTier && (
+        !hasWaystoneClass || rule.conditions.length !== 2 || rule.action !== 'Show'
+      )) {
+        return 'The WaystoneTier rule requires exactly Class == "Waystones" and the tier condition in a Show rule';
       }
       // Class/BaseType without WaystoneTier: only the exact reviewed probe variants allowed.
-      if ((hasClass || hasBaseType) && !hasWaystoneTier) {
-        // The exact reviewed variants are: Show with single Class/BaseType + green border.
-        // This is enforced by the candidate policy; contract policy only allows the
-        // WaystoneTile combination. Other Class/BaseType rules are not enabled on contract.
+      if (!hasWaystoneTier) {
         return 'Class/BaseType conditions without WaystoneTier are not enabled on the contract';
       }
       if (rule.continue) {
