@@ -23,6 +23,35 @@ local ok, failure = pcall(function()
   }
   local className = build.spec and build.spec.curClassName
   local treeVersion = build.spec and build.spec.treeVersion
+  local spec = build.spec
+  local allocatedNodeIds = {}
+  local allocatedNodes = {}
+  local weaponSetNodes = { [1] = {}, [2] = {} }
+  for nodeId, node in pairs(spec and spec.allocNodes or {}) do
+    local id = tonumber(nodeId)
+    if not id then
+      unsupported[#unsupported + 1] = "non-numeric allocated passive node id: " .. tostring(nodeId)
+    else
+      allocatedNodeIds[#allocatedNodeIds + 1] = id
+      local allocMode = tonumber(node.allocMode) or 0
+      allocatedNodes[#allocatedNodes + 1] = {
+        id = id,
+        name = tostring(node.name or ""),
+        allocMode = allocMode,
+      }
+      if allocMode == 1 or allocMode == 2 then
+        weaponSetNodes[allocMode][#weaponSetNodes[allocMode] + 1] = id
+      elseif allocMode ~= 0 then
+        unsupported[#unsupported + 1] = "unsupported passive allocation mode: " .. tostring(allocMode)
+      end
+    end
+  end
+  table.sort(allocatedNodeIds)
+  table.sort(allocatedNodes, function(a, b) return a.id < b.id end)
+  table.sort(weaponSetNodes[1])
+  table.sort(weaponSetNodes[2])
+  local classData = spec and spec.tree and spec.tree.classes and spec.tree.classes[spec.curClassId]
+  local ascendancyData = classData and classData.classes and classData.classes[spec.curAscendClassId]
   if not supportedClasses[className] then
     unsupported[#unsupported + 1] = "class outside approved scope: " .. tostring(className)
   end
@@ -121,7 +150,18 @@ local ok, failure = pcall(function()
     gameVersion = "0.5.0",
     pobVersion = "v0.23.1",
     class = className,
+    classId = spec and tonumber(spec.curClassId),
+    classInternalId = classData and classData.integerId,
+    ascendancy = spec and spec.curAscendClassName,
+    ascendancyId = spec and tonumber(spec.curAscendClassId),
+    ascendancyInternalId = ascendancyData and ascendancyData.internalId,
     tree = treeVersion,
+    allocatedNodeIds = allocatedNodeIds,
+    allocatedNodes = allocatedNodes,
+    weaponSetAssignments = {
+      { weaponSet = 1, nodeIds = weaponSetNodes[1] },
+      { weaponSet = 2, nodeIds = weaponSetNodes[2] },
+    },
     level = tonumber(build.characterLevel),
     skill = build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.name,
     metrics = metrics,
