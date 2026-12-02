@@ -7,7 +7,11 @@ vi.mock('./Poe2TreeThumbnail.tsx', () => ({
     createElement('div', { 'data-tree-label': label }, `Allocated nodes: ${nodes.join(', ')}`),
 }));
 
-import { Checkpoint } from './Poe2GuidesPage.tsx';
+import {
+  Checkpoint,
+  guideAnchorHash,
+  parsePoe2GuideHash,
+} from './Poe2GuidesPage.tsx';
 
 describe('PoE 2 checkpoint evidence rendering', () => {
   it('renders canonical measurements and allocated node IDs', () => {
@@ -26,5 +30,33 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(markup).toContain('4.6k');
     expect(markup).toContain('campaign-start passive tree');
     expect(markup).toContain('Allocated nodes: 123, 456');
+  });
+});
+
+describe('PoE 2 guide hash navigation', () => {
+  it('keeps the selected build while navigating to progression and checkpoint anchors', () => {
+    const stepHash = guideAnchorHash('spark-build', 'step-campaign-start');
+    expect(stepHash).toBe('#step-campaign-start&build=spark-build');
+    expect(parsePoe2GuideHash(stepHash)).toEqual({
+      buildId: 'spark-build',
+      anchorId: 'step-campaign-start',
+    });
+
+    const checkpointHash = guideAnchorHash('spark-build', 'checkpoint-campaign-start');
+    expect(parsePoe2GuideHash(checkpointHash)).toEqual({
+      buildId: 'spark-build',
+      anchorId: 'checkpoint-campaign-start',
+    });
+  });
+
+  it('preserves legacy build-only links and handles malformed encoding safely', () => {
+    expect(parsePoe2GuideHash('#build=spark-build')).toEqual({
+      buildId: 'spark-build',
+      anchorId: null,
+    });
+    expect(parsePoe2GuideHash('#step-campaign&build=%E0%A4%A')).toEqual({
+      buildId: null,
+      anchorId: 'step-campaign',
+    });
   });
 });
