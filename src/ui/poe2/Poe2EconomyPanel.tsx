@@ -7,9 +7,28 @@ export function Poe2EconomyPanel({
   economy,
   now,
 }: {
-  economy: Poe2EconomySnapshot;
+  economy: Poe2EconomySnapshot | null;
   now?: number;
 }) {
+  if (!economy) {
+    return (
+      <section
+        aria-labelledby="poe2-economy-heading"
+        className="rounded-xl border border-amber-500/40 bg-ink-800/40 px-4 py-3"
+      >
+        <h2
+          id="poe2-economy-heading"
+          className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+        >
+          PoE 2 economy
+        </h2>
+        <p className="mt-2 text-[11px] leading-relaxed text-amber-300">
+          The committed PoE 2 economy snapshot could not be read. Currency
+          tiers are unavailable; the builder and filters still work.
+        </p>
+      </section>
+    );
+  }
   const freshness = poe2EconomyFreshness(economy, now);
   const currencyCount = Object.keys(economy.tiers.currency).length;
   return (

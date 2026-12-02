@@ -19,8 +19,8 @@ const snapshot: Poe2EconomySnapshot = {
 
 describe('PoE 2 economy artifact', () => {
   it('parses the committed currency-only snapshot', () => {
-    expect(POE2_ECONOMY.league.name).toBe('Forbidden Rites');
-    expect(Object.keys(POE2_ECONOMY.tiers.currency)).toContain('Divine Orb');
+    expect(POE2_ECONOMY?.league.name).toBe('Forbidden Rites');
+    expect(Object.keys(POE2_ECONOMY?.tiers.currency ?? {})).toContain('Divine Orb');
     expect(parsePoe2Economy(snapshot)).toEqual(snapshot);
   });
 

@@ -38,7 +38,7 @@ const BETA_NOTICE = getPoe2BetaNotice();
 
 export interface Poe2BuilderProps {
   catalogue: Poe2Catalogue;
-  economy?: Poe2EconomySnapshot;
+  economy?: Poe2EconomySnapshot | null;
   initialState?: Poe2CandidateState;
   presetVersion?: string;
   /** The local candidate compiler. The builder never writes an unchecked file. */

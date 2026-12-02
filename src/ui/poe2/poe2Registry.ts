@@ -1,8 +1,11 @@
 import registry from '../../../docs/poe2/filter-registry.json';
+import evidence from '../../../docs/poe2/registry-review.json';
 
 export interface Poe2Registry {
   classes: readonly string[];
   bases: readonly string[];
+  /** Names with a positive target-client match, not merely load acceptance. */
+  matched: readonly string[];
 }
 
 /**
@@ -14,6 +17,14 @@ export function getPoe2Registry(): Poe2Registry {
   return {
     classes: registry.classes,
     bases: registry.bases,
+    matched: [
+      ...evidence.classes
+        .filter(({ clientMatch }) => clientMatch === 'matched')
+        .map(({ name }) => name),
+      ...evidence.bases
+        .filter(({ clientMatch }) => clientMatch === 'matched')
+        .map(({ name }) => name),
+    ],
   };
 }
 
