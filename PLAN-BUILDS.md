@@ -116,13 +116,24 @@ say that, not the reverse.
 
 ### 4.1 PoE 2 guide verification
 
-**Approved, not implemented.** The
+**Approved, scoped production GO.** The
 [multi-game decision](./PLAN.md#11-multi-game-architecture-decision) keeps
 filters and guides on the same site but gives PoE 2 independent game data,
 patch facts, generated artifacts and build verification.
 
-- Publish a PoE 2 guide as verified only with a pinned verifier and current
-  PoE 2 patch facts. Measure the advertised progression, reproduce the
+- The initial supported scope is PoE 2 **0.5.0 (Return of the Ancients)**,
+  measured with PoB2 **v0.23.1**
+  (`7d6f530cbdab20389ff8bc6ba97a37ac27f74e41`). This is the latest published
+  PoB2 release checked on 2026-12-02. Later game patches, including 0.5.5h,
+  are out of scope until the pinned PoB data is deliberately advanced and
+  re-reviewed.
+- Restrict verified builds to the eight classes represented by the pinned
+  PoB2 tree: Ranger, Huntress, Warrior, Mercenary, Druid, Witch, Sorceress and
+  Monk. Only PoB-resolvable skills, supports, tree allocations, items and
+  modifiers admitted by the build-generation allowlist are eligible. Fail a
+  build closed when required content is unknown or unsupported.
+- Publish a PoE 2 guide as verified only with the pinned verifier and matching
+  game patch facts. Measure the advertised progression, reproduce the
   results within documented tolerances, and publish a report showing all
   required calibrated gates pass at every measured checkpoint. Publish a
   build code that round-trips through the verifier: what the player imports
@@ -130,10 +141,16 @@ patch facts, generated artifacts and build verification.
   unreproducible evidence means no verified publication. Do not substitute
   PoE 1 data, thresholds or measurements, or publish estimates as verified.
 - The [#50 feasibility check](https://github.com/lordgreg/exilefoundry/issues/50)
-  tests pinned headless Path of Building 2 against desktop measurements,
-  repeatability and state isolation. A NO-GO blocks verified PoE 2 guides,
-  not PoE 2 filters or any PoE 1 feature. This decision does not record a
-  feasibility result or prescribe PoE 2 checkpoints, metrics or thresholds.
+  established pinned headless PoB2 technical feasibility, repeatability,
+  state isolation and fixture agreement with its desktop UI. Treat PoB2 as the
+  measurement oracle, as for PoE 1; do not require independent reimplementation
+  or client-by-client certification of every calculation. Its output is not
+  gameplay validation and does not prove item or quest availability.
+- Production authorization is the owner GO recorded in the exact
+  [approval comment](https://github.com/lordgreg/exilefoundry/issues/65#issuecomment-7358636634).
+  The oracle requires that provenance and the frozen version/class/limitation
+  scope to match; missing or changed approval data fails closed. This does not
+  approve later patches or broader mechanics.
 - Keep gate validation (did the build meet the floors?), the deterministic
   checkpoint grade (is the plan ready?) and editorial gameplay ratings (how
   does it play?) separate. Neither a gate result nor a grade is a gameplay

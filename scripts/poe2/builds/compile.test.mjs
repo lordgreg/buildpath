@@ -1,0 +1,90 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { compilePoe2Seeds } from './compile.mjs';
+
+const ROOT = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
+const readJson = async (path) => JSON.parse(await readFile(resolve(ROOT, path), 'utf8'));
+
+test('legacy booleans and placeholder code cannot publish a build', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'poe2-compile-'));
+  try {
+    const seedsDir = join(temp, 'seeds');
+    const verificationDir = join(temp, 'verification');
+    const outputDir = join(temp, 'generated');
+    await mkdir(seedsDir);
+    await mkdir(verificationDir);
+    const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+    const seedBytes = `${JSON.stringify(seed, null, 2)}\n`;
+    await writeFile(join(seedsDir, `${seed.id}.json`), seedBytes);
+    const { createHash } = await import('node:crypto');
+    const seedSha256 = createHash('sha256').update(seedBytes).digest('hex');
+    await writeFile(join(verificationDir, `${seed.id}.json`), `${JSON.stringify({
+      status: 'pass',
+      gameVersion: '0.5.0',
+      pobCommit: '7d6f530cbdab20389ff8bc6ba97a37ac27f74e41',
+      seedSha256,
+      allCheckpointsPassed: true,
+      codeRoundTripPassed: true,
+      independentReview: true,
+      ratingsEvidence: true,
+      checkpoints: [{ id: 'campaign', passed: true, nodes: ['1'], pobCode: 'code' }],
+    })}\n`);
+    const first = await compilePoe2Seeds({ seedsDir, verificationDir, outputDir, allowDrafts: true });
+    const firstArtifact = await readFile(join(outputDir, `${seed.id}.json`), 'utf8');
+    const second = await compilePoe2Seeds({ seedsDir, verificationDir, outputDir, allowDrafts: true });
+    assert.deepEqual(first, second);
+    assert.equal(await readFile(join(outputDir, `${seed.id}.json`), 'utf8'), firstArtifact);
+    assert.deepEqual(first.index.builds, []);
+    assert.equal(first.artifacts[0].evidence.status, 'draft');
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+test('stale or absent evidence keeps a build out of the verified catalogue', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'poe2-compile-'));
+  try {
+    const seedsDir = join(temp, 'seeds');
+    const outputDir = join(temp, 'generated');
+    await mkdir(seedsDir);
+    const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+    await writeFile(join(seedsDir, `${seed.id}.json`), `${JSON.stringify(seed, null, 2)}\n`);
+    const { index } = await compilePoe2Seeds({
+      seedsDir,
+      verificationDir: join(temp, 'no-evidence'),
+      outputDir,
+      allowDrafts: true,
+    });
+    assert.deepEqual(index.builds, []);
+    const artifact = await readJsonFrom(join(outputDir, `${seed.id}.json`));
+    assert.equal(artifact.evidence.status, 'draft');
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+test('production compilation refuses seeds without exact verification inputs', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'poe2-compile-'));
+  try {
+    const seedsDir = join(temp, 'seeds');
+    await mkdir(seedsDir);
+    const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+    await writeFile(join(seedsDir, `${seed.id}.json`), `${JSON.stringify(seed, null, 2)}\n`);
+    await assert.rejects(compilePoe2Seeds({
+      seedsDir,
+      inputsDir: join(temp, 'missing-inputs'),
+      verificationDir: join(temp, 'verification'),
+      outputDir: join(temp, 'generated'),
+    }), /Verification inputs are incomplete/);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+async function readJsonFrom(path) {
+  return JSON.parse(await readFile(path, 'utf8'));
+}

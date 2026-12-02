@@ -1,0 +1,14 @@
+{
+  "source": {
+    "repository": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
+    "commit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+    "path": "src/TreeData/0_5/tree.json",
+    "blobSha1": "61655e3c4c1753f057e0cdfdfc1dfa75e75a7a3c",
+    "byteLength": 1910409
+  },
+  "expectedCounts": {
+    "classes": 8,
+    "nodes": 4914,
+    "rootEdges": 6
+  }
+}

@@ -1,0 +1,247 @@
+import { useEffect, useState } from 'react';
+import buildIndex from '../../generated/poe2/builds/index.json';
+import SiteFooter from '../SiteFooter.tsx';
+import SiteHeader from '../SiteHeader.tsx';
+import {
+  POE2_PRODUCTION_VERSION,
+  selectVerifiedPoe2Builds,
+  type Poe2BuildArtifact,
+  type Poe2BuildIndex,
+  type Poe2CheckpointEvidence,
+  type Poe2CatalogueResult,
+} from '../../poe2/builds/catalogue.ts';
+import Poe2TreeThumbnail from './Poe2TreeThumbnail.tsx';
+
+const generatedArtifacts = import.meta.glob('../../generated/poe2/builds/*.json', {
+  eager: true,
+  import: 'default',
+}) as Record<string, unknown>;
+
+const files = Object.fromEntries(
+  Object.entries(generatedArtifacts)
+    .filter(([path]) => !path.endsWith('/index.json'))
+    .map(([path, value]) => [path.slice(path.lastIndexOf('/') + 1), value]),
+);
+
+const emptyCatalogue: Poe2CatalogueResult = { builds: [], rejected: [] };
+const dps = (value: number) => value >= 1_000_000
+  ? `${(value / 1_000_000).toFixed(2)}M`
+  : value >= 1_000 ? `${(value / 1_000).toFixed(1)}k` : String(value);
+
+function currentBuildId(): string | null {
+  const match = window.location.hash.match(/(?:^#|&)build=([^&]+)/);
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+export function Checkpoint({
+  checkpoint,
+}: {
+  checkpoint: Poe2CheckpointEvidence;
+}) {
+  const entries = Object.entries(checkpoint.measurements ?? {}).filter(([, value]) => Number.isFinite(value));
+  const allocatedNodes = checkpoint.allocatedNodeIds?.map(String) ?? [];
+  return (
+    <section id={`checkpoint-${checkpoint.id}`} className="scroll-mt-24 rounded-lg border border-ink-700 bg-ink-900/40 p-4">
+      <h3 className="font-semibold text-white">{checkpoint.id}</h3>
+      <p className="mt-1 text-xs text-emerald-300">PoB gate checks passed</p>
+      {entries.length > 0 && (
+        <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {entries.map(([key, value]) => (
+            <div key={key}>
+              <dt className="text-[10px] uppercase tracking-wide text-zinc-500">{key}</dt>
+              <dd className="text-sm text-zinc-200">{/dps/i.test(key) ? dps(value) : value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {allocatedNodes.length > 0 && (
+        <div className="mt-4">
+          <Poe2TreeThumbnail nodes={allocatedNodes} label={`${checkpoint.id} passive tree`} />
+        </div>
+      )}
+      <div className="mt-4"><CopyPoBCode code={checkpoint.pobCode} /></div>
+    </section>
+  );
+}
+
+function CopyPoBCode({ code }: { code?: string }) {
+  const [fallback, setFallback] = useState(false);
+  const [message, setMessage] = useState('');
+  if (!code) return <p className="text-sm text-zinc-500">No PoB2 code is attached to this checkpoint.</p>;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setMessage('PoB2 code copied.');
+      setFallback(false);
+    } catch {
+      setMessage('Clipboard unavailable. Select and copy the code below.');
+      setFallback(true);
+    }
+  };
+  return (
+    <div className="space-y-2">
+      <button type="button" onClick={() => void copy()}
+        className="rounded border border-gold-400/40 px-3 py-1.5 text-sm text-gold-200 hover:bg-gold-400/10">
+        Copy PoB2 code
+      </button>
+      <p role="status" className="text-xs text-zinc-400">{message}</p>
+      {fallback && <textarea aria-label="PoB2 build code" readOnly value={code}
+        className="min-h-24 w-full rounded border border-ink-600 bg-ink-950 p-2 font-mono text-xs" />}
+    </div>
+  );
+}
+
+function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
+  const steps = [...build.progression].sort((a, b) => a.order - b.order);
+  return (
+    <main className="mx-auto max-w-5xl space-y-8 px-5 py-10 sm:px-8">
+      <a href="./poe2-builds.html" className="text-sm text-gold-300 hover:text-gold-100">← PoE 2 Guides</a>
+      <header>
+        <p className="text-xs uppercase tracking-[0.18em] text-zinc-500">
+          PoE 2 {build.gameVersion} / {build.class}{build.ascendancy ? ` / ${build.ascendancy}` : ''}
+        </p>
+        <h1 className="mt-2 text-3xl font-semibold text-white">{build.name}</h1>
+        <p className="mt-2 text-sm text-zinc-400">
+          Measured by PoB2 {build.evidence.pobVersion}. Calculator results are not gameplay ratings.
+        </p>
+      </header>
+
+      <section aria-labelledby="progression-heading">
+        <h2 id="progression-heading" className="text-xl font-semibold text-white">Progression</h2>
+        <nav aria-label="Guide steps" className="mt-3 flex flex-wrap gap-2">
+          {steps.map((step) => (
+            <a key={step.id} href={`#step-${step.id}`}
+              className="rounded border border-ink-700 px-3 py-1.5 text-sm text-zinc-300 hover:border-gold-400/50">
+              {step.id}
+            </a>
+          ))}
+        </nav>
+        <ol className="mt-4 space-y-3">
+          {steps.map((step) => (
+            <li key={step.id} id={`step-${step.id}`} className="scroll-mt-24 border-l-2 border-gold-500/50 pl-4">
+              <h3 className="font-medium text-white">{step.id}</h3>
+              <p className="text-xs text-zinc-500">{step.trigger}</p>
+              <p className="mt-1 text-sm text-zinc-300">{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="skills-heading">
+        <h2 id="skills-heading" className="text-xl font-semibold text-white">Skills and supports</h2>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          {build.skills.map((skill, index) => (
+            <li key={`${skill.name}-${index}`} className="rounded border border-ink-700 p-3">
+              <p className="font-medium text-zinc-100">{skill.name}</p>
+              <p className="mt-1 text-xs text-zinc-400">
+                {skill.supports.length ? skill.supports.join(' · ') : 'No supports listed'}
+                {skill.weaponSet ? ` · Weapon set ${skill.weaponSet}` : ''}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {build.equipment.length > 0 && (
+        <section aria-labelledby="equipment-heading">
+          <h2 id="equipment-heading" className="text-xl font-semibold text-white">Equipment</h2>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {build.equipment.map((item, index) => (
+              <li key={`${item.slot}-${index}`} className="rounded border border-ink-700 p-3">
+                <span className="text-xs text-zinc-500">{item.slot}</span>
+                <p className="text-sm text-zinc-200">{item.item}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section aria-labelledby="evidence-heading" className="space-y-4">
+        <h2 id="evidence-heading" className="text-xl font-semibold text-white">Measured checkpoints</h2>
+        <nav aria-label="Measured checkpoints" className="flex flex-wrap gap-2">
+          {build.evidence.checkpoints.map((entry) => (
+            <a key={entry.id} href={`#checkpoint-${entry.id}`}
+              className="rounded border border-ink-700 px-3 py-1 text-xs text-zinc-300 hover:border-gold-400/50">
+              {entry.id}
+            </a>
+          ))}
+        </nav>
+        {build.evidence.checkpoints.map((entry) => (
+          <Checkpoint key={entry.id} checkpoint={entry} />
+        ))}
+      </section>
+
+      <aside className="rounded-lg border border-ink-700 bg-ink-900/30 p-4 text-sm text-zinc-400">
+        Supported scope: PoE 2 0.5.0 and PoB2 v0.23.1. No claim is made for later patches, quest
+        availability, actual item drops or gameplay performance. Ratings are separate from PoB gates.
+      </aside>
+    </main>
+  );
+}
+
+export default function Poe2GuidesPage() {
+  const [buildId, setBuildId] = useState(currentBuildId);
+  const [catalogue, setCatalogue] = useState(emptyCatalogue);
+  const builds = catalogue.builds;
+  const selected = builds.find((build) => build.id === buildId);
+  useEffect(() => {
+    let active = true;
+    void selectVerifiedPoe2Builds(buildIndex as unknown as Poe2BuildIndex, files)
+      .then((result) => { if (active) setCatalogue(result); });
+    const update = () => setBuildId(currentBuildId());
+    window.addEventListener('hashchange', update);
+    return () => {
+      active = false;
+      window.removeEventListener('hashchange', update);
+    };
+  }, []);
+
+  return (
+    <>
+      <SiteHeader active="poe2builds" game="poe2" />
+      {selected ? <BuildGuide build={selected} /> : (
+        <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+          <p className="text-xs uppercase tracking-[0.18em] text-gold-300">Scoped verified catalogue</p>
+          <h1 className="mt-2 text-3xl font-semibold text-white">Path of Exile 2 Guides</h1>
+          <p className="mt-2 max-w-3xl text-sm text-zinc-400">
+            Measurements use PoB2 v0.23.1 for PoE 2 {POE2_PRODUCTION_VERSION}. Guides are limited to
+            the eight classes and supported mechanics in that pinned data set.
+          </p>
+          {catalogue.rejected.length > 0 && (
+            <p role="alert" className="mt-5 rounded border border-rose-700/50 p-3 text-sm text-rose-200">
+              Some catalogue entries were excluded because their evidence or pin did not match.
+            </p>
+          )}
+          {builds.length === 0 ? (
+            <section className="mt-8 rounded-xl border border-ink-700 bg-ink-900/40 p-6">
+              <h2 className="text-lg font-semibold text-white">No verified PoE 2 guides are published yet.</h2>
+              <p className="mt-2 text-sm text-zinc-400">
+                Drafts stay hidden until every checkpoint passes, the exported PoB2 code reloads,
+                and independent review and rating evidence are recorded.
+              </p>
+            </section>
+          ) : (
+            <ul className="mt-8 grid gap-4 md:grid-cols-2">
+              {builds.map((build) => (
+                <li key={build.id} className="rounded-xl border border-ink-700 bg-ink-900/40 p-5">
+                  <p className="text-xs text-zinc-500">{build.class}{build.ascendancy ? ` / ${build.ascendancy}` : ''}</p>
+                  <a href={`#build=${encodeURIComponent(build.id)}`}
+                    className="mt-1 block text-xl font-semibold text-white underline-offset-4 hover:underline">
+                    {build.name}
+                  </a>
+                  <p className="mt-2 text-sm text-zinc-400">
+                    {build.skills.map((skill) => skill.name).join(' · ')}
+                  </p>
+                  <p className="mt-3 text-xs text-emerald-300">
+                    {build.evidence.checkpoints.length} measured checkpoints passed
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </main>
+      )}
+      <SiteFooter />
+    </>
+  );
+}

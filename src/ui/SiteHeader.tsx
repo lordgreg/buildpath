@@ -4,10 +4,11 @@ import { REPO_URL, SITE_NAME } from '../core/site.ts';
 import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
 import SiteSearch from './SiteSearch.tsx';
 
-export type SitePage = 'filter' | 'builds' | 'build' | 'demo' | 'changelog' | 'tests';
+export type SitePage = 'filter' | 'builds' | 'build' | 'poe2builds' | 'demo' | 'changelog' | 'tests';
 
 const LINKS: { id: SitePage; href: string; label: string }[] = [
   { id: 'builds', href: './', label: 'Builds' },
+  { id: 'poe2builds', href: './poe2-builds.html', label: 'PoE 2 Guides' },
   { id: 'filter', href: './filter.html', label: 'Filter' },
 ];
 
@@ -65,7 +66,7 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
             {SITE_NAME}
           </span>
           <span className="hidden text-[9px] font-semibold uppercase tracking-[0.24em] text-gold-400/90 sm:inline">
-            {gameHash ? 'Path of Exile 2 beta' : 'Path of Exile 1'}
+            {game === 'poe2' ? 'Path of Exile 2 guides' : gameHash ? 'Path of Exile 2 beta' : 'Path of Exile 1'}
           </span>
         </a>
 
@@ -91,7 +92,7 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
                     : 'rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
                 }
               >
-                {link.id === 'builds' && gameHash ? 'PoE 1 Builds' : link.label}
+            {link.id === 'builds' && gameHash ? 'PoE 1 Builds' : link.label}
               </a>
             );
           })}
@@ -101,7 +102,7 @@ export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage
           >
             Docs
           </a>
-          {!gameHash && <SiteSearch />}
+          {!gameHash && game === 'poe1' && <SiteSearch />}
           <a
             href={REPO_URL}
             target="_blank"
