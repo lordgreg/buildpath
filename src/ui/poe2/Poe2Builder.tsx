@@ -31,6 +31,7 @@ import {
   type Poe2SavedBuild,
 } from './savedBuilds.ts';
 import Poe2SavePanel from '../save/Poe2SavePanel.tsx';
+import SiteHeader from '../SiteHeader.tsx';
 import type { Poe2CompileResult, Poe2ExportAdapter } from './export.ts';
 
 const BETA_NOTICE = getPoe2BetaNotice();
@@ -254,6 +255,7 @@ export function Poe2Builder({
 
   return (
     <div className="min-h-dvh">
+      <SiteHeader active="filter" game="poe2" />
       <div className="mx-auto flex max-w-6xl flex-col px-5 py-8 pb-28 sm:px-8 sm:py-12 lg:pb-12">
         <header>
           <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.28em] text-gold-400">

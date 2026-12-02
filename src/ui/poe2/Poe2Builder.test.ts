@@ -87,6 +87,6 @@ describe('PoE 2 builder UI', () => {
   it('does not offer a PoE 2 guide link and states that none are published', () => {
     const html = render();
     expect(html).toContain('No PoE 2 guides are published');
-    expect(html).not.toContain('href="');
+    expect(html).not.toContain('build.html');
   });
 });
