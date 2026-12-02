@@ -5,7 +5,9 @@ on:
     paths:
       - 'src/poe2/builds/**'
       - 'src/generated/poe2/builds/**'
+      - 'src/generated/poe2/tree-geometry.json'
       - 'scripts/poe2/**'
+      - 'scripts/spikes/pob2/**'
       - 'package.json'
       - '.github/workflows/validate-poe2-builds.yml'
   workflow_dispatch:
@@ -25,7 +27,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 22.23.1
           cache: npm
       - run: npm ci
       - name: Validate PoE 2 schemas, gates, topology and artifact eligibility
@@ -40,3 +42,5 @@ jobs:
           npm run poe2:builds:build
       - name: Generated PoE 2 build index is current
         run: git diff --exit-code -- src/generated/poe2/builds
+      - name: Pinned PoB2 runtime integration
+        run: npm run poe2:pob:integration

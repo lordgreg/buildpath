@@ -42,7 +42,7 @@ trap cleanup EXIT HUP INT TERM
 cat >"$wrapper" <<'WRAPPER'
 #!/bin/sh
 set -eu
-repo=${1%/scripts/spikes/pob2/probe.lua}
+repo=${POB2_REPO_ROOT:?POB2_REPO_ROOT is required}
 exec docker run --rm --network none \
   --security-opt label=disable \
   --mount "type=bind,src=$repo,dst=$repo" \
@@ -50,6 +50,8 @@ exec docker run --rm --network none \
   --workdir "$repo/.cache/poe2-spike/upstream/src" \
   --env LUA_PATH='./?.lua;../runtime/lua/?.lua;../runtime/lua/?/init.lua;/usr/local/share/lua/5.1/?.lua;/usr/local/share/lua/5.1/?/init.lua;;' \
   --env LUA_CPATH='/usr/local/lib/lua/5.1/?.so;;' \
+  --env POB2_LUA_UTF8_DIR=/usr/local/lib/lua/5.1 \
+  --env POB2_SOURCE="$repo/.cache/poe2-spike/upstream" \
   --env POB2_SPIKE="$repo/scripts/spikes/pob2" \
   exilefoundry-pob2-qualification:alpine-3.18-luajit-2.1.1767980792-lua-utf8-0.3.0 "$@"
 WRAPPER
@@ -57,5 +59,10 @@ chmod +x "$wrapper"
 
 # Harness paths are absolute host paths; pass them through to the container mount.
 printf 'Command: PATH=%s:$PATH POB2_LUA_UTF8_DIR=/usr/local/lib/lua/5.1 node %s/run.mjs\n' "$wrapper_dir" "$script_dir"
+if [ "$#" -gt 0 ]; then
+  POB2_REPO_ROOT="$repo_root" POB2_SOURCE="$upstream" POB2_LUA_UTF8_DIR=/usr/local/lib/lua/5.1 \
+    PATH="$wrapper_dir:$PATH" "$@"
+  exit $?
+fi
 POB2_LUA_UTF8_DIR=/usr/local/lib/lua/5.1 \
-  PATH="$wrapper_dir:$PATH" node "$script_dir/run.mjs"
+  POB2_REPO_ROOT="$repo_root" POB2_SOURCE="$upstream" PATH="$wrapper_dir:$PATH" node "$script_dir/run.mjs"
