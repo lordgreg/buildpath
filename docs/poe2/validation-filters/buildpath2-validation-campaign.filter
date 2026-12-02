@@ -1,0 +1,51 @@
+# BuildPath 0.93.3 - filter format 1
+# Game: poe2
+# Presets: ad7698b960eb
+# Candidate: local-only
+
+Show
+    BaseType == "Gold"
+
+Show
+    BaseType == "Divine Orb"
+    SetBorderColor 0 240 190 255
+
+Show
+    BaseType == "Exalted Orb"
+    SetBorderColor 0 240 190 255
+
+Show
+    BaseType == "Orb of Transmutation"
+    SetBorderColor 0 240 190 255
+
+Show
+    Class == "Stackable Currency"
+
+Show
+    Class == "Uncut Skill Gems"
+    SetBorderColor 0 240 190 255
+
+Show
+    Class == "Uncut Support Gems"
+    SetBorderColor 0 240 190 255
+
+Show
+    Class == "Uncut Spirit Gems"
+    SetBorderColor 0 240 190 255
+
+Show
+    Class == "Augment"
+
+Show
+    Class == "Waystones"
+
+Show
+    Class == "Quest Items"
+    SetBorderColor 0 240 190 255
+
+Show
+    Class == "Crossbows"
+    SetBorderColor 0 240 190 255
+
+Show
+    SetBorderColor 255 0 255 255
