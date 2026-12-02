@@ -115,7 +115,7 @@ Every number here comes from `runs/<step>/pob-metrics.json`, produced by
 | `checkpoint_40` | 40 | | | | | |
 | `checkpoint_60` | 60 | | | | | |
 
-Checkpoint ids are stable and match the BuildPath spine. `consistency-checker.py` recomputes the
+Checkpoint ids are stable and match the ExileFoundry spine. `consistency-checker.py` recomputes the
 passive count from `tree-data.json` and fails a stale number.
 
 ## 10. Grade and review
@@ -133,7 +133,7 @@ passive count from `tree-data.json` and fails a stale number.
 
 `grade.py` computes the score and the grade (0-10, one decimal). The LLM never assigns one.
 
-### 10.2 Editorial ratings (build-level, BuildPath only)
+### 10.2 Editorial ratings (build-level, ExileFoundry only)
 
 Ratings are not step data and never feed the grade. Record them once for the build, on the
 seed's `ratings` plus `ratingEvidence.<axis>`, following `docs/RATINGS.md`. This template only
@@ -192,7 +192,7 @@ limitations" is only true when every gate is measured and passing.
 | `runs/<step>/research.json` | author | sources, conflicts, uncertainties |
 | `runs/<step>/consistency-check.json` | `consistency-checker.py` | artifacts agree value for value |
 | `reports/research.md` | `research.py` | the research report |
-| `reports/ratings.md` | author (BuildPath only) | build-level rating rationale, evidence and sign-off; never a step artifact |
+| `reports/ratings.md` | author (ExileFoundry only) | build-level rating rationale, evidence and sign-off; never a step artifact |
 
 ## 13. Done when
 
@@ -203,5 +203,5 @@ limitations" is only true when every gate is measured and passing.
 - `validate.py` reports no failed checks.
 - `optimize.py` stopped by its own rules with the reason recorded.
 - The guide and `build.json` agree value for value, and every number is marked.
-- When the BuildPath repo is present, every editorial axis records its status, confidence,
+- When the ExileFoundry repo is present, every editorial axis records its status, confidence,
   evidence and limitations; a 9/10 is signed and has a named comparator.

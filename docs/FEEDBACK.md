@@ -8,8 +8,10 @@ How guide feedback works and how to refresh it.
   (`Guide feedback: <build name>`).
 - Visitors vote with the 👍 (`+1`) and 👎 (`-1`) reactions on the issue. Other
   reactions are ignored.
-- The issue body carries a hidden marker, `<!-- buildpath-feedback:<build id> -->`,
-  so renaming an issue does not break the mapping.
+- The issue body carries a hidden marker,
+  `<!-- buildpath-feedback:<build id> -->` — the legacy name is kept
+  deliberately, because it is the join key to the existing feedback issues — so
+  renaming an issue does not break the mapping.
 - `src/generated/feedback.json` is the only thing the site reads. It holds the
   issue URL and the two counts per build; the page makes no network call.
 - Votes are feedback, not a ranking. They never affect catalogue order or the

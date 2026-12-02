@@ -8,16 +8,16 @@
 [BUILD-REVIEW.md](./BUILD-REVIEW.md), [STEPS.md](./STEPS.md),
 [rating-methodology.md](../agents/skills/poe-guide-reviewer/references/rating-methodology.md)
 
-This is the canonical policy for BuildPath's build ratings. It defines what each
-axis means, the scale, the evidence a score needs, when a score may be 9 or 10,
-and how the ratings relate to the PoB gates and the checkpoint grade. The
+This is the canonical policy for ExileFoundry's build ratings. It defines what
+each axis means, the scale, the evidence a score needs, when a score may be 9 or
+10, and how the ratings relate to the PoB gates and the checkpoint grade. The
 reviewer reference restates these rules for review work; where the two disagree,
 this document wins and the reference is corrected.
 
 ## 1. Three systems, three different jobs
 
-BuildPath publishes editorial ratings next to machine measurements. They answer
-different questions and are never interchangeable.
+ExileFoundry publishes editorial ratings next to machine measurements. They
+answer different questions and are never interchangeable.
 
 | System | Question it answers | Produced by | Is it a rating? |
 |---|---|---|---|
@@ -172,7 +172,8 @@ Advisory dimensions for the assessment:
 | Movement and downtime | 15% | Can damage continue while moving? Does the skill require stopping, recasting, waiting, ramping or repositioning? |
 
 These weights are a review framework, not a published score computation. Use them
-to structure the argument; never present a weighted result as a BuildPath score.
+to structure the argument; never present a weighted result as an ExileFoundry
+score.
 
 Evaluate the mechanics, not the archetype:
 

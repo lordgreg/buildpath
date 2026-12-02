@@ -392,7 +392,7 @@ node -e "const b=require('./src/generated/builds/arc-elementalist.json');
 
 # Surface ratings through the skill bridge (read-only, scratch output).
 python3 scripts/bridge.py --builds ../../src/generated/builds \
-  --out-dir /tmp/opencode/buildpath-skill-bridge
+  --out-dir /tmp/opencode/exilefoundry-skill-bridge
 
 # Sign a reviewed record after a human has checked the evidence and facts.
 npm run builds:sign-rating -- --build arc-elementalist --axis clear --by "reviewer name"
@@ -503,5 +503,5 @@ Common flags: `--step`, `--run-dir` (default `runs/<step>`), `--out`, `--force` 
 - `optimize.py` stopped by its own rules with the reason recorded.
 - `consistency-checker.py` reports no failed checks.
 - `BUILD.md` and `build.json` agree value for value, and every number is marked.
-- When the BuildPath repo is present, every editorial axis has its canonical number and evidence
+- When the ExileFoundry repo is present, every editorial axis has its canonical number and evidence
   status; a 9/10 is signed, has a comparator and does not claim an invented playtest.

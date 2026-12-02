@@ -6,7 +6,7 @@ It seeds compiler and starter preset development; it does not cover every
 name that the full PoE 2 presets may need.
 Production publication still requires the source conditions in
 [`game-data-sources.md`](game-data-sources.md) and target validation in
-[#64](https://github.com/lordgreg/buildpath/issues/64).
+[#64](https://github.com/lordgreg/exilefoundry/issues/64).
 
 ## Regenerate
 
@@ -72,13 +72,13 @@ build. The other 15 names have not been match-tested; none of these observations
 establishes droppability or equivalence between the client and the export.
 Unlisted names are outside this starter set, not evidence that the game rejects
 them. Future registry names and broader coverage belong to #59:
-[PoE 2 starter preset coverage](https://github.com/lordgreg/buildpath/issues/59).
+[PoE 2 starter preset coverage](https://github.com/lordgreg/exilefoundry/issues/59).
 
 ## Attribution and removal
 
 Source: [RePoE's PoE 2 export](https://repoe-fork.github.io/poe2/), derived from
-Grinding Gear Games game data. BuildPath is not affiliated with or endorsed by
-Grinding Gear Games. The owner decision covers a minimal derived registry.
+Grinding Gear Games game data. ExileFoundry is not affiliated with or endorsed
+by Grinding Gear Games. The owner decision covers a minimal derived registry.
 
 If Grinding Gear Games objects to use of the data, disable affected PoE 2
 filter generation and downloads, remove the reviewed data and affected

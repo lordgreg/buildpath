@@ -1,4 +1,4 @@
-# BuildPath — Plan
+# ExileFoundry — Plan
 
 > Revision 27 records the PoE 2 guide decision (D38, §4.1). Revision 25 removed
 > the completed phase narratives, spike table and revision history; §11
@@ -10,7 +10,7 @@
 Verified build guides, with the loot filter as one output instead of the whole
 product.
 
-BuildPath inherits a static, account-free site can generate a correct,
+ExileFoundry inherits a static, account-free site that can generate a correct,
 build-specific `.filter`. This plan turns the same engine inside out: a **build**
 becomes the primary object, and the guide, the PoB code and the filter are all
 renderings of it.
@@ -85,7 +85,7 @@ say that, not the reverse.
 | D8 | SSF is the pass/fail gate for every flagship; trade is a badge on upgrade paths. |
 | D9 | Pantheon: one recommended default plus a one-line situational note. |
 | D10 | Filter phases stay `leveling \| endgame` × `soft \| strict \| uber`. A true third phase is backlog. |
-| D11 | Rename to **BuildPath**. Repo and directory already renamed; the code-side rename is two queued commits. |
+| D11 | Rename to **BuildPath** (the legacy name; the project is now **ExileFoundry**, see [docs/REBRANDING.md](./docs/REBRANDING.md)). Repo and directory already renamed; the code-side rename is two queued commits. |
 | D12 | Nightly **verification** refresh (patch facts + gates, no fetching from pathofexile.com); publisher enforces a 72h age gate per league; weekly re-verification. |
 | D13 | Site: rebrand in place at the existing Pages deploy. The multi-game decision keeps one repo and site; sharing the core does not require extracting a package. |
 | D14 | Build data: reviewed YAML seeds (`src/builds/`) + pipeline output committed as JSON. |
@@ -129,7 +129,7 @@ patch facts, generated artifacts and build verification.
   must match the measured configuration. Missing, stale, failed or
   unreproducible evidence means no verified publication. Do not substitute
   PoE 1 data, thresholds or measurements, or publish estimates as verified.
-- The [#50 feasibility check](https://github.com/lordgreg/buildpath/issues/50)
+- The [#50 feasibility check](https://github.com/lordgreg/exilefoundry/issues/50)
   tests pinned headless Path of Building 2 against desktop measurements,
   repeatability and state isolation. A NO-GO blocks verified PoE 2 guides,
   not PoE 2 filters or any PoE 1 feature. This decision does not record a
@@ -345,7 +345,7 @@ hand-curated seeds (src/builds/*.yaml) — editorial input, reviewed by PR
                                    │
                  model prose (placeholders) ─► guide.* with factsHash
                                    ▼
-                     builds.html / build.html  +  buildpath-<build>-*.filter
+                     builds.html / build.html  +  exilefoundry-<build>-*.filter
 ```
 
 | Script | Job |
@@ -683,9 +683,10 @@ carries a gate summary, and `steps` now means the guide tree everywhere.
 
 ## 10. Site
 
-Rename to BuildPath (D11, D13) is landed: the repository, `package.json`, all
-page titles, workflows, docs and the `base` path carry BuildPath. One Pages
-deploy.
+The site is **ExileFoundry** at `https://exilefoundry.app/` with `base: '/'`.
+D11 and D13 recorded the earlier in-place rename; the repository,
+`package.json`, all page titles, workflows and docs now carry ExileFoundry (see
+[docs/REBRANDING.md](./docs/REBRANDING.md)). One Pages deploy.
 
 - `builds.html` — the catalogue: verified builds with the per-step pass/fail
   strip, red-map and pinnacle damage, and links to the guide and its filter. It
@@ -936,8 +937,8 @@ per-seed history is in `CHANGELOG.md`.
 
 ## 17. Links
 
-- Builder: https://lordgreg.github.io/buildpath/filter.html
-- Builds: https://lordgreg.github.io/buildpath/builds.html
+- Builder: https://exilefoundry.app/filter.html
+- Builds: https://exilefoundry.app/builds.html
 - Loot simulator: …/demo.html
 - Behaviour audit: …/tests.html
 - Changelog: …/changelog.html

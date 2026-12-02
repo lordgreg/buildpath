@@ -3,7 +3,7 @@
 Status: Phase 1 readiness. PoE 2 filters are not production-enabled. The
 assumed capabilities are beta-only and unverified.
 
-Tracking issue: [#91](https://github.com/lordgreg/buildpath/issues/91). This
+Tracking issue: [#91](https://github.com/lordgreg/exilefoundry/issues/91). This
 file records the decisions and the gates that implement them; it does not grant
 production approval.
 

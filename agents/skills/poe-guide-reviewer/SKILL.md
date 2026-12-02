@@ -1,6 +1,6 @@
 ---
 name: poe-guide-reviewer
-description: Independently review published or unpublished Path of Exile 1 build guides in BuildPath. Use to audit one guide end to end, review the whole verified catalogue, audit the five player-facing ratings (tankiness, single-target, map clear, cost, campaign leveling), or compare two revisions of the same build for regressions. Read-only by default; reports findings and recommended ratings without editing seeds, generated builds, ratings, medals or site content. Not for generating or optimizing builds, PoB measurement, gate evaluation or deterministic grading; use poe-build-generator for those.
+description: Independently review published or unpublished Path of Exile 1 build guides in ExileFoundry. Use to audit one guide end to end, review the whole verified catalogue, audit the five player-facing ratings (tankiness, single-target, map clear, cost, campaign leveling), or compare two revisions of the same build for regressions. Read-only by default; reports findings and recommended ratings without editing seeds, generated builds, ratings, medals or site content. Not for generating or optimizing builds, PoB measurement, gate evaluation or deterministic grading; use poe-build-generator for those.
 ---
 
 # Path of Exile 1 Guide Reviewer
@@ -290,7 +290,7 @@ Isolation rules:
 - Generator scripts write to `--out`; point every `--out`/`--out-dir` at a
   review scratch directory outside the tracked tree.
 - Review artifacts default to
-  `/tmp/opencode/buildpath-review-<issue-or-build>`. Never commit a trial review
+  `/tmp/opencode/exilefoundry-review-<issue-or-build>`. Never commit a trial review
   unless a human asks for it.
 
 ## 9. Output contract

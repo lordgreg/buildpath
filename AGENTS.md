@@ -6,12 +6,12 @@ Onboarding for agents working in this repository. Read this first, then
 
 ## What this is
 
-BuildPath ships **verified Path of Exile 1 guides and build-specific loot
+ExileFoundry ships **verified Path of Exile 1 guides and build-specific loot
 filters**. The user can pick an archetype, phase and strictness and download a
 valid `.filter` without using a guide.
 
 - Filters are generated client-side; no account or runtime network calls.
-- Static site on GitHub Pages at project path `/buildpath/`.
+- Static site on GitHub Pages at `https://exilefoundry.app/` (base `/`).
 - Positioning, non-goals and the "why" behind every constraint live in
   [PLAN.md](./PLAN.md). Do not re-litigate recorded decisions.
 
@@ -42,7 +42,7 @@ below still apply to PoE 1.
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173/buildpath/
+npm run dev        # http://localhost:5173/
 npm test           # presets:build + builds:build + vitest
 npm run build      # presets:build + builds:build + tsc -b + vite build
 npm run typecheck  # tsc -b

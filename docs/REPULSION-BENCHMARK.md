@@ -5,10 +5,10 @@ Its **competitive status is separate from build gates, deterministic grades,
 and editorial ratings**. PoB's selected skill-part numbers are proxies.
 They do not establish sustained combat damage.
 
-The Repulsion case for [#39](https://github.com/lordgreg/buildpath/issues/39)
+The Repulsion case for [#39](https://github.com/lordgreg/exilefoundry/issues/39)
 is `NOT_BENCHMARKED` for gameplay. The offline comparison is complete;
 gameplay trials and a competitive verdict are deferred. The guide changes
-already shipped in [#40](https://github.com/lordgreg/buildpath/pull/40).
+already shipped in [#40](https://github.com/lordgreg/exilefoundry/pull/40).
 
 ## Run a benchmark for any build
 
@@ -20,7 +20,7 @@ PoB benchmarks.
 
 1. Generate checkpoint XML with
    `npm run builds:verify -- --build=<id> --no-index` in an isolated worktree.
-   Record the BuildPath revision, PoB revision, patch, and checkpoint IDs.
+   Record the ExileFoundry revision, PoB revision, patch, and checkpoint IDs.
    Save the original public `.pob` reference before editing it. Without a
    compatible reference, record the specific gap rather than deriving history.
 2. Use `node scripts/builds/inspect-pob.mjs SOURCE.pob TREE_VERSION MIGRATED.xml`
@@ -127,10 +127,10 @@ and [authored progression replay](../scripts/builds/fixtures/repulsion/progressi
 from the `v0.93.0` starting revision. Its active 3.29 setup showed
 1,236,996 selected-part DPS, 50% forced shock, Frenzy charges, and negative
 resists. Removing the two forced buffs reduced the selected-part proxy to
-700,191. Those original inputs and the pre-fix BuildPath gem and no-flask
+700,191. Those original inputs and the pre-fix ExileFoundry gem and no-flask
 shortfalls must not be used as evidence about today's guide.
 
-The progression manifest covers the eight authored BuildPath checkpoints.
+The progression manifest covers the eight authored ExileFoundry checkpoints.
 Some early reference trees have no separately authored gear; the point
 budgets at like-named stages are not necessarily equal. There is no
 measured yellow-map checkpoint to align for this guide. Same-stage probes

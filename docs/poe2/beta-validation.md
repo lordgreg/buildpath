@@ -30,10 +30,11 @@ committed bytes drift from the compiler.
 - Both files are local-candidate output. They are not production-enabled and
   do not prove that the client matches every listed condition.
 
-Related gates: [#62](https://github.com/lordgreg/buildpath/issues/62) covers
-clipboard samples and representative items; [#64](https://github.com/lordgreg/buildpath/issues/64)
-requires target-client release validation, valuable-item visibility and
-campaign/endgame smoke tests. Capability states remain governed by
+Related gates: [#62](https://github.com/lordgreg/exilefoundry/issues/62)
+covers clipboard samples and representative items;
+[#64](https://github.com/lordgreg/exilefoundry/issues/64) requires target-client
+release validation, valuable-item visibility and campaign/endgame smoke tests.
+Capability states remain governed by
 [`capabilities.ts`](../../src/core/games/capabilities.ts) and its explicit
 assumptions; this runbook does not promote untested capabilities.
 

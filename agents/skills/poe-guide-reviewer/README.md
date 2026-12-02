@@ -1,7 +1,8 @@
 # poe-guide-reviewer - how to use it
 
-Independent, read-only review of Path of Exile 1 build guides in BuildPath. The
-skill contract is [`SKILL.md`](./SKILL.md); this README is the operator manual.
+Independent, read-only review of Path of Exile 1 build guides in ExileFoundry.
+The skill contract is [`SKILL.md`](./SKILL.md); this README is the operator
+manual.
 
 The reviewer answers whether a guide is technically correct, practical, honestly
 rated and consistent with comparable builds. It does not generate or optimize
@@ -46,7 +47,7 @@ agents/skills/poe-guide-reviewer/
 Review artifacts belong outside the tracked tree:
 
 ```
-/tmp/opencode/buildpath-review-<issue-or-build>/
+/tmp/opencode/exilefoundry-review-<issue-or-build>/
   individual/<build-id>/review.md
   individual/<build-id>/review.json
   catalogue/review.md
@@ -59,8 +60,8 @@ Review artifacts belong outside the tracked tree:
 
 ```bash
 # Work from the repository root.
-cd /home/gregor/Projects/github/buildpath
-export REVIEW=/tmp/opencode/buildpath-review-31
+cd /path/to/exilefoundry
+export REVIEW=/tmp/opencode/exilefoundry-review-31
 mkdir -p "$REVIEW/individual/arc-elementalist"
 
 # 1. Read the canonical catalogue and the build artifacts.
@@ -84,7 +85,7 @@ for a valid review, `1` for a missing input and `2` for an invalid review.
 ### 4.1 Individual build review (published or unpublished)
 
 ```bash
-REVIEW=/tmp/opencode/buildpath-review-31/individual/arc-elementalist
+REVIEW=/tmp/opencode/exilefoundry-review-31/individual/arc-elementalist
 mkdir -p "$REVIEW"
 # ... write review.md and review.json ...
 node agents/skills/poe-guide-reviewer/scripts/validate-review.mjs "$REVIEW/review.json"
@@ -99,7 +100,7 @@ node agents/skills/poe-guide-reviewer/scripts/validate-review.mjs "$REVIEW/revie
 ### 4.2 Full verified catalogue review
 
 ```bash
-REVIEW=/tmp/opencode/buildpath-review-31/catalogue
+REVIEW=/tmp/opencode/exilefoundry-review-31/catalogue
 mkdir -p "$REVIEW"
 # ... write review.md and review.json for every verified build ...
 node agents/skills/poe-guide-reviewer/scripts/validate-review.mjs "$REVIEW/review.json"
@@ -120,7 +121,7 @@ snapshot `version` in `catalogueRevision`.
 ### 4.3 Rating-only audit
 
 ```bash
-REVIEW=/tmp/opencode/buildpath-review-31/ratings/crushing-fist-gladiator
+REVIEW=/tmp/opencode/exilefoundry-review-31/ratings/crushing-fist-gladiator
 mkdir -p "$REVIEW"
 # ... write review.md and review.json; no full prose audit is required ...
 node agents/skills/poe-guide-reviewer/scripts/validate-review.mjs "$REVIEW/review.json"
@@ -142,7 +143,7 @@ node agents/skills/poe-guide-reviewer/scripts/validate-review.mjs "$REVIEW/revie
 ### 4.4 Regression review between two revisions
 
 ```bash
-REVIEW=/tmp/opencode/buildpath-review-31/regression/summon-skeletons-necromancer
+REVIEW=/tmp/opencode/exilefoundry-review-31/regression/summon-skeletons-necromancer
 mkdir -p "$REVIEW"
 # ... write review.md and review.json ...
 node agents/skills/poe-guide-reviewer/scripts/validate-review.mjs "$REVIEW/review.json"
@@ -184,12 +185,12 @@ node agents/skills/poe-guide-reviewer/scripts/validate-review.mjs "$REVIEW/revie
 ```bash
 # Offline PoB code decode check; writes only the scratch report.
 python3 agents/skills/poe-build-generator/scripts/pob_calc.py batch --offline \
-  --dir public/builds --out /tmp/opencode/buildpath-review-31/scratch/pob-batch.json
+  --dir public/builds --out /tmp/opencode/exilefoundry-review-31/scratch/pob-batch.json
 
 # Compile and validate every committed guide against the generator's Phase 7 rules.
 python3 agents/skills/poe-build-generator/scripts/bridge.py \
   --builds src/generated/builds \
-  --out-dir /tmp/opencode/buildpath-review-31/scratch/bridge \
+  --out-dir /tmp/opencode/exilefoundry-review-31/scratch/bridge \
   --validate --strict
 ```
 

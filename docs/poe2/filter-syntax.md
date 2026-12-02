@@ -53,7 +53,7 @@ load and match test remains unverified.
 | Quality | Pinned file uses `Quality 0`. | High |
 | StackSize | Pinned file uses StackSize conditions. | High |
 | Operators | Pinned file proves `>=` in StackSize/Sockets and WaystoneTier, `<=` in WaystoneTier, and `==` in Class. Target client matched `==` and `<= 14`; `>=` untested. `=`, `!`, `!=`, `<`, `>` not established by that evidence. | High (`>=`, `<=`, `==`); Unknown (others) |
-| Show / Hide / Minimal | Show and Hide appear in pinned PoE2 filter. Target client hid a Tier 1 Waystone; the tier 15+ Show rule was untested. Minimal is documented Ruthless-only, not established for PoE2. | High (Show/Hide); unsupported for BuildPath until proven (Minimal) |
+| Show / Hide / Minimal | Show and Hide appear in pinned PoE2 filter. Target client hid a Tier 1 Waystone; the tier 15+ Show rule was untested. Minimal is documented Ruthless-only, not established for PoE2. | High (Show/Hide); unsupported for ExileFoundry until proven (Minimal) |
 | Continue | Appears in pinned PoE2 filter. Target client confirmed the following rule's style on a Tier 1 Waystone; the `Continue` path itself needs tier 15+ and is untested. | High |
 | Styling | Pinned filter uses SetFontSize, SetTextColor, SetBorderColor, SetBackgroundColor, PlayAlertSound, PlayEffect, MinimapIcon. All seven actions were observed on a Tier 1 Waystone on the target client. | High |
 | Unknown Class/BaseType names | The target client rejected both unknown-name probes at load with parser errors. Whether other releases behave the same remains unverified. | High (target client) |
@@ -64,7 +64,7 @@ for that build.
 
 ### Beta and production status (2026-12-01)
 
-[#91](https://github.com/lordgreg/buildpath/issues/91) records that #48's
+[#91](https://github.com/lordgreg/exilefoundry/issues/91) records that #48's
 assumed capabilities may be **beta-enabled** with an explicit assumption
 notice. They are not verified and not production-enabled. Production
 enablement requires target-build validation of that capability, per #64.

@@ -117,7 +117,7 @@ Map clear is not inferred from PoB DPS. Use these advisory dimensions:
 | Movement and downtime | 15% | Movement skill, speed, downtime between packs |
 
 The weights are a review framework, not a deterministic grade. Never present
-them as a BuildPath score.
+them as an ExileFoundry score.
 
 Skill mechanics can establish potential coverage, not measured clear speed. A
 scoped gameplay observation is valid only with level, gear, content and setup.
