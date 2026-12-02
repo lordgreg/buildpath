@@ -15,6 +15,8 @@ ExileFoundry is a static multi-page application built with TypeScript, React, Ta
 | `src/generated/` | Committed compiled JSON for presets, economy snapshots, and verified builds |
 | `scripts/` | YAML compilers, RePoE and poe.ninja data extractors, build verification pipeline, and compatibility checks |
 
+`src/changelog.ts` holds the site's release and commit data, and `src/ui/download.ts` holds the download and clipboard helpers used by the builder alongside the folder-writing code in `src/sync/`.
+
 Inside `src/core/`, domain responsibilities are split into focused modules:
 
 - `archetypes/` — archetype types, validator, and curated matrix.

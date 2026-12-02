@@ -72,7 +72,7 @@
         {
           "slug": "development",
           "title": "Development",
-          "description": "Local setup, data and pipeline scripts, PoB oracle prerequisites, and coding conventions.",
+          "description": "Local setup, data and pipeline scripts, PoB oracle prerequisites, guide signing, release workflow, and coding conventions.",
           "source": "docs/site/development.md"
         },
         {

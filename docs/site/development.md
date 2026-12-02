@@ -20,11 +20,14 @@ All tests and site builds run offline against committed generated data.
 npm run presets:build        # compile PoE 1 YAML presets -> src/generated/presets.json
 npm run presets:build:poe2   # compile PoE 2 YAML presets
 npm run extract:repoe        # refresh PoE 1 base types from pinned RePoE export
+REPOE_REF=<commit> npm run extract:repoe  # override the pinned export commit
 npm run extract:repoe:poe2   # refresh PoE 2 base types
 npm run economy:refresh      # refresh PoE 1 poe.ninja economy tiers
 npm run economy:refresh:poe2 # refresh PoE 2 economy tiers
 npm run meta:add             # append or edit a league meta snapshot manually
 ```
+
+`extract:repoe` writes `src/core/data/base-types.json`, `known-base-types.json` (every name valid in a `BaseType` condition) and `known-classes.json`, admitting only item classes the filter language knows. Bases the export lags on can be added to the reviewed `base-types-extra.json` after checking them against a working filter. Generated data is committed, so builds never depend on the network.
 
 ## Build verification pipeline
 
@@ -41,6 +44,32 @@ npm run builds:sign -- --build <id> --section summary --by "name"
 ```
 
 Every pipeline script takes `.cache/builds/pipeline.lock` (a PID lock file) so `src/generated/builds/` has only one writer at a time. A pooled run holds the lock once across all child workers.
+
+## Signing guide prose
+
+Each guide section in `src/builds/<id>.yaml` can carry a sign-off:
+
+```yaml
+guide:
+  summary:
+    signed: { by: "your name", at: "2026-11-26T00:00:00Z" }
+```
+
+The helper stamps the sign-off; `builds:build` then resolves the prose, recomputes the facts hash and marks the section `signed`:
+
+```bash
+npm run builds:sign -- --build summon-skeletons-necromancer --section summary --by "your name"
+npm run builds:build
+```
+
+If a declared fact moves, the section becomes `stale` and the build compiles back to `draft` until it is reviewed and signed again. A non-flagship breadth build may publish an unsigned `auto-breadth` summary; flagship builds require a signed summary.
+
+## Release workflow
+
+1. Bump `package.json` and add the release to both `src/changelog.ts` and `CHANGELOG.md`; a test keeps the two in step from 0.20.0 onwards.
+2. Run `builds:patch-facts`, `builds:calibrate`, `builds:verify`, then `builds:publish-pobs`. The last command creates a public `pobb.in` paste per build. Commit the updated `patch-facts.json` and `builds/pob-links.json`; tests detect stale patch hashes or PoB code hashes. Re-sign any guide section whose measured facts moved with `npm run builds:sign -- --build <id> --section summary --by "name"`; a signed summary whose facts moved compiles back to `draft`.
+3. Commit, tag `v<version>` (annotated), and push both the commit and tag with `git push origin master --follow-tags`. An unpushed tag is not visible to GitHub.
+4. The release workflow (`.github/workflows/release.yml`) creates the GitHub Release from the matching `CHANGELOG.md` section. The deploy workflow runs `npm test` and `npm run build`, then publishes to Pages.
 
 ## Coding conventions
 

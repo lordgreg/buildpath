@@ -18,6 +18,7 @@ ExileFoundry shares its framework-free domain core (`src/core/`) across games wi
 - **Explicit capability contracts** — [`src/core/games/capabilities.ts`](https://github.com/lordgreg/exilefoundry/blob/master/src/core/games/capabilities.ts) is the single machine-readable source of evidence and enablement states (`unverified`, `documented`, `parser-accepted`, `matching-verified`, `target-verified`, layered with `beta-enabled` or `production-enabled`).
 - **Nothing enabled by default** — missing observations stay `unverified`. `beta-enabled` requires an explicit assumption string and is typed to reject `target-verified` evidence; `production-enabled` requires `target-verified` evidence with no assumption.
 - **Fail-closed rule emission** — an unsupported rule is rejected or omitted whole with a notice. ExileFoundry never drops a condition to force a rule to emit, and never widens a rule or falls back to Path of Exile 1 behaviour when handling Path of Exile 2.
+- **No GGG API automation** — the site stays account-free with no client runtime network calls, and no GGG API is called at build time or in CI.
 - **Game-scoped registry accessors** — base types, item classes, economy tiers, and presets are fetched through game-scoped accessors (`getGameBaseTypes`, `getGameClassRegistry`, `getGameEconomy`, `getGamePresets`) that throw if a dataset is missing rather than returning Path of Exile 1 data.
 
 ## Separate data, economy, and state
@@ -49,7 +50,7 @@ Per the multi-game architecture decision in [Architecture plan](./plan.html) and
 - Calibrated PoE 2 gates pass at every measured checkpoint.
 - The published PoE 2 build code round-trips through the verifier with matching configuration.
 
-The [PoB2 feasibility spike](https://github.com/lordgreg/exilefoundry/blob/master/docs/poe2/pob2-feasibility.md) recorded a bounded feasibility GO for offline fixtures but a **production NO-GO** for publishing PoE 2 player guides from that evidence. Path of Exile 1 data, thresholds, or measurements are never substituted for Path of Exile 2.
+The [PoB2 feasibility spike](https://github.com/lordgreg/exilefoundry/blob/master/docs/poe2/pob2-feasibility.md) recorded a bounded feasibility GO for offline fixtures but a **production NO-GO** for publishing PoE 2 player guides from that evidence. A PoE 2 NO-GO blocks verified Path of Exile 2 guides only: PoE 1 guides and PoE 2 filter support are unaffected. Path of Exile 1 data, thresholds, or measurements are never substituted for Path of Exile 2.
 
 ## Further reading
 

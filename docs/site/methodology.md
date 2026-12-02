@@ -37,6 +37,10 @@ Every enabled gem at a step must also satisfy its Str, Dex, and Int requirements
 
 A `dad` gate profile lowers only the damage floor while keeping all defensive gates intact, and any build using it is clearly labelled on its guide page.
 
+## Pinned data and league snapshots
+
+Guides are measured against the Path of Exile 3.30 data export and its matching pinned Path of Building release. League meta snapshots are captured by hand with `meta:add`, because poe.ninja's builds API is closed to third parties; economy tiers are compiled from poe.ninja's public economy endpoints at build time.
+
 ## Steps, ratings, and derived loot filters
 
 Guides use three roots (**Leveling**, **Maps**, **Endgame**) with authored sub-steps; see [Steps](./steps.html) for the full model. One endgame passive tree is pruned down into each leveling step rather than maintaining disconnected trees.
