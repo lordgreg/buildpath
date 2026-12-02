@@ -8,60 +8,59 @@ import { fileURLToPath } from 'node:url';
 import { checkExportedCode, encodeBuild } from './check-code.mjs';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
-const fixture = readFileSync(join(repo, 'scripts/spikes/pob2/fixtures/spell.xml'), 'utf8')
+const spellXml = readFileSync(join(repo, 'scripts/spikes/pob2/fixtures/spell.xml'), 'utf8')
   .replace('nameSpec="Spark" level="10"', 'nameSpec="Spark" level="1"');
+const samples = {
+  spell: { xml: spellXml, class: 'Sorceress', level: 42 },
+  spellAlternate: {
+    xml: spellXml.replace('string="Boss" name="enemyIsBoss"', 'string="None" name="enemyIsBoss"'),
+    class: 'Sorceress',
+    level: 42,
+  },
+};
 const tempRoot = process.env.POE2_ORACLE_TEST_ROOT;
 
-function measure() {
-  const result = checkExportedCode(encodeBuild(fixture), {
+function measure(kind) {
+  const sample = samples[kind];
+  assert(sample, `unknown integration fixture: ${kind}`);
+  const result = checkExportedCode(encodeBuild(sample.xml), {
     tempRoot,
     source: process.env.POB2_SOURCE,
     luaUtf8Dir: process.env.POB2_LUA_UTF8_DIR,
   });
-  assert.equal(result.class, 'Sorceress');
+  assert.equal(result.class, sample.class);
   assert.equal(result.tree, '0_5');
-  assert.equal(result.level, 42);
+  assert.equal(result.level, sample.level);
   assert(result.allocatedNodeIds.length > 0);
   assert.deepEqual(result.allocatedNodeIds, [...result.allocatedNodeIds].sort((a, b) => a - b));
   assert.deepEqual(result.weaponSetAssignments.map(({ weaponSet }) => weaponSet), [1, 2]);
   assert(result.weaponSetAssignments.every(({ nodeIds }) => Array.isArray(nodeIds)));
   assert(Number.isFinite(result.metrics.life) && result.metrics.life > 0);
-  assert(Number.isFinite(result.metrics.hitDps) && result.metrics.hitDps > 0);
+  const damage = Math.max(result.metrics.hitDps ?? 0, result.metrics.minionHitDps ?? 0);
+  assert(Number.isFinite(damage) && damage > 0);
   assert.match(result.inputSha256, /^[a-f0-9]{64}$/);
-  assert.equal(result.inputSha256, createHash('sha256').update(fixture).digest('hex'));
+  assert.equal(result.inputSha256, createHash('sha256').update(sample.xml).digest('hex'));
   assert.match(result.exportedCodeSha256, /^[a-f0-9]{64}$/);
   return result;
 }
 
 if (process.argv.includes('--worker')) {
-  measure();
+  measure(process.argv[process.argv.indexOf('--worker') + 1] ?? 'spell');
 } else {
-  test('pinned PoB2 integration and independent parallel Node processes', async () => {
+  test('pinned PoB2 reloads distinct builds safely in parallel and reports unsupported gems', async () => {
     const cache = join(repo, '.cache');
     mkdirSync(cache, { recursive: true });
     const root = mkdtempSync(join(cache, 'poe2-oracle-integration-'));
     try {
       process.env.POE2_ORACLE_TEST_ROOT = root;
-      const code = encodeBuild(fixture);
-      const result = checkExportedCode(code, {
-        tempRoot: root,
-        source: process.env.POB2_SOURCE,
-        luaUtf8Dir: process.env.POB2_LUA_UTF8_DIR,
-      });
-      assert.equal(result.class, 'Sorceress');
-      assert.equal(result.tree, '0_5');
-      assert.equal(result.level, 42);
-      assert(result.allocatedNodeIds.length > 0);
-      assert.deepEqual(result.weaponSetAssignments.map(({ weaponSet }) => weaponSet), [1, 2]);
-      assert(Number.isFinite(result.metrics.life) && result.metrics.life > 0);
-      assert(Number.isFinite(result.metrics.hitDps) && result.metrics.hitDps > 0);
-      assert.match(result.inputSha256, /^[a-f0-9]{64}$/);
-      assert.equal(result.inputSha256, createHash('sha256').update(fixture).digest('hex'));
-      assert.match(result.exportedCodeSha256, /^[a-f0-9]{64}$/);
+      const spell = measure('spell');
+      const alternate = measure('spellAlternate');
+      assert.notEqual(spell.inputSha256, alternate.inputSha256);
+      assert.notEqual(spell.metrics.hitDps, alternate.metrics.hitDps);
       assert.equal(readdirSync(root).length, 0);
 
-      const workers = Array.from({ length: 2 }, () => new Promise((resolvePromise, reject) => {
-        const child = spawn(process.execPath, [fileURLToPath(import.meta.url), '--worker'], {
+      const workers = ['spell', 'spellAlternate'].map((kind) => new Promise((resolvePromise, reject) => {
+        const child = spawn(process.execPath, [fileURLToPath(import.meta.url), '--worker', kind], {
           cwd: repo,
           env: { ...process.env, POE2_ORACLE_TEST_ROOT: root },
           stdio: 'inherit',
@@ -72,6 +71,26 @@ if (process.argv.includes('--worker')) {
           : reject(new Error(`parallel oracle worker exited ${codeValue}`)));
       }));
       await Promise.all(workers);
+      assert.deepEqual(readdirSync(root), []);
+
+      const unsupportedXml = samples.spell.xml
+        .replace('variantId="Spark"', 'variantId="UnsupportedSpark"')
+        .replace('nameSpec="Spark"', 'nameSpec="Unsupported Spark"')
+        .replace('gemId="Metadata/Items/Gems/SkillGemSpark"', 'gemId="Metadata/Items/Gems/SkillGemUnsupportedSpark"');
+      assert.throws(() => checkExportedCode(encodeBuild(unsupportedXml), {
+        tempRoot: root,
+        source: process.env.POB2_SOURCE,
+        luaUtf8Dir: process.env.POB2_LUA_UTF8_DIR,
+      }), (error) => error.code === 'UNSUPPORTED_MECHANICS' &&
+        error.details.unsupportedMechanics.some((item) => item.includes('unresolved enabled gem')));
+
+      const unmetAttributeXml = readFileSync(join(repo, 'scripts/spikes/pob2/fixtures/attack.xml'), 'utf8');
+      assert.throws(() => checkExportedCode(encodeBuild(unmetAttributeXml), {
+        tempRoot: root,
+        source: process.env.POB2_SOURCE,
+        luaUtf8Dir: process.env.POB2_LUA_UTF8_DIR,
+      }), (error) => error.code === 'UNSUPPORTED_MECHANICS' &&
+        error.details.errors.some((item) => item.includes('requires 48 dexterity')));
       assert.deepEqual(readdirSync(root), []);
     } finally {
       rmSync(root, { recursive: true, force: true });
