@@ -81,10 +81,16 @@ function RuleEditor({
           {options.map((option) => (
             <option key={option} value={option}>
               {option}
+              {registry.matched.includes(option) ? ' - target matched' : ''}
             </option>
           ))}
         </select>
       </div>
+      <p className="text-[10px] leading-relaxed text-zinc-500">
+        Only names marked "target matched" have a positive match on the target
+        client. Unmarked names loaded without a rejected filter but were not
+        match-tested.
+      </p>
       {error && <p className="text-[10px] text-red-400">{error}</p>}
       <div className="flex gap-2 pt-1">
         <button

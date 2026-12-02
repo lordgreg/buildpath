@@ -229,7 +229,7 @@ export default function Poe2ClipboardView({
             placeholder={[
               'Item Class: Waystones',
               'Rarity: Rare',
-              'Synthetic Bearings',
+              'Example item name',
               'Waystone (Tier 1)',
               '--------',
               'Waystone Tier: 1',
@@ -248,7 +248,9 @@ export default function Poe2ClipboardView({
               Parse
             </button>
             <p id="clipboard-hint" className="text-[11px] text-zinc-500">
-              Separator lines (---) and blank lines delimit blocks. Unknown fields are diagnosed but ignored.
+              Separator lines (---) and blank lines delimit blocks. Unknown
+              fields are diagnosed but ignored. The placeholder is a format
+              example; paste your own item text.
             </p>
           </div>
           {message && (

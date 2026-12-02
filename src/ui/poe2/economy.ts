@@ -133,17 +133,12 @@ export function poe2EconomyFreshness(
     ageLabel: relative,
     stale,
     league: snapshot.league.name,
-    notice: `${stale ? 'Stale snapshot. ' : ''}Currency tiers from poe.ninja for ${snapshot.league.name}. Updated ${date} (${relative}).${coverage} Currency only; fragments, divination cards and uniques are not covered.`,
+    notice: `${stale ? 'Stale snapshot. ' : ''}Currency tiers from poe.ninja for ${snapshot.league.name} (snapshot captured ${date}, ${relative}).${coverage} Currency only; fragments, divination cards and uniques are not covered.`,
   };
 }
 
-function requiredPoe2Economy(): Poe2EconomySnapshot {
-  const parsed = parsePoe2Economy(compiledEconomy);
-  if (!parsed) {
-    throw new Error('The committed PoE 2 economy artifact is invalid.');
-  }
-  return parsed;
-}
-
-/** The committed PoE 2 economy snapshot; it is never used for PoE 1. */
-export const POE2_ECONOMY = requiredPoe2Economy();
+/**
+ * The committed PoE 2 economy snapshot; it is never used for PoE 1.
+ * A malformed artifact degrades the panel instead of crashing the builder.
+ */
+export const POE2_ECONOMY: Poe2EconomySnapshot | null = parsePoe2Economy(compiledEconomy);
