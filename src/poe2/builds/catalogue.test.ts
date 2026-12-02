@@ -6,7 +6,10 @@ import {
   type Poe2BuildIndex,
 } from './catalogue.ts';
 
-const artifact = (patch = '0.5.0', className = 'Ranger'): Poe2BuildArtifact => ({
+const artifact = (patch = '0.5.0', className = 'Ranger'): Poe2BuildArtifact => {
+  const hash = 'a'.repeat(64);
+  const human = { reviewer: 'fixture reviewer', evidence: 'https://example.test/review', seedSha256: 'abc', oracleSha256: hash };
+  return ({
   game: 'poe2',
   gameVersion: patch,
   id: 'example',
@@ -15,16 +18,33 @@ const artifact = (patch = '0.5.0', className = 'Ranger'): Poe2BuildArtifact => (
   ascendancy: null,
   skills: [{ name: 'Spark', supports: [], weaponSet: 1 }],
   equipment: [],
-  progression: [{ id: 'campaign', order: 1, kind: 'campaign', trigger: 'level', description: 'Step' }],
+  progression: [{
+    id: 'campaign', order: 1, kind: 'campaign', trigger: 'level', description: 'Step',
+    gates: [{ metric: 'life', category: 'survivability', minimum: 1 }],
+    expectedNodeIds: [1],
+    expectedWeaponSetAssignments: [{ weaponSet: 1, nodeIds: [] }, { weaponSet: 2, nodeIds: [] }],
+  }],
   evidence: {
     gameVersion: '0.5.0',
     pobVersion: 'v0.23.1',
     pobCommit: POE2_POB_COMMIT,
     seedSha256: 'abc',
     status: 'verified',
-    checkpoints: [{ id: 'campaign', passed: true, nodes: ['1'], pobCode: 'code' }],
+    oracleSha256: hash,
+    review: human,
+    ratings: ['tankiness', 'singleTarget', 'mapClear', 'cost', 'campaignLeveling'].map((axis) => ({
+      ...human, axis, score: 3,
+    })),
+    checkpoints: [{
+      id: 'campaign', passed: true, allocatedNodeIds: [1],
+      weaponSetAssignments: [{ weaponSet: 1, nodeIds: [] }, { weaponSet: 2, nodeIds: [] }],
+      measurements: { life: 1 },
+      gateChecks: [{ metric: 'life', minimum: 1, actual: 1, passed: true }],
+      inputSha256: hash, codeSha256: hash, pobCode: 'AA',
+    }],
   },
 });
+};
 
 const index: Poe2BuildIndex = {
   game: 'poe2',

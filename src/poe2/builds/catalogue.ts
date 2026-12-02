@@ -16,10 +16,13 @@ export interface Poe2CheckpointEvidence {
   passed: boolean;
   nodes?: readonly string[];
   metrics?: Readonly<Record<string, number>>;
+  measurements?: Readonly<Record<string, number>>;
   allocatedNodeIds?: readonly number[];
   weaponSetAssignments?: readonly { weaponSet: 1 | 2; nodeIds: readonly number[] }[];
   gateChecks?: readonly { metric: string; minimum: number; actual: number | null; passed: boolean }[];
   pobCode?: string;
+  inputSha256?: string;
+  codeSha256?: string;
 }
 
 export interface Poe2BuildArtifact {
@@ -55,6 +58,16 @@ export interface Poe2BuildArtifact {
     seedSha256: string;
     status: 'draft' | 'verified';
     checkpoints: readonly Poe2CheckpointEvidence[];
+    oracleSha256?: string;
+    review?: { reviewer: string; evidence: string; seedSha256: string; oracleSha256: string };
+    ratings?: readonly {
+      axis: string;
+      score: number;
+      reviewer: string;
+      evidence: string;
+      seedSha256: string;
+      oracleSha256: string;
+    }[];
   };
 }
 
@@ -135,18 +148,30 @@ function isEligibleArtifact(
       isHumanEvidence(rating, seedSha256, evidence.oracleSha256)) &&
     Array.isArray(evidence.checkpoints) &&
     evidence.checkpoints.length === value.progression?.length &&
-    evidence.checkpoints.every((checkpoint) =>
-      isRecord(checkpoint) &&
-      checkpoint.passed === true &&
+    evidence.checkpoints.every((checkpoint) => {
+      if (!isRecord(checkpoint)) return false;
+      const step = value.progression?.find((candidate: any) => candidate.id === checkpoint.id);
+      return checkpoint.passed === true &&
       Array.isArray(checkpoint.allocatedNodeIds) &&
       Array.isArray(checkpoint.weaponSetAssignments) &&
+      isRecord(checkpoint.measurements) &&
       Array.isArray(checkpoint.gateChecks) && checkpoint.gateChecks.length > 0 &&
-      checkpoint.gateChecks.every((gate: any) => typeof gate.metric === 'string' &&
-        Number.isFinite(gate.minimum) && Number.isFinite(gate.actual) && gate.passed === true &&
-        gate.actual >= gate.minimum) &&
+      checkpoint.gateChecks.length === step?.gates?.length &&
+      checkpoint.gateChecks.every((gate: any, gateIndex: number) => {
+        const requirement = step?.gates?.[gateIndex];
+        const actual = checkpoint.measurements[gate.metric];
+        return typeof gate.metric === 'string' &&
+          gate.metric === requirement?.metric &&
+          gate.minimum === requirement?.minimum &&
+          Number.isFinite(actual) &&
+          gate.actual === actual &&
+          gate.passed === (actual >= requirement.minimum) &&
+          gate.passed === true;
+      }) &&
       isHash(checkpoint.inputSha256) && isHash(checkpoint.codeSha256) &&
       typeof checkpoint.pobCode === 'string' &&
-      checkpoint.pobCode.length > 0) &&
+      checkpoint.pobCode.length > 0;
+    }) &&
     Array.isArray(value.skills) &&
     value.skills.every((skill) => isRecord(skill) &&
       typeof skill.name === 'string' &&
@@ -158,8 +183,8 @@ function isEligibleArtifact(
       typeof step.id === 'string' && typeof step.description === 'string' &&
       evidence.checkpoints[index]?.id === step.id &&
       Array.isArray(step.gates) && step.gates.length > 0 &&
-      Array.isArray(step.gates) && step.gates.length > 0 &&
       Array.isArray(step.expectedNodeIds) &&
+      Array.isArray(step.expectedWeaponSetAssignments) &&
       JSON.stringify(evidence.checkpoints[index]?.allocatedNodeIds) === JSON.stringify(step.expectedNodeIds) &&
       JSON.stringify(evidence.checkpoints[index]?.weaponSetAssignments) === JSON.stringify(step.expectedWeaponSetAssignments));
 }

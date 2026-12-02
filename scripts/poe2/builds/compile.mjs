@@ -120,6 +120,11 @@ export async function compilePoe2Seeds({
         seedSha256,
         status: verified ? 'verified' : 'draft',
         checkpoints: verified ? report.checkpoints : [],
+        ...(verified ? {
+          oracleSha256: report.oracleSha256,
+          review: report.review,
+          ratings: report.ratings,
+        } : {}),
       },
     };
     artifacts.push(artifact);
