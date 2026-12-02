@@ -17,8 +17,8 @@ committed bytes drift from the compiler.
 
 | Stage | File | SHA-256 |
 |---|---|---|
-| Campaign | `docs/poe2/validation-filters/buildpath2-validation-campaign.filter` | `5563436fa055db0885f2e542ea111cdefb52655cbfacde7828cdd8541a5bb172` |
-| Endgame | `docs/poe2/validation-filters/buildpath2-validation-endgame.filter` | `a4a94c89d43254f25bb26c3c4f39cd3b7f61f4cfddf671f81608d10b68da4773` |
+| Campaign | `docs/poe2/validation-filters/exilefoundry2-validation-campaign.filter` | `fdca1bb2a521287c937ec6b6c3285fd692833060c9a16d1650c89c780f94bf9d` |
+| Endgame | `docs/poe2/validation-filters/exilefoundry2-validation-endgame.filter` | `5d948b7dac2e4ec86e30d4914576fcdb6a48cbbdca926ef0c883ef7eb7f3bae9` |
 
 - Campaign selection: family `crossbow`, leveling, soft. It shows Gold,
   reviewed currency, currency classes, uncut gems, Augments, Waystones, quest

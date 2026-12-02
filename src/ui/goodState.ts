@@ -2,6 +2,8 @@ import type { Rule } from '../core/filter/types.ts';
 import { shapeRules } from '../core/rules/sanitize.ts';
 import { coerceWizardState, type WizardState } from './wizardState.ts';
 import type { GameId } from '../core/games/types.ts';
+import { STORAGE_PREFIX, LEGACY_STORAGE_PREFIX } from '../core/site.ts';
+import { readMigratedItem, writeItem } from './legacyStorage.ts';
 
 /**
  * The last committed build: the state reload, Leave and Reset go back to.
@@ -24,10 +26,14 @@ export interface OpaqueGameGoodState {
   notices: [];
 }
 
-const STORAGE_KEY = 'filterpath.good.v1';
+const STORAGE_KEY = `${STORAGE_PREFIX}good.v1`;
+const LEGACY_KEY = `${LEGACY_STORAGE_PREFIX}good.v1`;
 
 function storageKey(game: GameId): string {
   return game === 'poe1' ? STORAGE_KEY : `${STORAGE_KEY}.${game}`;
+}
+function legacyStorageKey(game: GameId): string {
+  return game === 'poe1' ? LEGACY_KEY : `${LEGACY_KEY}.${game}`;
 }
 
 export function loadGoodState(): LoadedGoodState | null {
@@ -36,7 +42,7 @@ export function loadGoodState(): LoadedGoodState | null {
 
 function readPoe1GoodState(): LoadedGoodState | null {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = readMigratedItem(storageKey('poe1'), [legacyStorageKey('poe1')]);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as {
       state?: unknown;
@@ -54,7 +60,7 @@ function readPoe1GoodState(): LoadedGoodState | null {
 export function loadGameGoodState(game: GameId): LoadedGoodState | OpaqueGameGoodState | null {
   if (game === 'poe1') return readPoe1GoodState();
   try {
-    const raw = localStorage.getItem(storageKey(game));
+    const raw = readMigratedItem(storageKey(game), [legacyStorageKey(game)]);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as { state?: unknown; customRules?: unknown } | null;
     if (!parsed || typeof parsed !== 'object') return null;
@@ -76,16 +82,11 @@ export function saveGameGoodState(
   game: GameId,
   good: { state: unknown; customRules: unknown[] },
 ): boolean {
-  try {
-    localStorage.setItem(
-      storageKey(game),
-      JSON.stringify({ state: good.state, customRules: good.customRules }),
-    );
-    return true;
-  } catch {
-    // Storage can be blocked or full; the caller surfaces this.
-    return false;
-  }
+  // Storage can be blocked or full; the caller surfaces this.
+  return writeItem(
+    storageKey(game),
+    JSON.stringify({ state: good.state, customRules: good.customRules }),
+  );
 }
 
 export function clearGoodState(): void {

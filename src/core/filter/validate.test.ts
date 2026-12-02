@@ -115,7 +115,7 @@ describe('filterNameFor', () => {
     expect(filterNameFor('../../evil:name*')).toBe('evilname.filter');
   });
 
-  it('falls back to BuildPath', () => {
-    expect(filterNameFor('***')).toBe('BuildPath.filter');
+  it('falls back to ExileFoundry', () => {
+    expect(filterNameFor('***')).toBe('ExileFoundry.filter');
   });
 });

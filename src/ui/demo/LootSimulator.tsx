@@ -14,6 +14,23 @@ import {
 import { lootLabelStyle, RARITY_COLOR } from './lootLabel.ts';
 import SoundLegend from './SoundLegend.tsx';
 import SiteHeader from '../SiteHeader.tsx';
+import { LEGACY_STORAGE_PREFIX, STORAGE_PREFIX } from '../../core/site.ts';
+import { readMigratedItem, writeItem } from '../legacyStorage.ts';
+
+const SOUND_KEY = 'demo-sound.v1';
+const VOICE_KEY = 'demo-voice.v1';
+
+export function readDemoToggle(suffix: string): boolean {
+  const raw = readMigratedItem(
+    `${STORAGE_PREFIX}${suffix}`,
+    [`${LEGACY_STORAGE_PREFIX}${suffix}`],
+  );
+  return raw !== 'off';
+}
+
+export function writeDemoToggle(suffix: string, value: boolean): void {
+  writeItem(`${STORAGE_PREFIX}${suffix}`, value ? 'on' : 'off');
+}
 
 function cx(...parts: (string | false | undefined)[]): string {
   return parts.filter(Boolean).join(' ');
@@ -83,40 +100,20 @@ export default function LootSimulator({
   const [pasted, setPasted] = useState<PreviewItem[]>([]);
   const [text, setText] = useState('');
   const [showHidden, setShowHidden] = useState(true);
-  const [soundOn, setSoundOn] = useState(() => {
-    try {
-      return localStorage.getItem('filterpath.demo-sound.v1') !== 'off';
-    } catch {
-      return true;
-    }
-  });
+  const [soundOn, setSoundOn] = useState(() => readDemoToggle(SOUND_KEY));
 
-  const [voiceOn, setVoiceOn] = useState(() => {
-    try {
-      return localStorage.getItem('filterpath.demo-voice.v1') !== 'off';
-    } catch {
-      return true;
-    }
-  });
+  const [voiceOn, setVoiceOn] = useState(() => readDemoToggle(VOICE_KEY));
 
   const toggleSound = (value: boolean) => {
     setSoundOn(value);
     if (!value) stopAlertVoice();
-    try {
-      localStorage.setItem('filterpath.demo-sound.v1', value ? 'on' : 'off');
-    } catch {
-      // Ignore blocked storage.
-    }
+    writeDemoToggle(SOUND_KEY, value);
   };
 
   const toggleVoice = (value: boolean) => {
     setVoiceOn(value);
     if (!value) stopAlertVoice();
-    try {
-      localStorage.setItem('filterpath.demo-voice.v1', value ? 'on' : 'off');
-    } catch {
-      // Ignore blocked storage.
-    }
+    writeDemoToggle(VOICE_KEY, value);
   };
   const [message, setMessage] = useState<string | null>(null);
   const [seed, setSeed] = useState(1);

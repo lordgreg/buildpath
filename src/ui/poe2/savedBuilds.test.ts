@@ -133,6 +133,21 @@ describe('PoE 2 saved builds', () => {
     expect(listGameBuilds('poe1').map((build) => build.id)).toEqual([poe1.id]);
 
     deleteGameBuild('poe1', poe1.id);
-    expect(data.get('filterpath.builds.v2.poe2')).toContain(saved!.id);
+    expect(data.get('exilefoundry.builds.v2.poe2')).toContain(saved!.id);
+  });
+
+  it('migrates legacy PoE 2 saved builds to the new key', () => {
+    const legacy = [
+      {
+        id: 'build-1',
+        name: 'Legacy PoE 2',
+        createdAt: '2025-01-01T00:00:00.000Z',
+        state,
+      },
+    ];
+    data.set('filterpath.builds.v2.poe2', JSON.stringify(legacy));
+    expect(listPoe2SavedBuilds(ids).map((b) => b.id)).toEqual(['build-1']);
+    expect(data.get('exilefoundry.builds.v2.poe2')).toBe(JSON.stringify(legacy));
+    expect(data.has('filterpath.builds.v2.poe2')).toBe(false);
   });
 });

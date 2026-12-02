@@ -1,5 +1,6 @@
 import type { BuildSelection } from '../../meta/types.ts';
 import type { Phase, Strictness } from './presets.ts';
+import { FILTER_PREFIX } from '../site.ts';
 
 const NAME_LIMIT = 64;
 
@@ -41,7 +42,7 @@ export function resolveBuildName(
 }
 
 /**
- * `buildpath-<name>-<phase>-<strictness>.filter`. The version lives in the
+ * `exilefoundry-<name>-<phase>-<strictness>.filter`. The version lives in the
  * header, so the filename stays stable across releases. From-scratch filters
  * have no phase or strictness, so both collapse into hide-all/show-all.
  */
@@ -56,8 +57,8 @@ export function buildFileName(input: {
   if (input.selection.mode === 'scratch') {
     const start =
       input.selection.scratchStart === 'show' ? 'show-all' : 'hide-all';
-    return `buildpath-${name}-${start}.filter`;
+    return `${FILTER_PREFIX}${name}-${start}.filter`;
   }
 
-  return `buildpath-${name}-${input.phase}-${input.strictness}.filter`;
+  return `${FILTER_PREFIX}${name}-${input.phase}-${input.strictness}.filter`;
 }

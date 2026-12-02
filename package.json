@@ -1,9 +1,9 @@
 {
-  "name": "buildpath",
+  "name": "exilefoundry",
   "private": true,
   "version": "0.93.3",
   "type": "module",
-  "description": "Build-specific Path of Exile loot filters in three clicks.",
+  "description": "ExileFoundry — Build-specific Path of Exile loot filters in three clicks. Forged by AI. Validated by data.",
   "scripts": {
     "dev": "vite",
     "build": "npm run presets:build && npm run builds:build && tsc -b && vite build",

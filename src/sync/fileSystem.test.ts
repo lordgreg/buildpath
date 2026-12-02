@@ -687,4 +687,37 @@ describe('directory write probe', () => {
       write: 'error',
     });
   });
+
+  it('acquires both legacy and new Web Lock keys when writing a filter', async () => {
+    const acquired: { name: string; mode: string }[] = [];
+    const originalNavigator = globalThis.navigator;
+    Object.defineProperty(globalThis, 'navigator', {
+      configurable: true,
+      value: {
+        locks: {
+          request: async (
+            name: string,
+            options: { mode: string },
+            callback: () => Promise<unknown>,
+          ) => {
+            acquired.push({ name, mode: options.mode });
+            return callback();
+          },
+        },
+      },
+    });
+    try {
+      const files = new Map<string, string>();
+      await writeFilter(directory(files), 'exilefoundry-a.filter', `${HEADER}Show\n`);
+      expect(acquired).toEqual([
+        { name: 'buildpath-filter-file:exilefoundry-a.filter', mode: 'shared' },
+        { name: 'exilefoundry-filter-file:exilefoundry-a.filter', mode: 'exclusive' },
+      ]);
+    } finally {
+      Object.defineProperty(globalThis, 'navigator', {
+        configurable: true,
+        value: originalNavigator,
+      });
+    }
+  });
 });

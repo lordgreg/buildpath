@@ -1,5 +1,7 @@
 import type { BuildIndexEntry, BuildStepSummary } from '../core/builds/types.ts';
 import type { BuildMedal } from '../core/builds/ratings.ts';
+import { STORAGE_PREFIX, LEGACY_STORAGE_PREFIX } from '../core/site.ts';
+import { readMigratedItem, writeItem } from './legacyStorage.ts';
 
 /**
  * The catalogue's remembered controls. They live in `localStorage` so a reader
@@ -33,10 +35,8 @@ export const DEFAULT_CATALOGUE_STATE: CatalogueState = {
   tags: [],
 };
 
-// Not `filterpath.builds.v1`: that is the legacy saved-build key the builder
-// deletes on load, which used to wipe the catalogue controls every time the
-// reader opened the filter page and came back.
-const STORAGE_KEY = 'filterpath.catalogue.v1';
+const STORAGE_KEY = `${STORAGE_PREFIX}catalogue.v1`;
+const LEGACY_KEY = `${LEGACY_STORAGE_PREFIX}catalogue.v1`;
 
 const MEDAL_RANK: Record<BuildMedal, number> = {
   C: 1,
@@ -74,7 +74,7 @@ export function coerceCatalogueState(raw: unknown): CatalogueState {
 
 export function readCatalogueState(): CatalogueState {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = readMigratedItem(STORAGE_KEY, [LEGACY_KEY]);
     if (!raw) return { ...DEFAULT_CATALOGUE_STATE };
     return coerceCatalogueState(JSON.parse(raw));
   } catch {
@@ -83,11 +83,7 @@ export function readCatalogueState(): CatalogueState {
 }
 
 export function saveCatalogueState(state: CatalogueState): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    // Blocked or full storage must not break the catalogue.
-  }
+  writeItem(STORAGE_KEY, JSON.stringify(state));
 }
 
 export function clearCatalogueState(): void {

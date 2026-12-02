@@ -6,15 +6,20 @@ import {
   type FilterFileInfo,
 } from './fileSystem.ts';
 import { poe2FilterPathHint, type Platform } from './platform.ts';
+import { POE2_FILTER_PREFIX } from '../core/site.ts';
 
-/** PoE 2 filters never share the PoE 1 `buildpath-` namespace. */
-export const POE2_FILTER_PREFIX = 'buildpath2-';
+/** PoE 2 filters never share the PoE 1 namespace. */
+export { POE2_FILTER_PREFIX };
 
 /**
  * Portable, lowercase slug. It cannot contain a separator, wildcard, colon
  * (NTFS ADS), angle bracket, pipe, quote, trailing dot/space or backup suffix.
+ * Only the current prefix is accepted for writes; legacy prefixes are handled
+ * by the file system layer's ownership checks.
  */
-const POE2_FILE_NAME = /^buildpath2-[a-z0-9]+(?:-[a-z0-9]+)*\.filter$/;
+const POE2_FILE_NAME = new RegExp(
+  `^${POE2_FILTER_PREFIX}[a-z0-9]+(?:-[a-z0-9]+)*\\.filter$`,
+);
 
 const VALIDATED = Symbol('validated PoE 2 artifact');
 

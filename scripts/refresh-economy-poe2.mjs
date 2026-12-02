@@ -100,7 +100,7 @@ export function createCachedFetcher({ cacheDirectory = CACHE, fetchImpl = fetch 
       validateCachedBody(path, cache.body);
     const headers = {
       accept: 'application/json',
-      'user-agent': 'BuildPath economy refresh (+https://github.com/lordgreg/buildpath)',
+      'user-agent': 'ExileFoundry economy refresh (+https://exilefoundry.app)',
     };
     if (validCache) headers['if-none-match'] = cache.etag;
     const response = await fetchImpl(`${BASE}${path}`, {

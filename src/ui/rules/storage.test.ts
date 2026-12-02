@@ -122,23 +122,23 @@ describe('custom rule storage', () => {
       first: [{ futureCondition: { tags: ['first'] }, action: 'Show' }],
       second: [{ futureCondition: { tags: ['second'] }, action: 'CustomAction' }],
     };
-    data.set('filterpath.custom-rules.v2', JSON.stringify(poe1));
-    data.set('filterpath.custom-rules.v2.poe2', JSON.stringify(poe2));
+    data.set('exilefoundry.custom-rules.v2', JSON.stringify(poe1));
+    data.set('exilefoundry.custom-rules.v2.poe2', JSON.stringify(poe2));
 
     deleteGameCustomRules('poe2', 'first');
 
-    expect(JSON.parse(data.get('filterpath.custom-rules.v2.poe2') ?? '{}')).toEqual({
+    expect(JSON.parse(data.get('exilefoundry.custom-rules.v2.poe2') ?? '{}')).toEqual({
       second: poe2.second,
     });
-    expect(JSON.parse(data.get('filterpath.custom-rules.v2') ?? '{}')).toEqual(poe1);
+    expect(JSON.parse(data.get('exilefoundry.custom-rules.v2') ?? '{}')).toEqual(poe1);
     expect(loadGameCustomRules('poe2', 'first')).toEqual([]);
     expect(loadGameCustomRules('poe2', 'second')).toEqual(poe2.second);
   });
 
   it('recovers a malformed PoE 2 map on a valid save without inheriting keys', () => {
-    data.set('filterpath.custom-rules.v2.poe2', 'not json');
+    data.set('exilefoundry.custom-rules.v2.poe2', 'not json');
     saveGameCustomRules('poe2', 'valid', [{ futureRule: true }]);
-    expect(JSON.parse(data.get('filterpath.custom-rules.v2.poe2') ?? '{}')).toEqual({
+    expect(JSON.parse(data.get('exilefoundry.custom-rules.v2.poe2') ?? '{}')).toEqual({
       valid: [{ futureRule: true }],
     });
   });

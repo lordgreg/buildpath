@@ -26,6 +26,7 @@ import { applyTheme, type ThemeId } from './themes.ts';
 import { filterNameFor, validateFilter, type FilterIssue } from './validate.ts';
 import { buildFileName } from './name.ts';
 import { DEFAULT_FILTER_VERSION, FILTER_FORMAT_VERSION } from './version.ts';
+import { SITE_NAME, SITE_URL, FILTER_PREFIX } from '../site.ts';
 
 export interface Sections {
   gear: boolean;
@@ -304,7 +305,7 @@ export function generateFilter(config: FilterConfig): GeneratedFilter {
 
   const header = [
     '========================================================================',
-    `BuildPath ${compiled.version} - filter format ${FILTER_FORMAT_VERSION}`,
+    `${SITE_NAME} ${compiled.version} - filter format ${FILTER_FORMAT_VERSION}`,
     'Build-specific loot filter',
     `Build: ${compiled.archetype.name}${
       compiled.archetype.class
@@ -325,7 +326,7 @@ export function generateFilter(config: FilterConfig): GeneratedFilter {
           'Leveling stages: area 1-9 all, 10-19 4-socket whites, 20-67 4-links/RGB, 68+ crafting bases',
         ]
       : []),
-    // Lets the folder lister load a BuildPath file back into the builder.
+    // Lets the folder lister load an ExileFoundry file back into the builder.
     ...(config.selection
       ? [
           `Selection: ${buildHashParams({
@@ -341,7 +342,7 @@ export function generateFilter(config: FilterConfig): GeneratedFilter {
     `Presets: ${PRESET_VERSION}`,
     `Rules: ${compiled.rules.length} - Base types: ${compiled.baseTypes.length}`,
     `Base data: RePoE ${baseTypeMeta.ref} (${baseTypeMeta.sha256.slice(0, 8)})`,
-    'Generated at https://lordgreg.github.io/buildpath/',
+    `Generated at ${SITE_URL}/`,
     'Not affiliated with or endorsed by Grinding Gear Games.',
     '========================================================================',
   ];
@@ -359,7 +360,7 @@ export function generateFilter(config: FilterConfig): GeneratedFilter {
           name: config.buildName,
         })
       : filterNameFor(
-          `buildpath-${compiled.archetype.id}-${config.phase}-${config.strictness}`,
+          `${FILTER_PREFIX}${compiled.archetype.id}-${config.phase}-${config.strictness}`,
         ),
     ruleCount: compiled.rules.length,
     baseTypeCount: compiled.baseTypes.length,

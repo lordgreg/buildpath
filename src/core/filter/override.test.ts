@@ -101,7 +101,7 @@ describe('from scratch', () => {
     expect(filter.text).toContain('# From scratch - hide everything');
     expect(filter.text).not.toContain('# helmet - rare');
     expect(filter.fileName).toBe(
-      'buildpath-custom-hide-all.filter',
+      'exilefoundry-custom-hide-all.filter',
     );
   });
 

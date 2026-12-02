@@ -25,7 +25,7 @@ const ATTEMPTS = 3;
 const pkg = JSON.parse(
   await readFile(resolve(ROOT, 'package.json'), 'utf8'),
 );
-const UA = `BuildPath/${pkg.version} (+https://github.com/lordgreg/buildpath)`;
+const UA = `ExileFoundry/${pkg.version} (+https://exilefoundry.app)`;
 
 const UNIQUE_TYPES = [
   'UniqueWeapon',

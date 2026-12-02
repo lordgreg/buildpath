@@ -13,7 +13,7 @@ export interface Release {
   compare?: string;
 }
 
-export const REPO_URL = 'https://github.com/lordgreg/buildpath';
+export const REPO_URL = 'https://github.com/lordgreg/exilefoundry';
 
 export const RELEASES: Release[] = [
   {

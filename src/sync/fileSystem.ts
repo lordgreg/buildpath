@@ -1,5 +1,13 @@
 import { FILTER_FORMAT_VERSION } from '../core/filter/version.ts';
 import type { GameId } from '../core/games/types.ts';
+import {
+  HEADER_BRANDS,
+  ALL_FILTER_PREFIXES,
+  ALL_POE2_FILTER_PREFIXES,
+  LEGACY_LOCK_PREFIX,
+  LOCK_PREFIX,
+  SITE_NAME,
+} from '../core/site.ts';
 
 export interface FilterFileInfo {
   name: string;
@@ -27,7 +35,7 @@ export interface FilterHeader {
 }
 
 /**
- * The comment block at the very top of the file. A BuildPath header only
+ * The comment block at the very top of the file. An ExileFoundry/BuildPath/FilterPath header only
  * counts there, so a foreign filter that quotes one further down is not ours.
  */
 function leadingComments(text: string): string {
@@ -39,18 +47,22 @@ function leadingComments(text: string): string {
   return lines.join('\n');
 }
 
+const HEADER_VERSION_PATTERN = new RegExp(
+  `^# (?:${HEADER_BRANDS.join('|')}) (\\S+) - filter format (\\d+)\\s*$`,
+);
+const HEADER_MALFORMED_PATTERN = new RegExp(
+  `^# (?:${HEADER_BRANDS.join('|')})\\b`,
+);
+
 export function parseFilterHeader(text: string): FilterHeader {
   const header = leadingComments(text);
   const all = (pattern: RegExp) => [...header.matchAll(pattern)].map((match) => match[1]);
   const versionLines = header.split('\n').filter((line) =>
-    /^# (?:BuildPath|FilterPath) \S+ - filter format \d+\s*$/.test(line),
+    HEADER_VERSION_PATTERN.test(line),
   );
-  const version = /^# (?:BuildPath|FilterPath) (\S+) - filter format (\d+)\s*$/.exec(
-    versionLines[0] ?? '',
-  );
+  const version = HEADER_VERSION_PATTERN.exec(versionLines[0] ?? '');
   const malformedVersion = header.split('\n').some((line) =>
-    /^# (?:BuildPath|FilterPath)\b/.test(line) &&
-    !/^# (?:BuildPath|FilterPath) \S+ - filter format \d+\s*$/.test(line),
+    HEADER_MALFORMED_PATTERN.test(line) && !HEADER_VERSION_PATTERN.test(line),
   );
   const builds = all(/^# Build: (.+)$/gm);
   const presetsList = all(/^# Presets: (.+)$/gm);
@@ -130,13 +142,16 @@ export function isFilterFileName(name: string): boolean {
 }
 
 /**
- * Files named like BuildPath's own. The name alone does not prove BuildPath
- * wrote the file; use `isOwnedFilterFile` before deleting or overwriting.
+ * Files named like ExileFoundry/BuildPath/FilterPath's own. The name alone does not prove
+ * ExileFoundry wrote the file; use `isOwnedFilterFile` before deleting or overwriting.
+ * Accepts all legacy prefixes for reads; writes use the current prefix.
  */
 export function isOwnedFilterName(name: string, game: GameId = 'poe1'): boolean {
-  return game === 'poe2'
-    ? /^buildpath2-/i.test(name)
-    : /^(?:buildpath|filterpath)-/i.test(name);
+  const lower = name.toLowerCase();
+  if (game === 'poe2') {
+    return ALL_POE2_FILTER_PREFIXES.some((prefix) => lower.startsWith(prefix));
+  }
+  return ALL_FILTER_PREFIXES.some((prefix) => lower.startsWith(prefix));
 }
 
 /**
@@ -330,30 +345,42 @@ const fallbackWriteQueues = new Map<string, Promise<void>>();
  * Same-origin Web Locks coordinate tabs when available. The fallback queues
  * only this document's callers; browsers without Web Locks get no cross-tab
  * serialization guarantee.
+ * New writes use the new prefix; legacy keys are read for compatibility.
  */
 async function withFilterFileLock<T>(name: string, operation: () => Promise<T>): Promise<T> {
-  const key = `buildpath-filter-file:${name.toLowerCase()}`;
+  const newKey = `${LOCK_PREFIX}${name.toLowerCase()}`;
+  const legacyKey = `${LEGACY_LOCK_PREFIX}${name.toLowerCase()}`;
+
+  // Try to acquire the new lock first; if held, wait on it.
+  // If the legacy lock is held (from an old tab), we also wait on it.
   if (typeof navigator !== 'undefined' && navigator.locks) {
-    return navigator.locks.request(key, { mode: 'exclusive' }, operation);
+    // Request both locks to serialize with both old and new tabs
+    return navigator.locks.request(legacyKey, { mode: 'shared' }, async () => {
+      return navigator.locks.request(newKey, { mode: 'exclusive' }, operation);
+    });
   }
 
-  const previous = fallbackWriteQueues.get(key) ?? Promise.resolve();
+  // Fallback: check both queues
+  const previousNew = fallbackWriteQueues.get(newKey) ?? Promise.resolve();
+  const previousLegacy = fallbackWriteQueues.get(legacyKey) ?? Promise.resolve();
+  const previous = Promise.all([previousNew, previousLegacy]).then(() => undefined);
+
   let release!: () => void;
   const current = new Promise<void>((resolve) => { release = resolve; });
   const queued = previous.then(() => current);
-  fallbackWriteQueues.set(key, queued);
+  fallbackWriteQueues.set(newKey, queued);
   await previous;
   try {
     return await operation();
   } finally {
     release();
-    if (fallbackWriteQueues.get(key) === queued) fallbackWriteQueues.delete(key);
+    if (fallbackWriteQueues.get(newKey) === queued) fallbackWriteQueues.delete(newKey);
   }
 }
 
 /**
- * Removes one BuildPath file and its `.bak` copy. Throws, touching nothing,
- * when the file's header shows BuildPath did not write it; a `.bak` BuildPath
+ * Removes one ExileFoundry file and its `.bak` copy. Throws, touching nothing,
+ * when the file's header shows ExileFoundry did not write it; a `.bak` ExileFoundry
  * did not write is left in place.
  */
 export async function removeFilterFile(
@@ -365,7 +392,7 @@ export async function removeFilterFile(
     const header = await readHeader(handle, name);
     const targetGame = game ?? 'poe1';
     if (!header || !isOwnedFilterFile({ name, ...header }, targetGame)) {
-      throw new Error(`${name} was not written by BuildPath; not removed.`);
+      throw new Error(`${name} was not written by ${SITE_NAME}; not removed.`);
     }
     await handle.removeEntry(name);
     try {
@@ -382,7 +409,7 @@ export async function removeFilterFile(
 /**
  * Writes a filter, keeping a single `<name>.bak` copy of the previous contents.
  * Never deletes or touches other files, and never overwrites a `.bak` that
- * BuildPath did not write (throws `ForeignBackupError` instead).
+ * ExileFoundry did not write (throws `ForeignBackupError` instead).
  */
 export async function writeFilter(
   handle: FileSystemDirectoryHandle,
@@ -396,10 +423,10 @@ export async function writeFilter(
     const game = options?.game ?? 'poe1';
     const strict = options !== undefined;
     if (strict && !isOwnedFilterName(name, game)) {
-      throw new Error(`${name} is not a ${game} BuildPath filter name.`);
+      throw new Error(`${name} is not a ${game} ${SITE_NAME} filter name.`);
     }
     if (strict && !isOwnedFilterFile({ name, ...parseFilterHeader(text) }, game)) {
-      throw new Error(`${name} does not have an unambiguous ${game} BuildPath header.`);
+      throw new Error(`${name} does not have an unambiguous ${game} ${SITE_NAME} header.`);
     }
     let backup: string | null = null;
 

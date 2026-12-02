@@ -79,7 +79,7 @@ describe('family mode', () => {
           expect(filter.warnings, label).toEqual([]);
           expect(validateFilter(filter.text), label).toEqual([]);
           expect(filter.fileName, label).toBe(
-            `buildpath-${family.id}-${phase}-${strictness}.filter`,
+            `exilefoundry-${family.id}-${phase}-${strictness}.filter`,
           );
           expect(filter.text, label).not.toMatch(/[^\x09\x0a\x20-\x7e]/);
           for (const line of filter.text.split('\n')) {
@@ -150,7 +150,7 @@ describe('ascendancy mode', () => {
       });
       expect(filter.warnings, ascendancy.id).toEqual([]);
       expect(filter.fileName, ascendancy.id).toBe(
-        `buildpath-${ascendancy.id}-endgame-strict.filter`,
+        `exilefoundry-${ascendancy.id}-endgame-strict.filter`,
       );
     }
   });
