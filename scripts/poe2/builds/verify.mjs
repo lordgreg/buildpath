@@ -1,15 +1,26 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkExportedCode } from '../pob/check-code.mjs';
 import { contract } from '../pob/oracle.mjs';
 import { evaluatePoe2Gates } from './gates.mjs';
+import { holdPipelineLock } from '../../builds/lock.mjs';
+import { validatePoe2PatchFacts } from './patch-facts.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
 const stable = (value) => JSON.stringify(value);
+
+function readCurrentPatchFacts(path = resolve(ROOT, 'src/generated/poe2/builds/patch-facts.json')) {
+  const facts = JSON.parse(readFileSync(path, 'utf8'));
+  if (!validatePoe2PatchFacts(facts)) {
+    throw new Error('Current PoE 2 patch facts do not match the pinned production contract');
+  }
+  return facts;
+}
 
 export function matchesAuthoredIdentity(result, seed) {
   const ascendancy = result.ascendancy === 'None' ? null : result.ascendancy;
@@ -23,8 +34,12 @@ export async function verifyPoe2Seeds({
   inputsDir = resolve(ROOT, 'src/poe2/builds/verification-inputs'),
   reportsDir = resolve(ROOT, 'src/poe2/builds/verification'),
   oracleOptions,
+  patchFacts = readCurrentPatchFacts(),
 } = {}) {
   if (contract.approval.productionEnabled !== true) throw new Error('PoE 2 production verification is disabled');
+  if (!validatePoe2PatchFacts(patchFacts)) {
+    throw new Error('Current PoE 2 patch facts do not match the pinned production contract');
+  }
   let files;
   try {
     files = (await readdir(seedsDir)).filter((file) => file.endsWith('.json')).sort();
@@ -70,7 +85,13 @@ export async function verifyPoe2Seeds({
         inputSha256: result.inputSha256, codeSha256: result.exportedCodeSha256,
       });
     }
-    const oracleFacts = { seedSha256: sha256(seedBytes), gameVersion: contract.approval.gameVersion, pobCommit: contract.commit, checkpoints };
+    const oracleFacts = {
+      seedSha256: sha256(seedBytes),
+      gameVersion: contract.approval.gameVersion,
+      pobCommit: contract.commit,
+      patchHash: patchFacts.patchHash,
+      checkpoints,
+    };
     const oracleSha256 = sha256(stable(oracleFacts));
     const human = input.humanEvidence;
     const report = {
@@ -83,6 +104,7 @@ export async function verifyPoe2Seeds({
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  holdPipelineLock('poe2:builds:verify', { game: 'poe2' });
   verifyPoe2Seeds().then(() => console.log('PoE 2 checkpoint verification complete.'))
     .catch((error) => { console.error(error.message); process.exitCode = 1; });
 }

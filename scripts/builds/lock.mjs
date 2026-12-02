@@ -19,11 +19,14 @@ import { closeSync, mkdirSync, openSync, readFileSync, unlinkSync, writeSync } f
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const lockPath = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  '../../.cache/builds/pipeline.lock',
-);
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const HELD = 'PIPELINE_LOCK_HELD';
+
+export function pipelineLockPath(game = 'poe1', root = repoRoot) {
+  if (game === 'poe1') return resolve(root, '.cache/builds/pipeline.lock');
+  if (game === 'poe2') return resolve(root, '.cache/poe2-builds/pipeline.lock');
+  throw new Error(`unsupported build-pipeline game "${game}"`);
+}
 
 function readHolder() {
   try {
@@ -59,8 +62,9 @@ function describe(holder) {
  * interrupt handlers release it too, so a failing run does not leave a lock
  * behind for the next person.
  */
-export function holdPipelineLock(label) {
+export function holdPipelineLock(label, { game = 'poe1' } = {}) {
   if (process.env[HELD] === '1') return () => {};
+  const lockPath = pipelineLockPath(game);
   mkdirSync(dirname(lockPath), { recursive: true });
 
   for (let attempt = 0; attempt < 3; attempt += 1) {

@@ -83,3 +83,17 @@ test('verification fails clearly when the configured seeds directory is empty', 
     await rm(temp, { recursive: true, force: true });
   }
 });
+
+test('verification rejects stale patch facts before measuring checkpoints', async () => {
+  const patchFacts = JSON.parse(await readFile(
+    join(ROOT, 'src/generated/poe2/builds/patch-facts.json'),
+    'utf8',
+  ));
+  await assert.rejects(
+    verifyPoe2Seeds({
+      seedsDir: join(ROOT, 'missing-seeds'),
+      patchFacts: { ...patchFacts, patchHash: '0'.repeat(64) },
+    }),
+    /Current PoE 2 patch facts do not match the pinned production contract/,
+  );
+});
