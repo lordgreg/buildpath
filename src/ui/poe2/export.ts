@@ -1,3 +1,4 @@
+import type { ValidatedPoe2Artifact } from '../../sync/poe2File.ts';
 import type { Poe2CandidateState } from './candidateState.ts';
 
 export interface Poe2Diagnostic {
@@ -12,33 +13,17 @@ export interface Poe2CompileInput {
 
 export interface Poe2CompileResult {
   ok: boolean;
-  text?: string;
-  fileName?: string;
+  /** Present only after the compiler validated the rules and file ownership. */
+  artifact?: ValidatedPoe2Artifact;
   diagnostics?: readonly Poe2Diagnostic[];
   notices?: readonly string[];
 }
 
 /**
- * The compiler adapter is supplied by the #58 work. The UI never compiles or
- * expands a PoE 2 filter itself, so an absent adapter leaves export disabled.
+ * The compiler adapter is supplied by the local candidate wiring. The UI never
+ * compiles or expands a PoE 2 filter itself, so an absent adapter leaves export
+ * disabled instead of silently writing an unchecked file.
  */
 export interface Poe2ExportAdapter {
   compile(input: Poe2CompileInput): Poe2CompileResult;
-}
-
-export interface Poe2FolderWriteInput {
-  fileName: string;
-  text: string;
-}
-
-export interface Poe2FolderWriteResult {
-  ok: boolean;
-  message: string;
-  cancelled?: boolean;
-}
-
-/** Folder writing is supplied by the folder-controls work (#63). */
-export interface Poe2FolderAdapter {
-  name: string;
-  write(input: Poe2FolderWriteInput): Promise<Poe2FolderWriteResult>;
 }

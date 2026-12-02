@@ -32,7 +32,7 @@ export function isValidPoe2BaseType(name: string): boolean {
 }
 
 /**
- * Validates a PoE 2 My Rule. Only Show rules with a single Class or BaseType
+ * Validates a single PoE 2 My Rule. Only Show rules with a single Class or BaseType
  * condition from the reviewed registry are accepted.
  */
 export interface Poe2RuleValidation {
@@ -46,11 +46,11 @@ export function validatePoe2MyRule(rule: Record<string, unknown>): Poe2RuleValid
     return { ok: false, message: 'Rule must be a plain object.' };
   }
 
-  // Action must be Show (Hide is not fully verified for Show)
+  // Action must be Show (Hide is not supported in PoE 2 beta)
   if (rule.action !== 'Show') {
     return {
       ok: false,
-      message: 'Only "Show" action is supported. "Hide" was matched but Show is assumed, not verified.',
+      message: 'Only "Show" action is supported. "Hide" is not available in the PoE 2 beta.',
     };
   }
 
@@ -95,4 +95,43 @@ export function validatePoe2MyRule(rule: Record<string, unknown>): Poe2RuleValid
   }
 
   return { ok: true };
+}
+
+/**
+ * Result of validating a list of PoE 2 My Rules.
+ * Valid rules are returned; invalid rules are rejected with per-rule diagnostics.
+ * The original input is never mutated or silently coerced.
+ */
+export interface Poe2RulesValidationResult {
+  ok: boolean;
+  validRules: readonly Record<string, unknown>[];
+  errors: readonly string[];
+}
+
+/**
+ * Validates a list of PoE 2 My Rules against the reviewed registry.
+ * Returns only the valid rules and a list of error messages for invalid ones.
+ * This is the single shared validation used on save, load, encode, and decode.
+ */
+export function validatePoe2MyRules(
+  rules: readonly Record<string, unknown>[]
+): Poe2RulesValidationResult {
+  const validRules: Record<string, unknown>[] = [];
+  const errors: string[] = [];
+
+  for (let i = 0; i < rules.length; i++) {
+    const rule = rules[i];
+    const validation = validatePoe2MyRule(rule);
+    if (validation.ok) {
+      validRules.push(rule);
+    } else {
+      errors.push(`Rule ${i + 1}: ${validation.message}`);
+    }
+  }
+
+  return {
+    ok: errors.length === 0,
+    validRules,
+    errors,
+  };
 }

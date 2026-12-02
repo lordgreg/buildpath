@@ -8,6 +8,7 @@ import {
   poe2SelectionKey,
   type Poe2CandidateState,
 } from './candidateState.ts';
+import { validatePoe2MyRules } from './poe2Registry.ts';
 
 export const POE2_RULES_NOTICE =
   'My rules are stored only for Path of Exile 2 selections and never applied to PoE 1 filters.';
@@ -18,8 +19,9 @@ export interface Poe2RulesLoadResult {
 }
 
 /**
- * Reads opaque PoE 2 rules for one selection. A malformed record is reported
- * and treated as empty; it is not cleaned up or rewritten silently.
+ * Reads opaque PoE 2 rules for one selection. Validates each rule against
+ * the reviewed registry. Invalid rules are reported and excluded from the
+ * returned list; the stored data is left untouched.
  */
 export function loadPoe2Rules(state: Poe2CandidateState): Poe2RulesLoadResult {
   const loaded = loadGameCustomRulesWithNotices('poe2', poe2SelectionKey(state));
@@ -35,7 +37,18 @@ export function loadPoe2Rules(state: Poe2CandidateState): Poe2RulesLoadResult {
       ],
     };
   }
-  return { rules: loaded.rules, notices: loaded.notices };
+  const validation = validatePoe2MyRules(loaded.rules);
+  if (!validation.ok) {
+    return {
+      rules: validation.validRules,
+      notices: [
+        ...loaded.notices,
+        ...validation.errors,
+        'Invalid My rules were left in storage. Edit or clear them to resolve.',
+      ],
+    };
+  }
+  return { rules: validation.validRules, notices: loaded.notices };
 }
 
 export type Poe2RulesSaveResult =
@@ -53,7 +66,14 @@ export function savePoe2Rules(
         'Those My rules are not plain JSON, so they were not saved. Fix malformed values and try again.',
     };
   }
-  saveGameCustomRules('poe2', poe2SelectionKey(state), [...rules]);
+  const validation = validatePoe2MyRules(rules);
+  if (!validation.ok) {
+    return {
+      ok: false,
+      message: `Cannot save: ${validation.errors.join('; ')}`,
+    };
+  }
+  saveGameCustomRules('poe2', poe2SelectionKey(state), [...validation.validRules]);
   return { ok: true };
 }
 

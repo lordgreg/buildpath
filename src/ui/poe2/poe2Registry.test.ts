@@ -4,6 +4,7 @@ import {
   isValidPoe2Class,
   isValidPoe2BaseType,
   validatePoe2MyRule,
+  validatePoe2MyRules,
 } from './poe2Registry.ts';
 
 describe('PoE 2 registry', () => {
@@ -38,11 +39,11 @@ describe('PoE 2 registry', () => {
       expect(validatePoe2MyRule(rule)).toEqual({ ok: true });
     });
 
-    it('rejects Hide action', () => {
+    it('rejects Hide action with clear message', () => {
       const rule = { action: 'Hide', Class: 'Waystones' };
       const result = validatePoe2MyRule(rule);
       expect(result.ok).toBe(false);
-      expect(result.message).toContain('Only "Show" action is supported');
+      expect(result.message).toBe('Only "Show" action is supported. "Hide" is not available in the PoE 2 beta.');
     });
 
     it('rejects missing condition', () => {
@@ -91,6 +92,55 @@ describe('PoE 2 registry', () => {
       const result = validatePoe2MyRule(rule);
       expect(result.ok).toBe(false);
       expect(result.message).toContain('non-empty string');
+    });
+  });
+
+  describe('validatePoe2MyRules', () => {
+    it('accepts a list of valid rules', () => {
+      const rules = [
+        { action: 'Show' as const, Class: 'Waystones' },
+        { action: 'Show' as const, BaseType: 'Gold' },
+      ];
+      const result = validatePoe2MyRules(rules);
+      expect(result.ok).toBe(true);
+      expect(result.validRules).toEqual(rules);
+      expect(result.errors).toEqual([]);
+    });
+
+    it('rejects a list with invalid rules and returns only valid ones', () => {
+      const rules = [
+        { action: 'Show' as const, Class: 'Waystones' },
+        { action: 'Hide' as const, Class: 'Crossbows' },
+        { action: 'Show' as const, BaseType: 'NotABase' },
+        { action: 'Show' as const, Class: 'Spears' },
+      ];
+      const result = validatePoe2MyRules(rules);
+      expect(result.ok).toBe(false);
+      expect(result.validRules).toEqual([
+        { action: 'Show', Class: 'Waystones' },
+        { action: 'Show', Class: 'Spears' },
+      ]);
+      expect(result.errors).toHaveLength(2);
+      expect(result.errors[0]).toContain('Rule 2:');
+      expect(result.errors[1]).toContain('Rule 3:');
+    });
+
+    it('returns empty valid rules when all are invalid', () => {
+      const rules = [
+        { action: 'Hide' as const, Class: 'Waystones' },
+        { action: 'Show' as const, Class: 'InvalidClass' },
+      ];
+      const result = validatePoe2MyRules(rules);
+      expect(result.ok).toBe(false);
+      expect(result.validRules).toEqual([]);
+      expect(result.errors).toHaveLength(2);
+    });
+
+    it('handles empty list', () => {
+      const result = validatePoe2MyRules([]);
+      expect(result.ok).toBe(true);
+      expect(result.validRules).toEqual([]);
+      expect(result.errors).toEqual([]);
     });
   });
 });

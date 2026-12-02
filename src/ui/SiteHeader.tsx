@@ -1,4 +1,6 @@
 import { APP_VERSION } from '../version.ts';
+import type { GameId } from '../core/games/types.ts';
+import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
 import SiteSearch from './SiteSearch.tsx';
 
 export type SitePage = 'filter' | 'builds' | 'build' | 'demo' | 'changelog' | 'tests';
@@ -38,8 +40,10 @@ function GitHubIcon() {
  * destination people browse, it is the answer to "what changed in this
  * version".
  */
-export default function SiteHeader({ active }: { active: SitePage }) {
+export default function SiteHeader({ active, game = 'poe1' }: { active: SitePage; game?: GameId }) {
   const showTools = active === 'filter' || active === 'demo' || active === 'tests';
+  const showSwitcher = POE2_LOCAL_CANDIDATE && (active === 'filter' || active === 'demo');
+  const gameHash = game === 'poe2' && POE2_LOCAL_CANDIDATE ? '#game=poe2' : '';
   return (
     <header className="sticky top-0 z-40 border-b border-ink-700/80 bg-ink-950/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3 sm:px-8">
@@ -52,7 +56,7 @@ export default function SiteHeader({ active }: { active: SitePage }) {
             BuildPath
           </span>
           <span className="hidden text-[9px] font-semibold uppercase tracking-[0.24em] text-gold-400/90 sm:inline">
-            Path of Exile 1
+            {gameHash ? 'Path of Exile 2 beta' : 'Path of Exile 1'}
           </span>
         </a>
 
@@ -70,7 +74,7 @@ export default function SiteHeader({ active }: { active: SitePage }) {
             return (
               <a
                 key={link.id}
-                href={link.href}
+                href={link.id === 'filter' ? `${link.href}${gameHash}` : link.href}
                 aria-current={current ? 'page' : undefined}
                 className={
                   current
@@ -78,11 +82,11 @@ export default function SiteHeader({ active }: { active: SitePage }) {
                     : 'rounded-md px-2.5 py-1.5 text-zinc-500 transition-colors hover:bg-ink-800/70 hover:text-zinc-200'
                 }
               >
-                {link.label}
+                {link.id === 'builds' && gameHash ? 'PoE 1 Builds' : link.label}
               </a>
             );
           })}
-          <SiteSearch />
+          {!gameHash && <SiteSearch />}
           <a
             href="https://github.com/lordgreg/buildpath"
             target="_blank"
@@ -109,6 +113,17 @@ export default function SiteHeader({ active }: { active: SitePage }) {
         </a>
       </div>
 
+      {showSwitcher && (
+        <nav aria-label="Game" className="mx-auto flex max-w-6xl gap-3 px-5 pb-2 text-xs sm:px-8">
+          <a className="text-zinc-300 hover:text-white" href={`./${active}.html`} aria-current={game === 'poe1' ? 'page' : undefined}>
+            Path of Exile 1
+          </a>
+          <a className="text-gold-200 hover:text-white" href={`./${active}.html#game=poe2`} aria-current={game === 'poe2' ? 'page' : undefined}>
+            Path of Exile 2 beta
+          </a>
+        </nav>
+      )}
+
       {showTools && (
         <div className="border-t border-ink-800/80">
           <nav
@@ -119,11 +134,12 @@ export default function SiteHeader({ active }: { active: SitePage }) {
               Filter tools
             </span>
             {FILTER_TOOLS.map((tool) => {
+              if (gameHash && tool.id === 'tests') return null;
               const current = tool.id === active;
               return (
                 <a
                   key={tool.id}
-                  href={tool.href}
+                  href={`${tool.href}${gameHash}`}
                   aria-current={current ? 'page' : undefined}
                   className={
                     current

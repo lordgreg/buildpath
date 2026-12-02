@@ -7,8 +7,11 @@ import { poe2CatalogueIds } from './catalogue.ts';
 const ids = poe2CatalogueIds(testCatalogue);
 
 describe('PoE 2 share decoding', () => {
-  it('accepts a valid v2 PoE 2 code and preserves opaque rules', async () => {
-    const customRules = [{ futureCondition: { tag: 'poe2-only' }, action: 'Show' }];
+  it('accepts a valid v2 PoE 2 code with registry-valid rules', async () => {
+    const customRules = [
+      { action: 'Show' as const, Class: 'Crossbows' },
+      { action: 'Show' as const, BaseType: 'Gold' },
+    ];
     const { code } = await encodeShare({
       v: 2,
       game: 'poe2',
@@ -25,6 +28,53 @@ describe('PoE 2 share decoding', () => {
     await expect(decodePoe2Share(code, ids)).resolves.toMatchObject({
       ok: true,
       payload: { state: { familyId: 'crossbow' }, customRules },
+    });
+  });
+
+  it('rejects a code with registry-invalid customRules', async () => {
+    const customRules = [
+      { action: 'Show' as const, Class: 'Crossbows' },
+      { action: 'Hide' as const, Class: 'Waystones' },
+    ];
+    const { code } = await encodeShare({
+      v: 2,
+      game: 'poe2',
+      label: 'Invalid',
+      presetVersion: 'x',
+      state: {
+        mode: 'family',
+        familyId: 'crossbow',
+        phase: 'endgame',
+        strictness: 'strict',
+      },
+      customRules,
+    });
+    await expect(decodePoe2Share(code, ids)).resolves.toMatchObject({
+      ok: false,
+      reason: 'invalid',
+      message: expect.stringContaining('Hide'),
+    });
+  });
+
+  it('rejects a code with registry-invalid rules in any rule field', async () => {
+    const { code } = await encodeShare({
+      v: 2,
+      game: 'poe2',
+      label: 'Invalid baseRules',
+      presetVersion: 'x',
+      state: {
+        mode: 'family',
+        familyId: 'crossbow',
+        phase: 'endgame',
+        strictness: 'strict',
+      },
+      customRules: [],
+      baseRules: [{ action: 'Show' as const, BaseType: 'NotABase' }],
+    });
+    await expect(decodePoe2Share(code, ids)).resolves.toMatchObject({
+      ok: false,
+      reason: 'invalid',
+      message: expect.stringContaining('NotABase'),
     });
   });
 

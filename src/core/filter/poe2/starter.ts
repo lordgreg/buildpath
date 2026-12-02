@@ -1,0 +1,24 @@
+import { compilePoe2StarterCandidate, matchPoe2StarterCandidate } from './candidate.ts';
+import { buildPoe2Preset, type Poe2PresetSelection } from './presets.ts';
+import type { Poe2Rule } from './types.ts';
+
+/** Composes and checks the same Show-only rules for local export and preview. */
+export function preparePoe2StarterFilter(
+  selection: Poe2PresetSelection,
+  rules: readonly Poe2Rule[],
+  header: string[],
+) {
+  const preset = buildPoe2Preset(selection);
+  const filter = { header, rules: [...rules, ...preset.rules] };
+  const compiled = compilePoe2StarterCandidate(filter);
+  if (!compiled.ok || compiled.value === undefined) {
+    return { ok: false as const, diagnostics: compiled.diagnostics };
+  }
+  return {
+    ok: true as const,
+    text: compiled.value,
+    notices: compiled.notices,
+    evaluate: (item: unknown) => matchPoe2StarterCandidate(filter, item),
+    rules: filter.rules,
+  };
+}

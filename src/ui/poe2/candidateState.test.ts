@@ -63,8 +63,11 @@ describe('PoE 2 candidate state', () => {
     ]) expect(validatePoe2CandidateState(unsupported, catalogue)).toBeNull();
   });
 
-  it('preserves opaque structured My Rules in a validated v2 share', async () => {
-    const rules = [{ futureCondition: { kind: 'socket', id: 'opaque-id' }, enabled: true }];
+  it('preserves registry-valid My Rules in a validated v2 share', async () => {
+    const rules = [
+      { action: 'Show' as const, Class: 'Waystones' },
+      { action: 'Show' as const, BaseType: 'Gold' },
+    ];
     const state = {
       mode: 'family' as const,
       familyId: 'wand-focus',
@@ -88,6 +91,25 @@ describe('PoE 2 candidate state', () => {
       decoded as Extract<typeof decoded, { v: 2; game: 'poe2' }>,
       catalogue,
     )).toMatchObject({ state, customRules: rules });
+  });
+
+  it('rejects registry-invalid rules on encode', async () => {
+    const rules = [
+      { action: 'Show' as const, Class: 'Waystones' },
+      { action: 'Hide' as const, Class: 'Crossbows' },
+    ];
+    const state = {
+      mode: 'family' as const,
+      familyId: 'wand-focus',
+      phase: 'endgame' as const,
+      strictness: 'strict' as const,
+    };
+    await expect(encodePoe2CandidateShare({
+      label: 'Invalid',
+      presetVersion: 'test',
+      state,
+      customRules: rules,
+    }, catalogue)).rejects.toThrow('Invalid My rules in share');
   });
 
   it('rejects malformed or non-JSON opaque rules without dropping them', () => {

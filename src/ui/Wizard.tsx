@@ -63,6 +63,14 @@ import {
   useHashRoute,
   type HashRoute,
 } from './gameRoute.tsx';
+import { Poe2Builder } from './poe2/Poe2Builder.tsx';
+import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
+import {
+  POE2_LOCAL_CATALOGUE,
+  POE2_LOCAL_CATALOGUE_IDS,
+  POE2_PRESET_VERSION,
+  compileLocalPoe2Filter,
+} from './poe2/localCandidate.ts';
 
 const PHASES: { id: Phase; label: string; hint: string }[] = [
   { id: 'leveling', label: 'Leveling', hint: 'Acts, tightens by area level' },
@@ -1375,9 +1383,35 @@ function Poe1Wizard({
 }
 
 export default function Wizard() {
-  const route = useHashRoute();
+  const route = useHashRoute(
+    POE2_LOCAL_CANDIDATE
+      ? { enabled: true, catalogue: POE2_LOCAL_CATALOGUE_IDS }
+      : undefined,
+  );
   if (route.status === 'pending') {
     return <main className="min-h-dvh bg-ink-950" aria-busy="true" />;
+  }
+  if (route.status === 'candidate') {
+    if (!POE2_LOCAL_CATALOGUE) {
+      return (
+        <main className="mx-auto flex min-h-dvh max-w-2xl items-center px-6">
+          <p className="text-sm text-red-300">
+            The local PoE 2 starter catalogue is unavailable.
+          </p>
+        </main>
+      );
+    }
+    const imported = route.payload?.customRules ?? route.payload?.rules;
+    return (
+      <Poe2Builder
+        key={route.hash}
+        catalogue={POE2_LOCAL_CATALOGUE}
+        initialState={route.state}
+        presetVersion={POE2_PRESET_VERSION}
+        compile={{ compile: compileLocalPoe2Filter }}
+        initialRules={imported}
+      />
+    );
   }
   if (route.status === 'unavailable') {
     return <GameUnavailable game={route.game} />;

@@ -21,6 +21,7 @@ function render(extra: Record<string, unknown> = {}): string {
       catalogue: testCatalogue,
       economy,
       now,
+      compile: { compile: () => ({ ok: false, diagnostics: [] }) },
       ...extra,
     }),
   );
@@ -73,10 +74,14 @@ describe('PoE 2 builder UI', () => {
     expect(html).toContain('Witchhunter');
   });
 
-  it('keeps export disabled until a typed compiler adapter is supplied', () => {
-    expect(render()).toContain('PoE 2 export is unavailable until the beta compiler is enabled');
-    const withCompiler = render({ compile: { compile: () => ({ ok: false }) } });
-    expect(withCompiler).toContain('Compile PoE 2 beta filter');
+  it('compiles only through the supplied adapter and saves validated artifacts', () => {
+    const html = render();
+    expect(html).toContain('Compile filter');
+    expect(html).toContain(
+      'Compile the PoE 2 filter before downloading or writing it.',
+    );
+    const rejected = render({ compile: { compile: () => ({ ok: false }) } });
+    expect(rejected).toContain('Compile filter');
   });
 
   it('does not offer a PoE 2 guide link and states that none are published', () => {

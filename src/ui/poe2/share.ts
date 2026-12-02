@@ -4,6 +4,7 @@ import {
   type Poe2CatalogueIds,
   type ValidatedPoe2SharePayload,
 } from './candidateState.ts';
+import { validatePoe2MyRules } from './poe2Registry.ts';
 
 export type Poe2ShareFailureReason =
   | 'legacy'
@@ -25,6 +26,8 @@ function failure(
 /**
  * Decodes a code only for the PoE 2 candidate. Legacy v1 codes and PoE 1 v2
  * codes are named explicitly and never applied here.
+ * Validates all My Rules (customRules, rules, baseRules, editedRules) against
+ * the reviewed registry. A code with any invalid rule is rejected as a whole.
  */
 export async function decodePoe2Share(
   code: string,
@@ -60,5 +63,20 @@ export async function decodePoe2Share(
       'This Path of Exile 2 code has an unsupported selection or malformed My rules.',
     );
   }
+
+  // Validate all rule arrays against the registry
+  for (const key of ['rules', 'customRules', 'baseRules', 'editedRules'] as const) {
+    const ruleList = payload[key];
+    if (ruleList !== undefined) {
+      const validation = validatePoe2MyRules(ruleList);
+      if (!validation.ok) {
+        return failure(
+          'invalid',
+          `This Path of Exile 2 code has invalid My rules: ${validation.errors.join('; ')}`,
+        );
+      }
+    }
+  }
+
   return { ok: true, payload };
 }

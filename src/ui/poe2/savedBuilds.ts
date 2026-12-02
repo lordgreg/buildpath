@@ -11,6 +11,7 @@ import {
   type Poe2CandidateState,
 } from './candidateState.ts';
 import type { Poe2CatalogueIds } from './candidateState.ts';
+import { validatePoe2MyRules } from './poe2Registry.ts';
 
 export interface Poe2SavedBuild {
   id: string;
@@ -38,6 +39,43 @@ function toView(
   const state = validatePoe2CandidateState(build.state, catalogue);
   const storedRules = build.customRules ?? [];
   const rulesValid = isPoe2OpaqueRules(storedRules);
+  if (!state) {
+    return {
+      id: build.id,
+      name: build.name,
+      createdAt: build.createdAt,
+      ...(build.updatedAt ? { updatedAt: build.updatedAt } : {}),
+      ...(build.presetVersion ? { presetVersion: build.presetVersion } : {}),
+      state: null,
+      rules: [],
+      problem: 'This saved selection is no longer supported by the PoE 2 beta.',
+    };
+  }
+  if (!rulesValid) {
+    return {
+      id: build.id,
+      name: build.name,
+      createdAt: build.createdAt,
+      ...(build.updatedAt ? { updatedAt: build.updatedAt } : {}),
+      ...(build.presetVersion ? { presetVersion: build.presetVersion } : {}),
+      state,
+      rules: [],
+      problem: 'This saved build has unreadable My rules.',
+    };
+  }
+  const validation = validatePoe2MyRules(storedRules);
+  if (!validation.ok) {
+    return {
+      id: build.id,
+      name: build.name,
+      createdAt: build.createdAt,
+      ...(build.updatedAt ? { updatedAt: build.updatedAt } : {}),
+      ...(build.presetVersion ? { presetVersion: build.presetVersion } : {}),
+      state,
+      rules: validation.validRules,
+      problem: `This saved build has invalid My rules: ${validation.errors.join('; ')}`,
+    };
+  }
   return {
     id: build.id,
     name: build.name,
@@ -45,12 +83,7 @@ function toView(
     ...(build.updatedAt ? { updatedAt: build.updatedAt } : {}),
     ...(build.presetVersion ? { presetVersion: build.presetVersion } : {}),
     state,
-    rules: rulesValid ? storedRules : [],
-    ...(!state
-      ? { problem: 'This saved selection is no longer supported by the PoE 2 beta.' }
-      : !rulesValid
-        ? { problem: 'This saved build has unreadable My rules.' }
-        : {}),
+    rules: validation.validRules,
   };
 }
 
@@ -64,7 +97,9 @@ export function listPoe2SavedBuilds(
 function validRules(
   rules: readonly Record<string, unknown>[],
 ): Record<string, unknown>[] | null {
-  return isPoe2OpaqueRules(rules) ? [...rules] : null;
+  if (!isPoe2OpaqueRules(rules)) return null;
+  const validation = validatePoe2MyRules(rules);
+  return validation.ok ? [...validation.validRules] : null;
 }
 
 export function savePoe2Build(

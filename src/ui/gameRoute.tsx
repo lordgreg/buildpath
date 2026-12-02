@@ -197,8 +197,12 @@ export async function classifyHashRouteForLocalCandidate(
   return classifyHashRouteInternal(hash, options);
 }
 
-export function useHashRoute(): HashRoute {
-  const [route, setRoute] = useState<HashRoute>(() => ({
+export function useHashRoute(): HashRoute;
+export function useHashRoute(options: Poe2CandidateRouteOptions | undefined): ClassifiedHashRoute;
+export function useHashRoute(options?: Poe2CandidateRouteOptions): ClassifiedHashRoute {
+  const enabled = options?.enabled === true;
+  const catalogue = options?.catalogue;
+  const [route, setRoute] = useState<ClassifiedHashRoute>(() => ({
     status: 'pending',
     hash: window.location.hash,
   }));
@@ -208,7 +212,7 @@ export function useHashRoute(): HashRoute {
       const hash = window.location.hash;
       const currentRequest = ++request;
       setRoute({ status: 'pending', hash });
-      void classifyHashRoute(hash).then((next) => {
+      void classifyHashRouteInternal(hash, { enabled, catalogue }).then((next) => {
         if (request === currentRequest && window.location.hash === hash) {
           setRoute(next);
         }
@@ -220,7 +224,7 @@ export function useHashRoute(): HashRoute {
       request += 1;
       window.removeEventListener('hashchange', classifyCurrent);
     };
-  }, []);
+  }, [enabled, catalogue]);
   return route;
 }
 

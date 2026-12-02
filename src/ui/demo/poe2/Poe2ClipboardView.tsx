@@ -34,6 +34,12 @@ export interface Poe2Evaluator {
  * Render a style chip showing actual font, border, and text colors.
  * Reports actual font size in tooltip; visually caps at 16px for readability.
  */
+function cssColor(color: readonly [number, number, number, number] | undefined, fallback: string): string {
+  if (!color) return fallback;
+  const [red, green, blue, alpha] = color;
+  return `rgba(${red}, ${green}, ${blue}, ${alpha / 255})`;
+}
+
 function StyleChip({ style }: { style: StyleFields | undefined }) {
   if (!style) {
     return (
@@ -43,9 +49,9 @@ function StyleChip({ style }: { style: StyleFields | undefined }) {
     );
   }
 
-  const textColor = style.textColor ? `rgb(${style.textColor.join(',')})` : 'inherit';
-  const borderColor = style.borderColor ? `rgb(${style.borderColor.join(',')})` : 'transparent';
-  const bgColor = style.backgroundColor ? `rgb(${style.backgroundColor.join(',')})` : 'transparent';
+  const textColor = cssColor(style.textColor, 'inherit');
+  const borderColor = cssColor(style.borderColor, 'transparent');
+  const bgColor = cssColor(style.backgroundColor, 'transparent');
   const fontSizeValue = style.fontSize ?? 12;
   const displayFontSize = `${Math.min(fontSizeValue, 16)}px`;
 
@@ -195,7 +201,7 @@ export default function Poe2ClipboardView({
 
   return (
     <div className="min-h-dvh">
-      <SiteHeader active="demo" />
+      <SiteHeader active="demo" game="poe2" />
       <div className="mx-auto flex max-w-4xl flex-col px-4 py-6 sm:px-8 sm:py-10">
         <header className="mb-6">
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-400">

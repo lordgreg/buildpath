@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { copyText, downloadFilter } from '../download.ts';
+import { copyText } from '../download.ts';
 import {
   POE2_MODES,
   defaultPoe2State,
@@ -15,7 +15,6 @@ import { Poe2EconomyPanel } from './Poe2EconomyPanel.tsx';
 import { Poe2MyRulesPanel } from './Poe2MyRulesPanel.tsx';
 import { Poe2SharePanel } from './Poe2SharePanel.tsx';
 import { Poe2SavedBuildsPanel } from './Poe2SavedBuildsPanel.tsx';
-import { Poe2ExportPanel } from './Poe2ExportPanel.tsx';
 import { getPoe2BetaNotice } from './beta.ts';
 import {
   validatePoe2CandidateState,
@@ -31,18 +30,20 @@ import {
   savePoe2Build,
   type Poe2SavedBuild,
 } from './savedBuilds.ts';
-import type { Poe2CompileResult, Poe2ExportAdapter, Poe2FolderAdapter } from './export.ts';
+import Poe2SavePanel from '../save/Poe2SavePanel.tsx';
+import type { Poe2CompileResult, Poe2ExportAdapter } from './export.ts';
 
 const BETA_NOTICE = getPoe2BetaNotice();
-const DEFAULT_POE2_FILE_NAME = 'buildpath2-poe2-beta.filter';
 
 export interface Poe2BuilderProps {
   catalogue: Poe2Catalogue;
   economy?: Poe2EconomySnapshot;
   initialState?: Poe2CandidateState;
   presetVersion?: string;
-  compile?: Poe2ExportAdapter;
-  folder?: Poe2FolderAdapter;
+  /** The local candidate compiler. The builder never writes an unchecked file. */
+  compile: Poe2ExportAdapter;
+  /** Rules imported from a share code; used in memory without overwriting storage. */
+  initialRules?: readonly Record<string, unknown>[];
   /** Deterministic clock for the economy freshness notice in tests. */
   now?: number;
   onStateChange?: (state: Poe2CandidateState) => void;
@@ -67,7 +68,7 @@ export function Poe2Builder({
   initialState,
   presetVersion,
   compile,
-  folder,
+  initialRules,
   now,
   onStateChange,
 }: Poe2BuilderProps) {
@@ -77,10 +78,12 @@ export function Poe2Builder({
   );
   const [initialLoaded] = useState(() => loadPoe2Rules(state));
   const [rules, setRules] = useState<readonly Record<string, unknown>[]>(
-    initialLoaded.rules,
+    initialRules && initialRules.length > 0 ? initialRules : initialLoaded.rules,
   );
   const [ruleNotices, setRuleNotices] = useState<readonly string[]>(
-    initialLoaded.notices,
+    initialRules && initialRules.length > 0
+      ? ['Imported rules from the share code. Save them if you want to keep them.']
+      : initialLoaded.notices,
   );
   const [builds, setBuilds] = useState<Poe2SavedBuild[]>(() =>
     listPoe2SavedBuilds(ids),
@@ -120,11 +123,7 @@ export function Poe2Builder({
     const saved = savePoe2Rules(state, nextRules);
     setRules(nextRules);
     setCompiled(null);
-    if (!saved.ok) {
-      setRuleNotices([saved.message]);
-    } else {
-      setRuleNotices([]);
-    }
+    setRuleNotices(saved.ok ? [] : [saved.message]);
   };
 
   const clearRules = () => {
@@ -231,7 +230,6 @@ export function Poe2Builder({
   };
 
   const compileFilter = () => {
-    if (!compile) return;
     setBusy(true);
     setError(null);
     try {
@@ -249,33 +247,6 @@ export function Poe2Builder({
           ? caught.message
           : 'The PoE 2 compiler could not run.',
       );
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const download = () => {
-    if (!compiled?.ok || !compiled.text) return;
-    downloadFilter(compiled.fileName ?? DEFAULT_POE2_FILE_NAME, compiled.text);
-    setNotice(`Downloaded ${compiled.fileName ?? DEFAULT_POE2_FILE_NAME}.`);
-  };
-
-  const writeFolder = async () => {
-    if (!folder || !compiled?.ok || !compiled.text || !compiled.fileName) {
-      setError('Folder writing needs a compiled file name.');
-      return;
-    }
-    setBusy(true);
-    setError(null);
-    try {
-      const result = await folder.write({
-        fileName: compiled.fileName,
-        text: compiled.text,
-      });
-      if (result.ok) setNotice(result.message);
-      else setError(result.message);
-    } catch {
-      setError(`Could not write to ${folder.name}.`);
     } finally {
       setBusy(false);
     }
@@ -362,14 +333,43 @@ export function Poe2Builder({
                 onLoad={loadBuild}
                 onDelete={removeBuild}
               />
-              <Poe2ExportPanel
-                available={compile !== undefined}
-                folderName={folder?.name}
-                compiled={compiled}
-                busy={busy}
-                onCompile={compileFilter}
-                onDownload={download}
-                onWriteFolder={() => void writeFolder()}
+              <section className="rounded-xl border border-ink-700 bg-ink-800/40 p-4">
+                <h3 className="text-sm font-semibold text-zinc-200">
+                  PoE 2 filter
+                </h3>
+                <button
+                  type="button"
+                  className="mt-3 rounded-lg bg-gold-400 px-4 py-2 text-sm font-semibold text-ink-950 disabled:opacity-40"
+                  disabled={busy}
+                  onClick={compileFilter}
+                >
+                  Compile filter
+                </button>
+                {compiled && !compiled.ok && (
+                  <div role="alert" className="mt-3 space-y-1 text-xs text-red-300">
+                    {(compiled.diagnostics ?? []).map((diagnostic) => (
+                      <p key={`${diagnostic.line}:${diagnostic.message}`}>
+                        {diagnostic.line > 0 ? `Line ${diagnostic.line}: ` : ''}
+                        {diagnostic.message}
+                      </p>
+                    ))}
+                  </div>
+                )}
+                {compiled?.ok && (
+                  <div className="mt-3 space-y-1 text-xs text-zinc-400">
+                    {(compiled.notices ?? []).map((message) => (
+                      <p key={message}>{message}</p>
+                    ))}
+                  </div>
+                )}
+              </section>
+              <Poe2SavePanel
+                artifact={compiled?.ok ? compiled.artifact ?? null : null}
+                unavailableNote={
+                  compiled
+                    ? 'Compile the filter again after fixing the diagnostics.'
+                    : 'Compile the PoE 2 filter before downloading or writing it.'
+                }
               />
             </div>
           </div>

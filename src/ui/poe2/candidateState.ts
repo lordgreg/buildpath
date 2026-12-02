@@ -1,4 +1,5 @@
 import { encodeShare, type SharePayload } from '../../core/share/codec.ts';
+import { validatePoe2MyRules } from './poe2Registry.ts';
 
 export type Poe2Phase = 'leveling' | 'endgame';
 export type Poe2Strictness = 'soft' | 'strict' | 'uber';
@@ -152,13 +153,17 @@ export async function encodePoe2CandidateShare(
   if (!state || !isPoe2OpaqueRules(input.customRules)) {
     throw new Error('Invalid PoE 2 candidate share payload');
   }
+  const validation = validatePoe2MyRules(input.customRules);
+  if (!validation.ok) {
+    throw new Error(`Invalid My rules in share: ${validation.errors.join('; ')}`);
+  }
   return encodeShare({
     v: 2,
     game: 'poe2',
     label: input.label,
     presetVersion: input.presetVersion,
     state,
-    customRules: input.customRules,
+    customRules: validation.validRules,
   });
 }
 

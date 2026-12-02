@@ -41,16 +41,20 @@ beforeEach(() => {
 });
 
 describe('PoE 2 saved builds', () => {
-  it('saves, lists and updates only in the PoE 2 storage scope', () => {
+  it('saves, lists and updates only in the PoE 2 storage scope with registry-valid rules', () => {
     const poe1 = saveGameBuild('poe1', 'PoE 1 build', {
       mode: 'start',
       familyId: 'bow',
     });
+    const rules = [
+      { action: 'Show' as const, Class: 'Crossbows' },
+      { action: 'Show' as const, BaseType: 'Gold' },
+    ];
     const saved = savePoe2Build(
       {
         name: 'Crossbow beta',
         state,
-        rules: [{ futureRule: { main: 'crossbow' } }],
+        rules,
         presetVersion: 'poe2-hash',
       },
       ids,
@@ -58,7 +62,7 @@ describe('PoE 2 saved builds', () => {
     expect(saved).toMatchObject({
       name: 'Crossbow beta',
       state,
-      rules: [{ futureRule: { main: 'crossbow' } }],
+      rules,
       presetVersion: 'poe2-hash',
     });
     expect(listPoe2SavedBuilds(ids).map((build) => build.id)).toEqual([saved!.id]);
@@ -74,7 +78,7 @@ describe('PoE 2 saved builds', () => {
     expect(listGameBuilds('poe1')).toHaveLength(1);
   });
 
-  it('marks unsupported selections and unreadable rules instead of hiding them', () => {
+  it('marks unsupported selections, unreadable rules, and registry-invalid rules', () => {
     const invalidSelection = saveGameBuild('poe2', 'Old selection', {
       mode: 'family',
       familyId: 'poe1-minion',
@@ -82,6 +86,11 @@ describe('PoE 2 saved builds', () => {
       strictness: 'soft',
     });
     const invalidRules = saveGameBuild('poe2', 'Bad rules', state, [null]);
+    const invalidRegistry = saveGameBuild('poe2', 'Invalid registry', state, [
+      { action: 'Show', Class: 'Waystones' },
+      { action: 'Hide', Class: 'Crossbows' },
+      { action: 'Show', BaseType: 'NotABase' },
+    ]);
     const view = listPoe2SavedBuilds(ids);
     expect(view.find((build) => build.id === invalidSelection.id)).toMatchObject({
       state: null,
@@ -90,6 +99,10 @@ describe('PoE 2 saved builds', () => {
     expect(view.find((build) => build.id === invalidRules.id)).toMatchObject({
       problem: 'This saved build has unreadable My rules.',
     });
+    const invalidRegistryView = view.find((build) => build.id === invalidRegistry.id);
+    expect(invalidRegistryView?.problem).toContain('invalid My rules');
+    // Valid rules should still be present
+    expect(invalidRegistryView?.rules).toEqual([{ action: 'Show', Class: 'Waystones' }]);
   });
 
   it('rejects invalid saves and deletes only the requested PoE 2 build', () => {
@@ -105,6 +118,12 @@ describe('PoE 2 saved builds', () => {
     expect(
       savePoe2Build(
         { name: 'Bad rules', state, rules: [null as unknown as Record<string, unknown>] },
+        ids,
+      ),
+    ).toBeNull();
+    expect(
+      savePoe2Build(
+        { name: 'Bad registry', state, rules: [{ action: 'Hide' as const, Class: 'Crossbows' }] },
         ids,
       ),
     ).toBeNull();
