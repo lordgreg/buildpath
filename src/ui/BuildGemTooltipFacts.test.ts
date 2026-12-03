@@ -22,7 +22,8 @@ describe('build gem tooltip facts', () => {
     expect(html).toContain('This build');
     expect(html).toContain('Level 12 · 20% quality · main skill');
     expect(html).toContain('Base gem data');
-    expect(html).toContain('Character level requirement: 1');
+    expect(html).toContain('Minimum character level to use gem: 1');
+    expect(html).not.toContain('requirement for Level 12');
   });
 
   it('omits the base data and character requirement when availability is unknown', () => {
@@ -32,6 +33,6 @@ describe('build gem tooltip facts', () => {
 
     expect(html).toContain('Level 12 · 20% quality · support');
     expect(html).not.toContain('Base gem data');
-    expect(html).not.toContain('Character level requirement');
+    expect(html).not.toContain('Minimum character level to use gem');
   });
 });

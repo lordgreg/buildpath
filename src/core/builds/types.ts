@@ -200,7 +200,7 @@ export interface GemSource {
 
 /** Where a gem comes from for this build's class. */
 export interface GemAvailability {
-  /** Character level needed to use the gem at all. */
+  /** Minimum character level to use the gem, not necessarily its selected gem level. */
   requiredLevel: number;
   /** How this class obtains the gem, and the quest that gates it. */
   source: GemSource;

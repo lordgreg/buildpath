@@ -24,7 +24,7 @@ export default function BuildGemTooltipFacts({
             Base gem data
           </span>
           <span className="block text-zinc-400">
-            Character level requirement: {availability.requiredLevel}
+            Minimum character level to use gem: {availability.requiredLevel}
           </span>
         </>
       )}
