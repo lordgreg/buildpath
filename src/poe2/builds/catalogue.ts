@@ -30,6 +30,35 @@ export interface Poe2BuildArtifact {
   name: string;
   class: string;
   ascendancy: string | null;
+  spirit: {
+    enabled: boolean;
+    allocationNotes?: string;
+  };
+  charms: readonly {
+    slot: number;
+    item: string;
+    notes?: string;
+  }[];
+  weaponSets: readonly {
+    set: 1 | 2;
+    mainHand: string | null;
+    offHand: string | null;
+    notes?: string;
+  }[];
+  requirements: {
+    attributes: readonly {
+      attribute: string;
+      amount: number;
+      appliesTo: string;
+      notes?: string;
+    }[];
+    resources: readonly {
+      resource: string;
+      amount: number;
+      appliesTo: string;
+      notes?: string;
+    }[];
+  };
   skills: readonly {
     name: string;
     supports: readonly string[];
@@ -38,6 +67,7 @@ export interface Poe2BuildArtifact {
   equipment: readonly {
     slot: string;
     item: string;
+    notes?: string;
   }[];
   progression: readonly {
     id: string;
@@ -207,6 +237,7 @@ function isEligibleArtifact(
       typeof checkpoint.pobCode === 'string' &&
       checkpoint.pobCode.length > 0;
     }) &&
+    isBuildLoadout(value) &&
     Array.isArray(value.skills) &&
     value.skills.every((skill) => isRecord(skill) &&
       typeof skill.name === 'string' &&
@@ -224,6 +255,37 @@ function isEligibleArtifact(
       evidence.checkpoints[index]?.pobCode === step.pobCode &&
       JSON.stringify(evidence.checkpoints[index]?.allocatedNodeIds) === JSON.stringify(step.expectedNodeIds) &&
       JSON.stringify(evidence.checkpoints[index]?.weaponSetAssignments) === JSON.stringify(step.expectedWeaponSetAssignments));
+}
+
+function isBuildLoadout(value: Record<string, any>): boolean {
+  const { spirit, charms, weaponSets, requirements } = value;
+  return isRecord(spirit) &&
+    typeof spirit.enabled === 'boolean' &&
+    (spirit.allocationNotes === undefined || typeof spirit.allocationNotes === 'string') &&
+    Array.isArray(charms) &&
+    charms.every((charm: any) => isRecord(charm) &&
+      Number.isInteger(charm.slot) && charm.slot > 0 &&
+      typeof charm.item === 'string' &&
+      (charm.notes === undefined || typeof charm.notes === 'string')) &&
+    Array.isArray(weaponSets) &&
+    weaponSets.every((set: any) => isRecord(set) &&
+      (set.set === 1 || set.set === 2) &&
+      (set.mainHand === null || typeof set.mainHand === 'string') &&
+      (set.offHand === null || typeof set.offHand === 'string') &&
+      (set.notes === undefined || typeof set.notes === 'string')) &&
+    isRecord(requirements) &&
+    Array.isArray(requirements.attributes) &&
+    requirements.attributes.every((requirement: any) => isRecord(requirement) &&
+      typeof requirement.attribute === 'string' &&
+      Number.isFinite(requirement.amount) &&
+      typeof requirement.appliesTo === 'string' &&
+      (requirement.notes === undefined || typeof requirement.notes === 'string')) &&
+    Array.isArray(requirements.resources) &&
+    requirements.resources.every((requirement: any) => isRecord(requirement) &&
+      typeof requirement.resource === 'string' &&
+      Number.isFinite(requirement.amount) &&
+      typeof requirement.appliesTo === 'string' &&
+      (requirement.notes === undefined || typeof requirement.notes === 'string'));
 }
 
 function isHash(value: unknown): value is string {

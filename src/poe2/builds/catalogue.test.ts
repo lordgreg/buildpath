@@ -40,6 +40,10 @@ const artifact = (
   name: 'Example',
   class: className,
   ascendancy: null,
+  spirit: { enabled: false },
+  charms: [],
+  weaponSets: [{ set: 1, mainHand: null, offHand: null }],
+  requirements: { attributes: [], resources: [] },
   skills: [{ name: 'Spark', supports: [], weaponSet: 1 }],
   equipment: [],
   progression: [{
@@ -83,6 +87,8 @@ describe('selectVerifiedPoe2Builds', () => {
   });
 
   it.each([
+    ['missing Spirit data', (() => { const value = artifact(); return { ...value, spirit: undefined }; })()],
+    ['malformed charm data', (() => { const value = artifact(); return { ...value, charms: [{ slot: 0, item: '' }] }; })()],
     ['newer patch', artifact('0.5.5h')],
     ['unsupported class', artifact('0.5.0', 'Marauder')],
     ['draft state', { ...artifact(), evidence: { ...artifact().evidence, status: 'draft' } }],
