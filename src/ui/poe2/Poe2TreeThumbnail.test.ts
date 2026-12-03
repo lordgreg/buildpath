@@ -1,23 +1,202 @@
-import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+// @vitest-environment happy-dom
+import { act, createElement } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { afterEach, describe, expect, it } from 'vitest';
+import treeGeometryJson from '../../generated/poe2/tree-geometry.json';
+import {
+  AscendancyLegendMarker,
+  classifyWeaponSetAssignments,
+  isAscendancyNode,
+  StageLegend,
+  WeaponSetLegend,
+} from './Poe2TreeThumbnail.tsx';
+import Poe2TreeThumbnail from './Poe2TreeThumbnail.tsx';
 
-const source = readFileSync(new URL('./Poe2TreeThumbnail.tsx', import.meta.url), 'utf8');
+interface FixtureNode {
+  id: string;
+  name: string;
+  x: number | null;
+  y: number | null;
+  stats: readonly string[];
+  ascendancyName?: string | null;
+}
 
-describe('PoE 2 passive tree interaction', () => {
-  it('uses one keyboard stop and cycles only authored allocated nodes', () => {
-    expect(source).toContain('tabIndex={0}');
-    expect(source).toMatch(/const navigable = positioned\.filter\(\(node\) => allocated\.has\(node\.id\) \|\| previous\.has\(node\.id\)\)/);
-    expect(source).toContain("event.key === 'ArrowRight' || event.key === 'ArrowDown'");
-    expect(source).toContain('const start = current < 0 ? (direction > 0 ? -1 : 0) : current');
-    expect(source).toContain('setActiveNode(navigable[(start + direction + navigable.length) % navigable.length]!.id)');
+const geometry = treeGeometryJson as unknown as { nodes: readonly FixtureNode[] };
+const positioned = geometry.nodes.filter((node) => node.x !== null && node.y !== null);
+const [first, second, third] = positioned;
+const mounted: Array<{ host: HTMLDivElement; root: Root }> = [];
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+
+async function mountTree(props: {
+  nodes: readonly string[];
+  previousNodes?: readonly string[];
+  weaponSetAssignments?: readonly { weaponSet: 1 | 2; nodeIds: readonly number[] }[];
+}) {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  mounted.push({ host, root });
+  await act(async () => {
+    root.render(createElement(Poe2TreeThumbnail, { label: 'tree fixture', ...props }));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
+  return host;
+}
+
+function arrow(svg: SVGElement, key: 'ArrowRight' | 'ArrowLeft' | 'ArrowDown' | 'ArrowUp') {
+  act(() => svg.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })));
+}
+
+afterEach(() => {
+  for (const { host, root } of mounted.splice(0)) {
+    act(() => root.unmount());
+    host.remove();
+  }
+  document.body.replaceChildren();
+});
+
+describe('classifyWeaponSetAssignments', () => {
+  it('classifies exact node IDs by weapon set, including shared nodes', () => {
+    const result = classifyWeaponSetAssignments([
+      { weaponSet: 1, nodeIds: [101, 202, 303] },
+      { weaponSet: 2, nodeIds: [303, 404] },
+    ]);
+
+    expect([...result]).toEqual([
+      ['101', 'set-1'],
+      ['202', 'set-1'],
+      ['303', 'both'],
+      ['404', 'set-2'],
+    ]);
   });
 
-  it('renders stage differences from explicit allocation IDs and uses shared tooltip', () => {
-    expect(source).toContain("import Tooltip from '../Tooltip.tsx'");
-    expect(source).toContain('previousNodes?: readonly string[]');
-    expect(source).toContain("'New allocation'");
-    expect(source).toContain("'Refunded'");
-    expect(source).toContain('allocated.has(node.id) ? previous.has(node.id)');
-    expect(source).not.toMatch(/image|artwork|infer/i);
+  it('does not classify unassigned or unrelated allocated nodes', () => {
+    const result = classifyWeaponSetAssignments([
+      { weaponSet: 1, nodeIds: [101] },
+      { weaponSet: 2, nodeIds: [202] },
+    ]);
+
+    expect(result.has('101')).toBe(true);
+    expect(result.has('202')).toBe(true);
+    expect(result.has('303')).toBe(false);
+    expect(result.has('999')).toBe(false);
+  });
+
+  it('exposes an accessible named legend with text and distinct outline patterns', () => {
+    const markup = renderToStaticMarkup(createElement(WeaponSetLegend));
+
+    expect(markup).toContain('role="group"');
+    expect(markup).toContain('aria-label="Weapon set assignment legend"');
+    expect(markup).toContain('Set 1 · solid outline');
+    expect(markup).toContain('Set 2 · dashed outline');
+    expect(markup).toContain('Both · dotted outline');
+  });
+});
+
+describe('PoE 2 rendered passive tree interaction', () => {
+  it('navigates nodes with one focus stop and updates the shared tooltip', async () => {
+    const host = await mountTree({
+      nodes: [first!.id, second!.id],
+      previousNodes: [second!.id, third!.id],
+      weaponSetAssignments: [
+        { weaponSet: 1, nodeIds: [Number(second!.id)] },
+        { weaponSet: 2, nodeIds: [Number(second!.id), Number(third!.id)] },
+      ],
+    });
+    const svg = host.querySelector('svg[role="group"]')!;
+
+    expect(svg).not.toBeNull();
+    expect(svg.tabIndex).toBe(0);
+    expect(host.querySelectorAll('[tabindex]').length).toBe(1);
+    expect(host.querySelector('[aria-label="Allocation stage legend"]')).not.toBeNull();
+    expect(host.querySelector('[aria-label="Weapon set assignment legend"]')).not.toBeNull();
+
+    act(() => svg.focus());
+    expect(document.querySelector('[role="tooltip"]')?.textContent).toContain('Focus the tree');
+
+    arrow(svg, 'ArrowRight');
+    let tooltip = document.querySelector('[role="tooltip"]')!;
+    expect(tooltip.textContent).toContain(first!.name);
+    expect(tooltip.textContent).toContain('New allocation');
+    expect(svg.querySelector('[stroke="#ffffff"]')).not.toBeNull();
+
+    arrow(svg, 'ArrowRight');
+    tooltip = document.querySelector('[role="tooltip"]')!;
+    expect(tooltip.textContent).toContain(second!.name);
+    expect(tooltip.textContent).toContain('Allocated at both stages');
+    expect(tooltip.textContent).toContain('Weapon set: 1 and 2');
+
+    arrow(svg, 'ArrowRight');
+    tooltip = document.querySelector('[role="tooltip"]')!;
+    expect(tooltip.textContent).toContain(third!.name);
+    expect(tooltip.textContent).toContain('Refunded');
+    expect(tooltip.textContent).toContain('Weapon set: 2');
+  });
+
+  it('describes a normal single-checkpoint allocation as allocated, not new', async () => {
+    const host = await mountTree({ nodes: [first!.id] });
+    const svg = host.querySelector('svg[role="group"]')!;
+    act(() => svg.focus());
+    arrow(svg, 'ArrowRight');
+
+    expect(document.querySelector('[role="tooltip"]')?.textContent).toContain('Allocated at this checkpoint');
+    expect(document.querySelector('[aria-label="Allocation stage legend"]')?.textContent).toContain('Allocated');
+    expect(document.querySelector('[aria-label="Allocation stage legend"]')?.textContent).not.toContain('New');
+  });
+
+  it('preserves stage fill colors while weapon-set membership uses outline patterns', async () => {
+    const host = await mountTree({
+      nodes: [first!.id, second!.id],
+      previousNodes: [second!.id, third!.id],
+      weaponSetAssignments: [
+        { weaponSet: 1, nodeIds: [Number(first!.id)] },
+        { weaponSet: 2, nodeIds: [Number(second!.id)] },
+      ],
+    });
+    const marker = (id: string) => host.querySelector(`[data-node-id="${id}"] > circle, [data-node-id="${id}"] > rect`)!;
+
+    expect(marker(first!.id).getAttribute('fill')).toBe('#34d399');
+    expect(marker(first!.id).getAttribute('stroke')).toBe('#38bdf8');
+    expect(marker(second!.id).getAttribute('fill')).toBe('#f59e0b');
+    expect(marker(second!.id).getAttribute('stroke')).toBe('#c084fc');
+    expect(marker(second!.id).getAttribute('stroke-dasharray')).toBe('3 2');
+    expect(marker(third!.id).getAttribute('fill')).toBe('#ef6b73');
+  });
+
+  it('renders an allocated ascendancy as a diamond with its accessible legend', async () => {
+    const ascendancy = positioned.find((node) => node.ascendancyName);
+    expect(ascendancy).toBeDefined();
+    const host = await mountTree({ nodes: [ascendancy!.id] });
+
+    expect(host.querySelector(`[data-node-id="${ascendancy!.id}"] > rect title`)?.textContent)
+      .toContain(`Ascendancy: ${ascendancy!.ascendancyName}`);
+    expect(host.querySelector('[aria-label="Tree node marker legend"]')?.textContent)
+      .toContain('Ascendancy node');
+  });
+});
+
+describe('stage and ascendancy legends', () => {
+  it('uses the single-checkpoint legend without labeling allocations as new', () => {
+    const markup = renderToStaticMarkup(createElement(StageLegend, { comparison: false }));
+    expect(markup).toContain('Allocated');
+    expect(markup).not.toContain('New');
+  });
+
+  it('renders text labels for each stage color', () => {
+    const markup = renderToStaticMarkup(createElement(StageLegend, { comparison: true }));
+    expect(markup).toContain('New');
+    expect(markup).toContain('Retained');
+    expect(markup).toContain('Refunded');
+  });
+
+  it('uses only generated ascendancy metadata and labels the diamond marker', () => {
+    expect(isAscendancyNode({ ascendancyName: 'Pathfinder' })).toBe(true);
+    expect(isAscendancyNode({ ascendancyName: null })).toBe(false);
+    expect(isAscendancyNode({ ascendancyName: undefined })).toBe(false);
+
+    const markup = renderToStaticMarkup(createElement(AscendancyLegendMarker));
+    expect(markup).toContain('aria-hidden="true"');
+    expect(markup).toContain('Ascendancy node');
   });
 });

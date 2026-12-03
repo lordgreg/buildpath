@@ -3,13 +3,19 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('./Poe2TreeThumbnail.tsx', () => ({
-  default: ({ nodes, previousNodes, label }: {
+  default: ({ nodes, previousNodes, label, weaponSetAssignments }: {
     nodes: readonly string[];
     previousNodes?: readonly string[];
     label: string;
+    weaponSetAssignments?: readonly { weaponSet: 1 | 2; nodeIds: readonly number[] }[];
   }) => createElement(
     'div',
-    { 'data-tree-label': label, 'data-tree-previous': previousNodes?.join(',') ?? '' },
+    {
+      'data-tree-label': label,
+      'data-tree-previous': previousNodes?.join(',') ?? '',
+      'data-weapon-set-assignments': weaponSetAssignments?.map(({ weaponSet, nodeIds }) =>
+        `${weaponSet}:${nodeIds.join(',')}`).join(';'),
+    },
     `Allocated nodes: ${nodes.join(', ')}`,
   ),
 }));
@@ -30,6 +36,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
         passed: true,
         measurements: { life: 1337, hitDps: 4567 },
         allocatedNodeIds: [123, 456],
+        weaponSetAssignments: [{ weaponSet: 1, nodeIds: [123] }, { weaponSet: 2, nodeIds: [456] }],
       },
     }));
 
@@ -39,6 +46,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(markup).toContain('4.6k');
     expect(markup).toContain('campaign-start passive tree');
     expect(markup).toContain('Allocated nodes: 123, 456');
+    expect(markup).toContain('data-weapon-set-assignments="1:123;2:456"');
   });
 
   it('lets readers compare any checkpoints with exact recorded allocations', () => {

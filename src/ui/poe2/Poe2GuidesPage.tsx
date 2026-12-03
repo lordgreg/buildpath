@@ -75,7 +75,11 @@ export function Checkpoint({
       )}
       {allocatedNodes.length > 0 && (
         <div className="mt-4">
-          <Poe2TreeThumbnail nodes={allocatedNodes} label={`${checkpoint.id} passive tree`} />
+          <Poe2TreeThumbnail
+            nodes={allocatedNodes}
+            label={`${checkpoint.id} passive tree`}
+            weaponSetAssignments={checkpoint.weaponSetAssignments}
+          />
         </div>
       )}
       <div className="mt-4"><CopyPoBCode code={checkpoint.pobCode} /></div>
