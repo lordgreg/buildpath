@@ -7,7 +7,7 @@ import path from 'node:path';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const repository = path.resolve(directory, '../..');
-const treeScreenshotSha256 = 'a8b58e1fcae759b9a42bbc09ef00fda332a7c73f48f89ea7b1d67553e1620376';
+const treeScreenshotSha256 = 'ba4d1747aced7971e365f720fa935a43af6b1671adea6e8392f3a04c853d708a';
 process.env.PLAYWRIGHT_BROWSERS_PATH = path.join(directory, '.runtime/browsers');
 const require = createRequire(path.join(directory, '.runtime', 'runner.cjs'));
 const { chromium } = require('playwright');
@@ -241,16 +241,28 @@ try {
       renderMs: element.getAttribute('data-render-ms'),
       elements: element.getAttribute('data-elements'),
       nodes: element.getAttribute('data-nodes'),
+      rectangles: element.getAttribute('data-rectangles'),
+      svgNodes: element.getAttribute('data-svg-nodes'),
       edges: element.getAttribute('data-edges'),
-      allocated: element.getAttribute('data-allocated'),
+      currentAllocations: element.getAttribute('data-current-allocations'),
+      previousAllocations: element.getAttribute('data-previous-allocations'),
+      keyboardUnion: element.getAttribute('data-keyboard-union'),
+      viewport: element.getAttribute('data-viewport'),
+      devicePixelRatio: element.getAttribute('data-device-pixel-ratio'),
       text: element.textContent,
     })));
     if (treeResult.status !== 'pass') throw new Error(treeResult.text ?? 'Tree browser evidence failed');
-    const accessibleTree = page.getByRole('img', {
-      name: 'Synthetic browser evidence allocation; 40 allocated passive nodes',
+    const accessibleTree = page.getByRole('group', {
+      name: `Synthetic checkpoint comparison; ${treeResult.currentAllocations} allocated passive nodes. Use arrow keys to inspect allocations.`,
     });
     if (await failOnBrowserError(pageWatch, accessibleTree.count()) !== 1) {
-      throw new Error('Passive tree is not exposed with its accessible name');
+      throw new Error('Passive tree is not exposed as an accessible group with keyboard instructions');
+    }
+    await failOnBrowserError(pageWatch, accessibleTree.evaluate((svg) => svg.blur()));
+    await failOnBrowserError(pageWatch, page.mouse.move(0, 0));
+    await failOnBrowserError(pageWatch, page.waitForTimeout(150));
+    if (await failOnBrowserError(pageWatch, page.locator('[role="tooltip"]').count()) !== 0) {
+      throw new Error('Passive tree screenshot still has a transient interaction tooltip');
     }
     const screenshot = await failOnBrowserError(
       pageWatch,
