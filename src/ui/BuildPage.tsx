@@ -485,11 +485,13 @@ export default function BuildPage() {
                                             {gem.note ? ` ${gem.note}` : ''}
                                           </span>
                                         )}
-                                        {gemSourceLabel(build.gemInfo?.[gem.name]) && (
-                                          <span className="mt-1 block text-zinc-500">
-                                            {gemSourceLabel(build.gemInfo?.[gem.name])}
-                                          </span>
-                                        )}
+                                        {/* The base line above already covers a level-only source. */}
+                                        {gemSourceLabel(build.gemInfo?.[gem.name]) &&
+                                          build.gemInfo?.[gem.name]?.source.kind !== 'level' && (
+                                            <span className="mt-1 block text-zinc-500">
+                                              {gemSourceLabel(build.gemInfo?.[gem.name])}
+                                            </span>
+                                          )}
                                         <span className="mt-1 block text-zinc-500">
                                           click for the wiki page
                                         </span>

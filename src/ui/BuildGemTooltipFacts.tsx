@@ -15,7 +15,7 @@ export default function BuildGemTooltipFacts({
         This build
       </span>
       <span className="block text-zinc-500">
-        Level {gem.level}
+        Gem level {gem.level}
         {gem.quality ? ` · ${gem.quality}% quality` : ''} · {role}
       </span>
       {availability && (
@@ -24,7 +24,7 @@ export default function BuildGemTooltipFacts({
             Base gem data
           </span>
           <span className="block text-zinc-400">
-            Minimum character level to use gem: {availability.requiredLevel}
+            Usable from character level {availability.requiredLevel} (gem level 1)
           </span>
         </>
       )}
