@@ -4,7 +4,6 @@ import type {
   GemAvailability,
 } from '../core/builds/types.ts';
 import { BUILDS, BUILD_VERSION, getBuildEntry } from '../meta/builds.ts';
-import { GUIDE_SECTIONS, type GuideSection } from '../core/builds/guide.ts';
 import { levelingPlan } from '../core/builds/leveling.ts';
 import {
   currentStep,
@@ -16,7 +15,7 @@ import { BANDITS } from '../meta/pantheon.ts';
 import AscendancyPanel from './AscendancyPanel.tsx';
 import InventoryPanel from './InventoryPanel.tsx';
 import PantheonPanel from './PantheonPanel.tsx';
-import RatingPanel from './RatingPanel.tsx';
+import BuildIntroduction from './BuildIntroduction.tsx';
 import SiteHeader from './SiteHeader.tsx';
 import SiteFooter from './SiteFooter.tsx';
 import TreeThumbnail from './TreeThumbnail.tsx';
@@ -133,13 +132,6 @@ function dps(value: number): string {
   return String(value);
 }
 
-const GUIDE_LABEL: Record<(typeof GUIDE_SECTIONS)[number], string> = {
-  summary: 'Summary',
-  leveling: 'Leveling',
-  maps: 'Maps',
-  bossing: 'Bossing',
-};
-
 const SECTION_IDS = [
   'introduction',
   'guide',
@@ -154,71 +146,6 @@ const SECTION_IDS = [
   'filter',
   'changelog',
 ] as const;
-
-const STATUS_HELP: Record<GuideSection['status'], string> = {
-  signed: 'Reviewed and signed by the maintainer.',
-  'auto-breadth': 'Generated breadth copy that passed the checks but was not signed.',
-  'auto-retry': 'Generated from declared facts and passing checks, but not signed; treated as a draft.',
-  stale: 'The declared facts moved after sign-off; the section is not published until re-signed.',
-};
-
-function GuideStatus({ section }: { section: GuideSection }) {
-  const colour =
-    section.status === 'signed'
-      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
-      : section.status === 'auto-breadth'
-        ? 'border-gold-400/40 bg-gold-400/10 text-gold-200'
-        : section.status === 'stale'
-          ? 'border-rose-500/40 bg-rose-500/10 text-rose-300'
-          : 'border-amber-500/40 bg-amber-500/10 text-amber-300';
-  return (
-    <span
-      title={STATUS_HELP[section.status]}
-      className={`rounded border px-1.5 py-0.5 text-[9px] uppercase tracking-wide ${colour}`}
-    >
-      {section.status}
-    </span>
-  );
-}
-
-function GuideBlock({
-  id,
-  section,
-}: {
-  id: (typeof GUIDE_SECTIONS)[number];
-  section: GuideSection;
-}) {
-  return (
-    <article className="rounded-lg border border-ink-700 bg-ink-900/40 p-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-400">
-          {GUIDE_LABEL[id]}
-        </h4>
-        <GuideStatus section={section} />
-      </div>
-      <div className="mt-1.5 space-y-1.5 text-xs leading-relaxed text-zinc-400">
-        {section.text.split(/\n{2,}/).map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </div>
-      <p className="mt-2 text-[9px] text-zinc-700">
-        facts {section.factsHash}
-        {section.signed ? ` · signed ${section.signed.by}` : ''}
-      </p>
-    </article>
-  );
-}
-
-function tradeoffClass(kind: 'pro' | 'con', weight: number): string {
-  if (kind === 'pro') {
-    if (weight >= 3) return 'font-semibold text-emerald-200';
-    if (weight === 2) return 'text-emerald-300/90';
-    return 'text-emerald-400/70';
-  }
-  if (weight >= 3) return 'font-semibold text-rose-200';
-  if (weight === 2) return 'text-rose-300/90';
-  return 'text-rose-400/70';
-}
 
 export default function BuildPage() {
   const [id, setId] = useState(currentId);
@@ -359,92 +286,8 @@ export default function BuildPage() {
                 )}
               </header>
 
-              <section id="introduction" aria-labelledby="introduction-title" className="flex flex-col gap-4">
-                <h2
-                  id="introduction-title"
-                  className="text-lg font-semibold tracking-tight text-white"
-                >
-                  Introduction
-                </h2>
-                <p className="max-w-2xl text-sm leading-relaxed text-zinc-400">{build.summary}</p>
-
-                <div className="grid gap-3 md:grid-cols-2">
-                  <section
-                    aria-labelledby="pros"
-                    className="rounded-lg border border-emerald-500/25 bg-emerald-500/[0.04] p-3"
-                  >
-                    <h3
-                      id="pros"
-                      className="text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-300"
-                    >
-                      Pros
-                    </h3>
-                    <ul className="mt-1.5 space-y-1 text-xs leading-snug">
-                      {build.pros.map((entry) => (
-                        <li key={entry.text} className={tradeoffClass('pro', entry.weight)}>
-                          <span aria-hidden className="mr-1.5">
-                            +
-                          </span>
-                          {entry.text}
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                  <section
-                    aria-labelledby="cons"
-                    className="rounded-lg border border-rose-500/25 bg-rose-500/[0.04] p-3"
-                  >
-                    <h3
-                      id="cons"
-                      className="text-[10px] font-semibold uppercase tracking-[0.18em] text-rose-300"
-                    >
-                      Cons
-                    </h3>
-                    <ul className="mt-1.5 space-y-1 text-xs leading-snug">
-                      {build.cons.map((entry) => (
-                        <li key={entry.text} className={tradeoffClass('con', entry.weight)}>
-                          <span aria-hidden className="mr-1.5">
-                            −
-                          </span>
-                          {entry.text}
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                </div>
-                <p className="mt-1 text-[10px] text-zinc-600">
-                  Stronger colour is a bigger factor. Weighted by the guide, not by a popularity poll.
-                </p>
-
-                {build.ratings && (
-                  <div className="mt-4">
-                    <RatingPanel
-                      ratings={build.ratings}
-                      medal={build.medal}
-                      ratingSummary={build.ratingSummary}
-                      ratingEvidence={build.ratingEvidence}
-                    />
-                  </div>
-                )}
-
+              <BuildIntroduction build={build} />
               <FeedbackPanel buildId={build.id} />
-
-              {build.guide && (
-                <section aria-labelledby="overview">
-                  <h3
-                    id="overview"
-                    className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-                  >
-                    Overview
-                  </h3>
-                  <div className="mt-3 grid gap-3 md:grid-cols-2">
-                    {GUIDE_SECTIONS.map((id) => (
-                      <GuideBlock key={id} id={id} section={build.guide![id]} />
-                    ))}
-                  </div>
-                </section>
-              )}
-            </section>
 
             {build.stale ? (
               <p className="rounded-lg border border-rose-500/30 bg-rose-500/5 px-3 py-2 text-xs leading-relaxed text-rose-200">
@@ -460,7 +303,11 @@ export default function BuildPage() {
               )
             )}
 
-            <section id="guide" aria-labelledby="guide-title" className="flex flex-col gap-6">
+            <section
+              id="guide"
+              aria-labelledby="guide-title"
+              className="flex scroll-mt-24 flex-col gap-6"
+            >
               <div>
                 <h2
                   id="guide-title"

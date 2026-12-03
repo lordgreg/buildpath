@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import buildIndex from '../../generated/poe2/builds/index.json';
 import SiteFooter from '../SiteFooter.tsx';
 import SiteHeader from '../SiteHeader.tsx';
+import { RATING_METHODOLOGY_URL } from '../ratingView.ts';
 import {
   POE2_PRODUCTION_VERSION,
   selectVerifiedPoe2Builds,
@@ -11,6 +12,7 @@ import {
   type Poe2CatalogueResult,
 } from '../../poe2/builds/catalogue.ts';
 import Poe2TreeThumbnail from './Poe2TreeThumbnail.tsx';
+import Poe2SkillAssets from './Poe2SkillAssets.tsx';
 
 const generatedArtifacts = import.meta.glob('../../generated/poe2/builds/*.json', {
   eager: true,
@@ -108,6 +110,28 @@ function CopyPoBCode({ code }: { code?: string }) {
   );
 }
 
+export function SkillSection({
+  skills,
+}: {
+  skills: Poe2BuildArtifact['skills'];
+}) {
+  return (
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading" className="text-xl font-semibold text-white">Skills and supports</h2>
+      <p className="mt-1 text-xs text-zinc-500">
+        Icons are synthetic placeholders, not official PoE 2 gem artwork.
+      </p>
+      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+        {skills.map((skill, index) => (
+          <li key={`${skill.name}-${index}`} className="rounded border border-ink-700 p-3">
+            <Poe2SkillAssets skill={skill} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
   const steps = [...build.progression].sort((a, b) => a.order - b.order);
   return (
@@ -144,20 +168,7 @@ function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
         </ol>
       </section>
 
-      <section aria-labelledby="skills-heading">
-        <h2 id="skills-heading" className="text-xl font-semibold text-white">Skills and supports</h2>
-        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-          {build.skills.map((skill, index) => (
-            <li key={`${skill.name}-${index}`} className="rounded border border-ink-700 p-3">
-              <p className="font-medium text-zinc-100">{skill.name}</p>
-              <p className="mt-1 text-xs text-zinc-400">
-                {skill.supports.length ? skill.supports.join(' · ') : 'No supports listed'}
-                {skill.weaponSet ? ` · Weapon set ${skill.weaponSet}` : ''}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <SkillSection skills={build.skills} />
 
       {build.equipment.length > 0 && (
         <section aria-labelledby="equipment-heading">
@@ -190,7 +201,16 @@ function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
 
       <aside className="rounded-lg border border-ink-700 bg-ink-900/30 p-4 text-sm text-zinc-400">
         Supported scope: PoE 2 0.5.0 and PoB2 v0.23.1. No claim is made for later patches, quest
-        availability, actual item drops or gameplay performance. Ratings are separate from PoB gates.
+        availability, actual item drops or gameplay performance. Ratings are separate from PoB gates.{' '}
+        <a
+          href={RATING_METHODOLOGY_URL}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="text-zinc-300 underline-offset-2 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+        >
+          Read the rating methodology <span className="sr-only">(opens in a new tab)</span>
+        </a>
+        .
       </aside>
     </main>
   );

@@ -8,8 +8,8 @@ import { APP_VERSION } from '../version.ts';
 import SiteHeader from './SiteHeader.tsx';
 import SiteFooter from './SiteFooter.tsx';
 import BuildChips from './build/BuildChips.tsx';
-import { MedalBadge, CatalogueRatings } from './RatingPanel.tsx';
-import { RATING_METHODOLOGY_URL } from './ratingView.ts';
+import MedalBadge from './MedalBadge.tsx';
+import { presentableMedal, RATING_METHODOLOGY_URL } from './ratingView.ts';
 import {
   CATALOGUE_SORTS,
   DEFAULT_CATALOGUE_STATE,
@@ -104,8 +104,9 @@ function DamagePair({ build, compact = false }: { build: BuildIndexEntry; compac
   );
 }
 
-function BuildCard({ build }: { build: BuildIndexEntry }) {
+export function BuildCard({ build }: { build: BuildIndexEntry }) {
   const href = `./build.html#build=${build.id}`;
+  const medal = presentableMedal(build, build.medal);
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-xl border border-ink-700 bg-ink-900/40 p-4">
       <Backdrop build={build} />
@@ -123,7 +124,11 @@ function BuildCard({ build }: { build: BuildIndexEntry }) {
             <p className="mt-0.5 text-[11px] text-zinc-500">{build.mainSkill}</p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            {build.medal && <MedalBadge medal={build.medal} small />}
+            {medal ? (
+              <MedalBadge medal={medal} small />
+            ) : (
+              <span aria-hidden="true" className="block h-7 w-7" />
+            )}
           </div>
         </div>
 
@@ -131,38 +136,41 @@ function BuildCard({ build }: { build: BuildIndexEntry }) {
 
         {build.chips && <BuildChips chips={build.chips} />}
 
-        <CatalogueRatings entry={build} />
-
         <DamagePair build={build} />
       </div>
     </article>
   );
 }
 
-function BuildRow({ build }: { build: BuildIndexEntry }) {
+export function BuildRow({ build }: { build: BuildIndexEntry }) {
   const href = `./build.html#build=${build.id}`;
+  const medal = presentableMedal(build, build.medal);
   return (
     <article className="group relative overflow-hidden rounded-lg border border-ink-700 bg-ink-900/40">
       <Backdrop build={build} />
       <div className="relative flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3 sm:w-16 sm:shrink-0">
-          {build.medal && <MedalBadge medal={build.medal} small />}
+          {medal ? (
+            <MedalBadge medal={medal} small />
+          ) : (
+            <span aria-hidden="true" className="block h-7 w-7" />
+          )}
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-            {build.class} / {build.mainSkill}
+            {build.class} / {titleCase(build.ascendancyId)}
           </p>
           <h2 className="mt-0.5 text-base font-semibold leading-tight text-white">
             <a href={href} className="underline-offset-4 hover:underline">
               {build.name}
             </a>
           </h2>
+          <p className="mt-0.5 text-[11px] text-zinc-500">{build.mainSkill}</p>
           <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-500">{build.summary}</p>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
             {build.chips && <BuildChips chips={build.chips} bare />}
             <DamagePair build={build} compact />
           </div>
-          <CatalogueRatings entry={build} compact />
         </div>
       </div>
     </article>
@@ -291,19 +299,12 @@ export default function BuildsPage() {
           <div>
             <h1 className="text-2xl font-semibold text-white">Builds</h1>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-zinc-400">
-              Every build here is measured by Path of Building at seven points, from
-              a level-12 character to pinnacle bosses, and the gear it was
-              measured in is the gear the page shows. No unique is assumed. A
-              build is listed because it passed, not because it is popular —
-              GitHub votes are guide feedback, not a population ranking, so no
-              page claims one.
+              Browse verified builds by class, playstyle or tags. Each guide brings its
+              progression, skills and gear together, with strengths and trade-offs up front.
             </p>
             <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-zinc-500">
-              The 1–10 ratings are editorial claims about how a build plays, not gate
-              results. A <span aria-hidden="true">†</span>
-              <span className="sr-only">dagger</span> after a score marks a value that is
-              legacy or provisional; campaign leveling for Acts 1–10 is shown separately
-              and never changes the medal.{' '}
+              The optional endgame medal summarizes editorial ratings; campaign leveling does
+              not affect it.{' '}
               <a
                 href={RATING_METHODOLOGY_URL}
                 target="_blank"
