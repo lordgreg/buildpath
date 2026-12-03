@@ -355,6 +355,56 @@
             ]
           }
         ],
+        "equipmentRequirements": [
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 8,
+            "name": "Lapis Amulet, Lapis Amulet",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 12,
+            "name": "Sapphire Ring, Sapphire Ring",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 8,
+            "name": "Ruby Ring, Ruby Ring",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 23,
+            "level": 11,
+            "name": "Siphoning Wand",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 21,
+            "level": 11,
+            "name": "Hexer Mantle, Hexer's Robe",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 17,
+            "level": 10,
+            "name": "Gloom Visage, Wicker Tiara",
+            "slot": "",
+            "str": 0
+          }
+        ],
         "gemRequirements": [
           {
             "dex": 0,
@@ -767,6 +817,56 @@
             ]
           }
         ],
+        "equipmentRequirements": [
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 8,
+            "name": "Lapis Amulet, Lapis Amulet",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 12,
+            "name": "Sapphire Ring, Sapphire Ring",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 8,
+            "name": "Ruby Ring, Ruby Ring",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 23,
+            "level": 11,
+            "name": "Siphoning Wand",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 21,
+            "level": 11,
+            "name": "Hexer Mantle, Hexer's Robe",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 17,
+            "level": 10,
+            "name": "Gloom Visage, Wicker Tiara",
+            "slot": "",
+            "str": 0
+          }
+        ],
         "gemRequirements": [
           {
             "dex": 0,
@@ -1146,6 +1246,56 @@
               "165 maximum Life",
               "endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"
             ]
+          }
+        ],
+        "equipmentRequirements": [
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 8,
+            "name": "Lapis Amulet",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 12,
+            "name": "Sapphire Ring, Sapphire Ring",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 8,
+            "name": "Ruby Ring, Ruby Ring",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 80,
+            "level": 45,
+            "name": "Frigid Wand",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 37,
+            "level": 22,
+            "name": "Vast Mantle, Silk Robe",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 17,
+            "level": 10,
+            "name": "Gloom Casque, Wicker Tiara",
+            "slot": "",
+            "str": 0
           }
         ],
         "gemRequirements": [
@@ -1843,6 +1993,56 @@
               "165 maximum Life",
               "endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"
             ]
+          }
+        ],
+        "equipmentRequirements": [
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 8,
+            "name": "Lapis Amulet",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 12,
+            "name": "Sapphire Ring, Sapphire Ring",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 0,
+            "level": 8,
+            "name": "Ruby Ring, Ruby Ring",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 80,
+            "level": 45,
+            "name": "Frigid Wand",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 37,
+            "level": 22,
+            "name": "Vast Mantle, Silk Robe",
+            "slot": "",
+            "str": 0
+          },
+          {
+            "dex": 0,
+            "int": 17,
+            "level": 10,
+            "name": "Gloom Casque, Wicker Tiara",
+            "slot": "",
+            "str": 0
           }
         ],
         "gemRequirements": [

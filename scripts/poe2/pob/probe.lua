@@ -80,6 +80,22 @@ local ok, failure = pcall(function()
     end
   end
 
+  local equipmentRequirements = {}
+  for _, item in ipairs(build.itemsTab and build.itemsTab.items or {}) do
+    local requirements = item.requirements or {}
+    local requirement = {
+      name = tostring(item.name or item.baseName or item.slotName or "unknown item"),
+      slot = tostring(item.slotName or ""),
+      level = tonumber(requirements.level) or 0,
+      str = tonumber(requirements.strMod) or tonumber(requirements.str) or 0,
+      dex = tonumber(requirements.dexMod) or tonumber(requirements.dex) or 0,
+      int = tonumber(requirements.intMod) or tonumber(requirements.int) or 0,
+    }
+    if requirement.level > 0 or requirement.str > 0 or requirement.dex > 0 or requirement.int > 0 then
+      equipmentRequirements[#equipmentRequirements + 1] = requirement
+    end
+  end
+
   local function checkItemLines(lines, slot)
     for _, line in ipairs(lines or {}) do
       local remainder = line.extra
@@ -149,6 +165,18 @@ local ok, failure = pcall(function()
       end
     end
   end
+  for _, item in ipairs(equipmentRequirements) do
+    if item.level > (tonumber(build.characterLevel) or 0) then
+      errors[#errors + 1] = string.format("equipment %s in %s requires level %d; character is level %d",
+        item.name, item.slot, item.level, tonumber(build.characterLevel) or 0)
+    end
+    for attribute, required in pairs({ strength = item.str, dexterity = item.dex, intelligence = item.int }) do
+      if attrs[attribute] < required then
+        errors[#errors + 1] = string.format("equipment %s in %s requires %d %s; character has %d",
+          item.name, item.slot, required, attribute, attrs[attribute])
+      end
+    end
+  end
   emit({
     errors = errors,
     unsupportedMechanics = unsupported,
@@ -179,6 +207,7 @@ local ok, failure = pcall(function()
     skill = build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.name,
     metrics = metrics,
     gemRequirements = gemRequirements,
+    equipmentRequirements = equipmentRequirements,
   })
 end)
 

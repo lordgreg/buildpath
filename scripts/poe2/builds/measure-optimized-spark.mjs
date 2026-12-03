@@ -208,7 +208,36 @@ function measure(checkpoint, variant) {
   const metrics = result.metrics;
   const spark = result.gemRequirements.find(gem => gem.name === 'Spark');
   if (!spark) throw new Error(`${checkpoint}/${variant} Spark requirement missing`);
-  if (metrics.intelligence < spark.int) throw new Error(`${checkpoint}/${variant} does not meet Spark Intelligence`);
+  const attributes = {
+    strength: metrics.strength,
+    dexterity: metrics.dexterity,
+    intelligence: metrics.intelligence,
+  };
+  for (const gem of result.gemRequirements) {
+    for (const [attribute, required] of Object.entries({
+      strength: gem.str,
+      dexterity: gem.dex,
+      intelligence: gem.int,
+    })) {
+      if (attributes[attribute] < required) {
+        throw new Error(`${checkpoint}/${variant} enabled gem ${gem.name} requires ${required} ${attribute}; has ${attributes[attribute]}`);
+      }
+    }
+  }
+  for (const item of result.equipmentRequirements) {
+    if (item.level > config.level) {
+      throw new Error(`${checkpoint}/${variant} equipment ${item.name} requires level ${item.level}; level ${config.level}`);
+    }
+    for (const [attribute, required] of Object.entries({
+      strength: item.str,
+      dexterity: item.dex,
+      intelligence: item.int,
+    })) {
+      if (attributes[attribute] < required) {
+        throw new Error(`${checkpoint}/${variant} equipment ${item.name} requires ${required} ${attribute}; has ${attributes[attribute]}`);
+      }
+    }
+  }
 
   return {
     level: config.level,
@@ -237,6 +266,7 @@ function measure(checkpoint, variant) {
     },
     allocatedNodes: result.allocatedNodes,
     equipment: base[checkpoint].profile.items,
+    equipmentRequirements: result.equipmentRequirements,
     gemRequirements: result.gemRequirements,
     metrics,
     diagnostics: { errors: result.errors, unsupportedMechanics: result.unsupportedMechanics },
