@@ -84,6 +84,32 @@ test('verification fails clearly when the configured seeds directory is empty', 
   }
 });
 
+test('verifier rejects missing and unsupported lifecycle classifications before filtering', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'poe2-verify-lifecycle-'));
+  try {
+    const seedsDir = join(temp, 'seeds');
+    await mkdir(seedsDir);
+    for (const lifecycle of [undefined, 'preview']) {
+      const seed = JSON.parse(await readFile(join(ROOT, 'scripts/poe2/builds/fixtures/valid-campaign.json'), 'utf8'));
+      if (lifecycle === undefined) delete seed.lifecycle;
+      else seed.lifecycle = lifecycle;
+      await writeFile(join(seedsDir, `${seed.id}.json`), JSON.stringify(seed));
+      await assert.rejects(verifyPoe2Seeds({
+        seedsDir,
+        inputsDir: join(temp, 'inputs'),
+        reportsDir: join(temp, 'reports'),
+        checkCode: () => assert.fail('invalid lifecycle must be rejected before measurement'),
+      }), /lifecycle must be "production" or "draft"/);
+    }
+    await assert.rejects(verifyPoe2Seeds({
+      seedsDir, lifecycle: 'preview', inputsDir: join(temp, 'inputs'),
+      reportsDir: join(temp, 'reports'),
+    }), /Lifecycle must be "production" or "draft"/);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
 test('draft measurement checks pinned code identity and loadout without evaluating gates or promotion', async () => {
   const temp = await mkdtemp(join(tmpdir(), 'poe2-draft-verify-'));
   try {

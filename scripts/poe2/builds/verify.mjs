@@ -43,6 +43,9 @@ export async function verifyPoe2Seeds({
   if (!validatePoe2PatchFacts(patchFacts)) {
     throw new Error('Current PoE 2 patch facts do not match the pinned production contract');
   }
+  if (!['production', 'draft'].includes(lifecycle)) {
+    throw new Error('Lifecycle must be "production" or "draft"');
+  }
   let files;
   try {
     files = (await readdir(seedsDir)).filter((file) => file.endsWith('.json')).sort();
@@ -51,10 +54,13 @@ export async function verifyPoe2Seeds({
     throw error;
   }
   if (files.length === 0) throw new Error(`No PoE 2 build seeds found in ${seedsDir}`);
-  files = (await Promise.all(files.map(async (file) => ({
-    file,
-    seed: JSON.parse(await readFile(join(seedsDir, file))),
-  })))).filter(({ seed }) => seed.lifecycle === lifecycle).map(({ file }) => file);
+  files = (await Promise.all(files.map(async (file) => {
+    const seed = JSON.parse(await readFile(join(seedsDir, file)));
+    if (!['production', 'draft'].includes(seed?.lifecycle)) {
+      throw new Error(`${file}: lifecycle must be "production" or "draft"`);
+    }
+    return { file, seed };
+  }))).filter(({ seed }) => seed.lifecycle === lifecycle).map(({ file }) => file);
   if (files.length === 0) return;
   await mkdir(reportsDir, { recursive: true });
   for (const file of files) {

@@ -97,10 +97,19 @@ export async function compilePoe2Seeds({
     throw new Error('Current PoE 2 patch facts do not match the pinned production contract');
   }
   const schema = JSON.parse(schemaText);
-  const classified = await Promise.all(allNames.map(async (filename) => ({
-    filename,
-    seed: JSON.parse(await readFile(join(seedsDir, filename), 'utf8')),
-  })));
+  const classified = [];
+  for (const filename of allNames) {
+    let seed;
+    try {
+      seed = JSON.parse(await readFile(join(seedsDir, filename), 'utf8'));
+    } catch (error) {
+      throw new Error(`${filename}: invalid JSON (${error.message})`);
+    }
+    if (!['production', 'draft'].includes(seed?.lifecycle)) {
+      throw new Error(`${filename}: lifecycle must be "production" or "draft"`);
+    }
+    classified.push({ filename, seed });
+  }
   const lifecycle = allowDrafts ? 'draft' : 'production';
   const names = classified.filter(({ seed }) => seed.lifecycle === lifecycle).map(({ filename }) => filename);
   const inputNames = new Set(await listJsonFiles(inputsDir, { allowMissing: true }));

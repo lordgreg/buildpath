@@ -162,6 +162,25 @@ test('draft and production seeds coexist without draft verification processing p
   }
 });
 
+test('compiler rejects missing and unsupported lifecycle classifications before filtering', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'poe2-lifecycle-invalid-'));
+  try {
+    const seedsDir = join(temp, 'seeds');
+    await mkdir(seedsDir);
+    for (const lifecycle of [undefined, 'preview']) {
+      const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+      if (lifecycle === undefined) delete seed.lifecycle;
+      else seed.lifecycle = lifecycle;
+      await writeFile(join(seedsDir, `${seed.id}.json`), JSON.stringify(seed));
+      await assert.rejects(compilePoe2Seeds({
+        seedsDir, allowDrafts: true, outputDir: join(temp, 'generated'),
+      }), /lifecycle must be "production" or "draft"/);
+    }
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
 async function readJsonFrom(path) {
   return JSON.parse(await readFile(path, 'utf8'));
 }
