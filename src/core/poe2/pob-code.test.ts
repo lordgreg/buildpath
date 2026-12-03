@@ -29,6 +29,9 @@ const buildXml = `<?xml version="1.0" encoding="UTF-8"?>
 Siphoning Wand
 +1 to Level of all Spell Skills
 15% increased Mana Regeneration Rate
+Quality: +20%
+Sockets: G-G
+Synthesised Item
 </Item>
     <Item id="1">Rarity: RARE
 Lapis Amulet
@@ -137,7 +140,16 @@ describe('PoB2 build code decoder', () => {
   it('fails closed on XML without a Build element', async () => {
     const result = await tryDecodePoe2BuildCode(compressXml('<NoBuild/>'));
     expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.reason).toContain('<Build>');
+    if (!result.ok) expect(result.reason).toContain('root is missing or incomplete');
+  });
+
+  it('fails closed on incomplete XML and malformed gem identity', async () => {
+    const incompleteRoot = buildXml.replace('</PathOfBuilding2>', '');
+    await expect(decodePoe2BuildCode(compressXml(incompleteRoot)))
+      .rejects.toThrow('root is missing or incomplete');
+    const missingGemIdentity = buildXml.replace('nameSpec="Spark"', 'nameSpec=""');
+    await expect(decodePoe2BuildCode(compressXml(missingGemIdentity)))
+      .rejects.toThrow('gem with invalid identity or level');
   });
 
   it('fails closed on XML without a valid level', async () => {

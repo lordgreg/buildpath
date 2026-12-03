@@ -489,18 +489,41 @@ function RequirementsPanel({
   stepId: string;
   measurements: Readonly<Record<string, number>>;
 }) {
-  const matchesActiveSkill = (appliesTo: string) => skills.some((skill) =>
-    appliesTo.includes(`${skill.name} level ${skill.level}`),
-  );
-  const attributes = requirements.attributes.filter((requirement) =>
-    matchesActiveSkill(requirement.appliesTo));
-  const resources = requirements.resources.filter((requirement) =>
-    requirement.appliesTo.includes(stepId) || matchesActiveSkill(requirement.appliesTo));
-  if (attributes.length === 0 && resources.length === 0) return null;
+  const normalize = (value: string) => value.toLocaleLowerCase().replace(/\s+/g, ' ').trim();
+  const applicability = (appliesTo: string) => {
+    const match = /^(.+?)\s+level\s*[:#]?\s*(\d+)\b/i.exec(appliesTo.trim().replace(/\s+/g, ' '));
+    if (!match) return { recognized: appliesTo.includes(stepId), matches: appliesTo.includes(stepId) };
+    const gemName = match[1].replace(/[\s(),;:\-\[\]]+$/, '').trim();
+    const expected = normalize(gemName);
+    return {
+      recognized: true,
+      matches: skills.some((skill) =>
+        normalize(skill.name) === expected && skill.level === Number(match[2]),
+      ),
+    };
+  };
+  const attributeResults = requirements.attributes.map((requirement) => ({
+    requirement,
+    ...applicability(requirement.appliesTo),
+  }));
+  const resourceResults = requirements.resources.map((requirement) => ({
+    requirement,
+    ...applicability(requirement.appliesTo),
+  }));
+  const attributes = attributeResults.filter(({ matches }) => matches).map(({ requirement }) => requirement);
+  const resources = resourceResults.filter(({ matches }) => matches).map(({ requirement }) => requirement);
+  const unresolvedCount = [...attributeResults, ...resourceResults]
+    .filter(({ recognized }) => !recognized).length;
+  if (attributes.length === 0 && resources.length === 0 && unresolvedCount === 0) return null;
   return (
     <section className="rounded-lg border border-ink-700 bg-ink-900/40 p-4">
       <h3 className="font-medium text-white">Requirements</h3>
       <p className="mt-1 text-xs text-zinc-500">Matched to the active gem levels in this checkpoint's PoB2 code.</p>
+      {unresolvedCount > 0 && (
+        <p role="status" className="mt-2 rounded border border-amber-700/50 bg-amber-900/20 p-2 text-xs text-amber-200">
+          {unresolvedCount} authored requirement{unresolvedCount === 1 ? '' : 's'} could not be matched to this checkpoint and are not presented as verified.
+        </p>
+      )}
       <dl className="mt-3 grid gap-2 sm:grid-cols-2">
         {attributes.map((requirement, index) => {
           const actual = measurements[requirement.attribute.toLowerCase()];

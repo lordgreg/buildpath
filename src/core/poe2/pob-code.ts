@@ -160,14 +160,22 @@ function itemModifiers(body: string, name: string): string[] {
   return lines.slice(typeIndex + 1).filter((line) =>
     !/^Item Level:/i.test(line) &&
     !/^(?:Quality|Sockets|Requirements|Implicits|Prefixes|Suffixes):/i.test(line) &&
+    !/^(?:Unidentified|Corrupted|Mirrored|Split|Fractured|Synthesised|Shaper|Elder|Crusader|Redeemer|Hunter|Warlord) Item$/i.test(line) &&
     !/^[-=]{3,}$/.test(line),
   );
 }
 
 function decodeXml(xml: string): Poe2DecodedBuild {
+  if (!/<PathOfBuilding2\b[^>]*>[\s\S]*<\/PathOfBuilding2>/i.test(xml)) {
+    throw new Poe2BuildCodeError('PoB2 XML root is missing or incomplete');
+  }
+  if (openTags(xml, 'Build').length !== 1) {
+    throw new Poe2BuildCodeError('PoB2 XML must contain exactly one <Build> element');
+  }
   const buildTag = openTag(xml, 'Build');
   if (!buildTag) throw new Poe2BuildCodeError('PoB2 XML has no <Build> element');
-  const className = attribute(buildTag, 'className') ?? '';
+  const className = attribute(buildTag, 'className')?.trim() ?? '';
+  if (!className) throw new Poe2BuildCodeError('PoB2 XML has no character class');
   const ascendClassName = attribute(buildTag, 'ascendClassName') ?? '';
   const level = Number(attribute(buildTag, 'level') ?? '0');
   if (!Number.isFinite(level) || level < 1) {
@@ -175,16 +183,27 @@ function decodeXml(xml: string): Poe2DecodedBuild {
   }
 
   const skills: Poe2DecodedGem[] = [];
-  for (const tag of openTags(xml, 'Gem')) {
+  const skillSets = elements(xml, 'Skills');
+  if (skillSets.length !== 1) {
+    throw new Poe2BuildCodeError('PoB2 XML must contain exactly one complete <Skills> element');
+  }
+  for (const tag of openTags(skillSets[0].body, 'Gem')) {
+    const name = attribute(tag, 'nameSpec')?.trim() ?? '';
+    const gemLevel = Number(attribute(tag, 'level') ?? '0');
+    if (!name || !Number.isSafeInteger(gemLevel) || gemLevel < 1) {
+      throw new Poe2BuildCodeError('PoB2 XML contains a gem with invalid identity or level');
+    }
     skills.push({
-      name: attribute(tag, 'nameSpec') ?? '',
-      level: Number(attribute(tag, 'level') ?? '0') || 0,
+      name,
+      level: gemLevel,
       quality: Number(attribute(tag, 'quality') ?? '0') || 0,
       enabled: (attribute(tag, 'enabled') ?? 'true') === 'true',
     });
   }
+  if (skills.length === 0) throw new Poe2BuildCodeError('PoB2 XML contains no gems');
 
   const itemsRoot = elements(xml, 'Items')[0];
+  if (!itemsRoot) throw new Poe2BuildCodeError('PoB2 XML has no complete <Items> element');
   const itemsTag = openTag(xml, 'Items');
   const itemSetId = itemsTag ? attribute(itemsTag, 'activeItemSet') : undefined;
   const itemSets = itemsRoot ? elements(itemsRoot.body, 'ItemSet') : [];

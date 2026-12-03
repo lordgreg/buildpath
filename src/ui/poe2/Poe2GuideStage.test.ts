@@ -117,7 +117,15 @@ describe('PoE 2 stage panel', () => {
         attributes: [{
           attribute: 'intelligence',
           amount: 65,
-          appliesTo: 'Spark level 10 at campaign level 42',
+          appliesTo: 'spark  level: 10 (campaign checkpoint)',
+        }, {
+          attribute: 'intelligence',
+          amount: 157,
+          appliesTo: 'Spark level 20 at endgame level 90',
+        }, {
+          attribute: 'strength',
+          amount: 33,
+          appliesTo: 'leveling milestone requirement',
         }],
         resources: [],
       },
@@ -143,6 +151,8 @@ describe('PoE 2 stage panel', () => {
     expect(text).toContain('1023');
     expect(text).toContain('95');
     expect(text).toContain('65 required · 95 measured');
+    expect(text).not.toContain('157 required');
+    expect(text).toContain('1 authored requirement could not be matched');
     expect(host.querySelector('[data-tree-label="campaign-level-42 passive tree"]')).not.toBeNull();
     expect(host.querySelector('details')?.open).toBe(false);
     expect(host.querySelector('details')?.textContent).toContain('Raw campaign metrics and node IDs');
