@@ -46,6 +46,8 @@ local ok, failure = pcall(function()
       end
     end
   end
+  local normalPoints, ascendancyPoints, secondaryAscendancyPoints,
+    jewelSockets, weaponSet1Points, weaponSet2Points = spec:CountAllocNodes()
   table.sort(allocatedNodeIds)
   table.sort(allocatedNodes, function(a, b) return a.id < b.id end)
   table.sort(weaponSetNodes[1])
@@ -75,6 +77,24 @@ local ok, failure = pcall(function()
           }
         end
       end
+    end
+  end
+
+  -- Additive output: existing PoE 2 consumers continue using their established
+  -- fields; verification callers can inspect this optional detail array.
+  local equipmentRequirements = {}
+  for _, item in ipairs(build.itemsTab and build.itemsTab.items or {}) do
+    local requirements = item.requirements or {}
+    local requirement = {
+      name = tostring(item.name or item.baseName or item.slotName or "unknown item"),
+      slot = tostring(item.slotName or ""),
+      level = tonumber(requirements.level) or 0,
+      str = tonumber(requirements.strMod) or tonumber(requirements.str) or 0,
+      dex = tonumber(requirements.dexMod) or tonumber(requirements.dex) or 0,
+      int = tonumber(requirements.intMod) or tonumber(requirements.int) or 0,
+    }
+    if requirement.level > 0 or requirement.str > 0 or requirement.dex > 0 or requirement.int > 0 then
+      equipmentRequirements[#equipmentRequirements + 1] = requirement
     end
   end
 
@@ -147,6 +167,18 @@ local ok, failure = pcall(function()
       end
     end
   end
+  for _, item in ipairs(equipmentRequirements) do
+    if item.level > (tonumber(build.characterLevel) or 0) then
+      errors[#errors + 1] = string.format("equipment %s in %s requires level %d; character is level %d",
+        item.name, item.slot, item.level, tonumber(build.characterLevel) or 0)
+    end
+    for attribute, required in pairs({ strength = item.str, dexterity = item.dex, intelligence = item.int }) do
+      if attrs[attribute] < required then
+        errors[#errors + 1] = string.format("equipment %s in %s requires %d %s; character has %d",
+          item.name, item.slot, required, attribute, attrs[attribute])
+      end
+    end
+  end
   emit({
     errors = errors,
     unsupportedMechanics = unsupported,
@@ -161,6 +193,14 @@ local ok, failure = pcall(function()
     tree = treeVersion,
     allocatedNodeIds = allocatedNodeIds,
     allocatedNodes = allocatedNodes,
+    pointCounts = {
+      ordinary = normalPoints,
+      ascendancy = ascendancyPoints,
+      secondaryAscendancy = secondaryAscendancyPoints,
+      jewelSockets = jewelSockets,
+      weaponSet1 = weaponSet1Points,
+      weaponSet2 = weaponSet2Points,
+    },
     weaponSetAssignments = {
       { weaponSet = 1, nodeIds = weaponSetNodes[1] },
       { weaponSet = 2, nodeIds = weaponSetNodes[2] },
@@ -169,6 +209,7 @@ local ok, failure = pcall(function()
     skill = build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.name,
     metrics = metrics,
     gemRequirements = gemRequirements,
+    equipmentRequirements = equipmentRequirements,
   })
 end)
 
