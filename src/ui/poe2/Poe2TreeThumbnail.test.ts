@@ -97,6 +97,36 @@ describe('classifyWeaponSetAssignments', () => {
 });
 
 describe('PoE 2 rendered passive tree interaction', () => {
+  it('navigates the compared allocation union before arbitrary nodes and keeps pointer inspection global', async () => {
+    const currentAllocation = positioned[1200]!;
+    const previousAllocation = positioned[3000]!;
+    const unrelatedNode = positioned[0]!;
+    const host = await mountTree({
+      nodes: [currentAllocation.id],
+      previousNodes: [previousAllocation.id],
+    });
+    const svg = host.querySelector<SVGSVGElement>('svg[role="group"]')!;
+
+    act(() => svg.focus());
+    arrow(svg, 'ArrowRight');
+    expect(document.querySelector('[role="tooltip"]')?.textContent).toContain(currentAllocation.name);
+    expect(document.querySelector('[role="tooltip"]')?.textContent).toContain('New allocation');
+
+    arrow(svg, 'ArrowRight');
+    expect(document.querySelector('[role="tooltip"]')?.textContent).toContain(previousAllocation.name);
+    expect(document.querySelector('[role="tooltip"]')?.textContent).toContain('Refunded');
+
+    arrow(svg, 'ArrowRight');
+    expect(document.querySelector('[role="tooltip"]')?.textContent).toContain(currentAllocation.name);
+
+    act(() => {
+      host.querySelector(`[data-node-id="${unrelatedNode.id}"]`)!
+        .dispatchEvent(new Event('pointerover', { bubbles: true }));
+    });
+    expect(document.querySelector('[role="tooltip"]')?.textContent).toContain(unrelatedNode.name);
+    expect(document.querySelector('[role="tooltip"]')?.textContent).toContain('Not allocated at either stage');
+  });
+
   it('navigates nodes with one focus stop and updates the shared tooltip', async () => {
     const host = await mountTree({
       nodes: [first!.id, second!.id],

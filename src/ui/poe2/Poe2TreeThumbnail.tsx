@@ -139,8 +139,8 @@ export default function Poe2TreeThumbnail({
   const width = Math.max(1, maxX - minX);
   const height = Math.max(1, maxY - minY);
   const padding = Math.max(width, height) * 0.025;
-  const navigable = positioned;
-  const active = navigable.find((node) => node.id === activeNode);
+  const navigable = positioned.filter((node) => allocated.has(node.id) || previous.has(node.id));
+  const active = positioned.find((node) => node.id === activeNode);
   const tooltipContent = active ? (
     <div>
       <strong className="text-gold-300">{active.name || `Passive ${active.id}`}</strong>
