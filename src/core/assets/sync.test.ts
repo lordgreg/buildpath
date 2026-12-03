@@ -7,6 +7,7 @@ import type { SyncMode, SyncProvider } from './sync';
 import { planAssetSync, runFixtureSync } from './sync';
 import { runFixtureSyncInput } from './fixture-runner';
 import fixtureData from './providers/poe2/__fixtures__/synthetic-assets.json' with { type: 'json' };
+import poe2CanonicalInventory from './providers/poe2/__fixtures__/synthetic-inventory.json' with { type: 'json' };
 import poe1FixtureData from './providers/poe1/fixtures/synthetic-assets.json' with { type: 'json' };
 import poe1CanonicalInventory from './providers/poe1/fixtures/canonical-inventory.json' with { type: 'json' };
 
@@ -47,6 +48,11 @@ const prior: Asset = {
 };
 
 describe('offline asset synchronization planning', () => {
+  it('uses the committed PoE 2 inventory as the independent expected-ID source', () => {
+    const inventory = poe2CanonicalInventory as { expectedIds: readonly string[] };
+    expect(poe2Import.coverage.expected).toEqual([...inventory.expectedIds].sort());
+  });
+
   it('runs only registered fixture providers and validates optional snapshots without mutation', () => {
     const snapshot = JSON.stringify([prior]);
     const stateBefore = snapshot;
