@@ -41,16 +41,21 @@ async function fixture({ status = 'pass', gates = [{ metric: 'life', category: '
       gateChecks: [{ metric: 'life', category: 'survivability', minimum: 400, actual: 500, passed: true }],
     } : {}),
   };
+  const inputBytes = Buffer.from(json({
+    checkpoints: [{ id: 'start', pobCode: code }], metadata: 'unchanged',
+  }));
   const report = {
     seedSha256: hash(seedBytes), gameVersion: contract.approval.gameVersion,
-    pobCommit: contract.commit, patchHash: patchFacts.patchHash, checkpoints: [checkpoint], status,
+    pobCommit: contract.commit, patchHash: patchFacts.patchHash, inputSha256: hash(inputBytes),
+    checkpoints: [checkpoint], status,
   };
   report.oracleSha256 = hash(JSON.stringify({
     seedSha256: report.seedSha256, gameVersion: report.gameVersion,
-    pobCommit: report.pobCommit, patchHash: report.patchHash, checkpoints: report.checkpoints,
+    pobCommit: report.pobCommit, patchHash: report.patchHash, inputSha256: report.inputSha256,
+    checkpoints: report.checkpoints,
   }));
   await writeFile(join(dirs.seeds, 'fixture.json'), seedBytes);
-  await writeFile(join(dirs.inputs, 'fixture.json'), json({ checkpoints: [{ id: 'start', pobCode: code }] }));
+  await writeFile(join(dirs.inputs, 'fixture.json'), inputBytes);
   await writeFile(join(dirs.reports, 'fixture.json'), json(report));
   return { root, dirs, patchFacts, code, codeResult, report, seed };
 }
@@ -87,6 +92,17 @@ test('PoE 2 check rejects changed patch facts before invoking the code checker',
   try {
     data.patchFacts.patchHash = '0'.repeat(64);
     await assert.rejects(run(data, () => assert.fail('must not check stale evidence')), /pinned production contract/);
+  } finally { await rm(data.root, { recursive: true, force: true }); }
+});
+
+test('PoE 2 check rejects stale report when non-code verification input changes', async () => {
+  const data = await fixture();
+  try {
+    await writeFile(join(data.dirs.inputs, 'fixture.json'), json({
+      checkpoints: [{ id: 'start', pobCode: data.code }], metadata: 'changed',
+    }));
+    await assert.rejects(run(data, () => assert.fail('must reject stale verification input')),
+      /stale or unsupported verification report identity/);
   } finally { await rm(data.root, { recursive: true, force: true }); }
 });
 

@@ -38,6 +38,7 @@ function isEligibleVerification(report, seedHash, seed, patchHash) {
     gameVersion: report.gameVersion,
     pobCommit: report.pobCommit,
     patchHash: report.patchHash,
+    inputSha256: report.inputSha256,
     checkpoints: report.checkpoints,
   };
   const expectedOracleHash = facts ? sha256(Buffer.from(JSON.stringify(facts))) : '';

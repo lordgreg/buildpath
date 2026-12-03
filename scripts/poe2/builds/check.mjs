@@ -52,7 +52,8 @@ export async function checkPoe2Seeds({
     if (file !== `${seed.id}.json` || !Array.isArray(seed.progression) || !seed.progression.length) {
       throw new Error(`${file}: invalid authored seed identity or progression`);
     }
-    const input = JSON.parse(await readFile(join(inputsDir, file), 'utf8'));
+    const inputBytes = await readFile(join(inputsDir, file));
+    const input = JSON.parse(inputBytes);
     const report = JSON.parse(await readFile(join(reportsDir, file), 'utf8'));
     const ids = seed.progression.map((step) => step.id);
     if (!Array.isArray(input.checkpoints) || input.checkpoints.length !== ids.length ||
@@ -65,13 +66,15 @@ export async function checkPoe2Seeds({
       throw new Error(`${file}: checkpoint inputs and report must cover every authored step exactly once`);
     }
     if (!['pass', 'uncalibrated'].includes(report.status) ||
-        report.seedSha256 !== sha256(seedBytes) || report.patchHash !== facts.patchHash ||
+        report.seedSha256 !== sha256(seedBytes) || report.inputSha256 !== sha256(inputBytes) ||
+        report.patchHash !== facts.patchHash ||
         report.gameVersion !== contract.approval.gameVersion || report.pobCommit !== contract.commit) {
       throw new Error(`${file}: stale or unsupported verification report identity`);
     }
     const oracleFacts = {
       seedSha256: report.seedSha256, gameVersion: report.gameVersion,
-      pobCommit: report.pobCommit, patchHash: report.patchHash, checkpoints: report.checkpoints,
+      pobCommit: report.pobCommit, patchHash: report.patchHash,
+      inputSha256: report.inputSha256, checkpoints: report.checkpoints,
     };
     if (report.oracleSha256 !== sha256(stable(oracleFacts))) throw new Error(`${file}: verification report hash mismatch`);
     for (const step of seed.progression) {

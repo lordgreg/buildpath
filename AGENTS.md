@@ -81,9 +81,11 @@ npm run builds:patch-facts:poe2 # refresh pinned PoE 2 tree/gem hashes
 ```
 
 The PoE 2 `check` operation compares code round-trips with authored checkpoint
-allocations, weapon sets, metrics and report/gate evidence. It does not revalidate
-pinned tree legality, calibrate thresholds, promote artifacts, sign, publish or
-verify gameplay. An `uncalibrated` report remains unverified.
+allocations, weapon sets, metrics and report/gate evidence. The report's top-level
+`inputSha256` binds the exact verification-input JSON bytes; checkpoint
+`inputSha256` values continue to identify the PoB input XML. It does not
+revalidate pinned tree legality, calibrate thresholds, promote artifacts, sign,
+publish or verify gameplay. An `uncalibrated` report remains unverified.
 
 The shared `builds:*` lifecycle dispatcher defaults to PoE 1 and accepts
 `--game=poe2` for operations implemented by the PoE 2 pipeline. Unsupported
