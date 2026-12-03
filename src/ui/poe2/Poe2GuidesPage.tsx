@@ -401,7 +401,7 @@ export default function Poe2GuidesPage() {
     ]).then(async ([seed, report, input, rawSeed, rawReport, rawInput]) => {
       const result = await validateDraftGuideEvidence(
         seed.default, report.default, input.default,
-        rawSeed.default, rawReport.default, rawInput.default,
+        rawSeed.default, rawReport.default, rawInput.default, buildIndex.patchHash,
       );
       if (!active) return;
       if (result.ok) setLocalDraftBuild(result.build);

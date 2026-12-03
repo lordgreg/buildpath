@@ -26,6 +26,7 @@ export async function validateDraftGuideEvidence(
   rawSeed: string,
   rawReport: string,
   rawInput: string,
+  expectedPatchHash: string,
   digest: (text: string) => Promise<string> = sha256,
 ): Promise<{ ok: true; build: Poe2BuildArtifact } | { ok: false; reason: string }> {
   const fail = (reason: string) => ({ ok: false as const, reason });
@@ -38,7 +39,8 @@ export async function validateDraftGuideEvidence(
   try {
     const seedHash = await digest(rawSeed);
     if (report.seedSha256 !== seedHash) return fail('Draft report does not match the current seed.');
-    if (!isHash(report.patchHash) || report.inputSha256 !== await digest(rawInput)) {
+    if (report.patchHash !== expectedPatchHash || !isHash(report.patchHash) ||
+        report.inputSha256 !== await digest(rawInput)) {
       return fail('Draft report does not match the pinned patch facts or verification inputs.');
     }
     if (report.oracleSha256 !== await digest(JSON.stringify({
@@ -83,6 +85,9 @@ export async function validateDraftGuideEvidence(
           !Array.isArray(checkpoint.gateChecks) || checkpoint.gateChecks.length !== 0) {
         return fail(`Draft checkpoint "${step.id}" has incomplete or invalid measurements.`);
       }
+      if (checkpoint.inputSha256 !== await hashPobCodeInput(step.pobCode, digest)) {
+        return fail(`Draft checkpoint "${step.id}" measurement input does not match its PoB2 code.`);
+      }
     }
     return {
       ok: true,
@@ -103,4 +108,17 @@ export async function validateDraftGuideEvidence(
   } catch {
     return fail('Draft evidence could not be validated. Check the local report, input, and browser crypto support.');
   }
+}
+
+async function hashPobCodeInput(
+  code: string,
+  digest: (text: string) => Promise<string>,
+): Promise<string> {
+  if (!/^[A-Za-z0-9_-]+={0,2}$/.test(code) || code.length % 4 === 1) return '';
+  const base64 = code.replaceAll('-', '+').replaceAll('_', '/').replace(/=+$/, '');
+  const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=');
+  const binary = atob(padded);
+  const compressed = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+  const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate'));
+  return digest(await new Response(stream).text());
 }
