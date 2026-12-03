@@ -269,24 +269,33 @@ function Poe1Wizard({
     [buildSort],
   );
 
-  const metaSkillButton = (entry: SkillEntry) => (
-    <OptionButton
-      key={entry.id}
-      compact
-      selected={entry.id === state.skillId}
-      onClick={() => update({ skillId: entry.id })}
-      title={entry.name}
-      subtitle={
-        metaGrouping === 'family'
-          ? entry.playShare !== undefined
+  const metaSkillButton = (entry: SkillEntry) => {
+    const retainedSeed = entry.note?.startsWith('Retained from the seed snapshot');
+    const historicalWeight =
+      entry.playShare === undefined ? '' : ` (${entry.playShare}% historical weight)`;
+    const subtitle =
+      metaGrouping === 'family'
+        ? retainedSeed
+          ? `Historical seed; not re-measured${historicalWeight}`
+          : entry.playShare !== undefined
             ? seed
               ? `seed weight ${entry.playShare}`
               : `${entry.playShare}% of snapshot`
             : undefined
-          : getFamily(entry.family).name
-      }
-    />
-  );
+        : [getFamily(entry.family).name, retainedSeed ? 'Historical seed; not re-measured' : null]
+            .filter(Boolean)
+            .join(' - ');
+    return (
+      <OptionButton
+        key={entry.id}
+        compact
+        selected={entry.id === state.skillId}
+        onClick={() => update({ skillId: entry.id })}
+        title={entry.name}
+        subtitle={subtitle}
+      />
+    );
+  };
 
   const makePayload = () => ({
     v: 2 as const,
@@ -1024,11 +1033,13 @@ function Poe1Wizard({
                         onClick={() => update({ ascendancyId: entry.id })}
                         title={entry.name}
                         subtitle={[
-                          skill?.ascendancyShares?.[entry.id] !== undefined
-                            ? seed
-                              ? `seed weight ${skill.ascendancyShares[entry.id]}`
-                              : `${skill.ascendancyShares[entry.id]}% of builds`
-                            : null,
+                          skill?.note?.startsWith('Retained from the seed snapshot')
+                            ? 'Historical seed; not re-measured'
+                            : skill?.ascendancyShares?.[entry.id] !== undefined
+                              ? seed
+                                ? `seed weight ${skill.ascendancyShares[entry.id]}`
+                                : `${skill.ascendancyShares[entry.id]}% of builds`
+                              : null,
                           entry.class,
                         ]
                           .filter(Boolean)

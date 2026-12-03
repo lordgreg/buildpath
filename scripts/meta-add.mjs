@@ -27,9 +27,11 @@ import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { parse, stringify } from 'yaml';
+import { supportedSkillNames } from './meta-skill-catalog.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const CATALOG = new URL('src/meta/skill-names.json', ROOT);
+const EXTRA_CATALOG = new URL('src/meta/skill-names-extra.json', ROOT);
 const LEAGUES = new URL('src/presets/leagues/', ROOT);
 const LEAGUE_INDEX = new URL('src/presets/leagues/index.yaml', ROOT);
 const BUILD = new URL('scripts/build-presets.mjs', ROOT);
@@ -98,9 +100,13 @@ if (flag('help') || args.length === 0) {
 }
 
 const catalog = JSON.parse(await readFile(fileURLToPath(CATALOG), 'utf8'));
+const extraCatalog = JSON.parse(
+  await readFile(fileURLToPath(EXTRA_CATALOG), 'utf8'),
+);
+const supportedSkills = supportedSkillNames(catalog, extraCatalog);
 
 if (flag('list-skills')) {
-  console.log(catalog.skills.map((skill) => skill.name).join('\n'));
+  console.log([...supportedSkills].sort((a, b) => a.localeCompare(b)).join('\n'));
   process.exit(0);
 }
 
@@ -135,7 +141,7 @@ for (const ascendancy of topAscendancies) {
     errors.push(`ascendancy "${ascendancy}" belongs to ${ASCENDANCY_CLASS[ascendancy]}, not in --classes`);
   }
 }
-if (skillName && !catalog.skills.some((skill) => skill.name === skillName)) {
+if (skillName && !supportedSkills.has(skillName)) {
   errors.push(`"${skillName}" is not a released active skill gem`);
 }
 if (share !== undefined && !Number.isFinite(Number(share))) {
@@ -220,6 +226,7 @@ snapshot.skills.sort(
     (b.playShare ?? 0) - (a.playShare ?? 0) || a.name.localeCompare(b.name),
 );
 snapshot.capturedAt = new Date().toISOString();
+snapshot.provenance = 'captured';
 indexEntry.capturedAt = snapshot.capturedAt;
 
 await writeFile(fileURLToPath(leagueFile), stringify(snapshot));

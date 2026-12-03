@@ -596,7 +596,7 @@
       {
         "id": "covens",
         "name": "Covens",
-        "capturedAt": "2026-11-21T00:00:00Z"
+        "capturedAt": "2026-12-03T12:37:18.405Z"
       },
       {
         "id": "standard",
@@ -611,8 +611,8 @@
           "id": "covens",
           "name": "Covens"
         },
-        "capturedAt": "2026-11-21T00:00:00Z",
-        "provenance": "seed",
+        "capturedAt": "2026-12-03T12:37:18.405Z",
+        "provenance": "captured",
         "source": "https://poe.ninja/poe1/builds/covens",
         "skills": [
           {
@@ -624,13 +624,14 @@
               "Duelist",
               "Scion"
             ],
+            "leveling": true,
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 12,
             "topAscendancies": [
               "deadeye",
               "pathfinder",
               "champion"
             ],
-            "playShare": 12,
-            "leveling": true,
             "ascendancyShares": {
               "deadeye": 55,
               "pathfinder": 30,
@@ -638,59 +639,25 @@
             }
           },
           {
-            "id": "cyclone",
-            "name": "Cyclone",
-            "family": "melee",
-            "classes": [
-              "Duelist",
-              "Marauder",
-              "Scion"
-            ],
-            "topAscendancies": [
-              "slayer",
-              "champion",
-              "berserker"
-            ],
-            "playShare": 8,
-            "leveling": true,
-            "weapon": {
-              "itemClasses": [
-                "Two Hand Sword"
-              ]
-            },
-            "offhand": null,
-            "ascendancyShares": {
-              "slayer": 55,
-              "champion": 30,
-              "berserker": 15
-            }
-          },
-          {
-            "id": "righteous-fire",
-            "name": "Righteous Fire",
+            "id": "ethereal-knives-of-the-massacre",
+            "name": "Ethereal Knives of the Massacre",
             "family": "caster",
             "classes": [
-              "Templar",
-              "Marauder",
-              "Witch"
+              "Witch",
+              "Ranger"
             ],
             "topAscendancies": [
-              "inquisitor",
-              "chieftain",
-              "elementalist"
+              "elementalist",
+              "deadeye",
+              "pathfinder"
             ],
-            "playShare": 7,
-            "leveling": true,
-            "weapon": {
-              "itemClasses": [
-                "Sceptre"
-              ]
-            },
             "ascendancyShares": {
-              "inquisitor": 55,
-              "chieftain": 30,
-              "elementalist": 15
-            }
+              "elementalist": 80,
+              "deadeye": 8,
+              "pathfinder": 4
+            },
+            "playShare": 7,
+            "leveling": true
           },
           {
             "id": "hexblast",
@@ -701,17 +668,50 @@
               "Shadow",
               "Templar"
             ],
+            "leveling": true,
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 6,
             "topAscendancies": [
               "occultist",
               "trickster",
               "saboteur"
             ],
-            "playShare": 6,
-            "leveling": true,
             "ascendancyShares": {
               "occultist": 55,
               "trickster": 30,
               "saboteur": 15
+            }
+          },
+          {
+            "id": "righteous-fire",
+            "name": "Righteous Fire",
+            "family": "caster",
+            "classes": [
+              "Marauder",
+              "Scion",
+              "Witch",
+              "Templar"
+            ],
+            "topAscendancies": [
+              "chieftain",
+              "reliquarian",
+              "ascendant",
+              "elementalist",
+              "inquisitor"
+            ],
+            "ascendancyShares": {
+              "chieftain": 95,
+              "reliquarian": 2,
+              "ascendant": 0.7,
+              "elementalist": 0.5,
+              "inquisitor": 0.4
+            },
+            "playShare": 5,
+            "leveling": true,
+            "weapon": {
+              "itemClasses": [
+                "Sceptre"
+              ]
             }
           },
           {
@@ -723,13 +723,14 @@
               "Templar",
               "Scion"
             ],
+            "leveling": true,
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 5,
             "topAscendancies": [
               "necromancer",
               "guardian",
               "ascendant"
             ],
-            "playShare": 5,
-            "leveling": true,
             "ascendancyShares": {
               "necromancer": 55,
               "guardian": 30,
@@ -745,18 +746,41 @@
               "Duelist",
               "Shadow"
             ],
+            "leveling": true,
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 5,
             "topAscendancies": [
               "pathfinder",
               "deadeye",
               "trickster"
             ],
-            "playShare": 5,
-            "leveling": true,
             "ascendancyShares": {
               "pathfinder": 55,
               "deadeye": 30,
               "trickster": 15
             }
+          },
+          {
+            "id": "animate-guardian",
+            "name": "Animate Guardian",
+            "family": "minion",
+            "classes": [
+              "Scion",
+              "Witch",
+              "Marauder"
+            ],
+            "topAscendancies": [
+              "luminary",
+              "necromancer",
+              "juggernaut"
+            ],
+            "ascendancyShares": {
+              "luminary": 40,
+              "necromancer": 39,
+              "juggernaut": 6
+            },
+            "playShare": 4,
+            "leveling": true
           },
           {
             "id": "boneshatter",
@@ -767,12 +791,6 @@
               "Duelist",
               "Scion"
             ],
-            "topAscendancies": [
-              "juggernaut",
-              "slayer",
-              "chieftain"
-            ],
-            "playShare": 4,
             "leveling": true,
             "weapon": {
               "itemClasses": [
@@ -780,11 +798,89 @@
               ]
             },
             "offhand": null,
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 4,
+            "topAscendancies": [
+              "juggernaut",
+              "slayer",
+              "chieftain"
+            ],
             "ascendancyShares": {
               "juggernaut": 55,
               "slayer": 30,
               "chieftain": 15
             }
+          },
+          {
+            "id": "cyclone-of-tumult",
+            "name": "Cyclone of Tumult",
+            "family": "melee",
+            "classes": [
+              "Duelist",
+              "Scion"
+            ],
+            "topAscendancies": [
+              "slayer",
+              "reliquarian",
+              "champion"
+            ],
+            "ascendancyShares": {
+              "slayer": 87,
+              "reliquarian": 4,
+              "champion": 2
+            },
+            "playShare": 4,
+            "leveling": true,
+            "weapon": {
+              "itemClasses": [
+                "Two Hand Sword"
+              ]
+            },
+            "offhand": null
+          },
+          {
+            "id": "ethereal-knives",
+            "name": "Ethereal Knives",
+            "family": "caster",
+            "classes": [
+              "Witch",
+              "Marauder",
+              "Ranger"
+            ],
+            "topAscendancies": [
+              "elementalist",
+              "chieftain",
+              "deadeye"
+            ],
+            "ascendancyShares": {
+              "elementalist": 73,
+              "chieftain": 9,
+              "deadeye": 7
+            },
+            "playShare": 4,
+            "leveling": true
+          },
+          {
+            "id": "raise-spectre",
+            "name": "Raise Spectre",
+            "family": "minion",
+            "classes": [
+              "Witch",
+              "Scion",
+              "Templar"
+            ],
+            "topAscendancies": [
+              "necromancer",
+              "luminary",
+              "guardian"
+            ],
+            "ascendancyShares": {
+              "necromancer": 69,
+              "luminary": 10,
+              "guardian": 7
+            },
+            "playShare": 4,
+            "leveling": true
           },
           {
             "id": "splitting-steel",
@@ -795,18 +891,19 @@
               "Ranger",
               "Scion"
             ],
-            "topAscendancies": [
-              "champion",
-              "slayer",
-              "ascendant"
-            ],
-            "playShare": 4,
             "leveling": true,
             "weapon": {
               "itemClasses": [
                 "One Hand Sword"
               ]
             },
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 4,
+            "topAscendancies": [
+              "champion",
+              "slayer",
+              "ascendant"
+            ],
             "ascendancyShares": {
               "champion": 55,
               "slayer": 30,
@@ -822,13 +919,14 @@
               "Duelist",
               "Scion"
             ],
+            "leveling": true,
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 4,
             "topAscendancies": [
               "deadeye",
               "pathfinder",
               "warden"
             ],
-            "playShare": 4,
-            "leveling": true,
             "ascendancyShares": {
               "deadeye": 55,
               "pathfinder": 30,
@@ -836,75 +934,25 @@
             }
           },
           {
-            "id": "frost-blades",
-            "name": "Frost Blades",
-            "family": "hybrid",
-            "classes": [
-              "Shadow",
-              "Ranger",
-              "Duelist"
-            ],
-            "topAscendancies": [
-              "trickster",
-              "warden",
-              "deadeye"
-            ],
-            "playShare": 3,
-            "leveling": true,
-            "weapon": {
-              "itemClasses": [
-                "Claw"
-              ]
-            },
-            "ascendancyShares": {
-              "trickster": 55,
-              "warden": 30,
-              "deadeye": 15
-            }
-          },
-          {
-            "id": "raise-spectre",
-            "name": "Raise Spectre",
+            "id": "animate-weapon-of-ranged-arms",
+            "name": "Animate Weapon of Ranged Arms",
             "family": "minion",
             "classes": [
               "Witch",
-              "Templar",
               "Scion"
             ],
             "topAscendancies": [
               "necromancer",
-              "guardian",
-              "ascendant"
+              "reliquarian",
+              "luminary"
             ],
-            "playShare": 3,
-            "leveling": true,
             "ascendancyShares": {
-              "necromancer": 55,
-              "guardian": 30,
-              "ascendant": 15
-            }
-          },
-          {
-            "id": "detonate-dead",
-            "name": "Detonate Dead",
-            "family": "caster",
-            "classes": [
-              "Witch",
-              "Templar",
-              "Scion"
-            ],
-            "topAscendancies": [
-              "elementalist",
-              "inquisitor",
-              "necromancer"
-            ],
+              "necromancer": 99,
+              "reliquarian": 0.5,
+              "luminary": 0.2
+            },
             "playShare": 3,
-            "leveling": true,
-            "ascendancyShares": {
-              "elementalist": 55,
-              "inquisitor": 30,
-              "necromancer": 15
-            }
+            "leveling": true
           },
           {
             "id": "arc",
@@ -915,17 +963,215 @@
               "Templar",
               "Shadow"
             ],
+            "leveling": true,
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 3,
             "topAscendancies": [
               "elementalist",
               "inquisitor",
               "hierophant"
             ],
-            "playShare": 3,
-            "leveling": true,
             "ascendancyShares": {
               "elementalist": 55,
               "inquisitor": 30,
               "hierophant": 15
+            }
+          },
+          {
+            "id": "cyclone",
+            "name": "Cyclone",
+            "family": "melee",
+            "classes": [
+              "Duelist",
+              "Witch"
+            ],
+            "topAscendancies": [
+              "champion",
+              "slayer",
+              "occultist"
+            ],
+            "ascendancyShares": {
+              "champion": 28,
+              "slayer": 21,
+              "occultist": 16
+            },
+            "playShare": 3,
+            "leveling": true,
+            "weapon": {
+              "itemClasses": [
+                "Two Hand Sword"
+              ]
+            },
+            "offhand": null
+          },
+          {
+            "id": "detonate-dead",
+            "name": "Detonate Dead",
+            "family": "caster",
+            "classes": [
+              "Witch",
+              "Templar",
+              "Scion"
+            ],
+            "leveling": true,
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 3,
+            "topAscendancies": [
+              "elementalist",
+              "inquisitor",
+              "necromancer"
+            ],
+            "ascendancyShares": {
+              "elementalist": 55,
+              "inquisitor": 30,
+              "necromancer": 15
+            }
+          },
+          {
+            "id": "divine-retribution",
+            "name": "Divine Retribution",
+            "family": "caster",
+            "classes": [
+              "Duelist",
+              "Scion",
+              "Templar"
+            ],
+            "topAscendancies": [
+              "gladiator",
+              "reliquarian",
+              "inquisitor"
+            ],
+            "ascendancyShares": {
+              "gladiator": 92,
+              "reliquarian": 8,
+              "inquisitor": 0.2
+            },
+            "playShare": 3,
+            "leveling": true
+          },
+          {
+            "id": "frost-blades",
+            "name": "Frost Blades",
+            "family": "hybrid",
+            "classes": [
+              "Shadow",
+              "Ranger",
+              "Duelist"
+            ],
+            "leveling": true,
+            "weapon": {
+              "itemClasses": [
+                "Claw"
+              ]
+            },
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 3,
+            "topAscendancies": [
+              "trickster",
+              "warden",
+              "deadeye"
+            ],
+            "ascendancyShares": {
+              "trickster": 55,
+              "warden": 30,
+              "deadeye": 15
+            }
+          },
+          {
+            "id": "lightning-tendrils-of-eccentricity",
+            "name": "Lightning Tendrils of Eccentricity",
+            "family": "caster",
+            "classes": [
+              "Witch",
+              "Templar"
+            ],
+            "topAscendancies": [
+              "elementalist",
+              "inquisitor",
+              "hierophant"
+            ],
+            "ascendancyShares": {
+              "elementalist": 78,
+              "inquisitor": 18,
+              "hierophant": 2
+            },
+            "playShare": 3,
+            "leveling": true
+          },
+          {
+            "id": "storm-burst-of-repulsion",
+            "name": "Storm Burst of Repulsion",
+            "family": "caster",
+            "classes": [
+              "Templar",
+              "Shadow"
+            ],
+            "topAscendancies": [
+              "hierophant",
+              "inquisitor",
+              "assassin"
+            ],
+            "ascendancyShares": {
+              "hierophant": 98,
+              "inquisitor": 0.8,
+              "assassin": 0.3
+            },
+            "playShare": 3,
+            "leveling": true
+          },
+          {
+            "id": "void-shockwave",
+            "name": "Void Shockwave",
+            "family": "melee",
+            "classes": [
+              "Duelist",
+              "Templar"
+            ],
+            "topAscendancies": [
+              "slayer",
+              "guardian",
+              "champion"
+            ],
+            "ascendancyShares": {
+              "slayer": 79,
+              "guardian": 6,
+              "champion": 6
+            },
+            "playShare": 3,
+            "leveling": true,
+            "weapon": {
+              "itemClasses": [
+                "Two Hand Mace"
+              ]
+            },
+            "offhand": null
+          },
+          {
+            "id": "explosive-trap",
+            "name": "Explosive Trap",
+            "family": "hybrid",
+            "classes": [
+              "Shadow",
+              "Ranger",
+              "Scion"
+            ],
+            "leveling": true,
+            "weapon": {
+              "itemClasses": [
+                "Wand"
+              ]
+            },
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 2,
+            "topAscendancies": [
+              "saboteur",
+              "trickster",
+              "pathfinder"
+            ],
+            "ascendancyShares": {
+              "saboteur": 55,
+              "trickster": 30,
+              "pathfinder": 15
             }
           },
           {
@@ -937,13 +1183,14 @@
               "Duelist",
               "Shadow"
             ],
+            "leveling": true,
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 2,
             "topAscendancies": [
               "deadeye",
               "warden",
               "pathfinder"
             ],
-            "playShare": 2,
-            "leveling": true,
             "ascendancyShares": {
               "deadeye": 55,
               "warden": 30,
@@ -959,18 +1206,19 @@
               "Ranger",
               "Shadow"
             ],
-            "topAscendancies": [
-              "champion",
-              "warden",
-              "slayer"
-            ],
-            "playShare": 2,
             "leveling": true,
             "weapon": {
               "itemClasses": [
                 "One Hand Sword"
               ]
             },
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 2,
+            "topAscendancies": [
+              "champion",
+              "warden",
+              "slayer"
+            ],
             "ascendancyShares": {
               "champion": 55,
               "warden": 30,
@@ -978,30 +1226,59 @@
             }
           },
           {
-            "id": "explosive-trap",
-            "name": "Explosive Trap",
-            "family": "hybrid",
+            "id": "scorching-ray-of-immolation",
+            "name": "Scorching Ray of Immolation",
+            "family": "caster",
             "classes": [
-              "Shadow",
-              "Ranger",
+              "Templar",
+              "Witch",
               "Scion"
             ],
-            "topAscendancies": [
-              "saboteur",
-              "trickster",
-              "pathfinder"
-            ],
-            "playShare": 2,
             "leveling": true,
             "weapon": {
               "itemClasses": [
-                "Wand"
+                "Sceptre"
               ]
             },
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 2,
+            "topAscendancies": [
+              "inquisitor",
+              "elementalist",
+              "hierophant"
+            ],
             "ascendancyShares": {
-              "saboteur": 55,
-              "trickster": 30,
-              "pathfinder": 15
+              "inquisitor": 55,
+              "elementalist": 30,
+              "hierophant": 15
+            }
+          },
+          {
+            "id": "static-strike",
+            "name": "Static Strike",
+            "family": "melee",
+            "classes": [
+              "Duelist",
+              "Marauder",
+              "Templar"
+            ],
+            "leveling": true,
+            "weapon": {
+              "itemClasses": [
+                "One Hand Sword"
+              ]
+            },
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 2,
+            "topAscendancies": [
+              "champion",
+              "slayer",
+              "juggernaut"
+            ],
+            "ascendancyShares": {
+              "champion": 55,
+              "slayer": 30,
+              "juggernaut": 15
             }
           },
           {
@@ -1013,18 +1290,19 @@
               "Ranger",
               "Duelist"
             ],
-            "topAscendancies": [
-              "trickster",
-              "deadeye",
-              "pathfinder"
-            ],
-            "playShare": 2,
             "leveling": true,
             "weapon": {
               "itemClasses": [
                 "Claw"
               ]
             },
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 2,
+            "topAscendancies": [
+              "trickster",
+              "deadeye",
+              "pathfinder"
+            ],
             "ascendancyShares": {
               "trickster": 55,
               "deadeye": 30,
@@ -1040,21 +1318,50 @@
               "Ranger",
               "Duelist"
             ],
-            "topAscendancies": [
-              "trickster",
-              "pathfinder",
-              "deadeye"
-            ],
-            "playShare": 1,
             "leveling": true,
             "weapon": {
               "itemClasses": [
                 "Claw"
               ]
             },
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 1,
+            "topAscendancies": [
+              "trickster",
+              "pathfinder",
+              "deadeye"
+            ],
             "ascendancyShares": {
               "trickster": 55,
               "pathfinder": 30,
+              "deadeye": 15
+            }
+          },
+          {
+            "id": "flicker-strike",
+            "name": "Flicker Strike",
+            "family": "melee",
+            "classes": [
+              "Duelist",
+              "Shadow",
+              "Ranger"
+            ],
+            "leveling": true,
+            "weapon": {
+              "itemClasses": [
+                "One Hand Sword"
+              ]
+            },
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 1,
+            "topAscendancies": [
+              "slayer",
+              "trickster",
+              "deadeye"
+            ],
+            "ascendancyShares": {
+              "slayer": 55,
+              "trickster": 30,
               "deadeye": 15
             }
           },
@@ -1067,138 +1374,18 @@
               "Templar",
               "Scion"
             ],
-            "topAscendancies": [
-              "necromancer",
-              "guardian",
-              "ascendant"
-            ],
+            "leveling": true,
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
             "playShare": 1,
-            "leveling": true,
-            "ascendancyShares": {
-              "necromancer": 55,
-              "guardian": 30,
-              "ascendant": 15
-            }
-          },
-          {
-            "id": "summon-raging-spirit",
-            "name": "Summon Raging Spirit",
-            "family": "minion",
-            "classes": [
-              "Witch",
-              "Templar",
-              "Scion"
-            ],
             "topAscendancies": [
               "necromancer",
               "guardian",
               "ascendant"
             ],
-            "playShare": 1,
-            "leveling": true,
             "ascendancyShares": {
               "necromancer": 55,
               "guardian": 30,
               "ascendant": 15
-            }
-          },
-          {
-            "id": "animate-guardian",
-            "name": "Animate Guardian",
-            "family": "minion",
-            "classes": [
-              "Witch",
-              "Templar",
-              "Scion"
-            ],
-            "topAscendancies": [
-              "necromancer",
-              "guardian",
-              "ascendant"
-            ],
-            "playShare": 2,
-            "leveling": true,
-            "ascendancyShares": {
-              "necromancer": 55,
-              "guardian": 30,
-              "ascendant": 15
-            }
-          },
-          {
-            "id": "animate-weapon-of-ranged-arms",
-            "name": "Animate Weapon of Ranged Arms",
-            "family": "minion",
-            "classes": [
-              "Witch",
-              "Templar",
-              "Scion"
-            ],
-            "topAscendancies": [
-              "necromancer",
-              "guardian",
-              "ascendant"
-            ],
-            "playShare": 1,
-            "leveling": true,
-            "ascendancyShares": {
-              "necromancer": 55,
-              "guardian": 30,
-              "ascendant": 15
-            }
-          },
-          {
-            "id": "cyclone-of-tumult",
-            "name": "Cyclone of Tumult",
-            "family": "melee",
-            "classes": [
-              "Duelist",
-              "Marauder",
-              "Scion"
-            ],
-            "topAscendancies": [
-              "slayer",
-              "champion",
-              "berserker"
-            ],
-            "playShare": 2,
-            "leveling": true,
-            "weapon": {
-              "itemClasses": [
-                "Two Hand Sword"
-              ]
-            },
-            "offhand": null,
-            "ascendancyShares": {
-              "slayer": 55,
-              "champion": 30,
-              "berserker": 15
-            }
-          },
-          {
-            "id": "static-strike",
-            "name": "Static Strike",
-            "family": "melee",
-            "classes": [
-              "Duelist",
-              "Marauder",
-              "Templar"
-            ],
-            "topAscendancies": [
-              "champion",
-              "slayer",
-              "juggernaut"
-            ],
-            "playShare": 2,
-            "leveling": true,
-            "weapon": {
-              "itemClasses": [
-                "One Hand Sword"
-              ]
-            },
-            "ascendancyShares": {
-              "champion": 55,
-              "slayer": 30,
-              "juggernaut": 15
             }
           },
           {
@@ -1210,18 +1397,19 @@
               "Marauder",
               "Templar"
             ],
-            "topAscendancies": [
-              "champion",
-              "slayer",
-              "juggernaut"
-            ],
-            "playShare": 1,
             "leveling": true,
             "weapon": {
               "itemClasses": [
                 "One Hand Sword"
               ]
             },
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
+            "playShare": 1,
+            "topAscendancies": [
+              "champion",
+              "slayer",
+              "juggernaut"
+            ],
             "ascendancyShares": {
               "champion": 55,
               "slayer": 30,
@@ -1229,129 +1417,26 @@
             }
           },
           {
-            "id": "void-shockwave",
-            "name": "Void Shockwave",
-            "family": "melee",
+            "id": "summon-raging-spirit",
+            "name": "Summon Raging Spirit",
+            "family": "minion",
             "classes": [
-              "Marauder",
-              "Duelist",
+              "Witch",
+              "Templar",
               "Scion"
             ],
-            "topAscendancies": [
-              "juggernaut",
-              "berserker",
-              "chieftain"
-            ],
-            "playShare": 2,
             "leveling": true,
-            "weapon": {
-              "itemClasses": [
-                "Two Hand Mace"
-              ]
-            },
-            "offhand": null,
-            "ascendancyShares": {
-              "juggernaut": 55,
-              "berserker": 30,
-              "chieftain": 15
-            }
-          },
-          {
-            "id": "flicker-strike",
-            "name": "Flicker Strike",
-            "family": "melee",
-            "classes": [
-              "Duelist",
-              "Shadow",
-              "Ranger"
-            ],
-            "topAscendancies": [
-              "slayer",
-              "trickster",
-              "deadeye"
-            ],
+            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
             "playShare": 1,
-            "leveling": true,
-            "weapon": {
-              "itemClasses": [
-                "One Hand Sword"
-              ]
-            },
-            "ascendancyShares": {
-              "slayer": 55,
-              "trickster": 30,
-              "deadeye": 15
-            }
-          },
-          {
-            "id": "scorching-ray-of-immolation",
-            "name": "Scorching Ray of Immolation",
-            "family": "caster",
-            "classes": [
-              "Templar",
-              "Witch",
-              "Scion"
-            ],
             "topAscendancies": [
-              "inquisitor",
-              "elementalist",
-              "hierophant"
+              "necromancer",
+              "guardian",
+              "ascendant"
             ],
-            "playShare": 2,
-            "leveling": true,
-            "weapon": {
-              "itemClasses": [
-                "Sceptre"
-              ]
-            },
             "ascendancyShares": {
-              "inquisitor": 55,
-              "elementalist": 30,
-              "hierophant": 15
-            }
-          },
-          {
-            "id": "storm-burst-of-repulsion",
-            "name": "Storm Burst of Repulsion",
-            "family": "caster",
-            "classes": [
-              "Witch",
-              "Templar",
-              "Shadow"
-            ],
-            "topAscendancies": [
-              "elementalist",
-              "occultist",
-              "inquisitor"
-            ],
-            "playShare": 2,
-            "leveling": true,
-            "ascendancyShares": {
-              "elementalist": 55,
-              "occultist": 30,
-              "inquisitor": 15
-            }
-          },
-          {
-            "id": "lightning-tendrils-of-eccentricity",
-            "name": "Lightning Tendrils of Eccentricity",
-            "family": "caster",
-            "classes": [
-              "Witch",
-              "Templar",
-              "Shadow"
-            ],
-            "topAscendancies": [
-              "elementalist",
-              "inquisitor",
-              "hierophant"
-            ],
-            "playShare": 1,
-            "leveling": true,
-            "ascendancyShares": {
-              "elementalist": 55,
-              "inquisitor": 30,
-              "hierophant": 15
+              "necromancer": 55,
+              "guardian": 30,
+              "ascendant": 15
             }
           }
         ]
@@ -2894,5 +2979,5 @@
       }
     }
   },
-  "version": "17a7d8ea1006"
+  "version": "23489e2a0883"
 }
