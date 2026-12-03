@@ -52,7 +52,8 @@ export async function verifyPoe2Seeds({
   for (const file of files) {
     const seedBytes = await readFile(join(seedsDir, file));
     const seed = JSON.parse(seedBytes);
-    const input = JSON.parse(await readFile(join(inputsDir, file), 'utf8'));
+    const inputBytes = await readFile(join(inputsDir, file));
+    const input = JSON.parse(inputBytes);
     if (!Array.isArray(input.checkpoints) || input.checkpoints.length !== seed.progression.length ||
         new Set(input.checkpoints.map((c) => c?.id)).size !== input.checkpoints.length ||
         seed.progression.some((step) => !input.checkpoints.some((c) => c.id === step.id))) {
@@ -90,6 +91,7 @@ export async function verifyPoe2Seeds({
       gameVersion: contract.approval.gameVersion,
       pobCommit: contract.commit,
       patchHash: patchFacts.patchHash,
+      inputSha256: sha256(inputBytes),
       checkpoints,
     };
     const oracleSha256 = sha256(stable(oracleFacts));
