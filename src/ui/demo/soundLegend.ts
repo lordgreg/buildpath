@@ -60,9 +60,9 @@ export const SOUND_LEGEND: readonly LegendGroup[] = [
         id: 'divine',
         title: 'Divine Orb',
         detail:
-          'Bright gold label with dark text, yellow star, yellow beam and the Divine voice line.',
+          'Bright gold label with near-black text, red border, yellow star and beam; alert 6 at volume 300.',
         icons: iconsOf(SLOT_STYLES.divine),
-        sounds: ['ShDivine'],
+        sounds: [6],
       },
       {
         id: 'exalted',
