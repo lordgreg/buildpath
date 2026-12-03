@@ -25,6 +25,38 @@ export function validatePoe2Build(seed, schema) {
   if (!Array.isArray(seed?.progression)) {
     return { valid: false, errors };
   }
+  const declaredWeaponSets = new Set();
+  for (const weaponSet of Array.isArray(seed.weaponSets) ? seed.weaponSets : []) {
+    if (!weaponSet || typeof weaponSet !== 'object') continue;
+    if (declaredWeaponSets.has(weaponSet.set)) {
+      errors.push(`weaponSets: duplicate weapon set ${weaponSet.set}`);
+    }
+    declaredWeaponSets.add(weaponSet.set);
+  }
+  for (const skill of Array.isArray(seed.skills) ? seed.skills : []) {
+    if (skill && typeof skill === 'object' && skill.weaponSet !== null &&
+        !declaredWeaponSets.has(skill.weaponSet)) {
+      errors.push(`skills: "${skill.name}" references undeclared weapon set ${skill.weaponSet}`);
+    }
+  }
+  for (const [field, entries, key] of [
+    ['charms', seed.charms, 'slot'],
+    ['equipment', seed.equipment, 'slot'],
+  ]) {
+    const seen = new Set();
+    for (const entry of Array.isArray(entries) ? entries : []) {
+      if (!entry || typeof entry !== 'object') continue;
+      if (seen.has(entry[key])) errors.push(`${field}: duplicate ${key} "${entry[key]}"`);
+      seen.add(entry[key]);
+    }
+  }
+  for (const item of Array.isArray(seed.equipment) ? seed.equipment : []) {
+    const match = item && typeof item.slot === 'string' &&
+      /^weaponSet([12])/.exec(item.slot);
+    if (match && !declaredWeaponSets.has(Number(match[1]))) {
+      errors.push(`equipment: "${item.slot}" references undeclared weapon set ${match[1]}`);
+    }
+  }
   const ids = new Set();
   const orders = new Set();
   seed.progression.forEach((step, index) => {

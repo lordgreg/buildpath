@@ -69,3 +69,32 @@ test('never derives IDs from progression triggers', async () => {
   seed.progression[0].id = '';
   assert.equal(validatePoe2Build(seed, schema).valid, false);
 });
+
+test('rejects duplicate charm, equipment, and weapon-set slots', async () => {
+  const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+  seed.charms = [
+    { slot: 1, item: 'First charm' },
+    { slot: 1, item: 'Second charm' },
+  ];
+  seed.weaponSets.push({ set: 1, mainHand: null, offHand: null });
+  seed.equipment = [
+    { slot: 'helmet', item: 'First helmet' },
+    { slot: 'helmet', item: 'Second helmet' },
+  ];
+  const result = validatePoe2Build(seed, schema);
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join('\n'), /charms: duplicate slot "1"/);
+  assert.match(result.errors.join('\n'), /weaponSets: duplicate weapon set 1/);
+  assert.match(result.errors.join('\n'), /equipment: duplicate slot "helmet"/);
+});
+
+test('rejects skills and equipment referencing undeclared weapon sets', async () => {
+  const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+  seed.weaponSets = [];
+  seed.skills[0].weaponSet = 2;
+  seed.equipment = [{ slot: 'weaponSet2MainHand', item: 'Example weapon' }];
+  const result = validatePoe2Build(seed, schema);
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join('\n'), /references undeclared weapon set 2/);
+  assert.match(result.errors.join('\n'), /equipment: "weaponSet2MainHand" references undeclared weapon set 2/);
+});
