@@ -251,7 +251,7 @@ export default function BuildPage() {
   return (
     <div className="min-h-dvh">
       <SiteHeader active="build" />
-      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+      <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
         <div className="lg:grid lg:grid-cols-[1fr_13rem] lg:gap-8">
           <div className="flex flex-col gap-10">
             <header>
@@ -851,7 +851,7 @@ export default function BuildPage() {
             </nav>
           </aside>
         </div>
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );
