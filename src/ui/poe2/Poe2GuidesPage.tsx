@@ -3,6 +3,7 @@ import buildIndex from '../../generated/poe2/builds/index.json';
 import SiteFooter from '../SiteFooter.tsx';
 import SiteHeader from '../SiteHeader.tsx';
 import { PageHeading } from '../PageHeading.tsx';
+import StepPicker from '../build/StepPicker.tsx';
 import { RATING_METHODOLOGY_URL } from '../ratingView.ts';
 import {
   POE2_PRODUCTION_VERSION,
@@ -13,9 +14,7 @@ import {
 } from '../../poe2/builds/catalogue.ts';
 import Poe2SkillAssets from './Poe2SkillAssets.tsx';
 import {
-  Poe2StageSelector,
   Poe2StagePanel,
-  Poe2TreeComparison,
 } from './Poe2GuideStage.tsx';
 import { validateDraftGuideEvidence } from '../../poe2/builds/draft-evidence.ts';
 
@@ -47,10 +46,11 @@ const equipmentSlotNames: Record<string, string> = {
   weaponSet2OffHand: 'Weapon set 2 · Off hand',
 };
 
-export function parsePoe2GuideHash(hash: string): { buildId: string | null; anchorId: string | null } {
+export function parsePoe2GuideHash(hash: string): { buildId: string | null; anchorId: string | null; stepId: string | null } {
   const parts = hash.replace(/^#/, '').split('&').filter(Boolean);
   const buildPart = parts.find((part) => part.startsWith('build='));
-  const anchorPart = parts.find((part) => !part.startsWith('build='));
+  const stepPart = parts.find((part) => part.startsWith('step='));
+  const anchorPart = parts.find((part) => !part.startsWith('build=') && !part.startsWith('step='));
   const decode = (value: string | undefined) => {
     if (!value) return null;
     try {
@@ -62,11 +62,14 @@ export function parsePoe2GuideHash(hash: string): { buildId: string | null; anch
   return {
     buildId: decode(buildPart?.slice('build='.length)),
     anchorId: decode(anchorPart),
+    stepId: decode(stepPart?.slice('step='.length)),
   };
 }
 
-export function guideAnchorHash(buildId: string, anchorId: string): string {
-  return `#${encodeURIComponent(anchorId)}&build=${encodeURIComponent(buildId)}`;
+export function guideAnchorHash(buildId: string, anchorId: string, stepId?: string): string {
+  const anchor = anchorId ? `${encodeURIComponent(anchorId)}&` : '';
+  const step = stepId ? `&step=${encodeURIComponent(stepId)}` : '';
+  return `#${anchor}build=${encodeURIComponent(buildId)}${step}`;
 }
 
 export function SkillSection({
@@ -179,84 +182,127 @@ export function BuildLoadout({ build }: { build: Poe2BuildLoadout }) {
   );
 }
 
-export function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
+export function BuildGuide({
+  build,
+  anchorId,
+  requestedStepId,
+  onSelectStep,
+}: {
+  build: Poe2BuildArtifact;
+  anchorId?: string | null;
+  requestedStepId?: string | null;
+  onSelectStep?: (id: string) => void;
+}) {
   const steps = [...build.progression].sort((a, b) => a.order - b.order);
   const checkpointsById = new Map(
     build.evidence.checkpoints.map((checkpoint) => [checkpoint.id, checkpoint]),
   );
-  const [selectedStageId, setSelectedStageId] = useState(() => steps[0]?.id ?? '');
-  const selectedStep = steps.find((step) => step.id === selectedStageId);
+  const [localStepId, setLocalStepId] = useState<string>();
+  const selectedStep = steps.find((step) => step.id === (localStepId ?? requestedStepId)) ?? steps[0];
+  const selectedStageId = selectedStep?.id ?? '';
+  const roots = (['campaign', 'endgame'] as const).flatMap((kind) => {
+    const entries = steps.filter((step) => step.kind === kind)
+      .map((step) => ({ id: step.id, label: step.trigger.replace(/^Level (\d+) modeled checkpoint$/i, 'Lv $1') }));
+    return entries.length ? [{ id: kind, label: kind === 'campaign' ? 'Leveling' : 'Endgame', steps: entries }] : [];
+  });
+  const selectStep = onSelectStep ?? setLocalStepId;
   const comparableCheckpoints = build.evidence.checkpoints.filter(
-    (checkpoint) => Array.isArray(checkpoint.allocatedNodeIds),
+    (checkpoint) => checkpoint.allocatedNodeIds?.length,
   );
+  const [comparing, setComparing] = useState(false);
   const [comparison, setComparison] = useState(() => ({
     first: comparableCheckpoints[0]?.id ?? '',
     second: comparableCheckpoints[1]?.id ?? comparableCheckpoints[0]?.id ?? '',
   }));
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-5 py-10 sm:px-8">
-      <a href="./poe2-builds.html" className="text-sm text-gold-300 hover:text-gold-100">← PoE 2 Guides</a>
-      <header>
-        <PageHeading
-          eyebrow={`PoE 2 ${build.gameVersion} / ${build.class}${build.ascendancy ? ` / ${build.ascendancy}` : ''}`}
-          title={build.name}
-          description={`${build.evidence.status === 'draft' ? 'Candidate codes use' : 'Measured by'} PoB2 ${build.evidence.pobVersion}. Calculator results are not gameplay ratings.`}
-        />
-        {build.evidence.status === 'draft' && (
-          <p role="status" className="mt-2 text-sm text-amber-300">
-            Uncalibrated draft · local review only · not in the verified catalogue
-          </p>
-        )}
-      </header>
+    <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+      <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-8">
+        <div className="flex min-w-0 flex-col gap-10">
+          <a href="./poe2-builds.html" className="text-sm text-gold-300 hover:text-gold-100">← PoE 2 Guides</a>
+          <header>
+            <PageHeading
+              eyebrow={`PoE 2 ${build.gameVersion} / ${build.class}${build.ascendancy ? ` / ${build.ascendancy}` : ''}`}
+              title={build.name}
+            />
+            {build.evidence.status === 'draft' && (
+              <p role="status" className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
+                Uncalibrated draft · local review only · not in the verified catalogue
+              </p>
+            )}
+          </header>
 
-      <section aria-labelledby="progression-heading">
-        <h2 id="progression-heading" className="text-xl font-semibold text-white">Progression</h2>
-        <Poe2StageSelector
-          steps={steps}
-          selectedId={selectedStageId}
-          onSelect={setSelectedStageId}
-        />
-        <ol className="mt-4 space-y-3">
-          {steps.map((step) => (
-            <li key={step.id} id={`step-${step.id}`} className="scroll-mt-24 border-l-2 border-gold-500/50 pl-4">
-              <h3 className="font-medium text-white">{step.trigger}</h3>
-            </li>
-          ))}
-        </ol>
-        {selectedStep && (
-          <Poe2StagePanel
-            key={selectedStep.id}
-            step={selectedStep}
-            progression={steps}
-            checkpoint={checkpointsById.get(selectedStep.id)}
-            requirements={build.requirements}
-          />
-        )}
-      </section>
+          <section id="introduction" aria-labelledby="introduction-title" className="scroll-mt-24">
+            <h2 id="introduction-title" className="text-lg font-semibold tracking-tight text-white">Introduction</h2>
+            <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+              {build.class}{build.ascendancy && ` / ${build.ascendancy}`} · PoE 2 {build.gameVersion} · PoB2 {build.evidence.pobVersion}.
+              {' '}Each measured step shows the setup and results recorded for that checkpoint.
+            </p>
+          </section>
 
-      <section aria-labelledby="tree-comparison-heading" className="space-y-4">
-        <h2 id="tree-comparison-heading" className="text-xl font-semibold text-white">Passive tree progression</h2>
-        <Poe2TreeComparison
-          checkpoints={build.evidence.checkpoints}
-          firstId={comparison.first}
-          secondId={comparison.second}
-          onChange={(next) => setComparison(next)}
-        />
-      </section>
+          <section id="guide" aria-labelledby="guide-title" className="flex scroll-mt-24 flex-col gap-6">
+            <div>
+              <h2 id="guide-title" className="text-lg font-semibold tracking-tight text-white">Guide</h2>
+              <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">
+                Pick a root step, then a checkpoint. The tree, gear, gems and measurements below follow that choice.
+              </p>
+            </div>
+            <nav aria-label="Guide steps">
+              <StepPicker roots={roots} step={selectedStageId} onSelect={selectStep} />
+            </nav>
+            {selectedStep && (
+              <Poe2StagePanel
+                key={selectedStep.id}
+                step={selectedStep}
+                progression={steps}
+                checkpoint={checkpointsById.get(selectedStep.id)}
+                requirements={build.requirements}
+                comparing={comparing}
+                anchorId={anchorId}
+                onToggleComparison={comparableCheckpoints.length > 1 ? () => setComparing((active) => !active) : undefined}
+                comparison={{
+                  checkpoints: comparableCheckpoints,
+                  firstId: comparison.first,
+                  secondId: comparison.second,
+                  onChange: setComparison,
+                }}
+              />
+            )}
+          </section>
 
-      <aside className="rounded-lg border border-ink-700 bg-ink-900/30 p-4 text-sm text-zinc-400">
-        Supported scope: PoE 2 0.5.0 and PoB2 v0.23.1. No claim is made for later patches, quest
-        availability, actual item drops or gameplay performance. Ratings are separate from PoB gates.{' '}
-        <a
-          href={RATING_METHODOLOGY_URL}
-          target="_blank"
-          rel="noreferrer noopener"
-          className="text-zinc-300 underline-offset-2 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
-        >
-          Read the rating methodology <span className="sr-only">(opens in a new tab)</span>
-        </a>
-        .
-      </aside>
+          <aside className="rounded-lg border border-ink-700 bg-ink-900/30 p-4 text-sm text-zinc-400">
+            Supported scope: PoE 2 0.5.0 and PoB2 v0.23.1. No claim is made for later patches, quest
+            availability, actual item drops or gameplay performance. Ratings are separate from PoB gates.{' '}
+            <a
+              href={RATING_METHODOLOGY_URL}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="text-zinc-300 underline-offset-2 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+            >
+              Read the rating methodology <span className="sr-only">(opens in a new tab)</span>
+            </a>
+            .
+          </aside>
+        </div>
+        <aside className="order-first mb-6 lg:order-none lg:mb-0">
+          <nav aria-label="Contents" className="text-xs text-zinc-500 lg:sticky lg:top-20 lg:mt-2 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto">
+            <div className="mb-5">
+              <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-600">Your step</p>
+              <StepPicker roots={roots} step={selectedStageId} onSelect={selectStep} variant="menu" />
+            </div>
+            <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-zinc-600">Contents</p>
+            <ul className="flex flex-wrap gap-x-3 gap-y-1 lg:flex-col lg:gap-y-2">
+              {[
+                ['introduction', 'Introduction'], ['guide', 'Guide'], ['tree', 'Passive Tree'],
+                ['gear', 'Gear'], ['gems', 'Gems'], ['pob', 'Path of Building'],
+              ].map(([anchor, label]) => (
+                <li key={anchor}>
+                  <a className="hover:text-zinc-200" href={guideAnchorHash(build.id, anchor, selectedStageId)}>{label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+      </div>
     </main>
   );
 }
@@ -311,14 +357,27 @@ export default function Poe2GuidesPage() {
   }, []);
   useEffect(() => {
     if (selected && route.anchorId) {
-      document.getElementById(route.anchorId)?.scrollIntoView({ behavior: 'smooth' });
+      const target = document.getElementById(route.anchorId) ??
+        (/^(step|checkpoint)-/.test(route.anchorId) ? document.getElementById('guide') : null);
+      if (!selected.progression.length || !['tree', 'gear', 'gems', 'pob'].includes(route.anchorId)) {
+        (target ?? document.getElementById('guide'))?.scrollIntoView?.({ behavior: 'smooth' });
+      }
     }
   }, [selected, route.anchorId]);
 
   return (
     <>
       <SiteHeader active="poe2builds" game="poe2" />
-      {selected ? <BuildGuide key={selected.id} build={selected} /> : (
+      {selected ? <BuildGuide
+        key={selected.id}
+        build={selected}
+        anchorId={route.anchorId}
+        requestedStepId={route.stepId ?? route.anchorId?.match(/^(?:step|checkpoint)-(.+)$/)?.[1]}
+        onSelectStep={(stepId) => {
+          window.history.replaceState(null, '', guideAnchorHash(selected.id, '', stepId));
+          setRoute({ buildId: selected.id, anchorId: null, stepId });
+        }}
+      /> : (
         <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
           <PageHeading
             eyebrow="Scoped verified catalogue"

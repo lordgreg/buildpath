@@ -61,49 +61,6 @@ async function sha256(text: string): Promise<string> {
   return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-function comparisonBuild() {
-  return {
-    schemaVersion: 1 as const,
-    game: 'poe2' as const,
-    gameVersion: '0.5.0',
-    lifecycle: 'production' as const,
-    id: 'fixture',
-    name: 'Fixture',
-    class: 'Ranger',
-    ascendancy: null,
-    skills: [],
-    spirit: { enabled: false },
-    charms: [],
-    weaponSets: [],
-    equipment: [],
-    requirements: { attributes: [], resources: [] },
-    progression: [],
-    evidence: {
-      gameVersion: '0.5.0',
-      pobVersion: '0.23.1',
-      pobCommit: 'pinned',
-      patchHash: 'patch',
-      seedSha256: 'seed',
-      status: 'verified' as const,
-      checkpoints: [
-        {
-          id: 'campaign',
-          passed: true,
-          allocatedNodeIds: [17, 29],
-          weaponSetAssignments: [{ weaponSet: 1 as const, nodeIds: [17] }],
-        },
-        {
-          id: 'maps',
-          passed: true,
-          allocatedNodeIds: [29, 41],
-          weaponSetAssignments: [{ weaponSet: 2 as const, nodeIds: [41] }],
-        },
-        { id: 'no-allocation-evidence', passed: true },
-      ],
-    },
-  };
-}
-
 afterEach(() => {
   for (const { host, root } of mounted.splice(0)) {
     act(() => root.unmount());
@@ -249,14 +206,17 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(markup).toContain('Siphoning Wand');
     expect(markup).toContain('65 required · 95 measured');
     expect(markup).toContain('+1 to Level of all Spell Skills');
-    expect(markup).toContain('Passive tree');
+    expect(markup).toContain('Passive Tree at level 42');
+    expect(markup).toContain('Gear at level 42');
+    expect(markup).toContain('Gems at level 42');
     expect(markup).not.toContain('Inevitable Agony');
     expect(host.querySelector('details')?.open).toBe(false);
     expect(catalogue.builds).toEqual([]);
     expect((draftIndex as unknown as Poe2BuildIndex).builds).toEqual([]);
 
-    const endgameButton = [...host.querySelectorAll('button')]
-      .find((button) => button.textContent === 'Level 90 modeled checkpoint');
+    const guideSteps = host.querySelector('[aria-label="Guide steps"]');
+    const endgameButton = [...guideSteps!.querySelectorAll('button')]
+      .find((button) => button.textContent?.startsWith('Endgame'));
     expect(endgameButton).not.toBeUndefined();
     await act(async () => {
       endgameButton?.click();
@@ -267,53 +227,32 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(stage?.textContent).toContain('157 required · 170 measured');
     expect(stage?.textContent).toContain('+3 to Level of all Spell Skills');
     expect(stage?.textContent).not.toContain('Siphoning Wand');
-    expect(endgameButton?.getAttribute('aria-pressed')).toBe('true');
-  });
+    expect(guideSteps?.querySelector('[aria-current="step"]')?.textContent).toBe('Lv 90');
+    expect(stage?.querySelectorAll('[data-tree-label]')).toHaveLength(1);
+    expect(stage?.querySelector('[data-tree-label]')?.getAttribute('data-tree-label'))
+      .toBe('endgame-level-90 passive tree');
 
-  it('lets readers compare any checkpoints with exact recorded allocations', () => {
-    const markup = renderToStaticMarkup(createElement(BuildGuide, {
-      build: comparisonBuild(),
-    }));
-
-    expect(markup).toContain('Compare passive tree stages');
-    expect(markup).toContain('First tree stage');
-    expect(markup).toContain('Second tree stage');
-    expect(markup).toContain('value="campaign" selected');
-    expect(markup).toContain('value="maps" selected');
-    expect(markup).toContain('data-tree-previous="17,29"');
-    expect(markup).toContain('data-weapon-set-assignments="2:41"');
-    expect(markup).toContain('data-tree-label="campaign to maps passive tree comparison"');
-    expect(markup).toContain('Allocated nodes: 29, 41');
-    expect(markup).not.toContain('value="no-allocation-evidence"');
-  });
-
-  it('updates comparison rendering when both accessible stage selectors change', () => {
-    const host = document.createElement('div');
-    document.body.append(host);
-    const root = createRoot(host);
-    mounted.push({ host, root });
-    act(() => root.render(createElement(BuildGuide, { build: comparisonBuild() })));
-
-    const selects = [...host.querySelectorAll('select')];
+    const compareButton = [...stage!.querySelectorAll('button')]
+      .find((button) => button.textContent === 'Compare passive tree stages');
+    expect(compareButton).toBeDefined();
+    act(() => compareButton?.click());
+    const selects = [...stage!.querySelectorAll('select')];
     expect(selects).toHaveLength(2);
-    expect(selects[0]?.closest('label')?.textContent).toContain('First tree stage');
-    expect(selects[1]?.closest('label')?.textContent).toContain('Second tree stage');
-    expect(host.querySelector('option[value="no-allocation-evidence"]')).toBeNull();
-    expect(host.querySelector('[data-tree-label="campaign to maps passive tree comparison"]')
-      ?.getAttribute('data-tree-previous')).toBe('17,29');
 
     act(() => {
-      selects[0]!.value = 'maps';
+      selects[0]!.value = 'endgame-level-90';
       selects[0]!.dispatchEvent(new Event('change', { bubbles: true }));
-      selects[1]!.value = 'campaign';
+      selects[1]!.value = 'campaign-level-42';
       selects[1]!.dispatchEvent(new Event('change', { bubbles: true }));
     });
 
-    const comparison = host.querySelector('[data-tree-label="maps to campaign passive tree comparison"]');
-    expect(comparison).not.toBeNull();
-    expect(comparison?.getAttribute('data-tree-previous')).toBe('29,41');
-    expect(comparison?.getAttribute('data-weapon-set-assignments')).toBe('1:17');
-    expect(comparison?.textContent).toContain('Allocated nodes: 17, 29');
+    expect(stage?.querySelectorAll('[data-tree-label]')).toHaveLength(1);
+    expect(stage?.querySelector('[data-tree-label]')?.getAttribute('data-tree-label'))
+      .toBe('endgame-level-90 to campaign-level-42 passive tree comparison');
+    expect(stage?.textContent).toContain('Frigid Wand');
+    act(() => compareButton?.click());
+    expect(stage?.querySelector('[data-tree-label]')?.getAttribute('data-tree-label'))
+      .toBe('endgame-level-90 passive tree');
   });
 });
 
@@ -346,12 +285,14 @@ describe('PoE 2 guide hash navigation', () => {
     expect(parsePoe2GuideHash(stepHash)).toEqual({
       buildId: 'spark-build',
       anchorId: 'step-campaign-start',
+      stepId: null,
     });
 
     const checkpointHash = guideAnchorHash('spark-build', 'checkpoint-campaign-start');
     expect(parsePoe2GuideHash(checkpointHash)).toEqual({
       buildId: 'spark-build',
       anchorId: 'checkpoint-campaign-start',
+      stepId: null,
     });
   });
 
@@ -359,10 +300,20 @@ describe('PoE 2 guide hash navigation', () => {
     expect(parsePoe2GuideHash('#build=spark-build')).toEqual({
       buildId: 'spark-build',
       anchorId: null,
+      stepId: null,
     });
     expect(parsePoe2GuideHash('#step-campaign&build=%E0%A4%A')).toEqual({
       buildId: null,
       anchorId: 'step-campaign',
+      stepId: null,
+    });
+  });
+
+  it('retains the selected step when linking to a guide section', () => {
+    expect(parsePoe2GuideHash(guideAnchorHash('spark-build', 'gear', 'endgame-at-90'))).toEqual({
+      buildId: 'spark-build',
+      anchorId: 'gear',
+      stepId: 'endgame-at-90',
     });
   });
 });

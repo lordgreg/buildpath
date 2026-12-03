@@ -26,7 +26,6 @@ vi.mock('./Poe2TreeThumbnail.tsx', () => {
 });
 
 import {
-  Poe2StageSelector,
   Poe2StagePanel,
   Poe2TreeComparison,
   Poe2PobCodeDiagnostics,
@@ -93,21 +92,6 @@ async function flushPromises() {
   return new Promise((resolve) => setTimeout(resolve, 50));
 }
 
-describe('PoE 2 stage selector', () => {
-  it('renders a Progression stage label and selects the active step', () => {
-    const markup = renderToStaticMarkup(createElement(Poe2StageSelector, {
-      steps,
-      selectedId: 'campaign-level-42',
-      onSelect: () => {},
-    }));
-    expect(markup).toContain('Progression stage');
-    expect(markup).toContain('Level 42 modeled checkpoint');
-    expect(markup).toContain('Level 90 modeled checkpoint');
-    expect(markup).toContain('aria-pressed="true"');
-    expect(markup).toContain('aria-pressed="false"');
-  });
-});
-
 describe('PoE 2 stage panel', () => {
   it('decodes the selected checkpoint and renders character, skills, equipment and measurements', async () => {
     const { host } = mount(createElement(Poe2StagePanel, {
@@ -140,10 +124,9 @@ describe('PoE 2 stage panel', () => {
       await flushPromises();
     });
     const text = host.textContent ?? '';
-    expect(text).toContain('Level 42 modeled checkpoint');
-    expect(text).toContain('Level 42 modeled checkpoint');
-    expect(text).toContain('Sorceress');
-    expect(text).toContain('42');
+    expect(text).toContain('This step');
+    expect(text).toContain('Gear at level 42');
+    expect(text).toContain('Gems at level 42');
     expect(text).toContain('Spark');
     expect(text).toContain('Rapid Casting I');
     expect(text).toContain('Controlled Destruction');
@@ -234,12 +217,39 @@ describe('PoE 2 stage panel', () => {
       await flushPromises();
     });
     const text = host.textContent ?? '';
-    expect(text).toContain('Level 90 modeled checkpoint');
-    expect(text).toContain('90');
+    expect(text).toContain('Gear at level 90');
+    expect(text).toContain('Gems at level 90');
     expect(text).toContain('Frigid Wand');
     expect(text).toContain('Silk Robe');
     expect(text).toContain('+3 to Level of all Spell Skills');
     expect(text).toContain('1.1k');
+  });
+
+  it('can compare other checkpoints and fall back from a missing gear section', () => {
+    const scroll = vi.spyOn(HTMLElement.prototype, 'scrollIntoView');
+    try {
+      const { host } = mount(createElement(Poe2StagePanel, {
+        step: { ...steps[0], id: 'unmeasured' },
+        checkpoint: undefined,
+        anchorId: 'gear',
+        comparing: true,
+        onToggleComparison: () => {},
+        comparison: {
+          checkpoints,
+          firstId: checkpoints[0].id,
+          secondId: checkpoints[1].id,
+          onChange: () => {},
+        },
+      }));
+
+      expect(host.querySelector('#gear')).toBeNull();
+      expect(scroll.mock.contexts).toContain(host.querySelector('#step-unmeasured'));
+      expect(host.querySelectorAll('[data-tree-label]')).toHaveLength(1);
+      expect(host.querySelector('[data-tree-label]')?.getAttribute('data-tree-label'))
+        .toBe('campaign-level-42 to endgame-level-90 passive tree comparison');
+    } finally {
+      scroll.mockRestore();
+    }
   });
 
   it('fails closed when the PoB2 code cannot be decoded', async () => {
@@ -278,7 +288,6 @@ describe('PoE 2 tree comparison', () => {
       secondId: 'endgame-level-90',
       onChange: () => {},
     }));
-    expect(markup).toContain('Compare passive tree stages');
     expect(markup).toContain('First tree stage');
     expect(markup).toContain('Second tree stage');
     expect(markup).toContain('value="campaign-level-42" selected');

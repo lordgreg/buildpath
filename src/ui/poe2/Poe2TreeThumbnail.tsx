@@ -113,11 +113,13 @@ export default function Poe2TreeThumbnail({
   label,
   previousNodes,
   weaponSetAssignments,
+  onSettled,
 }: {
   nodes: readonly string[];
   label: string;
   previousNodes?: readonly string[];
   weaponSetAssignments?: readonly WeaponSetAssignment[];
+  onSettled?: () => void;
 }) {
   const [geometry, setGeometry] = useState<TreeGeometry>();
   const [loadError, setLoadError] = useState(false);
@@ -165,6 +167,10 @@ export default function Poe2TreeThumbnail({
     svg.addEventListener('wheel', onWheel, { passive: false });
     return () => svg.removeEventListener('wheel', onWheel);
   }, [geometry, full]);
+
+  useEffect(() => {
+    if (geometry || loadError) onSettled?.();
+  }, [geometry, loadError, onSettled]);
 
   if (!geometry) {
     return (
