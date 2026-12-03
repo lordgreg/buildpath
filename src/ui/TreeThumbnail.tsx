@@ -100,6 +100,7 @@ export default function TreeThumbnail({
   route?: StepRoute;
 }) {
   const [geometry, setGeometry] = useState<Geometry | null>(null);
+  const [geometryFailed, setGeometryFailed] = useState(false);
   const [view, setView] = useState<View | null>(null);
   const [tooltip, setTooltip] = useState<Tooltip | null>(null);
   const [pulseNode, setPulseNode] = useState<number | null>(null);
@@ -149,11 +150,15 @@ export default function TreeThumbnail({
 
   useEffect(() => {
     let cancelled = false;
-    void loadGeometry().then((loaded) => {
-      if (cancelled) return;
-      setGeometry(loaded);
-      setView(boundsOf(loaded.nodes));
-    });
+    void loadGeometry()
+      .then((loaded) => {
+        if (cancelled) return;
+        setGeometry(loaded);
+        setView(boundsOf(loaded.nodes));
+      })
+      .catch(() => {
+        if (!cancelled) setGeometryFailed(true);
+      });
     return () => {
       cancelled = true;
     };
@@ -649,6 +654,28 @@ export default function TreeThumbnail({
     svg.addEventListener('wheel', handler, { passive: false });
     return () => svg.removeEventListener('wheel', handler);
   }, [svg, full, hideTooltip]);
+
+  if (geometryFailed) {
+    return (
+      <section
+        role="alert"
+        className="rounded-lg border border-ink-700 bg-ink-950 p-4 text-sm text-zinc-300"
+      >
+        <p className="font-semibold text-zinc-100">Passive tree preview unavailable</p>
+        <p className="mt-1 text-zinc-400">
+          The tree data could not be loaded. The authored allocation for {label} is preserved:
+          {' '}{tree.nodes.length} allocated nodes.
+        </p>
+        {tree.nodes.length > 0 && (
+          <ul className="mt-2 max-h-48 list-inside list-disc overflow-y-auto text-xs text-zinc-400">
+            {tree.nodes.map((node) => (
+              <li key={node.id}>{node.name || `Node ${node.id}`} (ID {node.id})</li>
+            ))}
+          </ul>
+        )}
+      </section>
+    );
+  }
 
   if (!geometry || !view) {
     return <p className="text-sm text-zinc-500">Loading the tree…</p>;

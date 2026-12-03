@@ -37,3 +37,13 @@ describe('TreeThumbnail pointer cancellation', () => {
     expect(source).toMatch(/onPointerCancel=\{onPointerCancel\}/);
   });
 });
+
+describe('TreeThumbnail geometry failure fallback', () => {
+  it('reports the unavailable preview and preserves authored allocation IDs and names', () => {
+    expect(source).toMatch(/\.catch\(\(\) => \{\s*if \(!cancelled\) setGeometryFailed\(true\);/);
+    expect(source).toMatch(/if \(geometryFailed\)/);
+    expect(source).toMatch(/role="alert"/);
+    expect(source).toMatch(/Passive tree preview unavailable/);
+    expect(source).toMatch(/tree\.nodes\.map\(\(node\) => \(\s*<li key=\{node\.id\}>\{node\.name \|\| `Node \$\{node\.id\}`\} \(ID \{node\.id\}\)<\/li>/);
+  });
+});
