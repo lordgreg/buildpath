@@ -73,6 +73,53 @@ test('rejects classes and game versions outside the scoped production approval',
   assert.match(result.errors.join('\n'), /gameVersion.*must be equal to constant/i);
 });
 
+test('validates ascendancy names and class pairings against the pinned PoE 2 tree', async () => {
+  const seed = await readJson('scripts/poe2/builds/fixtures/valid-endgame.json');
+  seed.class = 'Sorceress';
+  seed.ascendancy = 'Stormweaver';
+  assert.equal(validatePoe2Build(seed, schema).valid, true);
+
+  for (const [className, ascendancy] of [
+    ['Sorceress', 'Unknown Ascendancy'],
+    ['Sorceress', 'Elementalist'],
+    ['Witch', 'Stormweaver'],
+  ]) {
+    seed.class = className;
+    seed.ascendancy = ascendancy;
+    const result = validatePoe2Build(seed, schema);
+    assert.equal(result.valid, false, `${className}/${ascendancy} should be rejected`);
+  }
+});
+
+test('keeps schema ascendancy pairings aligned with the pinned tree registry', async () => {
+  const tree = await readJson('src/generated/poe2/tree-geometry.json');
+  const contract = await readJson('scripts/poe2/tree/contract.json');
+  assert.equal(tree.gameVersion, schema.properties.gameVersion.const);
+  assert.equal(tree.pobCommit, contract.source.commit);
+
+  const pairings = Object.fromEntries(schema.allOf.map((rule: any) => [
+    rule.if.properties.class.const,
+    schema.$defs[rule.then.properties.ascendancy.$ref.split('/').at(-1)]
+      .anyOf.find((variant: any) => variant.enum)?.enum,
+  ]));
+  const allAscendancies = new Set<string>();
+  for (const classEntry of tree.classes) {
+    const supported = classEntry.ascendancies.map((ascendancy: any) => ascendancy.name).sort();
+    assert.deepEqual(pairings[classEntry.name]?.slice().sort(), supported, classEntry.name);
+    supported.forEach((ascendancy: string) => allAscendancies.add(ascendancy));
+    for (const ascendancy of supported) {
+      const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+      seed.class = classEntry.name;
+      seed.ascendancy = ascendancy;
+      assert.equal(validatePoe2Build(seed, schema).valid, true, `${classEntry.name}/${ascendancy}`);
+    }
+  }
+  assert.deepEqual(
+    schema.$defs.ascendancy.anyOf.find((variant: any) => variant.enum)?.enum.slice().sort(),
+    [...allAscendancies].sort(),
+  );
+});
+
 test('returns validation errors for malformed progression entries', async () => {
   const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
   seed.progression = [null, 'not a step', 42, []];

@@ -7,7 +7,16 @@ export type Poe2Spirit = {
   enabled: true;
   allocationNotes?: string;
 };
-export type Poe2Ascendancy = string | null;
+export type Poe2ClassAscendancy =
+  | { class: 'Ranger'; ascendancy: 'Deadeye' | 'Pathfinder' | null }
+  | { class: 'Huntress'; ascendancy: 'Amazon' | 'Spirit Walker' | 'Ritualist' | null }
+  | { class: 'Warrior'; ascendancy: 'Titan' | 'Warbringer' | 'Smith of Kitava' | null }
+  | { class: 'Mercenary'; ascendancy: 'Tactician' | 'Witchhunter' | 'Gemling Legionnaire' | null }
+  | { class: 'Druid'; ascendancy: 'Oracle' | 'Shaman' | null }
+  | { class: 'Witch'; ascendancy: 'Infernalist' | 'Blood Mage' | 'Lich' | 'Abyssal Lich' | null }
+  | { class: 'Sorceress'; ascendancy: 'Stormweaver' | 'Chronomancer' | 'Disciple of Varashta' | null }
+  | { class: 'Monk'; ascendancy: 'Martial Artist' | 'Invoker' | 'Acolyte of Chayula' | null };
+export type Poe2Ascendancy = Poe2ClassAscendancy['ascendancy'];
 export interface Poe2Charm {
   slot: number;
   item: string;
@@ -70,14 +79,12 @@ export type Poe2ProgressionStep = {
   | { kind: 'endgame' }
 );
 
-export interface Poe2BuildSeed {
+export type Poe2BuildSeed = {
   schemaVersion: 1;
   game: 'poe2';
   gameVersion: '0.5.0';
   id: string;
   name: string;
-  class: 'Ranger' | 'Huntress' | 'Warrior' | 'Mercenary' | 'Druid' | 'Witch' | 'Sorceress' | 'Monk';
-  ascendancy: Poe2Ascendancy;
   spirit: Poe2Spirit;
   charms: Poe2Charm[];
   weaponSets: Poe2WeaponSet[];
@@ -88,4 +95,4 @@ export interface Poe2BuildSeed {
     resources: Poe2ResourceRequirement[];
   };
   progression: Poe2ProgressionStep[];
-}
+} & Poe2ClassAscendancy;
