@@ -226,6 +226,14 @@ export default function Poe2TreeThumbnail({
           const start = current < 0 ? (direction > 0 ? -1 : 0) : current;
           setActiveNode(navigable[(start + direction + navigable.length) % navigable.length]!.id);
         }}
+        onPointerOver={(event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          const nodeGroup = target.closest<SVGGElement>('[data-node-id]');
+          if (nodeGroup && event.currentTarget.contains(nodeGroup)) {
+            setActiveNode(nodeGroup.dataset.nodeId ?? null);
+          }
+        }}
       >
         {geometry.edges.map(([from, to]) => {
           const a = byId.get(from);
@@ -248,8 +256,6 @@ export default function Poe2TreeThumbnail({
                 stroke={node.id === activeNode ? '#ffffff' : weaponStroke(node.id)}
                 strokeDasharray={weaponDash(node.id)}
                 strokeWidth={Math.max(width, height) * 0.00055}
-                pointerEvents="auto"
-                onPointerEnter={() => setActiveNode(node.id)}
               >
                 <title>{nodeDescription(node)}</title>
               </rect>
@@ -262,8 +268,6 @@ export default function Poe2TreeThumbnail({
                 stroke={node.id === activeNode ? '#ffffff' : weaponStroke(node.id)}
                 strokeDasharray={weaponDash(node.id)}
                 strokeWidth={Math.max(width, height) * 0.0004}
-                pointerEvents="auto"
-                onPointerEnter={() => setActiveNode(node.id)}
               >
                 <title>{nodeDescription(node)}</title>
               </circle>
