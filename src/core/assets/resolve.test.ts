@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createEmptyRegistry } from './compile';
 import { locatorKey, type AssetLocator, type AssetPolicy } from './permissions';
 import { localAssetUrl, resolveAsset } from './resolve';
+import { constructResolvedDescriptor, selectValidatedRepresentation } from './resolve-internals';
 
 const request = {
   game: 'poe1' as const,
@@ -32,6 +33,39 @@ function setup(representation: unknown = { kind: 'sprite', format: 'png' }) {
 }
 
 describe('asset resolver', () => {
+  it('constructs successful descriptors with canonical IDs and the selected representation', () => {
+    const representation = selectValidatedRepresentation(
+      { kind: 'sprite', format: 'png' },
+      [{ id: 'large', representation: { kind: 'texture', format: 'webp', size: [128, 128] } }],
+      'large',
+    );
+    expect(representation).toEqual({ kind: 'texture', format: 'webp', size: [128, 128] });
+    const descriptor = constructResolvedDescriptor(
+      { kind: 'local', path: 'assets/sword-large.webp' },
+      'poe1',
+      'item',
+      'iron-sword',
+      'Iron sword',
+      representation!,
+    );
+    expect(descriptor).toMatchObject({
+      kind: 'local',
+      canonicalId: 'iron-sword',
+      representation,
+      localPath: 'assets/sword-large.webp',
+    });
+  });
+
+  it('does not fall back for missing or invalid variant representations', () => {
+    const primary = { kind: 'sprite', format: 'png' };
+    const variants = [
+      { id: 'broken', representation: { kind: 'texture' } },
+    ];
+    expect(selectValidatedRepresentation(primary, variants, 'missing')).toBeUndefined();
+    expect(selectValidatedRepresentation(primary, variants, 'broken')).toBeUndefined();
+    expect(selectValidatedRepresentation(primary, variants, undefined)).toEqual(primary);
+  });
+
   it('uses a placeholder with an empty real-source policy', () => {
     const { registry, locators } = setup();
     const result = resolveAsset(registry, locators, request);

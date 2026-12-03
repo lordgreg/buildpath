@@ -8,6 +8,7 @@ import {
   type AssetOperation,
 } from './permissions';
 import { createPlaceholder, type AssetDescriptor, type AssetEntityType } from './placeholders';
+import { constructResolvedDescriptor, selectValidatedRepresentation } from './resolve-internals';
 
 export interface ResolveAssetRequest {
   game: GameId;
@@ -63,10 +64,8 @@ export function resolveAsset(
   if (locator.registryAssetId !== registryAssetId) {
     return placeholder(canonicalRequest, 'locator references a different registry asset');
   }
-  const representation = request.variantId === undefined
-    ? asset.representation
-    : asset.variants?.find((variant) => variant.id === request.variantId)?.representation;
-  if (!representation || !isValidRepresentation(representation)) {
+  const representation = selectValidatedRepresentation(asset.representation, asset.variants, request.variantId);
+  if (!representation) {
     return placeholder(canonicalRequest, request.variantId === undefined
       ? 'registry asset missing or has invalid representation'
       : 'requested variant is missing or has invalid representation');
@@ -82,15 +81,9 @@ export function resolveAsset(
     if (!decisions.every((decision) => decision.state === 'allowed')) continue;
     if (candidate.kind === 'remote' && !request.operations.includes('access')) continue;
     return {
-      descriptor: {
-        kind: candidate.kind,
-        game: request.game,
-        entityType: request.entityType,
-        canonicalId: request.canonicalId,
-        alt: request.alt,
-        accessibleLabel: request.alt,
-        ...(candidate.kind === 'local' ? { localPath: candidate.path } : { remoteUrl: candidate.url }),
-      },
+      descriptor: constructResolvedDescriptor(
+        candidate, request.game, request.entityType, canonicalId, request.alt, representation,
+      ),
       decisions,
     };
   }
@@ -100,23 +93,6 @@ export function resolveAsset(
 function isValidOperations(operations: readonly unknown[]): operations is readonly AssetOperation[] {
   return operations.length > 0
     && operations.every((operation) => assetOperations.includes(operation as AssetOperation));
-}
-
-function isValidRepresentation(value: unknown): boolean {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
-  const record = value as Record<string, unknown>;
-  const allowedFields = new Set(['kind', 'size', 'format']);
-  if (Object.keys(record).some((field) => !allowedFields.has(field))) return false;
-  const kind = record.kind;
-  if (typeof kind !== 'string'
-    || !['sprite', 'texture', 'node-frame', 'glyph', 'card', 'divination-card'].includes(kind)) return false;
-  if (record.format !== undefined && (typeof record.format !== 'string' || record.format.trim() === '')) return false;
-  if ((kind === 'sprite' || kind === 'texture') && record.format === undefined) return false;
-  if (record.size !== undefined
-    && (!Array.isArray(record.size) || record.size.length !== 2
-      || !record.size.every((dimension) => typeof dimension === 'number'
-        && Number.isFinite(dimension) && Number.isInteger(dimension) && dimension > 0))) return false;
-  return true;
 }
 
 function isSafeRelativePath(path: string): boolean {
