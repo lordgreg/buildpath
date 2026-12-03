@@ -104,6 +104,7 @@ try {
         failures.push(`request failed: ${request.method()} ${request.url()} (${request.failure()?.errorText ?? 'unknown'})`);
       });
       let response;
+      let measurement;
       try {
         response = await page.goto(`${baseUrl}${route.path}`, { waitUntil: 'load' });
         await page.waitForTimeout(500);
@@ -154,14 +155,14 @@ try {
         if (failures.length) invalidState.push(`browser/request errors ${failures.join('; ')}`);
         if (invalidState.length) throw new Error(invalidState.join('; '));
 
-        measurements.push({
+        measurement = {
           route: route.name,
           url: route.path,
           iteration,
           httpStatus: response.status(),
           ...data,
           pageErrors: failures,
-        });
+        };
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         throw new Error(
@@ -171,6 +172,13 @@ try {
       } finally {
         await context.close();
       }
+      if (failures.length) {
+        throw new Error(
+          `${route.name} sample ${iteration} failed during browser cleanup: ` +
+          `${failures.join('; ')}`,
+        );
+      }
+      measurements.push(measurement);
     }
   }
   const files = await javascriptAssets(path.join(output, 'assets'));
