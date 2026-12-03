@@ -156,14 +156,19 @@ calibration evidence.
 
 - Tests: `node --test scripts/poe2/tree/validate.test.mjs` (18 tests, all passing).
 - Progression tests: `node --test scripts/poe2/tree/progression.test.mjs`.
+- Rendering evidence: `node --test scripts/poe2/tree/render-evidence.test.mjs`
+  includes a bounded 2,000-node synthetic topology fixture; it does not measure
+  or establish algorithmic complexity.
 - Fixtures: `scripts/poe2/tree/fixtures/` (minimal synthetic graph and allocation
   files: valid source, bad edge endpoint, malformed source, valid/disconnected/
   empty/unknown-node/ascendancy-mismatch allocations).
 
 ## Known limitations
 
-- Synthetic sources use small class/node/root-edge counts; tests inject
-  expectations instead of relying on the pinned production counts.
+- Validation fixtures use small class/node/root-edge counts and inject
+  expectations instead of relying on pinned production counts. The separate
+  geometry test covers a bounded 2,000-node synthetic topology, not production
+  performance or algorithmic complexity.
 - The pinned PoB source itself was verified offline (hash and structure)
   during development; no live-game or client validation is claimed here. The
   maintainer-run pinned-source smoke check (see [Usage](#usage)) re-verifies a

@@ -27,7 +27,7 @@ test('geometry rendering data retains topology when art is absent', () => {
   assert.deepEqual(geometry.unpositionedNodes, [{ id: '3', name: 'No coordinates' }]);
 });
 
-test('compiled geometry work scales linearly for bounded synthetic topology', () => {
+test('compiled geometry preserves edges in a bounded 2,000-node synthetic topology', () => {
   const count = 2_000;
   const nodes = Object.fromEntries(Array.from({ length: count }, (_, index) => [
     String(index + 1),
