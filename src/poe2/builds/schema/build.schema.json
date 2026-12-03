@@ -128,6 +128,17 @@
               }
             }
           },
+          "respecEvidence": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["nodeId", "reviewed"],
+              "properties": {
+                "nodeId": { "anyOf": [{ "type": "string" }, { "type": "integer" }] },
+                "reviewed": { "const": true },
+                "evidence": { "type": "string" }
+              }
+            }
+          },
           "pobCode": { "type": "string", "minLength": 1 },
           "notes": { "type": "string" }
         }

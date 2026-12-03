@@ -42,6 +42,43 @@ test('legacy booleans and placeholder code cannot publish a build', async () => 
     assert.equal(await readFile(join(outputDir, `${seed.id}.json`), 'utf8'), firstArtifact);
     assert.deepEqual(first.index.builds, []);
     assert.equal(first.artifacts[0].evidence.status, 'draft');
+    assert.deepEqual(first.artifacts[0].evidence.checkpoints, []);
+    assert.equal('oracleSha256' in first.artifacts[0].evidence, false);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+test('draft mode ignores stale complete reports, while production still verifies and rejects gate-free seeds', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'poe2-compile-'));
+  try {
+    const seedsDir = join(temp, 'seeds');
+    const inputsDir = join(temp, 'inputs');
+    const verificationDir = join(temp, 'verification');
+    const outputDir = join(temp, 'generated');
+    await Promise.all([seedsDir, inputsDir, verificationDir].map((dir) => mkdir(dir)));
+    const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+    const seedBytes = `${JSON.stringify(seed, null, 2)}\n`;
+    await writeFile(join(seedsDir, `${seed.id}.json`), seedBytes);
+    await writeFile(join(inputsDir, `${seed.id}.json`), JSON.stringify({
+      checkpoints: seed.progression.map(({ id }) => ({ id, pobCode: 'stale-code' })),
+    }));
+    await writeFile(join(verificationDir, `${seed.id}.json`), JSON.stringify({
+      status: 'pass',
+      inputSha256: 'a'.repeat(64),
+      checkpoints: seed.progression.map(({ id }) => ({
+        id, passed: true, measurements: { life: 99999 }, pobCode: 'stale-code',
+      })),
+    }));
+    const draft = await compilePoe2Seeds({
+      seedsDir, inputsDir, verificationDir, outputDir, allowDrafts: true,
+    });
+    assert.deepEqual(draft.index.builds, []);
+    assert.deepEqual(draft.artifacts[0].evidence.checkpoints, []);
+    assert.equal(draft.artifacts[0].evidence.status, 'draft');
+    await assert.rejects(() => compilePoe2Seeds({
+      seedsDir, inputsDir, verificationDir, outputDir,
+    }), /publication requires authored gates and allocation expectations/);
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
