@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "gameVersion": "0.5.0",
+  "id": "spark-sorceress-candidate",
+  "name": "Spark Sorceress (Uncalibrated Candidate)",
+  "class": "Sorceress",
+  "ascendancy": null,
+  "spirit": {
+    "enabled": false
+  },
+  "charms": [],
+  "weaponSets": [
+    {
+      "set": 1,
+      "mainHand": null,
+      "offHand": null
+    }
+  ],
+  "skills": [
+    {
+      "name": "Spark",
+      "supports": [
+        "Rapid Casting I",
+        "Controlled Destruction"
+      ],
+      "weaponSet": 1
+    }
+  ],
+  "equipment": [
+    {
+      "slot": "amulet",
+      "item": "Lapis Amulet (+50 Intelligence)",
+      "notes": "Assumed in both measured scenarios; no availability claim."
+    },
+    {
+      "slot": "ring1",
+      "item": "Sapphire Ring (+40 Intelligence)",
+      "notes": "Endgame scenario assumption only; no availability claim."
+    },
+    {
+      "slot": "ring2",
+      "item": "Ruby Ring (+40 Intelligence)",
+      "notes": "Endgame scenario assumption only; no availability claim."
+    }
+  ],
+  "requirements": {
+    "attributes": [
+      {
+        "attribute": "intelligence",
+        "amount": 65,
+        "appliesTo": "Spark level 10 (campaign checkpoint)"
+      },
+      {
+        "attribute": "intelligence",
+        "amount": 157,
+        "appliesTo": "Spark level 20 (endgame checkpoint)"
+      }
+    ],
+    "resources": []
+  },
+  "progression": [
+    {
+      "id": "campaign-level-42",
+      "order": 1,
+      "kind": "campaign",
+      "trigger": "Level 42 scenario",
+      "description": "Spark level 10 with the authored connected Sorceress start allocation and the assumed Lapis Amulet. No item or quest availability is claimed.",
+      "expectedNodeIds": [
+        4739,
+        54447
+      ],
+      "expectedWeaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "notes": "Uncalibrated measurement checkpoint; no pass gates.",
+      "pobCode": "eJylVG1P2zAQ_t5fcbqve0nLitimpKgUFkUChki3r5NxrsXCsTP70q3_foqdtIWBNLEv0b35nufs3JOe_q41bMh5ZU2Gk_djBDLSVsqsM_y2_PLuI57ORumN4Puvq7NW6S5zNBsBpMGDjaJfV7aiDJe3FxcIUgvvr0VNGZbWSXLkPYK8F05IJndJG9Lzlm08sxLaEwILtyb-PtAY_5gg1EKZ0soH4tzZtslwgiC8JFMt9hDX1hCC7ppmOD3CJDArH5TWHoRktaHglMRdgy475EtiUNU-OsQD8Hx_dCG09AH9SSLEyIg7TVWG7FradQJIc6pB2tYEXNgIp4ThosqwbIR7QDCiprIhuQv0Q0zGCD9boRVvMxwj-A5qd-5Giy25ATbX9k7oSQ8Oa6q7witiUQkWScFU-yTvPoFwTnWP9Zh18i-0b0WjqoXwrMy6bJvGOj4cIqShz0OxH-elaWKLw66vni22yqmeOykMLalu7KtmXFjDzmpN1Tl5dq1kZc0zw-7r4KDwX2d-FuX_h3-27YvXkMZfol-IZNiIsD7R88EOUP0mdfawSCEx7M-tcIq3n-FqnheL0aVolId53Wri0ZvjMbCFwjBprdZkJKWBf-ywX0JgxZoyPKeVaDXjLC215XDpGcZmCIrjTUwwmcU2HedoRb5LRzQsfnir_dI3JMHYinyGx9Pp9OTt9OTDJwR2RAfKc9xLWAdzMtiGyRmh-9iBCnWRcacMnsltL1Yrkuwz7HUo6dgEa2HNSq17YtF5LEm72FNNKkzTMpi2viOX4XSM_ZWQoXob1PTgUWOxZxfk-8x20ntQXvgQSoZX34FGttGdjdLkL7n_AwGaAYE="
+    },
+    {
+      "id": "endgame-level-90",
+      "order": 2,
+      "kind": "endgame",
+      "trigger": "Level 90 scenario",
+      "description": "Spark level 20 with the authored path through Pure Energy, assumed Lapis Amulet, and two assumed Intelligence rings. No item or quest availability is claimed.",
+      "expectedNodeIds": [
+        2254,
+        4739,
+        6686,
+        18845,
+        29502,
+        36302,
+        47307,
+        51184,
+        54447,
+        55807
+      ],
+      "expectedWeaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "notes": "Uncalibrated measurement checkpoint; no pass gates.",
+      "pobCode": "eJylVd9v2jAQfuevOPm1bPkBKXQiVJR1CKntKsL2OpnkoFYdO7MvbPz3U5wEKKNa1b1E5_vO993n-M6j69-5hC0aK7SKWfDRZ4Aq1ZlQm5h9W375MGTX487okdPT1_VNKWSFhOMOwMitYCvw173OMGbLxe0tg1Ryax94jjFLtEnRoLUM0idueEpo7nCLclKSrvesubTIgLjZIH1vy_B_BAxyLlSi02ekmdFlEbOAAbcpqmx6oHjQChnIKmnMrnzmucqSZyGlBZ6S2KJbJEhVggpt8QQJRHbwtn5HPDlsnXKZWsd-AjgfKr6SmMWMTIn7TACjGeaQ6lI5XthyI7iieRazpODmmYHiOSYFpntHIyL0GfwsuRS0i5nPwFZU-32Pku_QtLQzqVdcBg05bDCvAu-ReMaJe3PC3Hqz6uMKnmHecL2s2ntL2QteiGzKLQm1Scqi0IaORTgYGhzmeznBa2rqFMdZ362tTjXDfGJSrnCJeaHfpXGqFRktJWaf0ZIpUxJanRF7iIOjwLdqPsvy_-LPpn31GEb1lWgawms7wrVPvbLOdlRNJ1V220gOaPtnwY2g3Se4n8zm084dL4SFSV5KpM5F5ANpmCtCKcUGVYojV_9RhvA0Q8KL4kkYhIVQm85F_98peqcpFuVq96bthzEAJEhizD7jmpeS2HiUSE3ut8eslsNAUP0vAua9wCsqCA54eA4PD3ivwr2mgMaqT3xpENvR5W7bYWwVmILSGdqYRf1-f9DtD3pX3WA47EfdKBr6g-7l5fCyGwXBsN8NryI_7PYue35YxfmDbhhGfQZkEI8mbdSM7KqoQWsrQqO4bHxHU7fy-NUktIRmd7teY0o2Zs3c9aranTXVai02jYx68XIE732nM3iuipJAlfkKjRvpzQGiwnznXo-jS1wHWzLuubrR1VNzFD63zuW1t3xPWldbL8edkffX8_YHyWFHhw=="
+    }
+  ]
+}

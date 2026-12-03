@@ -1,0 +1,99 @@
+{
+  "seedSha256": "01fe3358f070ce00c6c2ddf6c4975b2652b9200e6fc6af9de7297f09af44fbbd",
+  "gameVersion": "0.5.0",
+  "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+  "patchHash": "846e6b9bd3176da6864c0abf5e74259cb6108f194b388ba52fa361e246c35aa7",
+  "inputSha256": "0db782636c9bb0d131201c927e5d502e2b2df14d328f1ca2697e59e960887c8b",
+  "checkpoints": [
+    {
+      "id": "campaign-level-42",
+      "pobCode": "eJylVG1P2zAQ_t5fcbqve0nLitimpKgUFkUChki3r5NxrsXCsTP70q3_foqdtIWBNLEv0b35nufs3JOe_q41bMh5ZU2Gk_djBDLSVsqsM_y2_PLuI57ORumN4Puvq7NW6S5zNBsBpMGDjaJfV7aiDJe3FxcIUgvvr0VNGZbWSXLkPYK8F05IJndJG9Lzlm08sxLaEwILtyb-PtAY_5gg1EKZ0soH4tzZtslwgiC8JFMt9hDX1hCC7ppmOD3CJDArH5TWHoRktaHglMRdgy475EtiUNU-OsQD8Hx_dCG09AH9SSLEyIg7TVWG7FradQJIc6pB2tYEXNgIp4ThosqwbIR7QDCiprIhuQv0Q0zGCD9boRVvMxwj-A5qd-5Giy25ATbX9k7oSQ8Oa6q7witiUQkWScFU-yTvPoFwTnWP9Zh18i-0b0WjqoXwrMy6bJvGOj4cIqShz0OxH-elaWKLw66vni22yqmeOykMLalu7KtmXFjDzmpN1Tl5dq1kZc0zw-7r4KDwX2d-FuX_h3-27YvXkMZfol-IZNiIsD7R88EOUP0mdfawSCEx7M-tcIq3n-FqnheL0aVolId53Wri0ZvjMbCFwjBprdZkJKWBf-ywX0JgxZoyPKeVaDXjLC215XDpGcZmCIrjTUwwmcU2HedoRb5LRzQsfnir_dI3JMHYinyGx9Pp9OTt9OTDJwR2RAfKc9xLWAdzMtiGyRmh-9iBCnWRcacMnsltL1Yrkuwz7HUo6dgEa2HNSq17YtF5LEm72FNNKkzTMpi2viOX4XSM_ZWQoXob1PTgUWOxZxfk-8x20ntQXvgQSoZX34FGttGdjdLkL7n_AwGaAYE=",
+      "allocatedNodeIds": [
+        4739,
+        54447
+      ],
+      "weaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "measurements": {
+        "chaosResist": 0,
+        "coldResist": -50,
+        "dexterity": 7,
+        "ehp": 427.57941694704,
+        "energyShield": 0,
+        "fireResist": -50,
+        "hitDps": 50.6,
+        "intelligence": 65,
+        "life": 582,
+        "lightningResist": -50,
+        "manaCost": 19,
+        "manaUnreserved": 344,
+        "physicalMaxHit": 582,
+        "speed": 1.6428571428571,
+        "spirit": 100,
+        "strength": 7,
+        "unreservedSpirit": 100
+      },
+      "inputSha256": "a133ba56d40d5d6c7df4c55105e4ca19f1bef0a9700382a370e7906a18f98856",
+      "codeSha256": "43092aa7c81db57d7b70a782b52cca448cdaa7a72bc2a2fa02b69f2513bb933b"
+    },
+    {
+      "id": "endgame-level-90",
+      "pobCode": "eJylVd9v2jAQfuevOPm1bPkBKXQiVJR1CKntKsL2OpnkoFYdO7MvbPz3U5wEKKNa1b1E5_vO993n-M6j69-5hC0aK7SKWfDRZ4Aq1ZlQm5h9W375MGTX487okdPT1_VNKWSFhOMOwMitYCvw173OMGbLxe0tg1Ryax94jjFLtEnRoLUM0idueEpo7nCLclKSrvesubTIgLjZIH1vy_B_BAxyLlSi02ekmdFlEbOAAbcpqmx6oHjQChnIKmnMrnzmucqSZyGlBZ6S2KJbJEhVggpt8QQJRHbwtn5HPDlsnXKZWsd-AjgfKr6SmMWMTIn7TACjGeaQ6lI5XthyI7iieRazpODmmYHiOSYFpntHIyL0GfwsuRS0i5nPwFZU-32Pku_QtLQzqVdcBg05bDCvAu-ReMaJe3PC3Hqz6uMKnmHecL2s2ntL2QteiGzKLQm1Scqi0IaORTgYGhzmeznBa2rqFMdZ362tTjXDfGJSrnCJeaHfpXGqFRktJWaf0ZIpUxJanRF7iIOjwLdqPsvy_-LPpn31GEb1lWgawms7wrVPvbLOdlRNJ1V220gOaPtnwY2g3Se4n8zm084dL4SFSV5KpM5F5ANpmCtCKcUGVYojV_9RhvA0Q8KL4kkYhIVQm85F_98peqcpFuVq96bthzEAJEhizD7jmpeS2HiUSE3ut8eslsNAUP0vAua9wCsqCA54eA4PD3ivwr2mgMaqT3xpENvR5W7bYWwVmILSGdqYRf1-f9DtD3pX3WA47EfdKBr6g-7l5fCyGwXBsN8NryI_7PYue35YxfmDbhhGfQZkEI8mbdSM7KqoQWsrQqO4bHxHU7fy-NUktIRmd7teY0o2Zs3c9aranTXVai02jYx68XIE732nM3iuipJAlfkKjRvpzQGiwnznXo-jS1wHWzLuubrR1VNzFD63zuW1t3xPWldbL8edkffX8_YHyWFHhw==",
+      "allocatedNodeIds": [
+        2254,
+        4739,
+        6686,
+        18845,
+        29502,
+        36302,
+        47307,
+        51184,
+        54447,
+        55807
+      ],
+      "weaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "measurements": {
+        "chaosResist": 0,
+        "coldResist": -50,
+        "dexterity": 7,
+        "ehp": 872.09993824505,
+        "energyShield": 0,
+        "fireResist": -50,
+        "hitDps": 252.095,
+        "intelligence": 165,
+        "life": 1187,
+        "lightningResist": -50,
+        "manaCost": 56,
+        "manaUnreserved": 756,
+        "physicalMaxHit": 1187,
+        "speed": 1.8142857142857,
+        "spirit": 100,
+        "strength": 7,
+        "unreservedSpirit": 100
+      },
+      "inputSha256": "443dae78fb0de3e8b11b5b56a30e2c077b72a13d1ba0b48d5f9c9e980000f495",
+      "codeSha256": "0106daf5091619087b48941a9edbde13103c7947d35beec465f240b38683d4be"
+    }
+  ],
+  "status": "uncalibrated",
+  "oracleSha256": "fca5d7a2b6ce343b7c285bf7acd524d00361ebf6f5a91c21a0353bc3ed40629f",
+  "review": null,
+  "ratings": []
+}

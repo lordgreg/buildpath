@@ -25,6 +25,18 @@ export function validatePoe2Build(seed, schema) {
   if (!Array.isArray(seed?.progression)) {
     return { valid: false, errors };
   }
+  const validEquipmentSlots = new Set([
+    'helmet', 'bodyArmour', 'gloves', 'boots', 'belt', 'amulet', 'ring1', 'ring2',
+    'weaponSet1MainHand', 'weaponSet1OffHand',
+    'weaponSet2MainHand', 'weaponSet2OffHand',
+  ]);
+  const equipmentSlots = new Set();
+  for (const item of Array.isArray(seed.equipment) ? seed.equipment : []) {
+    if (!item || typeof item !== 'object' ||
+        typeof item.slot !== 'string' || !validEquipmentSlots.has(item.slot)) continue;
+    if (equipmentSlots.has(item.slot)) errors.push(`equipment: duplicate slot "${item.slot}"`);
+    equipmentSlots.add(item.slot);
+  }
   const ids = new Set();
   const orders = new Set();
   seed.progression.forEach((step, index) => {

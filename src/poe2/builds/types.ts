@@ -25,7 +25,7 @@ export interface Poe2BuildSeed {
   }>;
   equipment: Array<{
     slot:
-      | 'helmet' | 'bodyArmour' | 'gloves' | 'boots' | 'belt' | 'amulet' | 'ring'
+       | 'helmet' | 'bodyArmour' | 'gloves' | 'boots' | 'belt' | 'amulet' | 'ring1' | 'ring2'
       | 'weaponSet1MainHand' | 'weaponSet1OffHand'
       | 'weaponSet2MainHand' | 'weaponSet2OffHand';
     item: string;

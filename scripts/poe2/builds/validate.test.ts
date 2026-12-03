@@ -69,3 +69,17 @@ test('never derives IDs from progression triggers', async () => {
   seed.progression[0].id = '';
   assert.equal(validatePoe2Build(seed, schema).valid, false);
 });
+
+test('allows two distinct ring slots and rejects duplicate ring slots', async () => {
+  const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+  seed.equipment = [
+    { slot: 'ring1', item: 'First ring' },
+    { slot: 'ring2', item: 'Second ring' },
+  ];
+  assert.deepEqual(validatePoe2Build(seed, schema), { valid: true, errors: [] });
+
+  seed.equipment[1].slot = 'ring1';
+  const result = validatePoe2Build(seed, schema);
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join('\n'), /equipment: duplicate slot "ring1"/);
+});
