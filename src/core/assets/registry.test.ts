@@ -584,6 +584,18 @@ describe('asset registry: validateRegistry', () => {
     );
   });
 
+  it('sorts validation errors by locale-independent code-unit order', () => {
+    const assets = ['ä', 'a', 'A'].map((id) => createPoe1Asset({ id, name: '' }));
+    const registry: AssetRegistry = {
+      assets: new Map([[poe1, new Map(assets.map((asset) => [asset.id, asset]))]]),
+      meta: { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' },
+      aliasMap: new Map(),
+    };
+
+    expect(vR(registry).filter((error) => error.code === AssetErrorCode.MissingRequiredField)
+      .map((error) => error.id)).toEqual(['A', 'a', 'ä']);
+  });
+
   it('allows same alias in different games (no CrossGameResolution)', () => {
     const poe1Asset = createPoe1Asset({ id: 'a1', aliases: ['test-alias'] });
     const poe2Asset = createPoe2Asset({ id: 'a2', aliases: ['test-alias'] });
@@ -640,6 +652,24 @@ describe('asset registry: validateRegistry', () => {
         (error) => error.code === AssetErrorCode.DuplicateAlias && error.alias === 'canonical',
       )).toHaveLength(1);
     }
+  });
+
+  it('rejects an alias equal to its own canonical id', () => {
+    const asset = createPoe1Asset({ id: 'self', aliases: ['self'] });
+    const registry: AssetRegistry = {
+      assets: new Map([[poe1, new Map([['self', asset]])]]),
+      meta: { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' },
+      aliasMap: new Map(),
+    };
+
+    expect(vR(registry)).toEqual([
+      expect.objectContaining({
+        code: AssetErrorCode.DuplicateAlias,
+        alias: 'self',
+        game: poe1,
+        message: 'alias "self" conflicts with an asset id within game poe1',
+      }),
+    ]);
   });
 
   it('allows the same alias across games as game-scoped data', () => {

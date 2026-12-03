@@ -31,6 +31,10 @@ const VALID_REPRESENTATION_KINDS = [
   'divination-card',
 ] as const;
 
+function compareCodeUnits(left: string, right: string): number {
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
 function validateRepresentation(
   value: unknown,
   id: string,
@@ -309,7 +313,7 @@ export function validateAsset(
     errors.sort((a, b) => {
       const sortKey = (e: AssetError) =>
         [e.code, e.game ?? '', e.id ?? '', e.alias ?? '', e.field ?? '', e.message].join(':');
-      return sortKey(a).localeCompare(sortKey(b));
+      return compareCodeUnits(sortKey(a), sortKey(b));
     });
   }
 
@@ -413,7 +417,7 @@ export function validateRegistry(
     for (const [id, asset] of gameMap) {
       if (asset.game !== game || asset.id !== id) continue;
       for (const alias of asset.aliases ?? []) {
-        if (!canonicalIds.has(alias) || alias === id) continue;
+        if (!canonicalIds.has(alias)) continue;
         if (errors.some((error) =>
           error.code === Code.DuplicateAlias && error.alias === alias && error.game === game
         )) continue;
@@ -435,7 +439,7 @@ export function validateRegistry(
     errors.sort((a, b) => {
       const sortKey = (e: AssetError) =>
         [e.code, e.game ?? '', e.id ?? '', e.alias ?? '', e.field ?? '', e.message].join(':');
-      return sortKey(a).localeCompare(sortKey(b));
+      return compareCodeUnits(sortKey(a), sortKey(b));
     });
   }
 
