@@ -6,7 +6,7 @@
 # Leveling stages: area 1-9 all, 10-19 4-socket whites, 20-67 4-links/RGB, 68+ crafting bases
 # League: Covens
 # Presets: b8ea11ad73a7
-# Rules: 147 - Base types: 129
+# Rules: 152 - Base types: 129
 # Base data: RePoE 1d825f53356023dee0fbb3ec23d94057da8fe0ac (4f01123d)
 # Generated at https://exilefoundry.app/
 # Not affiliated with or endorsed by Grinding Gear Games.
@@ -1245,6 +1245,14 @@ Show
     SetBackgroundColor 6 42 42 255
     MinimapIcon 0 Cyan Hexagon
 
+# Scrolls - all stacks
+Show
+    BaseType == "Scroll of Wisdom" "Portal Scroll"
+    SetFontSize 40
+    SetTextColor 217 178 106 255
+    SetBorderColor 217 178 106 255
+    SetBackgroundColor 0 0 0 255
+
 # Gold - stacks of 10+
 Show
     BaseType == "Gold"
@@ -1273,10 +1281,10 @@ Show
 Show
     BaseType == "Divine Orb"
     SetFontSize 45
-    SetTextColor 26 18 0 255
-    SetBorderColor 26 18 0 255
-    SetBackgroundColor 224 180 60 255
-    PlayAlertSound ShDivine
+    SetTextColor 9 9 0 255
+    SetBorderColor 255 48 48 255
+    SetBackgroundColor 255 223 0 255
+    PlayAlertSound 6 300
     PlayEffect Yellow
     MinimapIcon 2 Yellow Star
 
@@ -1405,6 +1413,53 @@ Show
     SetBackgroundColor 138 10 10 255
     PlayEffect Red
     MinimapIcon 2 Red Star
+
+# Maps - tier 1-5
+Show
+    Class == "Maps"
+    MapTier >= 1
+    MapTier <= 5
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
+    PlayAlertSound 2 180
+    MinimapIcon 1 White Moon
+
+# Maps - tier 6-10
+Show
+    Class == "Maps"
+    MapTier >= 6
+    MapTier <= 10
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 225 77 255
+    SetBackgroundColor 0 0 0 255
+    PlayAlertSound 2 180
+    MinimapIcon 1 Yellow Moon
+
+# Maps - tier 11-14
+Show
+    Class == "Maps"
+    MapTier >= 11
+    MapTier <= 14
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 92 92 255
+    SetBackgroundColor 0 0 0 255
+    PlayAlertSound 2 180
+    MinimapIcon 1 Red Moon
+
+# Maps - tier 15+
+Show
+    Class == "Maps"
+    MapTier >= 15
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 92 92 255
+    SetBackgroundColor 0 0 0 255
+    PlayAlertSound 2 180
+    MinimapIcon 1 Red Moon
 
 # Map fragments - tier 1
 Show
