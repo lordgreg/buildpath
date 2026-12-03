@@ -16,7 +16,17 @@ for (const name of ['valid-campaign.json', 'valid-endgame.json']) {
   });
 }
 
-for (const field of ['flasks', 'pantheon']) {
+test('models authored requirements and allows an explicitly ungated draft step', async () => {
+  const seed = await readJson('scripts/poe2/builds/fixtures/valid-endgame.json');
+  seed.requirements = {
+    attributes: [{ attribute: 'intelligence', amount: 0, appliesTo: 'Example skill' }],
+    resources: [{ resource: 'Example resource', amount: 0, appliesTo: 'Example skill' }],
+  };
+  seed.progression[1].gates = [];
+  assert.deepEqual(validatePoe2Build(seed, schema), { valid: true, errors: [] });
+});
+
+for (const field of ['flasks', 'pantheon', 'bandit', 'tree']) {
   test(`rejects PoE 1-only field: ${field}`, async () => {
     const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
     seed[field] = [];
@@ -32,6 +42,25 @@ test('rejects nested unknown properties', async () => {
   const result = validatePoe2Build(seed, schema);
   assert.equal(result.valid, false);
   assert.match(result.errors.join(' '), /unknown/i);
+});
+
+test('rejects malformed nested seed structures', async () => {
+  const invalidSeeds = [
+    (seed: any) => { seed.spirit.enabled = 'yes'; },
+    (seed: any) => { seed.charms = [{ slot: 0, item: 'Example charm' }]; },
+    (seed: any) => { seed.weaponSets[0].set = 3; },
+    (seed: any) => { seed.skills[0].supports = ['Example support', 'Example support']; },
+    (seed: any) => { seed.equipment = [{ slot: 'flask', item: 'Example flask' }]; },
+    (seed: any) => { seed.ascendancy = ''; },
+    (seed: any) => { seed.requirements.attributes = [{ attribute: 'int', amount: 0, appliesTo: 'Example' }]; },
+    (seed: any) => { seed.requirements.resources = [{ resource: '', amount: -1, appliesTo: '' }]; },
+    (seed: any) => { seed.progression[0].kind = 'act'; },
+  ];
+  for (const mutate of invalidSeeds) {
+    const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+    mutate(seed);
+    assert.equal(validatePoe2Build(seed, schema).valid, false);
+  }
 });
 
 test('rejects classes and game versions outside the scoped production approval', async () => {
