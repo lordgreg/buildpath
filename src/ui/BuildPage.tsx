@@ -222,6 +222,12 @@ export default function BuildPage() {
   const flatSteps = roots.flatMap((root) => root.steps);
   const stepIndex = flatSteps.findIndex((entry) => entry.id === step);
   const nextStep = stepIndex >= 0 ? flatSteps[stepIndex + 1] : undefined;
+  const previousTree = flatSteps
+    .slice(0, Math.max(stepIndex, 0))
+    .reverse()
+    .filter((entry) => entry.measured)
+    .map((entry) => build.gates?.[entry.gateKey ?? entry.id])
+    .find((entry) => entry?.pass && entry.tree)?.tree;
   const builderHash = `#mode=build&build=${build.id}&phase=leveling&strictness=soft`;
   const filterLinks = [
     { label: 'Leveling · Soft', href: `${builderHash}` },
@@ -362,6 +368,7 @@ export default function BuildPage() {
                   <div className="mt-3">
                     <TreeThumbnail
                       tree={gate.tree}
+                      previousTree={gate.pass ? previousTree : undefined}
                       label={step}
                       route={build.tree?.route?.[gateKey]}
                     />
