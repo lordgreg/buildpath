@@ -31,6 +31,7 @@ import { catalogueStep } from './buildsCatalogue.ts';
 import { buildGuideTitle } from './buildTitle.ts';
 import { APP_VERSION } from '../version.ts';
 import Tooltip from './Tooltip.tsx';
+import { PageHeading } from './PageHeading.tsx';
 
 const builds = import.meta.glob<{ default: Build }>(
   '../generated/builds/*.json',
@@ -266,10 +267,10 @@ export default function BuildPage() {
                     {build.mainSkill} · generated key art
                   </figcaption>
                 </figure>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-500">
-                  {build.class} / {build.mainSkill}
-                </p>
-                <h1 className="mt-1 text-2xl font-semibold text-white">{build.name}</h1>
+                <PageHeading
+                  eyebrow={`${build.class} / {build.mainSkill}`}
+                  title={build.name}
+                />
                 {catalogueEntry?.chips && <BuildChips chips={catalogueEntry.chips} />}
                 {(red || pinnacle) && (
                   <p className="mt-2 text-[11px] text-zinc-500">
