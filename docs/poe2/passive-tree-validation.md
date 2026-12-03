@@ -90,6 +90,8 @@ The following are explicitly **not** validated by this slice and must not be
 claimed from its output:
 
 - Available point budgets (reported as unknown).
+- Exact pinned-source evidence is limited: `QuestRewards` defines weapon-set
+  passive points, but it does not establish an ordinary passive-point budget.
 - Whether quests, respec points, or other in-game resources make a cited respec
   available. Reviewed evidence is an explicit input, not proof of game legality.
 - Optimality or a globally best tree path (no global-optimality claim).
@@ -97,6 +99,7 @@ claimed from its output:
   calibration evidence.
 - Measured-vs-published equivalence.
 - Representative external builds.
+- Verifier/oracle integration and representative external route comparisons.
 - Global optimality (related issue: #39).
 
 ## Usage
@@ -139,16 +142,15 @@ Library entry points live in `scripts/poe2/tree/validate.mjs`
 (`validateSourceStructure`, `validateSourceFile`, `validateAllocation`,
 `validatePair`) and are exercised offline.
 
-The PoE 2 build verifier now loads this already-pinned tree source, validates its
-structure and blob hash, then passes oracle-reported allocations plus authored
-checkpoint order to `validateProgression({ class, ascendancy,
-orderedCheckpoints }, source)`. Each checkpoint has `id`, `kind`,
-`allocatedNodeIds`, `weaponSetAssignments: [{ weaponSet, nodeIds }]`, and
-optional `respecEvidence: [{ nodeId, reviewed: true, ... }]`. Node IDs may be
-strings or safe integers; numeric IDs normalize to strings at the validation
-boundary. Other ID types fail validation rather than being coerced. This is a
-topology/progression check only; it does not establish point budgets, respec
-availability, oracle measurement or gameplay/calibration evidence.
+The verifier should pass its already validated `source` view plus explicit
+authored data to `validateProgression({ class, ascendancy, orderedCheckpoints },
+source)`. Each checkpoint has `id`, `kind`, `allocatedNodeIds`,
+`weaponSetAssignments: [{ weaponSet, nodeIds }]`, and optional
+`respecEvidence: [{ nodeId, reviewed: true, ... }]`. Node IDs may be strings or
+safe integers; numeric IDs normalize to strings at the validation boundary.
+Other ID types fail validation rather than being coerced. This helper is not wired
+into the build verifier and does not establish oracle measurement or gameplay/
+calibration evidence.
 
 ## Tests and fixtures
 

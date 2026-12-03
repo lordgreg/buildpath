@@ -25,6 +25,8 @@ export function validateProgression(progression, source) {
     errors.push('progression: orderedCheckpoints must be a non-empty array');
   }
   let previous = new Set();
+  const checkpointIds = new Set();
+  const supportedKinds = new Set(['campaign', 'endgame']);
   for (const [index, checkpoint] of (Array.isArray(orderedCheckpoints) ? orderedCheckpoints : []).entries()) {
     const checkpointErrors = [];
     if (!checkpoint || typeof checkpoint !== 'object' || Array.isArray(checkpoint)) {
@@ -32,7 +34,9 @@ export function validateProgression(progression, source) {
     } else {
       const { id, kind, allocatedNodeIds, weaponSetAssignments } = checkpoint;
       if (typeof id !== 'string' || !id) checkpointErrors.push(`checkpoint ${index}: id must be a non-empty string`);
-      if (typeof kind !== 'string' || !kind) checkpointErrors.push(`checkpoint ${id ?? index}: kind must be a non-empty string`);
+      else if (checkpointIds.has(id)) checkpointErrors.push(`checkpoint ${id}: duplicate checkpoint id`);
+      else checkpointIds.add(id);
+      if (!supportedKinds.has(kind)) checkpointErrors.push(`checkpoint ${id ?? index}: unsupported kind "${kind}"`);
       const allocated = canonicalNodeIds(allocatedNodeIds, `checkpoint ${id ?? index}: allocatedNodeIds`, checkpointErrors);
       const allocationResult = validateAllocation({ class: className, ascendancy, nodes: allocated }, source);
       checkpointErrors.push(...allocationResult.errors.map((error) => `checkpoint ${id ?? index}: ${error}`));

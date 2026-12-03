@@ -17,12 +17,6 @@ const SCHEMA_PATH = resolve(ROOT, 'src/poe2/builds/schema/build.schema.json');
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
-const canonical = (value) => Array.isArray(value)
-  ? value.map(canonical)
-  : value && typeof value === 'object'
-    ? Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonical(value[key])]))
-    : value;
-const same = (left, right) => JSON.stringify(canonical(left)) === JSON.stringify(canonical(right));
 
 async function listJsonFiles(directory, { allowMissing = false } = {}) {
   try {
@@ -37,13 +31,14 @@ async function listJsonFiles(directory, { allowMissing = false } = {}) {
   }
 }
 
-function isEligibleVerification(report, seedHash, seed, patchHash) {
+export function isEligibleVerification(report, seedHash, seed, patchHash, inputHash) {
   const stepIds = new Set();
   const facts = report && {
     seedSha256: report.seedSha256,
     gameVersion: report.gameVersion,
     pobCommit: report.pobCommit,
     patchHash: report.patchHash,
+    inputSha256: report.inputSha256,
     checkpoints: report.checkpoints,
   };
   const expectedOracleHash = facts ? sha256(Buffer.from(JSON.stringify(facts))) : '';
@@ -56,6 +51,7 @@ function isEligibleVerification(report, seedHash, seed, patchHash) {
     report.pobCommit === contract.commit &&
     report.patchHash === patchHash &&
     report.seedSha256 === seedHash &&
+    report.inputSha256 === inputHash &&
     typeof report.oracleSha256 === 'string' && /^[a-f0-9]{64}$/.test(report.oracleSha256) &&
     report.oracleSha256 === expectedOracleHash &&
     validHumanEvidence(report.review) &&
@@ -90,7 +86,6 @@ export async function compilePoe2Seeds({
   schemaPath = SCHEMA_PATH,
   patchFactsPath = resolve(ROOT, 'src/generated/poe2/builds/patch-facts.json'),
   allowDrafts = false,
-  verifySeeds = verifyPoe2Seeds,
 } = {}) {
   const [schemaText, names, patchFactsText] = await Promise.all([
     readFile(schemaPath, 'utf8'),
@@ -105,7 +100,7 @@ export async function compilePoe2Seeds({
   const inputNames = new Set(await listJsonFiles(inputsDir, { allowMissing: true }));
   const hasCompleteInputs = names.length > 0 && names.every((filename) => inputNames.has(filename));
   if (hasCompleteInputs) {
-    await verifySeeds({ seedsDir, inputsDir, reportsDir: verificationDir, patchFacts });
+    await verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir: verificationDir, patchFacts });
   } else if (names.length > 0 && !allowDrafts) {
     throw new Error('Verification inputs are incomplete; use the explicit drafts mode to compile unpublished drafts.');
   }
@@ -136,32 +131,9 @@ export async function compilePoe2Seeds({
     } catch (error) {
       if (error.code !== 'ENOENT' && !(error instanceof SyntaxError)) throw error;
     }
-    const uncalibrated = hasCompleteInputs && report?.status === 'uncalibrated' &&
-      report.seedSha256 === seedSha256 && report.patchHash === patchFacts.patchHash &&
-      report.pobCommit === contract.commit && report.gameVersion === contract.approval.gameVersion &&
-      Array.isArray(report.checkpoints) && report.checkpoints.length === seed.progression.length &&
-      new Set(report.checkpoints.map((checkpoint) => checkpoint?.id)).size === report.checkpoints.length &&
-      new Set(seed.progression.map((step) => step.id)).size === seed.progression.length &&
-      report.checkpoints.every((checkpoint) => {
-        const step = seed.progression.find(({ id }) => id === checkpoint.id);
-        return step && !step.gates?.length && !('passed' in checkpoint) &&
-          checkpoint.pobCode === step.pobCode &&
-          same(checkpoint.allocatedNodeIds, step.expectedNodeIds) &&
-          same(checkpoint.weaponSetAssignments, step.expectedWeaponSetAssignments) &&
-          checkpoint.measurements && /^[a-f0-9]{64}$/.test(checkpoint.inputSha256) &&
-          /^[a-f0-9]{64}$/.test(checkpoint.codeSha256) &&
-          checkpoint.codeSha256 === sha256(Buffer.from(checkpoint.pobCode));
-      }) &&
-      seed.progression.every((step) => report.checkpoints.some((checkpoint) => checkpoint.id === step.id)) &&
-      typeof report.oracleSha256 === 'string' && /^[a-f0-9]{64}$/.test(report.oracleSha256) &&
-      report.oracleSha256 === sha256(Buffer.from(JSON.stringify({
-        seedSha256: report.seedSha256,
-        gameVersion: report.gameVersion,
-        pobCommit: report.pobCommit,
-        patchHash: report.patchHash,
-        checkpoints: report.checkpoints,
-      })));
-    const verified = hasCompleteInputs && isEligibleVerification(report, seedSha256, seed, patchFacts.patchHash) &&
+    const inputBytes = hasCompleteInputs ? await readFile(join(inputsDir, filename)) : null;
+    const inputHash = inputBytes ? sha256(inputBytes) : '';
+    const verified = hasCompleteInputs && isEligibleVerification(report, seedSha256, seed, patchFacts.patchHash, inputHash) &&
       report.checkpoints.every((checkpoint) => {
       const step = seed.progression.find(({ id }) => id === checkpoint.id);
       if (!step) return false;
@@ -183,8 +155,8 @@ export async function compilePoe2Seeds({
           Array.isArray(step.expectedWeaponSetAssignments) &&
           typeof step.pobCode === 'string' &&
           checkpoint.pobCode === step.pobCode &&
-           same(checkpoint.allocatedNodeIds, step.expectedNodeIds) &&
-           same(checkpoint.weaponSetAssignments, step.expectedWeaponSetAssignments) &&
+          JSON.stringify(checkpoint.allocatedNodeIds) === JSON.stringify(step.expectedNodeIds) &&
+          JSON.stringify(checkpoint.weaponSetAssignments) === JSON.stringify(step.expectedWeaponSetAssignments) &&
           checkpoint.codeSha256 === sha256(Buffer.from(checkpoint.pobCode));
       });
     const artifact = {
@@ -196,8 +168,7 @@ export async function compilePoe2Seeds({
         patchHash: patchFacts.patchHash,
         seedSha256,
         status: verified ? 'verified' : 'draft',
-        checkpoints: verified || uncalibrated ? report.checkpoints : [],
-        ...(uncalibrated ? { calibrationStatus: 'uncalibrated' } : {}),
+        checkpoints: verified ? report.checkpoints : [],
         ...(verified ? {
           oracleSha256: report.oracleSha256,
           review: report.review,

@@ -25,17 +25,49 @@ export function validatePoe2Build(seed, schema) {
   if (!Array.isArray(seed?.progression)) {
     return { valid: false, errors };
   }
+  const declaredWeaponSets = new Set();
+  for (const weaponSet of Array.isArray(seed.weaponSets) ? seed.weaponSets : []) {
+    if (!weaponSet || typeof weaponSet !== 'object' ||
+        (weaponSet.set !== 1 && weaponSet.set !== 2)) continue;
+    if (declaredWeaponSets.has(weaponSet.set)) {
+      errors.push(`weaponSets: duplicate weapon set ${weaponSet.set}`);
+    }
+    declaredWeaponSets.add(weaponSet.set);
+  }
+  for (const skill of Array.isArray(seed.skills) ? seed.skills : []) {
+    if (skill && typeof skill === 'object' &&
+        (skill.weaponSet === 1 || skill.weaponSet === 2) &&
+        !declaredWeaponSets.has(skill.weaponSet)) {
+      errors.push(`skills: "${skill.name}" references undeclared weapon set ${skill.weaponSet}`);
+    }
+  }
   const validEquipmentSlots = new Set([
     'helmet', 'bodyArmour', 'gloves', 'boots', 'belt', 'amulet', 'ring1', 'ring2',
     'weaponSet1MainHand', 'weaponSet1OffHand',
     'weaponSet2MainHand', 'weaponSet2OffHand',
   ]);
-  const equipmentSlots = new Set();
+  for (const [field, entries, key] of [
+    ['charms', seed.charms, 'slot'],
+    ['equipment', seed.equipment, 'slot'],
+  ]) {
+    const seen = new Set();
+    for (const entry of Array.isArray(entries) ? entries : []) {
+      if (!entry || typeof entry !== 'object') continue;
+      const slot = entry[key];
+      const isValidSlot = field === 'charms'
+        ? Number.isSafeInteger(slot) && slot >= 1
+        : typeof slot === 'string' && validEquipmentSlots.has(slot);
+      if (!isValidSlot) continue;
+      if (seen.has(slot)) errors.push(`${field}: duplicate ${key} "${slot}"`);
+      seen.add(slot);
+    }
+  }
   for (const item of Array.isArray(seed.equipment) ? seed.equipment : []) {
-    if (!item || typeof item !== 'object' ||
-        typeof item.slot !== 'string' || !validEquipmentSlots.has(item.slot)) continue;
-    if (equipmentSlots.has(item.slot)) errors.push(`equipment: duplicate slot "${item.slot}"`);
-    equipmentSlots.add(item.slot);
+    const match = item && typeof item.slot === 'string' &&
+      /^weaponSet([12])/.exec(item.slot);
+    if (match && !declaredWeaponSets.has(Number(match[1]))) {
+      errors.push(`equipment: "${item.slot}" references undeclared weapon set ${match[1]}`);
+    }
   }
   const ids = new Set();
   const orders = new Set();

@@ -1,5 +1,5 @@
 import { ECONOMY_TIERS } from '../../data/economy.ts';
-import type { Preset } from '../presets.ts';
+import type { Phase, Preset } from '../presets.ts';
 import { emittableNames } from '../rule-lists.ts';
 import {
   COLORS,
@@ -137,6 +137,9 @@ const DIVINATION_TIERS: {
   { tier: 3, names: DIVINATION_3!, style: SLOT_STYLES.card, styleKind: 'card' },
 ];
 
+/** Scrolls stay visible but do not need currency-tier map markers or alerts. */
+const SCROLL_STYLE: Style = { fontSize: 40 };
+
 const SIGNATURE_ALERTS: {
   name: string;
   sound: AlertSound;
@@ -153,7 +156,7 @@ const SIGNATURE_ALERTS: {
   },
   {
     name: 'Divine Orb',
-    sound: 'ShDivine',
+    sound: 6,
     tier: 1,
     style: { ...SLOT_STYLES.divine, playEffect: 'Yellow' },
     styleKind: 'divine',
@@ -176,7 +179,7 @@ const SIGNATURE_ALERTS: {
   },
 ];
 
-export function currencyRules(preset: Preset): Rule[] {
+export function currencyRules(preset: Preset, phase: Phase): Rule[] {
   const rules: Rule[] = [];
 
   // Leveling strictness hides the vendor scrolls with the rest of tier 3, but
@@ -193,7 +196,15 @@ export function currencyRules(preset: Preset): Rule[] {
       comment: `Scrolls - stacks of ${preset.currency.scrollMinStack}+`,
       baseTypes: ['Scroll of Wisdom', 'Portal Scroll'],
       stackSize: { min: preset.currency.scrollMinStack },
-      style: SLOT_STYLES.currencyLow,
+      style:
+        phase === 'leveling' ? SCROLL_STYLE : SLOT_STYLES.currencyLow,
+    });
+  } else if (phase === 'leveling') {
+    rules.push({
+      action: 'Show',
+      comment: 'Scrolls - all stacks',
+      baseTypes: ['Scroll of Wisdom', 'Portal Scroll'],
+      style: SCROLL_STYLE,
     });
   }
 
