@@ -61,6 +61,7 @@ interface Poe2StagePanelProps {
     notes?: string;
     pobCode?: string;
   };
+  progression?: readonly { id: string; trigger: string }[];
   checkpoint: Poe2CheckpointEvidence | undefined;
   requirements?: Poe2BuildArtifact['requirements'];
   inflate?: Inflate;
@@ -382,7 +383,7 @@ export function Poe2TreeComparison({
  * when the PoB2 code cannot be decoded, code-derived content is hidden and an
  * error is shown instead of fabricated values.
  */
-export function Poe2StagePanel({ step, checkpoint, requirements, inflate }: Poe2StagePanelProps) {
+export function Poe2StagePanel({ step, progression = [step], checkpoint, requirements, inflate }: Poe2StagePanelProps) {
   const missingEvidence = !checkpoint
     ? 'The matching checkpoint report is missing'
     : !checkpoint.measurements || !Array.isArray(checkpoint.allocatedNodeIds)
@@ -462,6 +463,7 @@ export function Poe2StagePanel({ step, checkpoint, requirements, inflate }: Poe2
               requirements={requirements}
               skills={decoded.skills}
               stepId={step.id}
+              progression={progression}
               measurements={checkpoint?.measurements ?? {}}
             />
           )}
@@ -488,22 +490,45 @@ function RequirementsPanel({
   requirements,
   skills,
   stepId,
+  progression,
   measurements,
 }: {
   requirements: Poe2BuildArtifact['requirements'];
   skills: readonly { name: string; level: number; role: 'main' | 'support' }[];
   stepId: string;
+  progression: readonly { id: string; trigger: string }[];
   measurements: Readonly<Record<string, number>>;
 }) {
   const normalize = (value: string) => value.toLocaleLowerCase().replace(/\s+/g, ' ').trim();
   const applicability = (appliesTo: string) => {
     const match = /^(.+?)\s+level\s*[:#]?\s*(\d+)\b/i.exec(appliesTo.trim().replace(/\s+/g, ' '));
-    if (!match) return { recognized: appliesTo.includes(stepId), matches: appliesTo.includes(stepId) };
+    if (!match) {
+      const value = appliesTo.toLowerCase().replace(/[-_]/g, ' ');
+      const current = value.includes(stepId.toLowerCase().replace(/[-_]/g, ' '));
+      const anotherStage = progression.some((candidate) => candidate.id !== stepId &&
+        candidate.id.toLowerCase().split(/[-_]/).some((word) =>
+          word.length > 2 && new RegExp(`(^|[^a-z0-9])${word}([^a-z0-9]|$)`).test(value),
+        ));
+      return { matches: current, relevant: current || !anotherStage };
+    }
     const gemName = match[1].replace(/[\s(),;:\-\[\]]+$/, '').trim();
+    const context = appliesTo.slice(match[0].length).toLowerCase().replace(/[-_]/g, ' ');
+    const targetLevel = /\blevel\s+(\d+)\b/i.exec(context)?.[1];
+    const targetStep = progression.find((candidate) => {
+      const idWords = candidate.id.toLowerCase().split(/[-_]/).filter((word) => word.length > 2);
+      const hasContextWord = (word: string) =>
+        new RegExp(`(^|[^a-z0-9])${word}([^a-z0-9]|$)`).test(context);
+      const triggerLevel = /\blevel\s+(\d+)\b/i.exec(candidate.trigger)?.[1];
+      return context.includes(candidate.id.toLowerCase().replace(/[-_]/g, ' ')) ||
+        (idWords.length > 0 && idWords.some(hasContextWord) &&
+          (!triggerLevel || !targetLevel || triggerLevel === targetLevel)) ||
+        (targetLevel !== undefined && triggerLevel === targetLevel);
+    });
+    const relevant = !targetStep || targetStep.id === stepId;
     const expected = normalize(gemName);
     return {
-      recognized: true,
-      matches: skills.some((skill) =>
+      relevant,
+      matches: relevant && skills.some((skill) =>
         normalize(skill.name) === expected && skill.level === Number(match[2]),
       ),
     };
@@ -519,7 +544,7 @@ function RequirementsPanel({
   const attributes = attributeResults.filter(({ matches }) => matches).map(({ requirement }) => requirement);
   const resources = resourceResults.filter(({ matches }) => matches).map(({ requirement }) => requirement);
   const unresolvedCount = [...attributeResults, ...resourceResults]
-    .filter(({ matches }) => !matches).length;
+    .filter(({ relevant, matches }) => relevant && !matches).length;
   if (attributes.length === 0 && resources.length === 0 && unresolvedCount === 0) return null;
   return (
     <section className="rounded-lg border border-ink-700 bg-ink-900/40 p-4">
