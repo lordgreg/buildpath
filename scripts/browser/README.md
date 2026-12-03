@@ -46,6 +46,8 @@ Each sample uses a fresh browser context, but shares the same browser process.
 HTTP failures, incomplete documents, missing route headings, failed requests,
 console errors and uncaught page errors fail the run before that sample is
 reported as a successful measurement.
+Every measured route must render a `<main>` landmark; the published guide keeps
+its shared site header outside that landmark.
 The measurements cover static route loading and initial passive-tree render
 only, not saved-state restoration, user interactions, exports,
 mobile/network throttling, real folder pickers or the PoE 2 candidate flow. The

@@ -149,18 +149,16 @@ try {
         const data = await page.evaluate(() => {
           const nav = performance.getEntriesByType('navigation')[0];
           const main = document.querySelector('main');
-          const content = main ?? document.body;
-          if (!nav || !content) throw new Error('Route did not render page content and a navigation timing entry');
+          if (!nav || !main) throw new Error('Route did not render a main landmark and navigation timing entry');
           const headings = [...document.querySelectorAll('h1')].map((heading) => heading.textContent?.trim() ?? '');
           const resources = performance.getEntriesByType('resource')
             .filter((entry) => entry.initiatorType === 'script' && entry.name.endsWith('.js'));
           return {
             title: document.title,
             headings,
-            hasMainLandmark: Boolean(main),
             canonicalUrl: document.querySelector('link[rel="canonical"]')?.href ?? null,
             robots: document.querySelector('meta[name="robots"]')?.content ?? null,
-            visibleMainText: content.innerText.trim().replace(/\s+/g, ' ').slice(0, 400),
+            visibleMainText: main.innerText.trim().replace(/\s+/g, ' ').slice(0, 400),
             documentReadyState: document.readyState,
             domInteractiveMs: Math.round(nav.domInteractive),
             domCompleteMs: Math.round(nav.domComplete),
@@ -183,7 +181,6 @@ try {
         const invalidState = [];
         if (response?.status() !== 200) invalidState.push(`HTTP ${response?.status() ?? 'no response'}`);
         if (data.documentReadyState !== 'complete') invalidState.push(`readyState ${data.documentReadyState}`);
-        if (!route.passiveTree && !data.hasMainLandmark) invalidState.push('missing main landmark');
         if (!data.headings.includes(route.expectedHeading)) {
           invalidState.push(`headings ${JSON.stringify(data.headings)}`);
         }
