@@ -58,7 +58,7 @@ describe('offline sync safety utilities', () => {
     expect(writes).toBe(0);
   });
 
-  it('denies synthetic sources and fabricated permission evidence without writing', async () => {
+  it('keeps promotion disabled despite fabricated permission evidence', async () => {
     let writes = 0;
     const io: PromotionIo = {
       async readFile() { throw new Error('not expected'); },
@@ -71,10 +71,10 @@ describe('offline sync safety utilities', () => {
       evidence: { sourceId: 'source', evidenceId: 'fabricated', cache: true, convert: true, publicDisplay: true, redistribute: true },
       requires: ['cache'] as const,
     };
-    await expect(promoteLastValidRegistry(request, io)).rejects.toThrow('policy');
+    await expect(promoteLastValidRegistry(request, io)).rejects.toThrow('disabled until a trusted complete-snapshot contract');
     await expect(promoteLastValidRegistry({
       ...request, evidence: { ...request.evidence, cache: false },
-    }, io)).rejects.toThrow('policy');
+    }, io)).rejects.toThrow('disabled until a trusted complete-snapshot contract');
     await expect(promoteLastValidRegistry({
       ...request, provider: { providerId: 'synthetic', fixtureOnly: true },
     }, io)).rejects.toThrow('Synthetic');

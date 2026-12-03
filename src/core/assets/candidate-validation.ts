@@ -2,7 +2,7 @@ import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
 import schema from './asset-registry.schema.json' with { type: 'json' };
 import { compileRegistry, createEmptyRegistry } from './compile';
-import { validateRegistry } from './validate';
+import { validateAsset, validateRegistry } from './validate';
 import type { Asset, GameId } from './types';
 
 const ajv = new Ajv({ allErrors: true, strict: false });
@@ -34,11 +34,24 @@ export function validateAssetRegistryDocument(value: unknown): asserts value is 
 
 /** Applies semantic validation, JSON Schema validation, and canonical compilation. */
 export function validateAssetCandidate(assets: readonly Asset[], game: GameId): Asset[] {
+  if (game !== 'poe1' && game !== 'poe2') {
+    throw new Error('Candidate registry failed full validation: invalid game scope');
+  }
+  if (!Array.isArray(assets)) {
+    throw new Error('Candidate registry failed full validation: assets must be an array');
+  }
   const registry = createEmptyRegistry({ version: 'candidate', generatedAt: '2026-01-01T00:00:00Z' });
   const gameAssets = registry.assets.get(game)!;
   const ids = new Set<string>();
   const aliases = new Set<string>();
-  for (const asset of assets) {
+  for (const [index, rawAsset] of assets.entries()) {
+    const assetErrors = validateAsset(rawAsset as Asset);
+    if (assetErrors.length) {
+      throw new Error(
+        `Candidate registry failed full validation: asset at index ${index}: ${assetErrors.map(({ message }) => message).join('; ')}`,
+      );
+    }
+    const asset = rawAsset as Asset;
     if (asset.game !== game) throw new Error('Candidate registry failed full validation: mixed game scope');
     if (ids.has(asset.id)) throw new Error(`Candidate registry failed full validation: duplicate ID "${asset.id}"`);
     ids.add(asset.id);
@@ -59,7 +72,7 @@ export function validateAssetCandidate(assets: readonly Asset[], game: GameId): 
   for (const asset of assets) {
     const representations: Array<[string, Asset['representation']]> = [
       ['asset representation', asset.representation],
-      ...(asset.variants ?? []).map((variant): [string, Asset['representation']] =>
+      ...(asset.variants ?? []).map((variant: NonNullable<Asset['variants']>[number]): [string, Asset['representation']] =>
         [`variant "${variant.id}" representation`, variant.representation]),
     ];
     for (const [label, representation] of representations) {

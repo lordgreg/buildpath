@@ -18,7 +18,7 @@ describe('promotion permission policy', () => {
     expect(isPromotionAuthorized('approved-looking-source', 'poe1', ['cache', 'unknown' as never])).toBe(false);
   });
 
-  it('denies promotion while the policy is empty, without touching storage', async () => {
+  it('keeps production promotion disabled while the policy is empty, without touching storage', async () => {
     let existingRegistry = '{"preserve":"exactly"}';
     const before = existingRegistry;
     const staged = new Map<string, string>();
@@ -36,7 +36,7 @@ describe('promotion permission policy', () => {
       game: 'poe1',
       provider: { providerId: 'approved-looking-source', fixtureOnly: false },
       requires: ['cache'],
-    }, { readFile, writeFile, rename, unlink })).rejects.toThrow('Permission policy does not authorize promotion');
+    }, { readFile, writeFile, rename, unlink })).rejects.toThrow('disabled until a trusted complete-snapshot contract');
     expect(readFile).not.toHaveBeenCalled();
     expect(writeFile).not.toHaveBeenCalled();
     expect(rename).not.toHaveBeenCalled();
