@@ -320,6 +320,7 @@ export function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
                   <Poe2TreeThumbnail
                     nodes={secondCheckpoint.allocatedNodeIds!.map(String)}
                     previousNodes={firstCheckpoint.allocatedNodeIds!.map(String)}
+                    weaponSetAssignments={secondCheckpoint.weaponSetAssignments}
                     label={`${firstCheckpoint.id} to ${secondCheckpoint.id} passive tree comparison`}
                   />
                 </div>
