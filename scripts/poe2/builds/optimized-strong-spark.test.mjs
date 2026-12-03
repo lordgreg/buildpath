@@ -153,6 +153,8 @@ test('optimized strong Spark candidate preserves the full measured gear and bind
 test('preferred Chronomancer comparison validates real allocations, progression, budgets and requirements', () => {
   const campaign = ascendancyReport.checkpoints.campaign.ascendancies.Chronomancer;
   const endgame = ascendancyReport.checkpoints.endgame.ascendancies.Chronomancer;
+  assert.match(ascendancyReport.chronomancerIdentityCorrection.reason, /numeric ascendClassId/);
+  assert.deepEqual(Object.keys(ascendancyReport.chronomancerIdentityCorrection.checkpoints), ['campaign', 'endgame']);
   assert.deepEqual(campaign.pointCounts.ordinary, 41);
   assert.deepEqual(campaign.pointCounts.ascendancy, 4);
   assert.deepEqual(endgame.pointCounts.ordinary, 89);
@@ -168,6 +170,7 @@ test('preferred Chronomancer comparison validates real allocations, progression,
       state.pobCode.replaceAll('-', '+').replaceAll('_', '/'),
       'base64',
     )).toString('utf8');
+    assert.match(xml, /<Spec\b[^>]*\bascendClassId="2"/);
     assert.equal(createHash('sha256').update(xml).digest('hex'), state.inputXmlSha256);
     assert.equal(state.inputXmlSha256, state.inputSha256);
     const xmlNodes = xml.match(/<Spec\b[^>]*\bnodes="([^"]*)"[^>]*\/>/)?.[1]
