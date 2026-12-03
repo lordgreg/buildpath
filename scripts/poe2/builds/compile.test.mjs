@@ -5,6 +5,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compilePoe2Seeds } from './compile.mjs';
+import { isEligibleVerification } from './compile.mjs';
+import { contract } from '../pob/oracle.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
 const readJson = async (path) => JSON.parse(await readFile(resolve(ROOT, path), 'utf8'));
@@ -88,3 +90,43 @@ test('production compilation refuses seeds without exact verification inputs', a
 async function readJsonFrom(path) {
   return JSON.parse(await readFile(path, 'utf8'));
 }
+
+test('compiler eligibility binds the report to the current raw verification-input hash', async () => {
+  const { createHash } = await import('node:crypto');
+  const hash = (value) => createHash('sha256').update(value).digest('hex');
+  const seedHash = hash('seed');
+  const inputBytes = Buffer.from('{"checkpoints":[]}\n');
+  const inputHash = hash(inputBytes);
+  const patchFacts = await readJson('src/generated/poe2/builds/patch-facts.json');
+  const evidence = {
+    reviewer: 'reviewer', evidence: 'https://example.test/review',
+    seedSha256: seedHash, oracleSha256: '',
+  };
+  const checkpoint = {
+    id: 'step', passed: true, allocatedNodeIds: [], weaponSetAssignments: [],
+    measurements: {}, gateChecks: [{}], pobCode: 'Y29kZQ==',
+    inputSha256: 'a'.repeat(64), codeSha256: 'b'.repeat(64),
+  };
+  const report = {
+    status: 'pass', gameVersion: contract.approval.gameVersion, pobCommit: contract.commit,
+    patchHash: patchFacts.patchHash, seedSha256: seedHash, inputSha256: inputHash,
+    checkpoints: [checkpoint], review: evidence,
+    ratings: ['tankiness', 'singleTarget', 'mapClear', 'cost', 'campaignLeveling'].map((axis) => ({
+      ...evidence, axis, score: 3,
+    })),
+  };
+  const facts = {
+    seedSha256: report.seedSha256, gameVersion: report.gameVersion,
+    pobCommit: report.pobCommit, patchHash: report.patchHash,
+    inputSha256: report.inputSha256, checkpoints: report.checkpoints,
+  };
+  report.oracleSha256 = hash(JSON.stringify(facts));
+  report.review.oracleSha256 = report.oracleSha256;
+  for (const rating of report.ratings) rating.oracleSha256 = report.oracleSha256;
+  const seed = { progression: [{ id: 'step' }] };
+
+  assert.equal(isEligibleVerification(report, seedHash, seed, patchFacts.patchHash, inputHash), true);
+  const changedInputHash = hash(Buffer.from('{"checkpoints":[]}\r\n'));
+  assert.notEqual(changedInputHash, inputHash);
+  assert.equal(isEligibleVerification(report, seedHash, seed, patchFacts.patchHash, changedInputHash), false);
+});

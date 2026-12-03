@@ -31,7 +31,7 @@ async function listJsonFiles(directory, { allowMissing = false } = {}) {
   }
 }
 
-function isEligibleVerification(report, seedHash, seed, patchHash) {
+export function isEligibleVerification(report, seedHash, seed, patchHash, inputHash) {
   const stepIds = new Set();
   const facts = report && {
     seedSha256: report.seedSha256,
@@ -51,6 +51,7 @@ function isEligibleVerification(report, seedHash, seed, patchHash) {
     report.pobCommit === contract.commit &&
     report.patchHash === patchHash &&
     report.seedSha256 === seedHash &&
+    report.inputSha256 === inputHash &&
     typeof report.oracleSha256 === 'string' && /^[a-f0-9]{64}$/.test(report.oracleSha256) &&
     report.oracleSha256 === expectedOracleHash &&
     validHumanEvidence(report.review) &&
@@ -130,7 +131,9 @@ export async function compilePoe2Seeds({
     } catch (error) {
       if (error.code !== 'ENOENT' && !(error instanceof SyntaxError)) throw error;
     }
-    const verified = hasCompleteInputs && isEligibleVerification(report, seedSha256, seed, patchFacts.patchHash) &&
+    const inputBytes = hasCompleteInputs ? await readFile(join(inputsDir, filename)) : null;
+    const inputHash = inputBytes ? sha256(inputBytes) : '';
+    const verified = hasCompleteInputs && isEligibleVerification(report, seedSha256, seed, patchFacts.patchHash, inputHash) &&
       report.checkpoints.every((checkpoint) => {
       const step = seed.progression.find(({ id }) => id === checkpoint.id);
       if (!step) return false;
