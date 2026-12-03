@@ -188,6 +188,8 @@ async function assertStage(page, stage) {
   assert(bodyText.includes(stage.skillLevel), `Skill level ${stage.skillLevel} is not visible for ${stage.id}`);
   const skillsHeading = page.getByRole('heading', { name: /skills and supports/i });
   const skillsText = await skillsHeading.locator('xpath=..').innerText();
+  assert(skillsText.includes(`Main skill · L${stage.skillLevel}`),
+    `Main skill badge for level ${stage.skillLevel} is not shown at ${stage.id}`);
   const measurementsHeading = page.getByRole('heading', { name: /measured values/i });
   await measurementsHeading.locator('xpath=..').getByText(stage.dps, { exact: true })
     .waitFor({ state: 'visible' });
@@ -199,6 +201,21 @@ async function assertStage(page, stage) {
   await tree.waitFor({ state: 'visible' });
   assert((await tree.getAttribute('aria-label')).includes(`${stage.nodeCount} allocated passive nodes`),
     `Passive allocation count does not match report evidence for ${stage.id}`);
+  const copyButton = page.getByRole('button', { name: 'Copy PoB2 code', exact: true });
+  await copyButton.waitFor({ state: 'visible' });
+  const diagnostics = page.locator('details').filter({
+    has: page.getByText('Checkpoint diagnostics', { exact: true }),
+  }).first();
+  await diagnostics.waitFor({ state: 'visible' });
+  assert.equal(await diagnostics.getAttribute('open'), null,
+    `Checkpoint diagnostics should start collapsed at ${stage.id}`);
+  await diagnostics.getByText('Checkpoint diagnostics', { exact: true }).click();
+  assert.equal(await diagnostics.getAttribute('open'), '',
+    `Checkpoint diagnostics did not expand at ${stage.id}`);
+  const shownCode = await diagnostics.locator('textarea').inputValue();
+  assert.equal(shownCode, stage.code,
+    `Rendered PoB2 code does not match ${stage.id} report evidence`);
+  await diagnostics.getByText('Checkpoint diagnostics', { exact: true }).click();
   const openEvidence = page.locator('details[open]');
   assert.equal(await openEvidence.count(), 0, 'Raw evidence disclosures should start collapsed');
   const pageSize = await page.evaluate(() => ({
@@ -249,7 +266,11 @@ try {
       ];
       await treeSelectors[0].selectOption('endgame-level-90');
       await treeSelectors[1].selectOption('campaign-level-42');
-      await page.locator('[aria-label*="passive tree comparison"]').waitFor({ state: 'visible' });
+      const comparison = page.locator('[aria-label*="passive tree comparison"]').first();
+      await comparison.waitFor({ state: 'visible' });
+      assert((await comparison.getAttribute('aria-label'))
+        .includes('endgame-level-90 to campaign-level-42 passive tree comparison'),
+      'Tree comparison does not reflect the selected first and second stages');
       assert.equal(
         await page.getByRole('button', { name: stages.at(-1).trigger, exact: true }).getAttribute('aria-pressed'),
         'true',
