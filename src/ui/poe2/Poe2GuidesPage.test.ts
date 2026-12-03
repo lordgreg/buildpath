@@ -1,18 +1,140 @@
+// @vitest-environment happy-dom
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
+import { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('./Poe2TreeThumbnail.tsx', () => ({
-  default: ({ nodes, label }: { nodes: readonly string[]; label: string }) =>
-    createElement('div', { 'data-tree-label': label }, `Allocated nodes: ${nodes.join(', ')}`),
+  default: ({ nodes, previousNodes, label, weaponSetAssignments }: {
+    nodes: readonly string[];
+    previousNodes?: readonly string[];
+    label: string;
+    weaponSetAssignments?: readonly { weaponSet: 1 | 2; nodeIds: readonly number[] }[];
+  }) => createElement(
+    'div',
+    {
+      'data-tree-label': label,
+      'data-tree-previous': previousNodes?.join(',') ?? '',
+      'data-weapon-set-assignments': weaponSetAssignments?.map(({ weaponSet, nodeIds }) =>
+        `${weaponSet}:${nodeIds.join(',')}`).join(';'),
+    },
+    `Allocated nodes: ${nodes.join(', ')}`,
+  ),
 }));
 
 import {
+  BuildGuide,
   Checkpoint,
   guideAnchorHash,
   parsePoe2GuideHash,
   SkillSection,
+  BuildLoadout,
 } from './Poe2GuidesPage.tsx';
+
+const mounted: Array<{ host: HTMLDivElement; root: Root }> = [];
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+
+function comparisonBuild() {
+  return {
+    schemaVersion: 1 as const,
+    game: 'poe2' as const,
+    gameVersion: '0.5.0',
+    id: 'fixture',
+    name: 'Fixture',
+    class: 'Ranger',
+    ascendancy: null,
+    skills: [],
+    spirit: { enabled: false },
+    charms: [],
+    weaponSets: [],
+    equipment: [],
+    requirements: { attributes: [], resources: [] },
+    progression: [],
+    evidence: {
+      gameVersion: '0.5.0',
+      pobVersion: '0.23.1',
+      pobCommit: 'pinned',
+      patchHash: 'patch',
+      seedSha256: 'seed',
+      status: 'verified' as const,
+      checkpoints: [
+        {
+          id: 'campaign',
+          passed: true,
+          allocatedNodeIds: [17, 29],
+          weaponSetAssignments: [{ weaponSet: 1 as const, nodeIds: [17] }],
+        },
+        {
+          id: 'maps',
+          passed: true,
+          allocatedNodeIds: [29, 41],
+          weaponSetAssignments: [{ weaponSet: 2 as const, nodeIds: [41] }],
+        },
+        { id: 'no-allocation-evidence', passed: true },
+      ],
+    },
+  };
+}
+
+afterEach(() => {
+  for (const { host, root } of mounted.splice(0)) {
+    act(() => root.unmount());
+    host.remove();
+  }
+  document.body.replaceChildren();
+});
+
+describe('PoE 2 guide loadout rendering', () => {
+  it('renders only authored Spirit, charm, weapon-set, equipment, and requirement data', () => {
+    const markup = renderToStaticMarkup(createElement(BuildLoadout, {
+      build: {
+        spirit: { enabled: true, allocationNotes: 'Reserve for the aura setup.' },
+        charms: [{ slot: 1, item: 'Quicksand Charm', notes: 'Use for freeze removal.' }],
+        weaponSets: [
+          { set: 1, mainHand: 'Ashen Staff', offHand: null, notes: 'Primary damage set.' },
+          { set: 2, mainHand: null, offHand: null },
+        ],
+        equipment: [{ slot: 'helmet', item: 'Iron Circlet', notes: 'Cap attributes.' }],
+        requirements: {
+          attributes: [{ attribute: 'intelligence', amount: 42, appliesTo: 'Spark' }],
+          resources: [{ resource: 'Spirit', amount: 30, appliesTo: 'Aura setup' }],
+        },
+      },
+    }));
+
+    expect(markup).toContain('Spirit');
+    expect(markup).toContain('Enabled');
+    expect(markup).toContain('Reserve for the aura setup.');
+    expect(markup).toContain('Charm slot 1');
+    expect(markup).toContain('Quicksand Charm');
+    expect(markup).toContain('Weapon set 1');
+    expect(markup).toContain('Ashen Staff');
+    expect(markup).toContain('Primary damage set.');
+    expect(markup).toContain('Iron Circlet');
+    expect(markup).toContain('42');
+    expect(markup).toContain('Spark');
+    expect(markup).toContain('30');
+    expect(markup).toContain('Aura setup');
+  });
+
+  it('shows disabled Spirit and omits empty optional collections', () => {
+    const markup = renderToStaticMarkup(createElement(BuildLoadout, {
+      build: {
+        spirit: { enabled: false },
+        charms: [],
+        weaponSets: [{ set: 1, mainHand: null, offHand: null }],
+        equipment: [],
+        requirements: { attributes: [], resources: [] },
+      },
+    }));
+
+    expect(markup).toContain('Disabled');
+    expect(markup).not.toContain('Charm slot');
+    expect(markup).not.toContain('Equipment');
+    expect(markup).not.toContain('Requirements');
+  });
+});
 
 describe('PoE 2 checkpoint evidence rendering', () => {
   it('renders canonical measurements and allocated node IDs', () => {
@@ -22,6 +144,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
         passed: true,
         measurements: { life: 1337, hitDps: 4567 },
         allocatedNodeIds: [123, 456],
+        weaponSetAssignments: [{ weaponSet: 1, nodeIds: [123] }, { weaponSet: 2, nodeIds: [456] }],
       },
     }));
 
@@ -31,6 +154,53 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(markup).toContain('4.6k');
     expect(markup).toContain('campaign-start passive tree');
     expect(markup).toContain('Allocated nodes: 123, 456');
+    expect(markup).toContain('data-weapon-set-assignments="1:123;2:456"');
+  });
+
+  it('lets readers compare any checkpoints with exact recorded allocations', () => {
+    const markup = renderToStaticMarkup(createElement(BuildGuide, {
+      build: comparisonBuild(),
+    }));
+
+    expect(markup).toContain('Compare passive tree stages');
+    expect(markup).toContain('First stage');
+    expect(markup).toContain('Second stage');
+    expect(markup).toContain('value="campaign" selected');
+    expect(markup).toContain('value="maps" selected');
+    expect(markup).toContain('data-tree-previous="17,29"');
+    expect(markup).toContain('data-weapon-set-assignments="2:41"');
+    expect(markup).toContain('data-tree-label="campaign to maps passive tree comparison"');
+    expect(markup).toContain('Allocated nodes: 29, 41');
+    expect(markup).not.toContain('value="no-allocation-evidence"');
+  });
+
+  it('updates comparison rendering when both accessible stage selectors change', () => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    mounted.push({ host, root });
+    act(() => root.render(createElement(BuildGuide, { build: comparisonBuild() })));
+
+    const selects = [...host.querySelectorAll('select')];
+    expect(selects).toHaveLength(2);
+    expect(selects[0]?.closest('label')?.textContent).toContain('First stage');
+    expect(selects[1]?.closest('label')?.textContent).toContain('Second stage');
+    expect(host.querySelector('option[value="no-allocation-evidence"]')).toBeNull();
+    expect(host.querySelector('[data-tree-label="campaign to maps passive tree comparison"]')
+      ?.getAttribute('data-tree-previous')).toBe('17,29');
+
+    act(() => {
+      selects[0]!.value = 'maps';
+      selects[0]!.dispatchEvent(new Event('change', { bubbles: true }));
+      selects[1]!.value = 'campaign';
+      selects[1]!.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+
+    const comparison = host.querySelector('[data-tree-label="maps to campaign passive tree comparison"]');
+    expect(comparison).not.toBeNull();
+    expect(comparison?.getAttribute('data-tree-previous')).toBe('29,41');
+    expect(comparison?.getAttribute('data-weapon-set-assignments')).toBe('1:17');
+    expect(comparison?.textContent).toContain('Allocated nodes: 17, 29');
   });
 });
 

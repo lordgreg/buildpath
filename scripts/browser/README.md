@@ -1,5 +1,42 @@
 # Chromium sync persistence harness
 
+## Local production performance baseline
+
+From the repository root, install the normal lockfile dependencies and the
+pinned Chromium runtime as below, then run:
+
+```sh
+npm run performance:browser
+# Optional repeat count (default 5):
+PERF_ITERATIONS=10 node scripts/browser/performance.mjs
+```
+
+The runner forces `DEPLOY_ENV=production` and removes
+`VITE_POE2_BETA_CANDIDATE`, runs the full production build, then launches Vite
+preview against `dist/` and measures `/filter.html` (PoE 1 builder) and
+`/poe2-builds.html` (the production PoE 2 guides route) in headless Chromium.
+It reports each page's title, heading and visible main text alongside raw
+navigation samples, script transfer bytes, and per-file production JavaScript
+sizes (raw, gzip, Brotli). It also reports browser, OS, CPU and runtime
+conditions. JSON is printed to stdout and is not committed automatically.
+
+The measured production guide route may have an empty or restricted catalogue.
+Its recorded visible state describes only that built artifact and must not be
+treated as representative performance for a populated guide catalogue or
+individual guide page.
+
+These are reproducible local observations, not a performance budget or pass
+threshold. Browser version, Node version, viewport and iterations are reported;
+machine load, OS, cache state and browser scheduling still affect timings.
+Each sample uses a fresh browser context, but shares the same browser process.
+HTTP failures, incomplete documents, missing route headings, failed requests,
+console errors and uncaught page errors fail the run before that sample is
+reported as a successful measurement.
+The measurements cover static route loading only, not saved-state restoration,
+user interactions, exports, mobile/network throttling, real folder pickers or
+the public PoE 2 product route. The PoE 2 page is explicitly local beta and
+does not imply public availability.
+
 This is a local, opt-in browser proof for the game-scoped IndexedDB keys in
 `src/sync/handles.ts` and the PoE 2 write/delete guard in
 `src/sync/fileSystem.ts`. It saves synthetic PoE 1 and PoE 2 directory handles
