@@ -21,6 +21,7 @@ import { ASCENDANCIES, getAscendancy } from '../meta/ascendancies.ts';
 import { BUILDS, getBuildEntry } from '../meta/builds.ts';
 import { catalogueDps, sortBuilds, type CatalogueSort } from './buildsCatalogue.ts';
 import { FAMILIES, getFamily } from '../meta/families.ts';
+import { formatMeasuredShare } from '../meta/format.ts';
 import {
   getAscendanciesForSkill,
   getSkill,
@@ -29,6 +30,7 @@ import {
   groupSkillsByWeight,
   LEAGUE_INDEX,
   PRESET_VERSION,
+  skillWeightGroupKey,
 } from '../meta/index.ts';
 import type { BuildMode, SkillEntry } from '../meta/types.ts';
 import { APP_VERSION } from '../version.ts';
@@ -256,7 +258,6 @@ function Poe1Wizard({
   }, [dirty]);
 
   const snapshot = getSnapshot(state.leagueId);
-  const seed = snapshot.provenance === 'seed';
   const family = getFamily(state.familyId);
   const ascendancy = getAscendancy(state.ascendancyId);
   const buildEntry = getBuildEntry(state.buildId);
@@ -269,24 +270,40 @@ function Poe1Wizard({
     [buildSort],
   );
 
-  const metaSkillButton = (entry: SkillEntry) => (
-    <OptionButton
-      key={entry.id}
-      compact
-      selected={entry.id === state.skillId}
-      onClick={() => update({ skillId: entry.id })}
-      title={entry.name}
-      subtitle={
-        metaGrouping === 'family'
-          ? entry.playShare !== undefined
-            ? seed
-              ? `seed weight ${entry.playShare}`
-              : `${entry.playShare}% of snapshot`
-            : undefined
-          : getFamily(entry.family).name
-      }
-    />
-  );
+  const metaSkillButton = (entry: SkillEntry) => {
+    const capturedDate = entry.dataProvenance.capturedAt.slice(0, 10);
+    const rank = [
+      entry.playShare !== undefined
+        ? formatMeasuredShare(entry.playShare, entry.playShareCapturedAt)
+        : entry.dataProvenance.kind === 'captured'
+          ? 'Captured; no popularity measure'
+          : null,
+      entry.seedWeight !== undefined
+        ? `historical seed weight ${entry.seedWeight}`
+        : null,
+      entry.dataProvenance.kind === 'seed'
+        ? `seed metadata from ${capturedDate}`
+        : null,
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    const subtitle =
+      metaGrouping === 'family'
+        ? rank || undefined
+        : [getFamily(entry.family).name, rank || null]
+            .filter(Boolean)
+            .join(' - ');
+    return (
+      <OptionButton
+        key={entry.id}
+        compact
+        selected={entry.id === state.skillId}
+        onClick={() => update({ skillId: entry.id })}
+        title={entry.name}
+        subtitle={subtitle}
+      />
+    );
+  };
 
   const makePayload = () => ({
     v: 2 as const,
@@ -916,7 +933,7 @@ function Poe1Wizard({
                   >
                     Snapshot
                   </h2>
-                  {seed ? (
+                  {snapshot.provenance === 'seed' ? (
                     <p className="mt-2 text-xs text-zinc-500">
                       Curated seed updated {snapshot.capturedAt.slice(0, 10)}.
                       Popularity weights and ascendancy splits are placeholders,
@@ -931,7 +948,9 @@ function Poe1Wizard({
                     </p>
                   ) : (
                     <p className="mt-2 text-xs text-zinc-500">
-                      Captured {snapshot.capturedAt.slice(0, 10)} from{' '}
+                      {snapshot.provenance === 'mixed'
+                        ? `Mixed data updated ${snapshot.capturedAt.slice(0, 10)}; per-skill labels distinguish measured data from historical seed weights. Source: `
+                        : `Captured ${snapshot.capturedAt.slice(0, 10)} from `}
                       <a
                         href={snapshot.source}
                         className="underline underline-offset-2 hover:text-zinc-300"
@@ -993,13 +1012,16 @@ function Poe1Wizard({
                         );
                       })
                     : groupSkillsByWeight(state.leagueId).map((group) => (
-                        <div key={group.weight ?? 'none'} className="mt-4">
+                        <div
+                          key={skillWeightGroupKey(group)}
+                          className="mt-4"
+                        >
                           <h3 className="mb-2 text-[11px] uppercase tracking-[0.18em] text-zinc-600">
-                            {group.weight === null
-                              ? 'No seed weight'
-                              : seed
-                                ? `Seed weight ${group.weight}`
-                                : `${group.weight}% of snapshot`}
+                            {group.kind === 'captured'
+                              ? `Measured share ${group.weight}%`
+                              : group.kind === 'seed'
+                                ? `Historical seed weight ${group.weight}`
+                                : 'No popularity weight'}
                           </h3>
                           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                             {group.skills.map(metaSkillButton)}
@@ -1025,9 +1047,16 @@ function Poe1Wizard({
                         title={entry.name}
                         subtitle={[
                           skill?.ascendancyShares?.[entry.id] !== undefined
-                            ? seed
-                              ? `seed weight ${skill.ascendancyShares[entry.id]}`
-                              : `${skill.ascendancyShares[entry.id]}% of builds`
+                            ? formatMeasuredShare(
+                                skill.ascendancyShares[entry.id]!,
+                                skill.ascendancySharesCapturedAt,
+                              )
+                            : null,
+                          skill?.seedAscendancyShares?.[entry.id] !== undefined
+                            ? `historical seed weight ${skill.seedAscendancyShares[entry.id]}`
+                            : null,
+                          skill?.dataProvenance.kind === 'seed'
+                            ? `seed data from ${skill.dataProvenance.capturedAt.slice(0, 10)}`
                             : null,
                           entry.class,
                         ]
@@ -1351,9 +1380,11 @@ function Poe1Wizard({
       </main>
 
       <p className="mt-8 border-t border-ink-700 pt-4 text-xs leading-relaxed text-zinc-500">
-        {seed
+        {snapshot.provenance === 'seed'
           ? 'Meta snapshots are curated seeds, not measured builds.'
-          : 'Meta snapshots come from poe.ninja.'}
+          : snapshot.provenance === 'mixed'
+            ? 'Snapshot entries distinguish measured poe.ninja data from historical seed weights.'
+            : 'Meta snapshots come from poe.ninja.'}
       </p>
 
       {filter && (
