@@ -1,10 +1,12 @@
-# Chromium sync persistence harness
+# Chromium browser evidence harness
 
 This is a local, opt-in browser proof for the game-scoped IndexedDB keys in
 `src/sync/handles.ts` and the PoE 2 write/delete guard in
 `src/sync/fileSystem.ts`. It saves synthetic PoE 1 and PoE 2 directory handles
 and same-name write snapshots, reloads the real Chromium page, and verifies
-that each game reads only its own values.
+that each game reads only its own values. A second page mounts the production
+PoE 2 passive-tree component with the pinned geometry and records browser
+render, accessibility, DOM-size and screenshot-baseline evidence.
 
 The directory is an OPFS directory handle, not a handle returned by the
 operating-system directory picker. This proves Chromium IndexedDB structured
@@ -31,7 +33,7 @@ ephemeral port, and uses a fresh temporary Chromium profile under
 the profile and Vite process. Browser installation requires network access. A
 launch failure is an error; it must not be reported as a passing browser test.
 
-The browser assertions prove real IndexedDB structured-clone/reload persistence,
+The persistence browser assertions prove real IndexedDB structured-clone/reload persistence,
 same-name values in separate synthetic OPFS directories, `isSameEntry`
 identity, PoE 2 create/overwrite/backup, wrong-game write/delete rejection
 without changing bytes, game-scoped clearing, and that `writeFilter` aborts an
@@ -44,6 +46,15 @@ adapter injects denial followed by retry success to test `ensurePermission`
 control flow. This wrapper does not change OPFS grants and does not simulate
 native picker behavior. OS picker permissions, native denial/revocation, and
 picker cancellation remain untested.
+
+The passive-tree page mounts the actual `Poe2TreeThumbnail` component and checks
+its SVG accessible role/name, native node-ID disclosure, all 4,903 positioned
+node markers, and rendered topology. It records wall-clock time from React mount
+to the finished SVG and total rendered element count (including 5,801 lines).
+The timing is an observation, not a cross-machine performance guarantee. A
+Playwright screenshot of the fixed 960px fixture is compared byte-for-byte by
+SHA-256 against the pinned Chromium visual baseline. Update that baseline only
+after reviewing the rendered screenshot and explaining the intended change.
 
 ## Follow-up coverage
 

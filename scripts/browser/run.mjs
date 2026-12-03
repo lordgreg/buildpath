@@ -1,11 +1,13 @@
 import { mkdtemp, rm } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const repository = path.resolve(directory, '../..');
+const treeScreenshotSha256 = 'a8b58e1fcae759b9a42bbc09ef00fda332a7c73f48f89ea7b1d67553e1620376';
 process.env.PLAYWRIGHT_BROWSERS_PATH = path.join(directory, '.runtime/browsers');
 const require = createRequire(path.join(directory, '.runtime', 'runner.cjs'));
 const { chromium } = require('playwright');
@@ -96,6 +98,34 @@ try {
     if (pageErrors.length) throw new Error(`Uncaught browser error(s): ${pageErrors.join('; ')}`);
     if (result !== 'PASS') throw new Error(result ?? 'Browser assertion failed');
     console.log(`Chromium persistence proof: ${result}`);
+
+    await page.goto(new URL('scripts/browser/tree.html', address).href);
+    await page.waitForFunction(() => {
+      const status = document.querySelector('#result')?.getAttribute('data-status');
+      return status === 'pass' || status === 'fail';
+    }, null, { timeout: 20_000 });
+    const treeResult = await page.locator('#result').evaluate((element) => ({
+      status: element.getAttribute('data-status'),
+      renderMs: element.getAttribute('data-render-ms'),
+      elements: element.getAttribute('data-elements'),
+      nodes: element.getAttribute('data-nodes'),
+      edges: element.getAttribute('data-edges'),
+      allocated: element.getAttribute('data-allocated'),
+      text: element.textContent,
+    }));
+    if (treeResult.status !== 'pass') throw new Error(treeResult.text ?? 'Tree browser evidence failed');
+    const accessibleTree = page.getByRole('img', {
+      name: 'Synthetic browser evidence allocation; 40 allocated passive nodes',
+    });
+    if (await accessibleTree.count() !== 1) throw new Error('Passive tree is not exposed with its accessible name');
+    const screenshot = await page.locator('#tree-host').screenshot({ animations: 'disabled' });
+    const screenshotSha256 = createHash('sha256').update(screenshot).digest('hex');
+    if (screenshotSha256 !== treeScreenshotSha256) {
+      throw new Error(
+        `Passive tree visual baseline changed: expected ${treeScreenshotSha256}, got ${screenshotSha256}`,
+      );
+    }
+    console.log(`PoE 2 Chromium tree: ${JSON.stringify({ ...treeResult, screenshotSha256 })}`);
   } finally {
     await bounded(browser.close(), 5_000, 'Timed out closing Chromium context');
   }
