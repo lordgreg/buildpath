@@ -44,7 +44,7 @@ export function ItemTooltipContent({
   return (
     <div>
       <span className="mb-1 block text-[9px] uppercase tracking-[0.14em] text-gold-400">
-        {unique ? 'Unique gear recommendation' : 'Build gear recommendation'}
+         {unique ? 'Suggested unique — not measured' : 'Build gear recommendation'}
       </span>
       {uniqueName && <strong className={`block ${colour}`}>{uniqueName}</strong>}
       <span className={`block ${colour}`}>{item.base}</span>
@@ -93,10 +93,16 @@ function uniqueSlotMatches(uniqueSlot: string, gearSlot: string): boolean {
   }
 }
 
-export function uniqueNameForItem(item: GearItem | undefined, uniques: readonly UniqueRef[]): string | undefined {
+export function uniqueNameForItem(
+  item: GearItem | undefined,
+  uniques: readonly UniqueRef[],
+  checkpointBand?: string,
+): string | undefined {
   if (!item || item.rarity !== 'UNIQUE') return undefined;
   const matches = uniques.filter((unique) =>
-    unique.baseType === item.base && uniqueSlotMatches(unique.slot, item.slot),
+    unique.baseType === item.base &&
+    uniqueSlotMatches(unique.slot, item.slot) &&
+    (unique.from !== 'pinnacle' || checkpointBand === 'pinnacle'),
   );
   return matches.length === 1 ? matches[0]?.displayName : undefined;
 }
@@ -248,10 +254,12 @@ export default function InventoryPanel({
   gear,
   flasks = [],
   uniques = [],
+  checkpointBand,
 }: {
   gear: GearItem[];
   flasks?: FlaskChoice[];
   uniques?: readonly UniqueRef[];
+  checkpointBand?: string;
 }) {
   const { bySlot, jewels } = splitGear(gear);
   const flaskSlots = Array.from({ length: FLASK_COUNT }, (_, index) => flasks[index]);
@@ -286,7 +294,7 @@ export default function InventoryPanel({
               key={entry.slot}
               entry={entry}
               item={bySlot.get(entry.slot)}
-              uniqueName={uniqueNameForItem(bySlot.get(entry.slot), uniques)}
+              uniqueName={uniqueNameForItem(bySlot.get(entry.slot), uniques, checkpointBand)}
               tall={'tall' in entry && entry.tall}
             />
           ))}
@@ -316,7 +324,7 @@ export default function InventoryPanel({
                       <ItemTooltipContent
                         item={jewel}
                         slotLabel={jewel.slot}
-                        uniqueName={uniqueNameForItem(jewel, uniques)}
+                        uniqueName={uniqueNameForItem(jewel, uniques, checkpointBand)}
                       />
                     }
                   >

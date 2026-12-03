@@ -387,6 +387,7 @@ export default function BuildPage() {
                       gear={gate.gear}
                       flasks={showFlasks ?? []}
                       uniques={[...build.uniques.core, ...build.uniques.optional]}
+                      checkpointBand={gateKey === 'pinnacle' ? 'pinnacle' : undefined}
                     />
                   </div>
                 </section>

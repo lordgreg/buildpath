@@ -57,10 +57,30 @@ describe('InventoryPanel gear tooltip labels', () => {
       rarity: 'UNIQUE',
     }, 'Doryani’s Catalyst');
 
-    expect(html).toContain('Unique gear recommendation');
+    expect(html).toContain('Suggested unique — not measured');
     expect(html).toContain('Doryani’s Catalyst');
     expect(html).toContain('Blood Sceptre');
     expect(html).toContain('(70-100)% increased Spell Damage');
+  });
+
+  it('does not present a pinnacle-only unique as a measured earlier-checkpoint item', () => {
+    const item: GearItem = {
+      slot: 'Weapon 1',
+      base: 'Blood Sceptre',
+      mods: [],
+      budget: 'trade',
+      ilvl: 86,
+      rarity: 'UNIQUE',
+    };
+    const uniques = [{
+      displayName: 'Doryani’s Catalyst',
+      slot: 'weapon',
+      baseType: 'Blood Sceptre',
+      from: 'pinnacle' as const,
+    }];
+
+    expect(uniqueNameForItem(item, uniques, 'maps-red')).toBeUndefined();
+    expect(uniqueNameForItem(item, uniques, 'pinnacle')).toBe('Doryani’s Catalyst');
   });
 
   it('does not infer a unique name from the base alone', () => {
@@ -73,7 +93,7 @@ describe('InventoryPanel gear tooltip labels', () => {
       rarity: 'UNIQUE',
     });
 
-    expect(html).toContain('Unique gear recommendation');
+    expect(html).toContain('Suggested unique — not measured');
     expect(html).not.toContain('Doryani’s Catalyst');
     expect(html).toContain('Blood Sceptre');
     expect(html).toContain('(70-100)% increased Spell Damage');
