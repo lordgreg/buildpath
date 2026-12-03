@@ -829,8 +829,8 @@ export default function TreeThumbnail({
 
       <p className="sr-only" aria-live="polite">
         {previousTree
-          ? 'Tree comparison: green nodes are newly allocated, gold nodes are retained, and red outlined nodes were refunded since the previous validated checkpoint.'
-          : 'No previous validated checkpoint is available for comparison. The allocation is shown without change highlighting.'}
+          ? 'Tree comparison: green nodes are newly allocated, gold nodes are retained, and red outlined nodes were refunded since the comparison checkpoint.'
+          : 'No comparison checkpoint is available. The allocation is shown without change highlighting.'}
       </p>
       <ul aria-label="Tree allocation changes" className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-zinc-400">
         {previousTree ? (
@@ -840,7 +840,7 @@ export default function TreeThumbnail({
             <li><span className="text-rose-300">○</span> Refunded</li>
           </>
         ) : (
-          <li>No previous validated checkpoint — change highlighting is unavailable.</li>
+          <li>No comparison checkpoint — change highlighting is unavailable.</li>
         )}
       </ul>
 

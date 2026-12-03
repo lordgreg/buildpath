@@ -9,6 +9,7 @@ import {
   currentStep,
   measuredFallback,
   resolveStepId,
+  stepRangeLabel,
   stepView,
 } from '../core/builds/stepView.ts';
 import { BANDITS } from '../meta/pantheon.ts';
@@ -27,6 +28,7 @@ import BuildChangelog from './build/BuildChangelog.tsx';
 import GateReport from './build/GateReport.tsx';
 import PobCode from './build/PobCode.tsx';
 import StepPicker from './build/StepPicker.tsx';
+import { checkpointTreeOptions, resolveCheckpointTree } from './treeProgression.ts';
 import { catalogueStep } from './buildsCatalogue.ts';
 import { buildGuideTitle } from './buildTitle.ts';
 import { APP_VERSION } from '../version.ts';
@@ -154,6 +156,16 @@ export default function BuildPage() {
   const [stepOverride, setStepOverride] = useState<string | null>(
     () => hashParam('step'),
   );
+  /**
+   * Which earlier checkpoint the displayed tree is compared against. Held in
+   * memory only: a comparison is a reading aid, not part of the guide URL, and
+   * the `context` makes a choice from another build or gate fall back to the
+   * nearest earlier checkpoint instead of comparing the wrong trees.
+   */
+  const [comparisonChoice, setComparisonChoice] = useState<{
+    context: string;
+    gateKey: string;
+  } | null>(null);
   const [activeSection, setActiveSection] = useState<string>('introduction');
 
   useEffect(() => {
@@ -223,12 +235,14 @@ export default function BuildPage() {
   const flatSteps = roots.flatMap((root) => root.steps);
   const stepIndex = flatSteps.findIndex((entry) => entry.id === step);
   const nextStep = stepIndex >= 0 ? flatSteps[stepIndex + 1] : undefined;
-  const previousTree = flatSteps
-    .slice(0, Math.max(stepIndex, 0))
-    .reverse()
-    .filter((entry) => entry.measured)
-    .map((entry) => build.gates?.[entry.gateKey ?? entry.id])
-    .find((entry) => entry?.pass && entry.tree)?.tree;
+  const comparisonContext = `${build.id}:${gateKey}`;
+  const comparisonOptions = checkpointTreeOptions(flatSteps, gateKey, build.gates);
+  const comparisonTree = resolveCheckpointTree(
+    comparisonOptions,
+    comparisonChoice?.context === comparisonContext
+      ? comparisonChoice.gateKey
+      : null,
+  );
   const builderHash = `#mode=build&build=${build.id}&phase=leveling&strictness=soft`;
   const filterLinks = [
     { label: 'Leveling · Soft', href: `${builderHash}` },
@@ -366,11 +380,39 @@ export default function BuildPage() {
                   >
                     Passive Tree at level {gate.level}
                   </h3>
+                  {comparisonOptions.length > 0 && comparisonTree && (
+                    <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
+                      <label
+                        htmlFor="tree-comparison"
+                        className="uppercase tracking-[0.14em] text-zinc-400"
+                      >
+                        Compare with
+                      </label>
+                      <select
+                        id="tree-comparison"
+                        value={comparisonTree.gateKey}
+                        onChange={(event) =>
+                          setComparisonChoice({
+                            context: comparisonContext,
+                            gateKey: event.target.value,
+                          })
+                        }
+                        className="rounded border border-ink-600 bg-ink-900 px-2 py-1 text-xs text-zinc-200 focus:border-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+                      >
+                        {comparisonOptions.map((option) => (
+                          <option key={option.gateKey} value={option.gateKey}>
+                            {option.label}
+                          </option>
+                        ))}
+                      </select>
+                      <span className="text-zinc-400">earlier passing checkpoint</span>
+                    </div>
+                  )}
                   <div className="mt-3">
                     <TreeThumbnail
                       tree={gate.tree}
-                      previousTree={gate.pass ? previousTree : undefined}
-                      label={step}
+                      previousTree={gate.pass ? comparisonTree?.tree : undefined}
+                      label={measuredStep ? stepRangeLabel(measuredStep) : step}
                       route={build.tree?.route?.[gateKey]}
                     />
                   </div>
