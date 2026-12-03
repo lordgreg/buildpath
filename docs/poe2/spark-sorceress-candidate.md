@@ -34,6 +34,14 @@ The Stormweaver comparison has the same modeled EHP and slightly higher mana
 regeneration, but lower hit DPS at both checkpoints. Chronomancer is preferred
 as the stronger balanced result, not as a global optimum.
 
+Pinned verification found that the serialized Chronomancer codes used
+`Sorceress2` in PoB2's numeric `ascendClassId` field, causing the parser to load
+them as unascended. The corrected codes use numeric ascendancy ID `2` and were
+remeasured with pinned PoB2. They report Sorceress / Chronomancer with the same
+allocations and measured values; the original and corrected code hashes are
+retained in the comparison evidence. The separate unascended baseline remains
+unchanged.
+
 ## Evidence and limits
 
 - [`spark-sorceress-optimized-strong-candidate.json`](../../src/poe2/builds/experiments/spark-sorceress-optimized-strong-candidate.json)

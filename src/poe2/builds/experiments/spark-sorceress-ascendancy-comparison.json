@@ -881,10 +881,11 @@
             "errors": [],
             "unsupportedMechanics": []
           },
-          "inputSha256": "546d2d6cb77c164b7dcaaab3e1312ebcf5ff672afe9699d4dae2ea5e55500316",
-          "inputXmlSha256": "546d2d6cb77c164b7dcaaab3e1312ebcf5ff672afe9699d4dae2ea5e55500316",
-          "pobCode": "eJy9V99v2zYQftdfQRAo9lB2FinqV2GncNzMDZB0hZW1jwMjnR0iFKlRVFb_94MoO3bktGs7rC8E777j3XckTzxN33yuFXoA20qjZ5j-GmIEujSV1JsZ_uPmt1cZfnMWTD8Id_f7-ryTqkfYWYDQ1EvoQcLf16aCGb5ZXVxgVCrRtu9FDTNcGFuChbbFqLwTVpQO7BU8gJp3zgxr1kK1gJETdgPu455G-CfFqBZSF6a8B7e0pmtmmGIk2hJ0tTiEeG80YKR6pzPMGZ54ZsW9VKpFonTyAbxQgOsd9OgeL8AhWR20e70PPD8sXQhVtj76CPA60OJWQTXDznbw6Amh6RJqVJpO-7joQVgptLusZrhohL3HSIsaigbKR8UuCRpi9FcnlHTbGQ4xavtQj-s-KLEFuw-7VOZWKLoLjjZQ94bX4EQlnJhcOqjbybIfPOEl1LtYT1lPvoX2SjSyWojWSb0puqYx1h0n4WG0w9HlIZ0vZTO4OPb6w7kNrpZQz20pNNxA3ZgfynFhtLNGKajeQutsVzpp9DPJHuzQkeG35vxslP-e_LNuv7gN0-FK7Apisq8IXz6D1Pq5D7WrpH6-LyQP-Prh-GwlrHTb1-h6vrxcBIVs7ozur8EnoavgJUXOIF_3yKyRUAoVDfSjjxLQ-AWSurQgWqjQtdACrWADGqzoM0Ar4SCY-pyPotJD1NV8dRFciUa2aF53CtxTwS_x4V8jzoKXLOz5XGoHSskN6BKCKPx3CicM2IhBIZrmTlpAK6k3I2nMIfYcavFZ1l2NruQanueV_QCvaMRr1d1uBxaH2c_kE4_4vIPPYPvFTsEg_NKilbmF4GX2HA3-olf-5vcSWtk60VPZ6xdGVc_pr-TmzvlLeABPqCUjaktlTI0-ylZsIPgky3uw6EYKK75K7blQ38v7hFo6ova2a-_R0oq2CQrhpEZLZR6g_Sqx79mbLxE-IZaNiM3bO3RjQVRBIdU9KpRsGrBfJ_a_HGY-vmdCAVoYWwVXUoNG56DcTz3HQ4OBnHQKZvgtrEWnHD6bFso4_6DMcF-QiGIk3fCV75uYE5wd8GiEfwLRGH3sgY8shg_hAacj_NxUWzS3tenswSgeGb0DVR87SUb4cB8PeHoSxLgjOBvDoI6c5z062W3ibja8RzcWYN_Y-bf40NQ1UCJtKuibtTjNCU3jmNCMJYSxmJOI0ZhEjDPCWRgRnkY5SZIsIVmc5CTnWUwoTULejykjNEqTnNAsSTNCs4zHhDHKU8JYRDlhOQ8zwvI4ZITlSR6TKIx4QiKaZRmJaB6HJOJRGJIoi6KMRHkYpYTTKGWE0zyJCWdplBAeUZYRHvk5z1La8wpTwrMwCgnPQ56QmNKMk5jTvB85T0kcx2E_Zv2YhDwmccJoQuIsYjlJwiSLSUJpnpCE8SjByFmAo-463rXpwznt5tqB1ULtdEedtm9d9q0869vg1oHdXqzXULp2hndN96Q_Gj9bGL2Wm90pDcLT_vtRt3_Kp5e66RzSXX0LdoZfRSHe3Qv7WFofQAvltkctzNNF_HENaKi3_nU7MW6d9X8256b_Kzkyv2y9arJviB4pDrkN4lkwnZz8Cf0DgDAtfw==",
-          "codeSha256": "1d79f7158c0274ceda23446b6cd66053b5a3a3ae904103b509096cb2f928a1f1"
+          "inputSha256": "86015197f3ade6d0684565b7fddb21723500a6f65d6c39f71fb10713b35866f4",
+          "inputXmlSha256": "86015197f3ade6d0684565b7fddb21723500a6f65d6c39f71fb10713b35866f4",
+          "pobCode": "eJy9V21v2zYQ_q5fQRAo9qHsLErUW2GncNzMNZB0hZW1HwdGOjtEKFKjqKz-94Mo-SVy2rUd1i8E757j3XMkTzxN33yuJHoE0witZpj-6mMEqtClUNsZ_uP2t1cpfnPhTT9we__75rIVskOCCw-hqZPQo4C_b3QJM3y7vrrCqJC8ad7zCmY416YAA02DUXHPDS8smGt4BDlvre7XbLhsACPLzRbsxz0N_0-KUcWFynXxAHZpdFvPMMWINwWocnEM8V4rwEh2TmeYBXjimOUPQsoG8cKKR3BCDrZz0KF7PAeLRHnU7vUu8Py4dMFl0bjoI8DpQPE7CeUMW9PCwRNC0yVUqNCtcnHRIzeCK7sqZzivuXnASPEK8hqKg2JIgvoY_dVyKexuhn2Mmi7UYd0HyXdg9mGXUt9xSYfgaAtVZ3gDlpfc8snKQtVMlt3gCC-hGmI9ZT35FtprXotywRsr1DZv61obe5qEg9GAo9UxnS9l07s49frDufWullDNTcEV3EJV6x_KcaGVNVpKKN9CY01bWKHVM8ke7dCJ4bfm_GyU_578s26_uA3T_koMBTHZV4Qrn15q3NyFGiqpm-8LyQGufhi-WHMj7O41upkvVwsvF_W9Vt01-MRV6b2kyGrk6h7pDeJSoryGbnRRPBq9QEIVBngDJbrhiqM1bEGB4V0GaM0teFOX80lUeoy6nq-vvGteiwbNq1aCfSq4JS78a8QC72Xgd3xWyoKUYguqAC_0_53CGYNgxCDndX0vDKC1UNuRNOYQOQ4V_yyqtkLXYgPP80p_gFc44rVu73Y9i-PsZ_KJRnzewWcw3WIroRd-adBa34H3Mn2OBnvRKX9zewmNaCzvqOz1Cy3L5_TXYntv3SU8gmfU4hG1pdS6Qh9Fw7fgfRLFAxh0K7jhX6X2XKjv5X1GLRlRe9s2D2hpeFN7ObdCoaXUj9B8ldj37M2XCJ8RS0fE5s09ujXASy8X8gHlUtQ1mK8T-18OMxvfMy4BLbQpvWuhQKFLkPannuOxwUBWWAkz_BY2vJUWX0xzqa17UGa4K0hEMRK2_8p3TcwZHhzxcIR_Al5rdeqBjSz6D-ERpyP8Upc7NDeVbs3RKBoZvQNZnTqJR3h_H494chZE2xM4HcMgT5xnHToZNnGY9e_RrQHYN3buLT42dTUUSOkSumYtSjJCkygiNA1iEgQRI2FAIxIGLCAs8EPCkjAjcZzGJI3ijGQsjQilsc-6MQkIDZM4IzSNk5TQNGURCQLKEhIEIWUkyJifkiCL_IAEWZxFJPRDFpOQpmlKQppFPglZ6PskTMMwJWHmhwlhNEwCwmgWR4QFSRgTFtIgJSx0c5YmtOPlJ4SlfugTlvksJhGlKSMRo1k3MpaQKIr8bky7MfZZRKI4oDGJ0jDISOzHaURiSrOYxAELY4ysATjprqOhTe_PaZgrC0ZxOehOOu3-UqKKNxbM7mqzgcI2Mzz02pPuRNxsodVGbIfD6YWnbfdBt3_BpytVtxaptroDM8OvQh8P18EcKuoDKC7t7qRzebqIHdaAgmrnHrUz48Ya90NzqbufkRPzVeNUk30fdKDY59aLF950cvYD9A_wbinG",
+          "codeSha256": "8c64fb8ec878cf9c95956859acb3816cd527edea7432cca68f32ad864cb89421",
+          "originalCodeSha256": "1d79f7158c0274ceda23446b6cd66053b5a3a3ae904103b509096cb2f928a1f1"
         },
         "Stormweaver": {
           "ascendancy": "Stormweaver",
@@ -2765,11 +2766,12 @@
             "errors": [],
             "unsupportedMechanics": []
           },
-          "inputSha256": "d5503a54ac3b390e4d5fdd80e7075c2d0a970d9293066c4a777411eb00351f73",
-          "inputXmlSha256": "d5503a54ac3b390e4d5fdd80e7075c2d0a970d9293066c4a777411eb00351f73",
-          "pobCode": "eJy1V11v2zYUfdevIAT0KXczvyUWdoY0bb0A6VbY2fo4MNKNI4SiPIrKln8_ULZj10637uuFIO-5vOdciqR4p9_93jryiKFvOj_L2bc0J-irrm78apb_dPP-mzL_7jybfrTx_se7N0PjEsLPM0Km44g8Nvjbh67GWX6zePcuJ5Wzff-DbXGWL7tQYcC-z0l1b4OtIoZrfER3McRuM-fOuh5zEm1YYfx5J4P-wnLS2sYvu-oB4zx0w3qWs5zYvkJfX-4pfug85sSloLPc0HwyKls-NM71xFaxecRxsMSYAiR0hy8xkqbeW3f2kfhiP_XSuqof2Y-A0Ybe3jqsZ3kMAz5HImQ6x5ZU3eBHXvJoQ2N9vKpn-XJtw0NOvG1xucbq2bBNgtOc_DpY18SnWU5z0ieq53kfnX3CsKOdu-7WOrYlJytsk-MHjLa20U6uIrb9ZJ6aUfAc2y3X56onXyN7YddNfWn72PjVclivuxAPkxhhssXJ1XM67EvZbEIcRv3HuW1CzbG9CJX1eIPtuvtHOV52PobOOazfYh_DUMWm8y8ku_cjB45fm_OLLP8--RfDfnEZppstsT0Qk92JGI_PZtSP_ZFqe5JSf3eQRmA8PzI_X9jQxKfX5MPF_Ooyex-aVVOTT9bX2ZkgsSPjoSfdHbHOkeUaUztSZFK9Io2vAtoea_LBeksWuEKPwSb5ZGEjZtMx4QNKdkx5bddNTy7awWHMzhRNpFc-onPNCn2FJxH4PsLiYvEuW9r1-r4JSBaNXx2NxkljCq9JYbIzeRI-U1-RxokGcaRhMdw-bRj3vf-LWx1x_2z7mOZGh9mycQ9k0d1idsaMSnyt_b1ph5ZcN3eYnQn1KhnfjwuEfdNHm3Ts7Jedq1-yXzer--jT7bAHT3TpI11z13VtulZ-HTD71FQPGMhNY4PNzthmLV7U9hLX3xV-oq040vZ26B_IPNh-nS1tbDyZu-4R-z9X9ndW50uKT5SVR8ou-ntyE9DWm2-5dM16jeEvlP0v39O8tM8uu1Bn141HT96gi9kZ01_eZv_1p9z_9klsosNZ_hbv7OBifj5dui6O1_ws_4R23XnCctLEze0r88lnHpvbZo-zIzyd38P5_CWc73FxhL_p6idyEdpuCHsndeT0Pbr2UIQ-wjdbco8XJyRdPIDLYxjdQXCT0Ml2Ebe9zV_iJiDunlvjH3L_1FpjRXxXY3pCSQlMFQaYpgJYoRSwkmvgXEngUmrgheAgOFMguOQgSi5AUmVAcipAFsKA1qWGQlIFpdIGjCwVGMUoMMoMB0aVSm0hGDCmqUxtwYGJQpap1QaY1KoEpiQtgWltFDBdGAqs1EUJrCylAs6KpIczWQDngsnUKgOca8OA85Iz4JJxClzq5KOUSm3JC-BamRJ4YQwFbhILN4py4CZxcVNoAYIKqUFQpRQIVpYlCGYUBcELykBIQSkIWbAChBY0LYUQJYhSMwnCUFGAMDKtDqPcgGSi4CCZ0WpcqtQWQoMUjJcgRdIsxWiRZcFAaipkWk9agCx08i-poCANlRqk4ZyCopwZUIyVEhSnSoASnBaghNEUlGRGgpJSFqAUlwyUUglVZWo1lQqU5kyDKhijoErBDSiTvrwyWmjQVJcKNKO8AM2Y0aCZ4Ro0Z8qA5jL58FIy0EoYkZMYEA9KBLWtNTbbetv3EYO3bms7KBfG99euHuHpLd9HDE_v7u6wiv0s31YOk7STx95l5--a1XZTbwafFxHPtt2TZHrl10MkfmhvMczybzTNt8coPN9EH9FbF58O3mGfTzLPc9Bj-zT--U-c-xjG8uxNl0qrA_erfjRNdq-6Z4mb3DbD82w6OSnn_gBCMEXg",
-          "codeSha256": "bf38be4fda44ff668ab2aff6e0d409e49946fea6126bbcddc323a7eede84b6d9",
-          "progressionValid": true
+          "inputSha256": "726d8d973eace63a7bedbbf23493d74e702208d6d3268ec3a159dc17d60b64d3",
+          "inputXmlSha256": "726d8d973eace63a7bedbbf23493d74e702208d6d3268ec3a159dc17d60b64d3",
+          "pobCode": "eJy1V9ty2zYQfedXYDiTJ28r3ElkJHccJ1E947QZyW0eOzC5ljkGLwVBt_77DkjJUiSnTW8vGGDPYs9ZEAsC8-9-rx15RN9XbbNI2bc0JdgUbVk1m0X60837b_L0u_Nk_tGG-x_v3gyViwg_TwiZjyPyWOFvH9oSF-nN6t27lBTO9v0PtsZFum59gR77PiXFvfW2COiv8RHdxRDaac6ddT2mJFi_wfDzTgb9haWktlWzbosHDEvfDt0iZSmxfYFNebmn-KFtMCUuBl2khqazUdn6oXKuJ7YI1SOOgzWGGCCiO3yNgVTl3rqzj8QX-6mX1hX9yH4EjDZs7K3DcpEGP-BzJELmS6xJ0Q7NyEsera9sE67KRbrurH9ISWNrXHdYPBu2SXCakl8H66rwtEhpSvpI9Tzvo7NP6He0S9feWse25GSDdXT8gMGWNtjZVcC6ny1jMwpeYr3l-lz17Gtkr2xXlZe2D1WzWQ9d1_pwmMQIky1Orp7TYV_KZgpxGPUf5zaFWmJ94Qvb4A3WXfuPcrxsm-Bb57B8i33wQxGqtnkh2b0fOXD82pxfZPn3yb8Y9ovLMJ-2xLYgZruKGMtnGvVjf6TaVlLs7wppBMb6ken5yvoqPL0mHy6WV5fJe19tqpJ8sk2ZnAkSWjIWPWnviHWOrDuM7UiRSPWKVE3h0fZYkg-2sWSFG2zQ2yifrGzAZD4mfEDJjimvbVf15KIeHIbkTNFIetUEdK7aYFPgSQS-j7C6WL1L1rbr7iuPZFU1m6PROGlM4TXJTHImT8In6ivSONEgjjSshtuniXHf-7-41RH3z7YPcW5wmKwr90BW7S0mZ8yoyFfb36t6qMl1dYfJmVCvovH9uEDYV32wUcfOftm68iX7dbW5D008HfbgiS59pGvp2raOx8qvAyafquIBPbmprLfJGZvW4kVtL3H9XeEn2rIjbW-H_oEsve27ZG1D1ZClax-x_3Nlf2d1vqT4RFl-pOyivyc3Hm05fcu1q7oO_V8o-1--p3lpn122vkyuqwYb8gZdSM6Y_vI2-68_5f63T0IVHC7St3hnBxfS8_natWE85hfpJ7Rd2xCWkipMp69MZ595TKfNHmdHeKzfw_n8JZzvcXGEv2nLJ3Lh63bweyd15PQ9uvpQhD7Cpy25x7MTkjYcwPkxjO4guInobLuI2970l7jxiLvr1viH3F-1OixI05YYr1BSAlOZAaapAJYpBSznGjhXEriUGngmOAjOFAguOYicC5BUGZCcCpCZMKB1riGTVEGutAEjcwVGMQqMMsOBUaVimwkGjGkqY5txYCKTeWy1ASa1yoEpSXNgWhsFTGeGAst1lgPLc6mAsyzq4UxmwLlgMrbKAOfaMOA85wy4ZJwClzr6KKVim_MMuFYmB54ZQ4GbyMKNohy4iVzcZFqAoEJqEFQpBYLleQ6CGUVB8IwyEFJQCkJmLAOhBY1LIUQOItdMgjBUZCCMjKvDKDcgmcg4SGa0GpcqtpnQIAXjOUgRNUsxWmSeMZCaChnXk2YgMx39cyooSEOlBmk4p6AoZwYUY7kExakSoASnGShhNAUlmZGgpJQZKMUlA6VURFUeW02lAqU506AyxiioXHADysQvr4wWGjTVuQLNKM9AM2Y0aGa4Bs2ZMqC5jD48lwy0EkakJHjEgyeC2r41pm297TcBfWPd1nbwXJgqkNS2D-if3t3dYRH6Rbp9MMziBh57l21zV222e3kafP52eLbtbiLzq6YbAmmG-hb9Iv1G03RbPf75APqIjXXh6eD69fkk8zwHG6yfxh_-iXMf_Pgqe9PGF9WB-1U_mma7y9yzxCm3aXiezGcnr7g_ANc-Qic",
+          "codeSha256": "abdf9b48fffa1aff612e36964024fc749cba913adebefd9955360cb20f296862",
+          "progressionValid": true,
+          "originalCodeSha256": "bf38be4fda44ff668ab2aff6e0d409e49946fea6126bbcddc323a7eede84b6d9"
         },
         "Stormweaver": {
           "ascendancy": "Stormweaver",
@@ -3493,6 +3495,22 @@
           "codeSha256": "6ef7b2798d8f609b7526ad29bf855f9119cfbda7b81b6a91c48b161955abdfba",
           "progressionValid": true
         }
+      }
+    }
+  },
+  "chronomancerIdentityCorrection": {
+    "reason": "The prior serialized PoB2 XML placed the Sorceress Chronomancer internal name in numeric ascendClassId, so pinned PoB2 loaded the selected nodes but identified the build as unascended. Re-exported with the pinned tree numeric ascendClassId 2 and remeasured.",
+    "preserved": "The corrected codes retain the same passive allocations, enabled gem names, equipment requirement names, and measured metrics; pinned PoB2 now reports Sorceress / Chronomancer.",
+    "checkpoints": {
+      "campaign": {
+        "originalCodeSha256": "1d79f7158c0274ceda23446b6cd66053b5a3a3ae904103b509096cb2f928a1f1",
+        "codeSha256": "8c64fb8ec878cf9c95956859acb3816cd527edea7432cca68f32ad864cb89421",
+        "inputSha256": "86015197f3ade6d0684565b7fddb21723500a6f65d6c39f71fb10713b35866f4"
+      },
+      "endgame": {
+        "originalCodeSha256": "bf38be4fda44ff668ab2aff6e0d409e49946fea6126bbcddc323a7eede84b6d9",
+        "codeSha256": "abdf9b48fffa1aff612e36964024fc749cba913adebefd9955360cb20f296862",
+        "inputSha256": "726d8d973eace63a7bedbbf23493d74e702208d6d3268ec3a159dc17d60b64d3"
       }
     }
   }
