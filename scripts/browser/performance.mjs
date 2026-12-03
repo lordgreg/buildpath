@@ -1,6 +1,7 @@
-import { readdir, readFile, stat } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
+import os from 'node:os';
 import { createRequire } from 'node:module';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { brotliCompressSync, gzipSync } from 'node:zlib';
 import { createServer } from 'node:net';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +18,19 @@ const iterations = Number(process.env.PERF_ITERATIONS ?? 5);
 if (!Number.isInteger(iterations) || iterations < 1) {
   throw new Error('PERF_ITERATIONS must be a positive integer');
 }
+
+const buildEnvironment = { ...process.env, DEPLOY_ENV: 'production' };
+delete buildEnvironment.VITE_POE2_BETA_CANDIDATE;
+const npmArgs = process.env.npm_execpath
+  ? [process.env.npm_execpath, 'run', 'build']
+  : ['run', 'build'];
+const build = spawnSync(process.env.npm_execpath ? process.execPath : 'npm', npmArgs, {
+  cwd: repository,
+  env: buildEnvironment,
+  stdio: 'inherit',
+});
+if (build.error) throw build.error;
+if (build.status !== 0) throw new Error(`Production build failed with status ${build.status}`);
 
 async function unusedPort() {
   const server = createServer();
@@ -45,10 +59,12 @@ async function javascriptAssets(directoryPath) {
 }
 
 const port = await unusedPort();
+const previewEnvironment = { ...process.env, DEPLOY_ENV: 'production' };
+delete previewEnvironment.VITE_POE2_BETA_CANDIDATE;
 const preview = spawn(process.execPath, [
   path.join(repository, 'node_modules/vite/bin/vite.js'),
   'preview', '--host', '127.0.0.1', '--port', String(port), '--strictPort',
-], { cwd: repository, stdio: ['ignore', 'pipe', 'inherit'] });
+], { cwd: repository, env: previewEnvironment, stdio: ['ignore', 'pipe', 'inherit'] });
 let previewOutput = '';
 preview.stdout.setEncoding('utf8');
 preview.stdout.on('data', (chunk) => { previewOutput += chunk; });
@@ -56,18 +72,23 @@ let browser;
 try {
   const baseUrl = `http://127.0.0.1:${port}`;
   const deadline = Date.now() + 15_000;
+  let previewReady = false;
   while (Date.now() < deadline) {
     if (preview.exitCode !== null) throw new Error(`Vite preview exited: ${previewOutput}`);
     try {
       const response = await fetch(`${baseUrl}/filter.html`);
-      if (response.ok) break;
+      if (response.ok) {
+        previewReady = true;
+        break;
+      }
     } catch {}
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
+  if (!previewReady) throw new Error(`Vite preview did not become ready: ${previewOutput}`);
   browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   const routes = [
-    { name: 'poe1-builder', path: '/filter.html' },
-    { name: 'poe2-local-beta-guides', path: '/poe2-builds.html' },
+    { name: 'poe1-builder', path: '/filter.html', expectedHeading: 'Filter' },
+    { name: 'poe2-production-guides-route', path: '/poe2-builds.html', expectedHeading: 'Path of Exile 2 Guides' },
   ];
   const measurements = [];
   for (const route of routes) {
@@ -76,13 +97,28 @@ try {
       const page = await context.newPage();
       const failures = [];
       page.on('pageerror', (error) => failures.push(error.message));
+      page.on('console', (message) => {
+        if (message.type() === 'error') failures.push(`console: ${message.text()}`);
+      });
+      page.on('requestfailed', (request) => {
+        failures.push(`request failed: ${request.method()} ${request.url()} (${request.failure()?.errorText ?? 'unknown'})`);
+      });
       const response = await page.goto(`${baseUrl}${route.path}`, { waitUntil: 'load' });
       await page.waitForTimeout(500);
       const data = await page.evaluate(() => {
         const nav = performance.getEntriesByType('navigation')[0];
+        const main = document.querySelector('main');
+        if (!nav || !main) throw new Error('Route did not render a main landmark and navigation timing entry');
+        const headings = [...document.querySelectorAll('h1')].map((heading) => heading.textContent?.trim() ?? '');
         const resources = performance.getEntriesByType('resource')
           .filter((entry) => entry.initiatorType === 'script' && entry.name.endsWith('.js'));
         return {
+          title: document.title,
+          headings,
+          canonicalUrl: document.querySelector('link[rel="canonical"]')?.href ?? null,
+          robots: document.querySelector('meta[name="robots"]')?.content ?? null,
+          visibleMainText: main.innerText.trim().replace(/\s+/g, ' ').slice(0, 400),
+          documentReadyState: document.readyState,
           domInteractiveMs: Math.round(nav.domInteractive),
           domCompleteMs: Math.round(nav.domComplete),
           loadEventEndMs: Math.round(nav.loadEventEnd),
@@ -95,10 +131,19 @@ try {
           })),
         };
       });
-      if (response?.status() !== 200 || failures.length > 0) {
+      if (
+        response?.status() !== 200 ||
+        data.documentReadyState !== 'complete' ||
+        !data.headings.includes(route.expectedHeading) ||
+        new URL(data.canonicalUrl ?? 'http://invalid').pathname !== route.path ||
+        data.robots?.includes('noindex') ||
+        failures.length > 0
+      ) {
         await context.close();
         throw new Error(
-          `${route.name} failed: HTTP ${response?.status() ?? 'no response'}; ` +
+          `${route.name} failed: HTTP ${response?.status() ?? 'no response'}, ` +
+          `readyState ${data.documentReadyState}, headings ${JSON.stringify(data.headings)}, ` +
+          `canonical ${data.canonicalUrl}, robots ${data.robots}; ` +
           `page errors: ${failures.join('; ') || 'none'}`,
         );
       }
@@ -125,10 +170,16 @@ try {
       node: process.version,
       platform: process.platform,
       architecture: process.arch,
+      osRelease: os.release(),
+      cpuModel: os.cpus()[0]?.model ?? 'unknown',
+      logicalCpuCount: os.cpus().length,
+      totalMemoryBytes: os.totalmem(),
       browser: browser.version(),
       viewport: '1365x900',
       iterations,
       deployEnv: 'production',
+      candidateMode: 'disabled',
+      browserMode: 'headless, fresh context per sample',
       baseUrl,
     },
     routes: measurements,
