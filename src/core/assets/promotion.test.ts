@@ -55,6 +55,31 @@ describe('registry promotion boundary', () => {
     ], 'poe1')).toThrow('requires a non-empty format');
   });
 
+  it('leaves existing registry bytes unchanged when candidate validation fails', async () => {
+    let registryFile = JSON.stringify({
+      meta: { version: '1.0.0', generatedAt: '2026-01-01T00:00:00Z' },
+      assets: { poe2: { 'keep-poe2': poe2Asset } },
+    });
+    const before = registryFile;
+    const staged = new Map<string, string>();
+    const io: PromotionIo = {
+      async readFile() { return registryFile; },
+      async writeFile(path, contents) { staged.set(path, contents); },
+      async rename(from) { registryFile = staged.get(from)!; },
+      async unlink(path) { staged.delete(path); },
+    };
+
+    await expect(promotion.promoteLastValidRegistry({
+      registryPath: 'registry',
+      candidate: [{ ...asset, id: 'invalid id' }],
+      game: 'poe1',
+      provider: { providerId: 'source', fixtureOnly: false },
+      requires: ['cache'],
+    }, io)).rejects.toThrow('invalid characters');
+    expect(registryFile).toBe(before);
+    expect(staged.size).toBe(0);
+  });
+
   it('preserves the old registry when the staged write fails', async () => {
     let snapshot = 'last-valid';
     const io: PromotionIo = {
