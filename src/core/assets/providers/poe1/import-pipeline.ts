@@ -38,15 +38,19 @@ const isRepresentation = (value: unknown): value is AssetRepresentationMeta => {
 /** Run the committed offline synthetic inputs; no external discovery is performed. */
 export function importPoe1SyntheticFixtures(
   data: FixtureData = fixtureData as unknown as FixtureData,
-  inventory: CanonicalInventory = canonicalInventory as unknown as CanonicalInventory,
+  inventory?: unknown,
 ): Poe1SyntheticImportReport {
-  if (!inventory || typeof inventory.version !== 'string' || !inventory.version ||
-      !inventory.mappings || typeof inventory.mappings !== 'object' ||
-      !Array.isArray(inventory.expectedIds)) {
+  if (inventory !== undefined) {
+    throw new Error('Caller-supplied canonical inventories are not permitted');
+  }
+  const committedInventory = canonicalInventory as unknown as CanonicalInventory;
+  if (!committedInventory || typeof committedInventory.version !== 'string' || !committedInventory.version ||
+      !committedInventory.mappings || typeof committedInventory.mappings !== 'object' ||
+      !Array.isArray(committedInventory.expectedIds)) {
     throw new Error('Invalid synthetic canonical inventory');
   }
   const expectedIds = new Set<string>();
-  for (const id of inventory.expectedIds) {
+  for (const id of committedInventory.expectedIds) {
     if (typeof id !== 'string' || !/^[a-zA-Z0-9_.-]+$/.test(id)) {
       throw new Error(`Invalid expected canonical asset id: "${id}"`);
     }
@@ -59,7 +63,7 @@ export function importPoe1SyntheticFixtures(
       throw new Error(`Invalid representation for synthetic source "${record?.sourceId}"`);
     }
   }
-  const ingestion = poe1FixtureProvider.ingest(data.records, inventory.mappings);
+  const ingestion = poe1FixtureProvider.ingest(data.records, committedInventory.mappings);
   for (const asset of ingestion.assets) {
     const errors = validateAsset(asset);
     if (errors.length) throw new Error(`Registry validation failed for "${asset.id}": ${errors.map((e) => e.message).join('; ')}`);
@@ -72,7 +76,7 @@ export function importPoe1SyntheticFixtures(
   return {
     game: 'poe1',
     source: 'synthetic-fixture',
-    inventoryVersion: inventory.version,
+    inventoryVersion: committedInventory.version,
     expected: expectedIds.size,
     imported: importedIds.length,
     coveragePercent: expectedIds.size === 0 ? 100 : Math.round(importedIds.length / expectedIds.size * 10_000) / 100,

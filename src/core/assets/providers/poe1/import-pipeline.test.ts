@@ -34,25 +34,18 @@ describe('PoE 1 synthetic import pipeline', () => {
     expect(() => importPoe1SyntheticFixtures({
       ...sourceData,
       records: [{ ...records[0], representation: { kind: 'unknown' } as never }],
-    }, { ...inventory, expectedIds: [inventory.expectedIds[0]] }))
+    }))
       .toThrow(/Invalid representation/);
   });
 
-  it('rejects duplicate inventory IDs and imports missing from the inventory', () => {
+  it('rejects caller-supplied narrowed inventories', () => {
     expect(() => importPoe1SyntheticFixtures(sourceData, {
-      ...inventory, version: 'test', expectedIds: ['same', 'same'],
-    })).toThrow(/Duplicate expected/);
-    expect(() => importPoe1SyntheticFixtures({
-      records: [records[0]],
-    }, {
       ...inventory,
-      version: 'test',
-      mappings: { [records[0].sourceId]: 'not-in-inventory' },
-      expectedIds: [],
-    })).toThrow(/absent from canonical inventory/);
+      expectedIds: [inventory.expectedIds[0]],
+    })).toThrow(/Caller-supplied canonical inventories are not permitted/);
   });
 
-  it('keeps coverage anchored to inventory when given only a caller subset', () => {
+  it('keeps normal coverage anchored to the committed inventory', () => {
     const report = importPoe1SyntheticFixtures({ records: records.slice(0, 1) });
     expect(report.expected).toBe(3);
     expect(report.imported).toBe(1);
@@ -60,17 +53,5 @@ describe('PoE 1 synthetic import pipeline', () => {
       'synthetic-blue-token',
       'synthetic-green-token',
     ]);
-  });
-
-  it('does not allow distinct source records to claim the same canonical ID', () => {
-    expect(() => importPoe1SyntheticFixtures({
-      records: records.slice(0, 2),
-    }, {
-      ...inventory,
-      mappings: {
-        [records[0].sourceId]: 'synthetic-amber-token',
-        [records[1].sourceId]: 'synthetic-amber-token',
-      },
-    })).toThrow(/Duplicate PoE 1 canonical asset id/);
   });
 });
