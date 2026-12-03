@@ -22,7 +22,7 @@ function createCampaignXML(ascendancyName, ascendancyInternalId, ascendancyNodes
     51184, 54447, 55807, 56216, 60685
   ];
   const allNodes = [...baseNodes, ...(ascendancyNodes ?? [])].sort((a, b) => a - b).join(',');
-  
+
   return `<?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
   <Build viewMode="TREE" className="Sorceress" characterLevelAutoMode="false" targetVersion="0_1" mainSocketGroup="1" ascendClassName="${ascendancyName}" level="42"/>
@@ -60,7 +60,7 @@ function createEndgameXML(ascendancyName, ascendancyInternalId, ascendancyNodes)
     61027, 62159, 65393
   ];
   const allNodes = [...baseNodes, ...ascendancyNodes].sort((a, b) => a - b).join(',');
-  
+
   return `<?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
   <Build viewMode="TREE" className="Sorceress" characterLevelAutoMode="false" targetVersion="0_1" mainSocketGroup="1" ascendClassName="${ascendancyName}" level="90"/>
@@ -120,23 +120,23 @@ const candidates = [
 
 async function measureCandidate(candidate) {
   console.log(`\n=== Measuring ${candidate.id} (${candidate.ascendancy}) ===`);
-  
+
   // Campaign
   const campaignXML = createCampaignXML(candidate.ascendancy, candidate.ascendancyInternalId, candidate.campaignAscendancyNodes);
   const campaignCode = encodeBuild(campaignXML);
   console.log(`Campaign code: ${campaignCode.substring(0, 50)}...`);
-  
+
   const campaignResult = runOracle(campaignXML);
   console.log(`Campaign measurements:`, campaignResult.metrics);
-  
+
   // Endgame
   const endgameXML = createEndgameXML(candidate.ascendancy, candidate.ascendancyInternalId, candidate.endgameAscendancyNodes);
   const endgameCode = encodeBuild(endgameXML);
   console.log(`Endgame code: ${endgameCode.substring(0, 50)}...`);
-  
+
   const endgameResult = runOracle(endgameXML);
   console.log(`Endgame measurements:`, endgameResult.metrics);
-  
+
   return {
     candidateId: candidate.id,
     ascendancy: candidate.ascendancy,
@@ -174,7 +174,7 @@ async function main() {
     throw new Error('Refusing to overwrite the historical tree-only measurement file');
   }
   const results = [];
-  
+
   for (const candidate of candidates) {
     try {
       const result = await measureCandidate(candidate);
@@ -184,14 +184,14 @@ async function main() {
       results.push({ candidateId: candidate.id, error: error.message });
     }
   }
-  
+
   // Write results
   const outputDir = join(ROOT, 'src/poe2/builds/experiments');
   mkdirSync(outputDir, { recursive: true });
   writeFileSync(outputPath, JSON.stringify(results, null, 2) + '\n');
-  
+
   console.log(`\nResults written to ${outputPath}`);
-  
+
   // Print summary
   console.log('\n=== SUMMARY ===');
   for (const result of results) {
