@@ -106,6 +106,70 @@ function isValidAssetId(id: string): boolean {
   return /^[a-zA-Z0-9_.\-]+$/.test(id);
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function runtimeShapeErrors(asset: unknown): AssetError[] {
+  const errors: AssetError[] = [];
+  const add = (field: string, code: AssetErrorCode, message: string) => {
+    errors.push({
+      code,
+      field,
+      message,
+      id: isRecord(asset) && typeof asset.id === 'string' ? asset.id : undefined,
+      game: isRecord(asset) && (asset.game === 'poe1' || asset.game === 'poe2') ? asset.game : undefined,
+    });
+  };
+  if (!isRecord(asset)) {
+    add('asset', Code.MissingRequiredField, 'asset must be an object');
+    return errors;
+  }
+  if (asset.game !== undefined &&
+      (typeof asset.game !== 'string' || (asset.game !== 'poe1' && asset.game !== 'poe2'))) {
+    add('game', Code.InvalidIdentifier, 'asset.game must be "poe1" or "poe2"');
+  }
+  if (asset.id !== undefined && typeof asset.id !== 'string') {
+    add('id', Code.InvalidIdentifier, 'asset.id must be a string');
+  }
+  if (asset.name !== undefined && typeof asset.name !== 'string') {
+    add('name', Code.InvalidIdentifier, 'asset.name must be a string');
+  }
+  if (!isRecord(asset.representation) || typeof asset.representation.kind !== 'string') {
+    add('representation', Code.InvalidRepresentation, 'asset.representation must be an object with a string kind');
+  }
+  if (asset.description !== undefined && typeof asset.description !== 'string') {
+    add('description', Code.InvalidIdentifier, 'asset.description must be a string');
+  }
+  if (asset.aliases !== undefined &&
+      (!Array.isArray(asset.aliases) || asset.aliases.some((alias) => typeof alias !== 'string'))) {
+    add('aliases', Code.InvalidIdentifier, 'asset.aliases must be an array of strings');
+  }
+  if (asset.tags !== undefined &&
+      (!Array.isArray(asset.tags) || asset.tags.some((tag) => typeof tag !== 'string'))) {
+    add('tags', Code.InvalidIdentifier, 'asset.tags must be an array of strings');
+  }
+  if ((asset.provenance !== undefined && !isRecord(asset.provenance)) ||
+      (isRecord(asset.provenance) && asset.provenance.source !== undefined && typeof asset.provenance.source !== 'string') ||
+      ['sourceVersion', 'checksum', 'license', 'retrievedAt'].some(
+        (key) => asset.provenance !== undefined && isRecord(asset.provenance) &&
+          asset.provenance[key] !== undefined && typeof asset.provenance[key] !== 'string',
+      )) {
+    add('provenance', Code.InvalidProvenance, 'asset.provenance fields must be strings and include source');
+  }
+  if (asset.variants !== undefined &&
+      (!Array.isArray(asset.variants) || asset.variants.some((variant) =>
+        !isRecord(variant) ||
+        typeof variant.id !== 'string' ||
+        !isRecord(variant.representation) ||
+        typeof variant.representation.kind !== 'string' ||
+        (variant.isDefault !== undefined && typeof variant.isDefault !== 'boolean'),
+      ))) {
+    add('variants', Code.InvalidRepresentation, 'asset.variants must contain valid variant objects');
+  }
+  return errors;
+}
+
 /**
  * Validate a single asset entry against the registry constraints.
  *
@@ -120,6 +184,8 @@ export function validateAsset(
     poe2: new Map(),
   },
 ): AssetError[] {
+  const shapeErrors = runtimeShapeErrors(asset);
+  if (shapeErrors.length > 0) return shapeErrors;
   const errors: AssetError[] = [];
 
   // --- Required field: game ---
@@ -167,7 +233,7 @@ export function validateAsset(
   );
 
   // --- Check duplicate ID within the same game ---
-  const gameMap = allExistingAssets[asset.game];
+  const gameMap = asset.game === 'poe1' ? allExistingAssets.poe1 : allExistingAssets.poe2;
   if (gameMap && gameMap.has(asset.id)) {
     errors.push({
       code: Code.DuplicateId,
@@ -196,7 +262,7 @@ export function validateAsset(
 
   // Then, check for duplicate aliases against existing assets in the same game
   if (asset.aliases && asset.aliases.length > 0) {
-    const gameMap = allExistingAssets[asset.game];
+    const gameMap = asset.game === 'poe1' ? allExistingAssets.poe1 : allExistingAssets.poe2;
     for (const alias of asset.aliases) {
       // Skip if the alias is the asset's own id (shouldn't happen but guard)
       if (alias === asset.id) continue;
@@ -338,6 +404,37 @@ export function validateRegistry(
   registry: AssetRegistry,
 ): AssetError[] {
   const errors: AssetError[] = [];
+  if (!isRecord(registry) || !(registry.assets instanceof Map)) {
+    return [{
+      code: Code.InvalidIdentifier,
+      field: 'assets',
+      message: 'registry.assets must be a Map',
+    }];
+  }
+  if (!isRecord(registry.meta)) {
+    errors.push({
+      code: Code.InvalidIdentifier,
+      field: 'meta',
+      message: 'registry.meta must be an object',
+    });
+  } else {
+    for (const field of ['version', 'generatedAt'] as const) {
+      if (typeof registry.meta[field] !== 'string') {
+        errors.push({
+          code: Code.InvalidIdentifier,
+          field: `meta.${field}`,
+          message: `registry.meta.${field} must be a string`,
+        });
+      }
+    }
+    if (registry.meta.sourceTree !== undefined && typeof registry.meta.sourceTree !== 'string') {
+      errors.push({
+        code: Code.InvalidIdentifier,
+        field: 'meta.sourceTree',
+        message: 'registry.meta.sourceTree must be a string',
+      });
+    }
+  }
 
   // Build per-game asset maps from the registry
   const gameAssets: {
@@ -357,8 +454,28 @@ export function validateRegistry(
       });
       continue;
     }
+    if (!(gameMap instanceof Map)) {
+      errors.push({
+        code: Code.InvalidIdentifier,
+        field: `assets.${game}`,
+        message: `registry asset map for "${game}" must be a Map`,
+      });
+      continue;
+    }
 
     for (const [id, asset] of gameMap.entries()) {
+      if (!isRecord(asset)) {
+        errors.push(...validateAsset(asset as unknown as Asset));
+        continue;
+      }
+      const assetErrors = validateAsset(asset as unknown as Asset, {
+        poe1: gameAssets.poe1,
+        poe2: gameAssets.poe2,
+      });
+      if (assetErrors.length > 0) {
+        errors.push(...assetErrors);
+        continue;
+      }
       if (asset.game !== game) {
         errors.push({
           code: Code.InvalidIdentifier,
@@ -375,13 +492,6 @@ export function validateRegistry(
           game,
         });
       }
-
-      // Validate each asset
-      const assetErrors = validateAsset(asset, {
-        poe1: gameAssets.poe1,
-        poe2: gameAssets.poe2,
-      });
-      errors.push(...assetErrors);
 
       // Invalid key/game mismatches must not participate in duplicate checks.
       if (asset.game !== game || asset.id !== id) continue;
@@ -410,11 +520,12 @@ export function validateRegistry(
 
   // Alias names share a namespace with canonical IDs within each game.
   for (const [game, gameMap] of registry.assets.entries()) {
-    if (game !== 'poe1' && game !== 'poe2') continue;
+    if ((game !== 'poe1' && game !== 'poe2') || !(gameMap instanceof Map)) continue;
     const canonicalIds = new Set(
-      [...gameMap].filter(([id, asset]) => asset.game === game && asset.id === id).map(([id]) => id),
+      [...gameMap].filter(([id, asset]) => isRecord(asset) && asset.game === game && asset.id === id).map(([id]) => id),
     );
     for (const [id, asset] of gameMap) {
+      if (!isRecord(asset)) continue;
       if (asset.game !== game || asset.id !== id) continue;
       for (const alias of asset.aliases ?? []) {
         if (!canonicalIds.has(alias)) continue;

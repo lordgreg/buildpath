@@ -31,13 +31,14 @@ const compareIds = (left: string, right: string) =>
 /**
  * Compile the asset registry into a deterministic, serialised form.
  *
- * The output is guaranteed to be byte-identical given the same input assets
- * in any order, because:
+ * The output is byte-identical for the same registry data and fixed metadata,
+ * independent of asset, nested object, or input map order, because:
  *   1. Assets are sorted by (game, id) before emission
  *   2. Aliases are sorted within each asset
  *   3. Variants are sorted by id
- *   4. Provenance fields are emitted in a stable order
- *   5. No randomisation is involved
+ *   4. Nested metadata and registry metadata use stable field order
+ *   5. No randomisation is involved (buildRegistry itself supplies wall-clock
+ *      generatedAt metadata; pass fixed metadata when comparing serialized output)
  *
  * @param registry The asset registry to compile
  * @returns A compiled, deterministic representation of the registry
@@ -59,6 +60,11 @@ export function compileRegistry(
     GameId,
     Map<string, Asset>
   >();
+  const normalizeRepresentation = (representation: AssetRepresentationMeta): AssetRepresentationMeta => ({
+    kind: representation.kind,
+    size: representation.size ? [representation.size[0], representation.size[1]] : undefined,
+    format: representation.format,
+  });
 
   // Process each game's assets in sorted order
   for (const game of ['poe1', 'poe2'] as GameId[]) {
@@ -78,7 +84,13 @@ export function compileRegistry(
 
       // Sort variants by id deterministically
       const sortedVariants = asset.variants
-        ? [...asset.variants].sort((a, b) => compareIds(a.id!, b.id!))
+        ? [...asset.variants]
+          .sort((a, b) => compareIds(a.id, b.id))
+          .map((variant): AssetVariant => ({
+            id: variant.id,
+            representation: normalizeRepresentation(variant.representation),
+            isDefault: variant.isDefault,
+          }))
         : [];
 
       // Build a canonical asset with sorted fields
@@ -87,10 +99,16 @@ export function compileRegistry(
         id: asset.id,
         name: asset.name,
         description: asset.description,
-        representation: asset.representation,
+        representation: normalizeRepresentation(asset.representation),
         aliases: sortedAliases,
         variants: sortedVariants,
-        provenance: asset.provenance,
+        provenance: {
+          source: asset.provenance.source,
+          sourceVersion: asset.provenance.sourceVersion,
+          checksum: asset.provenance.checksum,
+          license: asset.provenance.license,
+          retrievedAt: asset.provenance.retrievedAt,
+        },
         tags: asset.tags
           ? [...asset.tags].sort()
           : undefined,
@@ -99,9 +117,8 @@ export function compileRegistry(
       sortedMap.set(id, canonicalAsset);
     }
 
-    if (sortedMap.size > 0) {
-      sortedAssets.set(game, sortedMap);
-    }
+    // Keep the full game map shape so compiled registries remain writable.
+    sortedAssets.set(game, sortedMap);
   }
 
   // Build compiled output
@@ -122,7 +139,11 @@ export function compileRegistry(
 
   const compiledRegistry: AssetRegistry = {
     assets: sortedAssets,
-    meta: registry.meta,
+    meta: {
+      version: registry.meta.version,
+      generatedAt: registry.meta.generatedAt,
+      sourceTree: registry.meta.sourceTree,
+    },
     aliasMap,
   };
 
@@ -190,8 +211,9 @@ export function resolveAssetByQualifiedId(
 }
 
 /**
- * Resolve an alias to its (game, asset id) mapping.
- * Returns null if the alias is not found or resolves to the wrong game.
+ * Resolve an unqualified alias when it has exactly one owner across games.
+ * Returns null when missing or ambiguous. This unqualified helper does not
+ * implement game-qualified alias resolution.
  */
 export function resolveAlias(
   registry: AssetRegistry,
@@ -234,9 +256,33 @@ export function addAssetToRegistry(
   registry: AssetRegistry,
   asset: Asset,
 ): AssetError[] {
+  if (!(registry?.assets instanceof Map)) {
+    return [{
+      code: AssetErrorCode.InvalidIdentifier,
+      field: 'assets',
+      message: 'registry.assets must be a Map',
+    }];
+  }
+  for (const game of ['poe1', 'poe2'] as const) {
+    if (!(registry.assets.get(game) instanceof Map)) {
+      return [{
+        code: AssetErrorCode.InvalidIdentifier,
+        field: `assets.${game}`,
+        message: `registry has no valid asset map for game "${game}"`,
+      }];
+    }
+  }
+  if (!(registry.aliasMap instanceof Map)) {
+    return [{
+      code: AssetErrorCode.InvalidIdentifier,
+      field: 'aliasMap',
+      message: 'registry.aliasMap must be a Map',
+    }];
+  }
+
   const errors = validateAsset(asset, {
-    poe1: registry.assets.get('poe1') ?? new Map(),
-    poe2: registry.assets.get('poe2') ?? new Map(),
+    poe1: registry.assets.get('poe1')!,
+    poe2: registry.assets.get('poe2')!,
   });
 
   if (errors.length > 0) {
