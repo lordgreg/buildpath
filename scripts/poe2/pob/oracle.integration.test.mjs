@@ -40,6 +40,8 @@ function measure(kind) {
   assert(Number.isFinite(result.metrics.life) && result.metrics.life > 0);
   const damage = Math.max(result.metrics.hitDps ?? 0, result.metrics.minionHitDps ?? 0);
   assert(Number.isFinite(damage) && damage > 0);
+  assert(Number.isFinite(result.metrics.manaRegen) && result.metrics.manaRegen >= 0);
+  assert(Number.isFinite(result.metrics.manaSpendRate) && result.metrics.manaSpendRate >= 0);
   assert.match(result.inputSha256, /^[a-f0-9]{64}$/);
   assert.equal(result.inputSha256, createHash('sha256').update(sample.xml).digest('hex'));
   assert.match(result.exportedCodeSha256, /^[a-f0-9]{64}$/);

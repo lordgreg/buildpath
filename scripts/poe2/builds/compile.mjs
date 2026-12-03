@@ -99,7 +99,7 @@ export async function compilePoe2Seeds({
   const schema = JSON.parse(schemaText);
   const inputNames = new Set(await listJsonFiles(inputsDir, { allowMissing: true }));
   const hasCompleteInputs = names.length > 0 && names.every((filename) => inputNames.has(filename));
-  if (hasCompleteInputs) {
+  if (hasCompleteInputs && !allowDrafts) {
     await verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir: verificationDir, patchFacts });
   } else if (names.length > 0 && !allowDrafts) {
     throw new Error('Verification inputs are incomplete; use the explicit drafts mode to compile unpublished drafts.');

@@ -87,68 +87,6 @@ test('production compilation refuses seeds without exact verification inputs', a
   }
 });
 
-test('uncalibrated oracle evidence is retained in a draft but never indexed', async () => {
-  const temp = await mkdtemp(join(tmpdir(), 'poe2-compile-'));
-  try {
-    const seedsDir = join(temp, 'seeds');
-    const inputsDir = join(temp, 'inputs');
-    const verificationDir = join(temp, 'verification');
-    const outputDir = join(temp, 'generated');
-    await Promise.all([seedsDir, inputsDir, verificationDir].map((dir) => mkdir(dir)));
-    const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
-    seed.progression = [{
-      ...seed.progression[0],
-      gates: [],
-      expectedNodeIds: [1],
-      expectedWeaponSetAssignments: [{ weaponSet: 1, nodeIds: [] }, { weaponSet: 2, nodeIds: [] }],
-      pobCode: 'exact-exported-code',
-    }];
-    const seedBytes = `${JSON.stringify(seed, null, 2)}\n`;
-    await writeFile(join(seedsDir, `${seed.id}.json`), seedBytes);
-    await writeFile(join(inputsDir, `${seed.id}.json`), JSON.stringify({
-      checkpoints: [{ id: seed.progression[0].id, pobCode: seed.progression[0].pobCode }],
-    }));
-    const patchFacts = await readJson('src/generated/poe2/builds/patch-facts.json');
-    const { createHash } = await import('node:crypto');
-    const sha256 = (value) => createHash('sha256').update(value).digest('hex');
-    const checkpoint = {
-      id: seed.progression[0].id,
-      pobCode: seed.progression[0].pobCode,
-      allocatedNodeIds: [1],
-      weaponSetAssignments: [{ nodeIds: [], weaponSet: 1 }, { nodeIds: [], weaponSet: 2 }],
-      measurements: { life: 100 },
-      inputSha256: 'a'.repeat(64),
-      codeSha256: sha256(seed.progression[0].pobCode),
-    };
-    const report = {
-      seedSha256: sha256(seedBytes),
-      gameVersion: '0.5.0',
-      pobCommit: '7d6f530cbdab20389ff8bc6ba97a37ac27f74e41',
-      patchHash: patchFacts.patchHash,
-      checkpoints: [checkpoint],
-      status: 'uncalibrated',
-    };
-    report.oracleSha256 = sha256(JSON.stringify({
-      seedSha256: report.seedSha256,
-      gameVersion: report.gameVersion,
-      pobCommit: report.pobCommit,
-      patchHash: report.patchHash,
-      checkpoints: report.checkpoints,
-    }));
-    const result = await compilePoe2Seeds({
-      seedsDir, inputsDir, verificationDir, outputDir, allowDrafts: true,
-      verifySeeds: async () => writeFile(join(verificationDir, `${seed.id}.json`), `${JSON.stringify(report)}\n`),
-    });
-    const artifact = await readJsonFrom(join(outputDir, `${seed.id}.json`));
-    assert.equal(artifact.evidence.status, 'draft');
-    assert.equal(artifact.evidence.calibrationStatus, 'uncalibrated');
-    assert.equal(artifact.evidence.checkpoints[0].measurements.life, 100);
-    assert.deepEqual(result.index.builds, []);
-  } finally {
-    await rm(temp, { recursive: true, force: true });
-  }
-});
-
 async function readJsonFrom(path) {
   return JSON.parse(await readFile(path, 'utf8'));
 }

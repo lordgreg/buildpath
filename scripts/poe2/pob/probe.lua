@@ -124,6 +124,9 @@ local ok, failure = pcall(function()
     unreservedSpirit = number(output.SpiritUnreserved),
     manaCost = number(output.ManaCost),
     manaUnreserved = number(output.ManaUnreserved),
+    manaRegen = number(output.ManaRegenRecovery),
+    -- Approximate continuous-cast spend from PoB2's cost per use and cast speed.
+    manaSpendRate = (number(output.ManaCost) or 0) * (number(output.Speed) or 0),
   }
   if metrics.life == nil or measuredDps <= 0 then
     errors[#errors + 1] = "PoB2 did not produce required Life and positive damage measurements"
