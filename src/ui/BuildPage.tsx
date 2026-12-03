@@ -430,11 +430,6 @@ export default function BuildPage() {
                                           role={index === 0 ? 'main skill' : 'support'}
                                           availability={build.gemInfo?.[gem.name]}
                                         />
-                                        {build.gemInfo?.[gem.name] && (
-                                          <span className="mt-1 block text-[9px] uppercase tracking-[0.14em] text-zinc-600">
-                                            Base gem details
-                                          </span>
-                                        )}
                                         {build.gemInfo?.[gem.name]?.description && (
                                           <span className="mt-1 block leading-snug text-zinc-400">
                                             {build.gemInfo[gem.name].description}
