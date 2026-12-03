@@ -1,10 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import buildIndex from '../../generated/poe2/builds/index.json';
 import SiteFooter from '../SiteFooter.tsx';
 import SiteHeader from '../SiteHeader.tsx';
 import { PageHeading } from '../PageHeading.tsx';
 import StepPicker from '../build/StepPicker.tsx';
-import { RATING_METHODOLOGY_URL } from '../ratingView.ts';
 import {
   POE2_PRODUCTION_VERSION,
   selectVerifiedPoe2Builds,
@@ -12,7 +11,6 @@ import {
   type Poe2BuildIndex,
   type Poe2CatalogueResult,
 } from '../../poe2/builds/catalogue.ts';
-import Poe2SkillAssets from './Poe2SkillAssets.tsx';
 import { Poe2StagePanel } from './Poe2GuideStage.tsx';
 import { validateDraftGuideEvidence } from '../../poe2/builds/draft-evidence.ts';
 
@@ -29,20 +27,6 @@ const files = Object.fromEntries(
 
 const localDraftBuildId = import.meta.env.DEV ? 'spark-sorceress-chronomancer-draft' : '';
 const emptyCatalogue: Poe2CatalogueResult = { builds: [], rejected: [] };
-const equipmentSlotNames: Record<string, string> = {
-  helmet: 'Helmet',
-  bodyArmour: 'Body armour',
-  gloves: 'Gloves',
-  boots: 'Boots',
-  belt: 'Belt',
-  amulet: 'Amulet',
-  ring1: 'Ring 1',
-  ring2: 'Ring 2',
-  weaponSet1MainHand: 'Weapon set 1 · Main hand',
-  weaponSet1OffHand: 'Weapon set 1 · Off hand',
-  weaponSet2MainHand: 'Weapon set 2 · Main hand',
-  weaponSet2OffHand: 'Weapon set 2 · Off hand',
-};
 
 export function parsePoe2GuideHash(hash: string): { buildId: string | null; anchorId: string | null; stepId: string | null } {
   const parts = hash.replace(/^#/, '').split('&').filter(Boolean);
@@ -76,123 +60,83 @@ function scrollToSection(event: { preventDefault: () => void }, sectionId: strin
     ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-export function SkillSection({
-  skills,
-}: {
-  skills: Poe2BuildArtifact['skills'];
-}) {
-  return (
-    <section aria-labelledby="skills-heading">
-      <h2 id="skills-heading" className="text-xl font-semibold text-white">Skills and supports</h2>
-      <p className="mt-1 text-xs text-zinc-500">
-        Icons are synthetic placeholders, not official PoE 2 gem artwork.
-      </p>
-      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-        {skills.map((skill, index) => (
-          <li key={`${skill.name}-${index}`} className="rounded border border-ink-700 p-3">
-            <Poe2SkillAssets skill={skill} />
-            {skill.notes && <p className="mt-2 text-xs text-zinc-400">{skill.notes}</p>}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
+function formatDps(value: number): string {
+  if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(2)}M`;
+  if (value >= 1_000) return `${(value / 1_000).toFixed(1)}k`;
+  return String(value);
 }
 
-type Poe2BuildLoadout = Pick<Poe2BuildArtifact, 'spirit' | 'charms' | 'weaponSets' | 'equipment' | 'requirements'>;
+const RATING_AXES: readonly { axis: string; label: string }[] = [
+  { axis: 'tankiness', label: 'Tankiness' },
+  { axis: 'singleTarget', label: 'Single target' },
+  { axis: 'mapClear', label: 'Map clear' },
+  { axis: 'cost', label: 'Cost' },
+  { axis: 'campaignLeveling', label: 'Campaign leveling' },
+];
 
-export function BuildLoadout({ build }: { build: Poe2BuildLoadout }) {
-  const { spirit, charms, weaponSets, equipment, requirements } = build;
-  const hasRequirements = requirements.attributes.length > 0 || requirements.resources.length > 0;
+/**
+ * Verified editorial ratings and the human review that signed them. Drafts
+ * never reach this component, and no medal or aggregate score is derived: the
+ * authored 1–5 values are shown as recorded. There is no PoE 2 rating
+ * methodology page, so the PoE 1 1–10 methodology is deliberately not linked.
+ */
+export function Poe2Ratings({ build }: { build: Poe2BuildArtifact }) {
+  if (build.evidence.status !== 'verified') return null;
+  const ratings = build.evidence.ratings ?? [];
+  const review = build.evidence.review;
+  if (ratings.length === 0 && !review) return null;
   return (
-    <section aria-label="Build loadout" className="space-y-5">
-      <section aria-labelledby="spirit-heading" className="rounded-lg border border-ink-700 p-4">
-        <h2 id="spirit-heading" className="text-xl font-semibold text-white">Spirit</h2>
-        <p className="mt-2 text-sm text-zinc-200">{spirit.enabled ? 'Enabled' : 'Disabled'}</p>
-        {spirit.allocationNotes && <p className="mt-1 text-sm text-zinc-400">{spirit.allocationNotes}</p>}
-      </section>
-
-      {weaponSets.length > 0 && (
-        <section aria-labelledby="weapon-sets-heading">
-          <h2 id="weapon-sets-heading" className="text-xl font-semibold text-white">Weapon sets</h2>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {weaponSets.map((set) => (
-              <li key={set.set} className="rounded border border-ink-700 p-3">
-                <h3 className="font-medium text-white">Weapon set {set.set}</h3>
-                <dl className="mt-2 grid grid-cols-2 gap-3 text-sm">
-                  <div><dt className="text-xs text-zinc-500">Main hand</dt><dd className="text-zinc-200">{set.mainHand ?? 'Not specified'}</dd></div>
-                  <div><dt className="text-xs text-zinc-500">Off hand</dt><dd className="text-zinc-200">{set.offHand ?? 'Not specified'}</dd></div>
-                </dl>
-                {set.notes && <p className="mt-2 text-sm text-zinc-400">{set.notes}</p>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {equipment.length > 0 && (
-        <section aria-labelledby="equipment-heading">
-          <h2 id="equipment-heading" className="text-xl font-semibold text-white">Equipment</h2>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {equipment.map((item, index) => (
-              <li key={`${item.slot}-${index}`} className="rounded border border-ink-700 p-3">
-                <span className="text-xs text-zinc-500">{equipmentSlotNames[item.slot] ?? item.slot}</span>
-                <p className="text-sm text-zinc-200">{item.item}</p>
-                {'notes' in item && item.notes && <p className="mt-1 text-xs text-zinc-400">{item.notes}</p>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {charms.length > 0 && (
-        <section aria-labelledby="charms-heading">
-          <h2 id="charms-heading" className="text-xl font-semibold text-white">Charms</h2>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {charms.map((charm) => (
-              <li key={charm.slot} className="rounded border border-ink-700 p-3">
-                <span className="text-xs text-zinc-500">Charm slot {charm.slot}</span>
-                <p className="text-sm text-zinc-200">{charm.item}</p>
-                {charm.notes && <p className="mt-1 text-xs text-zinc-400">{charm.notes}</p>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {hasRequirements && (
-        <section aria-labelledby="requirements-heading">
-          <h2 id="requirements-heading" className="text-xl font-semibold text-white">Authored requirements</h2>
-          <p className="mt-1 text-xs text-zinc-500">Guide annotations, separate from measured checkpoint values.</p>
-          <dl className="mt-3 grid gap-2 sm:grid-cols-2">
-            {requirements.attributes.map((requirement, index) => (
-              <div key={`attribute-${index}`} className="rounded border border-ink-700 p-3">
-                <dt className="text-xs capitalize text-zinc-500">{requirement.attribute} · {requirement.appliesTo}</dt>
-                <dd className="text-sm text-zinc-200">{requirement.amount}</dd>
-                {requirement.notes && <p className="mt-1 text-xs text-zinc-400">{requirement.notes}</p>}
+    <section aria-labelledby="ratings" className="rounded-lg border border-ink-700 bg-ink-900/30 p-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 id="ratings" className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-400">
+          Editorial ratings
+        </h3>
+        <span className="text-[10px] uppercase tracking-wide text-zinc-600">
+          Authored 1–5 · not a gate result
+        </span>
+      </div>
+      {ratings.length > 0 ? (
+        <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
+          {RATING_AXES.map(({ axis, label }) => {
+            const rating = ratings.find((entry) => entry.axis === axis);
+            if (!rating) return null;
+            return (
+              <div key={axis} className="rounded border border-ink-700 p-2">
+                <dt className="text-[10px] uppercase tracking-wide text-zinc-500">{label}</dt>
+                <dd className="text-sm text-zinc-200">{rating.score} / 5</dd>
               </div>
-            ))}
-            {requirements.resources.map((requirement, index) => (
-              <div key={`resource-${index}`} className="rounded border border-ink-700 p-3">
-                <dt className="text-xs text-zinc-500">{requirement.resource} · {requirement.appliesTo}</dt>
-                <dd className="text-sm text-zinc-200">{requirement.amount}</dd>
-                {requirement.notes && <p className="mt-1 text-xs text-zinc-400">{requirement.notes}</p>}
-              </div>
-            ))}
-          </dl>
-        </section>
+            );
+          })}
+        </dl>
+      ) : (
+        <p className="mt-1.5 text-xs text-zinc-500">
+          No editorial ratings are recorded for this guide yet.
+        </p>
+      )}
+      {review && (
+        <p className="mt-2 text-[11px] text-zinc-500">
+          Reviewed by {review.reviewer} ·{' '}
+          <a
+            href={review.evidence}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="text-zinc-300 underline-offset-2 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+          >
+            review evidence <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </p>
       )}
     </section>
   );
 }
 
 /**
- * The guide introduction. PoE 2 artifacts carry no authored summary, pros,
- * cons, play notes or ratings, so each block states that plainly instead of
- * borrowing PoE 1 prose or inventing a recommendation. The factual scope line
- * comes straight from the verified artifact.
+ * The guide introduction. Authored artifact data covers ratings, review and the
+ * per-step descriptions/notes; there is no authored summary, pros/cons or play
+ * notes schema, so those blocks state that plainly instead of borrowing PoE 1
+ * prose. The factual scope line comes straight from the verified artifact.
  */
-export function Poe2Introduction({ build }: { build: Poe2BuildArtifact }) {
+export function Poe2Introduction({ build, stepId }: { build: Poe2BuildArtifact; stepId?: string }) {
   const verified = build.evidence.status === 'verified';
   return (
     <section
@@ -205,7 +149,7 @@ export function Poe2Introduction({ build }: { build: Poe2BuildArtifact }) {
           Introduction
         </h2>
         <a
-          href="#guide"
+          href={guideAnchorHash(build.id, 'guide', stepId)}
           onClick={(event) => scrollToSection(event, 'guide')}
           className="inline-flex min-h-10 items-center rounded-lg border border-gold-400/40 bg-gold-400/[0.05] px-3 py-2 text-xs font-medium text-gold-200 transition-colors hover:border-gold-400/70 hover:bg-gold-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
         >
@@ -250,7 +194,12 @@ export function Poe2Introduction({ build }: { build: Poe2BuildArtifact }) {
             ? 'No authored overview text is recorded for this guide yet. The verified checkpoint measurements are the guide; every number is traceable to the selected checkpoint.'
             : 'No authored overview text is recorded for this guide yet. This is uncalibrated draft evidence for local review: it is not gate-evaluated and is not in the verified catalogue.'}
         </p>
+        <p className="mt-2 text-[10px] text-zinc-600">
+          No authored gameplay tags are recorded for this PoE 2 guide yet.
+        </p>
       </section>
+
+      <Poe2Ratings build={build} />
 
       <details id="play-notes" className="group rounded-lg border border-ink-700 bg-ink-900/30">
         <summary className="cursor-pointer rounded-lg px-3 py-2 text-xs font-medium text-zinc-300 outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-gold-400">
@@ -260,7 +209,8 @@ export function Poe2Introduction({ build }: { build: Poe2BuildArtifact }) {
         <div className="border-t border-ink-700 p-3">
           <p className="text-xs leading-relaxed text-zinc-500">
             No authored leveling, mapping or bossing notes are recorded for this PoE 2 guide
-            yet. The per-step descriptions below are the only authored progression prose.
+            yet. Authored prose is limited to the per-step descriptions, checkpoint notes and
+            matched requirement notes shown in the guide below.
           </p>
         </div>
       </details>
@@ -295,7 +245,7 @@ export function Poe2Feedback() {
   );
 }
 
-/** PoE 2 filters are not generated yet; say so instead of linking a builder. */
+/** Build-specific PoE 2 filters are not published; the general beta builder is separate. */
 export function Poe2Filter() {
   return (
     <section id="filter" aria-labelledby="filter-title" className="scroll-mt-24">
@@ -303,8 +253,9 @@ export function Poe2Filter() {
         Filter
       </h2>
       <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-500">
-        PoE 2 loot-filter generation is not available yet, so this guide does not link to a
-        filter builder.
+        Build-specific PoE 2 filters are not published or supported yet. The optional general
+        PoE 2 beta filter builder exists separately from these guides; this guide has no
+        build-specific filter download.
       </p>
       <p
         role="status"
@@ -366,6 +317,66 @@ export function Poe2GuideCard({ build }: { build: Poe2BuildArtifact }) {
   );
 }
 
+/**
+ * Verified catalogue body. A verification rejection is an explicit error, not
+ * the successful "no guides" empty state; validated builds still render.
+ */
+export function Poe2Catalogue({
+  builds,
+  loading,
+  error,
+}: {
+  builds: readonly Poe2BuildArtifact[];
+  loading: boolean;
+  error: readonly string[];
+}) {
+  if (loading) {
+    return (
+      <p role="status" className="mt-8 text-sm text-zinc-400">
+        Loading verified guides…
+      </p>
+    );
+  }
+  return (
+    <>
+      {error.length > 0 && (
+        <section role="alert" className="mt-8 rounded-xl border border-rose-700/50 bg-rose-900/10 p-4">
+          <h2 className="text-sm font-semibold text-rose-200">
+            The verified PoE 2 catalogue could not be fully validated.
+          </h2>
+          <ul className="mt-2 space-y-1 text-xs leading-relaxed text-rose-200/90">
+            {error.map((reason, index) => (
+              <li key={`${index}-${reason}`}>{reason}</li>
+            ))}
+          </ul>
+          <p className="mt-2 text-[11px] leading-relaxed text-rose-200/70">
+            No guide is shown until its evidence validates. Drafts and rejected entries are not
+            published here.
+          </p>
+        </section>
+      )}
+      {builds.length > 0 && (
+        <ul className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {builds.map((build) => (
+            <li key={build.id}>
+              <Poe2GuideCard build={build} />
+            </li>
+          ))}
+        </ul>
+      )}
+      {builds.length === 0 && error.length === 0 && (
+        <section className="mt-8 rounded-xl border border-ink-700 bg-ink-900/40 p-6">
+          <h2 className="text-lg font-semibold text-white">No verified PoE 2 guides are published yet.</h2>
+          <p className="mt-2 max-w-2xl text-sm text-zinc-400">
+            Drafts stay hidden until every checkpoint passes, the exported PoB2 code reloads,
+            and independent review and rating evidence are recorded.
+          </p>
+        </section>
+      )}
+    </>
+  );
+}
+
 const SECTION_IDS = [
   'introduction',
   'guide',
@@ -406,6 +417,14 @@ export function BuildGuide({
   const [localStepId, setLocalStepId] = useState<string>();
   const selectedStep = steps.find((step) => step.id === (localStepId ?? requestedStepId)) ?? steps[0];
   const selectedStageId = selectedStep?.id ?? '';
+  const selectedCheckpoint = selectedStep ? checkpointsById.get(selectedStep.id) : undefined;
+  const selectedCodesMatch = Boolean(
+    selectedStep?.pobCode && selectedCheckpoint?.pobCode && selectedCheckpoint.codeSha256 &&
+    selectedStep.pobCode === selectedCheckpoint.pobCode,
+  );
+  const selectedStageDps = selectedCodesMatch && Number.isFinite(selectedCheckpoint?.measurements?.hitDps)
+    ? selectedCheckpoint!.measurements!.hitDps
+    : undefined;
   const roots = (['campaign', 'endgame'] as const).flatMap((kind) => {
     const entries = steps.filter((step) => step.kind === kind)
       .map((step) => ({ id: step.id, label: step.trigger.replace(/^Level (\d+) modeled checkpoint$/i, 'Lv $1') }));
@@ -421,16 +440,18 @@ export function BuildGuide({
     second: comparableCheckpoints[1]?.id ?? comparableCheckpoints[0]?.id ?? '',
   }));
   const [activeSection, setActiveSection] = useState<string>(SECTION_IDS[0]);
+  const guideContentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let frame = 0;
     const update = () => {
       let current: string = SECTION_IDS[0];
+      // A missing section is skipped rather than ending the scan, so one absent
+      // async section cannot freeze the active state on an earlier heading.
       for (const id of SECTION_IDS) {
         const element = document.getElementById(id);
         if (!element) continue;
         if (element.getBoundingClientRect().top <= 120) current = id;
-        else break;
       }
       setActiveSection((previous) => (previous === current ? previous : current));
     };
@@ -444,9 +465,18 @@ export function BuildGuide({
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
+    // Decoded tree/gear/gem content changes the section offsets after mount.
+    // A guarded observer re-runs the same rAF scroll logic when it does.
+    const target = guideContentRef.current;
+    let observer: ResizeObserver | undefined;
+    if (target && typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(onScroll);
+      observer.observe(target);
+    }
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      observer?.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, [build.id, selectedStageId]);
@@ -454,7 +484,7 @@ export function BuildGuide({
   return (
     <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
       <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-8">
-        <div className="flex min-w-0 flex-col gap-10">
+        <div ref={guideContentRef} className="flex min-w-0 flex-col gap-10">
           <header>
             <PageHeading
               eyebrow={`${build.class}${build.ascendancy ? ` / ${build.ascendancy}` : ''}`}
@@ -471,7 +501,7 @@ export function BuildGuide({
             )}
           </header>
 
-          <Poe2Introduction build={build} />
+          <Poe2Introduction build={build} stepId={selectedStageId} />
           <Poe2Feedback />
 
           <section id="guide" aria-labelledby="guide-title" className="flex scroll-mt-24 flex-col gap-6">
@@ -480,6 +510,12 @@ export function BuildGuide({
               <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">
                 Pick a root step, then a checkpoint. The tree, gear, gems and measurements below follow that choice.
               </p>
+              {selectedStageDps !== undefined && selectedStep && (
+                <p className="mt-1 text-[11px] text-zinc-500" data-testid="poe2-stage-dps">
+                  {selectedStep.trigger} · Hit DPS{' '}
+                  <span className="text-zinc-300">{formatDps(selectedStageDps)}</span>
+                </p>
+              )}
             </div>
             <nav aria-label="Guide steps">
               <StepPicker roots={roots} step={selectedStageId} onSelect={selectStep} />
@@ -517,16 +553,8 @@ export function BuildGuide({
               <p>
                 Supported scope: PoE 2 {POE2_PRODUCTION_VERSION} and PoB2 {build.evidence.pobVersion}.
                 No claim is made for later patches, quest availability, actual item drops or gameplay
-                performance. Ratings are separate from PoB gates.{' '}
-                <a
-                  href={RATING_METHODOLOGY_URL}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="text-zinc-300 underline-offset-2 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
-                >
-                  Read the rating methodology <span className="sr-only">(opens in a new tab)</span>
-                </a>
-                .
+                performance. Editorial ratings are separate from PoB gates; no PoE 2 rating
+                methodology page is published yet.
               </p>
               <p>
                 Draft evidence is shown locally only and never enters the verified catalogue.
@@ -581,6 +609,7 @@ export default function Poe2GuidesPage() {
   const [route, setRoute] = useState(() => parsePoe2GuideHash(window.location.hash));
   const [catalogue, setCatalogue] = useState(emptyCatalogue);
   const [catalogueLoading, setCatalogueLoading] = useState(true);
+  const [catalogueError, setCatalogueError] = useState<string[]>([]);
   const [localDraftBuild, setLocalDraftBuild] = useState<Poe2BuildArtifact>();
   const [draftLoading, setDraftLoading] = useState(false);
   const [draftError, setDraftError] = useState('');
@@ -626,11 +655,13 @@ export default function Poe2GuidesPage() {
       .then((result) => {
         if (!active) return;
         setCatalogue(result);
+        setCatalogueError(result.rejected);
         setCatalogueLoading(false);
       })
       .catch(() => {
         if (!active) return;
         setCatalogue(emptyCatalogue);
+        setCatalogueError(['The verified PoE 2 catalogue could not be loaded.']);
         setCatalogueLoading(false);
       });
     const update = () => setRoute(parsePoe2GuideHash(window.location.hash));
@@ -673,20 +704,15 @@ export default function Poe2GuidesPage() {
               description={`Verified builds measured with PoB2 ${buildIndex.pobVersion} for PoE 2 ${POE2_PRODUCTION_VERSION}. Each guide brings its progression, skills and gear together, with the numbers the gate measured.`}
             />
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <span className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-500">
-                {builds.length} guide{builds.length === 1 ? '' : 's'}
-              </span>
+              {!catalogueLoading && (
+                <span className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-500">
+                  {builds.length} guide{builds.length === 1 ? '' : 's'}
+                </span>
+              )}
               <p className="max-w-2xl text-[11px] leading-relaxed text-zinc-500">
-                Only builds that pass every checkpoint are listed. Drafts stay hidden.{' '}
-                <a
-                  href={RATING_METHODOLOGY_URL}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="text-zinc-400 underline-offset-2 hover:text-zinc-200 hover:underline"
-                >
-                  Rating methodology
-                </a>
-                .
+                Only builds that pass every checkpoint are listed. Drafts stay hidden. Editorial
+                ratings are authored 1–5 scores recorded with the verified evidence; no PoE 2
+                rating methodology page is published yet.
               </p>
             </div>
           </header>
@@ -707,32 +733,7 @@ export default function Poe2GuidesPage() {
               {draftError}
             </p>
           )}
-          {catalogue.rejected.length > 0 && (
-            <p role="alert" className="mt-5 rounded border border-rose-700/50 p-3 text-sm text-rose-200">
-              Some catalogue entries were excluded because their evidence or pin did not match.
-            </p>
-          )}
-          {catalogueLoading ? (
-            <p role="status" className="mt-8 text-sm text-zinc-400">
-              Loading verified guides…
-            </p>
-          ) : builds.length === 0 ? (
-            <section className="mt-8 rounded-xl border border-ink-700 bg-ink-900/40 p-6">
-              <h2 className="text-lg font-semibold text-white">No verified PoE 2 guides are published yet.</h2>
-              <p className="mt-2 max-w-2xl text-sm text-zinc-400">
-                Drafts stay hidden until every checkpoint passes, the exported PoB2 code reloads,
-                and independent review and rating evidence are recorded.
-              </p>
-            </section>
-          ) : (
-            <ul className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {builds.map((build) => (
-                <li key={build.id}>
-                  <Poe2GuideCard build={build} />
-                </li>
-              ))}
-            </ul>
-          )}
+          <Poe2Catalogue builds={builds} loading={catalogueLoading} error={catalogueError} />
         </main>
       )}
       <SiteFooter />

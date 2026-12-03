@@ -146,13 +146,19 @@ describe('PoE 2 stage panel', () => {
     expect(host.querySelector('[data-tree-label="campaign-level-42 passive tree"]')).not.toBeNull();
     const details = [...host.querySelectorAll('details')];
     expect(details.find((entry) => entry.textContent?.includes('Developer diagnostics'))?.open).toBe(false);
-    expect(details.some((entry) => entry.textContent?.includes('Raw campaign metrics and node IDs'))).toBe(true);
+    // Authored checkpoint notes belong in the normal reading flow.
+    expect(text).toContain('Checkpoint notes');
+    expect(text).toContain('Raw campaign metrics and node IDs');
     expect(text).toContain('Copy PoB2 code');
     expect(text).toContain('Checkpoint provenance');
     // A draft checkpoint has no gate checks: it is not gate-evaluated, not failed.
     const measured = host.querySelector('[data-testid="poe2-measured-values"]');
     expect(measured?.getAttribute('data-gate-state')).toBe('not-evaluated');
+    expect(text).toContain('No gate targets are recorded for this checkpoint');
+    expect(text).toContain('measured values below are recorded but not gate-evaluated');
     expect(text).toContain('this is not a gate failure');
+    // Known attributes are not discarded from the measured table.
+    expect(measured?.querySelector('[data-metric="intelligence"]')?.textContent).toContain('95');
   });
 
   it('renders checkpoint gate targets and measured values from the selected checkpoint only', async () => {
@@ -184,8 +190,8 @@ describe('PoE 2 stage panel', () => {
     expect(measured?.querySelector('[data-metric="hitDps"]')?.textContent).toContain('>= 200');
   });
 
-  it('shows stage-context DPS only when the selected checkpoint records it', async () => {
-    const withDps = mount(createElement(Poe2StagePanel, {
+  it('keeps DPS out of the stage header and shows it only in the measured table', async () => {
+    const { host } = mount(createElement(Poe2StagePanel, {
       step: { ...steps[0], pobCode: campaignCode },
       checkpoint: checkpoints[0],
       inflate: (bytes) => inflateSync(bytes),
@@ -193,19 +199,78 @@ describe('PoE 2 stage panel', () => {
     await act(async () => {
       await flushPromises();
     });
-    expect(withDps.host.textContent).toContain('Hit DPS');
-    expect(withDps.host.textContent).toContain('112.66');
+    const stageHeading = host.querySelector('#stage-content-heading');
+    expect(stageHeading?.parentElement?.textContent).not.toContain('Hit DPS');
+    const measured = host.querySelector('[data-testid="poe2-measured-values"]');
+    expect(measured?.querySelector('[data-metric="hitDps"]')?.textContent).toContain('112.66');
+  });
 
-    const withoutDps = mount(createElement(Poe2StagePanel, {
+  it('renders unknown numeric measurements with a neutral label instead of dropping them', async () => {
+    const { host } = mount(createElement(Poe2StagePanel, {
       step: { ...steps[0], pobCode: campaignCode },
-      checkpoint: { ...checkpoints[0], measurements: { life: 1023 } },
+      checkpoint: {
+        ...checkpoints[0],
+        measurements: {
+          ...checkpoints[0]!.measurements,
+          customMetric: 12.345,
+          spirit: 100,
+        },
+      },
       inflate: (bytes) => inflateSync(bytes),
     }));
     await act(async () => {
       await flushPromises();
     });
-    expect(withoutDps.host.textContent).not.toContain('Hit DPS');
-    expect(withoutDps.host.textContent).toContain('Life');
+    const measured = host.querySelector('[data-testid="poe2-measured-values"]');
+    expect(measured?.querySelector('[data-metric="spirit"]')?.textContent).toContain('Spirit');
+    expect(measured?.querySelector('[data-metric="spirit"]')?.textContent).toContain('100');
+    expect(measured?.querySelector('[data-metric="customMetric"]')?.textContent).toContain('Custom Metric');
+    expect(measured?.querySelector('[data-metric="customMetric"]')?.textContent).toContain('12.35');
+  });
+
+  it('renders matched requirement notes in the attributes block', async () => {
+    const { host } = mount(createElement(Poe2StagePanel, {
+      step: { ...steps[0], pobCode: campaignCode },
+      progression: steps,
+      checkpoint: checkpoints[0],
+      requirements: {
+        attributes: [{
+          attribute: 'intelligence',
+          amount: 65,
+          appliesTo: 'Spark level 10 at campaign level 42',
+          notes: 'Pinned PoB2 gem requirement; measured character Intelligence is 95.',
+        }],
+        resources: [],
+      },
+      inflate: (bytes) => inflateSync(bytes),
+    }));
+    await act(async () => {
+      await flushPromises();
+    });
+    expect(host.textContent).toContain('Pinned PoB2 gem requirement');
+  });
+
+  it('groups each main gem with only its own decoded supports and exposes a tooltip trigger', async () => {
+    const { host } = mount(createElement(Poe2StagePanel, {
+      step: { ...steps[0], pobCode: campaignCode },
+      checkpoint: checkpoints[0],
+      inflate: (bytes) => inflateSync(bytes),
+    }));
+    await act(async () => {
+      await flushPromises();
+    });
+    const groups = host.querySelectorAll('[data-gem-group]');
+    expect(groups).toHaveLength(1);
+    const group = groups[0]!;
+    expect(group.textContent).toContain('Spark');
+    expect(group.textContent).toContain('Rapid Casting I');
+    expect(group.textContent).toContain('Controlled Destruction');
+    expect(group.textContent).not.toContain('Inevitable Agony');
+    // Tooltip triggers are focusable and described for keyboard readers.
+    const described = [...group.querySelectorAll('[aria-describedby]')];
+    expect(described.length).toBeGreaterThanOrEqual(3);
+    expect(described.every((entry) => entry.getAttribute('tabindex') === '0')).toBe(true);
+    expect(host.textContent).toContain('PoE 2 gem colour and attribute metadata is not available');
   });
 
   it('keeps the exact code and provenance accessible when diagnostics are hidden', async () => {
@@ -222,14 +287,14 @@ describe('PoE 2 stage panel', () => {
     expect(text).toContain('Copy PoB2 code');
     expect(text).toContain('Checkpoint provenance');
     expect(text).toContain('PoB2 code SHA-256');
+    expect(text).toContain('Checkpoint notes');
     expect(text).not.toContain('Developer diagnostics');
-    expect(text).not.toContain('Raw campaign metrics and node IDs');
   });
 
   it('keeps the exact code and provenance accessible when the code cannot be decoded', async () => {
     const { host } = mount(createElement(Poe2StagePanel, {
       step: { ...steps[0], pobCode: 'invalid-code!!!' },
-      checkpoint: checkpoints[0],
+      checkpoint: { ...checkpoints[0], pobCode: 'invalid-code!!!' },
       inflate: (bytes) => inflateSync(bytes),
       showDiagnostics: false,
     }));
@@ -242,6 +307,32 @@ describe('PoE 2 stage panel', () => {
     expect(text).toContain('Checkpoint provenance');
     expect(text).toContain('8c64fb8ec878cf9c95956859acb3816cd527edea7432cca68f32ad864cb89421');
     expect(text).not.toContain('Siphoning Wand');
+  });
+
+  it('does not offer the authored code when the checkpoint report is missing', () => {
+    const { host } = mount(createElement(Poe2StagePanel, {
+      step: { ...steps[0], pobCode: campaignCode },
+      checkpoint: undefined,
+    }));
+    const text = host.textContent ?? '';
+    expect(text).toContain('The matching checkpoint report is missing.');
+    expect(text).toContain('cannot be confirmed as the measured code');
+    expect(text).not.toContain('Copy PoB2 code');
+    expect(host.querySelector('textarea[aria-label="PoB2 build code"]')).toBeNull();
+    expect(host.querySelector('[data-testid="poe2-measured-values"]')).toBeNull();
+  });
+
+  it('does not offer the authored code when the checkpoint report code differs', () => {
+    const { host } = mount(createElement(Poe2StagePanel, {
+      step: { ...steps[0], pobCode: campaignCode },
+      checkpoint: { ...checkpoints[0], pobCode: endgameCode },
+    }));
+    const text = host.textContent ?? '';
+    expect(text).toContain('different PoB2 codes');
+    expect(text).toContain('not offered for import');
+    expect(text).not.toContain('Copy PoB2 code');
+    expect(host.querySelector('textarea[aria-label="PoB2 build code"]')).toBeNull();
+    expect(host.querySelector('[data-testid="poe2-measured-values"]')).toBeNull();
   });
 
   it('does not match an authored requirement to a disabled gem', async () => {
@@ -350,7 +441,7 @@ describe('PoE 2 stage panel', () => {
   it('fails closed when the PoB2 code cannot be decoded', async () => {
     const { host } = mount(createElement(Poe2StagePanel, {
       step: { ...steps[0], pobCode: 'invalid-code!!!' },
-      checkpoint: checkpoints[0],
+      checkpoint: { ...checkpoints[0], pobCode: 'invalid-code!!!' },
       inflate: (bytes) => inflateSync(bytes),
     }));
     await act(async () => {

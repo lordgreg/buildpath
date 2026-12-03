@@ -27,13 +27,13 @@ import {
   BuildGuide,
   guideAnchorHash,
   parsePoe2GuideHash,
-  SkillSection,
-  BuildLoadout,
   Poe2Introduction,
   Poe2Feedback,
   Poe2Filter,
   Poe2Changelog,
   Poe2GuideCard,
+  Poe2Ratings,
+  Poe2Catalogue,
 } from './Poe2GuidesPage.tsx';
 import type { Poe2BuildArtifact } from '../../poe2/builds/catalogue.ts';
 import draftIndex from '../../generated/poe2/builds/index.json';
@@ -73,57 +73,6 @@ afterEach(() => {
     host.remove();
   }
   document.body.replaceChildren();
-});
-
-describe('PoE 2 guide loadout rendering', () => {
-  it('renders only authored Spirit, charm, weapon-set, equipment, and requirement data', () => {
-    const markup = renderToStaticMarkup(createElement(BuildLoadout, {
-      build: {
-        spirit: { enabled: true, allocationNotes: 'Reserve for the aura setup.' },
-        charms: [{ slot: 1, item: 'Quicksand Charm', notes: 'Use for freeze removal.' }],
-        weaponSets: [
-          { set: 1, mainHand: 'Ashen Staff', offHand: null, notes: 'Primary damage set.' },
-          { set: 2, mainHand: null, offHand: null },
-        ],
-        equipment: [{ slot: 'helmet', item: 'Iron Circlet', notes: 'Cap attributes.' }],
-        requirements: {
-          attributes: [{ attribute: 'intelligence', amount: 42, appliesTo: 'Spark' }],
-          resources: [{ resource: 'Spirit', amount: 30, appliesTo: 'Aura setup' }],
-        },
-      },
-    }));
-
-    expect(markup).toContain('Spirit');
-    expect(markup).toContain('Enabled');
-    expect(markup).toContain('Reserve for the aura setup.');
-    expect(markup).toContain('Charm slot 1');
-    expect(markup).toContain('Quicksand Charm');
-    expect(markup).toContain('Weapon set 1');
-    expect(markup).toContain('Ashen Staff');
-    expect(markup).toContain('Primary damage set.');
-    expect(markup).toContain('Iron Circlet');
-    expect(markup).toContain('42');
-    expect(markup).toContain('Spark');
-    expect(markup).toContain('30');
-    expect(markup).toContain('Aura setup');
-  });
-
-  it('shows disabled Spirit and omits empty optional collections', () => {
-    const markup = renderToStaticMarkup(createElement(BuildLoadout, {
-      build: {
-        spirit: { enabled: false },
-        charms: [],
-        weaponSets: [{ set: 1, mainHand: null, offHand: null }],
-        equipment: [],
-        requirements: { attributes: [], resources: [] },
-      },
-    }));
-
-    expect(markup).toContain('Disabled');
-    expect(markup).not.toContain('Charm slot');
-    expect(markup).not.toContain('Equipment');
-    expect(markup).not.toContain('Requirements');
-  });
 });
 
 describe('PoE 2 checkpoint evidence rendering', () => {
@@ -262,28 +211,6 @@ describe('PoE 2 checkpoint evidence rendering', () => {
   });
 });
 
-describe('PoE 2 guide skill placeholders', () => {
-  it('preserves structured skills, supports, and weapon sets with nonredundant decorative placeholders', () => {
-    const markup = renderToStaticMarkup(createElement(SkillSection, {
-      skills: [{
-        name: 'Synthetic Main Skill',
-        supports: ['Synthetic Support A', 'Synthetic Support B'],
-        weaponSet: 2,
-      }],
-    }));
-
-    expect(markup.indexOf('Synthetic Main Skill')).toBeLessThan(markup.indexOf('Synthetic Support A'));
-    expect(markup.indexOf('Synthetic Support A')).toBeLessThan(markup.indexOf('Synthetic Support B'));
-    expect(markup).toContain('Weapon set 2');
-    expect(markup).toContain('synthetic placeholders, not official PoE 2 gem artwork');
-    expect((markup.match(/aria-hidden="true"/g) ?? []).length).toBeGreaterThanOrEqual(3);
-    expect(markup).not.toContain('role="img"');
-    expect(markup).not.toContain('<img');
-    expect(markup).toContain('sm:grid-cols-2');
-    expect(markup).toContain('flex-wrap');
-  });
-});
-
 describe('PoE 2 guide hash navigation', () => {
   it('keeps the selected build while navigating to progression and checkpoint anchors', () => {
     const stepHash = guideAnchorHash('spark-build', 'step-campaign-start');
@@ -361,15 +288,61 @@ const minimalArtifact = {
 
 describe('PoE 2 guide introduction and optional sections', () => {
   it('states every missing authored section honestly instead of inventing prose', () => {
-    const markup = renderToStaticMarkup(createElement(Poe2Introduction, { build: minimalArtifact }));
+    const markup = renderToStaticMarkup(createElement(Poe2Introduction, {
+      build: minimalArtifact,
+      stepId: 'campaign-level-42',
+    }));
     expect(markup).toContain('Jump to progression guide');
+    expect(markup).toContain('#guide&amp;build=spark-shadow&amp;step=campaign-level-42');
     expect(markup).toContain('No authored pros are recorded for this PoE 2 guide yet.');
     expect(markup).toContain('No authored cons are recorded for this PoE 2 guide yet.');
     expect(markup).toContain('No authored overview text is recorded for this guide yet.');
+    expect(markup).toContain('No authored gameplay tags are recorded for this PoE 2 guide yet.');
     expect(markup).toContain('More play notes');
     expect(markup).toContain('No authored leveling, mapping or bossing notes');
     // It may show factual scope, but no PoE 1 prose or invented recommendation.
     expect(markup).not.toContain('Stronger colour means');
+    // Drafts never claim verified ratings or review.
+    expect(markup).not.toContain('Editorial ratings');
+    expect(markup).not.toContain('Reviewed by');
+  });
+
+  it('shows verified editorial ratings as authored 1–5 scores and links the human review', () => {
+    const verified = {
+      ...minimalArtifact,
+      evidence: {
+        ...minimalArtifact.evidence,
+        status: 'verified',
+        ratings: [
+          { axis: 'tankiness', score: 3, reviewer: 'Reviewer', evidence: 'https://example.com/review', seedSha256: 'b'.repeat(64), oracleSha256: 'c'.repeat(64) },
+          { axis: 'singleTarget', score: 4, reviewer: 'Reviewer', evidence: 'https://example.com/review', seedSha256: 'b'.repeat(64), oracleSha256: 'c'.repeat(64) },
+          { axis: 'mapClear', score: 5, reviewer: 'Reviewer', evidence: 'https://example.com/review', seedSha256: 'b'.repeat(64), oracleSha256: 'c'.repeat(64) },
+          { axis: 'cost', score: 2, reviewer: 'Reviewer', evidence: 'https://example.com/review', seedSha256: 'b'.repeat(64), oracleSha256: 'c'.repeat(64) },
+          { axis: 'campaignLeveling', score: 4, reviewer: 'Reviewer', evidence: 'https://example.com/review', seedSha256: 'b'.repeat(64), oracleSha256: 'c'.repeat(64) },
+        ],
+        review: {
+          reviewer: 'Reviewer',
+          evidence: 'https://example.com/review',
+          seedSha256: 'b'.repeat(64),
+          oracleSha256: 'c'.repeat(64),
+        },
+      },
+    } as unknown as Poe2BuildArtifact;
+    const markup = renderToStaticMarkup(createElement(Poe2Ratings, { build: verified }));
+    expect(markup).toContain('Tankiness');
+    expect(markup).toContain('Single target');
+    expect(markup).toContain('3 / 5');
+    expect(markup).toContain('5 / 5');
+    expect(markup).toContain('Reviewed by Reviewer');
+    expect(markup).toContain('href="https://example.com/review"');
+    // No medal or inferred aggregate, and no PoE 1 1–10 methodology link.
+    expect(markup).not.toContain('medal');
+    expect(markup).not.toContain('RATINGS.md');
+  });
+
+  it('never shows ratings for a draft build', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Ratings, { build: minimalArtifact }));
+    expect(markup).toBe('');
   });
 
   it('shows an unavailable feedback state, not empty vote counts', () => {
@@ -424,6 +397,39 @@ describe('PoE 2 verified catalogue card', () => {
   });
 });
 
+describe('PoE 2 catalogue verification states', () => {
+  it('shows a verification error instead of the successful empty state', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Catalogue, {
+      builds: [],
+      loading: false,
+      error: ['Build "spark" failed the production evidence check.'],
+    }));
+    expect(markup).toContain('could not be fully validated');
+    expect(markup).toContain('Build &quot;spark&quot; failed the production evidence check.');
+    expect(markup).not.toContain('No verified PoE 2 guides are published yet.');
+  });
+
+  it('keeps the honest empty state only when there is no verification error', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Catalogue, {
+      builds: [],
+      loading: false,
+      error: [],
+    }));
+    expect(markup).toContain('No verified PoE 2 guides are published yet.');
+    expect(markup).not.toContain('could not be fully validated');
+  });
+
+  it('renders no guide count while loading', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Catalogue, {
+      builds: [],
+      loading: true,
+      error: [],
+    }));
+    expect(markup).toContain('Loading verified guides');
+    expect(markup).not.toContain('No verified PoE 2 guides');
+  });
+});
+
 describe('PoE 2 guide contents navigation', () => {
   it('nests tree, gear and gems under Guide and marks an active section', () => {
     const { host } = mount(createElement(BuildGuide, { build: minimalArtifact }));
@@ -439,5 +445,99 @@ describe('PoE 2 guide contents navigation', () => {
     // No redundant catalogue breadcrumb or version prefix in the guide header.
     expect(host.textContent).not.toContain('← PoE 2 Guides');
     expect(host.querySelector('header')?.textContent).not.toContain('PoE 2 0.5.0');
+    // No PoE 1 1–10 methodology link on a PoE 2 1–5 guide.
+    expect(host.textContent).not.toContain('RATINGS.md');
+    expect(host.textContent).not.toContain('Rating methodology');
+  });
+
+  it('shows validated stage DPS below the guide title with stage context only', () => {
+    const artifact = {
+      ...minimalArtifact,
+      progression: [{
+        ...minimalArtifact.progression[0]!,
+        pobCode: 'aligned-code',
+      }],
+      evidence: {
+        ...minimalArtifact.evidence,
+        checkpoints: [{
+          id: 'campaign-level-42',
+          passed: false,
+          measurements: { hitDps: 1234 },
+          allocatedNodeIds: [],
+          codeSha256: 'd'.repeat(64),
+          pobCode: 'aligned-code',
+        }],
+      },
+    } as unknown as Poe2BuildArtifact;
+    const { host } = mount(createElement(BuildGuide, { build: artifact }));
+    const summary = host.querySelector('[data-testid="poe2-stage-dps"]');
+    expect(summary?.textContent).toContain('Level 42 modeled checkpoint');
+    expect(summary?.textContent).toContain('Hit DPS 1.2k');
+    // No red-map/pinnacle claim and no duplicate DPS line in the stage header.
+    expect(summary?.textContent).not.toContain('red maps');
+    expect(summary?.textContent).not.toContain('pinnacle');
+    expect(host.querySelector('[aria-labelledby="stage-content-heading"]')?.textContent)
+      .not.toContain('Hit DPS');
+  });
+
+  it('omits stage DPS when the checkpoint code does not match the authored step', () => {
+    const artifact = {
+      ...minimalArtifact,
+      progression: [{ ...minimalArtifact.progression[0]!, pobCode: 'authored-code' }],
+      evidence: {
+        ...minimalArtifact.evidence,
+        checkpoints: [{
+          id: 'campaign-level-42',
+          passed: false,
+          measurements: { hitDps: 1234 },
+          allocatedNodeIds: [],
+          pobCode: 'different-code',
+        }],
+      },
+    } as unknown as Poe2BuildArtifact;
+    const { host } = mount(createElement(BuildGuide, { build: artifact }));
+    expect(host.querySelector('[data-testid="poe2-stage-dps"]')).toBeNull();
+  });
+
+  it('refreshes the active contents section when async guide geometry changes', async () => {
+    const tops: Record<string, number> = {
+      introduction: 0, guide: 400, tree: 700, gear: 900, gems: 1100, pob: 1300,
+      filter: 1500, changelog: 1700,
+    };
+    const rectSpy = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      return {
+        top: tops[this.id] ?? 0,
+        bottom: 0, left: 0, right: 0, width: 0, height: 0, x: 0, y: 0,
+        toJSON: () => ({}),
+      } as DOMRect;
+    });
+    let callback: ResizeObserverCallback | undefined;
+    const originalObserver = Object.getOwnPropertyDescriptor(globalThis, 'ResizeObserver');
+    class MockResizeObserver {
+      constructor(cb: ResizeObserverCallback) { callback = cb; }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+    Object.defineProperty(globalThis, 'ResizeObserver', {
+      configurable: true,
+      writable: true,
+      value: MockResizeObserver,
+    });
+    try {
+      const { host } = mount(createElement(BuildGuide, { build: minimalArtifact }));
+      const contents = host.querySelector('nav[aria-label="Contents"]');
+      expect(contents?.querySelector('a[aria-current="location"]')?.textContent).toBe('Introduction');
+      tops.guide = 100;
+      await act(async () => {
+        callback?.([], {} as ResizeObserver);
+        await new Promise((resolve) => setTimeout(resolve, 40));
+      });
+      expect(contents?.querySelector('a[aria-current="location"]')?.textContent).toBe('Guide');
+    } finally {
+      rectSpy.mockRestore();
+      if (originalObserver) Object.defineProperty(globalThis, 'ResizeObserver', originalObserver);
+      else delete (globalThis as { ResizeObserver?: unknown }).ResizeObserver;
+    }
   });
 });

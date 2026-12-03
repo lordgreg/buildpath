@@ -80,9 +80,9 @@ describe('PoB2 build code decoder', () => {
     expect(build.classId).toBe('7');
 
     expect(build.skills).toEqual([
-      { name: 'Spark', level: 10, quality: 0, enabled: true, role: 'main' },
-      { name: 'Rapid Casting I', level: 1, quality: 0, enabled: true, role: 'support' },
-      { name: 'Disabled Test Skill', level: 5, quality: 0, enabled: false, role: 'main' },
+      { name: 'Spark', level: 10, quality: 0, enabled: true, role: 'main', group: 1 },
+      { name: 'Rapid Casting I', level: 1, quality: 0, enabled: true, role: 'support', group: 1 },
+      { name: 'Disabled Test Skill', level: 5, quality: 0, enabled: false, role: 'main', group: 2 },
     ]);
     expect(build.skills.some((skill) => skill.name === 'Inactive Skill Set Gem')).toBe(false);
 
@@ -109,6 +109,23 @@ describe('PoB2 build code decoder', () => {
       { name: 'Amulet', itemId: '1' },
       { name: 'Body Armour', itemId: '5' },
     ]);
+  });
+
+  it('retains the skill group index so a main gem keeps its own supports', async () => {
+    const xml = buildXml.replace(
+      '<Skill mainActiveSkill="1" enabled="false">',
+      '<Skill mainActiveSkill="1" enabled="true">',
+    );
+    const build = await decodePoe2BuildCode(compressXml(xml));
+    const groups = new Map<number, { main: string[]; support: string[] }>();
+    for (const skill of build.skills.filter((entry) => entry.enabled)) {
+      const group = groups.get(skill.group) ?? { main: [], support: [] };
+      group[skill.role].push(skill.name);
+      groups.set(skill.group, group);
+    }
+    expect(groups.get(1)).toEqual({ main: ['Spark'], support: ['Rapid Casting I'] });
+    expect(groups.get(2)).toEqual({ main: ['Disabled Test Skill'], support: [] });
+    expect(groups.size).toBe(2);
   });
 
   it('joins slots to their items by id', async () => {

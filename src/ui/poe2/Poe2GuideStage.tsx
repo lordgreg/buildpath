@@ -3,9 +3,11 @@ import {
   tryDecodePoe2BuildCode,
   type Inflate,
   type Poe2DecodedBuild,
+  type Poe2DecodedGem,
 } from '../../core/poe2/pob-code.ts';
 import Poe2TreeThumbnail from './Poe2TreeThumbnail.tsx';
 import Poe2GuideInventory from './Poe2GuideInventory.tsx';
+import Tooltip from '../Tooltip.tsx';
 import { copyText } from '../download.ts';
 import type { Poe2BuildArtifact, Poe2CheckpointEvidence } from '../../poe2/builds/catalogue.ts';
 
@@ -22,7 +24,8 @@ const dps = (value: number) =>
 /**
  * Labels and formatters for the measurement keys PoB2 records. The list is an
  * allowlist, not a translation layer: a value is only shown when the selected
- * checkpoint's validated report contains it.
+ * checkpoint's validated report contains it. Unknown numeric keys are still
+ * rendered with a neutral label so no validated measurement is discarded.
  */
 const measurementDefinitions = [
   ['hitDps', 'Hit DPS', dps],
@@ -33,9 +36,17 @@ const measurementDefinitions = [
   ['manaRegen', 'Mana regeneration', (value: number) => value.toFixed(1)],
   ['manaSpendRate', 'Mana spend rate', (value: number) => value.toFixed(1)],
   ['manaUnreserved', 'Unreserved mana', (value: number) => String(Math.round(value))],
+  ['manaCost', 'Mana cost', (value: number) => value.toFixed(1)],
   ['fireResist', 'Fire resistance', (value: number) => `${Math.round(value)}%`],
   ['coldResist', 'Cold resistance', (value: number) => `${Math.round(value)}%`],
   ['lightningResist', 'Lightning resistance', (value: number) => `${Math.round(value)}%`],
+  ['chaosResist', 'Chaos resistance', (value: number) => `${Math.round(value)}%`],
+  ['strength', 'Strength', (value: number) => String(Math.round(value))],
+  ['dexterity', 'Dexterity', (value: number) => String(Math.round(value))],
+  ['intelligence', 'Intelligence', (value: number) => String(Math.round(value))],
+  ['spirit', 'Spirit', (value: number) => String(Math.round(value))],
+  ['unreservedSpirit', 'Unreserved spirit', (value: number) => String(Math.round(value))],
+  ['speed', 'Speed', (value: number) => value.toFixed(2)],
 ] as const;
 
 const measurementFormatters = new Map<string, (value: number) => string>(
@@ -46,7 +57,10 @@ function metricLabel(key: string): string {
   const defined = measurementDefinitions.find(([candidate]) => candidate === key);
   if (defined) return defined[1];
   return key
+    .replace(/[_-]+/g, ' ')
     .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/\s+/g, ' ')
+    .trim()
     .replace(/^./, (character) => character.toUpperCase());
 }
 
@@ -111,6 +125,50 @@ function Poe2PobCode({ code }: { code?: string }) {
   );
 }
 
+interface GemGroup {
+  id: number;
+  main?: Poe2DecodedGem;
+  supports: Poe2DecodedGem[];
+}
+
+/** One decoded gem with a hover/focus tooltip limited to decoded facts. */
+function GemEntry({ gem, emphasis = false }: { gem: Poe2DecodedGem; emphasis?: boolean }) {
+  const role = gem.role === 'main' ? 'Main skill' : 'Support';
+  return (
+    <Tooltip
+      asChild
+      preferredSide="above"
+      className="w-72 p-2.5"
+      content={
+        <>
+          <strong className="block text-zinc-200">{gem.name}</strong>
+          <span className="block text-zinc-400">
+            {role} · Level {gem.level} · Quality {gem.quality}%
+          </span>
+          <span className="block text-zinc-500">Enabled in this checkpoint&apos;s PoB2 code.</span>
+          <span className="mt-1 block text-[10px] text-zinc-600">
+            Decoded from this checkpoint&apos;s PoB2 code. PoE 2 gem colour and attribute metadata
+            is not available.
+          </span>
+        </>
+      }
+    >
+      <span
+        tabIndex={0}
+        className="inline-flex flex-col rounded border border-transparent outline-none transition-colors hover:border-ink-600 focus-visible:ring-2 focus-visible:ring-gold-400/70"
+      >
+        <span className={emphasis ? 'text-sm font-medium text-zinc-200' : 'text-sm text-zinc-300'}>
+          {gem.name}
+        </span>
+        <span className="mt-0.5 text-[11px] text-zinc-500">
+          {role} · L{gem.level}
+          {gem.quality > 0 && ` · Q${gem.quality}%`}
+        </span>
+      </span>
+    </Tooltip>
+  );
+}
+
 function SkillsPanel({
   skills,
   level,
@@ -120,28 +178,53 @@ function SkillsPanel({
 }) {
   const enabledSkills = skills.filter((skill) => skill.enabled);
   if (enabledSkills.length === 0) return null;
+  // Only the decoded code is used: each Skill group keeps its own main gem and
+  // supports, so supports are never attached to the wrong active skill.
+  const groups = new Map<number, GemGroup>();
+  for (const gem of enabledSkills) {
+    const group = groups.get(gem.group) ?? { id: gem.group, supports: [] };
+    if (gem.role === 'main' && !group.main) group.main = gem;
+    else group.supports.push(gem);
+    groups.set(gem.group, group);
+  }
+  const orderedGroups = [...groups.values()].sort((a, b) => a.id - b.id);
   return (
     <section id="gems" aria-labelledby="gems-heading" className="scroll-mt-24">
       <h3 id="gems-heading" className={sectionHeading}>Gems at level {level}</h3>
-      <table className="mt-3 w-full text-left text-sm text-zinc-300">
-        <thead className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">
-          <tr>
-            <th scope="col" className="py-1 pr-4 font-normal">Gem</th>
-            <th scope="col" className="py-1 font-normal">Role and level</th>
-          </tr>
-        </thead>
-        <tbody>
-          {enabledSkills.map((skill, index) => (
-            <tr key={`${skill.name}-${index}`} className="border-t border-ink-700 align-top">
-              <td className="py-2 pr-4 text-zinc-300">{skill.name}</td>
-              <td className="py-2 text-zinc-400">
-                {skill.role === 'main' ? 'Main skill' : 'Support'} · L{skill.level}
-                {skill.quality > 0 && ` · Q${skill.quality}%`}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">
+        Decoded from this checkpoint&apos;s PoB2 code. PoE 2 gem colour and attribute metadata is
+        not available here, so gems use neutral role styling; verified colour mapping is a
+        separate asset task (Window2 ASSET-10, #121).
+      </p>
+      <div className="mt-3 space-y-3">
+        {orderedGroups.map((group) => (
+          <div
+            key={group.id}
+            className="grid gap-2 rounded border border-ink-700 p-2 md:grid-cols-[minmax(0,13rem)_1fr] md:items-start"
+            data-gem-group={group.id}
+          >
+            <div>
+              {group.main ? (
+                <GemEntry gem={group.main} emphasis />
+              ) : (
+                <p className="text-[11px] text-zinc-600">No enabled main gem decoded for this group.</p>
+              )}
+            </div>
+            <ul className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap">
+              {group.supports.map((gem, index) => (
+                <li key={`${gem.name}-${index}`}>
+                  <GemEntry gem={gem} />
+                </li>
+              ))}
+              {group.supports.length === 0 && (
+                <li className="text-[11px] text-zinc-600">
+                  No enabled support gems decoded for this group.
+                </li>
+              )}
+            </ul>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
@@ -160,11 +243,13 @@ function Poe2MeasuredValues({ checkpoint }: { checkpoint: Poe2CheckpointEvidence
       const value = measurements[key];
       return Number.isFinite(value) ? [{ key, label, value: value! }] : [];
     });
-  for (const gate of gateChecks) {
-    if (entries.some((entry) => entry.key === gate.metric)) continue;
-    const value = measurements[gate.metric];
+  // Keep every other validated numeric measurement, in a stable order, rather
+  // than dropping keys the allowlist does not know yet.
+  for (const key of Object.keys(measurements).sort()) {
+    if (entries.some((entry) => entry.key === key)) continue;
+    const value = measurements[key];
     if (!Number.isFinite(value)) continue;
-    entries.push({ key: gate.metric, label: metricLabel(gate.metric), value: value! });
+    entries.push({ key, label: metricLabel(key), value: value! });
   }
   if (entries.length === 0) {
     return (
@@ -245,6 +330,9 @@ function GoalsThisStep({
 }) {
   const gateChecks = checkpoint?.gateChecks ?? [];
   const authored = step.gates ?? [];
+  const hasMeasurements = Boolean(
+    checkpoint?.measurements && Object.keys(checkpoint.measurements).length > 0,
+  );
   const headingId = `goals-${step.id}`;
   return (
     <section aria-labelledby={headingId}>
@@ -286,7 +374,9 @@ function GoalsThisStep({
         </>
       ) : (
         <p className="mt-1.5 text-xs leading-snug text-zinc-500">
-          No gate targets or measurements are recorded for this checkpoint yet.
+          {hasMeasurements
+            ? 'No gate targets are recorded for this checkpoint. The measured values below are recorded but not gate-evaluated.'
+            : 'No gate targets or measurements are recorded for this checkpoint yet.'}
         </p>
       )}
     </section>
@@ -294,7 +384,7 @@ function GoalsThisStep({
 }
 
 interface Poe2PobCodeDiagnosticsProps {
-  step: { id: string; pobCode?: string; notes?: string };
+  step: { id: string; pobCode?: string };
   checkpoint: Poe2CheckpointEvidence | undefined;
 }
 
@@ -304,7 +394,7 @@ interface Poe2PobCodeDiagnosticsProps {
  * `Poe2StagePanel` is asked to show diagnostics.
  */
 export function Poe2PobCodeDiagnostics({ step, checkpoint }: Poe2PobCodeDiagnosticsProps) {
-  const hasDiagnostics = Boolean(step.pobCode) || Boolean(step.notes) ||
+  const hasDiagnostics = Boolean(step.pobCode) ||
     Boolean(checkpoint?.codeSha256) || Boolean(checkpoint?.inputSha256) ||
     Boolean(checkpoint?.measurements);
   if (!hasDiagnostics) return null;
@@ -312,12 +402,6 @@ export function Poe2PobCodeDiagnostics({ step, checkpoint }: Poe2PobCodeDiagnost
     <details className="rounded-lg border border-ink-700 bg-ink-900/20 p-4">
       <summary className="cursor-pointer font-medium text-gold-300">Developer diagnostics</summary>
       <div className="mt-3 space-y-2">
-        {step.notes && (
-          <div className="rounded border border-ink-700 bg-ink-950 p-2">
-            <dt className="text-[10px] uppercase tracking-wide text-zinc-500">Authored checkpoint notes</dt>
-            <p className="mt-1 whitespace-pre-wrap text-xs text-zinc-300">{step.notes}</p>
-          </div>
-        )}
         {step.pobCode && (
           <div className="rounded border border-ink-700 bg-ink-950 p-2">
             <dt className="text-[10px] uppercase tracking-wide text-zinc-500">PoB2 build code</dt>
@@ -455,34 +539,54 @@ export function Poe2TreeComparison({
   );
 }
 
+type Poe2EvidenceState =
+  | 'missing-report'
+  | 'missing-evidence'
+  | 'missing-code'
+  | 'code-mismatch'
+  | 'ready';
+
+const EVIDENCE_MESSAGES: Record<Exclude<Poe2EvidenceState, 'ready'>, string> = {
+  'missing-report': 'The matching checkpoint report is missing.',
+  'missing-evidence': 'The matching checkpoint report is missing measurements, passive allocation, or code-hash evidence.',
+  'missing-code': 'No matching PoB2 build code is attached to this stage.',
+  'code-mismatch': 'The checkpoint report and progression stage contain different PoB2 codes.',
+};
+
+function evidenceStateFor(
+  step: Poe2StagePanelProps['step'],
+  checkpoint: Poe2CheckpointEvidence | undefined,
+): Poe2EvidenceState {
+  if (!checkpoint) return 'missing-report';
+  if (!checkpoint.measurements || !Array.isArray(checkpoint.allocatedNodeIds) ||
+      !checkpoint.codeSha256) return 'missing-evidence';
+  if (!step.pobCode) return 'missing-code';
+  if (checkpoint.pobCode !== step.pobCode) return 'code-mismatch';
+  return 'ready';
+}
+
 /**
  * Renders the selected stage's decoded character, skills, equipment and measured
  * values, plus the PoB2 code copy and expandable diagnostics. Fails closed:
- * when the PoB2 code cannot be decoded, code-derived content is hidden and an
- * error is shown instead of fabricated values.
+ * when the code or evidence cannot be verified, code-derived content is hidden
+ * and the exact measured code is only offered when the checkpoint matches it.
  */
 export function Poe2StagePanel({
   step, progression = [step], checkpoint, requirements, inflate,
   comparing, onToggleComparison, comparison, anchorId,
   showDiagnostics = import.meta.env.DEV,
 }: Poe2StagePanelProps) {
-  const missingEvidence = !checkpoint
-    ? 'The matching checkpoint report is missing'
-    : !checkpoint.measurements || !Array.isArray(checkpoint.allocatedNodeIds)
-      ? 'The matching checkpoint report is missing measurements or passive allocation evidence'
-      : !step.pobCode
-        ? 'No matching PoB2 build code is attached to this stage'
-        : checkpoint.pobCode !== step.pobCode
-          ? 'The checkpoint report and progression stage contain different PoB2 codes'
-          : null;
+  const evidenceState = evidenceStateFor(step, checkpoint);
+  const evidenceMessage = evidenceState === 'ready' ? null : EVIDENCE_MESSAGES[evidenceState];
+  const codesMatch = evidenceState === 'ready';
   const [decoded, setDecoded] = useState<Poe2DecodedBuild | null>(null);
-  const [decodeError, setDecodeError] = useState<string | null>(missingEvidence);
-  const [loading, setLoading] = useState(!missingEvidence);
+  const [decodeError, setDecodeError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(codesMatch);
 
   useEffect(() => {
-    if (missingEvidence) {
+    if (!codesMatch) {
       setDecoded(null);
-      setDecodeError(missingEvidence);
+      setDecodeError(null);
       setLoading(false);
       return;
     }
@@ -497,7 +601,7 @@ export function Poe2StagePanel({
       else setDecodeError(result.reason);
     });
     return () => { active = false; };
-  }, [step.pobCode, checkpoint, inflate, missingEvidence]);
+  }, [step.pobCode, checkpoint, inflate, codesMatch]);
 
   const [treeSettled, setTreeSettled] = useState(false);
   const markTreeSettled = useCallback(() => setTreeSettled(true), []);
@@ -513,39 +617,43 @@ export function Poe2StagePanel({
     (target ?? document.getElementById(stageId))?.scrollIntoView?.({ behavior: 'smooth' });
   }, [decoded, loading, anchorId, stageId, hasTree, treeSettled]);
 
-  const measuredDps = decoded && Number.isFinite(checkpoint?.measurements?.hitDps)
-    ? checkpoint!.measurements!.hitDps
-    : undefined;
-
   return (
     <section id={stageId} aria-labelledby="stage-content-heading" className="flex scroll-mt-24 flex-col gap-6">
       <div>
         <h3 id="stage-content-heading" className={sectionHeading}>This step</h3>
         <p className="mt-1 text-xs leading-relaxed text-zinc-300">{step.description}</p>
-        {(decoded || measuredDps !== undefined) && (
-          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-zinc-500">
-            {decoded && (
-              <span>
-                Level {decoded.level} · {decoded.className}
-                {decoded.ascendClassName && decoded.ascendClassName !== 'None' && ` · ${decoded.ascendClassName}`}
-              </span>
-            )}
-            {measuredDps !== undefined && (
-              <span>
-                <span className="mx-1 text-zinc-700">·</span>
-                Hit DPS <span className="text-zinc-300">{dps(measuredDps)}</span>
-              </span>
-            )}
+        {step.notes && (
+          <div className="mt-2 rounded border border-ink-700 bg-ink-950/40 p-2">
+            <p className="text-[10px] uppercase tracking-wide text-zinc-500">Checkpoint notes</p>
+            <p className="mt-1 whitespace-pre-wrap text-[11px] leading-relaxed text-zinc-400">
+              {step.notes}
+            </p>
+          </div>
+        )}
+        {decoded && (
+          <p className="mt-1 text-[11px] text-zinc-500">
+            Level {decoded.level} · {decoded.className}
+            {decoded.ascendClassName && decoded.ascendClassName !== 'None' && ` · ${decoded.ascendClassName}`}
           </p>
         )}
       </div>
 
       {loading ? (
         <p className="text-sm text-zinc-400">Decoding this checkpoint's PoB2 build code…</p>
+      ) : evidenceMessage ? (
+        <div className="rounded border border-amber-700/50 bg-amber-900/20 p-3 text-sm text-amber-100">
+          <p>{evidenceMessage}</p>
+          <p className="mt-1 text-[11px] leading-relaxed text-amber-200/80">
+            Code-derived sections are hidden and no measured code is offered for this stage.
+          </p>
+        </div>
       ) : decodeError ? (
         <div className="rounded border border-rose-700/50 bg-rose-900/20 p-3 text-sm text-rose-200">
-          {step.pobCode ? 'Could not validate this checkpoint’s PoB2 build code:' : 'Stage evidence is incomplete:'} {decodeError}.
-          Skills, equipment, level and tree for this stage are hidden until valid evidence is provided.
+          Could not validate this checkpoint’s PoB2 build code: {decodeError}.
+          <span className="mt-1 block text-[11px] leading-relaxed text-rose-200/80">
+            All stage evidence is withheld until this code validates. The exact recorded code and
+            its checkpoint hashes remain available below.
+          </span>
         </div>
       ) : !decoded ? (
         <p className="text-sm text-zinc-500">No PoB2 build code is attached to this checkpoint.</p>
@@ -614,19 +722,34 @@ export function Poe2StagePanel({
       )}
 
       {/*
-       * The exact code and its hashes stay available even when decoding fails:
-       * only fields derived from the decoded code are hidden above.
+       * The exact measured code and hashes are only offered when the checkpoint
+       * report matches this stage's authored code. Decode failure is safe: the
+       * code and hashes still match, so they stay available for provenance.
        */}
       <section id="pob" aria-labelledby="pob-heading" className="space-y-3 scroll-mt-24">
         <h3 id="pob-heading" className={sectionHeading}>Path of Building</h3>
-        <p className="text-[11px] leading-relaxed text-zinc-500">
-          {decoded
-            ? 'Copy the exact PoB2 code measured for this checkpoint, then import it into Path of Building 2. The values above are what the pinned verifier measured from this code.'
-            : 'The exact PoB2 code recorded for this checkpoint is still available here. Code-derived skills, equipment, level and tree stay hidden until the code decodes.'}
-        </p>
-        <Poe2PobCode code={step.pobCode} />
-        <Poe2CheckpointProvenance checkpoint={checkpoint} />
-        {showDiagnostics && <Poe2PobCodeDiagnostics step={step} checkpoint={checkpoint} />}
+        {codesMatch ? (
+          <>
+            <p className="text-[11px] leading-relaxed text-zinc-500">
+              {decoded
+                ? 'Copy the exact PoB2 code measured for this checkpoint, then import it into Path of Building 2. The values above are what the pinned verifier measured from this code.'
+                : 'This checkpoint’s code could not be decoded, so all code-derived fields are withheld above. The exact recorded code and its checkpoint hashes remain available here for provenance; no measured values are implied.'}
+            </p>
+            <Poe2PobCode code={step.pobCode} />
+            <Poe2CheckpointProvenance checkpoint={checkpoint} />
+            {showDiagnostics && <Poe2PobCodeDiagnostics step={step} checkpoint={checkpoint} />}
+          </>
+        ) : (
+          <p role="status" className="rounded border border-ink-700 bg-ink-950/40 p-3 text-[11px] leading-relaxed text-zinc-400">
+            {evidenceState === 'code-mismatch'
+              ? 'This stage’s authored PoB2 code does not match the checkpoint report code. It is not offered for import because it is not the measured code.'
+              : evidenceState === 'missing-report'
+                ? 'The matching checkpoint report is missing, so the authored PoB2 code cannot be confirmed as the measured code and is not offered for import.'
+                : evidenceState === 'missing-evidence'
+                  ? 'The checkpoint report is missing measurements or passive allocation evidence, so its code is not offered as a measured code.'
+                  : 'No PoB2 code is attached to this stage.'}
+          </p>
+        )}
       </section>
     </section>
   );
@@ -765,6 +888,9 @@ function AttributesToLookFor({
               <dd className="text-sm text-zinc-200">
                 {requirement.amount} required{Number.isFinite(actual) ? ` · ${actual} measured` : ''}
               </dd>
+              {requirement.notes && (
+                <p className="mt-1 text-[11px] leading-snug text-zinc-400">{requirement.notes}</p>
+              )}
             </div>
           );
         })}
@@ -776,6 +902,9 @@ function AttributesToLookFor({
               <dd className="text-sm text-zinc-200">
                 {requirement.amount} required{Number.isFinite(actual) ? ` · ${actual} measured` : ''}
               </dd>
+              {requirement.notes && (
+                <p className="mt-1 text-[11px] leading-snug text-zinc-400">{requirement.notes}</p>
+              )}
             </div>
           );
         })}
