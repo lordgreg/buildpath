@@ -219,6 +219,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
   it('renders the Spark draft locally while keeping it out of the verified catalogue', async () => {
     const validated = await validateDraftGuideEvidence(
       draftSeed, draftReport, draftInputs, rawDraftSeed, rawDraftReport, rawDraftInputs,
+      draftIndex.patchHash,
     );
     expect(validated.ok).toBe(true);
     if (!validated.ok) return;
