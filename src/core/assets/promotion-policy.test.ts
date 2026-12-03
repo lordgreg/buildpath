@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { promoteLastValidRegistry } from './promotion';
+import { isPromotionAuthorized } from './promotion-policy';
 import type { Asset } from './types';
 import type { PromotionIo } from './promotion';
 
@@ -12,6 +13,11 @@ const synthetic: Asset = {
 };
 
 describe('promotion permission policy', () => {
+  it('rejects empty and runtime-invalid use lists', () => {
+    expect(isPromotionAuthorized('approved-looking-source', 'poe1', [])).toBe(false);
+    expect(isPromotionAuthorized('approved-looking-source', 'poe1', ['cache', 'unknown' as never])).toBe(false);
+  });
+
   it('denies promotion while the policy is empty, without touching storage', async () => {
     const writeFile = vi.fn<PromotionIo['writeFile']>();
     const readFile = vi.fn<PromotionIo['readFile']>();
