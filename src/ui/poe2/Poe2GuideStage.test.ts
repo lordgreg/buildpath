@@ -166,6 +166,37 @@ describe('PoE 2 stage panel', () => {
     expect(text).toContain('Copy PoB2 code');
   });
 
+  it('does not match an authored requirement to a disabled gem', async () => {
+    const { host } = mount(createElement(Poe2StagePanel, {
+      step: { ...steps[0], pobCode: campaignCode },
+      progression: steps,
+      checkpoint: checkpoints[0],
+      requirements: {
+        attributes: [{
+          attribute: 'intelligence',
+          amount: 65,
+          appliesTo: 'Spark level 10',
+        }],
+        resources: [],
+      },
+      inflate: (bytes) => {
+        const xml = inflateSync(bytes).toString('utf8');
+        const disabledSpark = xml.replace(
+          /(<Gem\b[^>]*nameSpec="Spark"[^>]*\benabled=")true"/,
+          '$1false"',
+        );
+        return Buffer.from(disabledSpark, 'utf8');
+      },
+    }));
+    await act(async () => {
+      await flushPromises();
+    });
+
+    const text = host.textContent ?? '';
+    expect(text).toContain('1 authored requirement does not match this checkpoint');
+    expect(text).not.toContain('65 required');
+  });
+
   it('renders endgame level and equipment from its own code when a different stage is selected', async () => {
     const { host } = mount(createElement(Poe2StagePanel, {
       step: { ...steps[1], pobCode: endgameCode },
