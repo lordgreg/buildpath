@@ -525,7 +525,7 @@ export function validateRegistry(
       [...gameMap].filter(([id, asset]) => isRecord(asset) && asset.game === game && asset.id === id).map(([id]) => id),
     );
     for (const [id, asset] of gameMap) {
-      if (!isRecord(asset)) continue;
+      if (!isRecord(asset) || !Array.isArray(asset.aliases)) continue;
       if (asset.game !== game || asset.id !== id) continue;
       for (const alias of asset.aliases ?? []) {
         if (!canonicalIds.has(alias)) continue;

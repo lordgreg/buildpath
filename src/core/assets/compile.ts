@@ -69,13 +69,12 @@ export function compileRegistry(
   // Process each game's assets in sorted order
   for (const game of ['poe1', 'poe2'] as GameId[]) {
     const gameMap = registry.assets.get(game);
-    if (!gameMap) continue;
 
-    const sortedIds = Array.from(gameMap.keys()).sort();
+    const sortedIds = gameMap ? Array.from(gameMap.keys()).sort() : [];
     const sortedMap = new Map<string, Asset>();
 
     for (const id of sortedIds) {
-      const asset = gameMap.get(id)!;
+      const asset = gameMap!.get(id)!;
 
       // Sort aliases deterministically
       const sortedAliases = asset.aliases

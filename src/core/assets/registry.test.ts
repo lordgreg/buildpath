@@ -527,6 +527,20 @@ describe('asset registry JSON schema representation constraints', () => {
 });
 
 describe('asset registry: validateRegistry', () => {
+  it('returns structured errors for malformed aliases during the collision pass', () => {
+    const asset = createPoe1Asset({ id: 'malformed', aliases: 123 as unknown as string[] });
+    const registry: AssetRegistry = {
+      assets: new Map([[poe1, new Map([['malformed', asset]])]]),
+      meta: { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' },
+      aliasMap: new Map(),
+    };
+
+    expect(() => vR(registry)).not.toThrow();
+    expect(vR(registry)).toEqual(expect.arrayContaining([
+      expect.objectContaining({ field: 'aliases' }),
+    ]));
+  });
+
   it('validates an empty registry', () => {
     const registry: AssetRegistry = {
       assets: new Map([[poe1, new Map()], [poe2, new Map()]]),
@@ -780,6 +794,22 @@ describe('asset registry: addAssetToRegistry', () => {
 });
 
 describe('asset registry: compileRegistry', () => {
+  it('compiles registries with omitted game maps into writable registries', () => {
+    const meta = { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' };
+    const registries: AssetRegistry[] = [
+      { assets: new Map(), meta, aliasMap: new Map() },
+      { assets: new Map([[poe1, new Map()]]), meta, aliasMap: new Map() },
+    ];
+
+    for (const registry of registries) {
+      const { registry: compiled, errors } = cR(registry);
+      expect(errors).toEqual([]);
+      expect(compiled.assets.has(poe1)).toBe(true);
+      expect(compiled.assets.has(poe2)).toBe(true);
+      expect(addAssetToRegistry(compiled, createPoe2Asset({ id: 'poe2-added' }))).toEqual([]);
+    }
+  });
+
   it('returns structured errors for malformed runtime registry metadata', () => {
     const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
     registry.meta.version = 2 as unknown as string;
