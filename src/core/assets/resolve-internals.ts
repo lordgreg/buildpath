@@ -1,6 +1,20 @@
 import type { GameId } from '../games/types';
 import type { AssetRepresentationMeta } from './types';
+import type { AssetLocator } from './permissions';
 import type { AssetDescriptor, AssetEntityType } from './placeholders';
+
+export type LocatorCandidate =
+  | { kind: 'local'; path: string; source: string }
+  | { kind: 'remote'; url: string; source: string };
+
+export function locatorCandidates(
+  locator: Pick<AssetLocator, 'local' | 'remote'>,
+): LocatorCandidate[] {
+  const candidates: LocatorCandidate[] = [];
+  if (locator.local) candidates.push({ ...locator.local, kind: 'local' });
+  if (locator.remote) candidates.push({ ...locator.remote, kind: 'remote' });
+  return candidates;
+}
 
 export function selectValidatedRepresentation(
   primary: unknown,

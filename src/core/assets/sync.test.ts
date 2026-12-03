@@ -70,6 +70,16 @@ describe('offline asset synchronization planning', () => {
       providerType: 'untrusted', mode: 'full', fixtureAssets: [], expectedIds: [],
       inventoryComplete: true,
     }, { [fixtureProvider.providerId]: fixtureProvider })).toThrow('Unknown fixture provider type');
+    const inheritedProviders = Object.create({
+      [fixtureProvider.providerId]: fixtureProvider,
+    }) as Readonly<Record<string, SyncProvider>>;
+    expect(() => runFixtureSyncInput({
+      providerType: fixtureProvider.providerId,
+      mode: 'full',
+      fixtureAssets: [],
+      expectedIds: [],
+      inventoryComplete: true,
+    }, inheritedProviders)).toThrow('Unknown fixture provider type');
     expect(() => runFixtureSyncInput({
       providerType: fixtureProvider.providerId, mode: 'full', fixtureAssets: [], expectedIds: [],
       inventoryComplete: true, currentSnapshot: '{',
@@ -134,11 +144,27 @@ describe('offline asset synchronization planning', () => {
     expect(full.coverage.valid).toBe(false);
   });
 
-  it('records unchanged assets and keeps game scopes separate', () => {
-    const input = poe1SyncProvider.loadSync('full');
-    const report = planAssetSync(input.assets, input, poe1SyncProvider);
+  it.each([
+    ['poe1', poe1SyncProvider],
+    ['poe2', fixtureProvider],
+  ] as const)('keeps %s provider sync deterministic, dry-run only, and game-scoped', (game, provider) => {
+    const input = provider.loadSync('full');
+    const current = [...input.assets];
+    const before = JSON.stringify(current);
+    const first = runFixtureSync(provider, current);
+    expect(runFixtureSync(provider, current)).toBe(first);
+    const reordered = planAssetSync([...current].reverse(), {
+      ...input,
+      assets: [...input.assets].reverse(),
+      expectedIds: [...input.expectedIds].reverse(),
+    }, provider);
+    expect(`${JSON.stringify(reordered, null, 2)}\n`).toBe(first);
+    expect(JSON.stringify(current)).toBe(before);
+    const report = JSON.parse(first);
+    expect(report.game).toBe(game);
+    expect(report.dryRun).toBe(true);
+    expect(report.promotion).toBe('unavailable');
     expect(report.changes.unchanged).toHaveLength(input.assets.length);
-    expect(report.game).toBe('poe1');
   });
 
   it('rejects duplicate IDs in the current registry snapshot', () => {

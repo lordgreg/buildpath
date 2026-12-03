@@ -5,6 +5,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compilePoe2Seeds } from './compile.mjs';
+import { isEligibleVerification } from './compile.mjs';
+import { contract } from '../pob/oracle.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
 const readJson = async (path) => JSON.parse(await readFile(resolve(ROOT, path), 'utf8'));
@@ -40,6 +42,43 @@ test('legacy booleans and placeholder code cannot publish a build', async () => 
     assert.equal(await readFile(join(outputDir, `${seed.id}.json`), 'utf8'), firstArtifact);
     assert.deepEqual(first.index.builds, []);
     assert.equal(first.artifacts[0].evidence.status, 'draft');
+    assert.deepEqual(first.artifacts[0].evidence.checkpoints, []);
+    assert.equal('oracleSha256' in first.artifacts[0].evidence, false);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+test('draft mode ignores stale complete reports, while production still verifies and rejects gate-free seeds', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'poe2-compile-'));
+  try {
+    const seedsDir = join(temp, 'seeds');
+    const inputsDir = join(temp, 'inputs');
+    const verificationDir = join(temp, 'verification');
+    const outputDir = join(temp, 'generated');
+    await Promise.all([seedsDir, inputsDir, verificationDir].map((dir) => mkdir(dir)));
+    const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+    const seedBytes = `${JSON.stringify(seed, null, 2)}\n`;
+    await writeFile(join(seedsDir, `${seed.id}.json`), seedBytes);
+    await writeFile(join(inputsDir, `${seed.id}.json`), JSON.stringify({
+      checkpoints: seed.progression.map(({ id }) => ({ id, pobCode: 'stale-code' })),
+    }));
+    await writeFile(join(verificationDir, `${seed.id}.json`), JSON.stringify({
+      status: 'pass',
+      inputSha256: 'a'.repeat(64),
+      checkpoints: seed.progression.map(({ id }) => ({
+        id, passed: true, measurements: { life: 99999 }, pobCode: 'stale-code',
+      })),
+    }));
+    const draft = await compilePoe2Seeds({
+      seedsDir, inputsDir, verificationDir, outputDir, allowDrafts: true,
+    });
+    assert.deepEqual(draft.index.builds, []);
+    assert.deepEqual(draft.artifacts[0].evidence.checkpoints, []);
+    assert.equal(draft.artifacts[0].evidence.status, 'draft');
+    await assert.rejects(() => compilePoe2Seeds({
+      seedsDir, inputsDir, verificationDir, outputDir,
+    }), /publication requires authored gates and allocation expectations/);
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
@@ -88,3 +127,43 @@ test('production compilation refuses seeds without exact verification inputs', a
 async function readJsonFrom(path) {
   return JSON.parse(await readFile(path, 'utf8'));
 }
+
+test('compiler eligibility binds the report to the current raw verification-input hash', async () => {
+  const { createHash } = await import('node:crypto');
+  const hash = (value) => createHash('sha256').update(value).digest('hex');
+  const seedHash = hash('seed');
+  const inputBytes = Buffer.from('{"checkpoints":[]}\n');
+  const inputHash = hash(inputBytes);
+  const patchFacts = await readJson('src/generated/poe2/builds/patch-facts.json');
+  const evidence = {
+    reviewer: 'reviewer', evidence: 'https://example.test/review',
+    seedSha256: seedHash, oracleSha256: '',
+  };
+  const checkpoint = {
+    id: 'step', passed: true, allocatedNodeIds: [], weaponSetAssignments: [],
+    measurements: {}, gateChecks: [{}], pobCode: 'Y29kZQ==',
+    inputSha256: 'a'.repeat(64), codeSha256: 'b'.repeat(64),
+  };
+  const report = {
+    status: 'pass', gameVersion: contract.approval.gameVersion, pobCommit: contract.commit,
+    patchHash: patchFacts.patchHash, seedSha256: seedHash, inputSha256: inputHash,
+    checkpoints: [checkpoint], review: evidence,
+    ratings: ['tankiness', 'singleTarget', 'mapClear', 'cost', 'campaignLeveling'].map((axis) => ({
+      ...evidence, axis, score: 3,
+    })),
+  };
+  const facts = {
+    seedSha256: report.seedSha256, gameVersion: report.gameVersion,
+    pobCommit: report.pobCommit, patchHash: report.patchHash,
+    inputSha256: report.inputSha256, checkpoints: report.checkpoints,
+  };
+  report.oracleSha256 = hash(JSON.stringify(facts));
+  report.review.oracleSha256 = report.oracleSha256;
+  for (const rating of report.ratings) rating.oracleSha256 = report.oracleSha256;
+  const seed = { progression: [{ id: 'step' }] };
+
+  assert.equal(isEligibleVerification(report, seedHash, seed, patchFacts.patchHash, inputHash), true);
+  const changedInputHash = hash(Buffer.from('{"checkpoints":[]}\r\n'));
+  assert.notEqual(changedInputHash, inputHash);
+  assert.equal(isEligibleVerification(report, seedHash, seed, patchFacts.patchHash, changedInputHash), false);
+});

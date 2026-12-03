@@ -31,12 +31,14 @@ async function listJsonFiles(directory, { allowMissing = false } = {}) {
   }
 }
 
-function isEligibleVerification(report, seedHash, seed, patchHash) {
+export function isEligibleVerification(report, seedHash, seed, patchHash, inputHash) {
   const stepIds = new Set();
   const facts = report && {
     seedSha256: report.seedSha256,
     gameVersion: report.gameVersion,
     pobCommit: report.pobCommit,
+    patchHash: report.patchHash,
+    inputSha256: report.inputSha256,
     checkpoints: report.checkpoints,
   };
   const expectedOracleHash = facts ? sha256(Buffer.from(JSON.stringify(facts))) : '';
@@ -49,6 +51,7 @@ function isEligibleVerification(report, seedHash, seed, patchHash) {
     report.pobCommit === contract.commit &&
     report.patchHash === patchHash &&
     report.seedSha256 === seedHash &&
+    report.inputSha256 === inputHash &&
     typeof report.oracleSha256 === 'string' && /^[a-f0-9]{64}$/.test(report.oracleSha256) &&
     report.oracleSha256 === expectedOracleHash &&
     validHumanEvidence(report.review) &&
@@ -96,7 +99,10 @@ export async function compilePoe2Seeds({
   const schema = JSON.parse(schemaText);
   const inputNames = new Set(await listJsonFiles(inputsDir, { allowMissing: true }));
   const hasCompleteInputs = names.length > 0 && names.every((filename) => inputNames.has(filename));
-  if (hasCompleteInputs) {
+  // Draft compilation intentionally avoids PoB and cannot promote any report.
+  // This lets incomplete candidates remain inspectable without treating old
+  // verification files as current evidence.
+  if (hasCompleteInputs && !allowDrafts) {
     await verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir: verificationDir, patchFacts });
   } else if (names.length > 0 && !allowDrafts) {
     throw new Error('Verification inputs are incomplete; use the explicit drafts mode to compile unpublished drafts.');
@@ -128,7 +134,12 @@ export async function compilePoe2Seeds({
     } catch (error) {
       if (error.code !== 'ENOENT' && !(error instanceof SyntaxError)) throw error;
     }
-    const verified = hasCompleteInputs && isEligibleVerification(report, seedSha256, seed, patchFacts.patchHash) &&
+    const inputBytes = hasCompleteInputs ? await readFile(join(inputsDir, filename)) : null;
+    const inputHash = inputBytes ? sha256(inputBytes) : '';
+    // Even an otherwise eligible old report cannot turn --drafts into a
+    // verification path. Draft artifacts carry no checkpoint measurements.
+    const verified = !allowDrafts && hasCompleteInputs &&
+      isEligibleVerification(report, seedSha256, seed, patchFacts.patchHash, inputHash) &&
       report.checkpoints.every((checkpoint) => {
       const step = seed.progression.find(({ id }) => id === checkpoint.id);
       if (!step) return false;

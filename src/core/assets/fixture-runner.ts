@@ -17,7 +17,9 @@ export function runFixtureSyncInput(
   input: FixtureRunnerInput,
   fixtureProviders: Readonly<Record<string, SyncProvider>>,
 ): string {
-  const provider = fixtureProviders[input.providerType];
+  const provider = Object.hasOwn(fixtureProviders, input.providerType)
+    ? fixtureProviders[input.providerType]
+    : undefined;
   if (!provider || provider.fixtureOnly !== true) throw new Error(`Unknown fixture provider type: ${input.providerType}`);
   const current = input.currentSnapshot === undefined ? [] : parseSnapshot(input.currentSnapshot);
   const assets = input.fixtureAssets.map((asset) => ({ ...asset }));

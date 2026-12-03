@@ -9,6 +9,8 @@ test('game selector routes supported operations without changing the PoE 1 targe
   assert.equal(resolveBuildCommand('build', 'poe2'), '../poe2/builds/compile.mjs');
   assert.equal(resolveBuildCommand('verify', 'poe2'), '../poe2/builds/verify.mjs');
   assert.equal(resolveBuildCommand('patch-facts', 'poe2'), '../poe2/builds/patch-facts.mjs');
+  assert.equal(resolveBuildCommand('check', 'poe1'), 'check-pob-code.mjs');
+  assert.equal(resolveBuildCommand('check', 'poe2'), '../poe2/builds/check.mjs');
 });
 
 test('unsupported game/operation combinations fail instead of falling back to PoE 1', () => {
