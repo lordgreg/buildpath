@@ -152,7 +152,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
       mounted.push({ host, root });
       await act(async () => {
         root.render(createElement(Poe2GuidesPage));
-        await new Promise((resolve) => setTimeout(resolve, 0));
+        await import('../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json');
       });
       expect(host.textContent).toContain('Spark Sorceress · Chronomancer (Uncalibrated Draft)');
       expect(host.textContent).toContain('Uncalibrated draft · local review only');
