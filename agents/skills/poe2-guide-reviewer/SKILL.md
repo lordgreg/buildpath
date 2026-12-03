@@ -32,10 +32,12 @@ description: Independently review ExileFoundry Path of Exile 2 guides for the sc
    numbers. Check reported attributes, Spirit, class, skills, supports and
    equipment against the measured artifact.
 4. Tree validation currently has limited scope: the standalone validator checks
-   source structure, allocation connectivity and ascendancy membership. It
-   does not establish point budgets, respec, weapon-set allocation, progression
-   legality or optimality. Compare authored and measured allocations at each
-   step, but do not treat this limited tool as complete tree validation.
+   source structure, allocation connectivity and ascendancy membership. The
+   separate progression helper checks checkpoint topology and weapon-set
+   assignments against that validated view, but does not establish point
+   budgets, live respec legality, progression legality or optimality. Compare
+   authored and measured allocations at each step; do not treat these bounded
+   helpers as complete tree validation.
 5. Require gate-calibration status to be explicit. Synthetic fixtures validate
    gate wiring only, not real-build thresholds or gameplay. Do not treat a
    reported pass as calibrated validation.
@@ -52,10 +54,12 @@ description: Independently review ExileFoundry Path of Exile 2 guides for the sc
    calculator output alone. Keep numerical damage, uptime and defence claims
    distinct from editorial gameplay conclusions; document evidence gaps rather
    than inventing observations.
-9. PoE 2 `check:poe2`, signing and public PoB publication are not implemented.
-   Do not imply those lifecycle functions can be performed or use PoE 1
-   counterparts. Until issues #66–#69 are implemented and accepted, a
-   candidate cannot be treated as a verified publication.
+9. `npm run builds:check:poe2` is a read-only PoB2 code/report round-trip check
+   against current seeds, verification inputs and reports. It does not calibrate
+   gates or make a candidate publishable. PoE 2 signing and public PoB
+   publication are not implemented. Do not substitute PoE 1 counterparts.
+   Until issues #66–#69 are implemented and accepted, a candidate cannot be
+   treated as a verified publication.
 10. Reject unsupported mechanics or stale/mismatched evidence for the affected
    candidate; do not block unrelated supported candidates.
 
@@ -68,15 +72,18 @@ description: Independently review ExileFoundry Path of Exile 2 guides for the sc
 - Available commands include `node scripts/poe2/builds/validate.mjs
   <seed.json>`, `npm run poe2:builds:build`,
   `npm run poe2:builds:drafts`, `npm run poe2:builds:patch-facts` and
-  `npm run builds:verify:poe2`. Their existence is not acceptance of the
-  complete build lifecycle.
+  `npm run builds:verify:poe2`. The read-only `npm run builds:check:poe2`
+  command round-trips the current checkpoint codes against reports; it is not
+  gate calibration or publication approval.
 - `node scripts/poe2/tree/validate.mjs <source.json> <allocation.json>`
   provides limited offline topology checks only; see checklist item 4.
+- `scripts/poe2/tree/progression.mjs` exports a separate bounded progression
+  helper; see checklist item 4 for what it does not prove.
 - `npm run poe2:pob:integration` runs the Docker-backed oracle integration
   test; `npm run poe2:tree:build` generates tree geometry. Neither is full
   candidate-tree or lifecycle validation.
-- No PoE 2 `check:poe2`, signing, calibration or public PoB publication
-  lifecycle is available yet. Do not substitute PoE 1 commands.
+- PoE 2 signing, calibration and public PoB publication are not available yet.
+  Do not substitute PoE 1 commands.
 
 ## Limits
 
