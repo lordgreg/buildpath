@@ -1,5 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Tooltip from '../Tooltip.tsx';
+import {
+  fitTreeView,
+  panTreeView,
+  treeBounds,
+  treeFocalPoint,
+  zoomTreeView,
+  type Poe2TreeView,
+} from './treeView.ts';
 
 interface TreeNodeGeometry {
   id: string;
@@ -113,9 +121,12 @@ export default function Poe2TreeThumbnail({
 }) {
   const [geometry, setGeometry] = useState<TreeGeometry>();
   const [loadError, setLoadError] = useState(false);
+  const [view, setView] = useState<Poe2TreeView | null>(null);
   const allocated = useMemo(() => new Set(nodes), [nodes]);
   const previous = useMemo(() => new Set(previousNodes ?? []), [previousNodes]);
   const [activeNode, setActiveNode] = useState<string | null>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const drag = useRef<{ x: number; y: number } | null>(null);
   const weaponSetByNode = useMemo(
     () => classifyWeaponSetAssignments(weaponSetAssignments ?? []),
     [weaponSetAssignments],
@@ -124,11 +135,36 @@ export default function Poe2TreeThumbnail({
   useEffect(() => {
     let active = true;
     void loadGeometry().then(
-      (data) => { if (active) setGeometry(data); },
+      (data) => {
+        if (active) {
+          setGeometry(data);
+          setView(treeBounds(data.bounds));
+        }
+      },
       () => { if (active) setLoadError(true); },
     );
     return () => { active = false; };
   }, []);
+
+  const full = useMemo(() => geometry ? treeBounds(geometry.bounds) : null, [geometry]);
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || !full) return;
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const rect = svg.getBoundingClientRect();
+      const factor = Math.exp(event.deltaY * 0.0015);
+      setActiveNode(null);
+      setView((current) => {
+        if (!current) return current;
+        const { fx, fy } = treeFocalPoint(current, rect, event.clientX, event.clientY);
+        return zoomTreeView(current, current.w * factor, fx, fy, full);
+      });
+    };
+    svg.addEventListener('wheel', onWheel, { passive: false });
+    return () => svg.removeEventListener('wheel', onWheel);
+  }, [geometry, full]);
 
   if (!geometry) {
     return (
@@ -147,7 +183,6 @@ export default function Poe2TreeThumbnail({
   const { minX, minY, maxX, maxY } = geometry.bounds;
   const width = Math.max(1, maxX - minX);
   const height = Math.max(1, maxY - minY);
-  const padding = Math.max(width, height) * 0.025;
   const navigable = positioned.filter((node) => allocated.has(node.id) || previous.has(node.id));
   const active = positioned.find((node) => node.id === activeNode);
   const tooltipContent = active ? (
@@ -220,14 +255,37 @@ export default function Poe2TreeThumbnail({
   };
 
   return (
-    <figure className="space-y-2">
+    <figure className="relative space-y-2">
       <Tooltip asChild content={tooltipContent} className="max-w-72">
         <svg
-        viewBox={`${minX - padding} ${minY - padding} ${width + padding * 2} ${height + padding * 2}`}
+        ref={svgRef}
+        viewBox={view ? `${view.x} ${view.y} ${view.w} ${view.h}` : undefined}
         role="group"
         tabIndex={0}
-        aria-label={`${label}; ${nodes.length} allocated passive nodes. Use arrow keys to inspect allocations.`}
-        className="max-h-[34rem] w-full rounded-lg border border-ink-700 bg-ink-950"
+        aria-label={`${label}; ${nodes.length} allocated passive nodes. Use arrow keys to inspect allocations. Drag to pan and use the mouse wheel to zoom.`}
+        className="max-h-[34rem] w-full touch-none cursor-grab select-none rounded-lg border border-ink-700 bg-ink-950 active:cursor-grabbing"
+        onPointerDown={(event) => {
+          drag.current = { x: event.clientX, y: event.clientY };
+          event.currentTarget.setPointerCapture(event.pointerId);
+        }}
+        onPointerMove={(event) => {
+          const previousPoint = drag.current;
+          if (!previousPoint || !full) return;
+          const dx = event.clientX - previousPoint.x;
+          const dy = event.clientY - previousPoint.y;
+          const rect = event.currentTarget.getBoundingClientRect();
+          drag.current = { x: event.clientX, y: event.clientY };
+          if (dx === 0 && dy === 0) return;
+          setActiveNode(null);
+          setView((current) => {
+            if (!current) return current;
+            const pixelsPerUnit = Math.min(rect.width / current.w, rect.height / current.h);
+            return panTreeView(current, dx, dy, pixelsPerUnit, full);
+          });
+        }}
+        onPointerUp={() => { drag.current = null; }}
+        onPointerCancel={() => { drag.current = null; }}
+        onLostPointerCapture={() => { drag.current = null; }}
         onKeyDown={(event) => {
           if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(event.key) || navigable.length === 0) return;
           event.preventDefault();
@@ -286,6 +344,54 @@ export default function Poe2TreeThumbnail({
         ))}
         </svg>
       </Tooltip>
+      <div role="group" aria-label="Passive tree view controls" className="absolute right-3 top-3 flex gap-1">
+        <button
+          type="button"
+          aria-label="Zoom out"
+          onClick={() => {
+            setActiveNode(null);
+            setView((current) => current && full
+              ? zoomTreeView(current, current.w * 1.35, 0.5, 0.5, full)
+              : current);
+          }}
+          className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
+        >−</button>
+        <button
+          type="button"
+          aria-label="Zoom in"
+          onClick={() => {
+            setActiveNode(null);
+            setView((current) => current && full
+              ? zoomTreeView(current, current.w / 1.35, 0.5, 0.5, full)
+              : current);
+          }}
+          className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
+        >+</button>
+        <button
+          type="button"
+          onClick={() => {
+            setActiveNode(null);
+            setView((current) => {
+              if (!full) return current;
+              const points = nodes.concat(previousNodes ?? [])
+                .map((id) => byId.get(id))
+                .filter((node): node is TreeNodeGeometry =>
+                  Boolean(node && node.x !== null && node.y !== null))
+                .map((node) => ({ x: node.x!, y: node.y! }));
+              return fitTreeView(points, full);
+            });
+          }}
+          className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
+        >Fit</button>
+        <button
+          type="button"
+          onClick={() => {
+            setActiveNode(null);
+            setView(full);
+          }}
+          className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
+        >All</button>
+      </div>
       <figcaption className="text-xs text-zinc-500">
         Allocated nodes are highlighted. {previousNodes !== undefined
           ? 'Green nodes are new, red nodes were refunded, and gold nodes remain allocated. '
