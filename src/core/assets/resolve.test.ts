@@ -83,6 +83,23 @@ describe('asset resolver', () => {
     }).descriptor.kind).toBe('placeholder');
   });
 
+  it.each([null, undefined, 'display', { operation: 'display' }])(
+    'fails closed for malformed operation payload %#',
+    (operations) => {
+      const { registry, locators } = setup();
+      expect(() => resolveAsset(registry, locators, {
+        ...request,
+        operations: operations as never,
+      })).not.toThrow();
+      const result = resolveAsset(registry, locators, {
+        ...request,
+        operations: operations as never,
+      });
+      expect(result.descriptor.kind).toBe('placeholder');
+      expect(result.decisions).toEqual([]);
+    },
+  );
+
   it('requires an exact game/entity/canonical-ID locator', () => {
     const { registry } = setup();
     const result = resolveAsset(registry, new Map(), request);
@@ -140,6 +157,7 @@ describe('asset resolver', () => {
       canonicalId: 'old-iron-sword',
     });
     expect(wrongGame.descriptor.kind).toBe('placeholder');
+    expect(wrongGame.descriptor.canonicalId).toBe('poe2-sword');
   });
 
   it('ignores fabricated caller policy and evidence for a real-source candidate', () => {
@@ -155,6 +173,41 @@ describe('asset resolver', () => {
     const result = invokeWithUntrustedExtraArgument(registry, locators, request, policy);
     expect(result.descriptor.kind).toBe('placeholder');
     expect(result.decisions.every((decision) => decision.state === 'unresolved')).toBe(true);
+  });
+
+  it('does not expose local or remote artwork for unknown sources or unauthorized operations', () => {
+    const { registry, locators } = setup();
+    const locator = locators.get(locatorKey('poe1', 'item', 'iron-sword'))!;
+    locator.local = { path: 'private/sword.png', source: 'unknown-source' };
+    locator.remote = { url: 'https://art.example/sword.png', source: 'unknown-source' };
+
+    const result = resolveAsset(registry, locators, request);
+    expect(result.descriptor).toMatchObject({
+      kind: 'placeholder',
+      canonicalId: 'iron-sword',
+      reason: expect.stringContaining('permission'),
+    });
+    expect(result.descriptor).not.toHaveProperty('localPath');
+    expect(result.descriptor).not.toHaveProperty('localUrl');
+    expect(result.descriptor).not.toHaveProperty('remoteUrl');
+    expect(result.descriptor).not.toHaveProperty('representation');
+    expect(result.decisions.every((decision) => decision.state !== 'allowed')).toBe(true);
+  });
+
+  it('keeps unauthorized placeholders deterministic and independent of artwork URLs', () => {
+    const first = setup();
+    const firstResult = resolveAsset(first.registry, first.locators, request);
+    const second = setup();
+    const locator = second.locators.get(locatorKey('poe1', 'item', 'iron-sword'))!;
+    locator.local = { path: 'other/sword.png', source: 'ggg' };
+    locator.remote = { url: 'https://different.example/sword.png', source: 'ggg' };
+    const secondResult = resolveAsset(second.registry, second.locators, request);
+
+    expect(firstResult.descriptor).toEqual(secondResult.descriptor);
+    expect(resolveAsset(first.registry, first.locators, request).descriptor)
+      .toEqual(firstResult.descriptor);
+    expect(firstResult.descriptor).not.toHaveProperty('remoteUrl');
+    expect(firstResult.descriptor).not.toHaveProperty('localPath');
   });
 
   it('constructs local URLs under root and non-root Vite bases', () => {

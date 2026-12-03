@@ -6,6 +6,7 @@ import {
   locatorKey,
   type AssetLocator,
   type AssetOperation,
+  type AssetPolicy,
 } from './permissions';
 import { createPlaceholder, type AssetDescriptor, type AssetEntityType } from './placeholders';
 import { constructResolvedDescriptor, selectValidatedRepresentation } from './resolve-internals';
@@ -24,7 +25,7 @@ export interface ResolveAssetRequest {
 
 // Production grants are intentionally unavailable until reviewed evidence is
 // committed here. Callers cannot supply authorization policy.
-const trustedPolicy = new Map();
+const trustedPolicy: AssetPolicy = new Map();
 
 export interface ResolveAssetResult {
   descriptor: AssetDescriptor;
@@ -90,8 +91,9 @@ export function resolveAsset(
     return placeholder(canonicalRequest, 'no candidate has explicit permission for every requested operation');
 }
 
-function isValidOperations(operations: readonly unknown[]): operations is readonly AssetOperation[] {
-  return operations.length > 0
+function isValidOperations(operations: unknown): operations is readonly AssetOperation[] {
+  return Array.isArray(operations)
+    && operations.length > 0
     && operations.every((operation) => assetOperations.includes(operation as AssetOperation));
 }
 
@@ -109,11 +111,14 @@ function placeholder(request: ResolveAssetRequest, reason: string): ResolveAsset
       request.alt,
       reason,
     ),
-    decisions: request.operations.map((operation) => ({
-      operation,
-      state: 'unresolved' as const,
-      evidenceRef: null,
-    })),
+    decisions: (Array.isArray(request.operations) ? request.operations : [])
+      .filter((operation): operation is AssetOperation =>
+        assetOperations.includes(operation as AssetOperation))
+      .map((operation) => ({
+        operation,
+        state: 'unresolved' as const,
+        evidenceRef: null,
+      })),
   };
 }
 
