@@ -1,4 +1,4 @@
-import type { FlaskChoice, GearItem } from '../core/builds/types.ts';
+import type { FlaskChoice, GearItem, UniqueRef } from '../core/builds/types.ts';
 import SlotGlyph from './SlotGlyph.tsx';
 import Tooltip from './Tooltip.tsx';
 import {
@@ -33,9 +33,11 @@ const RARITY_GLOW: Record<string, string> = {
 export function ItemTooltipContent({
   item,
   slotLabel,
+  uniqueName,
 }: {
   item: GearItem;
   slotLabel: string;
+  uniqueName?: string;
 }) {
   const colour = RARITY_COLOUR[item.rarity ?? 'RARE'] ?? RARITY_COLOUR.RARE!;
   const unique = item.rarity === 'UNIQUE';
@@ -44,7 +46,8 @@ export function ItemTooltipContent({
       <span className="mb-1 block text-[9px] uppercase tracking-[0.14em] text-gold-400">
         {unique ? 'Unique gear recommendation' : 'Build gear recommendation'}
       </span>
-      <strong className={`block ${colour}`}>{item.base}</strong>
+      {uniqueName && <strong className={`block ${colour}`}>{uniqueName}</strong>}
+      <span className={`block ${colour}`}>{item.base}</span>
       <span className="block text-zinc-500">
         {slotLabel} · item level {item.ilvl} · {item.budget}
       </span>
@@ -74,15 +77,41 @@ export function ItemTooltipContent({
   );
 }
 
+function uniqueSlotMatches(uniqueSlot: string, gearSlot: string): boolean {
+  switch (uniqueSlot) {
+    case 'weapon': return gearSlot === 'Weapon 1';
+    case 'offhand': return gearSlot === 'Weapon 2';
+    case 'helmet': return gearSlot === 'Helmet';
+    case 'body': return gearSlot === 'Body Armour';
+    case 'amulet': return gearSlot === 'Amulet';
+    case 'ring': return gearSlot === 'Ring 1' || gearSlot === 'Ring 2';
+    case 'gloves': return gearSlot === 'Gloves';
+    case 'belt': return gearSlot === 'Belt';
+    case 'boots': return gearSlot === 'Boots';
+    case 'jewel': return gearSlot.startsWith('Jewel');
+    default: return false;
+  }
+}
+
+export function uniqueNameForItem(item: GearItem | undefined, uniques: readonly UniqueRef[]): string | undefined {
+  if (!item || item.rarity !== 'UNIQUE') return undefined;
+  const matches = uniques.filter((unique) =>
+    unique.baseType === item.base && uniqueSlotMatches(unique.slot, item.slot),
+  );
+  return matches.length === 1 ? matches[0]?.displayName : undefined;
+}
+
 /** Where a tooltip opens: top slots open down, bottom slots open up. */
 const TOOLTIP_BELOW = new Set(['weapon', 'helmet', 'amulet', 'offhand']);
 function SlotCell({
   entry,
   item,
+  uniqueName,
   tall,
 }: {
   entry: { area: string; slot: string; label: string; tall?: boolean };
   item?: GearItem;
+  uniqueName?: string;
   tall?: boolean;
 }) {
   const rarity = item?.rarity ?? 'RARE';
@@ -158,7 +187,7 @@ function SlotCell({
       asChild
       preferredSide={TOOLTIP_BELOW.has(entry.area) ? 'below' : 'above'}
       className="w-72 p-2.5"
-      content={<ItemTooltipContent item={item} slotLabel={entry.label} />}
+      content={<ItemTooltipContent item={item} slotLabel={entry.label} uniqueName={uniqueName} />}
     >
       {cell}
     </Tooltip>
@@ -218,9 +247,11 @@ function FlaskCell({ flask, index }: { flask?: FlaskChoice; index: number }) {
 export default function InventoryPanel({
   gear,
   flasks = [],
+  uniques = [],
 }: {
   gear: GearItem[];
   flasks?: FlaskChoice[];
+  uniques?: readonly UniqueRef[];
 }) {
   const { bySlot, jewels } = splitGear(gear);
   const flaskSlots = Array.from({ length: FLASK_COUNT }, (_, index) => flasks[index]);
@@ -255,6 +286,7 @@ export default function InventoryPanel({
               key={entry.slot}
               entry={entry}
               item={bySlot.get(entry.slot)}
+              uniqueName={uniqueNameForItem(bySlot.get(entry.slot), uniques)}
               tall={'tall' in entry && entry.tall}
             />
           ))}
@@ -280,7 +312,13 @@ export default function InventoryPanel({
                     asChild
                     preferredSide="above"
                     className="w-72 p-2.5"
-                    content={<ItemTooltipContent item={jewel} slotLabel={jewel.slot} />}
+                    content={
+                      <ItemTooltipContent
+                        item={jewel}
+                        slotLabel={jewel.slot}
+                        uniqueName={uniqueNameForItem(jewel, uniques)}
+                      />
+                    }
                   >
                     <div
                       tabIndex={0}
