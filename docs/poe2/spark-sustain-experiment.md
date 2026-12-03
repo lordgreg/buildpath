@@ -56,16 +56,21 @@ class-start and ascendancy-start nodes and separates ordinary allocations from
 weapon-set allocations. The pinned evidence files and SHA-256 hashes, counts,
 and checkpoint comparison are recorded in the experiment JSON.
 
-| Checkpoint | Level | Ordinary points available | Ordinary points allocated | Headroom |
+| Checkpoint | Measured level | Ordinary point budget | Raw allocated-node count (upper bound) | Minimum headroom |
 |---|---:|---:|---:|---:|
 | Campaign | 42 | 41 | 24 | 17 |
 | Endgame | 90 | 89 | 37 | 52 |
 
-Both weapon-set assignment lists are empty. Campaign allocations are a subset
-of endgame allocations, so this progression removes no nodes and requires no
-respec. This proves point-budget and set-continuity legality under the pinned
-PoB2 model, not live-client quest completion or respec rules. The broader #67
-acceptance criteria remain open.
+The level values are read from the exact decoded PoB2 checkpoint codes during
+the Docker-based check, not inferred from checkpoint names. Counts are raw
+allocated node IDs, deliberately used as a conservative upper bound rather than
+claimed `CountAllocNodes` counts; therefore minimum headroom is a lower bound.
+Both weapon-set assignment lists are empty. Offline tests independently compute
+campaign/endgame set inclusion and verify the empty assignments. Campaign
+allocations are a subset of endgame allocations, so this progression removes no
+nodes and requires no respec. These claims are bounded to the pinned PoB2 model,
+not live-client quest completion or respec rules. The broader #67 acceptance
+criteria remain open.
 
 The archived report's `status: "pass"` records an oracle result. Its empty
 `gateChecks`, missing authored production gates, absent human review, and
@@ -86,6 +91,7 @@ npm run poe2:builds:spark-experiment:check
 
 The checker re-imports each committed before/after code, compares its
 measurements, diagnostics, gem requirements, node allocations, and hashes with
-the recorded evidence, reruns the bounded progression check, validates point
-budgets, and confirms no respec is required. Live-client legality remains
+the recorded evidence, reruns the bounded progression check, binds point
+budgets to measured checkpoint levels, validates conservative allocation
+headroom, and confirms no respec is required. Live-client legality remains
 unestablished.

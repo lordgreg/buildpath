@@ -48,11 +48,13 @@ const progression = {
   ascendancy: experiment.progressionTopology.ascendancy,
   orderedCheckpoints: [],
 };
+const measuredAfterById = new Map();
 for (const checkpoint of experiment.comparison.checkpoints) {
   for (const label of ['before', 'after']) {
     const stored = checkpoint[label];
     const measured = checkExportedCode(stored.pobCode);
     assertMeasurementMatches(measured, stored, checkpoint.id, label);
+    if (label === 'after') measuredAfterById.set(checkpoint.id, measured);
   }
   for (const [index, stored] of (checkpoint.tuningVariants ?? []).entries()) {
     const measured = checkExportedCode(stored.pobCode);
@@ -75,18 +77,23 @@ assert.equal(topology.globalOptimality, 'not-claimed');
 const pointEvidence = experiment.pointBudgetEvidence;
 assert(pointEvidence, 'Spark point-budget evidence must be recorded');
 assert.equal(pointEvidence.pobCommit, '7d6f530cbdab20389ff8bc6ba97a37ac27f74e41');
-assert.equal(pointEvidence.model, 'ordinary passive budget = character level - 1; weapon-set quest rewards excluded');
+assert.equal(pointEvidence.model,
+  'ordinary passive budget = measured character level - 1; raw allocated-node count is a conservative upper bound on ordinary points spent; weapon-set quest rewards are tracked separately');
 for (const checkpoint of experiment.progressionTopology.checkpoints) {
   const budget = pointEvidence.checkpoints.find(({ id }) => id === checkpoint.id);
   assert(budget, `${checkpoint.id}: point-budget evidence is missing`);
-  assert.equal(budget.level, checkpoint.id === 'campaign-level-42' ? 42 : 90);
+  const measured = measuredAfterById.get(checkpoint.id);
+  assert(measured, `${checkpoint.id}: decoded checkpoint measurement is missing`);
+  assert.equal(budget.level, measured.level,
+    `${checkpoint.id}: budget level must come from the decoded PoB2 checkpoint`);
   assert.equal(budget.availableOrdinaryPoints, budget.level - 1);
-  assert.equal(budget.allocatedOrdinaryPoints, checkpoint.allocatedNodeIds.length);
-  assert.equal(budget.weaponSetAllocatedPoints, 0);
+  assert.equal(budget.rawAllocatedNodeCount, measured.allocatedNodeIds.length);
+  assert.equal(budget.conservativeMinimumHeadroom,
+    budget.availableOrdinaryPoints - budget.rawAllocatedNodeCount);
   assert(checkpoint.weaponSetAssignments.every(({ nodeIds }) => nodeIds.length === 0),
     `${checkpoint.id}: Spark has no weapon-set allocations`);
-  assert.equal(budget.headroom, budget.availableOrdinaryPoints - budget.allocatedOrdinaryPoints);
-  assert(budget.headroom >= 0, `${checkpoint.id}: ordinary passive budget exceeded`);
+  assert(budget.conservativeMinimumHeadroom >= 0,
+    `${checkpoint.id}: raw allocated-node count exceeds ordinary point budget`);
 }
 const campaignIds = new Set(experiment.progressionTopology.checkpoints[0].allocatedNodeIds.map(String));
 const endgameIds = new Set(experiment.progressionTopology.checkpoints[1].allocatedNodeIds.map(String));
@@ -95,6 +102,7 @@ assert.deepEqual(
   [],
   'Endgame allocation must retain the entire campaign tree; no refunds/respecs are needed',
 );
+assert.equal(pointEvidence.progression.campaignAllocationIsSubsetOfEndgame, true);
 assert.equal(pointEvidence.progression.respecRequired, false);
 assert.equal(pointEvidence.liveClientLegality, 'not-established');
 for (const fact of pointEvidence.sourceFiles) {

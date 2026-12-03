@@ -19,7 +19,7 @@
   },
   "pointBudgetEvidence": {
     "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
-    "model": "ordinary passive budget = character level - 1; weapon-set quest rewards excluded",
+    "model": "ordinary passive budget = measured character level - 1; raw allocated-node count is a conservative upper bound on ordinary points spent; weapon-set quest rewards are tracked separately",
     "sourceFiles": [
       {
         "path": "src/Modules/Build.lua",
@@ -42,17 +42,15 @@
         "id": "campaign-level-42",
         "level": 42,
         "availableOrdinaryPoints": 41,
-        "allocatedOrdinaryPoints": 24,
-        "weaponSetAllocatedPoints": 0,
-        "headroom": 17
+        "rawAllocatedNodeCount": 24,
+        "conservativeMinimumHeadroom": 17
       },
       {
         "id": "endgame-level-90",
         "level": 90,
         "availableOrdinaryPoints": 89,
-        "allocatedOrdinaryPoints": 37,
-        "weaponSetAllocatedPoints": 0,
-        "headroom": 52
+        "rawAllocatedNodeCount": 37,
+        "conservativeMinimumHeadroom": 52
       }
     ],
     "progression": {
