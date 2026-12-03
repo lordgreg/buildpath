@@ -15,7 +15,7 @@ const source = validateSourceStructure(tree, {
 
 const checkpoint = (id, nodes, overrides = {}) => ({
   id,
-  kind: 'authored',
+  kind: 'campaign',
   allocatedNodeIds: nodes,
   weaponSetAssignments: [
     { weaponSet: 1, nodeIds: nodes },
@@ -126,4 +126,19 @@ test('normalizes numeric respec evidence IDs', () => {
     checkpoint('second', [10], { respecEvidence: [{ nodeId: 20, reviewed: true }] }),
   ]), source);
   assert.equal(result.valid, true, result.errors.join('\n'));
+});
+
+test('rejects duplicate checkpoint IDs and unsupported checkpoint kinds', () => {
+  const duplicateIds = validateProgression(progression([
+    checkpoint('same', ['10']),
+    checkpoint('same', ['10', '20']),
+  ]), source);
+  assert.equal(duplicateIds.valid, false);
+  assert.match(duplicateIds.errors.join('\n'), /checkpoint same: duplicate checkpoint id/);
+
+  const unsupportedKind = validateProgression(progression([
+    checkpoint('early', ['10'], { kind: 'authored' }),
+  ]), source);
+  assert.equal(unsupportedKind.valid, false);
+  assert.match(unsupportedKind.errors.join('\n'), /checkpoint early: unsupported kind "authored"/);
 });
