@@ -1,5 +1,6 @@
 import type { FlaskChoice, GearItem } from '../core/builds/types.ts';
 import SlotGlyph from './SlotGlyph.tsx';
+import Tooltip from './Tooltip.tsx';
 import {
   FLASK_COUNT,
   INVENTORY_AREAS,
@@ -29,32 +30,16 @@ const RARITY_GLOW: Record<string, string> = {
   UNIQUE: 'from-[#2c1a10]/60',
 };
 
-function ItemTooltip({
+function ItemTooltipContent({
   item,
   slotLabel,
-  align = 'left',
-  below = false,
 }: {
   item: GearItem;
   slotLabel: string;
-  align?: 'left' | 'center' | 'right';
-  below?: boolean;
 }) {
   const colour = RARITY_COLOUR[item.rarity ?? 'RARE'] ?? RARITY_COLOUR.RARE!;
-  // The slot boxes stay the size the inventory sheet needs; the tooltip is the
-  // full item card, so it opens outside the box and clamps its own edge.
-  const side =
-    align === 'right'
-      ? 'right-0'
-      : align === 'center'
-        ? 'left-1/2 -translate-x-1/2'
-        : 'left-0';
-  const position = below ? 'top-full mt-1' : 'bottom-full mb-1';
   return (
-    <span
-      role="tooltip"
-      className={`pointer-events-none absolute ${side} ${position} z-30 hidden w-72 max-w-[80vw] rounded-md border border-ink-600 bg-ink-950/95 p-2.5 text-left text-[11px] leading-snug shadow-xl group-hover:block group-focus-within:block`}
-    >
+    <div>
       <strong className={`block ${colour}`}>{item.base}</strong>
       <span className="block text-zinc-500">
         {slotLabel} · item level {item.ilvl} · {item.budget}
@@ -81,25 +66,12 @@ function ItemTooltip({
           </span>
         ))}
       </span>
-    </span>
+    </div>
   );
 }
 
 /** Where a tooltip opens: top slots open down, bottom slots open up. */
 const TOOLTIP_BELOW = new Set(['weapon', 'helmet', 'amulet', 'offhand']);
-const TOOLTIP_ALIGN: Record<string, 'left' | 'center' | 'right'> = {
-  weapon: 'left',
-  helmet: 'left',
-  amulet: 'center',
-  offhand: 'right',
-  ring1: 'left',
-  body: 'center',
-  ring2: 'right',
-  gloves: 'left',
-  belt: 'center',
-  boots: 'right',
-};
-
 function SlotCell({
   entry,
   item,
@@ -116,7 +88,7 @@ function SlotCell({
   const compact = entry.slot === 'Amulet' || entry.slot.startsWith('Ring');
   const narrowSide = entry.slot === 'Weapon 1' || entry.slot === 'Weapon 2';
   const modLimit = compact ? 1 : tall ? 5 : 2;
-  return (
+  const cell = (
     <div
       style={{ gridArea: entry.area }}
       // No overflow clip: the tooltip is the full item card and must be able to
@@ -168,26 +140,34 @@ function SlotCell({
         <span className="relative z-10 mt-1 block text-[10px] text-[#3e3a31]">Empty</span>
       )}
       {item && (
-        <>
-          <span
-            className={`pointer-events-none absolute inset-0 rounded-[2px] bg-gradient-to-br ${glow} to-transparent`}
-            aria-hidden
-          />
-          <ItemTooltip
-            item={item}
-            slotLabel={entry.label}
-            align={TOOLTIP_ALIGN[entry.area] ?? 'left'}
-            below={TOOLTIP_BELOW.has(entry.area)}
-          />
-        </>
+        <span
+          className={`pointer-events-none absolute inset-0 rounded-[2px] bg-gradient-to-br ${glow} to-transparent`}
+          aria-hidden
+        />
       )}
     </div>
+  );
+  if (!item) return cell;
+
+  return (
+    <Tooltip
+      asChild
+      preferredSide={TOOLTIP_BELOW.has(entry.area) ? 'below' : 'above'}
+      className="w-72 p-2.5"
+      content={<ItemTooltipContent item={item} slotLabel={entry.label} />}
+    >
+      {cell}
+    </Tooltip>
   );
 }
 
 function FlaskCell({ flask, index }: { flask?: FlaskChoice; index: number }) {
-  return (
-    <div className="group relative flex min-h-[6.4rem] flex-col justify-between rounded-[3px] border border-[#3a3529] bg-[#090c12]/80 p-1.5 shadow-[inset_0_0_18px_rgba(0,0,0,0.75)]">
+  const cell = (
+    <div
+      tabIndex={flask ? 0 : undefined}
+      aria-label={flask ? `${flask.name}, ${flask.slot} flask` : undefined}
+      className="relative flex min-h-[6.4rem] flex-col justify-between rounded-[3px] border border-[#3a3529] bg-[#090c12]/80 p-1.5 shadow-[inset_0_0_18px_rgba(0,0,0,0.75)] outline-none focus-visible:ring-2 focus-visible:ring-gold-400/70"
+    >
       <SlotGlyph slot="Flask" />
       <span className="relative z-10 text-[9px] uppercase tracking-[0.16em] text-[#6f6754]">
         Flask {index + 1}
@@ -200,23 +180,36 @@ function FlaskCell({ flask, index }: { flask?: FlaskChoice; index: number }) {
           <span className="relative z-10 mt-0.5 block text-[9px] uppercase tracking-wide text-zinc-600">
             {flask.slot}
           </span>
-          <span className="pointer-events-none absolute left-0 bottom-full z-30 mb-1 hidden w-56 max-w-[70vw] rounded-md border border-ink-600 bg-ink-950/95 p-2 text-left text-[11px] leading-snug text-zinc-300 shadow-xl group-hover:block">
-            <strong className="block text-[#8fb4ff]">{flask.name}</strong>
-            <span className="block text-zinc-500">{flask.slot} flask</span>
-            {flask.note && <span className="mt-1 block">{flask.note}</span>}
-          </span>
         </>
       ) : (
         <span className="relative z-10 mt-1 block text-[10px] text-[#3e3a31]">Empty</span>
       )}
     </div>
   );
+  if (!flask) return cell;
+
+  return (
+    <Tooltip
+      asChild
+      preferredSide="above"
+      className="w-56"
+      content={
+        <div>
+          <strong className="block text-[#8fb4ff]">{flask.name}</strong>
+          <span className="block text-zinc-500">{flask.slot} flask</span>
+          {flask.note && <span className="mt-1 block">{flask.note}</span>}
+        </div>
+      }
+    >
+      {cell}
+    </Tooltip>
+  );
 }
 
 /**
  * Gear laid out where the game puts it. The panel is a CSS grid, not a copy of
  * the game's art: a dark textured sheet with gold-edged slots, the same reading
- * order as the inventory screen, and every item's mods on hover.
+ * order as the inventory screen, with item details on hover, focus, or touch.
  */
 export default function InventoryPanel({
   gear,
@@ -278,35 +271,43 @@ export default function InventoryPanel({
               {jewels.map((jewel) => {
                 const rarity = jewel.rarity ?? 'RARE';
                 return (
-                  <div
+                  <Tooltip
                     key={jewel.slot}
-                    className="group relative flex min-h-[4rem] flex-col justify-between rounded-[3px] border border-[#3f4f8f] bg-[#090c12]/80 p-2 shadow-[inset_0_0_18px_rgba(0,0,0,0.75)]"
+                    asChild
+                    preferredSide="above"
+                    className="w-72 p-2.5"
+                    content={<ItemTooltipContent item={jewel} slotLabel={jewel.slot} />}
                   >
-                    <SlotGlyph slot="Jewel" />
-                    <span className="relative z-10 text-[9px] uppercase tracking-[0.16em] text-[#6f6754]">
-                      {jewel.slot}
-                    </span>
-                    <span
-                      className={`relative z-10 mt-1 block break-words text-xs leading-tight ${
-                        RARITY_COLOUR[rarity] ?? RARITY_COLOUR.RARE!
-                      }`}
+                    <div
+                      tabIndex={0}
+                      aria-label={`${jewel.base}, ${jewel.slot}`}
+                      className="group relative flex min-h-[4rem] flex-col justify-between rounded-[3px] border border-[#3f4f8f] bg-[#090c12]/80 p-2 shadow-[inset_0_0_18px_rgba(0,0,0,0.75)] outline-none focus-visible:ring-2 focus-visible:ring-gold-400/70"
                     >
-                      {jewel.base}
-                    </span>
-                    <span className="relative z-10 mt-0.5 block space-y-0.5 text-[9px] leading-snug text-zinc-400">
-                      {jewel.mods.slice(0, 3).map((mod) => (
-                        <span key={mod} className="block truncate">
-                          {mod}
-                        </span>
-                      ))}
-                      {jewel.mods.length > 3 && (
-                        <span className="block text-zinc-600">
-                          +{jewel.mods.length - 3} more
-                        </span>
-                      )}
-                    </span>
-                    <ItemTooltip item={jewel} slotLabel={jewel.slot} />
-                  </div>
+                      <SlotGlyph slot="Jewel" />
+                      <span className="relative z-10 text-[9px] uppercase tracking-[0.16em] text-[#6f6754]">
+                        {jewel.slot}
+                      </span>
+                      <span
+                        className={`relative z-10 mt-1 block break-words text-xs leading-tight ${
+                          RARITY_COLOUR[rarity] ?? RARITY_COLOUR.RARE!
+                        }`}
+                      >
+                        {jewel.base}
+                      </span>
+                      <span className="relative z-10 mt-0.5 block space-y-0.5 text-[9px] leading-snug text-zinc-400">
+                        {jewel.mods.slice(0, 3).map((mod) => (
+                          <span key={mod} className="block truncate">
+                            {mod}
+                          </span>
+                        ))}
+                        {jewel.mods.length > 3 && (
+                          <span className="block text-zinc-600">
+                            +{jewel.mods.length - 3} more
+                          </span>
+                        )}
+                      </span>
+                    </div>
+                  </Tooltip>
                 );
               })}
             </div>
