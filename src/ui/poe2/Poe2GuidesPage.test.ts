@@ -26,7 +26,59 @@ import {
   guideAnchorHash,
   parsePoe2GuideHash,
   SkillSection,
+  BuildLoadout,
 } from './Poe2GuidesPage.tsx';
+
+describe('PoE 2 guide loadout rendering', () => {
+  it('renders only authored Spirit, charm, weapon-set, equipment, and requirement data', () => {
+    const markup = renderToStaticMarkup(createElement(BuildLoadout, {
+      build: {
+        spirit: { enabled: true, allocationNotes: 'Reserve for the aura setup.' },
+        charms: [{ slot: 1, item: 'Quicksand Charm', notes: 'Use for freeze removal.' }],
+        weaponSets: [
+          { set: 1, mainHand: 'Ashen Staff', offHand: null, notes: 'Primary damage set.' },
+          { set: 2, mainHand: null, offHand: null },
+        ],
+        equipment: [{ slot: 'helmet', item: 'Iron Circlet', notes: 'Cap attributes.' }],
+        requirements: {
+          attributes: [{ attribute: 'intelligence', amount: 42, appliesTo: 'Spark' }],
+          resources: [{ resource: 'Spirit', amount: 30, appliesTo: 'Aura setup' }],
+        },
+      },
+    }));
+
+    expect(markup).toContain('Spirit');
+    expect(markup).toContain('Enabled');
+    expect(markup).toContain('Reserve for the aura setup.');
+    expect(markup).toContain('Charm slot 1');
+    expect(markup).toContain('Quicksand Charm');
+    expect(markup).toContain('Weapon set 1');
+    expect(markup).toContain('Ashen Staff');
+    expect(markup).toContain('Primary damage set.');
+    expect(markup).toContain('Iron Circlet');
+    expect(markup).toContain('42');
+    expect(markup).toContain('Spark');
+    expect(markup).toContain('30');
+    expect(markup).toContain('Aura setup');
+  });
+
+  it('shows disabled Spirit and omits empty optional collections', () => {
+    const markup = renderToStaticMarkup(createElement(BuildLoadout, {
+      build: {
+        spirit: { enabled: false },
+        charms: [],
+        weaponSets: [{ set: 1, mainHand: null, offHand: null }],
+        equipment: [],
+        requirements: { attributes: [], resources: [] },
+      },
+    }));
+
+    expect(markup).toContain('Disabled');
+    expect(markup).not.toContain('Charm slot');
+    expect(markup).not.toContain('Equipment');
+    expect(markup).not.toContain('Requirements');
+  });
+});
 
 describe('PoE 2 checkpoint evidence rendering', () => {
   it('renders canonical measurements and allocated node IDs', () => {
@@ -52,6 +104,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
   it('lets readers compare any checkpoints with exact recorded allocations', () => {
     const markup = renderToStaticMarkup(createElement(BuildGuide, {
       build: {
+        schemaVersion: 1,
         game: 'poe2',
         gameVersion: '0.5.0',
         id: 'fixture',
@@ -59,7 +112,11 @@ describe('PoE 2 checkpoint evidence rendering', () => {
         class: 'Ranger',
         ascendancy: null,
         skills: [],
+        spirit: { enabled: false },
+        charms: [],
+        weaponSets: [],
         equipment: [],
+        requirements: { attributes: [], resources: [] },
         progression: [],
         evidence: {
           gameVersion: '0.5.0',

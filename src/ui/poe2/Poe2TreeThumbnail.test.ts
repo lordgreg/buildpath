@@ -39,8 +39,10 @@ async function mountTree(props: {
   mounted.push({ host, root });
   await act(async () => {
     root.render(createElement(Poe2TreeThumbnail, { label: 'tree fixture', ...props }));
-    await new Promise((resolve) => setTimeout(resolve, 0));
   });
+  for (let attempt = 0; attempt < 20 && !host.querySelector('svg[role="group"]'); attempt += 1) {
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 10)));
+  }
   return host;
 }
 
@@ -104,7 +106,7 @@ describe('PoE 2 rendered passive tree interaction', () => {
         { weaponSet: 2, nodeIds: [Number(second!.id), Number(third!.id)] },
       ],
     });
-    const svg = host.querySelector('svg[role="group"]')!;
+    const svg = host.querySelector<SVGSVGElement>('svg[role="group"]')!;
 
     expect(svg).not.toBeNull();
     expect(svg.tabIndex).toBe(0);
@@ -136,7 +138,7 @@ describe('PoE 2 rendered passive tree interaction', () => {
 
   it('describes a normal single-checkpoint allocation as allocated, not new', async () => {
     const host = await mountTree({ nodes: [first!.id] });
-    const svg = host.querySelector('svg[role="group"]')!;
+    const svg = host.querySelector<SVGSVGElement>('svg[role="group"]')!;
     act(() => svg.focus());
     arrow(svg, 'ArrowRight');
 
@@ -170,7 +172,7 @@ describe('PoE 2 rendered passive tree interaction', () => {
     const host = await mountTree({ nodes: [ascendancy!.id] });
 
     expect(host.querySelector(`[data-node-id="${ascendancy!.id}"] > rect title`)?.textContent)
-      .toContain(`Ascendancy: ${ascendancy!.ascendancyName}`);
+      .toContain(`ascendancy node: ${ascendancy!.ascendancyName}`);
     expect(host.querySelector('[aria-label="Tree node marker legend"]')?.textContent)
       .toContain('Ascendancy node');
   });

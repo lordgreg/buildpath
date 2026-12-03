@@ -30,6 +30,21 @@ const dps = (value: number) => value >= 1_000_000
   ? `${(value / 1_000_000).toFixed(2)}M`
   : value >= 1_000 ? `${(value / 1_000).toFixed(1)}k` : String(value);
 
+const equipmentSlotNames: Record<string, string> = {
+  helmet: 'Helmet',
+  bodyArmour: 'Body armour',
+  gloves: 'Gloves',
+  boots: 'Boots',
+  belt: 'Belt',
+  amulet: 'Amulet',
+  ring1: 'Ring 1',
+  ring2: 'Ring 2',
+  weaponSet1MainHand: 'Weapon set 1 · Main hand',
+  weaponSet1OffHand: 'Weapon set 1 · Off hand',
+  weaponSet2MainHand: 'Weapon set 2 · Main hand',
+  weaponSet2OffHand: 'Weapon set 2 · Off hand',
+};
+
 export function parsePoe2GuideHash(hash: string): { buildId: string | null; anchorId: string | null } {
   const parts = hash.replace(/^#/, '').split('&').filter(Boolean);
   const buildPart = parts.find((part) => part.startsWith('build='));
@@ -136,6 +151,93 @@ export function SkillSection({
   );
 }
 
+type Poe2BuildLoadout = Pick<Poe2BuildArtifact, 'spirit' | 'charms' | 'weaponSets' | 'equipment' | 'requirements'>;
+
+export function BuildLoadout({ build }: { build: Poe2BuildLoadout }) {
+  const { spirit, charms, weaponSets, equipment, requirements } = build;
+  const hasRequirements = requirements.attributes.length > 0 || requirements.resources.length > 0;
+  return (
+    <section aria-label="Build loadout" className="space-y-5">
+      <section aria-labelledby="spirit-heading" className="rounded-lg border border-ink-700 p-4">
+        <h2 id="spirit-heading" className="text-xl font-semibold text-white">Spirit</h2>
+        <p className="mt-2 text-sm text-zinc-200">{spirit.enabled ? 'Enabled' : 'Disabled'}</p>
+        {spirit.allocationNotes && <p className="mt-1 text-sm text-zinc-400">{spirit.allocationNotes}</p>}
+      </section>
+
+      {weaponSets.length > 0 && (
+        <section aria-labelledby="weapon-sets-heading">
+          <h2 id="weapon-sets-heading" className="text-xl font-semibold text-white">Weapon sets</h2>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {weaponSets.map((set) => (
+              <li key={set.set} className="rounded border border-ink-700 p-3">
+                <h3 className="font-medium text-white">Weapon set {set.set}</h3>
+                <dl className="mt-2 grid grid-cols-2 gap-3 text-sm">
+                  <div><dt className="text-xs text-zinc-500">Main hand</dt><dd className="text-zinc-200">{set.mainHand ?? 'Not specified'}</dd></div>
+                  <div><dt className="text-xs text-zinc-500">Off hand</dt><dd className="text-zinc-200">{set.offHand ?? 'Not specified'}</dd></div>
+                </dl>
+                {set.notes && <p className="mt-2 text-sm text-zinc-400">{set.notes}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {equipment.length > 0 && (
+        <section aria-labelledby="equipment-heading">
+          <h2 id="equipment-heading" className="text-xl font-semibold text-white">Equipment</h2>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {equipment.map((item, index) => (
+              <li key={`${item.slot}-${index}`} className="rounded border border-ink-700 p-3">
+                <span className="text-xs text-zinc-500">{equipmentSlotNames[item.slot] ?? item.slot}</span>
+                <p className="text-sm text-zinc-200">{item.item}</p>
+                {'notes' in item && item.notes && <p className="mt-1 text-xs text-zinc-400">{item.notes}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {charms.length > 0 && (
+        <section aria-labelledby="charms-heading">
+          <h2 id="charms-heading" className="text-xl font-semibold text-white">Charms</h2>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {charms.map((charm) => (
+              <li key={charm.slot} className="rounded border border-ink-700 p-3">
+                <span className="text-xs text-zinc-500">Charm slot {charm.slot}</span>
+                <p className="text-sm text-zinc-200">{charm.item}</p>
+                {charm.notes && <p className="mt-1 text-xs text-zinc-400">{charm.notes}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {hasRequirements && (
+        <section aria-labelledby="requirements-heading">
+          <h2 id="requirements-heading" className="text-xl font-semibold text-white">Authored requirements</h2>
+          <p className="mt-1 text-xs text-zinc-500">Guide annotations, separate from measured checkpoint values.</p>
+          <dl className="mt-3 grid gap-2 sm:grid-cols-2">
+            {requirements.attributes.map((requirement, index) => (
+              <div key={`attribute-${index}`} className="rounded border border-ink-700 p-3">
+                <dt className="text-xs capitalize text-zinc-500">{requirement.attribute} · {requirement.appliesTo}</dt>
+                <dd className="text-sm text-zinc-200">{requirement.amount}</dd>
+                {requirement.notes && <p className="mt-1 text-xs text-zinc-400">{requirement.notes}</p>}
+              </div>
+            ))}
+            {requirements.resources.map((requirement, index) => (
+              <div key={`resource-${index}`} className="rounded border border-ink-700 p-3">
+                <dt className="text-xs text-zinc-500">{requirement.resource} · {requirement.appliesTo}</dt>
+                <dd className="text-sm text-zinc-200">{requirement.amount}</dd>
+                {requirement.notes && <p className="mt-1 text-xs text-zinc-400">{requirement.notes}</p>}
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+    </section>
+  );
+}
+
 export function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
   const steps = [...build.progression].sort((a, b) => a.order - b.order);
   const comparableCheckpoints = build.evidence.checkpoints.filter(
@@ -183,19 +285,7 @@ export function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
 
       <SkillSection skills={build.skills} />
 
-      {build.equipment.length > 0 && (
-        <section aria-labelledby="equipment-heading">
-          <h2 id="equipment-heading" className="text-xl font-semibold text-white">Equipment</h2>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {build.equipment.map((item, index) => (
-              <li key={`${item.slot}-${index}`} className="rounded border border-ink-700 p-3">
-                <span className="text-xs text-zinc-500">{item.slot}</span>
-                <p className="text-sm text-zinc-200">{item.item}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <BuildLoadout build={build} />
 
       <section aria-labelledby="evidence-heading" className="space-y-4">
         <h2 id="evidence-heading" className="text-xl font-semibold text-white">Measured checkpoints</h2>
