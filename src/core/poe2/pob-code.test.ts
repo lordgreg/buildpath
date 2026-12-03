@@ -22,6 +22,14 @@ const buildXml = `<?xml version="1.0" encoding="UTF-8"?>
         <Gem count="1" variantId="Spark" nameSpec="Spark" level="10" quality="0" skillId="SparkPlayer" enableGlobal1="true" gemId="Metadata/Items/Gems/SkillGemSpark" enabled="true"/>
         <Gem count="1" variantId="RapidCastingSupport" nameSpec="Rapid Casting I" level="1" quality="0" skillId="SupportRapidCastingPlayer" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemArcaneTempo" enabled="true"/>
       </Skill>
+      <Skill mainActiveSkill="1" enabled="false">
+        <Gem nameSpec="Disabled Test Skill" level="5" enabled="true"/>
+      </Skill>
+    </SkillSet>
+    <SkillSet id="2">
+      <Skill mainActiveSkill="1" enabled="true">
+        <Gem nameSpec="Inactive Skill Set Gem" level="1" enabled="true"/>
+      </Skill>
     </SkillSet>
   </Skills>
   <Items activeItemSet="1">
@@ -71,9 +79,11 @@ describe('PoB2 build code decoder', () => {
     expect(build.classId).toBe('7');
 
     expect(build.skills).toEqual([
-      { name: 'Spark', level: 10, quality: 0, enabled: true },
-      { name: 'Rapid Casting I', level: 1, quality: 0, enabled: true },
+      { name: 'Spark', level: 10, quality: 0, enabled: true, role: 'main' },
+      { name: 'Rapid Casting I', level: 1, quality: 0, enabled: true, role: 'support' },
+      { name: 'Disabled Test Skill', level: 5, quality: 0, enabled: false, role: 'main' },
     ]);
+    expect(build.skills.some((skill) => skill.name === 'Inactive Skill Set Gem')).toBe(false);
 
     expect(build.items).toEqual([
       {

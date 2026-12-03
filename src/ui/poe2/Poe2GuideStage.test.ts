@@ -142,6 +142,8 @@ describe('PoE 2 stage panel', () => {
     expect(text).toContain('Spark');
     expect(text).toContain('Rapid Casting I');
     expect(text).toContain('Controlled Destruction');
+    expect(text).toContain('Main skill · L10');
+    expect(text).toContain('Support · L1');
     expect(text).toContain('Siphoning Wand');
     expect(text).toContain("Hexer's Robe");
     expect(text).toContain('+1 to Level of all Spell Skills');

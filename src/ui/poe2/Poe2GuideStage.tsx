@@ -103,7 +103,13 @@ function CopyStageCode({ code }: { code?: string }) {
 function SkillsPanel({
   skills,
 }: {
-  skills: readonly { name: string; level: number; quality: number; enabled: boolean }[];
+  skills: readonly {
+    name: string;
+    level: number;
+    quality: number;
+    enabled: boolean;
+    role: 'main' | 'support';
+  }[];
 }) {
   const enabledSkills = skills.filter((skill) => skill.enabled);
   if (enabledSkills.length === 0) return null;
@@ -116,7 +122,7 @@ function SkillsPanel({
           <li key={`${skill.name}-${index}`} className="rounded border border-ink-700 p-3">
             <div className="flex items-center gap-2">
               <span className="shrink-0 rounded border border-ink-600 bg-ink-950 px-2 py-0.5 text-[10px] text-zinc-400">
-                L{skill.level}
+                {skill.role === 'main' ? 'Main skill' : 'Support'} · L{skill.level}
               </span>
               <span className="text-sm text-zinc-200">{skill.name}</span>
             </div>
@@ -485,7 +491,7 @@ function RequirementsPanel({
   measurements,
 }: {
   requirements: Poe2BuildArtifact['requirements'];
-  skills: readonly { name: string; level: number }[];
+  skills: readonly { name: string; level: number; role: 'main' | 'support' }[];
   stepId: string;
   measurements: Readonly<Record<string, number>>;
 }) {
