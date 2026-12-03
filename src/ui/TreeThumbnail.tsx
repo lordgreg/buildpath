@@ -654,7 +654,7 @@ export default function TreeThumbnail({
         <p className="font-semibold text-zinc-100">Passive tree preview unavailable</p>
         <p className="mt-1 text-zinc-400">
           The tree data could not be loaded. The authored allocation for {label} is preserved:
-          {' '}{tree.nodes.length} points.
+          {' '}{tree.nodes.length} allocated nodes.
         </p>
         {tree.nodes.length > 0 && (
           <ul className="mt-2 max-h-48 list-inside list-disc overflow-y-auto text-xs text-zinc-400">

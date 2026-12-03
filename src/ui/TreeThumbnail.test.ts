@@ -39,8 +39,6 @@ describe('TreeThumbnail pointer cancellation', () => {
 });
 
 describe('TreeThumbnail geometry failure fallback', () => {
-  // Source-level guard: the current test environment has no DOM, so rejected
-  // dynamic imports cannot be exercised through a rendered component here.
   it('reports the unavailable preview and preserves authored allocation IDs and names', () => {
     expect(source).toMatch(/\.catch\(\(\) => \{\s*if \(!cancelled\) setGeometryFailed\(true\);/);
     expect(source).toMatch(/if \(geometryFailed\)/);
