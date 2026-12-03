@@ -16,6 +16,7 @@ const profile = await mkdtemp(path.join(temporaryRoot, 'buildpath-chromium-'));
 const viteCli = path.join(repository, 'node_modules/vite/bin/vite.js');
 const server = spawn(process.execPath, [viteCli, '--config', path.join(directory, 'vite.config.mjs')], {
   cwd: repository,
+  env: { ...process.env, VITE_POE2_BETA_CANDIDATE: '1' },
   stdio: ['ignore', 'pipe', 'inherit'],
 });
 let serverOutput = '';
@@ -95,7 +96,59 @@ try {
     const result = await page.locator('#result').textContent();
     if (pageErrors.length) throw new Error(`Uncaught browser error(s): ${pageErrors.join('; ')}`);
     if (result !== 'PASS') throw new Error(result ?? 'Browser assertion failed');
-    console.log(`Chromium persistence proof: ${result}`);
+
+    await page.goto(new URL('filter.html', address).href);
+    await page.getByRole('heading', { name: 'Filter', exact: true }).waitFor();
+    if (await page.getByRole('button', { name: 'Path of Exile 1' }).getAttribute('aria-pressed') !== 'true') {
+      throw new Error('The public builder did not select PoE 1 by default');
+    }
+    await page.getByRole('button', { name: 'Path of Exile 2' }).click();
+    await page.getByText('beta', { exact: true }).waitFor();
+    const candidateUrl = new URL(page.url());
+    if (!candidateUrl.hash.includes('game=poe2')) {
+      throw new Error('Switching games did not navigate to the local PoE 2 candidate route');
+    }
+    const expected = await page.evaluate(async (hash) => {
+      const [{ compileLocalPoe2Filter, POE2_LOCAL_CATALOGUE }, { defaultPoe2State }] =
+        await Promise.all([
+          import('/src/ui/poe2/localCandidate.ts'),
+          import('/src/ui/poe2/catalogue.ts'),
+        ]);
+      const params = new URLSearchParams(hash.slice(1));
+      const state = params.has('mode')
+        ? {
+            mode: params.get('mode'),
+            ...(params.has('family') ? { familyId: params.get('family') } : {}),
+            ...(params.has('ascendancy') ? { ascendancyId: params.get('ascendancy') } : {}),
+            phase: params.get('phase'),
+            strictness: params.get('strictness'),
+          }
+        : defaultPoe2State(POE2_LOCAL_CATALOGUE);
+      const result = compileLocalPoe2Filter({ state, rules: [] });
+      if (!result.ok) {
+        throw new Error(`Could not compile expected PoE 2 artifact: ${result.diagnostics.map(({ message }) => message).join('; ')}`);
+      }
+      return { fileName: result.artifact.fileName, text: result.artifact.text };
+    }, candidateUrl.hash);
+    await page.getByRole('button', { name: 'Compile filter' }).click();
+    await page.getByText('Compiled the PoE 2 beta filter.').waitFor();
+
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download .filter' }).click();
+    const download = await downloadPromise;
+    if (download.suggestedFilename() !== expected.fileName) {
+      throw new Error(`Unexpected PoE 2 download filename: ${download.suggestedFilename()} (expected ${expected.fileName})`);
+    }
+    const downloadPath = path.join(profile, download.suggestedFilename());
+    await download.saveAs(downloadPath);
+    const { readFile } = await import('node:fs/promises');
+    const filterBytes = await readFile(downloadPath);
+    const expectedBytes = Buffer.from(expected.text, 'utf8');
+    if (!filterBytes.equals(expectedBytes)) {
+      throw new Error(`Downloaded PoE 2 candidate filter differs from expected bytes (downloaded ${filterBytes.length} bytes, expected ${expectedBytes.length})`);
+    }
+    if (pageErrors.length) throw new Error(`Uncaught browser error(s): ${pageErrors.join('; ')}`);
+    console.log(`Chromium persistence and route/export proof: ${result}`);
   } finally {
     await bounded(browser.close(), 5_000, 'Timed out closing Chromium context');
   }
