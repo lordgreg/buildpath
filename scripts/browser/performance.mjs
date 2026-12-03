@@ -89,6 +89,13 @@ try {
   const routes = [
     { name: 'poe1-builder', path: '/filter.html', expectedHeading: 'Filter' },
     { name: 'poe2-production-guides-route', path: '/poe2-builds.html', expectedHeading: 'Path of Exile 2 Guides' },
+    {
+      name: 'poe1-guide-absolution-guardian',
+      path: '/build.html#build=absolution-guardian&step=endgame-pinnacle',
+      canonicalPath: '/build.html',
+      expectedHeading: 'Absolution Guardian',
+      passiveTree: true,
+    },
   ];
   const measurements = [];
   for (const route of routes) {
@@ -107,20 +114,53 @@ try {
       let measurement;
       try {
         response = await page.goto(`${baseUrl}${route.path}`, { waitUntil: 'load' });
-        await page.waitForTimeout(500);
+        let passiveTree;
+        if (route.passiveTree) {
+          await page.waitForFunction(() => {
+            const tree = [...document.querySelectorAll('svg[role="img"]')]
+              .find((element) => element.getAttribute('aria-label')?.startsWith('Passive tree at '));
+            return tree && tree.querySelectorAll('circle').length > 0 && tree.querySelectorAll('line').length > 0;
+          }, { timeout: 30_000 });
+          passiveTree = await page.evaluate(() => {
+            const nav = performance.getEntriesByType('navigation')[0];
+            const tree = [...document.querySelectorAll('svg[role="img"]')]
+              .find((element) => element.getAttribute('aria-label')?.startsWith('Passive tree at '));
+            if (!nav || !tree) throw new Error('Passive tree became unavailable before measurement');
+            const resources = performance.getEntriesByType('resource')
+              .filter((entry) => entry.initiatorType === 'script' && /tree-geometry/i.test(entry.name));
+            return {
+              ariaLabel: tree.getAttribute('aria-label'),
+              readyMsFromNavigationStart: Math.round(performance.now() - nav.startTime),
+              renderedNodeElements: tree.querySelectorAll('circle').length,
+              renderedEdgeElements: tree.querySelectorAll('line').length,
+              geometryChunkTransferBytes: resources.length
+                ? resources.reduce((sum, entry) => sum + entry.transferSize, 0)
+                : null,
+              geometryChunkResources: resources.map((entry) => ({
+                file: new URL(entry.name).pathname.split('/').at(-1),
+                transferBytes: entry.transferSize,
+                decodedBytes: entry.decodedBodySize,
+              })),
+            };
+          });
+        } else {
+          await page.waitForTimeout(500);
+        }
         const data = await page.evaluate(() => {
           const nav = performance.getEntriesByType('navigation')[0];
           const main = document.querySelector('main');
-          if (!nav || !main) throw new Error('Route did not render a main landmark and navigation timing entry');
+          const content = main ?? document.body;
+          if (!nav || !content) throw new Error('Route did not render page content and a navigation timing entry');
           const headings = [...document.querySelectorAll('h1')].map((heading) => heading.textContent?.trim() ?? '');
           const resources = performance.getEntriesByType('resource')
             .filter((entry) => entry.initiatorType === 'script' && entry.name.endsWith('.js'));
           return {
             title: document.title,
             headings,
+            hasMainLandmark: Boolean(main),
             canonicalUrl: document.querySelector('link[rel="canonical"]')?.href ?? null,
             robots: document.querySelector('meta[name="robots"]')?.content ?? null,
-            visibleMainText: main.innerText.trim().replace(/\s+/g, ' ').slice(0, 400),
+            visibleMainText: content.innerText.trim().replace(/\s+/g, ' ').slice(0, 400),
             documentReadyState: document.readyState,
             domInteractiveMs: Math.round(nav.domInteractive),
             domCompleteMs: Math.round(nav.domComplete),
@@ -134,6 +174,7 @@ try {
             })),
           };
         });
+        if (route.passiveTree) data.passiveTree = passiveTree;
         const canonical = data.canonicalUrl ? new URL(data.canonicalUrl) : null;
         const robotsDirectives = (data.robots ?? '')
           .split(/[,\s]+/)
@@ -142,12 +183,19 @@ try {
         const invalidState = [];
         if (response?.status() !== 200) invalidState.push(`HTTP ${response?.status() ?? 'no response'}`);
         if (data.documentReadyState !== 'complete') invalidState.push(`readyState ${data.documentReadyState}`);
+        if (!route.passiveTree && !data.hasMainLandmark) invalidState.push('missing main landmark');
         if (!data.headings.includes(route.expectedHeading)) {
           invalidState.push(`headings ${JSON.stringify(data.headings)}`);
         }
+        if (route.passiveTree) {
+          if (!data.passiveTree?.ariaLabel) invalidState.push('passive tree did not render');
+          if (data.passiveTree?.renderedNodeElements < 1) invalidState.push('passive tree has no rendered node elements');
+          if (data.passiveTree?.renderedEdgeElements < 1) invalidState.push('passive tree has no rendered edge elements');
+          if (!data.passiveTree?.readyMsFromNavigationStart) invalidState.push('passive tree readiness time is missing');
+        }
         if (
           canonical?.origin !== 'https://exilefoundry.app' ||
-          canonical.pathname !== route.path
+          canonical.pathname !== (route.canonicalPath ?? route.path)
         ) {
           invalidState.push(`canonical ${data.canonicalUrl ?? 'missing or invalid'}`);
         }
