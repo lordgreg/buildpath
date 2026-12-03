@@ -11,8 +11,8 @@ import {
   Checkpoint,
   guideAnchorHash,
   parsePoe2GuideHash,
+  SkillSection,
 } from './Poe2GuidesPage.tsx';
-import Poe2SkillAssets from './Poe2SkillAssets.tsx';
 
 describe('PoE 2 checkpoint evidence rendering', () => {
   it('renders canonical measurements and allocated node IDs', () => {
@@ -35,17 +35,24 @@ describe('PoE 2 checkpoint evidence rendering', () => {
 });
 
 describe('PoE 2 guide skill placeholders', () => {
-  it('keeps main skill then supports in order and labels every generic placeholder', () => {
-    const markup = renderToStaticMarkup(createElement(Poe2SkillAssets, {
-      name: 'Synthetic Main Skill',
-      supports: ['Synthetic Support A', 'Synthetic Support B'],
+  it('preserves structured skills, supports, and weapon sets with nonredundant decorative placeholders', () => {
+    const markup = renderToStaticMarkup(createElement(SkillSection, {
+      skills: [{
+        name: 'Synthetic Main Skill',
+        supports: ['Synthetic Support A', 'Synthetic Support B'],
+        weaponSet: 2,
+      }],
     }));
 
     expect(markup.indexOf('Synthetic Main Skill')).toBeLessThan(markup.indexOf('Synthetic Support A'));
     expect(markup.indexOf('Synthetic Support A')).toBeLessThan(markup.indexOf('Synthetic Support B'));
-    expect(markup).toContain('Synthetic placeholder — not official PoE 2 gem artwork');
-    expect((markup.match(/role="img"/g) ?? []).length).toBe(3);
-    expect(markup).toContain('Wraeclast II');
+    expect(markup).toContain('Weapon set 2');
+    expect(markup).toContain('synthetic placeholders, not official PoE 2 gem artwork');
+    expect((markup.match(/aria-hidden="true"/g) ?? []).length).toBeGreaterThanOrEqual(3);
+    expect(markup).not.toContain('role="img"');
+    expect(markup).not.toContain('<img');
+    expect(markup).toContain('sm:grid-cols-2');
+    expect(markup).toContain('flex-wrap');
   });
 });
 
