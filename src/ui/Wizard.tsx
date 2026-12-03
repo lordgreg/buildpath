@@ -131,7 +131,7 @@ export function EconomyTierNote() {
     <p
       role="note"
       aria-label="Economy tier snapshot"
-      className="mt-3 text-[11px] leading-relaxed text-zinc-600"
+      className="mt-3 text-[11px] leading-relaxed text-zinc-400"
     >
       <span className="font-medium text-zinc-400">Economy snapshot:</span>{' '}
       {ECONOMY.league.name} tiers applied offline. Snapshot values, not live

@@ -9,6 +9,7 @@ describe('EconomyTierNote', () => {
     const html = renderToStaticMarkup(createElement(EconomyTierNote));
 
     expect(html).toContain('role="note"');
+    expect(html).toContain('class="mt-3 text-[11px] leading-relaxed text-zinc-400"');
     expect(html).toContain('aria-label="Economy tier snapshot"');
     expect(html).toContain('Economy snapshot:');
     expect(html).toContain(ECONOMY.league.name);
