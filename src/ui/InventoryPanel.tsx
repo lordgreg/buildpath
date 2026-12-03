@@ -30,7 +30,7 @@ const RARITY_GLOW: Record<string, string> = {
   UNIQUE: 'from-[#2c1a10]/60',
 };
 
-function ItemTooltipContent({
+export function ItemTooltipContent({
   item,
   slotLabel,
 }: {
@@ -38,8 +38,15 @@ function ItemTooltipContent({
   slotLabel: string;
 }) {
   const colour = RARITY_COLOUR[item.rarity ?? 'RARE'] ?? RARITY_COLOUR.RARE!;
+  const unique = item.rarity === 'UNIQUE';
   return (
     <div>
+      <span className="mb-1 block text-[9px] uppercase tracking-[0.14em] text-gold-400">
+        {unique ? 'Unique gear recommendation' : 'Build gear recommendation'}
+      </span>
+      <span className="mb-1 block text-[10px] text-zinc-500">
+        Gate-tested target, not a specific found or dropped item.
+      </span>
       <strong className={`block ${colour}`}>{item.base}</strong>
       <span className="block text-zinc-500">
         {slotLabel} · item level {item.ilvl} · {item.budget}
