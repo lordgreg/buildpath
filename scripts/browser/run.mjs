@@ -122,6 +122,15 @@ try {
     if (!candidateUrl.hash.includes('game=poe2')) {
       throw new Error('Switching games did not navigate to the local PoE 2 candidate route');
     }
+    await page.reload();
+    await page.getByText('beta', { exact: true }).waitFor();
+    const restoredUrl = new URL(page.url());
+    if (restoredUrl.hash !== candidateUrl.hash) {
+      throw new Error(`Reload changed the PoE 2 candidate route hash (${restoredUrl.hash} vs ${candidateUrl.hash})`);
+    }
+    if (await page.getByRole('button', { name: 'Path of Exile 2' }).getAttribute('aria-pressed') !== 'true') {
+      throw new Error('Reload did not restore the PoE 2 game selection');
+    }
     const expected = await page.evaluate(async (hash) => {
       const [{ compileLocalPoe2Filter, POE2_LOCAL_CATALOGUE }, { defaultPoe2State }] =
         await Promise.all([
