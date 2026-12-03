@@ -11,6 +11,7 @@ import {
   type Poe2CatalogueResult,
 } from '../../poe2/builds/catalogue.ts';
 import Poe2TreeThumbnail from './Poe2TreeThumbnail.tsx';
+import Poe2SkillAssets from './Poe2SkillAssets.tsx';
 
 const generatedArtifacts = import.meta.glob('../../generated/poe2/builds/*.json', {
   eager: true,
@@ -149,11 +150,10 @@ function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {build.skills.map((skill, index) => (
             <li key={`${skill.name}-${index}`} className="rounded border border-ink-700 p-3">
-              <p className="font-medium text-zinc-100">{skill.name}</p>
-              <p className="mt-1 text-xs text-zinc-400">
-                {skill.supports.length ? skill.supports.join(' · ') : 'No supports listed'}
-                {skill.weaponSet ? ` · Weapon set ${skill.weaponSet}` : ''}
-              </p>
+              <Poe2SkillAssets name={skill.name} supports={skill.supports} />
+              {skill.weaponSet && (
+                <p className="mt-1 text-xs text-zinc-400">Weapon set {skill.weaponSet}</p>
+              )}
             </li>
           ))}
         </ul>

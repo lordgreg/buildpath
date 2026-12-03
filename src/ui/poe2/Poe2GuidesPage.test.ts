@@ -12,6 +12,7 @@ import {
   guideAnchorHash,
   parsePoe2GuideHash,
 } from './Poe2GuidesPage.tsx';
+import Poe2SkillAssets from './Poe2SkillAssets.tsx';
 
 describe('PoE 2 checkpoint evidence rendering', () => {
   it('renders canonical measurements and allocated node IDs', () => {
@@ -30,6 +31,21 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(markup).toContain('4.6k');
     expect(markup).toContain('campaign-start passive tree');
     expect(markup).toContain('Allocated nodes: 123, 456');
+  });
+});
+
+describe('PoE 2 guide skill placeholders', () => {
+  it('keeps main skill then supports in order and labels every generic placeholder', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2SkillAssets, {
+      name: 'Synthetic Main Skill',
+      supports: ['Synthetic Support A', 'Synthetic Support B'],
+    }));
+
+    expect(markup.indexOf('Synthetic Main Skill')).toBeLessThan(markup.indexOf('Synthetic Support A'));
+    expect(markup.indexOf('Synthetic Support A')).toBeLessThan(markup.indexOf('Synthetic Support B'));
+    expect(markup).toContain('Synthetic placeholder — not official PoE 2 gem artwork');
+    expect((markup.match(/role="img"/g) ?? []).length).toBe(3);
+    expect(markup).toContain('Wraeclast II');
   });
 });
 
