@@ -106,6 +106,19 @@ test('PoE 2 check rejects stale report when non-code verification input changes'
   } finally { await rm(data.root, { recursive: true, force: true }); }
 });
 
+test('PoE 2 check rejects byte-only verification input changes', async () => {
+  const data = await fixture();
+  try {
+    const inputPath = join(data.dirs.inputs, 'fixture.json');
+    const originalBytes = await readFile(inputPath);
+    const changedBytes = Buffer.from(originalBytes.toString('utf8').replace(/\n$/, ''));
+    assert.deepEqual(JSON.parse(changedBytes), JSON.parse(originalBytes));
+    await writeFile(inputPath, changedBytes);
+    await assert.rejects(run(data, () => assert.fail('must reject changed input bytes')),
+      /stale or unsupported verification report identity/);
+  } finally { await rm(data.root, { recursive: true, force: true }); }
+});
+
 test('PoE 2 check rejects round-trip metric mismatches', async () => {
   const data = await fixture();
   try {
