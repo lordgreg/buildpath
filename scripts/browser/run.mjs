@@ -228,12 +228,15 @@ try {
     assertNoBrowserErrors('Keyboard candidate page', keyboardErrors);
     console.log('Chromium keyboard compile/export proof: PASS');
 
-    await page.goto(new URL('scripts/browser/tree.html', address).href);
-    await page.waitForFunction(() => {
+    await failOnBrowserError(
+      pageWatch,
+      page.goto(new URL('scripts/browser/tree.html', address).href),
+    );
+    await failOnBrowserError(pageWatch, page.waitForFunction(() => {
       const status = document.querySelector('#result')?.getAttribute('data-status');
       return status === 'pass' || status === 'fail';
-    }, null, { timeout: 20_000 });
-    const treeResult = await page.locator('#result').evaluate((element) => ({
+    }, null, { timeout: 20_000 }));
+    const treeResult = await failOnBrowserError(pageWatch, page.locator('#result').evaluate((element) => ({
       status: element.getAttribute('data-status'),
       renderMs: element.getAttribute('data-render-ms'),
       elements: element.getAttribute('data-elements'),
@@ -241,13 +244,18 @@ try {
       edges: element.getAttribute('data-edges'),
       allocated: element.getAttribute('data-allocated'),
       text: element.textContent,
-    }));
+    })));
     if (treeResult.status !== 'pass') throw new Error(treeResult.text ?? 'Tree browser evidence failed');
     const accessibleTree = page.getByRole('img', {
       name: 'Synthetic browser evidence allocation; 40 allocated passive nodes',
     });
-    if (await accessibleTree.count() !== 1) throw new Error('Passive tree is not exposed with its accessible name');
-    const screenshot = await page.locator('#tree-host').screenshot({ animations: 'disabled' });
+    if (await failOnBrowserError(pageWatch, accessibleTree.count()) !== 1) {
+      throw new Error('Passive tree is not exposed with its accessible name');
+    }
+    const screenshot = await failOnBrowserError(
+      pageWatch,
+      page.locator('#tree-host').screenshot({ animations: 'disabled' }),
+    );
     const screenshotSha256 = createHash('sha256').update(screenshot).digest('hex');
     if (screenshotSha256 !== treeScreenshotSha256) {
       throw new Error(
