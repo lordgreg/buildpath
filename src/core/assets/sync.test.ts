@@ -3,14 +3,46 @@ import { poe1FixtureProvider } from './providers/poe1/fixture-provider';
 import { createPoe2FixtureProvider } from './providers/poe2/fixture';
 import type { Asset } from './types';
 import type { Poe2Fixture } from './providers/poe2/types';
+import type { SyncMode, SyncProvider } from './sync';
 import { planAssetSync, runFixtureSync } from './sync';
 import { runFixtureSyncInput } from './fixture-runner';
 import fixtureData from './providers/poe2/__fixtures__/synthetic-assets.json' with { type: 'json' };
+import poe1FixtureData from './providers/poe1/fixtures/synthetic-assets.json' with { type: 'json' };
+import poe1CanonicalInventory from './providers/poe1/fixtures/canonical-inventory.json' with { type: 'json' };
 
 const poe2Fixture = fixtureData as Poe2Fixture;
-const fixtureProvider = createPoe2FixtureProvider(poe2Fixture, ['synthetic-gem', 'synthetic-map']);
+const poe2Import = createPoe2FixtureProvider(poe2Fixture).load();
+const poe1Inventory = poe1CanonicalInventory as { expectedIds: string[]; mappings: Record<string, string> };
+const poe1Records = (poe1FixtureData as { records: Parameters<typeof poe1FixtureProvider.ingest>[0] }).records;
+const poe1Import = poe1FixtureProvider.ingest(poe1Records, poe1Inventory.mappings);
+
+function syncProvider(
+  game: 'poe1' | 'poe2',
+  providerId: string,
+  assets: readonly Asset[],
+  expectedIds: readonly string[],
+): SyncProvider {
+  return {
+    game,
+    providerId,
+    source: 'synthetic-fixture',
+    sourceVersion: '1',
+    fixtureOnly: true,
+    loadSync(mode: SyncMode) {
+      return { mode, assets, expectedIds, inventoryComplete: true };
+    },
+  };
+}
+
+const fixtureProvider = syncProvider('poe2', 'synthetic-poe2-fixture', poe2Import.assets, poe2Import.coverage.expected);
+const poe1SyncProvider = syncProvider(
+  'poe1',
+  'synthetic-poe1-fixture',
+  poe1Import.assets,
+  poe1Inventory.expectedIds,
+);
 const prior: Asset = {
-  ...fixtureProvider.load().assets[0],
+  ...fixtureProvider.loadSync('full').assets[0],
   provenance: { source: 'old-fixture', sourceVersion: '0', license: 'unset' },
 };
 
@@ -21,7 +53,7 @@ describe('offline asset synchronization planning', () => {
     const output = runFixtureSyncInput({
       providerType: fixtureProvider.providerId,
       mode: 'full',
-      fixtureAssets: fixtureProvider.load().assets,
+      fixtureAssets: fixtureProvider.loadSync('full').assets,
       expectedIds: fixtureProvider.loadSync('full').expectedIds,
       inventoryComplete: true,
       currentSnapshot: snapshot,
@@ -59,7 +91,10 @@ describe('offline asset synchronization planning', () => {
     const report = JSON.parse(first);
     expect(report.dryRun).toBe(true);
     expect(report.promotion).toBe('unavailable');
-    expect(report.changes).toMatchObject({ add: ['synthetic-map'], provenanceOnly: ['synthetic-gem'] });
+    expect(report.changes).toMatchObject({
+      add: ['fixture-map-texture'],
+      provenanceOnly: ['fixture-gem-glyph'],
+    });
   });
 
   it('does not depend on locale-sensitive object-key comparison', () => {
@@ -74,10 +109,14 @@ describe('offline asset synchronization planning', () => {
   });
 
   it('never removes on incremental sync or incomplete full coverage', () => {
-    const incomplete = createPoe2FixtureProvider(
+    const incompleteAssets = createPoe2FixtureProvider(
       { ...poe2Fixture, records: poe2Fixture.records.filter(({ id }) => id !== 'synthetic-map') },
-      ['synthetic-gem', 'synthetic-map'],
-    ).loadSync('full');
+    ).load().assets;
+    const incomplete = {
+      ...fixtureProvider.loadSync('full'),
+      assets: incompleteAssets,
+      inventoryComplete: false,
+    };
     const incremental = planAssetSync([prior], { ...incomplete, mode: 'incremental', inventoryComplete: false }, {
       game: 'poe2', providerId: 'fixture', source: 'synthetic', sourceVersion: '1', fixtureOnly: true,
     });
@@ -90,8 +129,8 @@ describe('offline asset synchronization planning', () => {
   });
 
   it('records unchanged assets and keeps game scopes separate', () => {
-    const input = poe1FixtureProvider.loadSync('full');
-    const report = planAssetSync(input.assets, input, poe1FixtureProvider);
+    const input = poe1SyncProvider.loadSync('full');
+    const report = planAssetSync(input.assets, input, poe1SyncProvider);
     expect(report.changes.unchanged).toHaveLength(input.assets.length);
     expect(report.game).toBe('poe1');
   });
@@ -121,7 +160,7 @@ describe('offline asset synchronization planning', () => {
       ? { ...asset, representation: { kind: 'sprite' as const } }
       : asset);
     expect(() => planAssetSync([], { ...input, assets: primary }, fixtureProvider))
-      .toThrow('format is required');
+      .toThrow('requires a non-empty format');
 
     const variants = input.assets.map((asset, index) => index === 0
       ? { ...asset, variants: [{ id: 'alternate', representation: { kind: 'texture' as const } }] }
@@ -129,12 +168,12 @@ describe('offline asset synchronization planning', () => {
     expect(() => runFixtureSyncInput({
       providerType: fixtureProvider.providerId, mode: 'full', fixtureAssets: variants,
       expectedIds: input.expectedIds, inventoryComplete: true,
-    }, { [fixtureProvider.providerId]: fixtureProvider })).toThrow('format is required');
+    }, { [fixtureProvider.providerId]: fixtureProvider })).toThrow('requires a non-empty format');
 
     const badSnapshot = JSON.stringify([{ ...prior, variants: [{ id: 'alternate', representation: { kind: 'texture' } }] }]);
     expect(() => runFixtureSyncInput({
       providerType: fixtureProvider.providerId, mode: 'full', fixtureAssets: input.assets,
       expectedIds: input.expectedIds, inventoryComplete: true, currentSnapshot: badSnapshot,
-    }, { [fixtureProvider.providerId]: fixtureProvider })).toThrow('format is required');
+    }, { [fixtureProvider.providerId]: fixtureProvider })).toThrow('requires a non-empty format');
   });
 });

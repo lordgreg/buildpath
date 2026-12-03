@@ -49,10 +49,10 @@ describe('registry promotion boundary', () => {
   it('rejects malformed primary and variant representations before staging', () => {
     expect(() => promotion.validatePromotionCandidate([
       { ...asset, representation: { kind: 'sprite' } } as Asset,
-    ], 'poe1')).toThrow('format is required');
+    ], 'poe1')).toThrow('requires a non-empty format');
     expect(() => promotion.validatePromotionCandidate([
       { ...asset, variants: [{ id: 'alternate', representation: { kind: 'texture' } }] } as Asset,
-    ], 'poe1')).toThrow('format is required');
+    ], 'poe1')).toThrow('requires a non-empty format');
   });
 
   it('preserves the old registry when the staged write fails', async () => {
