@@ -97,13 +97,22 @@ const stages = report.checkpoints.map((checkpoint) => {
   const code = inputs.checkpoints.find(({ id }) => id === checkpoint.id)?.pobCode;
   assert(step && code === step.pobCode, `No matching authored PoB2 input for ${checkpoint.id}`);
   const xml = decodePobCode(code);
-  const skillsXml = xml.match(/<Skills\b[^>]*>([\s\S]*?)<\/Skills>/)?.[1] ?? '';
-  const gems = [...skillsXml.matchAll(/<Gem\b([^>]*?)\/?>/g)].flatMap(([, attributes]) => {
-    const name = /\bnameSpec="([^"]+)"/.exec(attributes)?.[1];
-    const level = /\blevel="(\d+)"/.exec(attributes)?.[1];
-    const enabled = /\benabled="([^"]+)"/.exec(attributes)?.[1];
-    return name && level && enabled !== 'false' ? [{ name, level }] : [];
-  });
+  const skillsMatch = xml.match(/<Skills\b([^>]*)>([\s\S]*?)<\/Skills>/);
+  assert(skillsMatch, `PoB2 code has no complete skill section for ${checkpoint.id}`);
+  const activeSkillSetId = /\bactiveSkillSet="([^"]+)"/.exec(skillsMatch[1])?.[1];
+  const activeSkillSet = [...skillsMatch[2].matchAll(/<SkillSet\b([^>]*)>([\s\S]*?)<\/SkillSet>/g)]
+    .find(([, attributes]) => /\bid="([^"]+)"/.exec(attributes)?.[1] === activeSkillSetId);
+  assert(activeSkillSet, `PoB2 code has no active skill set for ${checkpoint.id}`);
+  const gems = [...activeSkillSet[2].matchAll(/<Skill\b([^>]*)>([\s\S]*?)<\/Skill>/g)]
+    .flatMap(([, skillAttributes, skillXml]) => {
+      if (/\benabled="false"/.test(skillAttributes)) return [];
+      return [...skillXml.matchAll(/<Gem\b([^>]*?)\/?>/g)].flatMap(([, attributes]) => {
+        const name = /\bnameSpec="([^"]+)"/.exec(attributes)?.[1];
+        const level = /\blevel="(\d+)"/.exec(attributes)?.[1];
+        const enabled = /\benabled="([^"]+)"/.exec(attributes)?.[1];
+        return name && level && enabled !== 'false' ? [{ name, level }] : [];
+      });
+    });
   assert(gems.length > 0, `PoB2 code has no enabled gems for ${checkpoint.id}`);
   const itemXml = xml.match(/<Items\b[^>]*>([\s\S]*?)<\/Items>/)?.[0] ?? '';
   assert(itemXml, `PoB2 code has no item set for ${checkpoint.id}`);
@@ -163,7 +172,10 @@ async function assertStage(page, stage) {
   await page.getByText(stage.wand, { exact: false }).first().waitFor({ state: 'visible' });
   await page.getByText(stage.dps, { exact: false }).first().waitFor({ state: 'visible' });
   for (const support of stage.supports) {
-    await page.getByText(support, { exact: false }).first().waitFor({ state: 'visible' });
+    const supportName = page.getByText(support, { exact: true }).first();
+    await supportName.waitFor({ state: 'visible' });
+    assert((await supportName.locator('xpath=../..').innerText()).includes('Support'),
+      `${support} is visible but is not identified as a support for ${stage.id}`);
   }
   const requirementPanel = page.getByRole('heading', { name: 'Requirements', exact: true }).locator('xpath=..');
   for (const requirement of stage.requirements)
