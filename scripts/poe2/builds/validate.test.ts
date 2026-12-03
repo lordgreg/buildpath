@@ -88,6 +88,68 @@ test('rejects duplicate charm, equipment, and weapon-set slots', async () => {
   assert.match(result.errors.join('\n'), /equipment: duplicate slot "helmet"/);
 });
 
+test('allows distinct slot usage and valid set-2 and null skill references', async () => {
+  const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+  seed.weaponSets = [
+    { set: 1, mainHand: 'First weapon', offHand: null },
+    { set: 2, mainHand: 'Second weapon', offHand: null },
+  ];
+  seed.skills = [
+    { name: 'Set one skill', supports: [], weaponSet: 1 },
+    { name: 'Set two skill', supports: [], weaponSet: 2 },
+    { name: 'Unbound skill', supports: [], weaponSet: null },
+  ];
+  seed.charms = [
+    { slot: 1, item: 'First charm' },
+    { slot: 2, item: 'Second charm' },
+  ];
+  seed.equipment = [
+    { slot: 'helmet', item: 'Helmet' },
+    { slot: 'weaponSet1MainHand', item: 'First weapon' },
+    { slot: 'weaponSet2MainHand', item: 'Second weapon' },
+  ];
+  const result = validatePoe2Build(seed, schema);
+  assert.equal(result.valid, true, result.errors.join('\n'));
+});
+
+test('reports duplicate valid weapon-set declarations without misreporting valid set-2 usage', async () => {
+  const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+  seed.weaponSets = [
+    { set: 1, mainHand: null, offHand: null },
+    { set: 1, mainHand: null, offHand: null },
+    { set: 2, mainHand: null, offHand: null },
+  ];
+  seed.skills[0].weaponSet = 2;
+  const result = validatePoe2Build(seed, schema);
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join('\n'), /weaponSets: duplicate weapon set 1/);
+  assert.doesNotMatch(result.errors.join('\n'), /skills: .*undeclared weapon set 2/);
+});
+
+test('leaves malformed slot values to schema validation instead of duplicate checks', async () => {
+  const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+  seed.charms = [
+    { slot: 'unknown', item: 'First charm' },
+    { slot: 'unknown', item: 'Second charm' },
+  ];
+  seed.equipment = [
+    { slot: 'not-a-slot', item: 'First item' },
+    { slot: 'not-a-slot', item: 'Second item' },
+  ];
+  seed.weaponSets = [
+    { set: '1', mainHand: null, offHand: null },
+    { set: '1', mainHand: null, offHand: null },
+  ];
+  seed.skills[0].weaponSet = '2';
+  const result = validatePoe2Build(seed, schema);
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join('\n'), /charms\/0\/slot.*integer/i);
+  assert.match(result.errors.join('\n'), /equipment\/0\/slot.*must be equal to one of the allowed values/i);
+  assert.match(result.errors.join('\n'), /weaponSets\/0\/set.*must be integer/i);
+  assert.match(result.errors.join('\n'), /skills\/0\/weaponSet.*must be equal to one of the allowed values/i);
+  assert.doesNotMatch(result.errors.join('\n'), /charms: duplicate slot|equipment: duplicate slot|weaponSets: duplicate|undeclared weapon set/);
+});
+
 test('rejects skills and equipment referencing undeclared weapon sets', async () => {
   const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
   seed.weaponSets = [];
