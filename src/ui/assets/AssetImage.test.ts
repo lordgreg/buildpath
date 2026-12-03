@@ -58,7 +58,7 @@ describe('asset UI components', () => {
   it('renders the synthetic category/game placeholder accessibly', () => {
     const html = renderToStaticMarkup(createElement(AssetImage, { result: result() }));
     expect(html).toContain('role="img"');
-    expect(html).toContain('Synthetic item icon');
+    expect(html).toContain('Artwork unavailable: Synthetic item icon');
     expect(html).toContain('Wraeclast');
     expect(html).not.toContain('<img');
   });
