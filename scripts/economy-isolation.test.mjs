@@ -10,9 +10,13 @@ const poe1Leagues = [{ id: 'Keepers', name: 'Keepers' }];
 const poe1Responses = [
   poe1Leagues,
   { lines: [{ currencyTypeName: 'Divine Orb', chaosEquivalent: 200 }, { currencyTypeName: 'Chaos Orb', chaosEquivalent: 1 }] },
-  { lines: [] },
-  { items: [], lines: [] },
-  { lines: [] }, { lines: [] }, { lines: [] }, { lines: [] }, { lines: [] },
+  { lines: [{ currencyTypeName: 'Simulacrum', chaosEquivalent: 150 }] },
+  { items: [{ id: 'card-1', name: 'The Doctor' }], lines: [{ id: 'card-1', primaryValue: 2 }] },
+  { lines: [{ baseType: 'Leather Belt', chaosValue: 500 }] },
+  { lines: [{ baseType: 'Heavy Belt', chaosValue: 300 }] },
+  { lines: [{ baseType: 'Leather Belt', chaosValue: 200 }] },
+  { lines: [{ baseType: 'Heavy Belt', chaosValue: 100 }] },
+  { lines: [{ baseType: 'Leather Belt', chaosValue: 50 }] },
 ];
 const poe2Leagues = [{ id: 'POE2-TEST', name: 'PoE 2 Test League' }];
 const poe2Overview = {
@@ -40,7 +44,7 @@ test('PoE 1 and PoE 2 refreshes keep output and API data game-isolated', async (
   try {
     const one = await refreshPoe1Economy({
       outputPath: poe1Output,
-      knownNames: new Set(['Divine Orb', 'Chaos Orb']),
+              knownNames: new Set(['Divine Orb', 'Chaos Orb', 'Simulacrum', 'The Doctor', 'Leather Belt', 'Heavy Belt']),
       fetchJson: poe1Fetch,
       fetchedAt: '2026-12-03T00:00:00.000Z',
     });

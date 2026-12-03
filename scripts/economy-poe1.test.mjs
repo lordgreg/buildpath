@@ -16,6 +16,7 @@ const leagues = [{ id: 'Keepers', name: 'Keepers' }];
 const knownNames = new Set([
   'Divine Orb', 'Chaos Orb', 'High Currency', 'Low Currency',
   'Simulacrum', 'The Doctor', 'Leather Belt', 'Heavy Belt',
+  'Iron Ring', 'Iron Hat', 'Small Life Flask',
 ]);
 const responses = [
   leagues,
@@ -33,9 +34,9 @@ const responses = [
   },
   { lines: [{ baseType: 'Leather Belt', chaosValue: 2100 }] },
   { lines: [{ baseType: 'Heavy Belt', chaosValue: 700 }] },
-  { lines: [] },
-  { lines: [] },
-  { lines: [] },
+  { lines: [{ baseType: 'Iron Ring', chaosValue: 25 }] },
+  { lines: [{ baseType: 'Iron Hat', chaosValue: 30 }] },
+  { lines: [{ baseType: 'Small Life Flask', chaosValue: 15 }] },
 ];
 
 function fakeFetcher(payloads = responses) {
@@ -82,7 +83,13 @@ test('builds sorted tiers, keeps curated currency floors, and ignores unknown na
   assert.equal(result.tiers.currency['Orb of Alchemy'], 2);
   assert.deepEqual(result.tiers.fragment, { Simulacrum: 1 });
   assert.deepEqual(result.tiers.divination, { 'The Doctor': 1 });
-  assert.deepEqual(result.tiers.uniqueBase, { 'Heavy Belt': 2, 'Leather Belt': 1 });
+  assert.deepEqual(result.tiers.uniqueBase, {
+    'Heavy Belt': 2,
+    'Iron Hat': 3,
+    'Iron Ring': 3,
+    'Leather Belt': 1,
+    'Small Life Flask': 3,
+  });
   assert.equal(Object.hasOwn(result.tiers.currency, 'Unregistered Currency'), false);
 });
 
@@ -139,8 +146,100 @@ test('source and invalid valuation failures preserve the exact last valid snapsh
     invalidPayloads[1] = { lines: [{ currencyTypeName: 'Divine Orb', chaosEquivalent: 0 }] };
     await assert.rejects(refreshPoe1Economy({
       outputPath, knownNames, fetchJson: fakeFetcher(invalidPayloads).fetchJson,
-    }), /Divine Orb price looks wrong/);
+    }), /Divine Orb anchor/);
     assert.deepEqual(await readFile(outputPath), lastGoodBytes);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('empty or malformed economy categories preserve the last valid snapshot', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'exilefoundry-poe1-incomplete-'));
+  const outputPath = join(directory, 'economy.json');
+  try {
+    await refreshPoe1Economy({
+      outputPath, knownNames, fetchJson: fakeFetcher().fetchJson,
+      fetchedAt: '2026-12-03T00:00:00.000Z',
+    });
+    const lastGoodBytes = await readFile(outputPath);
+
+    for (const index of [1, 2, 3, 4, 5, 6, 7, 8]) {
+      const incomplete = structuredClone(responses);
+      incomplete[index] = {
+        ...incomplete[index],
+        lines: [],
+        ...(index === 3 ? { items: [] } : {}),
+      };
+      await assert.rejects(refreshPoe1Economy({
+        outputPath, knownNames, fetchJson: fakeFetcher(incomplete).fetchJson,
+      }), /empty|no valuation|Divine Orb/i);
+      assert.deepEqual(await readFile(outputPath), lastGoodBytes, `endpoint response ${index}`);
+    }
+
+    const invalidPayloads = [
+      [1, { lines: [
+        { currencyTypeName: 'Divine Orb', chaosEquivalent: 200 },
+        { currencyTypeName: 'Chaos Orb' },
+      ] }],
+      [2, { lines: [{ currencyTypeName: 'Simulacrum', chaosEquivalent: 'not-a-number' }] }],
+      [3, {
+        items: [{ id: 'card-1', name: 'The Doctor' }],
+        lines: [{ id: 'unknown-card', primaryValue: 400 }],
+      }],
+      ...[4, 5, 6, 7, 8].map((index) => [index, { lines: [{ chaosValue: 100 }] }]),
+    ];
+    for (const [index, payload] of invalidPayloads) {
+      const malformed = structuredClone(responses);
+      malformed[index] = payload;
+      await assert.rejects(refreshPoe1Economy({
+        outputPath, knownNames, fetchJson: fakeFetcher(malformed).fetchJson,
+      }), /invalid|incomplete|valuation/i);
+      assert.deepEqual(await readFile(outputPath), lastGoodBytes, `malformed endpoint response ${index}`);
+    }
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('refreshes changed source metadata without timestamp-only churn', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'exilefoundry-poe1-metadata-'));
+  const outputPath = join(directory, 'economy.json');
+  try {
+    const initial = await refreshPoe1Economy({
+      outputPath, knownNames, fetchJson: fakeFetcher().fetchJson,
+      fetchedAt: '2026-12-03T00:00:00.000Z',
+    });
+    const initialBytes = await readFile(outputPath);
+
+    const same = await refreshPoe1Economy({
+      outputPath, knownNames, fetchJson: fakeFetcher().fetchJson,
+      fetchedAt: '2026-12-04T00:00:00.000Z',
+    });
+    assert.equal(same.changed, false);
+    assert.equal(same.snapshot.fetchedAt, initial.snapshot.fetchedAt);
+    assert.deepEqual(await readFile(outputPath), initialBytes);
+
+    const repriced = structuredClone(responses);
+    repriced[1].lines.find((line) => line.currencyTypeName === 'Divine Orb').chaosEquivalent = 201;
+    const anchorChanged = await refreshPoe1Economy({
+      outputPath, knownNames, fetchJson: fakeFetcher(repriced).fetchJson,
+      fetchedAt: '2026-12-05T00:00:00.000Z',
+    });
+    assert.equal(anchorChanged.changed, true);
+    assert.deepEqual(anchorChanged.snapshot.tiers, initial.snapshot.tiers);
+    assert.equal(anchorChanged.snapshot.divineChaos, 201);
+    assert.equal(anchorChanged.snapshot.fetchedAt, '2026-12-05T00:00:00.000Z');
+
+    const renamedLeague = structuredClone(responses);
+    renamedLeague[0][0].name = 'Keepers League Name';
+    const nameChanged = await refreshPoe1Economy({
+      outputPath, knownNames, fetchJson: fakeFetcher(renamedLeague).fetchJson,
+      fetchedAt: '2026-12-06T00:00:00.000Z',
+    });
+    assert.equal(nameChanged.changed, true);
+    assert.deepEqual(nameChanged.snapshot.tiers, initial.snapshot.tiers);
+    assert.equal(nameChanged.snapshot.league.name, 'Keepers League Name');
+    assert.equal(nameChanged.snapshot.fetchedAt, '2026-12-06T00:00:00.000Z');
   } finally {
     await rm(directory, { recursive: true, force: true });
   }

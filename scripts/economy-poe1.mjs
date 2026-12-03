@@ -54,9 +54,51 @@ function validateEndpoint(endpoint, body) {
     throw new Error(`Unsupported PoE 1 economy endpoint: ${endpoint}`);
   }
   if (!isOverview(body)) throw new Error(`Invalid economy overview: ${endpoint}`);
-  if (endpoint.includes('DivinationCard') && !Array.isArray(body.items)) {
-    throw new Error(`Invalid divination-card descriptors: ${endpoint}`);
+  if (body.lines.length === 0) throw new Error(`Empty economy overview: ${endpoint}`);
+
+  if (endpoint.includes('DivinationCard')) {
+    if (!Array.isArray(body.items) || body.items.length === 0) {
+      throw new Error(`Invalid or empty divination-card descriptors: ${endpoint}`);
+    }
+    const itemIds = new Set();
+    for (const item of body.items) {
+      if (!item || typeof item.id !== 'string' || !item.id.trim() ||
+          typeof item.name !== 'string' || !item.name.trim() || itemIds.has(item.id)) {
+        throw new Error(`Invalid or duplicate divination-card descriptor: ${endpoint}`);
+      }
+      itemIds.add(item.id);
+    }
+    const lineIds = new Set();
+    for (const line of body.lines) {
+      if (!line || typeof line.id !== 'string' || !line.id.trim() ||
+          !itemIds.has(line.id) || lineIds.has(line.id) ||
+          !Number.isFinite(line.primaryValue) || line.primaryValue < 0) {
+        throw new Error(`Invalid or incomplete divination-card valuation: ${endpoint}`);
+      }
+      lineIds.add(line.id);
+    }
+    return;
   }
+
+  if (endpoint.includes('/stash/current/currency/')) {
+    const names = new Set();
+    for (const line of body.lines) {
+      if (!line || typeof line.currencyTypeName !== 'string' ||
+          !line.currencyTypeName.trim() || names.has(line.currencyTypeName) ||
+          !Number.isFinite(line.chaosEquivalent) || line.chaosEquivalent < 0) {
+        throw new Error(`Invalid or incomplete currency valuation: ${endpoint}`);
+      }
+      names.add(line.currencyTypeName);
+    }
+  } else {
+    for (const line of body.lines) {
+      if (!line || typeof line.baseType !== 'string' || !line.baseType.trim() ||
+          !Number.isFinite(line.chaosValue) || line.chaosValue < 0) {
+        throw new Error(`Invalid or incomplete unique valuation: ${endpoint}`);
+      }
+    }
+  }
+
   if (endpoint.includes('type=Currency') &&
       !body.lines.some((line) => line?.currencyTypeName === 'Divine Orb' &&
         Number.isFinite(line.chaosEquivalent) && line.chaosEquivalent > 0)) {
@@ -266,7 +308,11 @@ export async function refreshPoe1Economy({
   // Keep requests sequential: the daily refresh needs few calls and this avoids
   // bursts against the documented API. Conditional ETags suppress unchanged bodies.
   const payloads = [];
-  for (const endpoint of endpoints) payloads.push(await fetchJson(endpoint));
+  for (const endpoint of endpoints) {
+    const payload = await fetchJson(endpoint);
+    validateEndpoint(endpoint, payload);
+    payloads.push(payload);
+  }
   const [currencyPayload, fragmentPayload, divinationPayload, ...uniquePayloads] = payloads;
   const calculated = calculatePoe1Tiers({
     currency: currencyPayload,
@@ -285,8 +331,15 @@ export async function refreshPoe1Economy({
   };
 
   const previous = await readFile(outputPath, 'utf8').then(JSON.parse).catch(() => null);
-  if (previous?.league?.id === league.id &&
+  if (previous?.schemaVersion === snapshot.schemaVersion &&
+      previous?.source === snapshot.source &&
+      previous?.league?.id === league.id &&
+      previous?.league?.name === league.name &&
+      previous?.divineChaos === snapshot.divineChaos &&
       JSON.stringify(previous.tiers) === JSON.stringify(snapshot.tiers)) {
+    // fetchedAt records when this committed snapshot last changed. Ignoring a
+    // timestamp-only refresh avoids daily data PRs; meaningful source metadata
+    // changes (league name or Divine anchor) still produce a fresh snapshot.
     return { changed: false, snapshot: previous };
   }
   await atomicWrite(outputPath, `${JSON.stringify(snapshot, null, 2)}\n`);
