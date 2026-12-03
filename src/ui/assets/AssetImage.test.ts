@@ -108,9 +108,18 @@ describe('asset UI components', () => {
       rarity: 'unique',
       decorative: true,
     }));
-    expect(html).toContain('Unique item');
     expect(html).toContain('aria-hidden="true"');
     expect(html).not.toContain('aria-label="Synthetic item icon"');
+    expect(html).not.toContain('Unique item');
+  });
+
+  it('exposes rarity text to assistive technology for nondecorative icons', () => {
+    const html = renderToStaticMarkup(createElement(ItemIcon, {
+      result: result(),
+      rarity: 'unique',
+    }));
+    expect(html).toContain('Unique item');
+    expect(html).toContain('Synthetic item icon');
   });
 
   it('labels each synthetic attribute explicitly and supports decorative mode', () => {

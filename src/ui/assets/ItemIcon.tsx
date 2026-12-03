@@ -26,7 +26,7 @@ export default function ItemIcon({
   const style = rarity ? RARITY_STYLE[rarity] : undefined;
   return (
     <span className={`inline-flex rounded-sm ${style ? `border ${style.border} p-0.5` : ''} ${className}`}>
-      {style && <span className="sr-only">{style.label} item</span>}
+      {style && !decorative && <span className="sr-only">{style.label} item</span>}
       <AssetImage result={result} decorative={decorative} width={size} height={size} />
     </span>
   );
