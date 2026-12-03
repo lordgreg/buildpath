@@ -44,7 +44,8 @@ describe('TreeThumbnail keyboard access', () => {
     expect(source).toMatch(/aria-describedby=\{instructionsId\}/);
     expect(source).toMatch(/id=\{instructionsId\} className="sr-only"/);
     expect(source).toMatch(/Use the arrow keys to move to the nearest/);
-    expect(source).toMatch(/Escape, or moving focus away from the tree/);
+    expect(source).toMatch(/Escape dismisses the node details but keeps your place/);
+    expect(source).toMatch(/moving focus away from\s+the tree/);
   });
 
   it('moves between spatial neighbours without touching the view', () => {
@@ -59,9 +60,24 @@ describe('TreeThumbnail keyboard access', () => {
     expect(handler).not.toContain('setHash');
   });
 
-  it('dismisses the keyboard tooltip on Escape or focus leaving the tree', () => {
-    expect(source).toMatch(/const hideTooltip = useCallback\(\(\) => \{\s*pinned\.current = false;\s*setKeyboardNode\(null\);\s*setTooltip\(null\);/);
+  it('dismisses the keyboard tooltip and resets the origin on blur', () => {
+    expect(source).toMatch(
+      /const hideTooltip = useCallback\(\(\) => \{\s*pinned\.current = false;\s*setKeyboardNode\(null\);\s*setTooltip\(null\);\s*setAnnouncement\(null\);/,
+    );
     expect(source).toMatch(/onBlur=\{hideTooltip\}/);
+  });
+
+  it('handles Escape in the focused tree without losing the arrow origin', () => {
+    const handler = source.slice(
+      source.indexOf('const onTreeKeyDown'),
+      source.indexOf('return (', source.indexOf('const onTreeKeyDown')),
+    );
+    expect(handler).toContain("event.key === 'Escape'");
+    expect(handler).toContain('event.preventDefault()');
+    expect(handler).toContain('event.stopPropagation()');
+    expect(handler).toContain('setTooltip(null)');
+    expect(handler).toContain('Keyboard position preserved');
+    expect(handler).not.toContain('setKeyboardNode(null)');
   });
 });
 

@@ -120,6 +120,8 @@ export default function TreeThumbnail({
   const [svg, setSvg] = useState<SVGSVGElement | null>(null);
   /** The node the arrow keys move from; keyboard-only, so pointer gestures are untouched. */
   const [keyboardNode, setKeyboardNode] = useState<number | null>(null);
+  /** A dismissal notice replaces the live description until the next node is picked. */
+  const [announcement, setAnnouncement] = useState<string | null>(null);
   const instructionsId = useId();
   const [hoveredLimb, setHoveredLimb] = useState<number | null>(null);
   const [pinnedLimb, setPinnedLimb] = useState<number | null>(null);
@@ -135,7 +137,15 @@ export default function TreeThumbnail({
     pinned.current = false;
     setKeyboardNode(null);
     setTooltip(null);
+    setAnnouncement(null);
   }, []);
+
+  // Picking a node supersedes a dismissal notice. Both pointer and arrow
+  // selection go through the tooltip, so this keeps the live region from
+  // replaying an old message once details are showing again.
+  useEffect(() => {
+    if (tooltip) setAnnouncement(null);
+  }, [tooltip]);
 
   // The tooltip is fixed-positioned, so it would otherwise float over the page
   // after a scroll or a fast pointer exit. Any scroll, resize, Escape or window
@@ -708,8 +718,6 @@ export default function TreeThumbnail({
   const tooltipLeft = Math.min(tooltip ? tooltip.x + 14 : 0, window.innerWidth - 320);
   const tooltipTop = Math.min(tooltip ? tooltip.y + 14 : 0, window.innerHeight - 220);
   const tooltipJewel = tooltip ? jewelByNode.get(tooltip.node.id) : undefined;
-  const selectedNode =
-    keyboardNode === null ? undefined : byId.get(keyboardNode);
 
   /**
    * The announced form of the tooltip: its visible text plus the comparisons a
@@ -751,6 +759,22 @@ export default function TreeThumbnail({
    * allocation, the route and the URL are never touched.
    */
   const onTreeKeyDown = (event: ReactKeyboardEvent<SVGSVGElement>) => {
+    if (event.key === 'Escape') {
+      // Dismiss the visible details but keep the navigation origin, so the
+      // next arrow continues from the same node. Stopping propagation keeps
+      // the window-level Escape (there for pointer-pinned tooltips) from
+      // resetting `keyboardNode`.
+      event.preventDefault();
+      event.stopPropagation();
+      pinned.current = false;
+      setTooltip(null);
+      setAnnouncement(
+        keyboardNode === null
+          ? 'Node details dismissed.'
+          : 'Node details dismissed. Keyboard position preserved.',
+      );
+      return;
+    }
     const direction = directionForKey(event.key);
     if (!direction || !svg) return;
     // The focused tree owns the arrow keys even at an edge, so the page behind
@@ -905,9 +929,10 @@ export default function TreeThumbnail({
       <p id={instructionsId} className="sr-only">
         Passive tree, one focus stop. Use the arrow keys to move to the nearest
         node in that direction; its name, type, allocation and stats are
-        announced. Escape, or moving focus away from the tree, dismisses the
-        node details. Arrow keys never change the allocation, the route or the
-        zoom.
+        announced. Escape dismisses the node details but keeps your place, so
+        the next arrow key continues from the same node; moving focus away from
+        the tree dismisses them and resets the starting point. Arrow keys never
+        change the allocation, the route or the zoom.
       </p>
 
       <figcaption className="mt-2 text-xs text-zinc-500">
@@ -921,7 +946,7 @@ export default function TreeThumbnail({
       </figcaption>
 
       <p className="sr-only" role="status" aria-live="polite">
-        {selectedNode ? describeNode(selectedNode) : ''}
+        {tooltip ? describeNode(tooltip.node) : announcement ?? ''}
       </p>
 
       <p className="sr-only" aria-live="polite">
