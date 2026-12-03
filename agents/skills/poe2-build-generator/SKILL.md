@@ -84,3 +84,26 @@ description: Draft and verify Path of Exile 2 builds for the explicitly supporte
 - Until issues #66, #67, #68 and #69 implement and accept the missing lifecycle
   pieces, candidates remain unverified drafts. Passing available schema,
   compile or measurement steps alone is insufficient for publication.
+
+## Asset identifiers and artwork
+
+- Build generation and PoB verification must work independently of artwork.
+  Do not add artwork as a prerequisite or make PoB fail because artwork is
+  missing.
+- When referring to a catalogued asset, use its canonical game-qualified
+  identity (`poe2:<id>`), obtained from the current asset registry. Never infer
+  an ID from a display name, numeric ID, filename, URL or another game's
+  registry. For APIs that take separate fields, pass `game: 'poe2'` and the
+  canonical registry `id` separately; use
+  `src/core/assets/types.ts`'s `qualifyAssetId` and `parseQualifiedAssetId`
+  when converting the qualified form.
+- Validate registry-shaped data with
+  `src/core/assets/asset-registry.schema.json` and the semantic
+  `validateRegistry` API. For explicit inventory/reference checks, use
+  `validateAssetReport` and `reportHasCriticalFindings` from
+  `src/core/assets/report.ts`. Reject unknown, invalid or cross-game entities
+  and any critical report finding; `MISSING_ARTWORK` alone is noncritical.
+- Do not invent asset paths, URLs, catalog entries or provenance, and do not
+  download, extract, cache or generate artwork. Use only already available
+  registry/report inputs and synthetic fixtures where needed. Asset data must
+  never alter build generation or measurements.

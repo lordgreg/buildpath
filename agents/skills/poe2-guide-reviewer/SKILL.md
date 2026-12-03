@@ -85,6 +85,27 @@ description: Independently review ExileFoundry Path of Exile 2 guides for the sc
 - PoE 2 signing, calibration and public PoB publication are not available yet.
   Do not substitute PoE 1 commands.
 
+## Asset identity and artwork
+
+- Review build generation and PoB evidence independently of artwork. Missing
+  artwork must not fail PoB validation or make an otherwise valid build
+  ineligible.
+- For any catalogued asset reference, require the canonical game-qualified
+  identity `poe2:<id>` from the current asset registry. Do not infer identity
+  from display names, numeric IDs, filenames, URLs or PoE 1 data. The asset
+  APIs that accept separate fields require `game: 'poe2'` plus the canonical
+  registry `id`; `src/core/assets/types.ts` provides
+  `qualifyAssetId` / `parseQualifiedAssetId`.
+- Use `src/core/assets/asset-registry.schema.json` and `validateRegistry` for
+  registry validation. Use `validateAssetReport` and
+  `reportHasCriticalFindings` from `src/core/assets/report.ts` for explicit
+  inventory/reference checks. Reject invalid, unknown or cross-game entities
+  and critical findings. A `MISSING_ARTWORK` finding by itself is noncritical.
+- Do not invent asset paths, URLs, registry entries or provenance, and do not
+  download, extract, cache or generate artwork. Review only supplied,
+  already-available inputs; use synthetic fixtures for tests. Do not claim
+  unavailable asset APIs, acquisition workflows or catalog coverage.
+
 ## Limits
 
 PoB2 is the numerical oracle, not a game client. This review does not
