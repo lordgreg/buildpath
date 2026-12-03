@@ -145,6 +145,7 @@ export function SkillSection({
         {skills.map((skill, index) => (
           <li key={`${skill.name}-${index}`} className="rounded border border-ink-700 p-3">
             <Poe2SkillAssets skill={skill} />
+            {skill.notes && <p className="mt-2 text-xs text-zinc-400">{skill.notes}</p>}
           </li>
         ))}
       </ul>
@@ -257,8 +258,13 @@ export function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
         <PageHeading
           eyebrow={`PoE 2 ${build.gameVersion} / ${build.class}${build.ascendancy ? ` / ${build.ascendancy}` : ''}`}
           title={build.name}
-          description={`Measured by PoB2 ${build.evidence.pobVersion}. Calculator results are not gameplay ratings.`}
+          description={`${build.evidence.status === 'draft' ? 'Candidate codes use' : 'Measured by'} PoB2 ${build.evidence.pobVersion}. Calculator results are not gameplay ratings.`}
         />
+        {build.evidence.status === 'draft' && (
+          <p role="status" className="mt-2 text-sm text-amber-300">
+            Uncalibrated draft · local review only · not in the verified catalogue
+          </p>
+        )}
       </header>
 
       <section aria-labelledby="progression-heading">
@@ -277,6 +283,10 @@ export function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
               <h3 className="font-medium text-white">{step.id}</h3>
               <p className="text-xs text-zinc-500">{step.trigger}</p>
               <p className="mt-1 text-sm text-zinc-300">{step.description}</p>
+              {step.notes && <p className="mt-1 text-xs text-zinc-400">{step.notes}</p>}
+              {build.evidence.status === 'draft' && step.pobCode && (
+                <div className="mt-2"><CopyPoBCode code={step.pobCode} /></div>
+              )}
             </li>
           ))}
         </ol>
@@ -364,8 +374,35 @@ export function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
 export default function Poe2GuidesPage() {
   const [route, setRoute] = useState(() => parsePoe2GuideHash(window.location.hash));
   const [catalogue, setCatalogue] = useState(emptyCatalogue);
+  const [localDraftBuild, setLocalDraftBuild] = useState<Poe2BuildArtifact>();
   const builds = catalogue.builds;
-  const selected = builds.find((build) => build.id === route.buildId);
+  const selected = builds.find((build) => build.id === route.buildId) ??
+    (import.meta.env.DEV && route.buildId === 'spark-sorceress-chronomancer-draft'
+      ? localDraftBuild
+      : undefined);
+  useEffect(() => {
+    if (!import.meta.env.DEV || route.buildId !== 'spark-sorceress-chronomancer-draft') {
+      setLocalDraftBuild(undefined);
+      return;
+    }
+    let active = true;
+    void import('../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json').then(({ default: seed }) => {
+      if (!active) return;
+      setLocalDraftBuild({
+        ...seed,
+        evidence: {
+          gameVersion: buildIndex.gameVersion,
+          pobVersion: buildIndex.pobVersion,
+          pobCommit: buildIndex.pobCommit,
+          patchHash: buildIndex.patchHash,
+          seedSha256: '',
+          status: 'draft',
+          checkpoints: [],
+        },
+      } as Poe2BuildArtifact);
+    });
+    return () => { active = false; };
+  }, [route.buildId]);
   useEffect(() => {
     let active = true;
     void selectVerifiedPoe2Builds(buildIndex as unknown as Poe2BuildIndex, files)
@@ -388,12 +425,12 @@ export default function Poe2GuidesPage() {
       <SiteHeader active="poe2builds" game="poe2" />
       {selected ? <BuildGuide key={selected.id} build={selected} /> : (
         <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
-        <PageHeading
-          eyebrow="Scoped verified catalogue"
-          title="Path of Exile 2 Guides"
-          description={`Measurements use PoB2 v0.23.1 for PoE 2 ${POE2_PRODUCTION_VERSION}. Guides are limited to the eight classes and supported mechanics in that pinned data set.`}
-        />
-        {catalogue.rejected.length > 0 && (
+          <PageHeading
+            eyebrow="Scoped verified catalogue"
+            title="Path of Exile 2 Guides"
+            description={`Measurements use PoB2 v0.23.1 for PoE 2 ${POE2_PRODUCTION_VERSION}. Guides are limited to the eight classes and supported mechanics in that pinned data set.`}
+          />
+          {catalogue.rejected.length > 0 && (
             <p role="alert" className="mt-5 rounded border border-rose-700/50 p-3 text-sm text-rose-200">
               Some catalogue entries were excluded because their evidence or pin did not match.
             </p>

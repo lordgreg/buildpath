@@ -27,6 +27,7 @@ export interface Poe2BuildArtifact {
   schemaVersion: 1;
   game: 'poe2';
   gameVersion: string;
+  lifecycle: 'production' | 'draft';
   id: string;
   name: string;
   class: string;
@@ -64,6 +65,7 @@ export interface Poe2BuildArtifact {
     name: string;
     supports: readonly string[];
     weaponSet: 1 | 2 | null;
+    notes?: string;
   }[];
   equipment: readonly {
     slot: string;
@@ -80,6 +82,7 @@ export interface Poe2BuildArtifact {
     expectedNodeIds?: readonly number[];
     expectedWeaponSetAssignments?: readonly { weaponSet: 1 | 2; nodeIds: readonly number[] }[];
     pobCode?: string;
+    notes?: string;
   }[];
   evidence: {
     gameVersion: string;
@@ -200,6 +203,7 @@ function isEligibleArtifact(
   const { evidence } = value;
   return value.game === 'poe2' &&
     value.gameVersion === POE2_PRODUCTION_VERSION &&
+    value.lifecycle === 'production' &&
     value.id === id &&
     typeof value.name === 'string' &&
     typeof value.class === 'string' &&

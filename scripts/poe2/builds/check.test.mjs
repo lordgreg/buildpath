@@ -39,7 +39,7 @@ async function fixture({ status = 'pass', gates = [{ metric: 'life', category: '
     ...(status === 'pass' ? {
       passed: true,
       gateChecks: [{ metric: 'life', category: 'survivability', minimum: 400, actual: 500, passed: true }],
-    } : {}),
+    } : status === 'draft' ? { passed: false, draftMeasured: true, gateChecks: [] } : {}),
   };
   const inputBytes = Buffer.from(json({
     checkpoints: [{ id: 'start', pobCode: code }], metadata: 'unchanged',
@@ -84,6 +84,16 @@ test('PoE 2 check permits consistent uncalibrated measurements without promoting
     assert.deepEqual(await run(data), { checked: 1 });
     assert.equal(data.report.status, 'uncalibrated');
     assert.equal(data.report.checkpoints[0].passed, undefined);
+  } finally { await rm(data.root, { recursive: true, force: true }); }
+});
+
+test('PoE 2 check permits draft-only measurements without gates or promotion', async () => {
+  const data = await fixture({ status: 'draft', gates: [] });
+  try {
+    assert.deepEqual(await run(data), { checked: 1 });
+    assert.equal(data.report.status, 'draft');
+    assert.equal(data.report.checkpoints[0].passed, false);
+    assert.equal(data.report.checkpoints[0].draftMeasured, true);
   } finally { await rm(data.root, { recursive: true, force: true }); }
 });
 

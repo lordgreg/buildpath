@@ -37,6 +37,7 @@ const artifact = (
   schemaVersion: 1,
   game: 'poe2',
   gameVersion: patch,
+  lifecycle: 'production',
   id: 'example',
   name: 'Example',
   class: className,
