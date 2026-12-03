@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import buildIndex from '../../generated/poe2/builds/index.json';
 import SiteFooter from '../SiteFooter.tsx';
 import SiteHeader from '../SiteHeader.tsx';
+import { RATING_METHODOLOGY_URL } from '../ratingView.ts';
 import {
   POE2_PRODUCTION_VERSION,
   selectVerifiedPoe2Builds,
@@ -190,7 +191,16 @@ function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
 
       <aside className="rounded-lg border border-ink-700 bg-ink-900/30 p-4 text-sm text-zinc-400">
         Supported scope: PoE 2 0.5.0 and PoB2 v0.23.1. No claim is made for later patches, quest
-        availability, actual item drops or gameplay performance. Ratings are separate from PoB gates.
+        availability, actual item drops or gameplay performance. Ratings are separate from PoB gates.{' '}
+        <a
+          href={RATING_METHODOLOGY_URL}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="text-zinc-300 underline-offset-2 hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
+        >
+          Read the rating methodology <span className="sr-only">(opens in a new tab)</span>
+        </a>
+        .
       </aside>
     </main>
   );

@@ -38,9 +38,11 @@ jobs:
         run: |
           node --experimental-strip-types --test \
             scripts/poe2/pob/oracle.test.mjs \
-            scripts/poe2/builds/validate.test.ts \
-            scripts/poe2/builds/gates.test.mjs \
-            scripts/poe2/builds/compile.test.mjs \
+             scripts/poe2/builds/validate.test.ts \
+             scripts/poe2/builds/gates.test.mjs \
+             scripts/poe2/builds/candidate-gates.test.mjs \
+             scripts/poe2/builds/calibrate-candidate.test.mjs \
+             scripts/poe2/builds/compile.test.mjs \
             scripts/poe2/builds/verify.test.mjs \
             scripts/poe2/builds/patch-facts.test.mjs \
             scripts/poe2/tree/validate.test.mjs \

@@ -291,9 +291,9 @@ const RARITY_PALETTE = buildPalette({
     background: '#8a0a4a',
   },
   divine: {
-    text: '#1a1200',
-    border: '#1a1200',
-    background: '#e0b43c',
+    text: '#090900',
+    border: '#ff3030',
+    background: '#ffdf00',
   },
   backgrounds: {
     's-tier': '#8a1a4a',
@@ -466,6 +466,7 @@ const CONTRAST_PALETTE = buildPalette({
   quest: { text: '#ffffff', border: '#ffffff', background: '#000000' },
   veiled: { text: '#ffffff', border: '#ffffff', background: '#000000' },
   chase: { text: '#ffffff', border: '#ffffff', background: '#000000' },
+  divine: { text: '#ffffff', border: '#ff3030', background: '#000000' },
   flatBackgrounds: '#000000',
 });
 

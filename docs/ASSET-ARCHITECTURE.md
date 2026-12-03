@@ -2,23 +2,30 @@
 
 ## Scope and status
 
-This document records the asset-related implementation present at the pinned
-repository revision and proposes a direction for a future multi-game asset
-catalog. Proposed architecture is not a description of shipped code and does
-not assert that work from another issue or branch has merged. It makes no
-permissions determination; consult `docs/ASSET-LICENSING.md` for the
-source- and use-specific review. A missing written permission is not by itself
-proof that a use is prohibited where an applicable license already authorizes
-that use. Conversely, implementation or public availability is not evidence of
-permission.
+This document records the asset-related implementation at the pinned snapshot
+`91c59456f9bb51e657a129af86a463a7f1e3d949` (the base of this architecture
+draft) and proposes a direction for a future multi-game asset catalog. Sections
+that describe existing behavior refer to that snapshot, not automatically to
+current master. The current-master state is called out separately below.
+Proposed architecture is not a description of shipped code and does not assert
+that work from another issue or branch has merged. This remains partial work
+for issue #113; it does not implement the proposed catalog or close the
+architecture questions. It makes no permissions determination; consult
+`docs/ASSET-LICENSING.md` for the source- and use-specific review. A missing
+written permission is not by itself proof that a use is prohibited where an
+applicable license already authorizes that use. Conversely, implementation or
+public availability is not evidence of permission.
 
-ExileFoundry currently ships verified Path of Exile 1 (PoE 1) guides and loot
-filters. PoE 2 support is approved for phased local beta, not deployed on the
-public site. Data is bundled at build time; browser runtime network calls are
-not part of the architecture. See `docs/ASSET-LICENSING.md` for source- and
-use-specific rights decisions and any remaining gates. Apply those decisions
-without converting missing evidence into a blanket prohibition or treating
-implementation as a grant.
+At the pinned snapshot, ExileFoundry shipped verified Path of Exile 1 (PoE 1)
+guides and loot filters, and PoE 2 support was local beta work. **Current
+master** at `a2bec86f1638c9e8e2c1dac9c79f5ce48df19500` also exposes a public
+PoE 2 build catalogue/status page (`poe2-builds.html`). PoE 2 candidate
+generation and development tooling remain local; the public catalogue/status
+does not mean those tools or all candidate data are published. Data is bundled
+at build time; browser runtime network calls are not part of the architecture.
+See `docs/ASSET-LICENSING.md` for source- and use-specific rights decisions and
+any remaining gates. Apply those decisions without converting missing evidence
+into a blanket prohibition or treating implementation as a grant.
 
 ## 1. Proposed asset catalog
 
@@ -47,20 +54,22 @@ transformation version, and provenance. Storage paths and schemas remain
 undecided. Category IDs should remain stable once adopted, while each game's
 records, patch compatibility, and provenance remain separate.
 
-The current inventory is deliberately narrow: the implemented asset-like
-inputs in scope here are passive-tree geometry for both games. This document
-does not claim that a catalog for the other listed categories exists. New
-categories can be added without reusing IDs or records across games.
+At the pinned snapshot, the inventory is deliberately narrow: the implemented
+asset-like inputs in scope here are passive-tree geometry for both games. This
+document does not claim that a catalog for the other listed categories exists
+at that snapshot or on current master. New categories can be added without
+reusing IDs or records across games.
 
 ## 2. Existing implementation and game boundaries
 
-**Existing at this revision:** PoE 1 and PoE 2 each have passive-tree geometry
-and a game-specific thumbnail renderer. `src/ui/TreeThumbnail.tsx` defines
-`GeometryNode` and `Geometry` locally; `src/ui/poe2/Poe2TreeThumbnail.tsx`
-defines separate `TreeNodeGeometry` and `TreeGeometry` interfaces locally.
-`src/core/builds/types.ts` does not define a shared geometry interface. The
-framework-free core contains tree-related domain types and route/planning
-logic, but that is not a shared geometry catalog.
+**Existing at the pinned snapshot:** PoE 1 and PoE 2 each have passive-tree
+geometry and a game-specific thumbnail renderer.
+`src/ui/TreeThumbnail.tsx` defines `GeometryNode` and `Geometry` locally;
+`src/ui/poe2/Poe2TreeThumbnail.tsx` defines separate `TreeNodeGeometry` and
+`TreeGeometry` interfaces locally. `src/core/builds/types.ts` does not define a
+shared geometry interface. The framework-free core contains tree-related
+domain types and route/planning logic, but that is not a shared geometry
+catalog.
 
 `src/generated/tree-geometry.json` is the committed PoE 1 geometry input;
 `scripts/builds/pob/geometry.lua` can produce it from a pinned local PoB

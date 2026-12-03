@@ -85,7 +85,9 @@ export const isGameQualifiedId = isQualifiedAssetId;
 // Registry bootstrapping helper (used by tests and build scripts)
 /**
  * Build a minimal asset registry from a plain object structure.
- * Validates each asset as it is added; returns errors if any.
+ * Validates each asset as it is added; returns errors if any. This helper
+ * supplies wall-clock `generatedAt`; serialized determinism applies when
+ * registry metadata is fixed.
  */
 export function buildRegistry(
   rawAssets: Array<{

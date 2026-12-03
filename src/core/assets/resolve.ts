@@ -6,9 +6,14 @@ import {
   locatorKey,
   type AssetLocator,
   type AssetOperation,
+  type AssetPolicy,
 } from './permissions';
 import { createPlaceholder, type AssetDescriptor, type AssetEntityType } from './placeholders';
-import { constructResolvedDescriptor, selectValidatedRepresentation } from './resolve-internals';
+import {
+  constructResolvedDescriptor,
+  locatorCandidates,
+  selectValidatedRepresentation,
+} from './resolve-internals';
 
 export interface ResolveAssetRequest {
   game: GameId;
@@ -24,11 +29,18 @@ export interface ResolveAssetRequest {
 
 // Production grants are intentionally unavailable until reviewed evidence is
 // committed here. Callers cannot supply authorization policy.
-const trustedPolicy = new Map();
+const trustedPolicy: AssetPolicy = new Map();
 
 export interface ResolveAssetResult {
   descriptor: AssetDescriptor;
   decisions: ReturnType<typeof decideOperations>;
+}
+
+const trustedResults = new WeakSet<object>();
+
+/** True only for immutable results issued by this resolver instance. */
+export function isTrustedResolveAssetResult(value: unknown): value is ResolveAssetResult {
+  return value !== null && typeof value === 'object' && trustedResults.has(value);
 }
 
 export function resolveAsset(
@@ -71,28 +83,25 @@ export function resolveAsset(
       : 'requested variant is missing or has invalid representation');
   }
 
-  for (const candidate of [
-    locator.local && { kind: 'local' as const, ...locator.local },
-    locator.remote && { kind: 'remote' as const, ...locator.remote },
-  ]) {
-    if (!candidate) continue;
+  for (const candidate of locatorCandidates(locator)) {
     if (candidate.kind === 'local' && !isSafeRelativePath(candidate.path)) continue;
     const decisions = decideOperations(trustedPolicy, candidate.source, request.operations);
     if (!decisions.every((decision) => decision.state === 'allowed')) continue;
     if (candidate.kind === 'remote' && !request.operations.includes('access')) continue;
-    return {
+    return trustedResult({
       descriptor: constructResolvedDescriptor(
         candidate, request.game, request.entityType, canonicalId, request.alt, representation,
       ),
       decisions,
-    };
+    });
   }
-    return placeholder(canonicalRequest, 'no candidate has explicit permission for every requested operation');
+  return placeholder(canonicalRequest, 'no candidate has explicit permission for every requested operation');
 }
 
-function isValidOperations(operations: readonly unknown[]): operations is readonly AssetOperation[] {
-  return operations.length > 0
-    && operations.every((operation) => assetOperations.includes(operation as AssetOperation));
+function isValidOperations(operations: unknown): operations is readonly AssetOperation[] {
+  return Array.isArray(operations)
+    && operations.length > 0
+    && Array.from(operations).every((operation) => assetOperations.includes(operation as AssetOperation));
 }
 
 function isSafeRelativePath(path: string): boolean {
@@ -101,7 +110,7 @@ function isSafeRelativePath(path: string): boolean {
 }
 
 function placeholder(request: ResolveAssetRequest, reason: string): ResolveAssetResult {
-  return {
+  return trustedResult({
     descriptor: createPlaceholder(
       request.game,
       request.entityType,
@@ -109,12 +118,34 @@ function placeholder(request: ResolveAssetRequest, reason: string): ResolveAsset
       request.alt,
       reason,
     ),
-    decisions: request.operations.map((operation) => ({
-      operation,
-      state: 'unresolved' as const,
-      evidenceRef: null,
-    })),
-  };
+    decisions: (Array.isArray(request.operations) ? request.operations : [])
+      .filter((operation): operation is AssetOperation =>
+        assetOperations.includes(operation as AssetOperation))
+      .map((operation) => ({
+        operation,
+        state: 'unresolved' as const,
+        evidenceRef: null,
+      })),
+  });
+}
+
+function trustedResult(result: ResolveAssetResult): ResolveAssetResult {
+  const descriptor = { ...result.descriptor };
+  if (result.descriptor.representation) {
+    const sourceRepresentation = result.descriptor.representation;
+    const representation = {
+      ...sourceRepresentation,
+      ...(sourceRepresentation.size
+        ? { size: Object.freeze([...sourceRepresentation.size]) as unknown as typeof sourceRepresentation.size }
+        : {}),
+    };
+    descriptor.representation = Object.freeze(representation);
+  }
+  Object.freeze(descriptor);
+  const decisions = Object.freeze(result.decisions.map((decision) => Object.freeze({ ...decision })));
+  const trusted = Object.freeze({ descriptor, decisions }) as unknown as ResolveAssetResult;
+  trustedResults.add(trusted);
+  return trusted;
 }
 
 /** Convert a safe relative local path to a URL at the UI boundary. */
