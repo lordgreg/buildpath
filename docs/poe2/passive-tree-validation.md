@@ -156,14 +156,53 @@ calibration evidence.
 
 - Tests: `node --test scripts/poe2/tree/validate.test.mjs` (18 tests, all passing).
 - Progression tests: `node --test scripts/poe2/tree/progression.test.mjs`.
+- Rendering evidence: `node --test scripts/poe2/tree/render-evidence.test.mjs`
+  includes a bounded 2,000-node synthetic topology fixture; it does not measure
+  or establish algorithmic complexity.
 - Fixtures: `scripts/poe2/tree/fixtures/` (minimal synthetic graph and allocation
   files: valid source, bad edge endpoint, malformed source, valid/disconnected/
   empty/unknown-node/ascendancy-mismatch allocations).
 
+## Browser rendering performance observation
+
+The tree-specific browser assertions and screenshot baseline live in the
+shared Chromium runner in [PR #197](https://github.com/lordgreg/exilefoundry/pull/197),
+not in this PR. They were refreshed and run on shared-harness commit
+[`be07e2e`](https://github.com/lordgreg/exilefoundry/commit/be07e2e78d7491f716cec9e64b787d040cb4956c),
+against `Poe2TreeThumbnail.tsx` from merged [#194
+commit `3f3ed0b`](https://github.com/lordgreg/exilefoundry/commit/3f3ed0b902c16b27751fe6d5602f38d43deb4b09).
+
+Four full shared-harness runs observed mount-to-render times of **316.7 ms**,
+**310.8 ms**, **310.1 ms**, and **330.5 ms** (median **313.8 ms**). Three ran
+on the #197 head; the fourth ran on this reconciled PR head, with identical
+shared-harness code. The timer starts before
+React mounts the component and stops when the SVG is ready; it includes the
+lazy geometry chunk load and rendering, but excludes Vite startup, page
+bootstrap, interaction assertions, and screenshot capture. Each run used the
+the same fixture, a fresh Vite server and a fresh Chromium profile.
+
+Conditions: Playwright `1.58.2`, Chromium `145.0.7632.6` (Linux Ubuntu 24.04
+x64 fallback build), headless viewport `1280×720`, device scale factor `1`,
+960 CSS-pixel fixture width. The fixture uses generated PoE 2 `0.5.0` geometry
+from source blob `61655e3c4c1753f057e0cdfdfc1dfa75e75a7a3c`, with 41 current
+checkpoint IDs, 33 prior checkpoint IDs and a 72-node keyboard union. The
+render contained 4,903 node markers (including 7 ascendancy rectangles), 5,801
+edges and 20,538 DOM elements.
+
+The reviewed screenshot baseline is SHA-256
+`ba4d1747aced7971e365f720fa935a43af6b1671adea6e8392f3a04c853d708a`.
+These are local observations, **not** calibrated budgets or cross-machine
+performance guarantees. Browser and page deadlines are harness safety timeouts;
+the previous 8,000 ms and 20,000-element assertions were removed rather than
+treated as performance targets. No rendering optimization was made based on
+the DOM count.
+
 ## Known limitations
 
-- Synthetic sources use small class/node/root-edge counts; tests inject
-  expectations instead of relying on the pinned production counts.
+- Validation fixtures use small class/node/root-edge counts and inject
+  expectations instead of relying on pinned production counts. The separate
+  geometry test covers a bounded 2,000-node synthetic topology, not production
+  performance or algorithmic complexity.
 - The pinned PoB source itself was verified offline (hash and structure)
   during development; no live-game or client validation is claimed here. The
   maintainer-run pinned-source smoke check (see [Usage](#usage)) re-verifies a
