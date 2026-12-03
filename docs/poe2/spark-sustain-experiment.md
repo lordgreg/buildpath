@@ -49,11 +49,23 @@ calculator comparisons.
 ## Validation and publication boundary
 
 The corrected tree was checked with the existing progression helper against
-the pinned PoB tree. This establishes connectivity, class/ascendancy ownership,
-checkpoint ordering, and the declared weapon-set assignments only.
-**Ordinary passive point-budget legality and respec legality remain unknown**;
-see [issue #67](https://github.com/lordgreg/exilefoundry/issues/67) and
-[`passive-tree-validation.md`](./passive-tree-validation.md).
+the pinned PoB tree. The point-budget evidence uses PoB2 v0.23.1's
+`EstimatePlayerProgress` model: 99 ordinary passive points at level 100, with
+weapon-set quest points tracked separately. `CountAllocNodes` excludes
+class-start and ascendancy-start nodes and separates ordinary allocations from
+weapon-set allocations. The pinned evidence files and SHA-256 hashes, counts,
+and checkpoint comparison are recorded in the experiment JSON.
+
+| Checkpoint | Level | Ordinary points available | Ordinary points allocated | Headroom |
+|---|---:|---:|---:|---:|
+| Campaign | 42 | 41 | 24 | 17 |
+| Endgame | 90 | 89 | 37 | 52 |
+
+Both weapon-set assignment lists are empty. Campaign allocations are a subset
+of endgame allocations, so this progression removes no nodes and requires no
+respec. This proves point-budget and set-continuity legality under the pinned
+PoB2 model, not live-client quest completion or respec rules. The broader #67
+acceptance criteria remain open.
 
 The archived report's `status: "pass"` records an oracle result. Its empty
 `gateChecks`, missing authored production gates, absent human review, and
@@ -74,5 +86,6 @@ npm run poe2:builds:spark-experiment:check
 
 The checker re-imports each committed before/after code, compares its
 measurements, diagnostics, gem requirements, node allocations, and hashes with
-the recorded evidence, and reruns the bounded progression topology check. It
-reports point budget as unknown.
+the recorded evidence, reruns the bounded progression check, validates point
+budgets, and confirms no respec is required. Live-client legality remains
+unestablished.

@@ -20,11 +20,29 @@ test('Spark ring experiment binds exact oracle codes, corrected topology, and me
 
   const topology = experiment.progressionTopology;
   assert.equal(topology.valid, true);
-  assert.equal(topology.pointBudget, 'unknown');
+  assert.equal(topology.pointBudget, 'validated-by-pinned-pob2-model');
   assert.equal(topology.globalOptimality, 'not-claimed');
   assert.equal(topology.source.commit, experiment.pobCommit);
   assert.equal(topology.source.gitBlobSha1, '61655e3c4c1753f057e0cdfdfc1dfa75e75a7a3c');
   assert.match(topology.limitations[0], /issue #67/);
+
+  const points = experiment.pointBudgetEvidence;
+  assert.equal(points.liveClientLegality, 'not-established');
+  assert.equal(points.progression.respecRequired, false);
+  assert.equal(points.progression.campaignAllocationIsSubsetOfEndgame, true);
+  assert.deepEqual(points.progression.removedNodeIds, []);
+  assert.deepEqual(points.checkpoints.map((checkpoint) => [
+    checkpoint.id,
+    checkpoint.level,
+    checkpoint.availableOrdinaryPoints,
+    checkpoint.allocatedOrdinaryPoints,
+    checkpoint.weaponSetAllocatedPoints,
+    checkpoint.headroom,
+  ]), [
+    ['campaign-level-42', 42, 41, 24, 0, 17],
+    ['endgame-level-90', 90, 89, 37, 0, 52],
+  ]);
+  assert(points.sourceFiles.every(({ sha256: hash }) => /^[a-f0-9]{64}$/.test(hash)));
 
   assert.deepEqual(experiment.comparison.checkpoints.map(({ id }) => id), [
     'campaign-level-42',
@@ -38,6 +56,8 @@ test('Spark ring experiment binds exact oracle codes, corrected topology, and me
     assert(checkpoint.excludedInvalidNodes.length > 0);
     assert.deepEqual(checkpoint.after.allocatedNodeIds, topologyCheckpoint.allocatedNodeIds);
     assert.deepEqual(checkpoint.after.weaponSetAssignments, topologyCheckpoint.weaponSetAssignments);
+    const pointCheckpoint = points.checkpoints.find(({ id }) => id === checkpoint.id);
+    assert.equal(pointCheckpoint.allocatedOrdinaryPoints, checkpoint.after.allocatedNodeIds.length);
 
     for (const measurement of [checkpoint.before, checkpoint.after]) {
       assert.equal(measurement.codeSha256, sha256(Buffer.from(measurement.pobCode)));

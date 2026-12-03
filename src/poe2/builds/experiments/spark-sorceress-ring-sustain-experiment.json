@@ -17,6 +17,52 @@
     "publicationEligibility": "draft-only; these are experiments, not production gate verification or gameplay evidence.",
     "notPublished": true
   },
+  "pointBudgetEvidence": {
+    "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+    "model": "ordinary passive budget = character level - 1; weapon-set quest rewards excluded",
+    "sourceFiles": [
+      {
+        "path": "src/Modules/Build.lua",
+        "sha256": "4829ba2633aedf5324204dd180992ecc0c9d8bfade5e871a1001d551e37de683",
+        "fact": "EstimatePlayerProgress sets usedMax to 99 plus weapon-set quest points; normalPassives subtracts the overlapping weapon-set allocations."
+      },
+      {
+        "path": "src/Classes/PassiveSpec.lua",
+        "sha256": "10c713e7083fefe4cf4b21d13bc6f4adfa36b84e7faeab50e0d2f5007025867c",
+        "fact": "CountAllocNodes excludes class starts and ascendancy starts, excludes free allocations, and counts ordinary allocated nodes separately from weapon-set allocation modes."
+      },
+      {
+        "path": "src/Data/QuestRewards.lua",
+        "sha256": "66429f8ef76747aecf0a449dc898fc749a499f066711b08a4e5cd7a6690b35af",
+        "fact": "questPoints rewards are explicitly labeled Weapon Set Passive Skill Points."
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "campaign-level-42",
+        "level": 42,
+        "availableOrdinaryPoints": 41,
+        "allocatedOrdinaryPoints": 24,
+        "weaponSetAllocatedPoints": 0,
+        "headroom": 17
+      },
+      {
+        "id": "endgame-level-90",
+        "level": 90,
+        "availableOrdinaryPoints": 89,
+        "allocatedOrdinaryPoints": 37,
+        "weaponSetAllocatedPoints": 0,
+        "headroom": 52
+      }
+    ],
+    "progression": {
+      "campaignAllocationIsSubsetOfEndgame": true,
+      "removedNodeIds": [],
+      "respecRequired": false
+    },
+    "liveClientLegality": "not-established",
+    "globalOptimality": "not-claimed"
+  },
   "progressionTopology": {
     "validator": "scripts/poe2/tree/progression.mjs:validateProgression",
     "source": {
@@ -28,7 +74,7 @@
     "class": "Sorceress",
     "ascendancy": null,
     "valid": true,
-    "pointBudget": "unknown",
+    "pointBudget": "validated-by-pinned-pob2-model",
     "globalOptimality": "not-claimed",
     "checkpoints": [
       {
@@ -158,7 +204,7 @@
       }
     ],
     "limitations": [
-      "Topology/connectivity and class/ascendancy ownership only. This does not establish ordinary passive-point budget legality, live respec legality, progression legality, or optimality. See issue #67 and docs/poe2/passive-tree-validation.md."
+      "The reusable topology validator does not itself establish point-budget, respec, progression, or optimality. Spark-specific ordinary point-budget and no-respec evidence is recorded separately under pointBudgetEvidence using pinned PoB2 facts; live-client legality remains unestablished. See issue #67 and docs/poe2/passive-tree-validation.md."
     ]
   },
   "comparison": {
@@ -865,7 +911,7 @@
     "No quest/vendor/drop or market evidence for the assumed items; acquisition remains unresolved and is not inferred from pinned item data.",
     "No live-client, gameplay-quality, or external playtest validation.",
     "No calibrated production gate thresholds are asserted.",
-    "Ordinary passive point-budget and respec legality remain unresolved under issue #67.",
+    "Live-client passive point-budget and respec legality remain unestablished; pinned PoB2 model evidence is not a claim about live-client behavior.",
     "This experiment does not promote or modify a production build; all production publication restrictions remain in force."
   ]
 }
