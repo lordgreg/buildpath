@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import buildIndex from '../../generated/poe2/builds/index.json';
 import SiteFooter from '../SiteFooter.tsx';
 import SiteHeader from '../SiteHeader.tsx';
+import { PageHeading } from '../PageHeading.tsx';
 import { RATING_METHODOLOGY_URL } from '../ratingView.ts';
 import {
   POE2_PRODUCTION_VERSION,
@@ -254,18 +255,16 @@ export function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
     <main className="mx-auto max-w-5xl space-y-8 px-5 py-10 sm:px-8">
       <a href="./poe2-builds.html" className="text-sm text-gold-300 hover:text-gold-100">← PoE 2 Guides</a>
       <header>
-        <p className="text-xs uppercase tracking-[0.18em] text-zinc-500">
-          PoE 2 {build.gameVersion} / {build.class}{build.ascendancy ? ` / ${build.ascendancy}` : ''}
-        </p>
-        <h1 className="mt-2 text-3xl font-semibold text-white">{build.name}</h1>
+        <PageHeading
+          eyebrow={`PoE 2 ${build.gameVersion} / ${build.class}${build.ascendancy ? ` / ${build.ascendancy}` : ''}`}
+          title={build.name}
+          description={`${build.evidence.status === 'draft' ? 'Candidate codes use' : 'Measured by'} PoB2 ${build.evidence.pobVersion}. Calculator results are not gameplay ratings.`}
+        />
         {build.evidence.status === 'draft' && (
           <p role="status" className="mt-2 text-sm text-amber-300">
             Uncalibrated draft · local review only · not in the verified catalogue
           </p>
         )}
-        <p className="mt-2 text-sm text-zinc-400">
-          {build.evidence.status === 'draft' ? 'Candidate codes use' : 'Measured by'} PoB2 {build.evidence.pobVersion}. Calculator results are not gameplay ratings.
-        </p>
       </header>
 
       <section aria-labelledby="progression-heading">
@@ -426,12 +425,11 @@ export default function Poe2GuidesPage() {
       <SiteHeader active="poe2builds" game="poe2" />
       {selected ? <BuildGuide key={selected.id} build={selected} /> : (
         <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
-          <p className="text-xs uppercase tracking-[0.18em] text-gold-300">Scoped verified catalogue</p>
-          <h1 className="mt-2 text-3xl font-semibold text-white">Path of Exile 2 Guides</h1>
-          <p className="mt-2 max-w-3xl text-sm text-zinc-400">
-            Measurements use PoB2 v0.23.1 for PoE 2 {POE2_PRODUCTION_VERSION}. Guides are limited to
-            the eight classes and supported mechanics in that pinned data set.
-          </p>
+          <PageHeading
+            eyebrow="Scoped verified catalogue"
+            title="Path of Exile 2 Guides"
+            description={`Measurements use PoB2 v0.23.1 for PoE 2 ${POE2_PRODUCTION_VERSION}. Guides are limited to the eight classes and supported mechanics in that pinned data set.`}
+          />
           {catalogue.rejected.length > 0 && (
             <p role="alert" className="mt-5 rounded border border-rose-700/50 p-3 text-sm text-rose-200">
               Some catalogue entries were excluded because their evidence or pin did not match.

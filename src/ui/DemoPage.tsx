@@ -10,6 +10,7 @@ import {
   type WizardState,
 } from './wizardState.ts';
 import LootSimulator from './demo/LootSimulator.tsx';
+import { PageHeading } from './PageHeading.tsx';
 import Poe2ClipboardView from './demo/poe2/Poe2ClipboardView.tsx';
 import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
 import {
@@ -123,13 +124,10 @@ function Poe1DemoPage({ route }: { route: Extract<HashRoute, { status: 'ready' }
   if (!filter) {
     return (
       <main className="mx-auto flex min-h-dvh max-w-2xl flex-col items-start justify-center gap-4 px-6">
-        <h1 className="text-2xl font-semibold text-white">
-          No filter selected
-        </h1>
-        <p className="text-sm text-zinc-400">
-          Pick how you want to build a filter first, then the loot simulator
-          shows what it would label.
-        </p>
+        <PageHeading
+          title="No filter selected"
+          description="Pick how you want to build a filter first, then the loot simulator shows what it would label."
+        />
         <a
           href="./filter.html"
           className="rounded-lg bg-gold-400 px-4 py-2 text-sm font-semibold text-ink-950"
