@@ -112,6 +112,7 @@ describe('PoE 2 stage panel', () => {
   it('decodes the selected checkpoint and renders character, skills, equipment and measurements', async () => {
     const { host } = mount(createElement(Poe2StagePanel, {
       step: { ...steps[0], pobCode: campaignCode },
+      progression: steps,
       checkpoint: checkpoints[0],
       requirements: {
         attributes: [{
@@ -122,6 +123,10 @@ describe('PoE 2 stage panel', () => {
           attribute: 'intelligence',
           amount: 157,
           appliesTo: 'Spark level 20 at endgame level 90',
+        }, {
+          attribute: 'intelligence',
+          amount: 66,
+          appliesTo: 'Spark level 9 at campaign level 42',
         }, {
           attribute: 'strength',
           amount: 33,

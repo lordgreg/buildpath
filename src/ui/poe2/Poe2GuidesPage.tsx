@@ -227,6 +227,7 @@ export function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
           <Poe2StagePanel
             key={selectedStep.id}
             step={selectedStep}
+            progression={steps}
             checkpoint={checkpointsById.get(selectedStep.id)}
             requirements={build.requirements}
           />
