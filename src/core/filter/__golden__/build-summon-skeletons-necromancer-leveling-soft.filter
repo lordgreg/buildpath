@@ -7,7 +7,7 @@
 # Selection: mode=build&build=summon-skeletons-necromancer&phase=leveling&strictness=soft&theme=rarity
 # League: Covens
 # Presets: b8ea11ad73a7
-# Rules: 152 - Base types: 83
+# Rules: 156 - Base types: 83
 # Base data: RePoE 1d825f53356023dee0fbb3ec23d94057da8fe0ac (4f01123d)
 # Generated at https://exilefoundry.app/
 # Not affiliated with or endorsed by Grinding Gear Games.
@@ -1439,6 +1439,53 @@ Show
     SetBackgroundColor 138 10 10 255
     PlayEffect Red
     MinimapIcon 2 Red Star
+
+# Maps - tier 1-5
+Show
+    Class == "Maps"
+    MapTier >= 1
+    MapTier <= 5
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 255 255 255
+    SetBackgroundColor 0 0 0 255
+    PlayAlertSound 2 180
+    MinimapIcon 1 White Moon
+
+# Maps - tier 6-10
+Show
+    Class == "Maps"
+    MapTier >= 6
+    MapTier <= 10
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 225 77 255
+    SetBackgroundColor 0 0 0 255
+    PlayAlertSound 2 180
+    MinimapIcon 1 Yellow Moon
+
+# Maps - tier 11-14
+Show
+    Class == "Maps"
+    MapTier >= 11
+    MapTier <= 14
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 92 92 255
+    SetBackgroundColor 0 0 0 255
+    PlayAlertSound 2 180
+    MinimapIcon 1 Red Moon
+
+# Maps - tier 15+
+Show
+    Class == "Maps"
+    MapTier >= 15
+    SetFontSize 45
+    SetTextColor 255 255 255 255
+    SetBorderColor 255 92 92 255
+    SetBackgroundColor 0 0 0 255
+    PlayAlertSound 2 180
+    MinimapIcon 1 Red Moon
 
 # Map fragments - tier 1
 Show
