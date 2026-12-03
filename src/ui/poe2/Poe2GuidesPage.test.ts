@@ -3,11 +3,19 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('./Poe2TreeThumbnail.tsx', () => ({
-  default: ({ nodes, label }: { nodes: readonly string[]; label: string }) =>
-    createElement('div', { 'data-tree-label': label }, `Allocated nodes: ${nodes.join(', ')}`),
+  default: ({ nodes, previousNodes, label }: {
+    nodes: readonly string[];
+    previousNodes?: readonly string[];
+    label: string;
+  }) => createElement(
+    'div',
+    { 'data-tree-label': label, 'data-tree-previous': previousNodes?.join(',') ?? '' },
+    `Allocated nodes: ${nodes.join(', ')}`,
+  ),
 }));
 
 import {
+  BuildGuide,
   Checkpoint,
   guideAnchorHash,
   parsePoe2GuideHash,
@@ -31,6 +39,45 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(markup).toContain('4.6k');
     expect(markup).toContain('campaign-start passive tree');
     expect(markup).toContain('Allocated nodes: 123, 456');
+  });
+
+  it('lets readers compare any checkpoints with exact recorded allocations', () => {
+    const markup = renderToStaticMarkup(createElement(BuildGuide, {
+      build: {
+        game: 'poe2',
+        gameVersion: '0.5.0',
+        id: 'fixture',
+        name: 'Fixture',
+        class: 'Ranger',
+        ascendancy: null,
+        skills: [],
+        equipment: [],
+        progression: [],
+        evidence: {
+          gameVersion: '0.5.0',
+          pobVersion: '0.23.1',
+          pobCommit: 'pinned',
+          patchHash: 'patch',
+          seedSha256: 'seed',
+          status: 'verified',
+          checkpoints: [
+            { id: 'campaign', passed: true, allocatedNodeIds: [17, 29] },
+            { id: 'maps', passed: true, allocatedNodeIds: [29, 41] },
+            { id: 'no-allocation-evidence', passed: true },
+          ],
+        },
+      },
+    }));
+
+    expect(markup).toContain('Compare passive tree stages');
+    expect(markup).toContain('First stage');
+    expect(markup).toContain('Second stage');
+    expect(markup).toContain('value="campaign" selected');
+    expect(markup).toContain('value="maps" selected');
+    expect(markup).toContain('data-tree-previous="17,29"');
+    expect(markup).toContain('data-tree-label="campaign to maps passive tree comparison"');
+    expect(markup).toContain('Allocated nodes: 29, 41');
+    expect(markup).not.toContain('value="no-allocation-evidence"');
   });
 });
 

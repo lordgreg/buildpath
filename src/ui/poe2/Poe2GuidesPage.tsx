@@ -132,8 +132,17 @@ export function SkillSection({
   );
 }
 
-function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
+export function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
   const steps = [...build.progression].sort((a, b) => a.order - b.order);
+  const comparableCheckpoints = build.evidence.checkpoints.filter(
+    (checkpoint) => Array.isArray(checkpoint.allocatedNodeIds),
+  );
+  const [comparison, setComparison] = useState(() => ({
+    first: comparableCheckpoints[0]?.id ?? '',
+    second: comparableCheckpoints[1]?.id ?? comparableCheckpoints[0]?.id ?? '',
+  }));
+  const firstCheckpoint = comparableCheckpoints.find((checkpoint) => checkpoint.id === comparison.first);
+  const secondCheckpoint = comparableCheckpoints.find((checkpoint) => checkpoint.id === comparison.second);
   return (
     <main className="mx-auto max-w-5xl space-y-8 px-5 py-10 sm:px-8">
       <a href="./poe2-builds.html" className="text-sm text-gold-300 hover:text-gold-100">← PoE 2 Guides</a>
@@ -186,6 +195,48 @@ function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
 
       <section aria-labelledby="evidence-heading" className="space-y-4">
         <h2 id="evidence-heading" className="text-xl font-semibold text-white">Measured checkpoints</h2>
+        <section aria-labelledby="tree-comparison-heading" className="rounded-lg border border-ink-700 bg-ink-900/40 p-4">
+          <h3 id="tree-comparison-heading" className="font-semibold text-white">Compare passive tree stages</h3>
+          {comparableCheckpoints.length >= 2 ? (
+            <>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                <label className="text-xs text-zinc-400">
+                  First stage
+                  <select
+                    value={comparison.first}
+                    onChange={(event) => setComparison((current) => ({ ...current, first: event.target.value }))}
+                    className="mt-1 block w-full rounded border border-ink-600 bg-ink-950 px-2 py-1.5 text-sm text-zinc-200"
+                  >
+                    {comparableCheckpoints.map((checkpoint) => <option key={checkpoint.id} value={checkpoint.id}>{checkpoint.id}</option>)}
+                  </select>
+                </label>
+                <label className="text-xs text-zinc-400">
+                  Second stage
+                  <select
+                    value={comparison.second}
+                    onChange={(event) => setComparison((current) => ({ ...current, second: event.target.value }))}
+                    className="mt-1 block w-full rounded border border-ink-600 bg-ink-950 px-2 py-1.5 text-sm text-zinc-200"
+                  >
+                    {comparableCheckpoints.map((checkpoint) => <option key={checkpoint.id} value={checkpoint.id}>{checkpoint.id}</option>)}
+                  </select>
+                </label>
+              </div>
+              {firstCheckpoint && secondCheckpoint && (
+                <div className="mt-4">
+                  <Poe2TreeThumbnail
+                    nodes={secondCheckpoint.allocatedNodeIds!.map(String)}
+                    previousNodes={firstCheckpoint.allocatedNodeIds!.map(String)}
+                    label={`${firstCheckpoint.id} to ${secondCheckpoint.id} passive tree comparison`}
+                  />
+                </div>
+              )}
+            </>
+          ) : (
+            <p className="mt-2 text-sm text-zinc-400">
+              A comparison needs at least two measured checkpoints with recorded allocation IDs.
+            </p>
+          )}
+        </section>
         <nav aria-label="Measured checkpoints" className="flex flex-wrap gap-2">
           {build.evidence.checkpoints.map((entry) => (
             <a key={entry.id} href={guideAnchorHash(build.id, `checkpoint-${entry.id}`)}
@@ -241,7 +292,7 @@ export default function Poe2GuidesPage() {
   return (
     <>
       <SiteHeader active="poe2builds" game="poe2" />
-      {selected ? <BuildGuide build={selected} /> : (
+      {selected ? <BuildGuide key={selected.id} build={selected} /> : (
         <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
           <p className="text-xs uppercase tracking-[0.18em] text-gold-300">Scoped verified catalogue</p>
           <h1 className="mt-2 text-3xl font-semibold text-white">Path of Exile 2 Guides</h1>
