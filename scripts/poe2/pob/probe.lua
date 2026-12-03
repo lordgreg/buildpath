@@ -46,6 +46,8 @@ local ok, failure = pcall(function()
       end
     end
   end
+  local normalPoints, ascendancyPoints, secondaryAscendancyPoints,
+    jewelSockets, weaponSet1Points, weaponSet2Points = spec:CountAllocNodes()
   table.sort(allocatedNodeIds)
   table.sort(allocatedNodes, function(a, b) return a.id < b.id end)
   table.sort(weaponSetNodes[1])
@@ -161,6 +163,14 @@ local ok, failure = pcall(function()
     tree = treeVersion,
     allocatedNodeIds = allocatedNodeIds,
     allocatedNodes = allocatedNodes,
+    pointCounts = {
+      ordinary = normalPoints,
+      ascendancy = ascendancyPoints,
+      secondaryAscendancy = secondaryAscendancyPoints,
+      jewelSockets = jewelSockets,
+      weaponSet1 = weaponSet1Points,
+      weaponSet2 = weaponSet2Points,
+    },
     weaponSetAssignments = {
       { weaponSet = 1, nodeIds = weaponSetNodes[1] },
       { weaponSet = 2, nodeIds = weaponSetNodes[2] },

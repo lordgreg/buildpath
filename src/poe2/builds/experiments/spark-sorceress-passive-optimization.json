@@ -1,7 +1,37 @@
 {
   "schemaVersion": 1,
   "id": "spark-sorceress-passive-optimization",
-  "status": "uncalibrated-experiment",
+  "status": "superseded-historical-experiment",
+  "supersededBy": "spark-sorceress-validated-comparison-measurements.json",
+  "supersessionAudit": {
+    "reason": "The original 38/84 optimized-node totals and remaining-headroom calculations do not match the candidate XML inputs or the pinned PoB2 allocations. The prior topology lists were regular-tree topology evidence, not proof that each candidate input survived import.",
+    "pinnedOracleCounts": {
+      "selectedCandidate": "chronomancer-path",
+      "campaign": {
+        "returnedNodeIdsIncludingStarts": 29,
+        "ordinaryPointsUsed": 23,
+        "ascendancyPointsUsed": 4,
+        "ordinaryPointsAvailableAtLevel42": 41,
+        "ordinaryPointsRemaining": 18,
+        "ascendancyPointCapacity": 8
+      },
+      "endgame": {
+        "returnedNodeIdsIncludingStarts": 46,
+        "ordinaryPointsUsed": 36,
+        "ascendancyPointsUsed": 8,
+        "ordinaryPointsAvailableAtLevel90": 89,
+        "ordinaryPointsRemaining": 53,
+        "ascendancyPointCapacity": 8
+      }
+    },
+    "pointCountSemantics": "Pinned PassiveSpec:CountAllocNodes excludes class starts, ascendancy starts and free allocations; ordinary and ascendancy points are separate counts. Raw returned node-ID length is not points spent.",
+    "limitations": [
+      "PoB2 discarded requested nodes that are absent from its returned allocatedNodeIds; those nodes are not counted as spent or retained in the validated candidate.",
+      "spark-sorceress-combined-measurements.json is a preliminary run of the invalid candidate XML inputs. Only the PoB2-returned Chronomancer node IDs were reused as a candidate source; none of its metric values are used in the validated comparison.",
+      "The 41/89 ordinary point budgets are level minus one. Ascendancy trial completion and actual point availability at each checkpoint are not established.",
+      "The old tree-only artifacts remain unchanged as historical evidence except for this supersession annotation."
+    ]
+  },
   "description": "Conservative passive-tree optimization for Spark Sorceress using 17/52 point headroom at campaign/endgame. Evaluates three ascendancy paths (Stormweaver, Chronomancer, Disciple of Varashta) with measured PoB2 metrics at level 42 and 90.",
   "parentExperiments": [
     "spark-sorceress-tree-37-iteration.json",

@@ -21,7 +21,7 @@ function createCampaignXML(ascendancyName, ascendancyInternalId, ascendancyNodes
     22314, 29502, 29695, 30346, 39037, 41965, 42736, 43736, 44871, 47307,
     51184, 54447, 55807, 56216, 60685
   ];
-  const allNodes = [...baseNodes, ...ascendancyNodes].sort((a, b) => a - b).join(',');
+  const allNodes = [...baseNodes, ...(ascendancyNodes ?? [])].sort((a, b) => a - b).join(',');
   
   return `<?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
@@ -166,6 +166,13 @@ async function measureCandidate(candidate) {
 }
 
 async function main() {
+  if (!process.env.SPARK_MEASUREMENTS_OUTPUT) {
+    throw new Error('Set SPARK_MEASUREMENTS_OUTPUT to a new path; the historical tree-only measurement file is protected');
+  }
+  const outputPath = resolve(ROOT, process.env.SPARK_MEASUREMENTS_OUTPUT);
+  if (outputPath === join(ROOT, 'src/poe2/builds/experiments/spark-sorceress-passive-optimization-measurements.json')) {
+    throw new Error('Refusing to overwrite the historical tree-only measurement file');
+  }
   const results = [];
   
   for (const candidate of candidates) {
@@ -181,7 +188,6 @@ async function main() {
   // Write results
   const outputDir = join(ROOT, 'src/poe2/builds/experiments');
   mkdirSync(outputDir, { recursive: true });
-  const outputPath = join(outputDir, 'spark-sorceress-passive-optimization-measurements.json');
   writeFileSync(outputPath, JSON.stringify(results, null, 2) + '\n');
   
   console.log(`\nResults written to ${outputPath}`);
