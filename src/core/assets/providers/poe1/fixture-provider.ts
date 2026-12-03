@@ -25,7 +25,7 @@ export const poe1FixtureProvider: AssetProvider<ProviderRecord> = {
     for (const record of records) {
       if (!record || typeof record.sourceId !== 'string' || !record.sourceId.trim() ||
           record.sourceId !== record.sourceId.trim() || seenSourceIds.has(record.sourceId)) {
-        throw new Error(`Provider sourceId must be non-empty and unique: "${record.sourceId}"`);
+        throw new Error(`Provider sourceId must be non-empty and unique: "${record?.sourceId}"`);
       }
       if (typeof record.name !== 'string' || !record.name.trim() ||
           !record.representation || typeof record.representation !== 'object' ||
@@ -33,14 +33,31 @@ export const poe1FixtureProvider: AssetProvider<ProviderRecord> = {
           !['sprite', 'texture', 'node-frame', 'glyph', 'card', 'divination-card'].includes(record.representation.kind)) {
         throw new Error(`Invalid synthetic asset record for "${record.sourceId}"`);
       }
+      const representationErrors = validateAsset({
+        game: 'poe1',
+        id: 'provider-validation',
+        name: record.name,
+        representation: record.representation,
+        provenance: {
+          source: 'synthetic-fixture',
+          sourceVersion: '1',
+          license: 'unset',
+        },
+      });
+      if (representationErrors.length > 0) {
+        throw new Error(
+          `Invalid synthetic asset record for "${record.sourceId}": ${representationErrors.map(({ message }) => message).join('; ')}`,
+        );
+      }
       seenSourceIds.add(record.sourceId);
 
-      const id = mappings[record.sourceId];
-      if (!id) {
+      const hasMapping = Object.hasOwn(mappings, record.sourceId);
+      if (!hasMapping) {
         unmappedSourceIds.push(record.sourceId);
         continue;
       }
-      if (!/^[a-zA-Z0-9_.-]+$/.test(id)) {
+      const id: unknown = mappings[record.sourceId];
+      if (typeof id !== 'string' || !/^[a-zA-Z0-9_.-]+$/.test(id)) {
         throw new Error(`Invalid PoE 1 canonical asset id for "${record.sourceId}": "${id}"`);
       }
       if (seenCanonicalIds.has(id)) {

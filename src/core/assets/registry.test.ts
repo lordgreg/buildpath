@@ -527,6 +527,20 @@ describe('asset registry JSON schema representation constraints', () => {
 });
 
 describe('asset registry: validateRegistry', () => {
+  it('returns structured errors for malformed aliases during the collision pass', () => {
+    const asset = createPoe1Asset({ id: 'malformed', aliases: 123 as unknown as string[] });
+    const registry: AssetRegistry = {
+      assets: new Map([[poe1, new Map([['malformed', asset]])]]),
+      meta: { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' },
+      aliasMap: new Map(),
+    };
+
+    expect(() => vR(registry)).not.toThrow();
+    expect(vR(registry)).toEqual(expect.arrayContaining([
+      expect.objectContaining({ field: 'aliases' }),
+    ]));
+  });
+
   it('validates an empty registry', () => {
     const registry: AssetRegistry = {
       assets: new Map([[poe1, new Map()], [poe2, new Map()]]),
@@ -685,6 +699,31 @@ describe('asset registry: validateRegistry', () => {
 });
 
 describe('asset registry: addAssetToRegistry', () => {
+  it('returns structured errors for malformed runtime assets without mutating maps', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    const existing = createPoe1Asset({ id: 'existing', aliases: ['kept'] });
+    registry.assets.get(poe1)!.set(existing.id, existing);
+    registry.aliasMap.set('kept', [poe1, existing.id]);
+    const beforeAssets = new Map([...registry.assets].map(([game, assets]) => [game, new Map(assets)]));
+    const beforeAliases = new Map(registry.aliasMap);
+    const malformed = [
+      { ...createPoe1Asset(), id: 17 },
+      { ...createPoe1Asset(), aliases: [42] },
+      { ...createPoe1Asset(), variants: [{ id: 'v', representation: validRepresentation, isDefault: 1 }] },
+      { ...createPoe1Asset(), provenance: { source: 'test', sourceVersion: 2 } },
+      { ...createPoe1Asset(), game: 'constructor' },
+    ];
+
+    for (const asset of malformed) {
+      expect(() => addAssetToRegistry(registry, asset as unknown as Asset)).not.toThrow();
+      expect(addAssetToRegistry(registry, asset as unknown as Asset)).toEqual(
+        expect.arrayContaining([expect.objectContaining({ field: expect.any(String) })]),
+      );
+      expect(registry.assets).toEqual(beforeAssets);
+      expect(registry.aliasMap).toEqual(beforeAliases);
+    }
+  });
+
   it('leaves maps unchanged when any alias conflicts', () => {
     const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
     const existing = createPoe1Asset({ id: 'existing', aliases: ['taken'] });
@@ -755,6 +794,44 @@ describe('asset registry: addAssetToRegistry', () => {
 });
 
 describe('asset registry: compileRegistry', () => {
+  it('compiles registries with omitted game maps into writable registries', () => {
+    const meta = { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' };
+    const registries: AssetRegistry[] = [
+      { assets: new Map(), meta, aliasMap: new Map() },
+      { assets: new Map([[poe1, new Map()]]), meta, aliasMap: new Map() },
+    ];
+
+    for (const registry of registries) {
+      const { registry: compiled, errors } = cR(registry);
+      expect(errors).toEqual([]);
+      expect(compiled.assets.has(poe1)).toBe(true);
+      expect(compiled.assets.has(poe2)).toBe(true);
+      expect(addAssetToRegistry(compiled, createPoe2Asset({ id: 'poe2-added' }))).toEqual([]);
+    }
+  });
+
+  it('returns structured errors for malformed runtime registry metadata', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    registry.meta.version = 2 as unknown as string;
+    expect(() => cR(registry)).not.toThrow();
+    expect(cR(registry).errors).toEqual(expect.arrayContaining([
+      expect.objectContaining({ field: 'meta.version' }),
+    ]));
+  });
+
+  it('keeps empty game maps usable after compiling empty and single-game registries', () => {
+    const meta = { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' };
+    const empty = cR(crFn(meta)).registry;
+    expect(addAssetToRegistry(empty, createPoe1Asset({ id: 'one' }))).toEqual([]);
+    expect(addAssetToRegistry(cR(empty).registry, createPoe2Asset({ id: 'two' }))).toEqual([]);
+
+    const poe1Only = crFn(meta);
+    expect(addAssetToRegistry(poe1Only, createPoe1Asset({ id: 'first' }))).toEqual([]);
+    const compiledPoe1 = cR(poe1Only).registry;
+    expect(addAssetToRegistry(compiledPoe1, createPoe2Asset({ id: 'second' }))).toEqual([]);
+    expect(cR(compiledPoe1).registry.assets.get(poe2)?.has('second')).toBe(true);
+  });
+
   it('produces deterministic output', () => {
     const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
     const a1 = createPoe1Asset({ id: 'first', aliases: ['z-alias'], name: 'First' });
@@ -770,6 +847,53 @@ describe('asset registry: compileRegistry', () => {
     // Access the registry property directly
     expect(result1.registry.assets.get('poe1')?.get('first')?.aliases).toEqual(result2.registry.assets.get('poe1')?.get('first')?.aliases);
     expect(result1.registry.assets.get('poe1')?.get('second')?.aliases).toEqual(result2.registry.assets.get('poe1')?.get('second')?.aliases);
+  });
+
+  it('serializes nested metadata identically when input property order differs', () => {
+    const meta = { generatedAt: '2024-01-01T00:00:00Z', version: '1.0.0', sourceTree: 'fixture' };
+    const firstAsset = createPoe1Asset({
+      id: 'nested',
+      representation: { format: 'png', size: [64, 64], kind: 'sprite' },
+      variants: [{
+        isDefault: true,
+        representation: { format: 'webp', kind: 'texture', size: [32, 32] },
+        id: 'small',
+      }],
+      provenance: {
+        retrievedAt: '2024-01-01T00:00:00Z',
+        license: 'unset',
+        checksum: 'a'.repeat(64),
+        sourceVersion: '1',
+        source: 'synthetic',
+      },
+    });
+    const secondAsset = createPoe1Asset({
+      id: 'nested',
+      representation: { kind: 'sprite', size: [64, 64], format: 'png' },
+      variants: [{
+        id: 'small',
+        representation: { kind: 'texture', size: [32, 32], format: 'webp' },
+        isDefault: true,
+      }],
+      provenance: {
+        source: 'synthetic',
+        sourceVersion: '1',
+        checksum: 'a'.repeat(64),
+        license: 'unset',
+        retrievedAt: '2024-01-01T00:00:00Z',
+      },
+    });
+    const make = (asset: Asset) => {
+      const registry = crFn(meta);
+      registry.assets.get(poe1)!.set(asset.id, asset);
+      return cR(registry).registry;
+    };
+    const serialize = (registry: AssetRegistry) => JSON.stringify({
+      meta: registry.meta,
+      assets: [...registry.assets].map(([game, assets]) => [game, [...assets]]),
+    });
+
+    expect(serialize(make(firstAsset))).toBe(serialize(make(secondAsset)));
   });
 
   it('sorts assets by game then id', () => {
@@ -940,6 +1064,17 @@ describe('asset registry: resolveAlias', () => {
 });
 
 describe('asset registry: buildRegistry', () => {
+  it('rejects malformed raw runtime fields with structured errors', () => {
+    const { registry, errors } = bR([{
+      ...createPoe1Asset(),
+      id: 17,
+    }] as unknown as Parameters<typeof bR>[0]);
+    expect(errors).toEqual(expect.arrayContaining([
+      expect.objectContaining({ field: 'id' }),
+    ]));
+    expect(registry.assets.get(poe1)?.size).toBe(0);
+  });
+
   it('builds a registry from raw assets', () => {
     const rawAssets = [
       { game: poe1, id: 'gem', name: 'Gem', representation: validRepresentation, provenance: { source: 'synthetic' } },

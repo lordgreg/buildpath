@@ -18,10 +18,3 @@ committed as generated data.
 Official acquisition and publication remain blocked on the licensing gate and
 appropriate permissions. This partial work does not satisfy automated
 discovery or complete-catalog acceptance criteria for #115.
-
-## Merge dependency
-
-Merge the registry foundation from `fix/asset-registry-validation-114`
-(`d74d32f`) before this provider branch. The untracked registry implementation
-files in a development worktree belong to that foundation and must not be
-copied or committed from this provider branch.
