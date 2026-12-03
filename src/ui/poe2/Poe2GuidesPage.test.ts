@@ -11,6 +11,7 @@ import {
   Checkpoint,
   guideAnchorHash,
   parsePoe2GuideHash,
+  SkillSection,
 } from './Poe2GuidesPage.tsx';
 
 describe('PoE 2 checkpoint evidence rendering', () => {
@@ -30,6 +31,28 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(markup).toContain('4.6k');
     expect(markup).toContain('campaign-start passive tree');
     expect(markup).toContain('Allocated nodes: 123, 456');
+  });
+});
+
+describe('PoE 2 guide skill placeholders', () => {
+  it('preserves structured skills, supports, and weapon sets with nonredundant decorative placeholders', () => {
+    const markup = renderToStaticMarkup(createElement(SkillSection, {
+      skills: [{
+        name: 'Synthetic Main Skill',
+        supports: ['Synthetic Support A', 'Synthetic Support B'],
+        weaponSet: 2,
+      }],
+    }));
+
+    expect(markup.indexOf('Synthetic Main Skill')).toBeLessThan(markup.indexOf('Synthetic Support A'));
+    expect(markup.indexOf('Synthetic Support A')).toBeLessThan(markup.indexOf('Synthetic Support B'));
+    expect(markup).toContain('Weapon set 2');
+    expect(markup).toContain('synthetic placeholders, not official PoE 2 gem artwork');
+    expect((markup.match(/aria-hidden="true"/g) ?? []).length).toBeGreaterThanOrEqual(3);
+    expect(markup).not.toContain('role="img"');
+    expect(markup).not.toContain('<img');
+    expect(markup).toContain('sm:grid-cols-2');
+    expect(markup).toContain('flex-wrap');
   });
 });
 
