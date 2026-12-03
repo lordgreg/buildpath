@@ -164,6 +164,20 @@ test('rejects duplicate charm, equipment, and weapon-set slots', async () => {
   assert.match(result.errors.join('\n'), /equipment: duplicate slot "helmet"/);
 });
 
+test('allows two distinct ring slots and rejects duplicate ring slots', async () => {
+  const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+  seed.equipment = [
+    { slot: 'ring1', item: 'First ring' },
+    { slot: 'ring2', item: 'Second ring' },
+  ];
+  assert.deepEqual(validatePoe2Build(seed, schema), { valid: true, errors: [] });
+
+  seed.equipment[1].slot = 'ring1';
+  const result = validatePoe2Build(seed, schema);
+  assert.equal(result.valid, false);
+  assert.match(result.errors.join('\n'), /equipment: duplicate slot "ring1"/);
+});
+
 test('allows distinct slot usage and valid set-2 and null skill references', async () => {
   const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
   seed.weaponSets = [

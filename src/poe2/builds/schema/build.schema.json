@@ -60,7 +60,7 @@
       "items": {
         "type": "object", "additionalProperties": false, "required": ["slot", "item"],
         "properties": {
-          "slot": { "type": "string", "enum": ["helmet", "bodyArmour", "gloves", "boots", "belt", "amulet", "ring", "weaponSet1MainHand", "weaponSet1OffHand", "weaponSet2MainHand", "weaponSet2OffHand"] },
+          "slot": { "type": "string", "enum": ["helmet", "bodyArmour", "gloves", "boots", "belt", "amulet", "ring1", "ring2", "weaponSet1MainHand", "weaponSet1OffHand", "weaponSet2MainHand", "weaponSet2OffHand"] },
           "item": { "type": "string", "minLength": 1 },
           "notes": { "type": "string" }
         }

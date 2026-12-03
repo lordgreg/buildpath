@@ -45,7 +45,7 @@ export type Poe2Skill = {
   notes?: string;
 };
 export type Poe2EquipmentSlot =
-  | 'helmet' | 'bodyArmour' | 'gloves' | 'boots' | 'belt' | 'amulet' | 'ring'
+  | 'helmet' | 'bodyArmour' | 'gloves' | 'boots' | 'belt' | 'amulet' | 'ring1' | 'ring2'
   | 'weaponSet1MainHand' | 'weaponSet1OffHand'
   | 'weaponSet2MainHand' | 'weaponSet2OffHand';
 export interface Poe2Equipment {
