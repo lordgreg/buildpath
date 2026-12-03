@@ -50,4 +50,34 @@ describe('PoE 1 fixture provider', () => {
     expect(() => poe1FixtureProvider.ingest([{ ...record, sourceId: ` ${record.sourceId} ` }], {}))
       .toThrow(/sourceId must be non-empty and unique/);
   });
+
+  it('does not treat inherited mapping properties as explicit mappings', () => {
+    const result = poe1FixtureProvider.ingest([{
+      ...fixture.records[0],
+      sourceId: 'constructor',
+    }], {});
+    expect(result.assets).toEqual([]);
+    expect(result.coverage.unmappedSourceIds).toEqual(['constructor']);
+  });
+
+  it('rejects non-string values in explicit mappings', () => {
+    const [record] = fixture.records;
+    expect(() => poe1FixtureProvider.ingest([record], {
+      [record.sourceId]: 123,
+    } as unknown as Record<string, string>)).toThrow(/Invalid PoE 1 canonical asset id/);
+  });
+
+  it('validates full representation metadata even for unmapped records', () => {
+    const [record] = fixture.records;
+    expect(() => poe1FixtureProvider.ingest([{
+      ...record,
+      sourceId: 'unmapped-invalid-representation',
+      representation: { kind: 'glyph', format: '' },
+    }], {})).toThrow(/Invalid synthetic asset record/);
+  });
+
+  it('returns a structured provider error for null records', () => {
+    expect(() => poe1FixtureProvider.ingest([null] as unknown as ProviderRecord[], {}))
+      .toThrow(/sourceId must be non-empty and unique/);
+  });
 });

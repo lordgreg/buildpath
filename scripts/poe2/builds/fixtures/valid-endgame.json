@@ -5,7 +5,7 @@
   "id": "example-endgame",
   "name": "Example Endgame Seed",
   "class": "Witch",
-  "ascendancy": "Example ascendancy label",
+  "ascendancy": "Infernalist",
   "spirit": { "enabled": true, "allocationNotes": "Authored note; not measured." },
   "charms": [{ "slot": 1, "item": "Example charm label" }],
   "weaponSets": [

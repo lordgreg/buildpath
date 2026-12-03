@@ -7,8 +7,8 @@ blocked downstream).
 This slice adds a bounded, offline passive-tree topology validator. It validates
 the exact tree embedded in the pinned production PoB2 source and a proposed
 allocation against it. This keeps tree inputs aligned with the measurement
-oracle. It does not validate gameplay progression, budgets, respecs, weapon-set
-allocation, or optimality.
+oracle. A separate authored progression helper validates checkpoint topology,
+weapon-set assignment coverage, and explicit reviewed evidence for removals.
 
 ## Pinned source contract
 
@@ -62,6 +62,19 @@ Ascendancy:
 - Allocated ascendancy nodes match the selected ascendancy.
 - Allocated ascendancy-owned nodes are rejected when no ascendancy was selected.
 
+Progression (`scripts/poe2/tree/progression.mjs`):
+
+- Validates every authored checkpoint allocation with `validateAllocation`,
+  including known IDs, connectivity and ascendancy ownership.
+- Requires exactly one assignment for each weapon set. Assignment arrays cannot
+  contain duplicate/overlapping node IDs, and each assigned ID must also occur
+  in `allocatedNodeIds`. Global allocations may be absent from both assignments;
+  assignment IDs are not required to cover the full allocation.
+- Preserves authored order. A node removed between adjacent checkpoints needs
+  corresponding `respecEvidence` on the later checkpoint with `nodeId` and
+  `reviewed: true`.
+- Reports point budget as `unknown` and makes no global-optimality claim.
+
 ## Explicit offline and scope limits
 
 This slice performs **no network requests**, invokes **no PoB2 oracle**, and
@@ -76,12 +89,17 @@ No test, script default or library entry point performs network access.
 The following are explicitly **not** validated by this slice and must not be
 claimed from its output:
 
-- Point budgets.
-- Respec legality.
-- Weapon-set allocation rules.
-- Progression legality.
+- Available point budgets (reported as unknown).
+- Exact pinned-source evidence is limited: `QuestRewards` defines weapon-set
+  passive points, but it does not establish an ordinary passive-point budget.
+- Whether quests, respec points, or other in-game resources make a cited respec
+  available. Reviewed evidence is an explicit input, not proof of game legality.
+- Optimality or a globally best tree path (no global-optimality claim).
+- Whether a progression was measured by the oracle or matches gameplay/
+  calibration evidence.
 - Measured-vs-published equivalence.
 - Representative external builds.
+- Verifier/oracle integration and representative external route comparisons.
 - Global optimality (related issue: #39).
 
 ## Usage
@@ -124,9 +142,20 @@ Library entry points live in `scripts/poe2/tree/validate.mjs`
 (`validateSourceStructure`, `validateSourceFile`, `validateAllocation`,
 `validatePair`) and are exercised offline.
 
+The verifier should pass its already validated `source` view plus explicit
+authored data to `validateProgression({ class, ascendancy, orderedCheckpoints },
+source)`. Each checkpoint has `id`, `kind`, `allocatedNodeIds`,
+`weaponSetAssignments: [{ weaponSet, nodeIds }]`, and optional
+`respecEvidence: [{ nodeId, reviewed: true, ... }]`. Node IDs may be strings or
+safe integers; numeric IDs normalize to strings at the validation boundary.
+Other ID types fail validation rather than being coerced. This helper is not wired
+into the build verifier and does not establish oracle measurement or gameplay/
+calibration evidence.
+
 ## Tests and fixtures
 
 - Tests: `node --test scripts/poe2/tree/validate.test.mjs` (18 tests, all passing).
+- Progression tests: `node --test scripts/poe2/tree/progression.test.mjs`.
 - Fixtures: `scripts/poe2/tree/fixtures/` (minimal synthetic graph and allocation
   files: valid source, bad edge endpoint, malformed source, valid/disconnected/
   empty/unknown-node/ascendancy-mismatch allocations).

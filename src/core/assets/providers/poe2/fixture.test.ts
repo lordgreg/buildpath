@@ -127,4 +127,26 @@ describe('PoE 2 fixture provider', () => {
     };
     expect(() => createPoe2FixtureProvider(wrongTags).load()).toThrow(/Tag mismatch/);
   });
+
+  it('rejects null and malformed runtime fixture records with provider errors', () => {
+    const nullRecord = { ...fixture, records: [null] } as unknown as Poe2Fixture;
+    expect(() => createPoe2FixtureProvider(nullRecord).load())
+      .toThrow(/Invalid synthetic PoE 2 fixture record at index 0/);
+
+    const malformedTags: Poe2Fixture = {
+      ...fixture,
+      records: [{
+        ...fixture.records[0],
+        tags: 42 as unknown as string[],
+      }, fixture.records[1]],
+    };
+    expect(() => createPoe2FixtureProvider(malformedTags).load())
+      .toThrow(/Fixture tags.*must be an array of strings/);
+  });
+
+  it('rejects malformed runtime fixture collections', () => {
+    const malformed = { ...fixture, records: null } as unknown as Poe2Fixture;
+    expect(() => createPoe2FixtureProvider(malformed).load())
+      .toThrow(/PoE 2 fixture records must be an array/);
+  });
 });

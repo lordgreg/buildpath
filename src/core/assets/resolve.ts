@@ -6,9 +6,14 @@ import {
   locatorKey,
   type AssetLocator,
   type AssetOperation,
+  type AssetPolicy,
 } from './permissions';
 import { createPlaceholder, type AssetDescriptor, type AssetEntityType } from './placeholders';
-import { constructResolvedDescriptor, selectValidatedRepresentation } from './resolve-internals';
+import {
+  constructResolvedDescriptor,
+  locatorCandidates,
+  selectValidatedRepresentation,
+} from './resolve-internals';
 
 export interface ResolveAssetRequest {
   game: GameId;
@@ -24,7 +29,7 @@ export interface ResolveAssetRequest {
 
 // Production grants are intentionally unavailable until reviewed evidence is
 // committed here. Callers cannot supply authorization policy.
-const trustedPolicy = new Map();
+const trustedPolicy: AssetPolicy = new Map();
 
 export interface ResolveAssetResult {
   descriptor: AssetDescriptor;
@@ -71,11 +76,7 @@ export function resolveAsset(
       : 'requested variant is missing or has invalid representation');
   }
 
-  for (const candidate of [
-    locator.local && { kind: 'local' as const, ...locator.local },
-    locator.remote && { kind: 'remote' as const, ...locator.remote },
-  ]) {
-    if (!candidate) continue;
+  for (const candidate of locatorCandidates(locator)) {
     if (candidate.kind === 'local' && !isSafeRelativePath(candidate.path)) continue;
     const decisions = decideOperations(trustedPolicy, candidate.source, request.operations);
     if (!decisions.every((decision) => decision.state === 'allowed')) continue;
@@ -90,9 +91,10 @@ export function resolveAsset(
     return placeholder(canonicalRequest, 'no candidate has explicit permission for every requested operation');
 }
 
-function isValidOperations(operations: readonly unknown[]): operations is readonly AssetOperation[] {
-  return operations.length > 0
-    && operations.every((operation) => assetOperations.includes(operation as AssetOperation));
+function isValidOperations(operations: unknown): operations is readonly AssetOperation[] {
+  return Array.isArray(operations)
+    && operations.length > 0
+    && Array.from(operations).every((operation) => assetOperations.includes(operation as AssetOperation));
 }
 
 function isSafeRelativePath(path: string): boolean {
@@ -109,11 +111,14 @@ function placeholder(request: ResolveAssetRequest, reason: string): ResolveAsset
       request.alt,
       reason,
     ),
-    decisions: request.operations.map((operation) => ({
-      operation,
-      state: 'unresolved' as const,
-      evidenceRef: null,
-    })),
+    decisions: (Array.isArray(request.operations) ? request.operations : [])
+      .filter((operation): operation is AssetOperation =>
+        assetOperations.includes(operation as AssetOperation))
+      .map((operation) => ({
+        operation,
+        state: 'unresolved' as const,
+        evidenceRef: null,
+      })),
   };
 }
 
