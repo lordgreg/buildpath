@@ -16,6 +16,7 @@ export interface Poe2DecodedGem {
   level: number;
   quality: number;
   enabled: boolean;
+  role: 'main' | 'support';
 }
 
 export interface Poe2DecodedItem {
@@ -114,15 +115,15 @@ function openTags(xml: string, tag: string): string[] {
 }
 
 /** All complete `tag ... </tag>` element bodies (non-greedy). */
-function elements(xml: string, tag: string): Array<{ id: string | undefined; body: string }> {
+function elements(xml: string, tag: string): Array<{ id: string | undefined; body: string; tag: string }> {
   const regex = new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'gi');
-  const out: Array<{ id: string | undefined; body: string }> = [];
+  const out: Array<{ id: string | undefined; body: string; tag: string }> = [];
   let match: RegExpExecArray | null;
   // eslint-disable-next-line no-cond-assign
   while ((match = regex.exec(xml))) {
     const tagMatch = xml.slice(match.index, match.index + match[0].length);
     const idMatch = tagMatch.match(/\bid="([^"]*)"/i);
-    out.push({ id: idMatch ? idMatch[1] : undefined, body: match[1] });
+    out.push({ id: idMatch ? idMatch[1] : undefined, body: match[1], tag: tagMatch.slice(0, tagMatch.indexOf('>') + 1) });
   }
   return out;
 }
@@ -223,23 +224,41 @@ function decodeXml(xml: string): Poe2DecodedBuild {
     throw new Poe2BuildCodeError('PoB2 XML has no valid character level');
   }
 
-  const skills: Poe2DecodedGem[] = [];
-  const skillSets = elements(root, 'Skills');
-  if (skillSets.length !== 1) {
+  const skillsElements = elements(root, 'Skills');
+  if (skillsElements.length !== 1) {
     throw new Poe2BuildCodeError('PoB2 XML must contain exactly one complete <Skills> element');
   }
-  for (const tag of openTags(skillSets[0].body, 'Gem')) {
-    const name = attribute(tag, 'nameSpec')?.trim() ?? '';
-    const gemLevel = Number(attribute(tag, 'level') ?? '0');
-    if (!name || !Number.isSafeInteger(gemLevel) || gemLevel < 1) {
-      throw new Poe2BuildCodeError('PoB2 XML contains a gem with invalid identity or level');
+  const skillsTag = openTag(root, 'Skills');
+  const activeSkillSetId = skillsTag ? attribute(skillsTag, 'activeSkillSet') : undefined;
+  const skillSets = elements(skillsElements[0].body, 'SkillSet');
+  const activeSkillSet = activeSkillSetId
+    ? skillSets.find((skillSet) => skillSet.id === activeSkillSetId)
+    : skillSets.length === 1 ? skillSets[0] : undefined;
+  if (!activeSkillSet) throw new Poe2BuildCodeError('PoB2 XML active skill set is missing or ambiguous');
+
+  const skills: Poe2DecodedGem[] = [];
+  for (const skillGroup of elements(activeSkillSet.body, 'Skill')) {
+    const skillTag = skillGroup.tag;
+    const groupEnabled = (skillTag ? attribute(skillTag, 'enabled') : undefined) !== 'false';
+    const gemTags = openTags(skillGroup.body, 'Gem');
+    const mainActiveSkill = Number(attribute(skillTag ?? '', 'mainActiveSkill') ?? '1');
+    if (!Number.isSafeInteger(mainActiveSkill) || mainActiveSkill < 1 || mainActiveSkill > gemTags.length) {
+      throw new Poe2BuildCodeError('PoB2 XML skill group has an invalid main gem reference');
     }
-    skills.push({
-      name,
-      level: gemLevel,
-      quality: Number(attribute(tag, 'quality') ?? '0') || 0,
-      enabled: (attribute(tag, 'enabled') ?? 'true') === 'true',
-    });
+    for (const [index, tag] of gemTags.entries()) {
+      const name = attribute(tag, 'nameSpec')?.trim() ?? '';
+      const gemLevel = Number(attribute(tag, 'level') ?? '0');
+      if (!name || !Number.isSafeInteger(gemLevel) || gemLevel < 1) {
+        throw new Poe2BuildCodeError('PoB2 XML contains a gem with invalid identity or level');
+      }
+      skills.push({
+        name,
+        level: gemLevel,
+        quality: Number(attribute(tag, 'quality') ?? '0') || 0,
+        enabled: groupEnabled && (attribute(tag, 'enabled') ?? 'true') === 'true',
+        role: index + 1 === mainActiveSkill ? 'main' : 'support',
+      });
+    }
   }
   if (skills.length === 0) throw new Poe2BuildCodeError('PoB2 XML contains no gems');
 
@@ -251,8 +270,8 @@ function decodeXml(xml: string): Poe2DecodedBuild {
   const activeItemSet = itemSetId
     ? itemSets.find((itemSet) => itemSet.id === itemSetId)
     : itemSets.length === 1 ? itemSets[0] : undefined;
-  if (itemSetId && !activeItemSet) {
-    throw new Poe2BuildCodeError('PoB2 XML active item set is missing');
+  if (!activeItemSet) {
+    throw new Poe2BuildCodeError('PoB2 XML active item set is missing or ambiguous');
   }
 
   const items: Poe2DecodedItem[] = [];
