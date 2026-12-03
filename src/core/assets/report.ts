@@ -128,21 +128,28 @@ export function validateAssetReport(
     if (storedDigest !== undefined && suppliedDigest !== undefined
       && storedDigest.toLowerCase() !== suppliedDigest.toLowerCase()) findings.push(critical('CHECKSUM_INVALID', r));
     const hasExpectedDigest = storedDigest !== undefined || suppliedDigest !== undefined;
-    if ((hasExpectedDigest && r.content === undefined) || (r.content !== undefined && !sha256)) {
+    if (r.content === undefined && hasExpectedDigest) {
       findings.push(critical('CHECKSUM_UNVERIFIABLE', r));
-    } else if (r.content !== undefined && sha256) {
+    } else if (r.content !== undefined && !hasExpectedDigest) {
+      findings.push(critical('CHECKSUM_UNVERIFIABLE', r));
+    } else if (r.content !== undefined && !sha256) {
+      findings.push(critical('CHECKSUM_UNVERIFIABLE', r));
+    } else if (r.content !== undefined && hasExpectedDigest && sha256) {
       let actual: unknown;
+      let callbackFailed = false;
       try {
         actual = sha256(r.content);
       } catch {
-        findings.push(critical('CHECKSUM_UNVERIFIABLE', r));
+        callbackFailed = true;
       }
-      if (actual !== undefined && (typeof actual !== 'string' || !/^[a-f0-9]{64}$/i.test(actual))) {
+      if (callbackFailed) {
+        findings.push(critical('CHECKSUM_UNVERIFIABLE', r));
+      } else if (typeof actual !== 'string' || !/^[a-f0-9]{64}$/i.test(actual)) {
         findings.push(critical('CHECKSUM_INVALID', r));
-      } else if (typeof actual === 'string' && (
+      } else if (
         (storedDigest !== undefined && storedDigest.toLowerCase() !== actual.toLowerCase())
         || (suppliedDigest !== undefined && suppliedDigest.toLowerCase() !== actual.toLowerCase())
-      )) {
+      ) {
         findings.push(critical('CHECKSUM_INVALID', r));
       }
     }

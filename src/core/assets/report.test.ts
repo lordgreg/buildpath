@@ -111,11 +111,38 @@ describe('synthetic asset validation report',()=>{
     expect(report.findings.map(f=>f.code)).toContain('CHECKSUM_UNVERIFIABLE');
     expect(report.findings.map(f=>f.code)).not.toContain('MISSING_ARTWORK');
 
-    const malformedDigest=validateAssetReport(registry(),{
+    let callbackCalled = false;
+    const withoutExpectedDigest=validateAssetReport(registry(),{
       ...manifest,
       references:[{...manifest.references[0],content:'synthetic bytes'}],
-    },allowedPolicy,()=> 'not-a-sha256');
-    expect(malformedDigest.findings.map(f=>f.code)).toContain('CHECKSUM_INVALID');
+    },allowedPolicy,()=> {
+      callbackCalled = true;
+      return 'a'.repeat(64);
+    });
+    expect(withoutExpectedDigest.findings.map(f=>f.code)).toContain('CHECKSUM_UNVERIFIABLE');
+    expect(callbackCalled).toBe(false);
+  });
+  it('rejects invalid digest callback results but treats thrown callbacks as unverifiable',()=>{
+    const reference={...manifest.references[0],content:'synthetic bytes',suppliedSha256:'a'.repeat(64)};
+    for (const digest of [
+      undefined,
+      42,
+      'not-a-sha256',
+    ]) {
+      const report=validateAssetReport(registry(),{
+        ...manifest,
+        references:[reference],
+      },allowedPolicy,()=>digest as string);
+      expect(report.findings.map(f=>f.code)).toContain('CHECKSUM_INVALID');
+      expect(report.findings.map(f=>f.code)).not.toContain('CHECKSUM_UNVERIFIABLE');
+    }
+
+    const thrown=validateAssetReport(registry(),{
+      ...manifest,
+      references:[reference],
+    },allowedPolicy,()=>{ throw new Error('synthetic hash failure'); });
+    expect(thrown.findings.map(f=>f.code)).toContain('CHECKSUM_UNVERIFIABLE');
+    expect(thrown.findings.map(f=>f.code)).not.toContain('CHECKSUM_INVALID');
   });
   it('fails closed on malformed registry entries without dereferencing them',()=>{
     const r=registry();
