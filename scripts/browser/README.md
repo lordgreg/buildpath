@@ -50,9 +50,10 @@ does not certify the filter for game use. PoE 2 guides remain unpublished; no
 PoB/export artifact is tested.
 
 The keyboard slice opens the local PoE 2 candidate route and uses only Tab and
-Enter to compile and download a candidate filter. This checks primary keyboard
-reachability and the `.filter` filename, not a full accessibility audit,
-screen-reader support, or focus-visibility/contrast certification.
+Enter to compile and download a candidate filter. It checks the exact
+compiler-provided filename and bytes as well as primary keyboard reachability.
+This is not a full accessibility audit, screen-reader test, or
+focus-visibility/contrast certification.
 
 The tree slice renders a deterministic allocation fixture in Chromium, checks
 the accessible tree name, node/edge/DOM counts and a pinned screenshot SHA-256.

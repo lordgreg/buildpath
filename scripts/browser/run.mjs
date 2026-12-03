@@ -82,26 +82,29 @@ try {
     const page = await browser.newPage();
     const pageErrors = [];
     const watchPage = (target, errors) => {
-      target.on('pageerror', (error) => errors.push(`uncaught: ${error.message}`));
+      let rejectFailure;
+      const failure = new Promise((_, reject) => { rejectFailure = reject; });
+      failure.catch(() => {});
+      const record = (message) => {
+        errors.push(message);
+        rejectFailure(new Error(message));
+      };
+      target.on('pageerror', (error) => record(`uncaught: ${error.message}`));
       target.on('console', (message) => {
-        if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+        if (message.type() === 'error') record(`console: ${message.text()}`);
       });
+      return { failure };
     };
+    const failOnBrowserError = (watch, operation) => Promise.race([operation, watch.failure]);
+    const pageWatch = watchPage(page, pageErrors);
     const assertNoBrowserErrors = (label, errors) => {
       if (errors.length) throw new Error(`${label} browser error(s): ${errors.join('; ')}`);
     };
-    watchPage(page, pageErrors);
-    const uncaughtPageError = new Promise((_, reject) => {
-      page.once('pageerror', reject);
-    });
-    await page.goto(new URL('scripts/browser/test.html', address).href);
-    await Promise.race([
-      page.waitForFunction(() => {
+    await failOnBrowserError(pageWatch, page.goto(new URL('scripts/browser/test.html', address).href));
+    await failOnBrowserError(pageWatch, page.waitForFunction(() => {
         const status = document.querySelector('#result')?.getAttribute('data-status');
         return status === 'pass' || status === 'fail';
-      }, null, { timeout: 20_000 }),
-      uncaughtPageError,
-    ]);
+      }, null, { timeout: 20_000 }));
     const result = await page.locator('#result').textContent();
     assertNoBrowserErrors('Persistence page', pageErrors);
     if (result !== 'PASS') throw new Error(result ?? 'Browser assertion failed');
@@ -164,38 +167,54 @@ try {
 
     const keyboardPage = await browser.newPage({ acceptDownloads: true });
     const keyboardErrors = [];
-    watchPage(keyboardPage, keyboardErrors);
-    const candidateRoute =
-      'filter.html#game=poe2&mode=family&familyId=crossbow&phase=leveling&strictness=soft';
-    await keyboardPage.goto(new URL(candidateRoute, address).href);
-    await keyboardPage.getByRole('heading', { name: 'Filter builder', exact: true }).waitFor();
-    if (!(await keyboardPage.getByText('beta', { exact: true }).isVisible())) {
+    const keyboardWatch = watchPage(keyboardPage, keyboardErrors);
+    await failOnBrowserError(keyboardWatch, keyboardPage.goto(candidateUrl.href));
+    await failOnBrowserError(
+      keyboardWatch,
+      keyboardPage.getByRole('heading', { name: 'Filter builder', exact: true }).waitFor(),
+    );
+    if (!(await failOnBrowserError(
+      keyboardWatch,
+      keyboardPage.getByText('beta', { exact: true }).isVisible(),
+    ))) {
       throw new Error('Keyboard candidate route did not show the local PoE 2 beta notice');
     }
 
     async function tabTo(name) {
       for (let index = 0; index < 120; index += 1) {
-        await keyboardPage.keyboard.press('Tab');
-        const label = await keyboardPage.evaluate(() => {
+        await failOnBrowserError(keyboardWatch, keyboardPage.keyboard.press('Tab'));
+        const label = await failOnBrowserError(keyboardWatch, keyboardPage.evaluate(() => {
           const element = document.activeElement;
           return element?.getAttribute('aria-label') ||
             element?.textContent?.trim().replace(/\s+/g, ' ') ||
             element?.getAttribute('title') || '';
-        });
+        }));
         if (label.includes(name)) return;
       }
       throw new Error(`Keyboard focus did not reach "${name}"`);
     }
 
     await tabTo('Compile filter');
-    await keyboardPage.keyboard.press('Enter');
-    await keyboardPage.getByText('Compiled the PoE 2 beta filter.').waitFor();
+    await failOnBrowserError(keyboardWatch, keyboardPage.keyboard.press('Enter'));
+    await failOnBrowserError(
+      keyboardWatch,
+      keyboardPage.getByText('Compiled the PoE 2 beta filter.').waitFor(),
+    );
     await tabTo('Download .filter');
-    const keyboardDownloadPromise = keyboardPage.waitForEvent('download');
-    await keyboardPage.keyboard.press('Enter');
+    const keyboardDownloadPromise = failOnBrowserError(
+      keyboardWatch,
+      keyboardPage.waitForEvent('download'),
+    );
+    await failOnBrowserError(keyboardWatch, keyboardPage.keyboard.press('Enter'));
     const keyboardDownload = await keyboardDownloadPromise;
-    if (!keyboardDownload.suggestedFilename().endsWith('.filter')) {
-      throw new Error(`Keyboard export used unexpected filename: ${keyboardDownload.suggestedFilename()}`);
+    if (keyboardDownload.suggestedFilename() !== expected.fileName) {
+      throw new Error(`Keyboard export used unexpected filename: ${keyboardDownload.suggestedFilename()} (expected ${expected.fileName})`);
+    }
+    const keyboardDownloadPath = path.join(profile, `keyboard-${keyboardDownload.suggestedFilename()}`);
+    await keyboardDownload.saveAs(keyboardDownloadPath);
+    const keyboardBytes = await readFile(keyboardDownloadPath);
+    if (!keyboardBytes.equals(expectedBytes)) {
+      throw new Error(`Keyboard-exported PoE 2 filter differs from expected bytes (downloaded ${keyboardBytes.length} bytes, expected ${expectedBytes.length})`);
     }
     assertNoBrowserErrors('Keyboard candidate page', keyboardErrors);
     console.log('Chromium keyboard compile/export proof: PASS');
