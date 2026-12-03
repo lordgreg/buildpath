@@ -65,7 +65,7 @@ export async function checkPoe2Seeds({
         !same(ids, report.checkpoints.map((step) => step.id))) {
       throw new Error(`${file}: checkpoint inputs and report must cover every authored step exactly once`);
     }
-    if (!['pass', 'uncalibrated'].includes(report.status) ||
+    if (!['pass', 'uncalibrated', 'draft'].includes(report.status) ||
         report.seedSha256 !== sha256(seedBytes) || report.inputSha256 !== sha256(inputBytes) ||
         report.patchHash !== facts.patchHash ||
         report.gameVersion !== contract.approval.gameVersion || report.pobCommit !== contract.commit) {
@@ -86,8 +86,9 @@ export async function checkPoe2Seeds({
           throw new Error(`${file}/${step.id}: pass report gate checks do not match authored gates and measurements`);
         }
       } else if ((step.gates?.length ?? 0) !== 0 || recorded.passed === true ||
-          (recorded.gateChecks?.length ?? 0) !== 0) {
-        throw new Error(`${file}/${step.id}: uncalibrated report must have no authored gates or passed checks`);
+          (recorded.gateChecks?.length ?? 0) !== 0 ||
+          (report.status === 'draft' && recorded.draftMeasured !== true)) {
+        throw new Error(`${file}/${step.id}: non-passing report must have no authored gates or passed checks`);
       }
       if (!step.pobCode || authored.pobCode !== step.pobCode || recorded.pobCode !== step.pobCode ||
           recorded.codeSha256 !== sha256(step.pobCode) ||
@@ -106,6 +107,12 @@ export async function checkPoe2Seeds({
           !same(result.weaponSetAssignments, step.expectedWeaponSetAssignments) ||
           !same(result.weaponSetAssignments, recorded.weaponSetAssignments)) {
         throw new Error(`${file}/${step.id}: code hash or allocation mismatch`);
+      }
+      if ((Array.isArray(step.expectedGemNames) &&
+          !same(result.gemRequirements?.map(({ name }) => name).sort(), [...step.expectedGemNames].sort())) ||
+          (Array.isArray(step.expectedEquipmentNames) &&
+          !same(result.equipmentRequirements?.map(({ name }) => name).sort(), [...step.expectedEquipmentNames].sort()))) {
+        throw new Error(`${file}/${step.id}: code gem or equipment identity mismatch`);
       }
       assertMetrics(result.metrics, recorded.measurements, `${file}/${step.id}`);
     }

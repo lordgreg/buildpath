@@ -64,6 +64,7 @@ export interface Poe2BuildArtifact {
     name: string;
     supports: readonly string[];
     weaponSet: 1 | 2 | null;
+    notes?: string;
   }[];
   equipment: readonly {
     slot: string;
@@ -80,6 +81,7 @@ export interface Poe2BuildArtifact {
     expectedNodeIds?: readonly number[];
     expectedWeaponSetAssignments?: readonly { weaponSet: 1 | 2; nodeIds: readonly number[] }[];
     pobCode?: string;
+    notes?: string;
   }[];
   evidence: {
     gameVersion: string;

@@ -31,6 +31,9 @@ import {
   SkillSection,
   BuildLoadout,
 } from './Poe2GuidesPage.tsx';
+import draftIndex from '../../generated/poe2/builds/index.json';
+import draftSeed from '../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json';
+import { selectVerifiedPoe2Builds, type Poe2BuildIndex } from '../../poe2/builds/catalogue.ts';
 
 const mounted: Array<{ host: HTMLDivElement; root: Root }> = [];
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
@@ -137,6 +140,36 @@ describe('PoE 2 guide loadout rendering', () => {
 });
 
 describe('PoE 2 checkpoint evidence rendering', () => {
+  it('renders the Spark draft locally while keeping it out of the verified catalogue', async () => {
+    const draftArtifact = {
+      ...draftSeed,
+      evidence: {
+        gameVersion: draftIndex.gameVersion,
+        pobVersion: draftIndex.pobVersion,
+        pobCommit: draftIndex.pobCommit,
+        patchHash: draftIndex.patchHash,
+        seedSha256: '0'.repeat(64),
+        status: 'draft' as const,
+        checkpoints: [],
+      },
+    };
+    const markup = renderToStaticMarkup(createElement(BuildGuide, {
+      build: draftArtifact as never,
+    }));
+    const catalogue = await selectVerifiedPoe2Builds(
+      draftIndex as unknown as Poe2BuildIndex,
+      { [`${draftArtifact.id}.json`]: draftArtifact },
+    );
+
+    expect(markup).toContain('Uncalibrated draft');
+    expect(markup).toContain('Chronomancer');
+    expect(markup).toContain('Inevitable Agony is enabled only at endgame');
+    expect(markup).toContain('Copy PoB2 code');
+    expect(markup).toContain('Mana regen/spend');
+    expect(catalogue.builds).toEqual([]);
+    expect((draftIndex as unknown as Poe2BuildIndex).builds).toEqual([]);
+  });
+
   it('renders canonical measurements and allocated node IDs', () => {
     const markup = renderToStaticMarkup(createElement(Checkpoint, {
       checkpoint: {

@@ -144,6 +144,7 @@ export function SkillSection({
         {skills.map((skill, index) => (
           <li key={`${skill.name}-${index}`} className="rounded border border-ink-700 p-3">
             <Poe2SkillAssets skill={skill} />
+            {skill.notes && <p className="mt-2 text-xs text-zinc-400">{skill.notes}</p>}
           </li>
         ))}
       </ul>
@@ -257,8 +258,13 @@ export function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
           PoE 2 {build.gameVersion} / {build.class}{build.ascendancy ? ` / ${build.ascendancy}` : ''}
         </p>
         <h1 className="mt-2 text-3xl font-semibold text-white">{build.name}</h1>
+        {build.evidence.status === 'draft' && (
+          <p role="status" className="mt-2 text-sm text-amber-300">
+            Uncalibrated draft · local review only · not in the verified catalogue
+          </p>
+        )}
         <p className="mt-2 text-sm text-zinc-400">
-          Measured by PoB2 {build.evidence.pobVersion}. Calculator results are not gameplay ratings.
+          {build.evidence.status === 'draft' ? 'Candidate codes use' : 'Measured by'} PoB2 {build.evidence.pobVersion}. Calculator results are not gameplay ratings.
         </p>
       </header>
 
@@ -278,6 +284,10 @@ export function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
               <h3 className="font-medium text-white">{step.id}</h3>
               <p className="text-xs text-zinc-500">{step.trigger}</p>
               <p className="mt-1 text-sm text-zinc-300">{step.description}</p>
+              {step.notes && <p className="mt-1 text-xs text-zinc-400">{step.notes}</p>}
+              {build.evidence.status === 'draft' && step.pobCode && (
+                <div className="mt-2"><CopyPoBCode code={step.pobCode} /></div>
+              )}
             </li>
           ))}
         </ol>

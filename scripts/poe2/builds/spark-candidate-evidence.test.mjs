@@ -59,3 +59,37 @@ test('Spark candidate oracle success does not make the candidate publication-eli
       `${checkpoint.id}: no production gate checks were authored`);
   }
 });
+
+test('Spark Chronomancer draft binds the preferred pinned candidate, not the historical baseline', async () => {
+  const [seedBytes, comparisonBytes, gearBytes] = await Promise.all([
+    readFile(resolve(root, 'src/poe2/builds/seeds/spark-sorceress-chronomancer-draft.json')),
+    readFile(experimentPath('spark-sorceress-ascendancy-comparison.json')),
+    readFile(experimentPath('spark-sorceress-strong-equipment-candidate.json')),
+  ]);
+  const seed = JSON.parse(seedBytes);
+  const comparison = JSON.parse(comparisonBytes);
+  const gear = JSON.parse(gearBytes);
+  assert.equal(seed.id, 'spark-sorceress-chronomancer-draft');
+  assert.equal(seed.class, 'Sorceress');
+  assert.equal(seed.ascendancy, 'Chronomancer');
+  assert.equal(seed.evidence, undefined);
+  assert.equal(comparison.baseline, 'spark-sorceress-optimized-strong-candidate.json; preserved unchanged');
+  assert.deepEqual(seed.progression.map(({ id }) => id), ['campaign-level-42', 'endgame-level-90']);
+
+  for (const [index, stage] of ['campaign', 'endgame'].entries()) {
+    const authored = seed.progression[index];
+    const measured = comparison.checkpoints[stage].ascendancies.Chronomancer;
+    assert.equal(authored.pobCode, measured.pobCode);
+    assert.equal(createHash('sha256').update(authored.pobCode).digest('hex'), measured.codeSha256);
+    assert.deepEqual(authored.expectedNodeIds, measured.allocatedNodeIds);
+    assert.deepEqual(authored.expectedGemNames, measured.gemRequirements.map(({ name }) => name));
+    assert.deepEqual(authored.expectedEquipmentNames, measured.equipmentRequirements.map(({ name }) => name));
+    for (const { slot, base, modifiers } of gear.profiles[index].items) {
+      assert(authored.notes.includes(`${slot}: ${base} [${modifiers.join('; ')}]`));
+    }
+    for (const metric of ['strength', 'dexterity', 'intelligence', 'manaRegen', 'manaSpendRate', 'manaCost', 'manaUnreserved']) {
+      assert(authored.notes.includes(String(measured.metrics[metric])), `${authored.id}: records measured ${metric}`);
+    }
+    assert.equal(authored.gates, undefined, 'no calibration thresholds are invented');
+  }
+});
