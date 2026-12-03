@@ -21,6 +21,7 @@ import { ASCENDANCIES, getAscendancy } from '../meta/ascendancies.ts';
 import { BUILDS, getBuildEntry } from '../meta/builds.ts';
 import { catalogueDps, sortBuilds, type CatalogueSort } from './buildsCatalogue.ts';
 import { FAMILIES, getFamily } from '../meta/families.ts';
+import { formatMeasuredShare } from '../meta/format.ts';
 import {
   getAscendanciesForSkill,
   getSkill,
@@ -29,6 +30,7 @@ import {
   groupSkillsByWeight,
   LEAGUE_INDEX,
   PRESET_VERSION,
+  skillWeightGroupKey,
 } from '../meta/index.ts';
 import type { BuildMode, SkillEntry } from '../meta/types.ts';
 import { APP_VERSION } from '../version.ts';
@@ -272,7 +274,7 @@ function Poe1Wizard({
     const capturedDate = entry.dataProvenance.capturedAt.slice(0, 10);
     const rank = [
       entry.playShare !== undefined
-        ? `${entry.playShare}% measured`
+        ? formatMeasuredShare(entry.playShare, entry.playShareCapturedAt)
         : entry.dataProvenance.kind === 'captured'
           ? 'Captured; no popularity measure'
           : null,
@@ -1010,7 +1012,10 @@ function Poe1Wizard({
                         );
                       })
                     : groupSkillsByWeight(state.leagueId).map((group) => (
-                        <div key={group.weight ?? 'none'} className="mt-4">
+                        <div
+                          key={skillWeightGroupKey(group)}
+                          className="mt-4"
+                        >
                           <h3 className="mb-2 text-[11px] uppercase tracking-[0.18em] text-zinc-600">
                             {group.kind === 'captured'
                               ? `Measured share ${group.weight}%`
@@ -1042,7 +1047,10 @@ function Poe1Wizard({
                         title={entry.name}
                         subtitle={[
                           skill?.ascendancyShares?.[entry.id] !== undefined
-                            ? `${skill.ascendancyShares[entry.id]}% measured`
+                            ? formatMeasuredShare(
+                                skill.ascendancyShares[entry.id]!,
+                                skill.ascendancySharesCapturedAt,
+                              )
                             : null,
                           skill?.seedAscendancyShares?.[entry.id] !== undefined
                             ? `historical seed weight ${skill.seedAscendancyShares[entry.id]}`

@@ -74,6 +74,12 @@ export interface SkillWeightGroup {
   skills: SkillEntry[];
 }
 
+export function skillWeightGroupKey(
+  group: Pick<SkillWeightGroup, 'kind' | 'weight'>,
+): string {
+  return `${group.kind}:${group.weight ?? 'none'}`;
+}
+
 /**
  * Groups captured shares and historical seed weights separately. Unweighted
  * skills fall into a final group, and names sort within each group.
@@ -93,7 +99,7 @@ export function groupSkillsByWeight(leagueId: string): SkillWeightGroup[] {
         : kind === 'seed'
           ? skill.seedWeight!
           : null;
-    const key = `${kind}:${weight ?? 'none'}`;
+    const key = skillWeightGroupKey({ kind, weight });
     const group = groups.get(key) ?? { kind, weight, skills: [] };
     group.skills.push(skill);
     groups.set(key, group);

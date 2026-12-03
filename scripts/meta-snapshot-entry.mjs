@@ -30,6 +30,7 @@ export function updateSnapshotSkill({
       : isSeedEntry
         ? undefined
         : existing?.ascendancyShares;
+  const hasMetricCapture = share !== undefined || sharePairs.length > 0;
 
   return {
     id: name
@@ -63,7 +64,10 @@ export function updateSnapshotSkill({
     !existing.note.startsWith('Retained from the seed snapshot')
       ? { note: existing.note }
       : {}),
-    dataProvenance: { kind: 'captured', capturedAt, source },
+    dataProvenance:
+      hasMetricCapture || !existing?.dataProvenance
+        ? { kind: 'captured', capturedAt, source }
+        : existing.dataProvenance,
     ...(measuredShare !== undefined
       ? {
           playShareCapturedAt:

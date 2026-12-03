@@ -58,28 +58,30 @@ test('updating a seed entry keeps its weight historical and marks only it captur
   assert.equal(snapshotProvenance([updated, untouchedSeed]), 'mixed');
 });
 
-test('metadata-only edits do not turn seed weights into measured popularity', () => {
+test('editorial-only edits preserve seed provenance and do not turn seed weights into measured popularity', () => {
   const updated = update(seedEntry);
 
   assert.equal(updated.playShare, undefined);
   assert.equal(updated.seedWeight, 12);
   assert.equal(updated.ascendancyShares, undefined);
   assert.deepEqual(updated.seedAscendancyShares, { deadeye: 55 });
-  assert.equal(updated.dataProvenance.kind, 'captured');
+  assert.deepEqual(updated.dataProvenance, seedEntry.dataProvenance);
 });
 
-test('a later edit preserves measured share dates when popularity was not recaptured', () => {
+test('a later editorial edit preserves provenance and measured-share dates', () => {
   const measured = {
     ...update(seedEntry, { share: '9', sharePairs: [['deadeye', 80]] }),
   };
   const later = update(measured, {
     share: undefined,
     capturedAt: '2026-12-10T12:00:00Z',
+    leveling: false,
   });
 
   assert.equal(later.playShare, 9);
   assert.equal(later.playShareCapturedAt, '2026-12-03T12:00:00Z');
   assert.deepEqual(later.ascendancyShares, { deadeye: 80 });
   assert.equal(later.ascendancySharesCapturedAt, '2026-12-03T12:00:00Z');
-  assert.equal(later.dataProvenance.capturedAt, '2026-12-10T12:00:00Z');
+  assert.equal(later.leveling, false);
+  assert.equal(later.dataProvenance.capturedAt, '2026-12-03T12:00:00Z');
 });

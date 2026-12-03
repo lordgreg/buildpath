@@ -18,6 +18,7 @@ import {
   isValidSelection,
   LEAGUE_INDEX,
   legacySelection,
+  skillWeightGroupKey,
 } from './index.ts';
 import { resolveSelection } from './resolve.ts';
 import catalog from './skill-names.json';
@@ -199,6 +200,12 @@ describe('skill weight grouping', () => {
     expect(historical?.dataProvenance.kind).toBe('seed');
     expect(historical?.playShare).toBeUndefined();
     expect(historical?.seedWeight).toBe(6);
+  });
+
+  it('uses distinct keys when captured and seed groups have the same weight', () => {
+    expect(
+      skillWeightGroupKey({ kind: 'captured', weight: 7 }),
+    ).not.toBe(skillWeightGroupKey({ kind: 'seed', weight: 7 }));
   });
 });
 
