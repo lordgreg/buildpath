@@ -1,4 +1,5 @@
 import { buildRegistry } from '../../index';
+import canonicalInventoryData from './__fixtures__/synthetic-inventory.json';
 import type {
   Poe2AssetProvider,
   Poe2Fixture,
@@ -8,6 +9,7 @@ import type {
 
 const FIXTURE_SOURCE = 'synthetic-poe2-fixture';
 const REPRESENTATIONS = new Set(['sprite', 'texture', 'node-frame', 'glyph', 'card', 'divination-card']);
+const CANONICAL_INVENTORY = canonicalInventoryData as Poe2SyntheticInventory;
 const compareIds = (left: { id: string }, right: { id: string }) =>
   left.id < right.id ? -1 : left.id > right.id ? 1 : 0;
 
@@ -25,14 +27,18 @@ function sortedUnique(values: readonly string[], label: string): string[] {
 /** Offline-only synthetic import; it does not fetch or carry asset bytes. */
 export function createPoe2FixtureProvider(
   fixture: Poe2Fixture,
-  inventory: Poe2SyntheticInventory,
+  ...unexpectedInventory: readonly unknown[]
 ): Poe2AssetProvider {
   return {
     id: FIXTURE_SOURCE,
     load(): Poe2ProviderResult {
+      if (unexpectedInventory.length > 0) {
+        throw new Error('PoE 2 fixture coverage uses only the checked-in canonical inventory.');
+      }
       if (fixture.fixtureType !== 'synthetic' || fixture.version !== 1) {
         throw new Error('Unsupported PoE 2 fixture; only versioned synthetic fixtures are accepted.');
       }
+      const inventory = CANONICAL_INVENTORY;
       if (inventory.inventoryType !== 'synthetic' || inventory.version !== 1) {
         throw new Error('Unsupported PoE 2 inventory; only versioned synthetic inventories are accepted.');
       }
@@ -64,6 +70,14 @@ export function createPoe2FixtureProvider(
         if (!record) return [];
         if (record.kind !== mapping.representation.kind) {
           throw new Error(`Representation mismatch for "${mapping.id}": fixture "${record.kind}", mapping "${mapping.representation.kind}".`);
+        }
+        if (record.name !== mapping.name) {
+          throw new Error(`Name mismatch for "${mapping.id}": fixture "${record.name}", mapping "${mapping.name}".`);
+        }
+        const recordTags = sortedUnique(record.tags ?? [], `Fixture tags for "${record.id}"`);
+        const mappingTags = sortedUnique(mapping.tags ?? [], `Canonical mapping tags for "${mapping.id}"`);
+        if (recordTags.length !== mappingTags.length || recordTags.some((tag, index) => tag !== mappingTags[index])) {
+          throw new Error(`Tag mismatch for "${mapping.id}": fixture and canonical mapping tags must match.`);
         }
         return [{
           game: 'poe2',

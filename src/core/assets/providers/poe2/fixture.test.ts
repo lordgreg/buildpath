@@ -14,7 +14,7 @@ const inventory = JSON.parse(readFileSync(
 
 describe('PoE 2 fixture provider', () => {
   it('imports synthetic records through a separate canonical inventory and reports anchored coverage', () => {
-    const provider = createPoe2FixtureProvider(fixture, inventory);
+    const provider = createPoe2FixtureProvider(fixture);
     const result = provider.load();
 
     expect(provider.id).toBe('synthetic-poe2-fixture');
@@ -53,7 +53,7 @@ describe('PoE 2 fixture provider', () => {
       ...fixture,
       records: fixture.records.filter(({ id }) => id !== 'synthetic-map'),
     };
-    const result = createPoe2FixtureProvider(incompleteFixture, inventory).load();
+    const result = createPoe2FixtureProvider(incompleteFixture).load();
 
     expect(result.coverage).toEqual({
       inventoryVersion: 1,
@@ -65,75 +65,66 @@ describe('PoE 2 fixture provider', () => {
   });
 
   it('does not resolve fixture identifiers through PoE 1', () => {
-    const { assets } = createPoe2FixtureProvider(fixture, inventory).load();
+    const { assets } = createPoe2FixtureProvider(fixture).load();
     expect(assets.every(({ game }) => game === 'poe2')).toBe(true);
     expect(assets.some(({ id }) => id === 'synthetic-poe1-fallback')).toBe(false);
   });
 
   it('rejects fixtures not explicitly marked synthetic', () => {
     const unmarked = { ...fixture, fixtureType: 'external' } as unknown as Poe2Fixture;
-    expect(() => createPoe2FixtureProvider(unmarked, inventory).load()).toThrow(/synthetic fixtures/);
+    expect(() => createPoe2FixtureProvider(unmarked).load()).toThrow(/synthetic fixtures/);
   });
 
-  it('rejects invalid representation metadata and mapping/fixture disagreement', () => {
-    const badKind = {
-      ...inventory,
-      mappings: inventory.mappings.map((mapping) => mapping.id === 'fixture-gem-glyph'
-        ? { ...mapping, representation: { kind: 'unknown' } }
-        : mapping),
-    } as unknown as Poe2SyntheticInventory;
-    expect(() => createPoe2FixtureProvider(fixture, badKind).load()).toThrow(/Invalid representation kind/);
-
-    const invalidMetadata = {
-      ...inventory,
-      mappings: inventory.mappings.map((mapping) => mapping.id === 'fixture-map-texture'
-        ? { ...mapping, representation: { kind: 'texture' } }
-        : mapping),
-    } as Poe2SyntheticInventory;
-    expect(() => createPoe2FixtureProvider(fixture, invalidMetadata).load()).toThrow(/requires a non-empty format/);
-
-    const mismatch = {
-      ...inventory,
-      mappings: inventory.mappings.map((mapping) => mapping.id === 'fixture-gem-glyph'
-        ? { ...mapping, representation: { kind: 'sprite' } }
-        : mapping),
-    } as Poe2SyntheticInventory;
-    expect(() => createPoe2FixtureProvider(fixture, mismatch).load()).toThrow(/Representation mismatch/);
-  });
-
-  it('rejects duplicate IDs and fixture records without canonical mappings', () => {
-    const duplicateInventory: Poe2SyntheticInventory = {
-      ...inventory,
-      expectedIds: [...inventory.expectedIds, inventory.expectedIds[0]],
+  it('rejects fixture representation disagreement with canonical mappings', () => {
+    const mismatch: Poe2Fixture = {
+      ...fixture,
+      records: fixture.records.map((record) => record.id === 'synthetic-gem'
+        ? { ...record, kind: 'sprite' }
+        : record),
     };
-    expect(() => createPoe2FixtureProvider(fixture, duplicateInventory).load()).toThrow(/Expected IDs.*duplicates/);
+    expect(() => createPoe2FixtureProvider(mismatch).load()).toThrow(/Representation mismatch/);
+  });
 
+  it('rejects duplicate fixture IDs and records without canonical mappings', () => {
     const unmappedFixture: Poe2Fixture = {
       ...fixture,
       records: [...fixture.records, { id: 'synthetic-extra', name: 'Synthetic Extra', kind: 'glyph' }],
     };
-    expect(() => createPoe2FixtureProvider(unmappedFixture, inventory).load()).toThrow(/Unmapped synthetic fixture records/);
+    expect(() => createPoe2FixtureProvider(unmappedFixture).load()).toThrow(/Unmapped synthetic fixture records/);
 
     const duplicateFixture: Poe2Fixture = {
       ...fixture,
       records: [...fixture.records, fixture.records[0]],
     };
-    expect(() => createPoe2FixtureProvider(duplicateFixture, inventory).load()).toThrow(/Fixture record IDs.*duplicates/);
+    expect(() => createPoe2FixtureProvider(duplicateFixture).load()).toThrow(/Fixture record IDs.*duplicates/);
 
-    const duplicateMapping: Poe2SyntheticInventory = {
-      ...inventory,
-      mappings: inventory.mappings.map((mapping) => mapping.id === 'fixture-map-texture'
-        ? { ...mapping, fixtureId: 'synthetic-gem' }
-        : mapping),
-    };
-    expect(() => createPoe2FixtureProvider(fixture, duplicateMapping).load()).toThrow(/Mapped fixture IDs.*duplicates/);
   });
 
-  it('requires canonical mappings to exactly represent the independent inventory', () => {
-    const missingMapping: Poe2SyntheticInventory = {
-      ...inventory,
-      mappings: inventory.mappings.slice(0, 1),
+  it('rejects caller-supplied narrowed inventories', () => {
+    const narrowedInventory = { ...inventory, expectedIds: [inventory.expectedIds[0]], mappings: inventory.mappings.slice(0, 1) };
+    const createWithExtraInput = createPoe2FixtureProvider as unknown as (
+      fixture: Poe2Fixture,
+      inventory: Poe2SyntheticInventory,
+    ) => ReturnType<typeof createPoe2FixtureProvider>;
+
+    expect(() => createWithExtraInput(fixture, narrowedInventory).load()).toThrow(/checked-in canonical inventory/);
+  });
+
+  it('rejects fixture names and tags that conflict with canonical mappings', () => {
+    const wrongName: Poe2Fixture = {
+      ...fixture,
+      records: fixture.records.map((record) => record.id === 'synthetic-gem'
+        ? { ...record, name: 'Caller-supplied name' }
+        : record),
     };
-    expect(() => createPoe2FixtureProvider(fixture, missingMapping).load()).toThrow(/match the independent expected-ID inventory/);
+    expect(() => createPoe2FixtureProvider(wrongName).load()).toThrow(/Name mismatch/);
+
+    const wrongTags: Poe2Fixture = {
+      ...fixture,
+      records: fixture.records.map((record) => record.id === 'synthetic-gem'
+        ? { ...record, tags: ['caller-supplied'] }
+        : record),
+    };
+    expect(() => createPoe2FixtureProvider(wrongTags).load()).toThrow(/Tag mismatch/);
   });
 });
