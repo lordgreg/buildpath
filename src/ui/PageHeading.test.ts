@@ -20,18 +20,8 @@ describe('PageHeading', () => {
     expect(html).toContain('tracking-tight');
     expect(html).toContain('text-white');
     expect(html).toContain('text-gold-400');
+    expect(html).toContain('flex flex-wrap items-center gap-2');
     expect(html).toMatch(/<h1[^>]*>Builds<\/h1>/);
-  });
-
-  it('renders titleAction inline with the title', () => {
-    const html = renderToStaticMarkup(
-      createElement(PageHeading, {
-        title: 'Filter',
-        titleAction: createElement('button', { type: 'button' }, 'New'),
-      }),
-    );
-    expect(html).toContain('Filter');
-    expect(html).toContain('New');
   });
 
   it('omits optional parts when not provided', () => {

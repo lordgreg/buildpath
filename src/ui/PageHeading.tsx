@@ -10,8 +10,6 @@ export interface PageHeadingProps {
   title: ReactNode;
   /** Description paragraph below the title. */
   description?: ReactNode;
-  /** Action rendered inline with the title, e.g. a "New filter" button. */
-  titleAction?: ReactNode;
 }
 
 /**
@@ -30,18 +28,16 @@ export function PageHeading({
   eyebrow,
   title,
   description,
-  titleAction,
 }: PageHeadingProps) {
   return (
     <>
       {eyebrow && (
-        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-400">
+        <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.28em] text-gold-400">
           {eyebrow}
         </p>
       )}
       <h1 className="mt-2 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
         {title}
-        {titleAction}
       </h1>
       {description && (
         <p className="mt-2 max-w-xl text-sm text-zinc-400">{description}</p>
