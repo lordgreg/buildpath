@@ -7,6 +7,46 @@ snapshots, navigates the real PoE 1 builder into the explicitly enabled local
 PoE 2 beta candidate, compiles and downloads a candidate `.filter`, then checks
 the tree renderer against a deterministic screenshot baseline.
 
+## Local production performance baseline
+
+From the repository root, install the normal lockfile dependencies and the
+pinned Chromium runtime as below, then run:
+
+```sh
+npm run performance:browser
+# Optional repeat count (default 5):
+PERF_ITERATIONS=10 node scripts/browser/performance.mjs
+```
+
+The runner forces `DEPLOY_ENV=production` and removes
+`VITE_POE2_BETA_CANDIDATE`, runs the full production build, then launches Vite
+preview against `dist/` and measures `/filter.html` (PoE 1 builder) and
+`/poe2-builds.html` (the production PoE 2 guides route) in headless Chromium.
+It reports each page's title, heading and visible main text alongside raw
+navigation samples, script transfer bytes, and per-file production JavaScript
+sizes (raw, gzip, Brotli). It also reports browser, OS, CPU and runtime
+conditions. JSON is printed to stdout and is not committed automatically.
+
+The measured production guide route may have an empty or restricted catalogue.
+Its recorded visible state describes only that built artifact and must not be
+treated as representative performance for a populated guide catalogue or
+individual guide page.
+
+These are reproducible local observations, not a performance budget or pass
+threshold. Browser version, Node version, viewport and iterations are reported;
+machine load, OS, CPU scheduling, cache state and browser scheduling still affect timings.
+Each sample uses a fresh browser context, but shares the same browser process.
+HTTP failures, incomplete documents, missing route headings, failed requests,
+console errors and uncaught page errors fail the run before that sample is
+reported as a successful measurement.
+The measurements cover static route loading only, not saved-state restoration,
+user interactions, exports, mobile/network throttling, real folder pickers or
+the PoE 2 candidate flow. The production `/poe2-builds.html` route is measured
+with candidate mode disabled; on the recorded baseline it displayed no
+published verified guides. This route-shell result does not represent a
+populated guide catalogue or imply that the local candidate flow is public.
+
+
 The directory is an OPFS directory handle, not a handle returned by the
 operating-system directory picker. This proves Chromium IndexedDB structured
 cloning and reload persistence; it does **not** prove picker permissions,

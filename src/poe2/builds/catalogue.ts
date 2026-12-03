@@ -24,12 +24,42 @@ export interface Poe2CheckpointEvidence {
 }
 
 export interface Poe2BuildArtifact {
+  schemaVersion: 1;
   game: 'poe2';
   gameVersion: string;
   id: string;
   name: string;
   class: string;
   ascendancy: string | null;
+  spirit: {
+    enabled: boolean;
+    allocationNotes?: string;
+  };
+  charms: readonly {
+    slot: number;
+    item: string;
+    notes?: string;
+  }[];
+  weaponSets: readonly {
+    set: 1 | 2;
+    mainHand: string | null;
+    offHand: string | null;
+    notes?: string;
+  }[];
+  requirements: {
+    attributes: readonly {
+      attribute: string;
+      amount: number;
+      appliesTo: string;
+      notes?: string;
+    }[];
+    resources: readonly {
+      resource: string;
+      amount: number;
+      appliesTo: string;
+      notes?: string;
+    }[];
+  };
   skills: readonly {
     name: string;
     supports: readonly string[];
@@ -38,6 +68,7 @@ export interface Poe2BuildArtifact {
   equipment: readonly {
     slot: string;
     item: string;
+    notes?: string;
   }[];
   progression: readonly {
     id: string;
@@ -107,6 +138,7 @@ export async function selectVerifiedPoe2Builds(
     return { builds, rejected: ['PoE 2 catalogue pin or shape is unsupported.'] };
   }
   const seen = new Set<string>();
+  let loadoutValidator: Promise<(value: unknown) => boolean> | undefined;
   for (const entry of index.builds) {
     if (!entry || typeof entry.id !== 'string' || seen.has(entry.id)) {
       rejected.push('Catalogue contains an invalid or duplicate build identity.');
@@ -114,8 +146,13 @@ export async function selectVerifiedPoe2Builds(
     }
     seen.add(entry.id);
     const candidate = artifacts[entry.file];
-    if (!isEligibleArtifact(candidate, entry.id, entry.seedSha256, index.patchHash) ||
-      !(await hasValidEvidenceDigests(candidate, digestText))) {
+    if (!isEligibleArtifact(candidate, entry.id, entry.seedSha256, index.patchHash)) {
+      rejected.push(`Build "${entry.id}" failed the production evidence check.`);
+      continue;
+    }
+    loadoutValidator ??= import('./loadout-validation.ts')
+      .then(({ isValidPoe2Loadout }) => isValidPoe2Loadout);
+    if (!(await loadoutValidator)(candidate) || !(await hasValidEvidenceDigests(candidate, digestText))) {
       rejected.push(`Build "${entry.id}" failed the production evidence check.`);
       continue;
     }
@@ -159,7 +196,7 @@ function isEligibleArtifact(
   seedSha256: string,
   patchHash: string,
 ): value is Poe2BuildArtifact {
-  if (!isRecord(value) || !isRecord(value.evidence)) return false;
+  if (!isRecord(value) || value.schemaVersion !== 1 || !isRecord(value.evidence)) return false;
   const { evidence } = value;
   return value.game === 'poe2' &&
     value.gameVersion === POE2_PRODUCTION_VERSION &&
