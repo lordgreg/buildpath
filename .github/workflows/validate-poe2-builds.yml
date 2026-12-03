@@ -8,6 +8,11 @@ on:
       - 'src/generated/poe2/tree-geometry.json'
       - 'scripts/poe2/**'
       - 'scripts/spikes/pob2/**'
+      - 'scripts/builds/dispatch.mjs'
+      - 'scripts/builds/dispatch.test.mjs'
+      - 'scripts/builds/lock.mjs'
+      - 'scripts/builds/lock.test.mjs'
+      - 'docs/site/validation.md'
       - 'package.json'
       - '.github/workflows/validate-poe2-builds.yml'
   workflow_dispatch:
