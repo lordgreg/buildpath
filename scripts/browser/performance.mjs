@@ -103,59 +103,74 @@ try {
       page.on('requestfailed', (request) => {
         failures.push(`request failed: ${request.method()} ${request.url()} (${request.failure()?.errorText ?? 'unknown'})`);
       });
-      const response = await page.goto(`${baseUrl}${route.path}`, { waitUntil: 'load' });
-      await page.waitForTimeout(500);
-      const data = await page.evaluate(() => {
-        const nav = performance.getEntriesByType('navigation')[0];
-        const main = document.querySelector('main');
-        if (!nav || !main) throw new Error('Route did not render a main landmark and navigation timing entry');
-        const headings = [...document.querySelectorAll('h1')].map((heading) => heading.textContent?.trim() ?? '');
-        const resources = performance.getEntriesByType('resource')
-          .filter((entry) => entry.initiatorType === 'script' && entry.name.endsWith('.js'));
-        return {
-          title: document.title,
-          headings,
-          canonicalUrl: document.querySelector('link[rel="canonical"]')?.href ?? null,
-          robots: document.querySelector('meta[name="robots"]')?.content ?? null,
-          visibleMainText: main.innerText.trim().replace(/\s+/g, ' ').slice(0, 400),
-          documentReadyState: document.readyState,
-          domInteractiveMs: Math.round(nav.domInteractive),
-          domCompleteMs: Math.round(nav.domComplete),
-          loadEventEndMs: Math.round(nav.loadEventEnd),
-          scriptResourceCount: resources.length,
-          scriptTransferBytes: resources.reduce((sum, entry) => sum + entry.transferSize, 0),
-          scripts: resources.map((entry) => ({
-            file: new URL(entry.name).pathname.split('/').at(-1),
-            transferBytes: entry.transferSize,
-            decodedBytes: entry.decodedBodySize,
-          })),
-        };
-      });
-      if (
-        response?.status() !== 200 ||
-        data.documentReadyState !== 'complete' ||
-        !data.headings.includes(route.expectedHeading) ||
-        new URL(data.canonicalUrl ?? 'http://invalid').pathname !== route.path ||
-        data.robots?.includes('noindex') ||
-        failures.length > 0
-      ) {
-        await context.close();
+      let response;
+      try {
+        response = await page.goto(`${baseUrl}${route.path}`, { waitUntil: 'load' });
+        await page.waitForTimeout(500);
+        const data = await page.evaluate(() => {
+          const nav = performance.getEntriesByType('navigation')[0];
+          const main = document.querySelector('main');
+          if (!nav || !main) throw new Error('Route did not render a main landmark and navigation timing entry');
+          const headings = [...document.querySelectorAll('h1')].map((heading) => heading.textContent?.trim() ?? '');
+          const resources = performance.getEntriesByType('resource')
+            .filter((entry) => entry.initiatorType === 'script' && entry.name.endsWith('.js'));
+          return {
+            title: document.title,
+            headings,
+            canonicalUrl: document.querySelector('link[rel="canonical"]')?.href ?? null,
+            robots: document.querySelector('meta[name="robots"]')?.content ?? null,
+            visibleMainText: main.innerText.trim().replace(/\s+/g, ' ').slice(0, 400),
+            documentReadyState: document.readyState,
+            domInteractiveMs: Math.round(nav.domInteractive),
+            domCompleteMs: Math.round(nav.domComplete),
+            loadEventEndMs: Math.round(nav.loadEventEnd),
+            scriptResourceCount: resources.length,
+            scriptTransferBytes: resources.reduce((sum, entry) => sum + entry.transferSize, 0),
+            scripts: resources.map((entry) => ({
+              file: new URL(entry.name).pathname.split('/').at(-1),
+              transferBytes: entry.transferSize,
+              decodedBytes: entry.decodedBodySize,
+            })),
+          };
+        });
+        const canonical = data.canonicalUrl ? new URL(data.canonicalUrl) : null;
+        const robotsDirectives = (data.robots ?? '')
+          .split(/[,\s]+/)
+          .map((directive) => directive.trim().toLowerCase())
+          .filter(Boolean);
+        const invalidState = [];
+        if (response?.status() !== 200) invalidState.push(`HTTP ${response?.status() ?? 'no response'}`);
+        if (data.documentReadyState !== 'complete') invalidState.push(`readyState ${data.documentReadyState}`);
+        if (!data.headings.includes(route.expectedHeading)) {
+          invalidState.push(`headings ${JSON.stringify(data.headings)}`);
+        }
+        if (
+          canonical?.origin !== 'https://exilefoundry.app' ||
+          canonical.pathname !== route.path
+        ) {
+          invalidState.push(`canonical ${data.canonicalUrl ?? 'missing or invalid'}`);
+        }
+        if (robotsDirectives.includes('noindex')) invalidState.push(`robots ${data.robots}`);
+        if (failures.length) invalidState.push(`browser/request errors ${failures.join('; ')}`);
+        if (invalidState.length) throw new Error(invalidState.join('; '));
+
+        measurements.push({
+          route: route.name,
+          url: route.path,
+          iteration,
+          httpStatus: response.status(),
+          ...data,
+          pageErrors: failures,
+        });
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
         throw new Error(
-          `${route.name} failed: HTTP ${response?.status() ?? 'no response'}, ` +
-          `readyState ${data.documentReadyState}, headings ${JSON.stringify(data.headings)}, ` +
-          `canonical ${data.canonicalUrl}, robots ${data.robots}; ` +
-          `page errors: ${failures.join('; ') || 'none'}`,
+          `${route.name} sample ${iteration} failed: ${message}; ` +
+          `captured browser/request errors: ${failures.join('; ') || 'none'}`,
         );
+      } finally {
+        await context.close();
       }
-      measurements.push({
-        route: route.name,
-        url: route.path,
-        iteration,
-        httpStatus: response?.status() ?? null,
-        ...data,
-        pageErrors: failures,
-      });
-      await context.close();
     }
   }
   const files = await javascriptAssets(path.join(output, 'assets'));
