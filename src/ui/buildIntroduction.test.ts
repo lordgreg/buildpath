@@ -1,8 +1,31 @@
-import { createElement } from 'react';
+import { createElement, isValidElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Build } from '../core/builds/types.ts';
 import BuildIntroduction from './BuildIntroduction.tsx';
+
+function progressionLink(
+  node: ReactNode,
+): { onClick?: (event: { preventDefault: () => void }) => void } | null {
+  if (Array.isArray(node)) {
+    for (const child of node) {
+      const link = progressionLink(child);
+      if (link) return link;
+    }
+    return null;
+  }
+  if (
+    !isValidElement<{
+      href?: string;
+      onClick?: (event: { preventDefault: () => void }) => void;
+      children?: ReactNode;
+    }>(node)
+  ) {
+    return null;
+  }
+  if (node.props.href === '#guide') return node.props;
+  return progressionLink(node.props.children);
+}
 
 const build = {
   summary:
@@ -11,7 +34,7 @@ const build = {
   cons: [{ weight: 2, text: 'Needs single-target investment' }],
   guide: {
     summary: {
-      text: 'Detailed summary with measured figures.',
+      text: 'A distinct authored note explains the positioning. Keep the rare shield until fire sustain is ready. A cold caster freezes packs to stay safe.',
       status: 'signed',
       facts: [],
       factsHash: 'secret-summary-hash',
@@ -50,7 +73,10 @@ describe('BuildIntroduction', () => {
     expect(html).toContain('Needs single-target investment');
     expect(html).toContain('>Overview</h3>');
     expect(html).toContain('A cold caster freezes packs to stay safe. It trades some boss damage for clear mapping.');
-    expect(html).toContain('More build context');
+    expect(html).toContain('A distinct authored note explains the positioning.');
+    expect(html).toContain('Keep the rare shield until fire sustain is ready.');
+    expect(html).toContain('A cold caster freezes packs to stay safe.');
+    expect(html.match(/A cold caster freezes packs to stay safe\./g)).toHaveLength(1);
     expect(html).toContain('requires a defensive shield');
     expect(html).toContain('Step goals below carry the required swaps and gear checks');
     expect(html).toContain('href="#guide"');
@@ -58,6 +84,38 @@ describe('BuildIntroduction', () => {
     expect(html).toContain('focus-visible:ring-2');
     expect(html).toContain('How ratings work');
     expect(html).toContain('docs/RATINGS.md');
+    expect(html.indexOf('Keep the rare shield until fire sustain is ready.')).toBeLessThan(
+      html.indexOf('<details id="play-notes"'),
+    );
+  });
+
+  it('scrolls to progression without changing the selected build and step route', () => {
+    const route = {
+      hash: '#build=righteous-fire-chieftain&step=maps',
+      historyEntries: 3,
+    };
+    let prevented = false;
+    const scrollIntoView = vi.fn();
+    vi.stubGlobal('document', {
+      getElementById: vi.fn(() => ({ scrollIntoView })),
+    });
+    const link = progressionLink(BuildIntroduction({ build }));
+    expect(link?.onClick).toBeTypeOf('function');
+
+    link?.onClick?.({ preventDefault: () => { prevented = true; } });
+    if (!prevented) {
+      route.hash = '#guide';
+      route.historyEntries += 1;
+    }
+
+    expect(prevented).toBe(true);
+    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
+    expect(document.getElementById).toHaveBeenCalledWith('guide');
+    expect(route.hash).toBe('#build=righteous-fire-chieftain&step=maps');
+    expect(route.historyEntries).toBe(3);
+    // The unchanged location hash reloads to this build/step; no extra history
+    // entry means Back does not traverse a synthetic "#guide" route.
+    vi.unstubAllGlobals();
   });
 
   it('keeps optional authored play guidance accessible without internal statuses or claim hashes', () => {

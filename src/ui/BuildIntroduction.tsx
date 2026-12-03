@@ -39,6 +39,35 @@ function overviewPreview(text: string): { preview: string; rest: string } {
   return { preview: text, rest: '' };
 }
 
+function sentences(text: string): string[] {
+  const result: string[] = [];
+  let start = 0;
+  for (let index = 0; index < text.length; index += 1) {
+    if (!'.!?'.includes(text[index] ?? '')) continue;
+    if (index > 0 && /\d/.test(text[index - 1] ?? '') && /\d/.test(text[index + 1] ?? '')) {
+      continue;
+    }
+    if (index + 1 < text.length && !/\s/.test(text[index + 1] ?? '')) continue;
+    const sentence = text.slice(start, index + 1).trim();
+    if (sentence) result.push(sentence);
+    start = index + 1;
+  }
+  const remainder = text.slice(start).trim();
+  if (remainder) result.push(remainder);
+  return result;
+}
+
+function scrollToSection(
+  event: { preventDefault: () => void },
+  sectionId: string,
+  scroll: (id: string) => void = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  },
+) {
+  event.preventDefault();
+  scroll(sectionId);
+}
+
 function PlayNotes({ guide }: { guide: NonNullable<Build['guide']> }) {
   const sections = (['leveling', 'maps', 'bossing'] as const).filter((id) =>
     guide[id].text.trim(),
@@ -83,6 +112,14 @@ export default function BuildIntroduction({
   build: Pick<Build, 'summary' | 'pros' | 'cons' | 'guide'>;
 }) {
   const overview = overviewPreview(build.summary);
+  const summarySentences = new Set(
+    sentences(build.summary).map((sentence) => sentence.toLowerCase()),
+  );
+  const guideSummary = build.guide
+    ? sentences(build.guide.summary.text)
+        .filter((sentence) => !summarySentences.has(sentence.toLowerCase()))
+        .join(' ')
+    : '';
   return (
     <section
       id="introduction"
@@ -98,6 +135,7 @@ export default function BuildIntroduction({
         </h2>
         <a
           href="#guide"
+          onClick={(event) => scrollToSection(event, 'guide')}
           className="inline-flex min-h-10 items-center rounded-lg border border-gold-400/40 bg-gold-400/[0.05] px-3 py-2 text-xs font-medium text-gold-200 transition-colors hover:border-gold-400/70 hover:bg-gold-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
         >
           Jump to progression guide <span aria-hidden="true" className="ml-1">↓</span>
@@ -172,12 +210,14 @@ export default function BuildIntroduction({
           {overview.preview}
         </p>
         {overview.rest && (
-          <details className="group mt-2">
-            <summary className="inline-flex min-h-8 cursor-pointer items-center text-[11px] text-zinc-500 underline-offset-2 hover:text-zinc-200 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400">
-              More build context
-            </summary>
-            <p className="mt-1 text-xs leading-relaxed text-zinc-400">{overview.rest}</p>
-          </details>
+          <p className="mt-2 max-w-3xl text-xs leading-relaxed text-zinc-400">
+            {overview.rest}
+          </p>
+        )}
+        {guideSummary && (
+          <p className="mt-2 max-w-3xl text-xs leading-relaxed text-zinc-400">
+            {guideSummary}
+          </p>
         )}
       </section>
 
