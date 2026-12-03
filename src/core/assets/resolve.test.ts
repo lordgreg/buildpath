@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { createEmptyRegistry } from './compile';
 import { locatorKey, type AssetLocator, type AssetPolicy } from './permissions';
 import { localAssetUrl, resolveAsset } from './resolve';
-import { constructResolvedDescriptor, selectValidatedRepresentation } from './resolve-internals';
+import {
+  constructResolvedDescriptor,
+  locatorCandidates,
+  selectValidatedRepresentation,
+} from './resolve-internals';
 
 const request = {
   game: 'poe1' as const,
@@ -81,6 +85,27 @@ describe('asset resolver', () => {
       ...request,
       operations: ['execute'] as never,
     }).descriptor.kind).toBe('placeholder');
+  });
+
+  it('does not resolve a local asset for a sparse operation request with the empty trusted policy', () => {
+    const { registry, locators } = setup();
+    const result = resolveAsset(registry, locators, {
+      ...request,
+      operations: new Array(1) as never,
+    });
+
+    expect(result.descriptor.kind).toBe('placeholder');
+    expect(result.descriptor).not.toHaveProperty('localPath');
+    expect(result.descriptor).not.toHaveProperty('remoteUrl');
+  });
+
+  it('keeps candidate kinds internal when locator data includes a kind property', () => {
+    const candidates = locatorCandidates({
+      local: { path: 'assets/sword.png', source: 'ggg', kind: 'remote' } as never,
+      remote: { url: 'https://art.example/sword.png', source: 'ggg', kind: 'local' } as never,
+    });
+
+    expect(candidates.map(({ kind }) => kind)).toEqual(['local', 'remote']);
   });
 
   it.each([null, undefined, 'display', { operation: 'display' }])(

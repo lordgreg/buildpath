@@ -9,7 +9,11 @@ import {
   type AssetPolicy,
 } from './permissions';
 import { createPlaceholder, type AssetDescriptor, type AssetEntityType } from './placeholders';
-import { constructResolvedDescriptor, selectValidatedRepresentation } from './resolve-internals';
+import {
+  constructResolvedDescriptor,
+  locatorCandidates,
+  selectValidatedRepresentation,
+} from './resolve-internals';
 
 export interface ResolveAssetRequest {
   game: GameId;
@@ -72,11 +76,7 @@ export function resolveAsset(
       : 'requested variant is missing or has invalid representation');
   }
 
-  for (const candidate of [
-    locator.local && { kind: 'local' as const, ...locator.local },
-    locator.remote && { kind: 'remote' as const, ...locator.remote },
-  ]) {
-    if (!candidate) continue;
+  for (const candidate of locatorCandidates(locator)) {
     if (candidate.kind === 'local' && !isSafeRelativePath(candidate.path)) continue;
     const decisions = decideOperations(trustedPolicy, candidate.source, request.operations);
     if (!decisions.every((decision) => decision.state === 'allowed')) continue;
@@ -94,7 +94,7 @@ export function resolveAsset(
 function isValidOperations(operations: unknown): operations is readonly AssetOperation[] {
   return Array.isArray(operations)
     && operations.length > 0
-    && operations.every((operation) => assetOperations.includes(operation as AssetOperation));
+    && Array.from(operations).every((operation) => assetOperations.includes(operation as AssetOperation));
 }
 
 function isSafeRelativePath(path: string): boolean {
