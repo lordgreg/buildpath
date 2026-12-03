@@ -12,6 +12,7 @@ import {
 } from '../sync/fileSystem.ts';
 import { autoBuildName } from '../core/filter/name.ts';
 import { THEMES } from '../core/filter/themes.ts';
+import { ECONOMY } from '../core/data/economy.ts';
 import {
   FILTER_PREFIX,
   LEGACY_FILTER_PREFIXES,
@@ -119,6 +120,24 @@ type Copied = 'code' | null;
 
 function cx(...parts: (string | false | undefined)[]): string {
   return parts.filter(Boolean).join(' ');
+}
+
+/**
+ * Generated presets rank rules by committed economy tiers. This note names the
+ * league behind those tiers and makes clear they are a snapshot, not live prices.
+ */
+export function EconomyTierNote() {
+  return (
+    <p
+      role="note"
+      aria-label="Economy tier snapshot"
+      className="mt-3 text-[11px] leading-relaxed text-zinc-600"
+    >
+      <span className="font-medium text-zinc-400">Economy snapshot:</span>{' '}
+      {ECONOMY.league.name} tiers applied offline. Snapshot values, not live
+      prices.
+    </p>
+  );
 }
 
 function OptionButton({
@@ -1255,6 +1274,7 @@ function Poe1Wizard({
                   {copied === 'code' ? 'Copied' : 'Copy code'}
                 </button>
               </div>
+              {state.mode !== 'scratch' && <EconomyTierNote />}
               <div className="mt-2 flex flex-wrap gap-2">
                 <input
                   aria-label="Paste a build code"
