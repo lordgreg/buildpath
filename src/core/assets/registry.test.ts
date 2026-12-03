@@ -685,6 +685,26 @@ describe('asset registry: addAssetToRegistry', () => {
     expect(registry.aliasMap).toEqual(beforeAliases);
   });
 
+  it('rejects an id that collides with an existing same-game alias without mutation', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    const existing = createPoe1Asset({ id: 'existing', aliases: ['reserved-id'] });
+    registry.assets.get(poe1)!.set(existing.id, existing);
+    registry.aliasMap.set('reserved-id', [poe1, existing.id]);
+    const beforeAssets = new Map([...registry.assets].map(([game, assets]) => [game, new Map(assets)]));
+    const beforeAliases = new Map(registry.aliasMap);
+
+    expect(addAssetToRegistry(registry, createPoe1Asset({ id: 'reserved-id' }))).toEqual([
+      expect.objectContaining({
+        code: AssetErrorCode.DuplicateAlias,
+        alias: 'reserved-id',
+        game: poe1,
+        message: 'asset id "reserved-id" conflicts with an existing alias within game poe1',
+      }),
+    ]);
+    expect(registry.assets).toEqual(beforeAssets);
+    expect(registry.aliasMap).toEqual(beforeAliases);
+  });
+
   it('allows cross-game aliases but resolves ambiguous aliases to null', () => {
     const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
     expect(addAssetToRegistry(registry, createPoe1Asset({ id: 'one', aliases: ['shared'] }))).toEqual([]);

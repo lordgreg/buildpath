@@ -254,6 +254,14 @@ export function addAssetToRegistry(
   }
   const aliasErrors: AssetError[] = [];
   const seenAliases = new Set<string>();
+  if ([...gameMap.values()].some((existing) => existing.aliases?.includes(asset.id))) {
+    aliasErrors.push({
+      code: AssetErrorCode.DuplicateAlias,
+      message: `asset id "${asset.id}" conflicts with an existing alias within game ${asset.game}`,
+      alias: asset.id,
+      game: asset.game,
+    });
+  }
   for (const alias of asset.aliases ?? []) {
     if (seenAliases.has(alias)) {
       aliasErrors.push({ code: AssetErrorCode.DuplicateAlias, message: `duplicate alias "${alias}" within asset ${asset.id}`, alias, game: asset.game });
