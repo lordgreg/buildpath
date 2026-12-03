@@ -612,7 +612,7 @@
           "name": "Covens"
         },
         "capturedAt": "2026-12-03T12:37:18.405Z",
-        "provenance": "captured",
+        "provenance": "mixed",
         "source": "https://poe.ninja/poe1/builds/covens",
         "skills": [
           {
@@ -625,14 +625,18 @@
               "Scion"
             ],
             "leveling": true,
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 12,
             "topAscendancies": [
               "deadeye",
               "pathfinder",
               "champion"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 12,
+            "seedAscendancyShares": {
               "deadeye": 55,
               "pathfinder": 30,
               "champion": 15
@@ -657,7 +661,14 @@
               "pathfinder": 4
             },
             "playShare": 7,
-            "leveling": true
+            "leveling": true,
+            "dataProvenance": {
+              "kind": "captured",
+              "capturedAt": "2026-12-03T12:37:18.405Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "playShareCapturedAt": "2026-12-03T12:37:18.405Z",
+            "ascendancySharesCapturedAt": "2026-12-03T12:37:18.405Z"
           },
           {
             "id": "hexblast",
@@ -669,14 +680,18 @@
               "Templar"
             ],
             "leveling": true,
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 6,
             "topAscendancies": [
               "occultist",
               "trickster",
               "saboteur"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 6,
+            "seedAscendancyShares": {
               "occultist": 55,
               "trickster": 30,
               "saboteur": 15
@@ -712,7 +727,20 @@
               "itemClasses": [
                 "Sceptre"
               ]
-            }
+            },
+            "dataProvenance": {
+              "kind": "captured",
+              "capturedAt": "2026-12-03T12:37:18.405Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 7,
+            "seedAscendancyShares": {
+              "inquisitor": 55,
+              "chieftain": 30,
+              "elementalist": 15
+            },
+            "playShareCapturedAt": "2026-12-03T12:37:18.405Z",
+            "ascendancySharesCapturedAt": "2026-12-03T12:37:18.405Z"
           },
           {
             "id": "summon-skeletons",
@@ -724,14 +752,18 @@
               "Scion"
             ],
             "leveling": true,
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 5,
             "topAscendancies": [
               "necromancer",
               "guardian",
               "ascendant"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 5,
+            "seedAscendancyShares": {
               "necromancer": 55,
               "guardian": 30,
               "ascendant": 15
@@ -747,14 +779,18 @@
               "Shadow"
             ],
             "leveling": true,
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 5,
             "topAscendancies": [
               "pathfinder",
               "deadeye",
               "trickster"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 5,
+            "seedAscendancyShares": {
               "pathfinder": 55,
               "deadeye": 30,
               "trickster": 15
@@ -780,7 +816,20 @@
               "juggernaut": 6
             },
             "playShare": 4,
-            "leveling": true
+            "leveling": true,
+            "dataProvenance": {
+              "kind": "captured",
+              "capturedAt": "2026-12-03T12:37:18.405Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 2,
+            "seedAscendancyShares": {
+              "necromancer": 55,
+              "guardian": 30,
+              "ascendant": 15
+            },
+            "playShareCapturedAt": "2026-12-03T12:37:18.405Z",
+            "ascendancySharesCapturedAt": "2026-12-03T12:37:18.405Z"
           },
           {
             "id": "boneshatter",
@@ -798,14 +847,18 @@
               ]
             },
             "offhand": null,
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 4,
             "topAscendancies": [
               "juggernaut",
               "slayer",
               "chieftain"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 4,
+            "seedAscendancyShares": {
               "juggernaut": 55,
               "slayer": 30,
               "chieftain": 15
@@ -836,7 +889,20 @@
                 "Two Hand Sword"
               ]
             },
-            "offhand": null
+            "offhand": null,
+            "dataProvenance": {
+              "kind": "captured",
+              "capturedAt": "2026-12-03T12:37:18.405Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 2,
+            "seedAscendancyShares": {
+              "slayer": 55,
+              "champion": 30,
+              "berserker": 15
+            },
+            "playShareCapturedAt": "2026-12-03T12:37:18.405Z",
+            "ascendancySharesCapturedAt": "2026-12-03T12:37:18.405Z"
           },
           {
             "id": "ethereal-knives",
@@ -858,7 +924,14 @@
               "deadeye": 7
             },
             "playShare": 4,
-            "leveling": true
+            "leveling": true,
+            "dataProvenance": {
+              "kind": "captured",
+              "capturedAt": "2026-12-03T12:37:18.405Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "playShareCapturedAt": "2026-12-03T12:37:18.405Z",
+            "ascendancySharesCapturedAt": "2026-12-03T12:37:18.405Z"
           },
           {
             "id": "raise-spectre",
@@ -880,7 +953,20 @@
               "guardian": 7
             },
             "playShare": 4,
-            "leveling": true
+            "leveling": true,
+            "dataProvenance": {
+              "kind": "captured",
+              "capturedAt": "2026-12-03T12:37:18.405Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 3,
+            "seedAscendancyShares": {
+              "necromancer": 55,
+              "guardian": 30,
+              "ascendant": 15
+            },
+            "playShareCapturedAt": "2026-12-03T12:37:18.405Z",
+            "ascendancySharesCapturedAt": "2026-12-03T12:37:18.405Z"
           },
           {
             "id": "splitting-steel",
@@ -897,14 +983,18 @@
                 "One Hand Sword"
               ]
             },
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 4,
             "topAscendancies": [
               "champion",
               "slayer",
               "ascendant"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 4,
+            "seedAscendancyShares": {
               "champion": 55,
               "slayer": 30,
               "ascendant": 15
@@ -920,14 +1010,18 @@
               "Scion"
             ],
             "leveling": true,
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 4,
             "topAscendancies": [
               "deadeye",
               "pathfinder",
               "warden"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 4,
+            "seedAscendancyShares": {
               "deadeye": 55,
               "pathfinder": 30,
               "warden": 15
@@ -952,7 +1046,20 @@
               "luminary": 0.2
             },
             "playShare": 3,
-            "leveling": true
+            "leveling": true,
+            "dataProvenance": {
+              "kind": "captured",
+              "capturedAt": "2026-12-03T12:37:18.405Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 1,
+            "seedAscendancyShares": {
+              "necromancer": 55,
+              "guardian": 30,
+              "ascendant": 15
+            },
+            "playShareCapturedAt": "2026-12-03T12:37:18.405Z",
+            "ascendancySharesCapturedAt": "2026-12-03T12:37:18.405Z"
           },
           {
             "id": "arc",
@@ -964,14 +1071,18 @@
               "Shadow"
             ],
             "leveling": true,
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 3,
             "topAscendancies": [
               "elementalist",
               "inquisitor",
               "hierophant"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 3,
+            "seedAscendancyShares": {
               "elementalist": 55,
               "inquisitor": 30,
               "hierophant": 15
@@ -1002,7 +1113,20 @@
                 "Two Hand Sword"
               ]
             },
-            "offhand": null
+            "offhand": null,
+            "dataProvenance": {
+              "kind": "captured",
+              "capturedAt": "2026-12-03T12:37:18.405Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 8,
+            "seedAscendancyShares": {
+              "slayer": 55,
+              "champion": 30,
+              "berserker": 15
+            },
+            "playShareCapturedAt": "2026-12-03T12:37:18.405Z",
+            "ascendancySharesCapturedAt": "2026-12-03T12:37:18.405Z"
           },
           {
             "id": "detonate-dead",
@@ -1014,14 +1138,18 @@
               "Scion"
             ],
             "leveling": true,
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 3,
             "topAscendancies": [
               "elementalist",
               "inquisitor",
               "necromancer"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 3,
+            "seedAscendancyShares": {
               "elementalist": 55,
               "inquisitor": 30,
               "necromancer": 15
@@ -1047,7 +1175,14 @@
               "inquisitor": 0.2
             },
             "playShare": 3,
-            "leveling": true
+            "leveling": true,
+            "dataProvenance": {
+              "kind": "captured",
+              "capturedAt": "2026-12-03T12:37:18.405Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "playShareCapturedAt": "2026-12-03T12:37:18.405Z",
+            "ascendancySharesCapturedAt": "2026-12-03T12:37:18.405Z"
           },
           {
             "id": "frost-blades",
@@ -1064,14 +1199,18 @@
                 "Claw"
               ]
             },
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 3,
             "topAscendancies": [
               "trickster",
               "warden",
               "deadeye"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 3,
+            "seedAscendancyShares": {
               "trickster": 55,
               "warden": 30,
               "deadeye": 15
@@ -1096,7 +1235,20 @@
               "hierophant": 2
             },
             "playShare": 3,
-            "leveling": true
+            "leveling": true,
+            "dataProvenance": {
+              "kind": "captured",
+              "capturedAt": "2026-12-03T12:37:18.405Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 1,
+            "seedAscendancyShares": {
+              "elementalist": 55,
+              "inquisitor": 30,
+              "hierophant": 15
+            },
+            "playShareCapturedAt": "2026-12-03T12:37:18.405Z",
+            "ascendancySharesCapturedAt": "2026-12-03T12:37:18.405Z"
           },
           {
             "id": "storm-burst-of-repulsion",
@@ -1117,7 +1269,20 @@
               "assassin": 0.3
             },
             "playShare": 3,
-            "leveling": true
+            "leveling": true,
+            "dataProvenance": {
+              "kind": "captured",
+              "capturedAt": "2026-12-03T12:37:18.405Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 2,
+            "seedAscendancyShares": {
+              "elementalist": 55,
+              "occultist": 30,
+              "inquisitor": 15
+            },
+            "playShareCapturedAt": "2026-12-03T12:37:18.405Z",
+            "ascendancySharesCapturedAt": "2026-12-03T12:37:18.405Z"
           },
           {
             "id": "void-shockwave",
@@ -1144,7 +1309,20 @@
                 "Two Hand Mace"
               ]
             },
-            "offhand": null
+            "offhand": null,
+            "dataProvenance": {
+              "kind": "captured",
+              "capturedAt": "2026-12-03T12:37:18.405Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 2,
+            "seedAscendancyShares": {
+              "juggernaut": 55,
+              "berserker": 30,
+              "chieftain": 15
+            },
+            "playShareCapturedAt": "2026-12-03T12:37:18.405Z",
+            "ascendancySharesCapturedAt": "2026-12-03T12:37:18.405Z"
           },
           {
             "id": "explosive-trap",
@@ -1161,14 +1339,18 @@
                 "Wand"
               ]
             },
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 2,
             "topAscendancies": [
               "saboteur",
               "trickster",
               "pathfinder"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 2,
+            "seedAscendancyShares": {
               "saboteur": 55,
               "trickster": 30,
               "pathfinder": 15
@@ -1184,14 +1366,18 @@
               "Shadow"
             ],
             "leveling": true,
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 2,
             "topAscendancies": [
               "deadeye",
               "warden",
               "pathfinder"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 2,
+            "seedAscendancyShares": {
               "deadeye": 55,
               "warden": 30,
               "pathfinder": 15
@@ -1212,14 +1398,18 @@
                 "One Hand Sword"
               ]
             },
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 2,
             "topAscendancies": [
               "champion",
               "warden",
               "slayer"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 2,
+            "seedAscendancyShares": {
               "champion": 55,
               "warden": 30,
               "slayer": 15
@@ -1240,14 +1430,18 @@
                 "Sceptre"
               ]
             },
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 2,
             "topAscendancies": [
               "inquisitor",
               "elementalist",
               "hierophant"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 2,
+            "seedAscendancyShares": {
               "inquisitor": 55,
               "elementalist": 30,
               "hierophant": 15
@@ -1268,14 +1462,18 @@
                 "One Hand Sword"
               ]
             },
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 2,
             "topAscendancies": [
               "champion",
               "slayer",
               "juggernaut"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 2,
+            "seedAscendancyShares": {
               "champion": 55,
               "slayer": 30,
               "juggernaut": 15
@@ -1296,14 +1494,18 @@
                 "Claw"
               ]
             },
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 2,
             "topAscendancies": [
               "trickster",
               "deadeye",
               "pathfinder"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 2,
+            "seedAscendancyShares": {
               "trickster": 55,
               "deadeye": 30,
               "pathfinder": 15
@@ -1324,14 +1526,18 @@
                 "Claw"
               ]
             },
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 1,
             "topAscendancies": [
               "trickster",
               "pathfinder",
               "deadeye"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 1,
+            "seedAscendancyShares": {
               "trickster": 55,
               "pathfinder": 30,
               "deadeye": 15
@@ -1352,14 +1558,18 @@
                 "One Hand Sword"
               ]
             },
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 1,
             "topAscendancies": [
               "slayer",
               "trickster",
               "deadeye"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 1,
+            "seedAscendancyShares": {
               "slayer": 55,
               "trickster": 30,
               "deadeye": 15
@@ -1375,14 +1585,18 @@
               "Scion"
             ],
             "leveling": true,
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 1,
             "topAscendancies": [
               "necromancer",
               "guardian",
               "ascendant"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 1,
+            "seedAscendancyShares": {
               "necromancer": 55,
               "guardian": 30,
               "ascendant": 15
@@ -1403,14 +1617,18 @@
                 "One Hand Sword"
               ]
             },
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 1,
             "topAscendancies": [
               "champion",
               "slayer",
               "juggernaut"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 1,
+            "seedAscendancyShares": {
               "champion": 55,
               "slayer": 30,
               "juggernaut": 15
@@ -1426,14 +1644,18 @@
               "Scion"
             ],
             "leveling": true,
-            "note": "Retained from the seed snapshot captured 2026-11-21; not measured on 2026-12-03.",
-            "playShare": 1,
             "topAscendancies": [
               "necromancer",
               "guardian",
               "ascendant"
             ],
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/covens"
+            },
+            "seedWeight": 1,
+            "seedAscendancyShares": {
               "necromancer": 55,
               "guardian": 30,
               "ascendant": 15
@@ -1465,9 +1687,14 @@
               "pathfinder",
               "champion"
             ],
-            "playShare": 12,
             "leveling": true,
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 12,
+            "seedAscendancyShares": {
               "deadeye": 55,
               "pathfinder": 30,
               "champion": 15
@@ -1487,7 +1714,6 @@
               "champion",
               "berserker"
             ],
-            "playShare": 8,
             "leveling": true,
             "weapon": {
               "itemClasses": [
@@ -1495,7 +1721,13 @@
               ]
             },
             "offhand": null,
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 8,
+            "seedAscendancyShares": {
               "slayer": 55,
               "champion": 30,
               "berserker": 15
@@ -1515,14 +1747,19 @@
               "chieftain",
               "elementalist"
             ],
-            "playShare": 7,
             "leveling": true,
             "weapon": {
               "itemClasses": [
                 "Sceptre"
               ]
             },
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 7,
+            "seedAscendancyShares": {
               "inquisitor": 55,
               "chieftain": 30,
               "elementalist": 15
@@ -1542,9 +1779,14 @@
               "trickster",
               "saboteur"
             ],
-            "playShare": 6,
             "leveling": true,
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 6,
+            "seedAscendancyShares": {
               "occultist": 55,
               "trickster": 30,
               "saboteur": 15
@@ -1564,9 +1806,14 @@
               "guardian",
               "ascendant"
             ],
-            "playShare": 5,
             "leveling": true,
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 5,
+            "seedAscendancyShares": {
               "necromancer": 55,
               "guardian": 30,
               "ascendant": 15
@@ -1586,9 +1833,14 @@
               "deadeye",
               "trickster"
             ],
-            "playShare": 5,
             "leveling": true,
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 5,
+            "seedAscendancyShares": {
               "pathfinder": 55,
               "deadeye": 30,
               "trickster": 15
@@ -1608,7 +1860,6 @@
               "slayer",
               "chieftain"
             ],
-            "playShare": 4,
             "leveling": true,
             "weapon": {
               "itemClasses": [
@@ -1616,7 +1867,13 @@
               ]
             },
             "offhand": null,
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 4,
+            "seedAscendancyShares": {
               "juggernaut": 55,
               "slayer": 30,
               "chieftain": 15
@@ -1636,14 +1893,19 @@
               "slayer",
               "ascendant"
             ],
-            "playShare": 4,
             "leveling": true,
             "weapon": {
               "itemClasses": [
                 "One Hand Sword"
               ]
             },
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 4,
+            "seedAscendancyShares": {
               "champion": 55,
               "slayer": 30,
               "ascendant": 15
@@ -1663,9 +1925,14 @@
               "pathfinder",
               "warden"
             ],
-            "playShare": 4,
             "leveling": true,
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 4,
+            "seedAscendancyShares": {
               "deadeye": 55,
               "pathfinder": 30,
               "warden": 15
@@ -1685,14 +1952,19 @@
               "warden",
               "deadeye"
             ],
-            "playShare": 3,
             "leveling": true,
             "weapon": {
               "itemClasses": [
                 "Claw"
               ]
             },
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 3,
+            "seedAscendancyShares": {
               "trickster": 55,
               "warden": 30,
               "deadeye": 15
@@ -1712,9 +1984,14 @@
               "guardian",
               "ascendant"
             ],
-            "playShare": 3,
             "leveling": true,
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 3,
+            "seedAscendancyShares": {
               "necromancer": 55,
               "guardian": 30,
               "ascendant": 15
@@ -1734,9 +2011,14 @@
               "inquisitor",
               "necromancer"
             ],
-            "playShare": 3,
             "leveling": true,
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 3,
+            "seedAscendancyShares": {
               "elementalist": 55,
               "inquisitor": 30,
               "necromancer": 15
@@ -1756,9 +2038,14 @@
               "inquisitor",
               "hierophant"
             ],
-            "playShare": 3,
             "leveling": true,
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 3,
+            "seedAscendancyShares": {
               "elementalist": 55,
               "inquisitor": 30,
               "hierophant": 15
@@ -1778,9 +2065,14 @@
               "warden",
               "pathfinder"
             ],
-            "playShare": 2,
             "leveling": true,
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 2,
+            "seedAscendancyShares": {
               "deadeye": 55,
               "warden": 30,
               "pathfinder": 15
@@ -1800,14 +2092,19 @@
               "warden",
               "slayer"
             ],
-            "playShare": 2,
             "leveling": true,
             "weapon": {
               "itemClasses": [
                 "One Hand Sword"
               ]
             },
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 2,
+            "seedAscendancyShares": {
               "champion": 55,
               "warden": 30,
               "slayer": 15
@@ -1827,14 +2124,19 @@
               "trickster",
               "pathfinder"
             ],
-            "playShare": 2,
             "leveling": true,
             "weapon": {
               "itemClasses": [
                 "Wand"
               ]
             },
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 2,
+            "seedAscendancyShares": {
               "saboteur": 55,
               "trickster": 30,
               "pathfinder": 15
@@ -1854,14 +2156,19 @@
               "deadeye",
               "pathfinder"
             ],
-            "playShare": 2,
             "leveling": true,
             "weapon": {
               "itemClasses": [
                 "Claw"
               ]
             },
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 2,
+            "seedAscendancyShares": {
               "trickster": 55,
               "deadeye": 30,
               "pathfinder": 15
@@ -1881,14 +2188,19 @@
               "pathfinder",
               "deadeye"
             ],
-            "playShare": 1,
             "leveling": true,
             "weapon": {
               "itemClasses": [
                 "Claw"
               ]
             },
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 1,
+            "seedAscendancyShares": {
               "trickster": 55,
               "pathfinder": 30,
               "deadeye": 15
@@ -1908,9 +2220,14 @@
               "guardian",
               "ascendant"
             ],
-            "playShare": 1,
             "leveling": true,
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 1,
+            "seedAscendancyShares": {
               "necromancer": 55,
               "guardian": 30,
               "ascendant": 15
@@ -1930,9 +2247,14 @@
               "guardian",
               "ascendant"
             ],
-            "playShare": 1,
             "leveling": true,
-            "ascendancyShares": {
+            "dataProvenance": {
+              "kind": "seed",
+              "capturedAt": "2026-11-21T00:00:00Z",
+              "source": "https://poe.ninja/poe1/builds/standard"
+            },
+            "seedWeight": 1,
+            "seedAscendancyShares": {
               "necromancer": 55,
               "guardian": 30,
               "ascendant": 15
@@ -2979,5 +3301,5 @@
       }
     }
   },
-  "version": "23489e2a0883"
+  "version": "d91f91280365"
 }

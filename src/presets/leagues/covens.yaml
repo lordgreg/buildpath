@@ -3,7 +3,7 @@ league:
   id: covens
   name: Covens
 capturedAt: 2026-12-03T12:37:18.405Z
-provenance: captured
+provenance: mixed
 source: https://poe.ninja/poe1/builds/covens
 skills:
   - id: lightning-arrow
@@ -14,14 +14,16 @@ skills:
       - Duelist
       - Scion
     leveling: true
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 12
     topAscendancies:
       - deadeye
       - pathfinder
       - champion
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 12
+    seedAscendancyShares:
       deadeye: 55
       pathfinder: 30
       champion: 15
@@ -41,6 +43,12 @@ skills:
       pathfinder: 4
     playShare: 7
     leveling: true
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
   - id: hexblast
     name: Hexblast
     family: caster
@@ -49,14 +57,16 @@ skills:
       - Shadow
       - Templar
     leveling: true
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 6
     topAscendancies:
       - occultist
       - trickster
       - saboteur
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 6
+    seedAscendancyShares:
       occultist: 55
       trickster: 30
       saboteur: 15
@@ -85,6 +95,17 @@ skills:
     weapon:
       itemClasses:
         - Sceptre
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 7
+    seedAscendancyShares:
+      inquisitor: 55
+      chieftain: 30
+      elementalist: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
   - id: summon-skeletons
     name: Summon Skeletons
     family: minion
@@ -93,14 +114,16 @@ skills:
       - Templar
       - Scion
     leveling: true
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 5
     topAscendancies:
       - necromancer
       - guardian
       - ascendant
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 5
+    seedAscendancyShares:
       necromancer: 55
       guardian: 30
       ascendant: 15
@@ -112,14 +135,16 @@ skills:
       - Duelist
       - Shadow
     leveling: true
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 5
     topAscendancies:
       - pathfinder
       - deadeye
       - trickster
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 5
+    seedAscendancyShares:
       pathfinder: 55
       deadeye: 30
       trickster: 15
@@ -140,6 +165,17 @@ skills:
       juggernaut: 6
     playShare: 4
     leveling: true
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
+      necromancer: 55
+      guardian: 30
+      ascendant: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
   - id: boneshatter
     name: Boneshatter
     family: melee
@@ -152,14 +188,16 @@ skills:
       itemClasses:
         - Two Hand Axe
     offhand: null
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 4
     topAscendancies:
       - juggernaut
       - slayer
       - chieftain
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 4
+    seedAscendancyShares:
       juggernaut: 55
       slayer: 30
       chieftain: 15
@@ -183,6 +221,17 @@ skills:
       itemClasses:
         - Two Hand Sword
     offhand: null
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
+      slayer: 55
+      champion: 30
+      berserker: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
   - id: ethereal-knives
     name: Ethereal Knives
     family: caster
@@ -200,6 +249,12 @@ skills:
       deadeye: 7
     playShare: 4
     leveling: true
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
   - id: raise-spectre
     name: Raise Spectre
     family: minion
@@ -217,6 +272,17 @@ skills:
       guardian: 7
     playShare: 4
     leveling: true
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 3
+    seedAscendancyShares:
+      necromancer: 55
+      guardian: 30
+      ascendant: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
   - id: splitting-steel
     name: Splitting Steel
     family: melee
@@ -228,14 +294,16 @@ skills:
     weapon:
       itemClasses:
         - One Hand Sword
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 4
     topAscendancies:
       - champion
       - slayer
       - ascendant
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 4
+    seedAscendancyShares:
       champion: 55
       slayer: 30
       ascendant: 15
@@ -247,14 +315,16 @@ skills:
       - Duelist
       - Scion
     leveling: true
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 4
     topAscendancies:
       - deadeye
       - pathfinder
       - warden
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 4
+    seedAscendancyShares:
       deadeye: 55
       pathfinder: 30
       warden: 15
@@ -274,6 +344,17 @@ skills:
       luminary: 0.2
     playShare: 3
     leveling: true
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 1
+    seedAscendancyShares:
+      necromancer: 55
+      guardian: 30
+      ascendant: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
   - id: arc
     name: Arc
     family: caster
@@ -282,14 +363,16 @@ skills:
       - Templar
       - Shadow
     leveling: true
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 3
     topAscendancies:
       - elementalist
       - inquisitor
       - hierophant
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 3
+    seedAscendancyShares:
       elementalist: 55
       inquisitor: 30
       hierophant: 15
@@ -313,6 +396,17 @@ skills:
       itemClasses:
         - Two Hand Sword
     offhand: null
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 8
+    seedAscendancyShares:
+      slayer: 55
+      champion: 30
+      berserker: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
   - id: detonate-dead
     name: Detonate Dead
     family: caster
@@ -321,14 +415,16 @@ skills:
       - Templar
       - Scion
     leveling: true
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 3
     topAscendancies:
       - elementalist
       - inquisitor
       - necromancer
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 3
+    seedAscendancyShares:
       elementalist: 55
       inquisitor: 30
       necromancer: 15
@@ -349,6 +445,12 @@ skills:
       inquisitor: 0.2
     playShare: 3
     leveling: true
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
   - id: frost-blades
     name: Frost Blades
     family: hybrid
@@ -360,14 +462,16 @@ skills:
     weapon:
       itemClasses:
         - Claw
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 3
     topAscendancies:
       - trickster
       - warden
       - deadeye
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 3
+    seedAscendancyShares:
       trickster: 55
       warden: 30
       deadeye: 15
@@ -387,6 +491,17 @@ skills:
       hierophant: 2
     playShare: 3
     leveling: true
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 1
+    seedAscendancyShares:
+      elementalist: 55
+      inquisitor: 30
+      hierophant: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
   - id: storm-burst-of-repulsion
     name: Storm Burst of Repulsion
     family: caster
@@ -403,6 +518,17 @@ skills:
       assassin: 0.3
     playShare: 3
     leveling: true
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
+      elementalist: 55
+      occultist: 30
+      inquisitor: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
   - id: void-shockwave
     name: Void Shockwave
     family: melee
@@ -423,6 +549,17 @@ skills:
       itemClasses:
         - Two Hand Mace
     offhand: null
+    dataProvenance:
+      kind: captured
+      capturedAt: 2026-12-03T12:37:18.405Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
+      juggernaut: 55
+      berserker: 30
+      chieftain: 15
+    playShareCapturedAt: 2026-12-03T12:37:18.405Z
+    ascendancySharesCapturedAt: 2026-12-03T12:37:18.405Z
   - id: explosive-trap
     name: Explosive Trap
     family: hybrid
@@ -434,14 +571,16 @@ skills:
     weapon:
       itemClasses:
         - Wand
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 2
     topAscendancies:
       - saboteur
       - trickster
       - pathfinder
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
       saboteur: 55
       trickster: 30
       pathfinder: 15
@@ -453,14 +592,16 @@ skills:
       - Duelist
       - Shadow
     leveling: true
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 2
     topAscendancies:
       - deadeye
       - warden
       - pathfinder
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
       deadeye: 55
       warden: 30
       pathfinder: 15
@@ -475,14 +616,16 @@ skills:
     weapon:
       itemClasses:
         - One Hand Sword
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 2
     topAscendancies:
       - champion
       - warden
       - slayer
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
       champion: 55
       warden: 30
       slayer: 15
@@ -497,14 +640,16 @@ skills:
     weapon:
       itemClasses:
         - Sceptre
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 2
     topAscendancies:
       - inquisitor
       - elementalist
       - hierophant
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
       inquisitor: 55
       elementalist: 30
       hierophant: 15
@@ -519,14 +664,16 @@ skills:
     weapon:
       itemClasses:
         - One Hand Sword
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 2
     topAscendancies:
       - champion
       - slayer
       - juggernaut
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
       champion: 55
       slayer: 30
       juggernaut: 15
@@ -541,14 +688,16 @@ skills:
     weapon:
       itemClasses:
         - Claw
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 2
     topAscendancies:
       - trickster
       - deadeye
       - pathfinder
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 2
+    seedAscendancyShares:
       trickster: 55
       deadeye: 30
       pathfinder: 15
@@ -563,14 +712,16 @@ skills:
     weapon:
       itemClasses:
         - Claw
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 1
     topAscendancies:
       - trickster
       - pathfinder
       - deadeye
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 1
+    seedAscendancyShares:
       trickster: 55
       pathfinder: 30
       deadeye: 15
@@ -585,14 +736,16 @@ skills:
     weapon:
       itemClasses:
         - One Hand Sword
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 1
     topAscendancies:
       - slayer
       - trickster
       - deadeye
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 1
+    seedAscendancyShares:
       slayer: 55
       trickster: 30
       deadeye: 15
@@ -604,14 +757,16 @@ skills:
       - Templar
       - Scion
     leveling: true
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 1
     topAscendancies:
       - necromancer
       - guardian
       - ascendant
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 1
+    seedAscendancyShares:
       necromancer: 55
       guardian: 30
       ascendant: 15
@@ -626,14 +781,16 @@ skills:
     weapon:
       itemClasses:
         - One Hand Sword
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 1
     topAscendancies:
       - champion
       - slayer
       - juggernaut
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 1
+    seedAscendancyShares:
       champion: 55
       slayer: 30
       juggernaut: 15
@@ -645,14 +802,16 @@ skills:
       - Templar
       - Scion
     leveling: true
-    note: Retained from the seed snapshot captured 2026-11-21; not measured on
-      2026-12-03.
-    playShare: 1
     topAscendancies:
       - necromancer
       - guardian
       - ascendant
-    ascendancyShares:
+    dataProvenance:
+      kind: seed
+      capturedAt: 2026-11-21T00:00:00Z
+      source: https://poe.ninja/poe1/builds/covens
+    seedWeight: 1
+    seedAscendancyShares:
       necromancer: 55
       guardian: 30
       ascendant: 15
