@@ -31,6 +31,7 @@ import { catalogueStep } from './buildsCatalogue.ts';
 import { buildGuideTitle } from './buildTitle.ts';
 import { APP_VERSION } from '../version.ts';
 import Tooltip from './Tooltip.tsx';
+import BuildGemTooltipFacts from './BuildGemTooltipFacts.tsx';
 
 const builds = import.meta.glob<{ default: Build }>(
   '../generated/builds/*.json',
@@ -424,11 +425,16 @@ export default function BuildPage() {
                                     content={
                                       <>
                                         <strong className="block text-gold-200">{gem.name}</strong>
-                                        <span className="block text-zinc-500">
-                                          level {gem.level}
-                                          {gem.quality ? ` · ${gem.quality}% quality` : ''} ·{' '}
-                                          {index === 0 ? 'main skill' : 'support'}
-                                        </span>
+                                        <BuildGemTooltipFacts
+                                          gem={gem}
+                                          role={index === 0 ? 'main skill' : 'support'}
+                                          availability={build.gemInfo?.[gem.name]}
+                                        />
+                                        {build.gemInfo?.[gem.name] && (
+                                          <span className="mt-1 block text-[9px] uppercase tracking-[0.14em] text-zinc-600">
+                                            Base gem details
+                                          </span>
+                                        )}
                                         {build.gemInfo?.[gem.name]?.description && (
                                           <span className="mt-1 block leading-snug text-zinc-400">
                                             {build.gemInfo[gem.name].description}
@@ -456,7 +462,7 @@ export default function BuildPage() {
                                             Tags: {build.gemInfo[gem.name].tags?.join(', ')}
                                           </span>
                                         ) : null}
-                                        {showGemQuality && (
+                                        {showGemQuality && build.gemInfo?.[gem.name] && (
                                           <span className="mt-1 block text-zinc-500">
                                             {build.gemInfo?.[gem.name]?.qualityWorth === 'none'
                                               ? '20% quality: no effect.'
