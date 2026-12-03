@@ -156,7 +156,33 @@ remain distinct. Its schema and validation are open design decisions; neither
 game's existing geometry is evidence that such a catalog exists or that a
 particular use is permitted.
 
-## 6. Open questions
+## 6. Offline validation report (partial, #119)
+
+`src/core/assets/report.ts` adds a pure validation-manifest API. Callers must
+explicitly supply game/patch/category buckets, references, supported formats,
+optional bytes/digest, and passive-node mappings. IDs are always looked up
+inside their declared game, so identical IDs in PoE 1 and PoE 2 stay distinct.
+The report sorts coverage and findings; declared empty buckets appear with
+zero counts. No category or patch is inferred from an asset ID.
+
+Critical findings (and the only findings that make `reportHasCriticalFindings`
+true) are invalid/unknown and cross-game entities, duplicate/dangling
+references, invalid variants, unsupported formats, malformed or mismatched
+supplied SHA-256, unresolved/denied required operations, registry validation
+errors, and invalid supplied passive-node mappings. Missing artwork for a
+known valid entity is noncritical. Permission decisions use
+`decideOperations`; license text does not grant permission. The default policy
+is empty. Digest computation is injected; core does not read files or access
+the network.
+
+`npm run assets:report:synthetic` is a deterministic offline CLI fixture and
+does not touch game data or acquire assets. This is partial infrastructure only:
+it is not a production registry audit, does not discover files or validate
+real catalogs, does not establish rights, and does not complete #119 or epic
+#111. Production asset acquisition/publication remains gated by licensing
+review and approval.
+
+## 7. Open questions
 
 | Question | Status / next step |
 |---|---|
