@@ -35,12 +35,42 @@ description: Draft and verify Path of Exile 2 builds for the explicitly supporte
 7. **Do not cross game boundaries.** Reject PoE 1-only fields and data. Do not
    reuse PoE 1 gates, trees, patch facts or artifacts.
 
-## Repository workflow
+## Current repository capabilities and limits
 
-- Read `PLAN.md`, `PLAN-BUILDS.md` §4.1 and `docs/poe2/pob2-feasibility.md`.
-- Validate seeds with `node scripts/poe2/builds/validate.mjs <seed.json>`.
-- Use `npm run poe2:builds:build` to compile deterministic artifacts.
-- A build appears in the verified catalogue only with a matching PoB2
-  verification report, all checkpoints passing, code round-trip success,
-  independent review and rating evidence.
-- Keep incomplete results as drafts; never label a draft verified.
+- Read `PLAN.md`, `PLAN-BUILDS.md` §4.1 and
+  `docs/poe2/pob2-feasibility.md` before working.
+- Author candidates under `src/poe2/builds/seeds/` using
+  `src/poe2/builds/schema/build.schema.json`. The schema accepts only PoE 2
+  **0.5.0**; schema validity is not proof that a candidate is playable.
+- `node scripts/poe2/builds/validate.mjs <seed.json>` checks seed shape and
+  implemented invariants. `npm run poe2:builds:build` compiles deterministic
+  artifacts; `npm run poe2:builds:drafts` compiles draft artifacts. These do
+  not establish that a tree is fully legal or ready to publish.
+- `npm run poe2:builds:patch-facts` records pinned PoB2 data facts.
+  `npm run builds:verify:poe2` runs available PoB2 measurements for authored
+  verification inputs. These do not establish calibrated gate thresholds,
+  campaign availability or gameplay quality.
+- Synthetic must-pass/must-fail fixtures validate gate wiring only. No
+  accepted PoE 2 real-build calibration lifecycle exists yet; do not describe
+  fixture results or reported gate passes as calibrated.
+- The standalone `node scripts/poe2/tree/validate.mjs <source.json>
+  <allocation.json>` checks pinned source structure, allocation connectivity
+  and ascendancy membership only. It does not check point budgets, respec,
+  weapon-set allocation, progression legality or optimality. Do not describe
+  it as complete tree validation.
+- Do not imply PoE 2 `check:poe2`, signing or public PoB publication is
+  available. Those lifecycle operations have not been implemented. Never use
+  PoE 1 counterparts as fallbacks; existing commands do not promote a
+  candidate to verified publication.
+- Keep evidence explicitly scoped. PoB2 measurements do not establish
+  quest/vendor availability, stage-obtainable gear, drops, live-client
+  behavior or gameplay quality. Do not invent numerical claims, thresholds
+  or evidence.
+- Keep gate validation, deterministic checkpoint grade and editorial gameplay
+  ratings separate. Follow `docs/RATINGS.md`; ratings require their own
+  evidence and human review.
+- Reject unsupported PoE 1 fields and data. Never reuse PoE 1 gates, trees,
+  patch facts or artifacts as a PoE 2 fallback.
+- Until issues #66, #67, #68 and #69 implement and accept the missing lifecycle
+  pieces, candidates remain unverified drafts. Passing available schema,
+  compile or measurement steps alone is insufficient for publication.
