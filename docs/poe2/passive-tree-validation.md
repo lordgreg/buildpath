@@ -172,12 +172,14 @@ not in this PR. They were refreshed and run on shared-harness commit
 against `Poe2TreeThumbnail.tsx` from merged [#194
 commit `3f3ed0b`](https://github.com/lordgreg/exilefoundry/commit/3f3ed0b902c16b27751fe6d5602f38d43deb4b09).
 
-Three full shared-harness runs observed mount-to-render times of **316.7 ms**,
-**310.8 ms**, and **310.1 ms** (median **310.8 ms**). The timer starts before
+Four full shared-harness runs observed mount-to-render times of **316.7 ms**,
+**310.8 ms**, **310.1 ms**, and **330.5 ms** (median **313.8 ms**). Three ran
+on the #197 head; the fourth ran on this reconciled PR head, with identical
+shared-harness code. The timer starts before
 React mounts the component and stops when the SVG is ready; it includes the
 lazy geometry chunk load and rendering, but excludes Vite startup, page
 bootstrap, interaction assertions, and screenshot capture. Each run used the
-same shared-harness revision, a fresh Vite server and a fresh Chromium profile.
+the same fixture, a fresh Vite server and a fresh Chromium profile.
 
 Conditions: Playwright `1.58.2`, Chromium `145.0.7632.6` (Linux Ubuntu 24.04
 x64 fallback build), headless viewport `1280×720`, device scale factor `1`,
