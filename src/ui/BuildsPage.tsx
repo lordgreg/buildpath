@@ -255,7 +255,6 @@ export default function BuildsPage() {
   const published = BUILDS.filter((build) => build.status === 'verified');
   const stale = BUILDS.filter((build) => build.status === 'stale');
   const hidden = BUILDS.length - published.length;
-  const families = [...new Set(published.map((build) => build.family))].sort();
 
   const [controls, setControls] = useState<CatalogueState>(readCatalogueState);
   useEffect(() => {
@@ -465,69 +464,6 @@ export default function BuildsPage() {
           ))}
         </div>
       )}
-
-      {published.length > 0 && (
-        <section className="mt-8 rounded-xl border border-ink-700 bg-ink-900/30 p-4">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
-            Breadth
-          </h2>
-          <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
-            Every ascendancy below has a build that passes its published gates.
-            Nothing is listed because it is popular: GitHub votes are feedback,
-            not a ranking, so breadth is evidence, not a rank.
-          </p>
-          <dl className="mt-3 grid gap-3 sm:grid-cols-2">
-            {families.map((family) => (
-              <div key={family}>
-                <dt className="text-[10px] uppercase tracking-[0.14em] text-zinc-600">
-                  {family}
-                </dt>
-                <dd className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm">
-                  {published
-                    .filter((build) => build.family === family)
-                    .map((build) => (
-                      <a
-                        key={build.id}
-                        href={`./build.html#build=${build.id}`}
-                        className="text-zinc-300 underline-offset-2 hover:text-white hover:underline"
-                      >
-                        {build.name}
-                      </a>
-                    ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-
-      <section className="mt-8 rounded-xl border border-ink-700 bg-ink-900/30 p-4">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
-          What a listed build means
-        </h2>
-        <ul className="mt-2 space-y-1 text-sm leading-relaxed text-zinc-400">
-          <li>
-            The numbers are what the pinned Path of Building engine returned for
-            the gear and gems shown, at the enemy level of that step. The
-            thresholds themselves are calibrated against must-pass and must-fail
-            references before a build is called calibrated.
-          </li>
-          <li>
-            Each build publishes its PoB code; importing it gives you the same
-            character the gate measured, not a hand-written approximation.
-          </li>
-          <li>
-            The filters are generated from the same build, so the loot you are
-            shown and the build you are following cannot drift apart.
-          </li>
-          <li>
-            Editorial ratings answer &ldquo;what is it like to play?&rdquo;, not
-            &ldquo;did it pass?&rdquo;. Status labels describe the evidence behind a
-            score; a 9/10 still carried from an older seed is marked as an unproven
-            high score until it has a rationale, a comparator and a sign-off.
-          </li>
-        </ul>
-      </section>
 
       <p className="mt-10 border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-600">
         builds {BUILD_VERSION} · app {APP_VERSION} · presets and build data are
