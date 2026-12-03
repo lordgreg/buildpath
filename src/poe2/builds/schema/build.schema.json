@@ -4,11 +4,12 @@
   "title": "PoE 2 authored build seed",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "game", "gameVersion", "id", "name", "class", "ascendancy", "spirit", "charms", "weaponSets", "skills", "equipment", "requirements", "progression"],
+  "required": ["schemaVersion", "game", "gameVersion", "lifecycle", "id", "name", "class", "ascendancy", "spirit", "charms", "weaponSets", "skills", "equipment", "requirements", "progression"],
   "properties": {
     "schemaVersion": { "const": 1 },
     "game": { "const": "poe2" },
     "gameVersion": { "const": "0.5.0" },
+    "lifecycle": { "enum": ["production", "draft"] },
     "id": { "$ref": "#/$defs/id" },
     "name": { "type": "string", "minLength": 1 },
     "class": { "type": "string", "enum": ["Ranger", "Huntress", "Warrior", "Mercenary", "Druid", "Witch", "Sorceress", "Monk"] },

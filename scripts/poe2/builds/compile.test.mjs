@@ -20,6 +20,7 @@ test('legacy booleans and placeholder code cannot publish a build', async () => 
     await mkdir(seedsDir);
     await mkdir(verificationDir);
     const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+    seed.lifecycle = 'draft';
     const seedBytes = `${JSON.stringify(seed, null, 2)}\n`;
     await writeFile(join(seedsDir, `${seed.id}.json`), seedBytes);
     const { createHash } = await import('node:crypto');
@@ -58,6 +59,7 @@ test('draft mode ignores stale complete reports, while production still verifies
     const outputDir = join(temp, 'generated');
     await Promise.all([seedsDir, inputsDir, verificationDir].map((dir) => mkdir(dir)));
     const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+    seed.lifecycle = 'draft';
     const seedBytes = `${JSON.stringify(seed, null, 2)}\n`;
     await writeFile(join(seedsDir, `${seed.id}.json`), seedBytes);
     await writeFile(join(inputsDir, `${seed.id}.json`), JSON.stringify({
@@ -76,6 +78,8 @@ test('draft mode ignores stale complete reports, while production still verifies
     assert.deepEqual(draft.index.builds, []);
     assert.deepEqual(draft.artifacts[0].evidence.checkpoints, []);
     assert.equal(draft.artifacts[0].evidence.status, 'draft');
+    seed.lifecycle = 'production';
+    await writeFile(join(seedsDir, `${seed.id}.json`), `${JSON.stringify(seed, null, 2)}\n`);
     await assert.rejects(() => compilePoe2Seeds({
       seedsDir, inputsDir, verificationDir, outputDir,
     }), /publication requires authored gates and allocation expectations/);
@@ -91,6 +95,7 @@ test('stale or absent evidence keeps a build out of the verified catalogue', asy
     const outputDir = join(temp, 'generated');
     await mkdir(seedsDir);
     const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+    seed.lifecycle = 'draft';
     await writeFile(join(seedsDir, `${seed.id}.json`), `${JSON.stringify(seed, null, 2)}\n`);
     const { index } = await compilePoe2Seeds({
       seedsDir,
@@ -112,12 +117,45 @@ test('production compilation refuses seeds without exact verification inputs', a
     const seedsDir = join(temp, 'seeds');
     await mkdir(seedsDir);
     const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+    seed.lifecycle = 'production';
     await writeFile(join(seedsDir, `${seed.id}.json`), `${JSON.stringify(seed, null, 2)}\n`);
     await assert.rejects(compilePoe2Seeds({
       seedsDir,
       inputsDir: join(temp, 'missing-inputs'),
       verificationDir: join(temp, 'verification'),
       outputDir: join(temp, 'generated'),
+    }), /Verification inputs are incomplete/);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+test('draft and production seeds coexist without draft verification processing production seeds', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'poe2-lifecycle-'));
+  try {
+    const seedsDir = join(temp, 'seeds');
+    const inputsDir = join(temp, 'inputs');
+    const outputDir = join(temp, 'generated');
+    await mkdir(seedsDir);
+    await mkdir(inputsDir);
+    const draft = await readJson('src/poe2/builds/seeds/spark-sorceress-chronomancer-draft.json');
+    const production = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+    production.progression.forEach((step) => {
+      step.gates = [{ metric: 'life', minimum: 1 }];
+      step.expectedNodeIds = [];
+      step.expectedWeaponSetAssignments = [];
+      step.pobCode = 'placeholder';
+    });
+    await writeFile(join(seedsDir, `${draft.id}.json`), `${JSON.stringify(draft)}\n`);
+    await writeFile(join(seedsDir, `${production.id}.json`), `${JSON.stringify(production)}\n`);
+    const { artifacts, index } = await compilePoe2Seeds({
+      seedsDir, inputsDir, verificationDir: join(temp, 'verification'), outputDir, allowDrafts: true,
+    });
+    assert.deepEqual(artifacts.map(({ id }) => id), [draft.id]);
+    assert.deepEqual(index.builds, []);
+    await assert.rejects(() => compilePoe2Seeds({
+      seedsDir, inputsDir, verificationDir: join(temp, 'verification'),
+      outputDir: join(temp, 'production-output'),
     }), /Verification inputs are incomplete/);
   } finally {
     await rm(temp, { recursive: true, force: true });

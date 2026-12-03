@@ -44,6 +44,7 @@ function comparisonBuild() {
     schemaVersion: 1 as const,
     game: 'poe2' as const,
     gameVersion: '0.5.0',
+    lifecycle: 'production' as const,
     id: 'fixture',
     name: 'Fixture',
     class: 'Ranger',

@@ -35,6 +35,7 @@ export async function verifyPoe2Seeds({
   reportsDir = resolve(ROOT, 'src/poe2/builds/verification'),
   oracleOptions,
   draftsOnly = false,
+  lifecycle = draftsOnly ? 'draft' : 'production',
   checkCode = checkExportedCode,
   patchFacts = readCurrentPatchFacts(),
 } = {}) {
@@ -50,6 +51,11 @@ export async function verifyPoe2Seeds({
     throw error;
   }
   if (files.length === 0) throw new Error(`No PoE 2 build seeds found in ${seedsDir}`);
+  files = (await Promise.all(files.map(async (file) => ({
+    file,
+    seed: JSON.parse(await readFile(join(seedsDir, file))),
+  })))).filter(({ seed }) => seed.lifecycle === lifecycle).map(({ file }) => file);
+  if (files.length === 0) return;
   await mkdir(reportsDir, { recursive: true });
   for (const file of files) {
     const seedBytes = await readFile(join(seedsDir, file));

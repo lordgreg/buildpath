@@ -27,6 +27,7 @@ export interface Poe2BuildArtifact {
   schemaVersion: 1;
   game: 'poe2';
   gameVersion: string;
+  lifecycle: 'production' | 'draft';
   id: string;
   name: string;
   class: string;
@@ -202,6 +203,7 @@ function isEligibleArtifact(
   const { evidence } = value;
   return value.game === 'poe2' &&
     value.gameVersion === POE2_PRODUCTION_VERSION &&
+    value.lifecycle === 'production' &&
     value.id === id &&
     typeof value.name === 'string' &&
     typeof value.class === 'string' &&

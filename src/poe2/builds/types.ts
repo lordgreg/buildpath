@@ -83,6 +83,7 @@ export type Poe2BuildSeed = {
   schemaVersion: 1;
   game: 'poe2';
   gameVersion: '0.5.0';
+  lifecycle: 'production' | 'draft';
   id: string;
   name: string;
   spirit: Poe2Spirit;
