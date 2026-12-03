@@ -494,7 +494,7 @@ function RequirementsPanel({
   measurements,
 }: {
   requirements: Poe2BuildArtifact['requirements'];
-  skills: readonly { name: string; level: number; role: 'main' | 'support' }[];
+  skills: readonly { name: string; level: number; enabled: boolean; role: 'main' | 'support' }[];
   stepId: string;
   progression: readonly { id: string; trigger: string }[];
   measurements: Readonly<Record<string, number>>;
@@ -529,7 +529,7 @@ function RequirementsPanel({
     return {
       relevant,
       matches: relevant && skills.some((skill) =>
-        normalize(skill.name) === expected && skill.level === Number(match[2]),
+        skill.enabled && normalize(skill.name) === expected && skill.level === Number(match[2]),
       ),
     };
   };
@@ -552,7 +552,7 @@ function RequirementsPanel({
       <p className="mt-1 text-xs text-zinc-500">Matched to the active gem levels in this checkpoint's PoB2 code.</p>
       {unresolvedCount > 0 && (
         <p role="status" className="mt-2 rounded border border-amber-700/50 bg-amber-900/20 p-2 text-xs text-amber-200">
-          {unresolvedCount} authored requirement{unresolvedCount === 1 ? '' : 's'} do not match this checkpoint's PoB2 code and are not presented as verified.
+          {unresolvedCount} authored requirement{unresolvedCount === 1 ? ' does' : 's do'} not match this checkpoint's PoB2 code and are not presented as verified.
         </p>
       )}
       <dl className="mt-3 grid gap-2 sm:grid-cols-2">
