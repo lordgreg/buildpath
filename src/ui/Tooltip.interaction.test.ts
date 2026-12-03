@@ -162,43 +162,23 @@ describe('Tooltip DOM interactions', () => {
     other.remove();
   });
 
-  it('preserves a tap-open tooltip when focus stays within the trigger', async () => {
-    renderTooltip(createElement('button', { type: 'button' }, 'Item'));
-    const trigger = document.querySelector('button')!;
+  it('preserves a tap-open tooltip when focus moves within the trigger', async () => {
+    renderTooltip(
+      createElement(
+        'div',
+        null,
+        createElement('button', { type: 'button' }, 'First'),
+        createElement('button', { type: 'button' }, 'Second'),
+      ),
+    );
+    const [first, second] = document.querySelectorAll('button');
 
-    // Focus the trigger first, then tap to open
-    act(() => trigger.focus());
-    act(() => trigger.dispatchEvent(pointerEvent('pointerdown', 'touch')));
-    act(() => trigger.dispatchEvent(pointerEvent('click', 'touch')));
+    act(() => first.focus());
+    act(() => first.dispatchEvent(pointerEvent('pointerdown', 'touch')));
+    act(() => first.dispatchEvent(pointerEvent('click', 'touch')));
     expect(document.querySelector('[role="tooltip"]')).not.toBeNull();
 
-    // Simulate click on trigger again: focus stays within trigger
-    // This fires focus on trigger (which is already focused), then blur with relatedTarget = trigger
-    // We need to manually call the onBlur handler with the correct relatedTarget
-    const blurEvent = new FocusEvent('blur', { bubbles: true, relatedTarget: trigger });
-    // Access the internal handler via the trigger's react event system
-    act(() => {
-      // @ts-ignore - accessing internal React event handler
-      trigger.onblur?.(blurEvent);
-    });
-    await act(async () => {});
-
-    expect(document.querySelector('[role="tooltip"]')).not.toBeNull();
-  });
-
-  it('preserves a keyboard-opened tooltip when focus stays within the trigger', async () => {
-    renderTooltip(createElement('button', { type: 'button' }, 'Item'));
-    const trigger = document.querySelector('button')!;
-
-    act(() => trigger.focus());
-    expect(document.querySelector('[role="tooltip"]')).not.toBeNull();
-
-    // Simulate click on trigger again: focus stays within trigger
-    const blurEvent = new FocusEvent('blur', { bubbles: true, relatedTarget: trigger });
-    act(() => {
-      // @ts-ignore - accessing internal React event handler
-      trigger.onblur?.(blurEvent);
-    });
+    act(() => second.focus());
     await act(async () => {});
 
     expect(document.querySelector('[role="tooltip"]')).not.toBeNull();
