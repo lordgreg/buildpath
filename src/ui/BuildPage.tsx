@@ -391,7 +391,12 @@ export default function BuildPage() {
                     of the same sheet, and endgame armour shows its Eldritch implicits.
                   </p>
                   <div className="mt-3">
-                    <InventoryPanel gear={gate.gear} flasks={showFlasks ?? []} />
+                    <InventoryPanel
+                      gear={gate.gear}
+                      flasks={showFlasks ?? []}
+                      uniques={[...build.uniques.core, ...build.uniques.optional]}
+                      checkpointBand={gateKey === 'pinnacle' ? 'pinnacle' : undefined}
+                    />
                   </div>
                 </section>
               )}
