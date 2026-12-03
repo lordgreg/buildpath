@@ -29,7 +29,13 @@ import {
   parsePoe2GuideHash,
   SkillSection,
   BuildLoadout,
+  Poe2Introduction,
+  Poe2Feedback,
+  Poe2Filter,
+  Poe2Changelog,
+  Poe2GuideCard,
 } from './Poe2GuidesPage.tsx';
+import type { Poe2BuildArtifact } from '../../poe2/builds/catalogue.ts';
 import draftIndex from '../../generated/poe2/builds/index.json';
 import draftSeed from '../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json';
 import { selectVerifiedPoe2Builds, type Poe2BuildIndex } from '../../poe2/builds/catalogue.ts';
@@ -315,5 +321,123 @@ describe('PoE 2 guide hash navigation', () => {
       anchorId: 'gear',
       stepId: 'endgame-at-90',
     });
+  });
+});
+
+const minimalArtifact = {
+  id: 'spark-shadow',
+  name: 'Spark Shadow',
+  class: 'Sorceress',
+  ascendancy: 'Chronomancer',
+  gameVersion: '0.5.0',
+  spirit: { enabled: false },
+  charms: [],
+  weaponSets: [],
+  requirements: { attributes: [], resources: [] },
+  skills: [{ name: 'Spark', supports: [], weaponSet: null }],
+  equipment: [],
+  progression: [{
+    id: 'campaign-level-42',
+    order: 1,
+    kind: 'campaign' as const,
+    trigger: 'Level 42 modeled checkpoint',
+    description: 'Spark level 10 campaign allocation.',
+  }],
+  evidence: {
+    gameVersion: '0.5.0',
+    pobVersion: 'v0.23.1',
+    pobCommit: '7d6f530cbdab20389ff8bc6ba97a37ac27f74e41',
+    patchHash: 'a'.repeat(64),
+    seedSha256: 'b'.repeat(64),
+    status: 'draft' as const,
+    checkpoints: [{
+      id: 'campaign-level-42',
+      passed: false,
+      measurements: {},
+      allocatedNodeIds: [],
+    }],
+  },
+} as unknown as Poe2BuildArtifact;
+
+describe('PoE 2 guide introduction and optional sections', () => {
+  it('states every missing authored section honestly instead of inventing prose', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Introduction, { build: minimalArtifact }));
+    expect(markup).toContain('Jump to progression guide');
+    expect(markup).toContain('No authored pros are recorded for this PoE 2 guide yet.');
+    expect(markup).toContain('No authored cons are recorded for this PoE 2 guide yet.');
+    expect(markup).toContain('No authored overview text is recorded for this guide yet.');
+    expect(markup).toContain('More play notes');
+    expect(markup).toContain('No authored leveling, mapping or bossing notes');
+    // It may show factual scope, but no PoE 1 prose or invented recommendation.
+    expect(markup).not.toContain('Stronger colour means');
+  });
+
+  it('shows an unavailable feedback state, not empty vote counts', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Feedback));
+    expect(markup).toContain('Not available for PoE 2 guides yet.');
+    expect(markup).toContain('Not collected');
+    expect(markup).not.toContain('Vote on GitHub');
+    expect(markup).not.toContain('👍');
+  });
+
+  it('shows the filter as unavailable and TBD without linking a builder', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Filter));
+    expect(markup).toContain('Unavailable');
+    expect(markup).toContain('TBD');
+    expect(markup).not.toContain('filter.html');
+  });
+
+  it('shows an honest empty changelog state', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Changelog));
+    expect(markup).toContain('No changelog entries are recorded for this PoE 2 guide yet.');
+  });
+});
+
+describe('PoE 2 verified catalogue card', () => {
+  it('renders typography, checkpoint count and an explicit open-guide call to action', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2GuideCard, {
+      build: {
+        ...minimalArtifact,
+        id: 'arc-sorceress',
+        name: 'Arc Sorceress',
+        skills: [
+          { name: 'Arc', supports: [], weaponSet: 1 },
+          { name: 'Orb of Storms', supports: [], weaponSet: null },
+        ],
+        evidence: {
+          ...minimalArtifact.evidence,
+          status: 'verified',
+          checkpoints: [
+            { id: 'campaign', passed: true },
+            { id: 'endgame', passed: true },
+          ],
+        },
+      } as unknown as Poe2BuildArtifact,
+    }));
+    expect(markup).toContain('Sorceress / Chronomancer');
+    expect(markup).toContain('Arc Sorceress');
+    expect(markup).toContain('Arc · Orb of Storms');
+    expect(markup).toContain('2 measured checkpoints passed');
+    expect(markup).toContain('Open guide');
+    expect(markup).toContain('#build=arc-sorceress');
+    expect(markup).not.toContain('draft');
+  });
+});
+
+describe('PoE 2 guide contents navigation', () => {
+  it('nests tree, gear and gems under Guide and marks an active section', () => {
+    const { host } = mount(createElement(BuildGuide, { build: minimalArtifact }));
+    const contents = host.querySelector('nav[aria-label="Contents"]');
+    expect(contents).not.toBeNull();
+    const items = [...contents!.querySelectorAll('li')];
+    const label = (text: string) => items.find((item) => item.textContent === text);
+    expect(label('Passive Tree')?.className).toContain('lg:pl-3');
+    expect(label('Gear')?.className).toContain('lg:pl-3');
+    expect(label('Gems')?.className).toContain('lg:pl-3');
+    expect(label('Introduction')?.className).not.toContain('lg:pl-3');
+    expect(contents!.querySelectorAll('a[aria-current="location"]').length).toBe(1);
+    // No redundant catalogue breadcrumb or version prefix in the guide header.
+    expect(host.textContent).not.toContain('← PoE 2 Guides');
+    expect(host.querySelector('header')?.textContent).not.toContain('PoE 2 0.5.0');
   });
 });

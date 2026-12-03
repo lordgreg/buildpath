@@ -14,16 +14,18 @@ import { normalizeSlotName } from '../inventory.ts';
 
 /**
  * The core inventory silhouette includes empty slots, like the PoE 1 sheet.
- * Optional ring, charm and flask slots appear only when recorded in the item
- * set (the third ring only when equipped). An empty box is not a modeled item.
+ * The third ring sits above the first so belt stays directly below body
+ * armour, with gloves to its left and boots to its right. Optional charm and
+ * flask slots appear only when recorded in the item set (the third ring only
+ * when equipped). An empty box is not a modeled item.
  */
-const POE2_AREAS = `
-  "weapon weapon . helmet amulet offhand offhand"
+export const POE2_INVENTORY_AREAS = `
+  "weapon weapon ring3 helmet amulet offhand offhand"
   "weapon weapon ring1 body ring2 offhand offhand"
-  ". . ring3 gloves belt boots ."
+  ". . gloves belt boots . ."
   "charm1 charm2 charm3 flask1 flask2 . ."
 `;
-const POE2_MOBILE_AREAS = `
+export const POE2_INVENTORY_MOBILE_AREAS = `
   "weapon helmet offhand"
   "weapon body offhand"
   "ring1 amulet ring2"
@@ -124,8 +126,8 @@ export default function Poe2GuideInventory({ build }: { build: Poe2DecodedBuild 
       note="decoded PoB2 equipment"
       slots={mainSlots}
       items={populated.map(({ slot, item }) => displayItem(slot.name, item))}
-      areas={POE2_AREAS}
-      mobileAreas={POE2_MOBILE_AREAS}
+      areas={POE2_INVENTORY_AREAS}
+      mobileAreas={POE2_INVENTORY_MOBILE_AREAS}
       annotation={MEASURED_ANNOTATION}
     >
       {alternate.length > 0 && (

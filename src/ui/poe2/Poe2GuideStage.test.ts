@@ -144,9 +144,104 @@ describe('PoE 2 stage panel', () => {
     expect(text).not.toContain('157 required');
     expect(text).toContain('2 authored requirements do not match this checkpoint');
     expect(host.querySelector('[data-tree-label="campaign-level-42 passive tree"]')).not.toBeNull();
-    expect(host.querySelector('details')?.open).toBe(false);
-    expect(host.querySelector('details')?.textContent).toContain('Raw campaign metrics and node IDs');
+    const details = [...host.querySelectorAll('details')];
+    expect(details.find((entry) => entry.textContent?.includes('Developer diagnostics'))?.open).toBe(false);
+    expect(details.some((entry) => entry.textContent?.includes('Raw campaign metrics and node IDs'))).toBe(true);
     expect(text).toContain('Copy PoB2 code');
+    expect(text).toContain('Checkpoint provenance');
+    // A draft checkpoint has no gate checks: it is not gate-evaluated, not failed.
+    const measured = host.querySelector('[data-testid="poe2-measured-values"]');
+    expect(measured?.getAttribute('data-gate-state')).toBe('not-evaluated');
+    expect(text).toContain('this is not a gate failure');
+  });
+
+  it('renders checkpoint gate targets and measured values from the selected checkpoint only', async () => {
+    const { host } = mount(createElement(Poe2StagePanel, {
+      step: { ...steps[0], pobCode: campaignCode },
+      progression: steps,
+      checkpoint: {
+        ...checkpoints[0],
+        gateChecks: [
+          { metric: 'life', minimum: 1000, actual: 1023, passed: true },
+          { metric: 'hitDps', minimum: 200, actual: 112.66, passed: false },
+        ],
+      },
+      inflate: (bytes) => inflateSync(bytes),
+    }));
+    await act(async () => {
+      await flushPromises();
+    });
+    const text = host.textContent ?? '';
+    expect(text).toContain('Goals this step');
+    expect(text).toContain('Life ≥ 1000');
+    expect(text).toContain('Hit DPS ≥ 200');
+    expect(text).toContain('1 gate failure');
+    const measured = host.querySelector('[data-testid="poe2-measured-values"]');
+    expect(measured?.getAttribute('data-gate-state')).toBe('fail');
+    expect(measured?.querySelector('[data-metric="life"]')?.textContent).toContain('1023');
+    expect(measured?.querySelector('[data-metric="life"]')?.textContent).toContain('>= 1000');
+    expect(measured?.querySelector('[data-metric="hitDps"]')?.textContent).toContain('112.66');
+    expect(measured?.querySelector('[data-metric="hitDps"]')?.textContent).toContain('>= 200');
+  });
+
+  it('shows stage-context DPS only when the selected checkpoint records it', async () => {
+    const withDps = mount(createElement(Poe2StagePanel, {
+      step: { ...steps[0], pobCode: campaignCode },
+      checkpoint: checkpoints[0],
+      inflate: (bytes) => inflateSync(bytes),
+    }));
+    await act(async () => {
+      await flushPromises();
+    });
+    expect(withDps.host.textContent).toContain('Hit DPS');
+    expect(withDps.host.textContent).toContain('112.66');
+
+    const withoutDps = mount(createElement(Poe2StagePanel, {
+      step: { ...steps[0], pobCode: campaignCode },
+      checkpoint: { ...checkpoints[0], measurements: { life: 1023 } },
+      inflate: (bytes) => inflateSync(bytes),
+    }));
+    await act(async () => {
+      await flushPromises();
+    });
+    expect(withoutDps.host.textContent).not.toContain('Hit DPS');
+    expect(withoutDps.host.textContent).toContain('Life');
+  });
+
+  it('keeps the exact code and provenance accessible when diagnostics are hidden', async () => {
+    const { host } = mount(createElement(Poe2StagePanel, {
+      step: { ...steps[0], pobCode: campaignCode },
+      checkpoint: checkpoints[0],
+      inflate: (bytes) => inflateSync(bytes),
+      showDiagnostics: false,
+    }));
+    await act(async () => {
+      await flushPromises();
+    });
+    const text = host.textContent ?? '';
+    expect(text).toContain('Copy PoB2 code');
+    expect(text).toContain('Checkpoint provenance');
+    expect(text).toContain('PoB2 code SHA-256');
+    expect(text).not.toContain('Developer diagnostics');
+    expect(text).not.toContain('Raw campaign metrics and node IDs');
+  });
+
+  it('keeps the exact code and provenance accessible when the code cannot be decoded', async () => {
+    const { host } = mount(createElement(Poe2StagePanel, {
+      step: { ...steps[0], pobCode: 'invalid-code!!!' },
+      checkpoint: checkpoints[0],
+      inflate: (bytes) => inflateSync(bytes),
+      showDiagnostics: false,
+    }));
+    await act(async () => {
+      await flushPromises();
+    });
+    const text = host.textContent ?? '';
+    expect(text).toContain('Could not validate');
+    expect(text).toContain('Copy PoB2 code');
+    expect(text).toContain('Checkpoint provenance');
+    expect(text).toContain('8c64fb8ec878cf9c95956859acb3816cd527edea7432cca68f32ad864cb89421');
+    expect(text).not.toContain('Siphoning Wand');
   });
 
   it('does not match an authored requirement to a disabled gem', async () => {
@@ -313,12 +408,12 @@ describe('PoE 2 tree comparison', () => {
 });
 
 describe('PoE 2 checkpoint diagnostics', () => {
-  it('renders expandable diagnostics with hashes and raw IDs', () => {
+  it('renders expandable developer diagnostics with hashes and raw IDs', () => {
     const markup = renderToStaticMarkup(createElement(Poe2PobCodeDiagnostics, {
       step: { id: 'campaign-level-42', pobCode: campaignCode },
       checkpoint: checkpoints[0],
     }));
-    expect(markup).toContain('Checkpoint diagnostics');
+    expect(markup).toContain('Developer diagnostics');
     expect(markup).toContain('Code SHA-256');
     expect(markup).toContain('Input SHA-256');
     expect(markup).toContain('8c64fb8ec878cf9c95956859acb3816cd527edea7432cca68f32ad864cb89421');
@@ -332,6 +427,6 @@ describe('PoE 2 checkpoint diagnostics', () => {
       step: { id: 'campaign-level-42', pobCode: undefined },
       checkpoint: { id: 'campaign-level-42', passed: false },
     }));
-    expect(markup).not.toContain('Checkpoint diagnostics');
+    expect(markup).not.toContain('Developer diagnostics');
   });
 });
