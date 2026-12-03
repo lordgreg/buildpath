@@ -20,6 +20,7 @@ interface FixtureNode {
   x: number | null;
   y: number | null;
   stats: readonly string[];
+  classesStart?: readonly string[];
   ascendancyName?: string | null;
   notable: boolean;
   keystone: boolean;
@@ -100,10 +101,33 @@ describe('classifyWeaponSetAssignments', () => {
 });
 
 describe('passiveNodeClassification', () => {
-  it('uses the pinned node flags to distinguish keystones, notables and small passives', () => {
+  it('uses positive pinned geometry flags for keystones and notables without guessing small passives', () => {
     expect(passiveNodeClassification({ keystone: true, notable: false })).toBe('Keystone');
     expect(passiveNodeClassification({ keystone: false, notable: true })).toBe('Notable');
-    expect(passiveNodeClassification({ keystone: false, notable: false })).toBe('Small passive');
+    expect(passiveNodeClassification({ keystone: false, notable: false })).toBe('Passive node');
+  });
+
+  it('does not call unclassified special nodes small passives', () => {
+    const specialNodes = positioned.filter((node) =>
+      (node.name.toLowerCase().includes('mastery') ||
+        (node.classesStart?.length ?? 0) > 0 ||
+        Boolean(node.ascendancyName)) &&
+      !node.keystone && !node.notable);
+
+    expect(specialNodes.length).toBeGreaterThan(0);
+    for (const node of specialNodes) {
+      expect(passiveNodeClassification(node)).toBe('Passive node');
+    }
+  });
+
+  it('matches classified tooltips to nodes carrying the corresponding pinned flags', () => {
+    const keystone = positioned.find((node) => node.keystone);
+    const notable = positioned.find((node) => node.notable && !node.keystone);
+
+    expect(keystone).toBeDefined();
+    expect(notable).toBeDefined();
+    expect(passiveNodeClassification(keystone!)).toBe('Keystone');
+    expect(passiveNodeClassification(notable!)).toBe('Notable');
   });
 });
 
@@ -177,17 +201,21 @@ describe('PoE 2 rendered passive tree interaction', () => {
     expect(tooltip.textContent).toContain('Weapon set: 2');
   });
 
-  it('shows authoritative classification in the interactive tooltip', async () => {
+  it('shows only classifications supported by pinned geometry in the interactive tooltip', async () => {
     const nodes = [
       positioned.find((node) => node.keystone)!,
       positioned.find((node) => node.notable && !node.keystone)!,
-      positioned.find((node) => !node.notable && !node.keystone)!,
+      positioned.find((node) =>
+        !node.notable && !node.keystone &&
+        (node.name.toLowerCase().includes('mastery') ||
+          (node.classesStart?.length ?? 0) > 0 ||
+          Boolean(node.ascendancyName)))!,
     ];
     const host = await mountTree({ nodes: nodes.map((node) => node.id) });
 
     for (const [node, classification] of nodes.map((node, index) => [
       node,
-      ['Keystone', 'Notable', 'Small passive'][index],
+      ['Keystone', 'Notable', 'Passive node'][index],
     ] as const)) {
       act(() => {
         host.querySelector(`[data-node-id="${node.id}"]`)!

@@ -77,7 +77,10 @@ export function isAscendancyNode(node: Pick<TreeNodeGeometry, 'ascendancyName'>)
 export function passiveNodeClassification(node: Pick<TreeNodeGeometry, 'keystone' | 'notable'>): string {
   if (node.keystone) return 'Keystone';
   if (node.notable) return 'Notable';
-  return 'Small passive';
+  // The pinned geometry records positive Keystone/Notable flags, but does not
+  // distinguish small passives from mastery, class-start, or other special
+  // nodes. Use a neutral label unless the source supplies explicit evidence.
+  return 'Passive node';
 }
 
 export function AscendancyLegendMarker() {
