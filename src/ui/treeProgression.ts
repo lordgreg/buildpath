@@ -1,4 +1,4 @@
-import { STEP_ROOT_LABELS } from '../core/builds/stepView.ts';
+import { STEP_ROOT_LABELS, stepRangeLabel } from '../core/builds/stepView.ts';
 import type { StepViewStep } from '../core/builds/stepView.ts';
 import type { GateResult, TreeView } from '../core/builds/types.ts';
 
@@ -40,11 +40,7 @@ export function checkpointTreeLabel(
   step: StepViewStep,
   level: number,
 ): string {
-  const range =
-    step.root === 'leveling' && step.from < level
-      ? `Lv ${step.from}–${level}`
-      : `Lv ${level}`;
-  return `${STEP_ROOT_LABELS[step.root]} · ${range}`;
+  return `${STEP_ROOT_LABELS[step.root]} · ${stepRangeLabel({ ...step, level })}`;
 }
 
 /**

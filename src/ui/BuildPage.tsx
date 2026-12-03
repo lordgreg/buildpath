@@ -384,7 +384,7 @@ export default function BuildPage() {
                     <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-zinc-500">
                       <label
                         htmlFor="tree-comparison"
-                        className="uppercase tracking-[0.14em] text-zinc-600"
+                        className="uppercase tracking-[0.14em] text-zinc-400"
                       >
                         Compare with
                       </label>
@@ -397,7 +397,7 @@ export default function BuildPage() {
                             gateKey: event.target.value,
                           })
                         }
-                        className="rounded border border-ink-600 bg-ink-900 px-2 py-1 text-xs text-zinc-200 focus:border-gold-400 focus:outline-none"
+                        className="rounded border border-ink-600 bg-ink-900 px-2 py-1 text-xs text-zinc-200 focus:border-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
                       >
                         {comparisonOptions.map((option) => (
                           <option key={option.gateKey} value={option.gateKey}>
@@ -405,7 +405,7 @@ export default function BuildPage() {
                           </option>
                         ))}
                       </select>
-                      <span className="text-zinc-600">earlier passing checkpoint</span>
+                      <span className="text-zinc-400">earlier passing checkpoint</span>
                     </div>
                   )}
                   <div className="mt-3">

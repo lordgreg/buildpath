@@ -83,6 +83,34 @@ describe('checkpointTreeOptions', () => {
     expect(resolveCheckpointTree(options, 'a')).toMatchObject({ gateKey: 'a', tree: tree(1) });
   });
 
+  it('keeps reading order across roots, nearest first', () => {
+    const steps: StepViewStep[] = [
+      { ...step('leveling-68', 68, 39), root: 'leveling' },
+      { ...step('maps-white', 80, 69), root: 'maps' },
+      { ...step('maps-red', 90, 81), root: 'maps' },
+      { ...step('pinnacle', 96, 91), root: 'endgame' },
+    ];
+    const gates = {
+      'leveling-68': gate(68, { tree: tree(1) }),
+      'maps-white': gate(80, { tree: tree(1, 2) }),
+      'maps-red': gate(90, { tree: tree(1, 2, 3) }),
+      pinnacle: gate(96, { tree: tree(1, 2, 3, 4) }),
+    };
+
+    const options = checkpointTreeOptions(steps, 'pinnacle', gates);
+
+    expect(options.map((option) => option.gateKey)).toEqual([
+      'maps-red',
+      'maps-white',
+      'leveling-68',
+    ]);
+    expect(options.map((option) => option.label)).toEqual([
+      'Maps · Lv 90',
+      'Maps · Lv 80',
+      'Leveling · Lv 39–68',
+    ]);
+  });
+
   it('defaults to the nearest earlier checkpoint when nothing is selected or the choice is stale', () => {
     const steps = [step('a', 12, 1), step('b', 28, 13), step('c', 38, 29)];
     const gates = { a: gate(12, { tree: tree(1) }), b: gate(28, { tree: tree(1, 2) }), c: gate(38, { tree: tree(1, 2, 3) }) };
@@ -99,6 +127,16 @@ describe('checkpointTreeOptions', () => {
     expect(checkpointTreeOptions(steps, 'b', { a: gate(12, { tree: tree(1) }) })).toEqual([]);
     expect(checkpointTreeOptions(steps, 'b', { a: gate(12, { tree: tree(1) }), b: gate(28) })).toEqual([]);
     expect(checkpointTreeOptions(steps, 'nope', { a: gate(12, { tree: tree(1) }) })).toEqual([]);
+  });
+
+  it('offers no comparison when the displayed gate is present but not a build step', () => {
+    const steps = [step('a', 12, 1)];
+    const gates = {
+      a: gate(12, { tree: tree(1) }),
+      orphan: gate(28, { tree: tree(1, 2) }),
+    };
+
+    expect(checkpointTreeOptions(steps, 'orphan', gates)).toEqual([]);
   });
 
   it('skips failed and tree-less earlier checkpoints instead of showing an empty comparison', () => {
