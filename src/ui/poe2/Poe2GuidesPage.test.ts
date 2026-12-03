@@ -56,6 +56,11 @@ async function flushPromises() {
   return new Promise((resolve) => setTimeout(resolve, 50));
 }
 
+async function sha256(text: string): Promise<string> {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 function comparisonBuild() {
   return {
     schemaVersion: 1 as const,
@@ -162,6 +167,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
   it('validates the matching local draft bundle and rejects stale evidence', async () => {
     const valid = await validateDraftGuideEvidence(
       draftSeed, draftReport, draftInputs, rawDraftSeed, rawDraftReport, rawDraftInputs,
+      draftIndex.patchHash,
     );
     expect(valid.ok).toBe(true);
     if (valid.ok) {
@@ -176,8 +182,38 @@ describe('PoE 2 checkpoint evidence rendering', () => {
       rawDraftSeed,
       rawDraftReport,
       rawDraftInputs,
+      draftIndex.patchHash,
     );
     expect(stale).toEqual({ ok: false, reason: 'Draft report does not match the current seed.' });
+
+    const wrongPatch = await validateDraftGuideEvidence(
+      draftSeed, draftReport, draftInputs, rawDraftSeed, rawDraftReport, rawDraftInputs,
+      '0'.repeat(64),
+    );
+    expect(wrongPatch).toEqual({
+      ok: false,
+      reason: 'Draft report does not match the pinned patch facts or verification inputs.',
+    });
+
+    const alteredReport = structuredClone(draftReport);
+    alteredReport.checkpoints[0]!.inputSha256 = '0'.repeat(64);
+    alteredReport.oracleSha256 = await sha256(JSON.stringify({
+      seedSha256: alteredReport.seedSha256,
+      gameVersion: alteredReport.gameVersion,
+      pobCommit: alteredReport.pobCommit,
+      patchHash: alteredReport.patchHash,
+      inputSha256: alteredReport.inputSha256,
+      checkpoints: alteredReport.checkpoints,
+    }));
+    const rawAlteredReport = `${JSON.stringify(alteredReport, null, 2)}\n`;
+    const mismatchedInput = await validateDraftGuideEvidence(
+      draftSeed, alteredReport, draftInputs, rawDraftSeed, rawAlteredReport, rawDraftInputs,
+      draftIndex.patchHash,
+    );
+    expect(mismatchedInput).toEqual({
+      ok: false,
+      reason: 'Draft checkpoint "campaign-level-42" measurement input does not match its PoB2 code.',
+    });
   });
 
   it('renders the Spark draft locally while keeping it out of the verified catalogue', async () => {

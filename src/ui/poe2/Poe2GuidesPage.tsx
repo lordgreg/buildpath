@@ -30,6 +30,7 @@ const files = Object.fromEntries(
     .map(([path, value]) => [path.slice(path.lastIndexOf('/') + 1), value]),
 );
 
+const localDraftBuildId = import.meta.env.DEV ? 'spark-sorceress-chronomancer-draft' : '';
 const emptyCatalogue: Poe2CatalogueResult = { builds: [], rejected: [] };
 const equipmentSlotNames: Record<string, string> = {
   helmet: 'Helmet',
@@ -266,11 +267,11 @@ export default function Poe2GuidesPage() {
   const [draftError, setDraftError] = useState('');
   const builds = catalogue.builds;
   const selected = builds.find((build) => build.id === route.buildId) ??
-    (import.meta.env.DEV && route.buildId === 'spark-sorceress-chronomancer-draft'
+    (route.buildId === localDraftBuildId
       ? localDraftBuild
       : undefined);
   useEffect(() => {
-    if (!import.meta.env.DEV || route.buildId !== 'spark-sorceress-chronomancer-draft') {
+    if (!import.meta.env.DEV || route.buildId !== localDraftBuildId) {
       setLocalDraftBuild(undefined);
       return;
     }
@@ -286,7 +287,7 @@ export default function Poe2GuidesPage() {
     ]).then(async ([seed, report, input, rawSeed, rawReport, rawInput]) => {
       const result = await validateDraftGuideEvidence(
         seed.default, report.default, input.default,
-        rawSeed.default, rawReport.default, rawInput.default,
+        rawSeed.default, rawReport.default, rawInput.default, buildIndex.patchHash,
       );
       if (!active) return;
       if (result.ok) setLocalDraftBuild(result.build);
@@ -323,7 +324,7 @@ export default function Poe2GuidesPage() {
             title="Path of Exile 2 Guides"
             description={`Measurements use PoB2 v0.23.1 for PoE 2 ${POE2_PRODUCTION_VERSION}. Guides are limited to the eight classes and supported mechanics in that pinned data set.`}
           />
-          {draftError && route.buildId === 'spark-sorceress-chronomancer-draft' && (
+          {draftError && route.buildId === localDraftBuildId && (
             <p role="alert" className="mt-5 rounded border border-rose-700/50 p-3 text-sm text-rose-200">
               {draftError}
             </p>
