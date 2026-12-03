@@ -1,4 +1,5 @@
 import { mkdtemp, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -6,6 +7,7 @@ import path from 'node:path';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const repository = path.resolve(directory, '../..');
+const treeScreenshotSha256 = 'a8b58e1fcae759b9a42bbc09ef00fda332a7c73f48f89ea7b1d67553e1620376';
 process.env.PLAYWRIGHT_BROWSERS_PATH = path.join(directory, '.runtime/browsers');
 const require = createRequire(path.join(directory, '.runtime', 'runner.cjs'));
 const { chromium } = require('playwright');
@@ -79,11 +81,18 @@ try {
   try {
     const page = await browser.newPage();
     const pageErrors = [];
-    const uncaughtPageError = new Promise((_, reject) => {
-      page.on('pageerror', (error) => {
-        pageErrors.push(error.message);
-        reject(error);
+    const watchPage = (target, errors) => {
+      target.on('pageerror', (error) => errors.push(`uncaught: ${error.message}`));
+      target.on('console', (message) => {
+        if (message.type() === 'error') errors.push(`console: ${message.text()}`);
       });
+    };
+    const assertNoBrowserErrors = (label, errors) => {
+      if (errors.length) throw new Error(`${label} browser error(s): ${errors.join('; ')}`);
+    };
+    watchPage(page, pageErrors);
+    const uncaughtPageError = new Promise((_, reject) => {
+      page.once('pageerror', reject);
     });
     await page.goto(new URL('scripts/browser/test.html', address).href);
     await Promise.race([
@@ -94,8 +103,10 @@ try {
       uncaughtPageError,
     ]);
     const result = await page.locator('#result').textContent();
-    if (pageErrors.length) throw new Error(`Uncaught browser error(s): ${pageErrors.join('; ')}`);
+    assertNoBrowserErrors('Persistence page', pageErrors);
     if (result !== 'PASS') throw new Error(result ?? 'Browser assertion failed');
+    console.log(`Chromium persistence proof: ${result}`);
+    pageErrors.length = 0;
 
     await page.goto(new URL('filter.html', address).href);
     await page.getByRole('heading', { name: 'Filter', exact: true }).waitFor();
@@ -147,13 +158,81 @@ try {
     if (!filterBytes.equals(expectedBytes)) {
       throw new Error(`Downloaded PoE 2 candidate filter differs from expected bytes (downloaded ${filterBytes.length} bytes, expected ${expectedBytes.length})`);
     }
-    if (pageErrors.length) throw new Error(`Uncaught browser error(s): ${pageErrors.join('; ')}`);
-    console.log(`Chromium persistence and route/export proof: ${result}`);
+    assertNoBrowserErrors('Cross-game route/export page', pageErrors);
+    console.log('Chromium cross-game route/export proof: PASS');
+    pageErrors.length = 0;
+
+    const keyboardPage = await browser.newPage({ acceptDownloads: true });
+    const keyboardErrors = [];
+    watchPage(keyboardPage, keyboardErrors);
+    const candidateRoute =
+      'filter.html#game=poe2&mode=family&familyId=crossbow&phase=leveling&strictness=soft';
+    await keyboardPage.goto(new URL(candidateRoute, address).href);
+    await keyboardPage.getByRole('heading', { name: 'Filter builder', exact: true }).waitFor();
+    if (!(await keyboardPage.getByText('beta', { exact: true }).isVisible())) {
+      throw new Error('Keyboard candidate route did not show the local PoE 2 beta notice');
+    }
+
+    async function tabTo(name) {
+      for (let index = 0; index < 120; index += 1) {
+        await keyboardPage.keyboard.press('Tab');
+        const label = await keyboardPage.evaluate(() => {
+          const element = document.activeElement;
+          return element?.getAttribute('aria-label') ||
+            element?.textContent?.trim().replace(/\s+/g, ' ') ||
+            element?.getAttribute('title') || '';
+        });
+        if (label.includes(name)) return;
+      }
+      throw new Error(`Keyboard focus did not reach "${name}"`);
+    }
+
+    await tabTo('Compile filter');
+    await keyboardPage.keyboard.press('Enter');
+    await keyboardPage.getByText('Compiled the PoE 2 beta filter.').waitFor();
+    await tabTo('Download .filter');
+    const keyboardDownloadPromise = keyboardPage.waitForEvent('download');
+    await keyboardPage.keyboard.press('Enter');
+    const keyboardDownload = await keyboardDownloadPromise;
+    if (!keyboardDownload.suggestedFilename().endsWith('.filter')) {
+      throw new Error(`Keyboard export used unexpected filename: ${keyboardDownload.suggestedFilename()}`);
+    }
+    assertNoBrowserErrors('Keyboard candidate page', keyboardErrors);
+    console.log('Chromium keyboard compile/export proof: PASS');
+
+    await page.goto(new URL('scripts/browser/tree.html', address).href);
+    await page.waitForFunction(() => {
+      const status = document.querySelector('#result')?.getAttribute('data-status');
+      return status === 'pass' || status === 'fail';
+    }, null, { timeout: 20_000 });
+    const treeResult = await page.locator('#result').evaluate((element) => ({
+      status: element.getAttribute('data-status'),
+      renderMs: element.getAttribute('data-render-ms'),
+      elements: element.getAttribute('data-elements'),
+      nodes: element.getAttribute('data-nodes'),
+      edges: element.getAttribute('data-edges'),
+      allocated: element.getAttribute('data-allocated'),
+      text: element.textContent,
+    }));
+    if (treeResult.status !== 'pass') throw new Error(treeResult.text ?? 'Tree browser evidence failed');
+    const accessibleTree = page.getByRole('img', {
+      name: 'Synthetic browser evidence allocation; 40 allocated passive nodes',
+    });
+    if (await accessibleTree.count() !== 1) throw new Error('Passive tree is not exposed with its accessible name');
+    const screenshot = await page.locator('#tree-host').screenshot({ animations: 'disabled' });
+    const screenshotSha256 = createHash('sha256').update(screenshot).digest('hex');
+    if (screenshotSha256 !== treeScreenshotSha256) {
+      throw new Error(
+        `Passive tree visual baseline changed: expected ${treeScreenshotSha256}, got ${screenshotSha256}`,
+      );
+    }
+    assertNoBrowserErrors('Tree rendering page', pageErrors);
+    console.log(`PoE 2 Chromium tree: ${JSON.stringify({ ...treeResult, screenshotSha256 })}`);
   } finally {
     await bounded(browser.close(), 5_000, 'Timed out closing Chromium context');
   }
 } catch (error) {
-  console.error('Chromium persistence proof failed.');
+  console.error('Chromium browser proof failed.');
   console.error(error);
   if (serverOutput) console.error(serverOutput);
   process.exitCode = 1;

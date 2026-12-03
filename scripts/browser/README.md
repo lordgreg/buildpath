@@ -1,10 +1,11 @@
 # Chromium browser harness
 
-This is a local, opt-in Chromium proof for game-scoped persistence and a
-cross-game builder route/export flow. It checks synthetic PoE 1 and PoE 2
-directory handles and snapshots, then navigates the real PoE 1 builder into
-the explicitly enabled local PoE 2 beta candidate, compiles, and downloads a
-candidate `.filter`.
+This is a local, opt-in Chromium proof for game-scoped persistence, the
+cross-game builder route/export flow, keyboard-only candidate export, and PoE 2
+tree rendering. It checks synthetic PoE 1 and PoE 2 directory handles and
+snapshots, navigates the real PoE 1 builder into the explicitly enabled local
+PoE 2 beta candidate, compiles and downloads a candidate `.filter`, then checks
+the tree renderer against a deterministic screenshot baseline.
 
 The directory is an OPFS directory handle, not a handle returned by the
 operating-system directory picker. This proves Chromium IndexedDB structured
@@ -25,8 +26,8 @@ node scripts/browser/run.mjs
 
 The pinned Playwright package and Chromium browser are installed under
 `scripts/browser/.runtime/`; these are disposable, ignored artifacts. The
-runner uses the repository's npm-ci-installed Vite, starts it on a loopback-only
-ephemeral port, and uses a fresh temporary Chromium profile under
+runner uses the repository's npm-ci-installed Vite and real `vite.config.ts`,
+starts it on a loopback-only ephemeral port, and uses a fresh temporary Chromium profile under
 `/tmp/opencode`. It prints the assertion result and performs bounded cleanup of
 the profile and Vite process. Browser installation requires network access. A
 launch failure is an error; it must not be reported as a passing browser test.
@@ -46,7 +47,22 @@ downloaded bytes exactly match the same local candidate compiler's validated
 output for that hash state and an empty My rules list. It also checks the
 compiler-provided filename. This is a local beta artifact consistency check; it
 does not certify the filter for game use. PoE 2 guides remain unpublished; no
-PoB/export artifact is tested. Browser page errors fail the run.
+PoB/export artifact is tested.
+
+The keyboard slice opens the local PoE 2 candidate route and uses only Tab and
+Enter to compile and download a candidate filter. This checks primary keyboard
+reachability and the `.filter` filename, not a full accessibility audit,
+screen-reader support, or focus-visibility/contrast certification.
+
+The tree slice renders a deterministic allocation fixture in Chromium, checks
+the accessible tree name, node/edge/DOM counts and a pinned screenshot SHA-256.
+It supplements `scripts/poe2/tree/render-evidence.test.mjs`; it does not claim
+browser-tree timing as a general performance measurement.
+
+Uncaught page errors and console errors fail each tested page: the persistence
+fixture, cross-game builder route/export, keyboard candidate route, and tree
+render page. The harness uses one runner and one real-app-config Vite server for
+all browser assertions.
 
 Permission assertions are deliberately separated: Chromium's actual OPFS
 `ensurePermission` result is checked as granted, while a Proxy permission
@@ -57,9 +73,6 @@ picker cancellation remain untested.
 
 ## Follow-up coverage
 
-- #61 can add route-level navigation assertions to `test.html` / `test.ts`
-  without changing this persistence proof. Keep route tests separate from
-  IndexedDB storage checks.
 - #63 should use real picker handles in a user-gesture test to cover
   `queryPermission` / `requestPermission`, denied/revoked access, and picker
   cancellation. These OPFS assertions are not a substitute for OS-picked
