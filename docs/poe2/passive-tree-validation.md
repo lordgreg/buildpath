@@ -20,7 +20,7 @@ PoB2 embedded PoE 2 passive-tree source:
 | Repository | `PathOfBuildingCommunity/PathOfBuilding-PoE2` |
 | Commit | `7d6f530cbdab20389ff8bc6ba97a37ac27f74e41` |
 | Path | `src/TreeData/0_5/tree.json` |
-| Git blob SHA-1 | `61655e3c4c1753f057e0cdfdfb1dfa75e7a3c` |
+| Git blob SHA-1 | `61655e3c4c1753f057e0cdfdfc1dfa75e75a7a3c` |
 | Byte length | `1910409` |
 | Expected classes / nodes / shared class-start nodes | `8` / `4914` / `6` |
 
@@ -111,7 +111,7 @@ node scripts/poe2/tree/validate.mjs <source.json> <allocation.json>
 ### Pinned-source smoke check (manual)
 
 The pinned PoB tree (`contract.json`) was verified during development: Git blob
-SHA-1 `61655e3c4c1753f057e0cdfdfb1dfa75e7a3c`, byte length `1910409`, and a
+SHA-1 `61655e3c4c1753f057e0cdfdfc1dfa75e75a7a3c`, byte length `1910409`, and a
 clean structural validation.
 
 To re-run the check against a freshly downloaded pinned snapshot (maintainer
