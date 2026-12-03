@@ -197,6 +197,33 @@ describe('PoE 2 stage panel', () => {
     expect(text).not.toContain('65 required');
   });
 
+  it('does not resolve a level-only requirement when multiple stages share that level', async () => {
+    const { host } = mount(createElement(Poe2StagePanel, {
+      step: { ...steps[0], pobCode: campaignCode },
+      progression: [
+        steps[0],
+        { id: 'alternate-level-42', trigger: 'Level 42 alternate checkpoint' },
+      ],
+      checkpoint: checkpoints[0],
+      requirements: {
+        attributes: [{
+          attribute: 'intelligence',
+          amount: 65,
+          appliesTo: 'Spark level 10 at level 42',
+        }],
+        resources: [],
+      },
+      inflate: (bytes) => inflateSync(bytes),
+    }));
+    await act(async () => {
+      await flushPromises();
+    });
+
+    const text = host.textContent ?? '';
+    expect(text).toContain('1 authored requirement does not match this checkpoint');
+    expect(text).not.toContain('65 required');
+  });
+
   it('renders endgame level and equipment from its own code when a different stage is selected', async () => {
     const { host } = mount(createElement(Poe2StagePanel, {
       step: { ...steps[1], pobCode: endgameCode },
