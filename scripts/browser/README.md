@@ -1,5 +1,32 @@
 # Chromium sync persistence harness
 
+## Local production performance baseline
+
+From the repository root, install the normal lockfile dependencies and the
+pinned Chromium runtime as below, then run:
+
+```sh
+npm run performance:browser
+# Optional repeat count (default 5):
+PERF_ITERATIONS=10 node scripts/browser/performance.mjs
+```
+
+The npm command runs the real production build, then launches Vite preview
+against `dist/` and measures `/filter.html` (PoE 1 builder) and
+`/poe2-builds.html` (local PoE 2 beta guides page) in headless Chromium. The
+JSON report includes raw navigation samples, browser script transfer bytes,
+and per-file production JavaScript sizes (raw, gzip, Brotli). It is printed to
+stdout and is not committed automatically.
+
+These are reproducible local observations, not a performance budget or pass
+threshold. Browser version, Node version, viewport and iterations are reported;
+machine load, OS, cache state and browser scheduling still affect timings.
+Each sample uses a fresh browser context, but shares the same browser process.
+The measurements cover static route loading only, not saved-state restoration,
+user interactions, exports, mobile/network throttling, real folder pickers or
+the public PoE 2 product route. The PoE 2 page is explicitly local beta and
+does not imply public availability.
+
 This is a local, opt-in browser proof for the game-scoped IndexedDB keys in
 `src/sync/handles.ts` and the PoE 2 write/delete guard in
 `src/sync/fileSystem.ts`. It saves synthetic PoE 1 and PoE 2 directory handles
