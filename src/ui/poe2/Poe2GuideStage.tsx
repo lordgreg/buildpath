@@ -514,21 +514,33 @@ function RequirementsPanel({
     const gemName = match[1].replace(/[\s(),;:\-\[\]]+$/, '').trim();
     const context = appliesTo.slice(match[0].length).toLowerCase().replace(/[-_]/g, ' ');
     const targetLevel = /\blevel\s+(\d+)\b/i.exec(context)?.[1];
-    const targetStep = progression.find((candidate) => {
-      const idWords = candidate.id.toLowerCase().split(/[-_]/).filter((word) => word.length > 2);
+    const idWords = progression.map((candidate) => ({
+      candidate,
+      words: candidate.id.toLowerCase().split(/[-_]/)
+        .filter((word) => word.length > 2 && word !== 'level' && !/^\d+$/.test(word)),
+    }));
+    const identifiesStage = idWords.filter(({ candidate, words }) => {
       const hasContextWord = (word: string) =>
         new RegExp(`(^|[^a-z0-9])${word}([^a-z0-9]|$)`).test(context);
-      const triggerLevel = /\blevel\s+(\d+)\b/i.exec(candidate.trigger)?.[1];
-      return context.includes(candidate.id.toLowerCase().replace(/[-_]/g, ' ')) ||
-        (idWords.length > 0 && idWords.some(hasContextWord) &&
-          (!triggerLevel || !targetLevel || triggerLevel === targetLevel)) ||
-        (targetLevel !== undefined && triggerLevel === targetLevel);
-    });
+      const normalizedId = candidate.id.toLowerCase().replace(/[-_]/g, ' ');
+      return context.includes(normalizedId) || words.some(hasContextWord);
+    }).map(({ candidate }) => candidate);
+    const levelMatches = targetLevel === undefined ? [] : progression.filter((candidate) =>
+      /\blevel\s+(\d+)\b/i.exec(candidate.trigger)?.[1] === targetLevel,
+    );
+    const stageCandidates = (identifiesStage.length > 0 ? identifiesStage : levelMatches)
+      .filter((candidate) => {
+        const triggerLevel = /\blevel\s+(\d+)\b/i.exec(candidate.trigger)?.[1];
+        return !targetLevel || !triggerLevel || triggerLevel === targetLevel;
+      });
+    const stageContextAmbiguous = (identifiesStage.length > 0 || targetLevel !== undefined) &&
+      stageCandidates.length !== 1;
+    const targetStep = stageCandidates.length === 1 ? stageCandidates[0] : undefined;
     const relevant = !targetStep || targetStep.id === stepId;
     const expected = normalize(gemName);
     return {
       relevant,
-      matches: relevant && skills.some((skill) =>
+      matches: relevant && !stageContextAmbiguous && skills.some((skill) =>
         skill.enabled && normalize(skill.name) === expected && skill.level === Number(match[2]),
       ),
     };
