@@ -167,6 +167,14 @@ describe('asset registry: validateAsset', () => {
     expect(errors.some((error) => error.code === AssetErrorCode.InvalidRepresentation)).toBe(true);
   });
 
+  it('rejects variant ids outside the asset identifier pattern', () => {
+    const errors = vA(
+      createAsset({ variants: [{ id: 'invalid variant', representation: validRepresentation }] }),
+      buildExistingAssets(),
+    );
+    expect(errors.some((error) => error.code === AssetErrorCode.InvalidIdentifier)).toBe(true);
+  });
+
   it('rejects malformed provenance checksums', () => {
     const errors = vA(
       createAsset({ provenance: { source: 'synthetic', checksum: 'not-a-sha256' } }),
@@ -407,6 +415,21 @@ describe('asset registry JSON schema representation constraints', () => {
     }
   });
 
+  it('rejects whitespace-only formats for primary and variant representations in both game schemas', () => {
+    for (const game of [poe1, poe2]) {
+      expect(validate(registryWithRepresentation(game, { kind: 'sprite', format: '   ' }))).toBe(false);
+      expect(
+        validate(
+          registryWithRepresentation(game, validRepresentation, undefined),
+        ),
+      ).toBe(true);
+      const registry = registryWithRepresentation(game, validRepresentation);
+      const asset = registry.assets[game].sample as { variants?: unknown };
+      asset.variants = [{ id: 'alternate', representation: { kind: 'glyph', format: '\t ' } }];
+      expect(validate(registry)).toBe(false);
+    }
+  });
+
   it('rejects non-positive or fractional dimensions in both game schemas', () => {
     for (const game of [poe1, poe2]) {
       expect(
@@ -463,6 +486,43 @@ describe('asset registry: validateRegistry', () => {
     };
     const errors = vR(registry);
     expect(errors.some((e) => e.code === AssetErrorCode.InvalidIdentifier && e.message.includes('invalid game'))).toBe(true);
+  });
+
+  it('rejects outer game and asset key mismatches for both games', () => {
+    for (const [mapGame, assetGame] of [[poe1, poe2], [poe2, poe1]] as const) {
+      const mismatchedGame = createAsset({ game: assetGame, id: 'asset' });
+      const registry: AssetRegistry = {
+        assets: new Map([[mapGame, new Map([['asset', mismatchedGame]])]]),
+        meta: { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' },
+        aliasMap: new Map(),
+      };
+      expect(vR(registry).some((error) => error.message.includes('does not match registry game'))).toBe(true);
+      expect(cR(registry).errors.length).toBeGreaterThan(0);
+    }
+
+    for (const game of [poe1, poe2]) {
+      const asset = createAsset({ game, id: 'asset' });
+      const registry: AssetRegistry = {
+        assets: new Map([[game, new Map([['different-key', asset]])]]),
+        meta: { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' },
+        aliasMap: new Map(),
+      };
+      expect(vR(registry).some((error) => error.message.includes('does not match registry key'))).toBe(true);
+      expect(cR(registry).errors.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('sorts validation errors independently of map insertion order', () => {
+    const first = createPoe1Asset({ id: 'first', name: '' });
+    const second = createPoe1Asset({ id: 'second', name: '', representation: { kind: 'sprite' } });
+    const createRegistry = (entries: [string, Asset][]): AssetRegistry => ({
+      assets: new Map([[poe1, new Map(entries)]]),
+      meta: { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' },
+      aliasMap: new Map(),
+    });
+    expect(vR(createRegistry([['first', first], ['second', second]]))).toEqual(
+      vR(createRegistry([['second', second], ['first', first]])),
+    );
   });
 
   it('allows same alias in different games (no CrossGameResolution)', () => {

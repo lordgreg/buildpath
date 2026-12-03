@@ -79,6 +79,7 @@
                     "format": {
                       "type": "string",
                       "minLength": 1,
+                      "pattern": "\\S",
                       "description": "Optional format (png, webp, etc.)"
                     }
                   },
@@ -144,6 +145,7 @@
                           "format": {
                             "type": "string",
                             "minLength": 1,
+                            "pattern": "\\S",
                             "description": "Optional format (png, webp, etc.)"
                           }
                         },
@@ -263,6 +265,7 @@
                     "format": {
                       "type": "string",
                       "minLength": 1,
+                      "pattern": "\\S",
                       "description": "Optional format (png, webp, etc.)"
                     }
                   },
@@ -328,6 +331,7 @@
                           "format": {
                             "type": "string",
                             "minLength": 1,
+                            "pattern": "\\S",
                             "description": "Optional format (png, webp, etc.)"
                           }
                         },

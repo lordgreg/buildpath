@@ -267,6 +267,15 @@ export function validateAsset(
       }
       seenVariantIds.add(variant.id);
 
+      if (!isValidAssetId(variant.id)) {
+        errors.push({
+          code: Code.InvalidIdentifier,
+          message: `variant id contains invalid characters: "${variant.id}"`,
+          id: asset.id,
+          game: asset.game,
+        });
+      }
+
       errors.push(
         ...validateRepresentation(
           variant.representation,
@@ -291,7 +300,8 @@ export function validateAsset(
   // --- Sort errors deterministically ---
   if (errors.length > 0) {
     errors.sort((a, b) => {
-      const sortKey = (e: AssetError) => `${e.code}:${e.game}:${e.id || e.alias || e.message}`;
+      const sortKey = (e: AssetError) =>
+        [e.code, e.game ?? '', e.id ?? '', e.alias ?? '', e.field ?? '', e.message].join(':');
       return sortKey(a).localeCompare(sortKey(b));
     });
   }
@@ -338,6 +348,23 @@ export function validateRegistry(
     }
 
     for (const [id, asset] of gameMap.entries()) {
+      if (asset.game !== game) {
+        errors.push({
+          code: Code.InvalidIdentifier,
+          message: `asset game "${asset.game}" does not match registry game "${game}"`,
+          id: asset.id,
+          game,
+        });
+      }
+      if (asset.id !== id) {
+        errors.push({
+          code: Code.InvalidIdentifier,
+          message: `asset id "${asset.id}" does not match registry key "${id}"`,
+          id: asset.id,
+          game,
+        });
+      }
+
       // Validate each asset
       const assetErrors = validateAsset(asset, {
         poe1: gameAssets.poe1,
@@ -372,7 +399,8 @@ export function validateRegistry(
   // --- Sort errors deterministically ---
   if (errors.length > 0) {
     errors.sort((a, b) => {
-      const sortKey = (e: AssetError) => `${e.code}:${e.game}:${e.id || e.alias || ''}`;
+      const sortKey = (e: AssetError) =>
+        [e.code, e.game ?? '', e.id ?? '', e.alias ?? '', e.field ?? '', e.message].join(':');
       return sortKey(a).localeCompare(sortKey(b));
     });
   }
