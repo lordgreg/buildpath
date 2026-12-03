@@ -7,6 +7,7 @@
   "pobVersion": "v0.23.1",
   "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
   "description": "Measured defensive/sustain equipment profiles for Spark Sorceress. Profiles are checkpoint-specific and preserve their source scenario; they are not a combined build.",
+  "sourceInputCaveat": "The bound historical PoB2 inputs contain the same ManaRegeneration wand line twice (15% at campaign, 45% at endgame). Pinned PoB2 ModItem.lua assigns these modifiers to the same ManaRegeneration affix group, so the duplicate is not treated as an established playable item configuration. The optimized candidate removes the duplicate and freshly remeasures the remaining equipment profile.",
   "skillSetup": {
     "name": "Spark",
     "supports": ["Rapid Casting I", "Controlled Destruction"],
