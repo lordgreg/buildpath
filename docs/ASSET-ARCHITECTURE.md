@@ -168,9 +168,11 @@ zero counts. No category or patch is inferred from an asset ID.
 Critical findings (and the only findings that make `reportHasCriticalFindings`
 true) are invalid/unknown and cross-game entities, duplicate/dangling
 references, invalid variants, unsupported formats, malformed or mismatched
-supplied SHA-256, unresolved/denied required operations, registry validation
-errors, and invalid supplied passive-node mappings. Missing artwork for a
-known valid entity is noncritical. Permission decisions use
+supplied SHA-256, unverifiable supplied bytes, unresolved/denied required
+operations, registry validation errors, and invalid supplied passive-node
+mappings. Per-operation allowed, denied, and unresolved decisions (including
+evidence references) are included in deterministic report data. Missing artwork
+for a known valid entity is noncritical. Permission decisions use
 `decideOperations`; license text does not grant permission. The default policy
 is empty. Digest computation is injected; core does not read files or access
 the network.

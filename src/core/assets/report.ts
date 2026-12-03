@@ -43,6 +43,11 @@ export interface AssetValidationReport {
   schemaVersion: 1;
   coverage: Array<{ game: GameId; patch: string; category: AssetCategory; references: number; resolved: number; missingArtwork: number }>;
   findings: AssetFinding[];
+  operationDecisions: Array<{
+    game: GameId; patch: string; category: AssetCategory; id: string;
+    operation: AssetOperation; state: 'allowed' | 'denied' | 'unresolved';
+    evidenceRef: string | null;
+  }>;
 }
 
 const cmp = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
@@ -56,6 +61,7 @@ export function validateAssetReport(
   sha256?: (content: string) => string,
 ): AssetValidationReport {
   const findings: AssetFinding[] = [];
+  const operationDecisions: AssetValidationReport['operationDecisions'] = [];
   const seen = new Set<string>();
   const buckets = new Map<string, AssetInventoryBucket>();
   for (const b of manifest.buckets) buckets.set(key(b), b);
@@ -84,17 +90,23 @@ export function validateAssetReport(
     const suppliedDigest = r.suppliedSha256;
     if (storedDigest !== undefined && !/^[a-f0-9]{64}$/i.test(storedDigest)) findings.push(critical('CHECKSUM_INVALID', r));
     if (suppliedDigest !== undefined && !/^[a-f0-9]{64}$/i.test(suppliedDigest)) findings.push(critical('CHECKSUM_INVALID', r));
-    if (r.content !== undefined && suppliedDigest !== undefined && !sha256) findings.push(critical('CHECKSUM_INVALID', r));
+    if (storedDigest !== undefined && suppliedDigest !== undefined
+      && storedDigest.toLowerCase() !== suppliedDigest.toLowerCase()) findings.push(critical('CHECKSUM_INVALID', r));
+    if ((storedDigest !== undefined || suppliedDigest !== undefined)
+      && (r.content === undefined || !sha256)) findings.push(critical('CHECKSUM_UNVERIFIABLE', r));
     if (r.content !== undefined && sha256) {
       const actual = sha256(r.content).toLowerCase();
       if ((storedDigest !== undefined && storedDigest.toLowerCase() !== actual)
-        || (suppliedDigest !== undefined && suppliedDigest.toLowerCase() !== actual)
-        || (storedDigest !== undefined && suppliedDigest !== undefined && storedDigest.toLowerCase() !== suppliedDigest.toLowerCase())) {
+        || (suppliedDigest !== undefined && suppliedDigest.toLowerCase() !== actual)) {
         findings.push(critical('CHECKSUM_INVALID', r));
       }
     }
     if (intended.length > 0 && intended.every(operation => assetOperations.includes(operation))) {
-      if (decideOperations(policy, own.provenance.source, intended).some(d => d.state !== 'allowed')) findings.push(critical('OPERATION_NOT_ALLOWED', r));
+      const decisions = decideOperations(policy, own.provenance.source, intended);
+      operationDecisions.push(...decisions.map(d => ({
+        game:r.game, patch:r.patch, category:r.category, id:r.assetId, ...d,
+      })));
+      if (decisions.some(d => d.state !== 'allowed')) findings.push(critical('OPERATION_NOT_ALLOWED', r));
     }
     if (r.content === undefined) findings.push({severity:'noncritical',code:'MISSING_ARTWORK',game:r.game,patch:r.patch,category:r.category,id:r.assetId});
   }
@@ -119,7 +131,8 @@ export function validateAssetReport(
     return { ...b, references:refs.length, resolved:refs.filter(r=>registry.assets.get(r.game)?.has(r.assetId)&&!badIds.has(r.assetId)).length, missingArtwork };
   });
   findings.sort((a,b)=>cmp(a.game,b.game)||cmp(a.patch,b.patch)||cmp(a.category,b.category)||cmp(a.id,b.id)||cmp(a.code,b.code));
-  return { schemaVersion:1, coverage, findings };
+  operationDecisions.sort((a,b)=>cmp(a.game,b.game)||cmp(a.patch,b.patch)||cmp(a.category,b.category)||cmp(a.id,b.id)||cmp(a.operation,b.operation));
+  return { schemaVersion:1, coverage, findings, operationDecisions };
 }
 export function reportHasCriticalFindings(report: AssetValidationReport): boolean {
   return report.findings.some(f=>f.severity==='critical');

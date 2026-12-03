@@ -41,7 +41,7 @@ describe('synthetic asset validation report',()=>{
     }],passiveNodes:[{game:'poe1',patch:'p',nodeId:'node'}],passiveMappings:[{game:'poe1',patch:'p',nodeId:'missing',assetId:'same'}]};
     const report=validateAssetReport(registry(),bad);
     expect(report.findings.map(f=>f.code)).toEqual(expect.arrayContaining([
-      'UNSUPPORTED_FORMAT','CHECKSUM_INVALID','OPERATION_NOT_ALLOWED','INVALID_PASSIVE_NODE_MAPPING',
+      'UNSUPPORTED_FORMAT','CHECKSUM_UNVERIFIABLE','OPERATION_NOT_ALLOWED','INVALID_PASSIVE_NODE_MAPPING',
     ]));
     expect(reportHasCriticalFindings(report)).toBe(true);
     const digest='a'.repeat(64);
@@ -61,6 +61,24 @@ describe('synthetic asset validation report',()=>{
     },policy);
     expect(result.findings.map(({code})=>code)).toContain('CROSS_GAME_REFERENCE');
     expect(result.findings.map(({code})=>code)).toContain('OPERATION_NOT_ALLOWED');
+    expect(result.operationDecisions).toContainEqual(expect.objectContaining({
+      game:'poe2', id:'same', operation:'display', state:'denied', evidenceRef:'synthetic-test',
+    }));
+  });
+  it('reports allowed, denied, and unresolved operation decisions with deterministic evidence',()=>{
+    const r=registry();
+    const policy=new Map([['fixture',{source:'fixture',decisions:{
+      display:{state:'allowed' as const,evidenceRef:'allow-proof'},
+      cache:{state:'denied' as const,evidenceRef:'deny-proof'},
+    }}]]);
+    const report=validateAssetReport(r,{...manifest,references:[{
+      ...manifest.references[0], operations:['display','cache','convert'],
+    }]},policy);
+    expect(report.operationDecisions).toEqual([
+      expect.objectContaining({operation:'cache',state:'denied',evidenceRef:'deny-proof'}),
+      expect.objectContaining({operation:'convert',state:'unresolved',evidenceRef:null}),
+      expect.objectContaining({operation:'display',state:'allowed',evidenceRef:'allow-proof'}),
+    ]);
   });
   it('requires explicit valid intended use and validates registry checksums',()=>{
     const r=registry();
@@ -73,6 +91,15 @@ describe('synthetic asset validation report',()=>{
     target.provenance.checksum='b'.repeat(64);
     const mismatch=validateAssetReport(r,{...manifest,references:[{...manifest.references[0],content:'fixture'}]},new Map(),()=> 'a'.repeat(64));
     expect(mismatch.findings.map(f=>f.code)).toContain('CHECKSUM_INVALID');
+  });
+  it('detects conflicting checksums even without content and reports unverifiable bytes',()=>{
+    const r=registry();
+    r.assets.get('poe1')!.get('same')!.provenance.checksum='a'.repeat(64);
+    const report=validateAssetReport(r,{...manifest,references:[{
+      ...manifest.references[0], suppliedSha256:'b'.repeat(64),
+    }]},allowedPolicy);
+    expect(report.findings.map(f=>f.code)).toContain('CHECKSUM_INVALID');
+    expect(report.findings.map(f=>f.code)).toContain('CHECKSUM_UNVERIFIABLE');
   });
   it('keeps coverage deterministic across patch/category buckets and primary/variant formats',()=>{
     const r=registry();
