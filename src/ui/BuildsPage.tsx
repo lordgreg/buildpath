@@ -9,6 +9,7 @@ import SiteHeader from './SiteHeader.tsx';
 import SiteFooter from './SiteFooter.tsx';
 import BuildChips from './build/BuildChips.tsx';
 import MedalBadge from './MedalBadge.tsx';
+import { PageHeading } from './PageHeading.tsx';
 import { presentableMedal, RATING_METHODOLOGY_URL } from './ratingView.ts';
 import {
   CATALOGUE_SORTS,
@@ -296,11 +297,10 @@ export default function BuildsPage() {
       <header>
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-semibold text-white">Builds</h1>
-            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-zinc-400">
-              Browse verified builds by class, playstyle or tags. Each guide brings its
-              progression, skills and gear together, with strengths and trade-offs up front.
-            </p>
+            <PageHeading
+              title="Builds"
+              description="Browse verified builds by class, playstyle or tags. Each guide brings its progression, skills and gear together, with strengths and trade-offs up front."
+            />
             <p className="mt-2 max-w-2xl text-[11px] leading-relaxed text-zinc-500">
               The optional endgame medal summarizes editorial ratings; campaign leveling does
               not affect it.{' '}

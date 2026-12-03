@@ -10,6 +10,7 @@ import {
 import { STRICTNESS_LABELS_PUBLIC } from '../core/filter/presets.ts';
 import SiteHeader from './SiteHeader.tsx';
 import SiteFooter from './SiteFooter.tsx';
+import { PageHeading } from './PageHeading.tsx';
 
 const CASE_BY_ID = new Map(AUDIT_CASES.map((entry) => [entry.id, entry]));
 
@@ -106,17 +107,11 @@ export default function TestsPage() {
       <SiteHeader active="tests" />
       <div className="mx-auto flex max-w-6xl flex-col px-5 py-8 sm:px-8 sm:py-12">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-400">
-          Path of Exile 1
-        </p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-          Behaviour audit
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm text-zinc-400">
-          Every preset the generator ships, run through the real matcher against a
-          catalog of labelled drops. Each cell shows whether the item is visible
-          and, when you open it, the exact rule and emitted line that decided it.
-        </p>
+        <PageHeading
+          eyebrow="Path of Exile 1"
+          title="Behaviour audit"
+          description="Every preset the generator ships, run through the real matcher against a catalog of labelled drops. Each cell shows whether the item is visible and, when you open it, the exact rule and emitted line that decided it."
+        />
         <p className="mt-2 text-xs text-zinc-500">
           App v{report.version} - presets {report.presetVersion} - league{' '}
           {report.league} - {report.builds.length} builds - {totalVariants} variants

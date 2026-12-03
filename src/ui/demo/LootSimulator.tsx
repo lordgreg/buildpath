@@ -15,6 +15,7 @@ import { lootLabelStyle, RARITY_COLOR } from './lootLabel.ts';
 import SoundLegend from './SoundLegend.tsx';
 import SiteHeader from '../SiteHeader.tsx';
 import SiteFooter from '../SiteFooter.tsx';
+import { PageHeading } from '../PageHeading.tsx';
 import { LEGACY_STORAGE_PREFIX, SITE_NAME, STORAGE_PREFIX } from '../../core/site.ts';
 import { readMigratedItem, writeItem } from '../legacyStorage.ts';
 
@@ -206,17 +207,17 @@ export default function LootSimulator({
       <div className="mx-auto flex max-w-6xl flex-col px-4 py-6 sm:px-8 sm:py-10">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-400">
-            Loot simulator
-          </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-            What the filter does
-          </h1>
-          <p className="mt-2 max-w-xl text-sm text-zinc-400">
-            Simulating <span className="text-zinc-200">{label}</span>. Drops are
-            scattered like in-game labels; paste one from the game to see it
-            here. Audio previews and voice labels are {SITE_NAME}&apos;s own.
-          </p>
+          <PageHeading
+            eyebrow="Loot simulator"
+            title="What the filter does"
+            description={
+              <>
+                Simulating <span className="text-zinc-200">{label}</span>. Drops are
+                scattered like in-game labels; paste one from the game to see it
+                here. Audio previews and voice labels are {SITE_NAME}&apos;s own.
+              </>
+            }
+          />
           <p className="mt-2 max-w-xl text-[11px] text-zinc-600">
             Editing{' '}
             <code className="break-words rounded bg-ink-900/70 px-1.5 py-0.5 text-zinc-400">

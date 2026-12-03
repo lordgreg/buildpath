@@ -38,6 +38,7 @@ import { decodeShare, encodeShare, type SharePayload } from '../core/share/codec
 import { shapeRules } from '../core/rules/sanitize.ts';
 import FilterPreview from './FilterPreview.tsx';
 import SiteHeader from './SiteHeader.tsx';
+import { PageHeading } from './PageHeading.tsx';
 import CollapseChevron from './CollapseChevron.tsx';
 import { usePersistedOpen } from './usePersistedOpen.ts';
 import ThemePreview from './demo/ThemePreview.tsx';
@@ -632,42 +633,46 @@ function Poe1Wizard({
       <div className="mx-auto flex max-w-6xl flex-col px-5 py-8 pb-28 sm:px-8 sm:py-12 lg:pb-12">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.28em] text-gold-400">
-            Path of Exile 1 <span className="text-zinc-600">/</span>{' '}
-            <span className="text-zinc-500">v{APP_VERSION}</span>
-            {dirty && (
+          <PageHeading
+            eyebrow={
               <>
-                <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] normal-case tracking-normal text-amber-300">
-                  unsaved changes
-                </span>
-                <button
-                  type="button"
-                  onClick={resetChanges}
-                  title="Discard edits and go back to the last saved state"
-                  className="rounded border border-amber-500/40 px-1.5 py-0.5 text-[10px] normal-case tracking-normal text-amber-200 transition-colors hover:border-amber-400 hover:text-amber-100"
-                >
-                  Reset
-                </button>
+                Path of Exile 1 <span className="text-zinc-600">/</span>{' '}
+                <span className="text-zinc-500">v{APP_VERSION}</span>
+                {dirty && (
+                  <>
+                    <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] normal-case tracking-normal text-amber-300">
+                      unsaved changes
+                    </span>
+                    <button
+                      type="button"
+                      onClick={resetChanges}
+                      title="Discard edits and go back to the last saved state"
+                      className="rounded border border-amber-500/40 px-1.5 py-0.5 text-[10px] normal-case tracking-normal text-amber-200 transition-colors hover:border-amber-400 hover:text-amber-100"
+                    >
+                      Reset
+                    </button>
+                  </>
+                )}
               </>
-            )}
-          </p>
-          <h1 className="mt-2 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-            <button
-              type="button"
-              onClick={newFilter}
-              title="Start a new filter"
-              className="cursor-pointer transition-opacity hover:opacity-80"
-            >
-              Filter
-            </button>
-          </h1>
-          <p className="mt-2 max-w-xl text-sm text-zinc-400">
-            {isStart
-              ? 'Pick how you want to build a filter, then tune the phase, strictness and theme.'
-              : state.mode === 'scratch'
-                ? 'Choose where to start, add rules, then inspect exactly what the filter will show.'
-                : 'Pick a build one way, tune the phase and strictness, then inspect exactly what the filter will show.'}
-          </p>
+            }
+            title={
+              <button
+                type="button"
+                onClick={newFilter}
+                title="Start a new filter"
+                className="cursor-pointer transition-opacity hover:opacity-80"
+              >
+                Filter
+              </button>
+            }
+            description={
+              isStart
+                ? 'Pick how you want to build a filter, then tune the phase, strictness and theme.'
+                : state.mode === 'scratch'
+                  ? 'Choose where to start, add rules, then inspect exactly what the filter will show.'
+                  : 'Pick a build one way, tune the phase and strictness, then inspect exactly what the filter will show.'
+            }
+          />
           {filter && (
             <p className="mt-2 max-w-xl text-[11px] text-zinc-600">
               Editing{' '}
