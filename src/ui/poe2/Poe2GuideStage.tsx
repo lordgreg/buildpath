@@ -513,7 +513,7 @@ function RequirementsPanel({
   const attributes = attributeResults.filter(({ matches }) => matches).map(({ requirement }) => requirement);
   const resources = resourceResults.filter(({ matches }) => matches).map(({ requirement }) => requirement);
   const unresolvedCount = [...attributeResults, ...resourceResults]
-    .filter(({ recognized }) => !recognized).length;
+    .filter(({ matches }) => !matches).length;
   if (attributes.length === 0 && resources.length === 0 && unresolvedCount === 0) return null;
   return (
     <section className="rounded-lg border border-ink-700 bg-ink-900/40 p-4">
@@ -521,7 +521,7 @@ function RequirementsPanel({
       <p className="mt-1 text-xs text-zinc-500">Matched to the active gem levels in this checkpoint's PoB2 code.</p>
       {unresolvedCount > 0 && (
         <p role="status" className="mt-2 rounded border border-amber-700/50 bg-amber-900/20 p-2 text-xs text-amber-200">
-          {unresolvedCount} authored requirement{unresolvedCount === 1 ? '' : 's'} could not be matched to this checkpoint and are not presented as verified.
+          {unresolvedCount} authored requirement{unresolvedCount === 1 ? '' : 's'} do not match this checkpoint's PoB2 code and are not presented as verified.
         </p>
       )}
       <dl className="mt-3 grid gap-2 sm:grid-cols-2">

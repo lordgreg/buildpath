@@ -152,7 +152,7 @@ describe('PoE 2 stage panel', () => {
     expect(text).toContain('95');
     expect(text).toContain('65 required · 95 measured');
     expect(text).not.toContain('157 required');
-    expect(text).toContain('1 authored requirement could not be matched');
+    expect(text).toContain('2 authored requirements do not match this checkpoint');
     expect(host.querySelector('[data-tree-label="campaign-level-42 passive tree"]')).not.toBeNull();
     expect(host.querySelector('details')?.open).toBe(false);
     expect(host.querySelector('details')?.textContent).toContain('Raw campaign metrics and node IDs');

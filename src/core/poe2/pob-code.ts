@@ -165,14 +165,55 @@ function itemModifiers(body: string, name: string): string[] {
   );
 }
 
-function decodeXml(xml: string): Poe2DecodedBuild {
-  if (!/<PathOfBuilding2\b[^>]*>[\s\S]*<\/PathOfBuilding2>/i.test(xml)) {
-    throw new Poe2BuildCodeError('PoB2 XML root is missing or incomplete');
+function validateXmlStructure(xml: string): string {
+  const tokens = /<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<!\[CDATA\[[\s\S]*?\]\]>|<!DOCTYPE[^>]*>|<\/?[A-Za-z_][\w:.-]*\b[^>]*>/gi;
+  const stack: string[] = [];
+  let rootName = '';
+  let rootBodyStart = -1;
+  let rootBodyEnd = -1;
+  let cursor = 0;
+  let match: RegExpExecArray | null;
+  // eslint-disable-next-line no-cond-assign
+  while ((match = tokens.exec(xml))) {
+    if (xml.slice(cursor, match.index).includes('<')) {
+      throw new Poe2BuildCodeError('PoB2 XML contains malformed markup');
+    }
+    const token = match[0];
+    cursor = tokens.lastIndex;
+    if (token.startsWith('<!--') || token.startsWith('<?') ||
+        token.startsWith('<![CDATA[') || /^<!DOCTYPE/i.test(token)) continue;
+    const closing = /^<\/([A-Za-z_][\w:.-]*)\s*>$/i.exec(token);
+    if (closing) {
+      const name = closing[1];
+      if (stack.pop() !== name) throw new Poe2BuildCodeError('PoB2 XML elements are improperly nested');
+      if (stack.length === 0) rootBodyEnd = match.index;
+      continue;
+    }
+    const opening = /^<([A-Za-z_][\w:.-]*)\b[^>]*>$/i.exec(token);
+    if (!opening) throw new Poe2BuildCodeError('PoB2 XML contains malformed markup');
+    const name = opening[1];
+    if (stack.length === 0) {
+      if (rootName) throw new Poe2BuildCodeError('PoB2 XML contains multiple root elements');
+      rootName = name;
+      rootBodyStart = tokens.lastIndex;
+    }
+    if (!/\/\s*>$/.test(token)) stack.push(name);
+    else if (stack.length === 0) rootBodyEnd = match.index;
   }
-  if (openTags(xml, 'Build').length !== 1) {
+  if (xml.slice(cursor).includes('<') || stack.length !== 0 || !rootName ||
+      rootName.toLowerCase() !== 'pathofbuilding2' || rootBodyStart < 0 ||
+      rootBodyEnd < rootBodyStart || xml.slice(cursor).trim()) {
+    throw new Poe2BuildCodeError('PoB2 XML root is missing, malformed, or incomplete');
+  }
+  return xml.slice(rootBodyStart, rootBodyEnd);
+}
+
+function decodeXml(xml: string): Poe2DecodedBuild {
+  const root = validateXmlStructure(xml);
+  if (openTags(root, 'Build').length !== 1) {
     throw new Poe2BuildCodeError('PoB2 XML must contain exactly one <Build> element');
   }
-  const buildTag = openTag(xml, 'Build');
+  const buildTag = openTag(root, 'Build');
   if (!buildTag) throw new Poe2BuildCodeError('PoB2 XML has no <Build> element');
   const className = attribute(buildTag, 'className')?.trim() ?? '';
   if (!className) throw new Poe2BuildCodeError('PoB2 XML has no character class');
@@ -183,7 +224,7 @@ function decodeXml(xml: string): Poe2DecodedBuild {
   }
 
   const skills: Poe2DecodedGem[] = [];
-  const skillSets = elements(xml, 'Skills');
+  const skillSets = elements(root, 'Skills');
   if (skillSets.length !== 1) {
     throw new Poe2BuildCodeError('PoB2 XML must contain exactly one complete <Skills> element');
   }
@@ -202,9 +243,9 @@ function decodeXml(xml: string): Poe2DecodedBuild {
   }
   if (skills.length === 0) throw new Poe2BuildCodeError('PoB2 XML contains no gems');
 
-  const itemsRoot = elements(xml, 'Items')[0];
+  const itemsRoot = elements(root, 'Items')[0];
   if (!itemsRoot) throw new Poe2BuildCodeError('PoB2 XML has no complete <Items> element');
-  const itemsTag = openTag(xml, 'Items');
+  const itemsTag = openTag(root, 'Items');
   const itemSetId = itemsTag ? attribute(itemsTag, 'activeItemSet') : undefined;
   const itemSets = itemsRoot ? elements(itemsRoot.body, 'ItemSet') : [];
   const activeItemSet = itemSetId
@@ -237,7 +278,7 @@ function decodeXml(xml: string): Poe2DecodedBuild {
     if (slotName && itemId) slots.push({ name: slotName, itemId });
   }
 
-  const specTag = openTag(xml, 'Spec');
+  const specTag = openTag(root, 'Spec');
   return {
     className,
     level,

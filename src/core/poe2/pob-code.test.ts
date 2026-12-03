@@ -89,6 +89,9 @@ describe('PoB2 build code decoder', () => {
         modifiers: ['+80 to maximum Life', '+24% to Fire Resistance'],
       },
     ]);
+    expect(build.items[0]?.modifiers).not.toContain('Quality: +20%');
+    expect(build.items[0]?.modifiers).not.toContain('Sockets: G-G');
+    expect(build.items[0]?.modifiers).not.toContain('Synthesised Item');
 
     expect(build.slots).toEqual([
       { name: 'Weapon 1', itemId: '4' },
@@ -140,16 +143,22 @@ describe('PoB2 build code decoder', () => {
   it('fails closed on XML without a Build element', async () => {
     const result = await tryDecodePoe2BuildCode(compressXml('<NoBuild/>'));
     expect(result.ok).toBe(false);
-    if (!result.ok) expect(result.reason).toContain('root is missing or incomplete');
+    if (!result.ok) expect(result.reason).toContain('root is missing');
   });
 
   it('fails closed on incomplete XML and malformed gem identity', async () => {
     const incompleteRoot = buildXml.replace('</PathOfBuilding2>', '');
     await expect(decodePoe2BuildCode(compressXml(incompleteRoot)))
-      .rejects.toThrow('root is missing or incomplete');
+      .rejects.toThrow('root is missing');
     const missingGemIdentity = buildXml.replace('nameSpec="Spark"', 'nameSpec=""');
     await expect(decodePoe2BuildCode(compressXml(missingGemIdentity)))
       .rejects.toThrow('gem with invalid identity or level');
+  });
+
+  it('rejects mismatched nested tags instead of decoding partial evidence', async () => {
+    const malformed = buildXml.replace('</Skills>', '</Items>');
+    await expect(decodePoe2BuildCode(compressXml(malformed)))
+      .rejects.toThrow('improperly nested');
   });
 
   it('fails closed on XML without a valid level', async () => {
