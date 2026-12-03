@@ -16,6 +16,7 @@ const profile = await mkdtemp(path.join(temporaryRoot, 'buildpath-chromium-'));
 const viteCli = path.join(repository, 'node_modules/vite/bin/vite.js');
 const server = spawn(process.execPath, [viteCli, '--config', path.join(directory, 'vite.config.mjs')], {
   cwd: repository,
+  env: { ...process.env, VITE_POE2_BETA_CANDIDATE: '1' },
   stdio: ['ignore', 'pipe', 'inherit'],
 });
 let serverOutput = '';
@@ -96,6 +97,46 @@ try {
     if (pageErrors.length) throw new Error(`Uncaught browser error(s): ${pageErrors.join('; ')}`);
     if (result !== 'PASS') throw new Error(result ?? 'Browser assertion failed');
     console.log(`Chromium persistence proof: ${result}`);
+
+    const keyboardPage = await browser.newPage({ acceptDownloads: true });
+    const candidateRoute =
+      'filter.html#game=poe2&mode=family&familyId=crossbow&phase=leveling&strictness=soft';
+    await keyboardPage.goto(new URL(candidateRoute, address).href);
+    await keyboardPage.getByRole('heading', { name: 'Filter builder' }).waitFor();
+    const betaNotice = keyboardPage.getByRole('note', { name: 'PoE 2 beta notice' });
+    if (!(await betaNotice.isVisible())) {
+      throw new Error('Public candidate route did not show the PoE 2 beta notice');
+    }
+    const heading = await keyboardPage.locator('h1').textContent();
+    if (heading !== 'Filter builder') throw new Error(`Unexpected builder heading: ${heading}`);
+
+    async function tabTo(name) {
+      for (let index = 0; index < 120; index += 1) {
+        await keyboardPage.keyboard.press('Tab');
+        const label = await keyboardPage.evaluate(() => {
+          const element = document.activeElement;
+          return element?.getAttribute('aria-label') ||
+            element?.textContent?.trim().replace(/\s+/g, ' ') ||
+            element?.getAttribute('title') || '';
+        });
+        if (label.includes(name)) return;
+      }
+      throw new Error(`Keyboard focus did not reach "${name}"`);
+    }
+
+    await tabTo('Compile filter');
+    await keyboardPage.keyboard.press('Enter');
+    await keyboardPage
+      .getByText('Validated file:', { exact: false })
+      .waitFor({ timeout: 10_000 });
+    await tabTo('Download .filter');
+    const downloadPromise = keyboardPage.waitForEvent('download');
+    await keyboardPage.keyboard.press('Enter');
+    const download = await downloadPromise;
+    if (!download.suggestedFilename().endsWith('.filter')) {
+      throw new Error(`Keyboard export used unexpected filename: ${download.suggestedFilename()}`);
+    }
+    console.log('Chromium keyboard accessibility slice: PASS');
   } finally {
     await bounded(browser.close(), 5_000, 'Timed out closing Chromium context');
   }

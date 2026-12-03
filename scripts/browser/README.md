@@ -1,6 +1,6 @@
-# Chromium sync persistence harness
+# Chromium browser harness
 
-This is a local, opt-in browser proof for the game-scoped IndexedDB keys in
+This is a local, opt-in Chromium harness for the game-scoped IndexedDB keys in
 `src/sync/handles.ts` and the PoE 2 write/delete guard in
 `src/sync/fileSystem.ts`. It saves synthetic PoE 1 and PoE 2 directory handles
 and same-name write snapshots, reloads the real Chromium page, and verifies
@@ -31,8 +31,8 @@ ephemeral port, and uses a fresh temporary Chromium profile under
 the profile and Vite process. Browser installation requires network access. A
 launch failure is an error; it must not be reported as a passing browser test.
 
-The browser assertions prove real IndexedDB structured-clone/reload persistence,
-same-name values in separate synthetic OPFS directories, `isSameEntry`
+The persistence assertions prove real IndexedDB structured-clone/reload
+persistence, same-name values in separate synthetic OPFS directories, `isSameEntry`
 identity, PoE 2 create/overwrite/backup, wrong-game write/delete rejection
 without changing bytes, game-scoped clearing, and that `writeFilter` aborts an
 actual OPFS writable stream after an injected interruption while preserving the
@@ -45,11 +45,17 @@ control flow. This wrapper does not change OPFS grants and does not simulate
 native picker behavior. OS picker permissions, native denial/revocation, and
 picker cancellation remain untested.
 
+The keyboard slice opens the local PoE 2 candidate builder route, confirms the
+beta notice, then uses Tab and Enter (without pointer interaction) to compile
+and download a candidate `.filter`. It checks that the exported filename has
+the expected extension. This exercises a public browser route and its primary
+export path; it is not a full accessibility audit, screen-reader test,
+contrast/focus-visibility certification, or proof of PoE 2 gameplay or release
+compatibility. Candidate mode remains local-only and is never enabled in
+production builds.
+
 ## Follow-up coverage
 
-- #61 can add route-level navigation assertions to `test.html` / `test.ts`
-  without changing this persistence proof. Keep route tests separate from
-  IndexedDB storage checks.
 - #63 should use real picker handles in a user-gesture test to cover
   `queryPermission` / `requestPermission`, denied/revoked access, and picker
   cancellation. These OPFS assertions are not a substitute for OS-picked
