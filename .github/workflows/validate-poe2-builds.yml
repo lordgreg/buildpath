@@ -34,20 +34,27 @@ jobs:
         run: npm run poe2:pob:integration
       - name: Regenerate the pinned PoE 2 patch facts
         run: npm run builds:patch-facts:poe2
-      - name: Validate PoE 2 schemas, gates, topology and artifact eligibility
+      - name: Measure draft checkpoints with pinned PoB2
+        run: scripts/spikes/pob2/run-docker.sh npm run builds:verify:poe2 -- --drafts
+      - name: Round-trip draft checkpoints with pinned PoB2
+        run: scripts/spikes/pob2/run-docker.sh npm run builds:check:poe2
+      - name: Validate PoE 2 schemas, draft lifecycle, gates and topology
         run: |
           node --experimental-strip-types --test \
             scripts/poe2/pob/oracle.test.mjs \
-             scripts/poe2/builds/validate.test.ts \
-             scripts/poe2/builds/gates.test.mjs \
-             scripts/poe2/builds/candidate-gates.test.mjs \
-             scripts/poe2/builds/calibrate-candidate.test.mjs \
-             scripts/poe2/builds/compile.test.mjs \
+            scripts/poe2/builds/validate.test.ts \
+            scripts/poe2/builds/gates.test.mjs \
+            scripts/poe2/builds/candidate-gates.test.mjs \
+            scripts/poe2/builds/calibrate-candidate.test.mjs \
+            scripts/poe2/builds/compile.test.mjs \
+            scripts/poe2/builds/check.test.mjs \
             scripts/poe2/builds/verify.test.mjs \
+            scripts/poe2/builds/spark-candidate-evidence.test.mjs \
+            scripts/poe2/builds/optimized-strong-spark.test.mjs \
             scripts/poe2/builds/patch-facts.test.mjs \
             scripts/poe2/tree/validate.test.mjs \
             scripts/poe2/tree/geometry.test.mjs
-          npm run builds:build:poe2
+          npm run poe2:builds:drafts
       - name: Generated PoE 2 build index is current
         run: git diff --exit-code -- src/generated/poe2/builds
       - name: Committed PoE 2 patch facts are current
