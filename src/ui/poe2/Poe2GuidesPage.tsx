@@ -9,11 +9,14 @@ import {
   selectVerifiedPoe2Builds,
   type Poe2BuildArtifact,
   type Poe2BuildIndex,
-  type Poe2CheckpointEvidence,
   type Poe2CatalogueResult,
 } from '../../poe2/builds/catalogue.ts';
-import Poe2TreeThumbnail from './Poe2TreeThumbnail.tsx';
 import Poe2SkillAssets from './Poe2SkillAssets.tsx';
+import {
+  Poe2StageSelector,
+  Poe2StagePanel,
+  Poe2TreeComparison,
+} from './Poe2GuideStage.tsx';
 import { validateDraftGuideEvidence } from '../../poe2/builds/draft-evidence.ts';
 
 const generatedArtifacts = import.meta.glob('../../generated/poe2/builds/*.json', {
@@ -28,10 +31,6 @@ const files = Object.fromEntries(
 );
 
 const emptyCatalogue: Poe2CatalogueResult = { builds: [], rejected: [] };
-const dps = (value: number) => value >= 1_000_000
-  ? `${(value / 1_000_000).toFixed(2)}M`
-  : value >= 1_000 ? `${(value / 1_000).toFixed(1)}k` : String(value);
-
 const equipmentSlotNames: Record<string, string> = {
   helmet: 'Helmet',
   bodyArmour: 'Body armour',
@@ -67,70 +66,6 @@ export function parsePoe2GuideHash(hash: string): { buildId: string | null; anch
 
 export function guideAnchorHash(buildId: string, anchorId: string): string {
   return `#${encodeURIComponent(anchorId)}&build=${encodeURIComponent(buildId)}`;
-}
-
-export function Checkpoint({
-  checkpoint,
-}: {
-  checkpoint: Poe2CheckpointEvidence;
-}) {
-  const entries = Object.entries(checkpoint.measurements ?? {}).filter(([, value]) => Number.isFinite(value));
-  const allocatedNodes = checkpoint.allocatedNodeIds?.map(String) ?? [];
-  return (
-    <section id={`checkpoint-${checkpoint.id}`} className="scroll-mt-24 rounded-lg border border-ink-700 bg-ink-900/40 p-4">
-      <h3 className="font-semibold text-white">{checkpoint.id}</h3>
-      <p className={`mt-1 text-xs ${checkpoint.passed ? 'text-emerald-300' : 'text-amber-300'}`}>
-        {checkpoint.passed ? 'PoB gate checks passed' : 'Draft measurement · gates not evaluated'}
-      </p>
-      {entries.length > 0 && (
-        <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {entries.map(([key, value]) => (
-            <div key={key}>
-              <dt className="text-[10px] uppercase tracking-wide text-zinc-500">{key}</dt>
-              <dd className="text-sm text-zinc-200">{/dps/i.test(key) ? dps(value) : value}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      {allocatedNodes.length > 0 && (
-        <div className="mt-4">
-          <Poe2TreeThumbnail
-            nodes={allocatedNodes}
-            label={`${checkpoint.id} passive tree`}
-            weaponSetAssignments={checkpoint.weaponSetAssignments}
-          />
-        </div>
-      )}
-      <div className="mt-4"><CopyPoBCode code={checkpoint.pobCode} /></div>
-    </section>
-  );
-}
-
-function CopyPoBCode({ code }: { code?: string }) {
-  const [fallback, setFallback] = useState(false);
-  const [message, setMessage] = useState('');
-  if (!code) return <p className="text-sm text-zinc-500">No PoB2 code is attached to this checkpoint.</p>;
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setMessage('PoB2 code copied.');
-      setFallback(false);
-    } catch {
-      setMessage('Clipboard unavailable. Select and copy the code below.');
-      setFallback(true);
-    }
-  };
-  return (
-    <div className="space-y-2">
-      <button type="button" onClick={() => void copy()}
-        className="rounded border border-gold-400/40 px-3 py-1.5 text-sm text-gold-200 hover:bg-gold-400/10">
-        Copy PoB2 code
-      </button>
-      <p role="status" className="text-xs text-zinc-400">{message}</p>
-      {fallback && <textarea aria-label="PoB2 build code" readOnly value={code}
-        className="min-h-24 w-full rounded border border-ink-600 bg-ink-950 p-2 font-mono text-xs" />}
-    </div>
-  );
 }
 
 export function SkillSection({
@@ -245,6 +180,11 @@ export function BuildLoadout({ build }: { build: Poe2BuildLoadout }) {
 
 export function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
   const steps = [...build.progression].sort((a, b) => a.order - b.order);
+  const checkpointsById = new Map(
+    build.evidence.checkpoints.map((checkpoint) => [checkpoint.id, checkpoint]),
+  );
+  const [selectedStageId, setSelectedStageId] = useState(() => steps[0]?.id ?? '');
+  const selectedStep = steps.find((step) => step.id === selectedStageId);
   const comparableCheckpoints = build.evidence.checkpoints.filter(
     (checkpoint) => Array.isArray(checkpoint.allocatedNodeIds),
   );
@@ -252,8 +192,6 @@ export function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
     first: comparableCheckpoints[0]?.id ?? '',
     second: comparableCheckpoints[1]?.id ?? comparableCheckpoints[0]?.id ?? '',
   }));
-  const firstCheckpoint = comparableCheckpoints.find((checkpoint) => checkpoint.id === comparison.first);
-  const secondCheckpoint = comparableCheckpoints.find((checkpoint) => checkpoint.id === comparison.second);
   return (
     <main className="mx-auto max-w-5xl space-y-8 px-5 py-10 sm:px-8">
       <a href="./poe2-builds.html" className="text-sm text-gold-300 hover:text-gold-100">← PoE 2 Guides</a>
@@ -272,89 +210,36 @@ export function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
 
       <section aria-labelledby="progression-heading">
         <h2 id="progression-heading" className="text-xl font-semibold text-white">Progression</h2>
-        <nav aria-label="Guide steps" className="mt-3 flex flex-wrap gap-2">
-          {steps.map((step) => (
-            <a key={step.id} href={guideAnchorHash(build.id, `step-${step.id}`)}
-              className="rounded border border-ink-700 px-3 py-1.5 text-sm text-zinc-300 hover:border-gold-400/50">
-              {step.id}
-            </a>
-          ))}
-        </nav>
+        <Poe2StageSelector
+          steps={steps}
+          selectedId={selectedStageId}
+          onSelect={setSelectedStageId}
+        />
         <ol className="mt-4 space-y-3">
           {steps.map((step) => (
             <li key={step.id} id={`step-${step.id}`} className="scroll-mt-24 border-l-2 border-gold-500/50 pl-4">
-              <h3 className="font-medium text-white">{step.id}</h3>
-              <p className="text-xs text-zinc-500">{step.trigger}</p>
-              <p className="mt-1 text-sm text-zinc-300">{step.description}</p>
-              {step.notes && <p className="mt-1 text-xs text-zinc-400">{step.notes}</p>}
-              {build.evidence.status === 'draft' && step.pobCode && (
-                <div className="mt-2"><CopyPoBCode code={step.pobCode} /></div>
-              )}
+              <h3 className="font-medium text-white">{step.trigger}</h3>
             </li>
           ))}
         </ol>
+        {selectedStep && (
+          <Poe2StagePanel
+            key={selectedStep.id}
+            step={selectedStep}
+            checkpoint={checkpointsById.get(selectedStep.id)}
+            requirements={build.requirements}
+          />
+        )}
       </section>
 
-      <SkillSection skills={build.skills} />
-
-      <BuildLoadout build={build} />
-
-      <section aria-labelledby="evidence-heading" className="space-y-4">
-        <h2 id="evidence-heading" className="text-xl font-semibold text-white">Measured checkpoints</h2>
-        <section aria-labelledby="tree-comparison-heading" className="rounded-lg border border-ink-700 bg-ink-900/40 p-4">
-          <h3 id="tree-comparison-heading" className="font-semibold text-white">Compare passive tree stages</h3>
-          {comparableCheckpoints.length >= 2 ? (
-            <>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                <label className="text-xs text-zinc-400">
-                  First stage
-                  <select
-                    value={comparison.first}
-                    onChange={(event) => setComparison((current) => ({ ...current, first: event.target.value }))}
-                    className="mt-1 block w-full rounded border border-ink-600 bg-ink-950 px-2 py-1.5 text-sm text-zinc-200"
-                  >
-                    {comparableCheckpoints.map((checkpoint) => <option key={checkpoint.id} value={checkpoint.id}>{checkpoint.id}</option>)}
-                  </select>
-                </label>
-                <label className="text-xs text-zinc-400">
-                  Second stage
-                  <select
-                    value={comparison.second}
-                    onChange={(event) => setComparison((current) => ({ ...current, second: event.target.value }))}
-                    className="mt-1 block w-full rounded border border-ink-600 bg-ink-950 px-2 py-1.5 text-sm text-zinc-200"
-                  >
-                    {comparableCheckpoints.map((checkpoint) => <option key={checkpoint.id} value={checkpoint.id}>{checkpoint.id}</option>)}
-                  </select>
-                </label>
-              </div>
-              {firstCheckpoint && secondCheckpoint && (
-                <div className="mt-4">
-                  <Poe2TreeThumbnail
-                    nodes={secondCheckpoint.allocatedNodeIds!.map(String)}
-                    previousNodes={firstCheckpoint.allocatedNodeIds!.map(String)}
-                    weaponSetAssignments={secondCheckpoint.weaponSetAssignments}
-                    label={`${firstCheckpoint.id} to ${secondCheckpoint.id} passive tree comparison`}
-                  />
-                </div>
-              )}
-            </>
-          ) : (
-            <p className="mt-2 text-sm text-zinc-400">
-              A comparison needs at least two measured checkpoints with recorded allocation IDs.
-            </p>
-          )}
-        </section>
-        <nav aria-label="Measured checkpoints" className="flex flex-wrap gap-2">
-          {build.evidence.checkpoints.map((entry) => (
-            <a key={entry.id} href={guideAnchorHash(build.id, `checkpoint-${entry.id}`)}
-              className="rounded border border-ink-700 px-3 py-1 text-xs text-zinc-300 hover:border-gold-400/50">
-              {entry.id}
-            </a>
-          ))}
-        </nav>
-        {build.evidence.checkpoints.map((entry) => (
-          <Checkpoint key={entry.id} checkpoint={entry} />
-        ))}
+      <section aria-labelledby="tree-comparison-heading" className="space-y-4">
+        <h2 id="tree-comparison-heading" className="text-xl font-semibold text-white">Passive tree progression</h2>
+        <Poe2TreeComparison
+          checkpoints={build.evidence.checkpoints}
+          firstId={comparison.first}
+          secondId={comparison.second}
+          onChange={(next) => setComparison(next)}
+        />
       </section>
 
       <aside className="rounded-lg border border-ink-700 bg-ink-900/30 p-4 text-sm text-zinc-400">

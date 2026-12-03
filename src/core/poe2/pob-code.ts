@@ -1,0 +1,281 @@
+/**
+ * Decodes a PoB2 build code (URL-safe base64 around zlib-deflated XML) into the
+ * structured build data a guide can present.
+ *
+ * Framework-free: no React, no DOM. The XML is small and predictable, so it is
+ * extracted with targeted scans instead of a full parser. Decompression is
+ * injected so the same function runs in the browser (DecompressionStream) and
+ * in node tests (zlib.inflateSync).
+ *
+ * Missing or invalid evidence fails closed: `tryDecodePoe2BuildCode` never
+ * fabricates skills, equipment or levels from a bad code.
+ */
+
+export interface Poe2DecodedGem {
+  name: string;
+  level: number;
+  quality: number;
+  enabled: boolean;
+}
+
+export interface Poe2DecodedItem {
+  id: string;
+  rarity: string;
+  name: string;
+  itemLevel?: number;
+  modifiers: readonly string[];
+}
+
+export interface Poe2DecodedSlot {
+  name: string;
+  itemId: string;
+}
+
+export interface Poe2DecodedBuild {
+  className: string;
+  level: number;
+  ascendClassName: string;
+  skills: readonly Poe2DecodedGem[];
+  items: readonly Poe2DecodedItem[];
+  slots: readonly Poe2DecodedSlot[];
+  treeVersion?: string;
+  classId?: string;
+}
+
+export class Poe2BuildCodeError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'Poe2BuildCodeError';
+  }
+}
+
+export type Inflate = (bytes: Uint8Array) => Uint8Array | Promise<Uint8Array>;
+
+function concatChunks(chunks: readonly Uint8Array[]): Uint8Array {
+  let length = 0;
+  for (const chunk of chunks) length += chunk.byteLength;
+  const out = new Uint8Array(length);
+  let offset = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return out;
+}
+
+/** Browser default: zlib-deflate via DecompressionStream. */
+async function defaultInflate(bytes: Uint8Array): Promise<Uint8Array> {
+  if (typeof DecompressionStream === 'undefined') {
+    throw new Poe2BuildCodeError('This browser cannot decompress PoB2 build codes');
+  }
+  const stream = new Blob([bytes as unknown as BlobPart])
+    .stream()
+    .pipeThrough(new DecompressionStream('deflate'));
+  const reader = stream.getReader();
+  const chunks: Uint8Array[] = [];
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (value) chunks.push(value);
+  }
+  return concatChunks(chunks);
+}
+
+function base64UrlToBytes(value: string): Uint8Array {
+  if (!/^[A-Za-z0-9_-]+={0,2}$/.test(value) || value.length % 4 === 1 ||
+      (value.includes('=') && value.length % 4 !== 0)) {
+    throw new Poe2BuildCodeError('PoB2 build code has invalid base64url encoding');
+  }
+  const padded = value.replace(/-/g, '+').replace(/_/g, '/');
+  const paddedLength = Math.ceil(padded.length / 4) * 4;
+  const binary = atob(padded.padEnd(paddedLength, '='));
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) {
+    bytes[index] = binary.charCodeAt(index);
+  }
+  return bytes;
+}
+
+/** First opening tag match for `tag`, including attributes up to `>` or `/>`. */
+function openTag(xml: string, tag: string): string | undefined {
+  const regex = new RegExp(`<${tag}\\b[^>]*>`, 'i');
+  const match = xml.match(regex);
+  return match ? match[0] : undefined;
+}
+
+/** All opening-tag matches for `tag`. */
+function openTags(xml: string, tag: string): string[] {
+  const regex = new RegExp(`<${tag}\\b[^>]*>`, 'gi');
+  const matches: string[] = [];
+  let match: RegExpExecArray | null;
+  // eslint-disable-next-line no-cond-assign
+  while ((match = regex.exec(xml))) matches.push(match[0]);
+  return matches;
+}
+
+/** All complete `tag ... </tag>` element bodies (non-greedy). */
+function elements(xml: string, tag: string): Array<{ id: string | undefined; body: string }> {
+  const regex = new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'gi');
+  const out: Array<{ id: string | undefined; body: string }> = [];
+  let match: RegExpExecArray | null;
+  // eslint-disable-next-line no-cond-assign
+  while ((match = regex.exec(xml))) {
+    const tagMatch = xml.slice(match.index, match.index + match[0].length);
+    const idMatch = tagMatch.match(/\bid="([^"]*)"/i);
+    out.push({ id: idMatch ? idMatch[1] : undefined, body: match[1] });
+  }
+  return out;
+}
+
+/** Attribute value from an attribute string, case-insensitive on the name. */
+function attribute(tag: string, name: string): string | undefined {
+  const regex = new RegExp(`\\b${name}="([^"]*)"`, 'i');
+  const match = tag.match(regex);
+  return match ? match[1] : undefined;
+}
+
+/**
+ * Returns the base type (type line) of a PoB2 item. For magic/normal items the
+ * single line after `Rarity:` is the base type; for rare items the second line
+ * is the type line (the first is the generated name). Stops collecting before
+ * `Item Level:` and modifier lines.
+ */
+function itemName(body: string): string {
+  const lines = body.split('\n').map((line) => line.trim()).filter(Boolean);
+  const typeLines: string[] = [];
+  for (const line of lines) {
+    if (/^Rarity:/i.test(line)) continue;
+    if (/^Item Level:/i.test(line)) break;
+    if (/^\+/.test(line)) break;
+    if (/^[\d%]/.test(line)) break;
+    typeLines.push(line);
+  }
+  return typeLines[typeLines.length - 1] ?? typeLines[0] ?? '';
+}
+
+function itemModifiers(body: string, name: string): string[] {
+  const lines = body.split('\n').map((line) => line.trim()).filter(Boolean);
+  const typeIndex = lines.lastIndexOf(name);
+  if (typeIndex < 0) return [];
+  return lines.slice(typeIndex + 1).filter((line) =>
+    !/^Item Level:/i.test(line) &&
+    !/^(?:Quality|Sockets|Requirements|Implicits|Prefixes|Suffixes):/i.test(line) &&
+    !/^[-=]{3,}$/.test(line),
+  );
+}
+
+function decodeXml(xml: string): Poe2DecodedBuild {
+  const buildTag = openTag(xml, 'Build');
+  if (!buildTag) throw new Poe2BuildCodeError('PoB2 XML has no <Build> element');
+  const className = attribute(buildTag, 'className') ?? '';
+  const ascendClassName = attribute(buildTag, 'ascendClassName') ?? '';
+  const level = Number(attribute(buildTag, 'level') ?? '0');
+  if (!Number.isFinite(level) || level < 1) {
+    throw new Poe2BuildCodeError('PoB2 XML has no valid character level');
+  }
+
+  const skills: Poe2DecodedGem[] = [];
+  for (const tag of openTags(xml, 'Gem')) {
+    skills.push({
+      name: attribute(tag, 'nameSpec') ?? '',
+      level: Number(attribute(tag, 'level') ?? '0') || 0,
+      quality: Number(attribute(tag, 'quality') ?? '0') || 0,
+      enabled: (attribute(tag, 'enabled') ?? 'true') === 'true',
+    });
+  }
+
+  const itemsRoot = elements(xml, 'Items')[0];
+  const itemsTag = openTag(xml, 'Items');
+  const itemSetId = itemsTag ? attribute(itemsTag, 'activeItemSet') : undefined;
+  const itemSets = itemsRoot ? elements(itemsRoot.body, 'ItemSet') : [];
+  const activeItemSet = itemSetId
+    ? itemSets.find((itemSet) => itemSet.id === itemSetId)
+    : itemSets.length === 1 ? itemSets[0] : undefined;
+  if (itemSetId && !activeItemSet) {
+    throw new Poe2BuildCodeError('PoB2 XML active item set is missing');
+  }
+
+  const items: Poe2DecodedItem[] = [];
+  for (const { id, body } of (itemsRoot ? elements(itemsRoot.body, 'Item') : [])) {
+    const name = itemName(body);
+    const rarityMatch = body.match(/^Rarity:\s*(\S+)/im);
+    items.push({
+      id: id ?? '',
+      rarity: rarityMatch ? rarityMatch[1] : 'Unknown',
+      name,
+      itemLevel: body.match(/Item Level:\s*(\d+)/i)?.[1]
+        ? Number(body.match(/Item Level:\s*(\d+)/i)![1])
+        : undefined,
+      modifiers: itemModifiers(body, name),
+    });
+  }
+
+  const slots: Poe2DecodedSlot[] = [];
+  const slotSource = activeItemSet?.body ?? itemsRoot?.body ?? '';
+  for (const tag of openTags(slotSource, 'Slot')) {
+    const slotName = attribute(tag, 'name');
+    const itemId = attribute(tag, 'itemId');
+    if (slotName && itemId) slots.push({ name: slotName, itemId });
+  }
+
+  const specTag = openTag(xml, 'Spec');
+  return {
+    className,
+    level,
+    ascendClassName,
+    skills,
+    items,
+    slots,
+    treeVersion: specTag ? attribute(specTag, 'treeVersion') : undefined,
+    classId: specTag ? attribute(specTag, 'classId') : undefined,
+  };
+}
+
+/** Attach each item to its slot by item id. Slots without an item keep an
+ * undefined item; items without a slot still appear under `items`. */
+export function joinSlotsAndItems(
+  build: Poe2DecodedBuild,
+): readonly { slot: Poe2DecodedSlot; item: Poe2DecodedItem | undefined }[] {
+  return build.slots.map((slot) => ({
+    slot,
+    item: build.items.find((item) => item.id === slot.itemId),
+  }));
+}
+
+/**
+ * Decodes a PoB2 build code. Throws `Poe2BuildCodeError` on invalid input so
+ * callers can fail closed instead of fabricating display values.
+ */
+export async function decodePoe2BuildCode(
+  pobCode: string,
+  inflate: Inflate = defaultInflate,
+): Promise<Poe2DecodedBuild> {
+  const trimmed = pobCode.trim();
+  if (!trimmed) throw new Poe2BuildCodeError('PoB2 build code is empty');
+  const bytes = base64UrlToBytes(trimmed);
+  const xmlBytes = await inflate(bytes);
+  const xml = new TextDecoder().decode(xmlBytes);
+  return decodeXml(xml);
+}
+
+/**
+ * Fail-closed variant of `decodePoe2BuildCode`. Returns the decoded build on
+ * success, or `{ ok: false, reason }` on any decode failure.
+ */
+export async function tryDecodePoe2BuildCode(
+  pobCode: string,
+  inflate: Inflate = defaultInflate,
+): Promise<{ ok: true; build: Poe2DecodedBuild } | { ok: false; reason: string }> {
+  try {
+    const build = await decodePoe2BuildCode(pobCode, inflate);
+    return { ok: true, build };
+  } catch (error) {
+    const reason =
+      error instanceof Poe2BuildCodeError
+        ? error.message
+        : error instanceof Error
+          ? error.message
+          : 'PoB2 build code could not be decoded.';
+    return { ok: false, reason };
+  }
+}

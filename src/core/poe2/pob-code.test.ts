@@ -1,0 +1,148 @@
+import { deflateSync } from 'node:zlib';
+import { describe, expect, it } from 'vitest';
+import {
+  decodePoe2BuildCode,
+  joinSlotsAndItems,
+  tryDecodePoe2BuildCode,
+} from './pob-code.ts';
+
+function compressXml(xml: string): string {
+  const deflated = deflateSync(Buffer.from(xml, 'utf8'));
+  let binary = '';
+  for (const byte of deflated) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+const buildXml = `<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+  <Build viewMode="TREE" className="Sorceress" characterLevelAutoMode="false" targetVersion="0_1" mainSocketGroup="1" ascendClassName="Chronomancer" level="42"/>
+  <Skills activeSkillSet="1">
+    <SkillSet id="1">
+      <Skill mainActiveSkillCalcs="1" mainActiveSkill="1" enabled="true">
+        <Gem count="1" variantId="Spark" nameSpec="Spark" level="10" quality="0" skillId="SparkPlayer" enableGlobal1="true" gemId="Metadata/Items/Gems/SkillGemSpark" enabled="true"/>
+        <Gem count="1" variantId="RapidCastingSupport" nameSpec="Rapid Casting I" level="1" quality="0" skillId="SupportRapidCastingPlayer" enableGlobal1="true" gemId="Metadata/Items/Gems/SupportGemArcaneTempo" enabled="true"/>
+      </Skill>
+    </SkillSet>
+  </Skills>
+  <Items activeItemSet="1">
+    <Item id="4">Rarity: MAGIC
+Siphoning Wand
++1 to Level of all Spell Skills
+15% increased Mana Regeneration Rate
+</Item>
+    <Item id="1">Rarity: RARE
+Lapis Amulet
+Lapis Amulet
+Item Level: 42
++20 to Intelligence
+30% increased Mana Regeneration Rate</Item>
+<Item id="5">Rarity: RARE
+Hexer Mantle
+Hexer's Robe
+Item Level: 42
++80 to maximum Life
++24% to Fire Resistance</Item>
+    <ItemSet id="1" title="Default">
+      <Slot name="Weapon 1" itemId="4"/>
+      <Slot name="Amulet" itemId="1"/>
+      <Slot name="Body Armour" itemId="5"/>
+    </ItemSet>
+    <ItemSet id="2" title="Alternate">
+      <Slot name="Weapon 1" itemId="4"/>
+    </ItemSet>
+  </Items>
+  <Tree activeSpec="1">
+    <Spec nodes="1579,1755" treeVersion="0_5" classId="7" ascendClassId="2"/>
+  </Tree>
+</PathOfBuilding2>`;
+
+describe('PoB2 build code decoder', () => {
+  it('decodes class, level, ascendancy, skills, items, slots and tree', async () => {
+    const code = compressXml(buildXml);
+    const build = await decodePoe2BuildCode(code);
+
+    expect(build.className).toBe('Sorceress');
+    expect(build.level).toBe(42);
+    expect(build.ascendClassName).toBe('Chronomancer');
+    expect(build.treeVersion).toBe('0_5');
+    expect(build.classId).toBe('7');
+
+    expect(build.skills).toEqual([
+      { name: 'Spark', level: 10, quality: 0, enabled: true },
+      { name: 'Rapid Casting I', level: 1, quality: 0, enabled: true },
+    ]);
+
+    expect(build.items).toEqual([
+      {
+        id: '4', rarity: 'MAGIC', name: 'Siphoning Wand',
+        modifiers: ['+1 to Level of all Spell Skills', '15% increased Mana Regeneration Rate'],
+      },
+      {
+        id: '1', rarity: 'RARE', name: 'Lapis Amulet', itemLevel: 42,
+        modifiers: ['+20 to Intelligence', '30% increased Mana Regeneration Rate'],
+      },
+      {
+        id: '5', rarity: 'RARE', name: "Hexer's Robe", itemLevel: 42,
+        modifiers: ['+80 to maximum Life', '+24% to Fire Resistance'],
+      },
+    ]);
+
+    expect(build.slots).toEqual([
+      { name: 'Weapon 1', itemId: '4' },
+      { name: 'Amulet', itemId: '1' },
+      { name: 'Body Armour', itemId: '5' },
+    ]);
+  });
+
+  it('joins slots to their items by id', async () => {
+    const build = await decodePoe2BuildCode(compressXml(buildXml));
+    const attached = joinSlotsAndItems(build);
+    expect(attached).toHaveLength(3);
+    expect(attached[0]).toMatchObject({
+      slot: { name: 'Weapon 1' },
+      item: { id: '4', name: 'Siphoning Wand' },
+    });
+    expect(attached[1]).toMatchObject({
+      slot: { name: 'Amulet' },
+      item: { id: '1', name: 'Lapis Amulet' },
+    });
+    expect(attached[2]).toMatchObject({
+      slot: { name: 'Body Armour' },
+      item: { id: '5', name: "Hexer's Robe" },
+    });
+  });
+
+  it('uses only slots from the active item set', async () => {
+    const xml = buildXml.replace('activeItemSet="1"', 'activeItemSet="2"');
+    const build = await decodePoe2BuildCode(compressXml(xml));
+    expect(build.slots).toEqual([{ name: 'Weapon 1', itemId: '4' }]);
+  });
+
+  it('fails closed on an empty code', async () => {
+    const result = await tryDecodePoe2BuildCode('');
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.reason).toContain('empty');
+  });
+
+  it('fails closed on invalid base64', async () => {
+    const result = await tryDecodePoe2BuildCode('not-a-real-code!!!');
+    expect(result.ok).toBe(false);
+  });
+
+  it('rejects non-base64url codes instead of accepting permissive base64', async () => {
+    await expect(decodePoe2BuildCode('aa+_'))
+      .rejects.toThrow('invalid base64url');
+  });
+
+  it('fails closed on XML without a Build element', async () => {
+    const result = await tryDecodePoe2BuildCode(compressXml('<NoBuild/>'));
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.reason).toContain('<Build>');
+  });
+
+  it('fails closed on XML without a valid level', async () => {
+    const bad = buildXml.replace('level="42"', 'level="0"');
+    const result = await tryDecodePoe2BuildCode(compressXml(bad));
+    expect(result.ok).toBe(false);
+  });
+});

@@ -25,7 +25,6 @@ vi.mock('./Poe2TreeThumbnail.tsx', () => ({
 
 import {
   BuildGuide,
-  Checkpoint,
   guideAnchorHash,
   parsePoe2GuideHash,
   SkillSection,
@@ -43,6 +42,19 @@ import rawDraftInputs from '../../poe2/builds/verification-inputs/spark-sorceres
 
 const mounted: Array<{ host: HTMLDivElement; root: Root }> = [];
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+
+function mount(element: ReturnType<typeof createElement>) {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const root = createRoot(host);
+  act(() => root.render(element));
+  mounted.push({ host, root });
+  return { host, root };
+}
+
+async function flushPromises() {
+  return new Promise((resolve) => setTimeout(resolve, 50));
+}
 
 function comparisonBuild() {
   return {
@@ -169,21 +181,19 @@ describe('PoE 2 checkpoint evidence rendering', () => {
   });
 
   it('renders the Spark draft locally while keeping it out of the verified catalogue', async () => {
-    const draftArtifact = {
-      ...draftSeed,
-      evidence: {
-        gameVersion: draftIndex.gameVersion,
-        pobVersion: draftIndex.pobVersion,
-        pobCommit: draftIndex.pobCommit,
-        patchHash: draftIndex.patchHash,
-        seedSha256: '0'.repeat(64),
-        status: 'draft' as const,
-        checkpoints: [],
-      },
-    };
-    const markup = renderToStaticMarkup(createElement(BuildGuide, {
-      build: draftArtifact as never,
+    const validated = await validateDraftGuideEvidence(
+      draftSeed, draftReport, draftInputs, rawDraftSeed, rawDraftReport, rawDraftInputs,
+    );
+    expect(validated.ok).toBe(true);
+    if (!validated.ok) return;
+    const draftArtifact = validated.build;
+    const { host } = mount(createElement(BuildGuide, {
+      build: draftArtifact,
     }));
+    await act(async () => {
+      await flushPromises();
+    });
+    const markup = host.textContent ?? '';
     const catalogue = await selectVerifiedPoe2Builds(
       draftIndex as unknown as Poe2BuildIndex,
       { [`${draftArtifact.id}.json`]: draftArtifact },
@@ -191,31 +201,36 @@ describe('PoE 2 checkpoint evidence rendering', () => {
 
     expect(markup).toContain('Uncalibrated draft');
     expect(markup).toContain('Chronomancer');
-    expect(markup).toContain('Inevitable Agony is enabled only at endgame');
+    // Skills are derived from the exact checkpoint PoB2 code, not authored seed
+    // metadata. Neither committed Spark code contains Inevitable Agony, so it is
+    // not presented as a supported gem for either stage.
+    expect(markup).toContain('Spark');
+    expect(markup).toContain('Rapid Casting I');
+    expect(markup).toContain('Controlled Destruction');
+    expect(markup).not.toContain('Inevitable Agony');
     expect(markup).toContain('Copy PoB2 code');
-    expect(markup).toContain('Mana regen/spend');
+    expect(markup).toContain('Siphoning Wand');
+    expect(markup).toContain('65 required · 95 measured');
+    expect(markup).toContain('+1 to Level of all Spell Skills');
+    expect(markup).toContain('Passive tree');
+    expect(markup).not.toContain('Inevitable Agony');
+    expect(host.querySelector('details')?.open).toBe(false);
     expect(catalogue.builds).toEqual([]);
     expect((draftIndex as unknown as Poe2BuildIndex).builds).toEqual([]);
-  });
 
-  it('renders canonical measurements and allocated node IDs', () => {
-    const markup = renderToStaticMarkup(createElement(Checkpoint, {
-      checkpoint: {
-        id: 'campaign-start',
-        passed: true,
-        measurements: { life: 1337, hitDps: 4567 },
-        allocatedNodeIds: [123, 456],
-        weaponSetAssignments: [{ weaponSet: 1, nodeIds: [123] }, { weaponSet: 2, nodeIds: [456] }],
-      },
-    }));
-
-    expect(markup).toContain('life');
-    expect(markup).toContain('1337');
-    expect(markup).toContain('hitDps');
-    expect(markup).toContain('4.6k');
-    expect(markup).toContain('campaign-start passive tree');
-    expect(markup).toContain('Allocated nodes: 123, 456');
-    expect(markup).toContain('data-weapon-set-assignments="1:123;2:456"');
+    const endgameButton = [...host.querySelectorAll('button')]
+      .find((button) => button.textContent === 'Level 90 modeled checkpoint');
+    expect(endgameButton).not.toBeUndefined();
+    await act(async () => {
+      endgameButton?.click();
+      await flushPromises();
+    });
+    const stage = host.querySelector('[aria-labelledby="stage-content-heading"]');
+    expect(stage?.textContent).toContain('Frigid Wand');
+    expect(stage?.textContent).toContain('157 required · 170 measured');
+    expect(stage?.textContent).toContain('+3 to Level of all Spell Skills');
+    expect(stage?.textContent).not.toContain('Siphoning Wand');
+    expect(endgameButton?.getAttribute('aria-pressed')).toBe('true');
   });
 
   it('lets readers compare any checkpoints with exact recorded allocations', () => {
@@ -224,8 +239,8 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     }));
 
     expect(markup).toContain('Compare passive tree stages');
-    expect(markup).toContain('First stage');
-    expect(markup).toContain('Second stage');
+    expect(markup).toContain('First tree stage');
+    expect(markup).toContain('Second tree stage');
     expect(markup).toContain('value="campaign" selected');
     expect(markup).toContain('value="maps" selected');
     expect(markup).toContain('data-tree-previous="17,29"');
@@ -244,8 +259,8 @@ describe('PoE 2 checkpoint evidence rendering', () => {
 
     const selects = [...host.querySelectorAll('select')];
     expect(selects).toHaveLength(2);
-    expect(selects[0]?.closest('label')?.textContent).toContain('First stage');
-    expect(selects[1]?.closest('label')?.textContent).toContain('Second stage');
+    expect(selects[0]?.closest('label')?.textContent).toContain('First tree stage');
+    expect(selects[1]?.closest('label')?.textContent).toContain('Second tree stage');
     expect(host.querySelector('option[value="no-allocation-evidence"]')).toBeNull();
     expect(host.querySelector('[data-tree-label="campaign to maps passive tree comparison"]')
       ?.getAttribute('data-tree-previous')).toBe('17,29');
