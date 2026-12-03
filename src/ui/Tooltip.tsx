@@ -120,11 +120,11 @@ export default function Tooltip({
     ? cloneElement(children, asChild ? {
         ...triggerHandlers,
         ref: setTriggerRef,
-        'aria-describedby': [originalProps['aria-describedby'], descriptionId, open ? tooltipId : null]
+        'aria-describedby': [originalProps['aria-describedby'], open ? tooltipId : descriptionId]
           .filter(Boolean)
           .join(' '),
       } as never : {
-        'aria-describedby': [originalProps['aria-describedby'], descriptionId, open ? tooltipId : null]
+        'aria-describedby': [originalProps['aria-describedby'], open ? tooltipId : descriptionId]
           .filter(Boolean)
           .join(' '),
       } as never)
@@ -133,6 +133,7 @@ export default function Tooltip({
   const dismiss = useCallback(() => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     closeTimer.current = null;
+    pointerOverTooltip.current = false;
     setOpen(false);
     setTouchOpen(false);
   }, []);

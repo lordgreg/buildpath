@@ -78,7 +78,7 @@ describe('Tooltip DOM interactions', () => {
 
     act(() => trigger.focus());
     const tooltip = document.querySelector('[role="tooltip"]')!;
-    expect(trigger.getAttribute('aria-describedby')).toContain(tooltip.id);
+    expect(trigger.getAttribute('aria-describedby')?.split(/\s+/)).toEqual([tooltip.id]);
 
     act(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
     expect(document.querySelector('[role="tooltip"]')).toBeNull();
@@ -119,6 +119,24 @@ describe('Tooltip DOM interactions', () => {
     expect(document.querySelector('[role="tooltip"]')).not.toBeNull();
 
     act(() => document.body.dispatchEvent(pointerEvent('pointerdown', 'mouse')));
+    expect(document.querySelector('[role="tooltip"]')).toBeNull();
+  });
+
+  it('clears portal hover state on Escape so a reopened tooltip can dismiss on leave', async () => {
+    renderTooltip(createElement('button', { type: 'button' }, 'Item'));
+    const trigger = document.querySelector('button')!;
+    act(() => trigger.dispatchEvent(pointerEvent('pointerover', 'mouse')));
+    let tooltip = document.querySelector('[role="tooltip"]')!;
+    act(() => tooltip.dispatchEvent(pointerEvent('pointerover', 'mouse')));
+
+    act(() => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })));
+    expect(document.querySelector('[role="tooltip"]')).toBeNull();
+
+    act(() => trigger.dispatchEvent(pointerEvent('pointerover', 'mouse')));
+    expect(document.querySelector('[role="tooltip"]')).not.toBeNull();
+    act(() => trigger.dispatchEvent(pointerEvent('pointerout', 'mouse')));
+    await flushDismissTimer();
+
     expect(document.querySelector('[role="tooltip"]')).toBeNull();
   });
 });
