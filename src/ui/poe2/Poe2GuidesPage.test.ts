@@ -31,6 +31,7 @@ import {
   SkillSection,
   BuildLoadout,
 } from './Poe2GuidesPage.tsx';
+import Poe2GuidesPage from './Poe2GuidesPage.tsx';
 import draftIndex from '../../generated/poe2/builds/index.json';
 import draftSeed from '../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json';
 import { selectVerifiedPoe2Builds, type Poe2BuildIndex } from '../../poe2/builds/catalogue.ts';
@@ -140,6 +141,26 @@ describe('PoE 2 guide loadout rendering', () => {
 });
 
 describe('PoE 2 checkpoint evidence rendering', () => {
+  it('opens the structured Spark draft from a dev-only local guide URL', async () => {
+    const previousHash = window.location.hash;
+    window.history.replaceState(null, '', '#build=spark-sorceress-chronomancer-draft');
+    try {
+      const host = document.createElement('div');
+      document.body.append(host);
+      const root = createRoot(host);
+      mounted.push({ host, root });
+      await act(async () => {
+        root.render(createElement(Poe2GuidesPage));
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+      expect(host.textContent).toContain('Spark Sorceress · Chronomancer (Uncalibrated Draft)');
+      expect(host.textContent).toContain('Uncalibrated draft · local review only');
+      expect(host.textContent).toContain('Inevitable Agony is enabled only at endgame');
+    } finally {
+      window.history.replaceState(null, '', previousHash || window.location.pathname);
+    }
+  });
+
   it('renders the Spark draft locally while keeping it out of the verified catalogue', async () => {
     const draftArtifact = {
       ...draftSeed,

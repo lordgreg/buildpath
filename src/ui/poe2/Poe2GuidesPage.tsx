@@ -375,8 +375,35 @@ export function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
 export default function Poe2GuidesPage() {
   const [route, setRoute] = useState(() => parsePoe2GuideHash(window.location.hash));
   const [catalogue, setCatalogue] = useState(emptyCatalogue);
+  const [localDraftBuild, setLocalDraftBuild] = useState<Poe2BuildArtifact>();
   const builds = catalogue.builds;
-  const selected = builds.find((build) => build.id === route.buildId);
+  const selected = builds.find((build) => build.id === route.buildId) ??
+    (import.meta.env.DEV && route.buildId === 'spark-sorceress-chronomancer-draft'
+      ? localDraftBuild
+      : undefined);
+  useEffect(() => {
+    if (!import.meta.env.DEV || route.buildId !== 'spark-sorceress-chronomancer-draft') {
+      setLocalDraftBuild(undefined);
+      return;
+    }
+    let active = true;
+    void import('../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json').then(({ default: seed }) => {
+      if (!active) return;
+      setLocalDraftBuild({
+        ...seed,
+        evidence: {
+          gameVersion: buildIndex.gameVersion,
+          pobVersion: buildIndex.pobVersion,
+          pobCommit: buildIndex.pobCommit,
+          patchHash: buildIndex.patchHash,
+          seedSha256: '',
+          status: 'draft',
+          checkpoints: [],
+        },
+      } as Poe2BuildArtifact);
+    });
+    return () => { active = false; };
+  }, [route.buildId]);
   useEffect(() => {
     let active = true;
     void selectVerifiedPoe2Builds(buildIndex as unknown as Poe2BuildIndex, files)
