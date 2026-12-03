@@ -161,6 +161,27 @@ test('preferred Chronomancer comparison validates real allocations, progression,
     'campaign allocation must be a subset of endgame allocation');
 
   for (const [checkpoint, state] of [['campaign', campaign], ['endgame', endgame]]) {
+    const baseline = report.checkpoints[checkpoint].optimized;
+    assert.ok(state.pobCode.length > 0);
+    assert.equal(createHash('sha256').update(state.pobCode).digest('hex'), state.codeSha256);
+    const xml = inflateSync(Buffer.from(
+      state.pobCode.replaceAll('-', '+').replaceAll('_', '/'),
+      'base64',
+    )).toString('utf8');
+    assert.equal(createHash('sha256').update(xml).digest('hex'), state.inputXmlSha256);
+    assert.equal(state.inputXmlSha256, state.inputSha256);
+    const xmlNodes = xml.match(/<Spec\b[^>]*\bnodes="([^"]*)"[^>]*\/>/)?.[1]
+      .split(',')
+      .map(Number);
+    assert.deepEqual(xmlNodes, state.allocatedNodeIds);
+    assert.equal(state.metrics.fireResist, 75);
+    assert.equal(state.metrics.coldResist, 75);
+    assert.equal(state.metrics.lightningResist, 75);
+    assert.ok(state.metrics.manaRegen > state.metrics.manaSpendRate);
+    assert.equal(state.metrics.life, baseline.metrics.life);
+    assert.equal(state.metrics.energyShield, baseline.metrics.energyShield);
+    assert.equal(state.metrics.ehp, baseline.metrics.ehp);
+    assert.equal(state.metrics.physicalMaxHit, baseline.metrics.physicalMaxHit);
     const topology = validateAllocation({
       class: 'Sorceress',
       ascendancy: 'Chronomancer',

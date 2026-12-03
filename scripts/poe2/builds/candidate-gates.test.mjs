@@ -48,6 +48,18 @@ test('all supported archetypes pass deterministic validity and candidate resista
   }
 });
 
+test('optional equipment requirement details preserve the existing oracle result contract', () => {
+  const legacy = evaluatePoe2CandidateGates('spell', 'campaign-42', valid);
+  const extended = evaluatePoe2CandidateGates('spell', 'campaign-42', {
+    ...valid,
+    equipmentRequirements: [
+      { name: 'Wand', slot: 'weaponSet1MainHand', level: 11, str: 0, dex: 0, int: 23 },
+    ],
+  });
+  assert.equal(legacy.passed, true);
+  assert.deepEqual(extended, legacy);
+});
+
 test('resistance proposal accepts exact boundary and rejects a value below it', () => {
   const endgame = { ...valid, level: 90 };
   assert.equal(evaluatePoe2CandidateGates('spell', 'endgame-90', endgame).passed, true);

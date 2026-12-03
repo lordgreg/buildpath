@@ -80,6 +80,8 @@ local ok, failure = pcall(function()
     end
   end
 
+  -- Additive output: existing PoE 2 consumers continue using their established
+  -- fields; verification callers can inspect this optional detail array.
   local equipmentRequirements = {}
   for _, item in ipairs(build.itemsTab and build.itemsTab.items or {}) do
     local requirements = item.requirements or {}
