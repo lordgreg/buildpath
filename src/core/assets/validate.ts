@@ -379,7 +379,8 @@ export function validateRegistry(
       });
       errors.push(...assetErrors);
 
-      // Add to game map after validation (so duplicates are caught)
+      // Invalid key/game mismatches must not participate in duplicate checks.
+      if (asset.game !== game || asset.id !== id) continue;
       gameAssets[game].set(id, asset);
 
       for (const alias of asset.aliases ?? []) {
@@ -387,6 +388,9 @@ export function validateRegistry(
         if (!owners) aliasOwners.set(game, owners = new Map());
         const owner = owners.get(alias);
         if (owner && owner !== id) {
+          if (errors.some((error) =>
+            error.code === Code.DuplicateAlias && error.alias === alias && error.game === game
+          )) continue;
           errors.push({
             code: Code.DuplicateAlias,
             message: `duplicate alias "${alias}" within game ${game}`,
@@ -396,6 +400,29 @@ export function validateRegistry(
         } else {
           owners.set(alias, id);
         }
+      }
+    }
+  }
+
+  // Alias names share a namespace with canonical IDs within each game.
+  for (const [game, gameMap] of registry.assets.entries()) {
+    if (game !== 'poe1' && game !== 'poe2') continue;
+    const canonicalIds = new Set(
+      [...gameMap].filter(([id, asset]) => asset.game === game && asset.id === id).map(([id]) => id),
+    );
+    for (const [id, asset] of gameMap) {
+      if (asset.game !== game || asset.id !== id) continue;
+      for (const alias of asset.aliases ?? []) {
+        if (!canonicalIds.has(alias) || alias === id) continue;
+        if (errors.some((error) =>
+          error.code === Code.DuplicateAlias && error.alias === alias && error.game === game
+        )) continue;
+        errors.push({
+          code: Code.DuplicateAlias,
+          message: `alias "${alias}" conflicts with an asset id within game ${game}`,
+          alias,
+          game,
+        });
       }
     }
   }

@@ -611,6 +611,37 @@ describe('asset registry: validateRegistry', () => {
     expect(errors.some((e) => e.code === AssetErrorCode.DuplicateAlias)).toBe(true);
   });
 
+  it('does not use mismatched registry entries in duplicate checks', () => {
+    const invalid = createPoe1Asset({ id: 'different', aliases: [] });
+    const valid = createPoe1Asset({ id: 'different', aliases: [] });
+    const registry: AssetRegistry = {
+      assets: new Map([[poe1, new Map([['wrong-key', invalid], ['different', valid]])]]),
+      meta: { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' },
+      aliasMap: new Map(),
+    };
+    const errors = vR(registry);
+    expect(errors.filter((error) => error.code === AssetErrorCode.DuplicateId)).toEqual([]);
+    expect(errors.filter((error) => error.message.includes('does not match registry key'))).toHaveLength(1);
+  });
+
+  it('rejects aliases colliding with canonical ids once, regardless of entry order', () => {
+    const aliasOwner = createPoe1Asset({ id: 'owner', aliases: ['canonical'] });
+    const canonical = createPoe1Asset({ id: 'canonical', aliases: [] });
+    for (const entries of [
+      [['owner', aliasOwner], ['canonical', canonical]],
+      [['canonical', canonical], ['owner', aliasOwner]],
+    ] as [string, Asset][][]) {
+      const registry: AssetRegistry = {
+        assets: new Map([[poe1, new Map(entries)]]),
+        meta: { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' },
+        aliasMap: new Map(),
+      };
+      expect(vR(registry).filter(
+        (error) => error.code === AssetErrorCode.DuplicateAlias && error.alias === 'canonical',
+      )).toHaveLength(1);
+    }
+  });
+
   it('allows the same alias across games as game-scoped data', () => {
     const first = createPoe1Asset({ id: 'a1', aliases: ['shared'] });
     const second = createPoe2Asset({ id: 'a2', aliases: ['shared'] });
@@ -742,6 +773,36 @@ describe('asset registry: compileRegistry', () => {
     const result = cR(registry);
     expect(result.errors).toEqual([]);
     expect(result.registry.assets.get('poe1')?.get('test')?.variants?.map((v) => v.id)).toEqual(['a-variant', 'z-variant']);
+  });
+
+  it('sorts variant IDs with locale-independent ordering', () => {
+    const first = createPoe1Asset({
+      id: 'test',
+      variants: ['a', 'A', 'z', 'Z'].map((id) => ({ id, representation: validRepresentation })),
+    });
+    const second = { ...first, variants: [...first.variants!].reverse() };
+    const makeRegistry = (asset: Asset): AssetRegistry => ({
+      assets: new Map([[poe1, new Map([['test', asset]])]]),
+      meta: { version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' },
+      aliasMap: new Map(),
+    });
+    expect(cR(makeRegistry(first)).registry.assets.get(poe1)?.get('test')?.variants?.map((v) => v.id))
+      .toEqual(cR(makeRegistry(second)).registry.assets.get(poe1)?.get('test')?.variants?.map((v) => v.id));
+    expect(cR(makeRegistry(first)).registry.assets.get(poe1)?.get('test')?.variants?.map((v) => v.id))
+      .toEqual(['A', 'Z', 'a', 'z']);
+  });
+
+  it('rebuilds aliases and drops stale alias map entries', () => {
+    const registry = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    registry.aliasMap.set('stale-alias', [poe1, 'missing']);
+    registry.aliasMap.set('not-an-alias', [poe1, 'asset']);
+    registry.assets.get(poe1)!.set('asset', createPoe1Asset({ id: 'asset', aliases: ['current-alias'] }));
+    const compiled = cR(registry).registry;
+    expect(compiled.aliasMap).toEqual(new Map([['current-alias', [poe1, 'asset']]]));
+
+    const empty = crFn({ version: '1.0.0', generatedAt: '2024-01-01T00:00:00Z' });
+    empty.aliasMap.set('stale-alias', [poe1, 'missing']);
+    expect(cR(empty).registry.aliasMap.size).toBe(0);
   });
 
   it('computes deterministic asset checksum', () => {

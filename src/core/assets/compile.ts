@@ -25,6 +25,9 @@ import {
 } from './types';
 import { validateAsset, validateRegistry } from './validate';
 
+const compareIds = (left: string, right: string) =>
+  left < right ? -1 : left > right ? 1 : 0;
+
 /**
  * Compile the asset registry into a deterministic, serialised form.
  *
@@ -75,7 +78,7 @@ export function compileRegistry(
 
       // Sort variants by id deterministically
       const sortedVariants = asset.variants
-        ? [...asset.variants].sort((a, b) => a.id!.localeCompare(b.id!))
+        ? [...asset.variants].sort((a, b) => compareIds(a.id!, b.id!))
         : [];
 
       // Build a canonical asset with sorted fields
@@ -102,10 +105,25 @@ export function compileRegistry(
   }
 
   // Build compiled output
+  const aliasMap = new Map<string, readonly [GameId, string]>();
+  const ambiguousAliases = new Set<string>();
+  for (const [game, assets] of sortedAssets) {
+    for (const asset of assets.values()) {
+      for (const alias of asset.aliases ?? []) {
+        if (aliasMap.has(alias)) {
+          aliasMap.delete(alias);
+          ambiguousAliases.add(alias);
+        } else if (!ambiguousAliases.has(alias)) {
+          aliasMap.set(alias, [game, asset.id]);
+        }
+      }
+    }
+  }
+
   const compiledRegistry: AssetRegistry = {
     assets: sortedAssets,
     meta: registry.meta,
-    aliasMap: registry.aliasMap,
+    aliasMap,
   };
 
   return { registry: compiledRegistry, errors };
@@ -130,7 +148,7 @@ export function assetChecksum(asset: Asset): string {
     representation: normalizeRepresentation(asset.representation),
     aliases: [...(asset.aliases ?? [])].sort(),
     variants: [...(asset.variants ?? [])]
-      .sort((a, b) => a.id.localeCompare(b.id))
+      .sort((a, b) => compareIds(a.id, b.id))
       .map((variant) => ({
         id: variant.id,
         representation: normalizeRepresentation(variant.representation),
