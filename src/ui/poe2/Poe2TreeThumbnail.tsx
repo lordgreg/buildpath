@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import Tooltip from '../Tooltip.tsx';
 
 interface TreeNodeGeometry {
   id: string;
@@ -28,13 +29,17 @@ function loadGeometry(): Promise<TreeGeometry> {
 export default function Poe2TreeThumbnail({
   nodes,
   label,
+  previousNodes,
 }: {
   nodes: readonly string[];
   label: string;
+  previousNodes?: readonly string[];
 }) {
   const [geometry, setGeometry] = useState<TreeGeometry>();
   const [loadError, setLoadError] = useState(false);
   const allocated = useMemo(() => new Set(nodes), [nodes]);
+  const previous = useMemo(() => new Set(previousNodes ?? []), [previousNodes]);
+  const [activeNode, setActiveNode] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -63,14 +68,35 @@ export default function Poe2TreeThumbnail({
   const width = Math.max(1, maxX - minX);
   const height = Math.max(1, maxY - minY);
   const padding = Math.max(width, height) * 0.025;
+  const navigable = positioned.filter((node) => allocated.has(node.id) || previous.has(node.id));
+  const active = navigable.find((node) => node.id === activeNode);
+  const tooltipContent = active ? (
+    <div>
+      <strong className="text-gold-300">{active.name || `Passive ${active.id}`}</strong>
+      <p className="mt-1 text-[10px] uppercase text-zinc-500">
+        {allocated.has(active.id) ? previous.has(active.id) ? 'Allocated at both stages' : 'New allocation' : 'Refunded'}
+      </p>
+      {active.stats.length > 0 && <ul className="mt-1 list-disc pl-4">{active.stats.map((stat) => <li key={stat}>{stat}</li>)}</ul>}
+    </div>
+  ) : <p>Focus the tree and use the arrow keys to inspect allocated nodes.</p>;
 
   return (
     <figure className="space-y-2">
-      <svg
+      <Tooltip asChild content={tooltipContent} className="max-w-72">
+        <svg
         viewBox={`${minX - padding} ${minY - padding} ${width + padding * 2} ${height + padding * 2}`}
-        role="img"
-        aria-label={`${label}; ${nodes.length} allocated passive nodes`}
+        role="group"
+        tabIndex={0}
+        aria-label={`${label}; ${nodes.length} allocated passive nodes. Use arrow keys to inspect allocations.`}
         className="max-h-[34rem] w-full rounded-lg border border-ink-700 bg-ink-950"
+        onKeyDown={(event) => {
+          if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(event.key) || navigable.length === 0) return;
+          event.preventDefault();
+          const current = navigable.findIndex((node) => node.id === activeNode);
+          const direction = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : -1;
+          const start = current < 0 ? (direction > 0 ? -1 : 0) : current;
+          setActiveNode(navigable[(start + direction + navigable.length) % navigable.length]!.id);
+        }}
       >
         {geometry.edges.map(([from, to]) => {
           const a = byId.get(from);
@@ -86,16 +112,19 @@ export default function Poe2TreeThumbnail({
             cx={node.x!}
             cy={node.y!}
             r={Math.max(width, height) * (node.keystone ? 0.0028 : node.notable ? 0.0021 : 0.00115)}
-            fill={allocated.has(node.id) ? '#f59e0b' : '#52525b'}
-            stroke={allocated.has(node.id) ? '#fde68a' : 'none'}
+            fill={allocated.has(node.id) ? previous.has(node.id) ? '#f59e0b' : '#34d399' : previous.has(node.id) ? '#ef6b73' : '#52525b'}
+            stroke={node.id === activeNode ? '#ffffff' : allocated.has(node.id) ? '#fde68a' : 'none'}
             strokeWidth={Math.max(width, height) * 0.0004}
+            pointerEvents="auto"
+            onPointerEnter={() => setActiveNode(node.id)}
           >
             <title>{`${node.name}${node.stats.length ? ` — ${node.stats.join(', ')}` : ''}${allocated.has(node.id) ? ' (allocated)' : ''}`}</title>
           </circle>
         ))}
-      </svg>
+        </svg>
+      </Tooltip>
       <figcaption className="text-xs text-zinc-500">
-        Allocated nodes are highlighted. Coordinates and connections come from the pinned PoB2 tree.
+        Allocated nodes are highlighted. {previousNodes ? 'Green nodes are new, red nodes were refunded, and gold nodes remain allocated. ' : ''}Coordinates and connections come from the pinned PoB2 tree.
       </figcaption>
       {unpositionedAllocated.length > 0 && (
         <ul aria-label="Allocated nodes without map coordinates" className="text-xs text-zinc-400">
