@@ -34,6 +34,36 @@ jobs:
         run: npm run poe2:pob:integration
       - name: Regenerate the pinned PoE 2 patch facts
         run: npm run builds:patch-facts:poe2
+      - name: Validate the production catalogue independently of drafts
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+          import { tmpdir } from 'node:os';
+          import { join } from 'node:path';
+          import { compilePoe2Seeds } from './scripts/poe2/builds/compile.mjs';
+
+          const temp = await mkdtemp(join(tmpdir(), 'poe2-production-check-'));
+          const seedsDir = join(temp, 'seeds');
+          const outputDir = join(temp, 'generated');
+          await mkdir(seedsDir);
+          try {
+            for (const filename of (await readdir('src/poe2/builds/seeds')).filter(name => name.endsWith('.json'))) {
+              if (filename === 'spark-sorceress-chronomancer-draft.json') continue;
+              await writeFile(join(seedsDir, filename), await readFile(join('src/poe2/builds/seeds', filename)));
+            }
+            const { artifacts, index } = await compilePoe2Seeds({ seedsDir, outputDir });
+            assert.deepEqual(index, JSON.parse(await readFile('src/generated/poe2/builds/index.json', 'utf8')));
+            for (const artifact of artifacts) {
+              assert.equal(
+                await readFile(join(outputDir, `${artifact.id}.json`), 'utf8'),
+                await readFile(join('src/generated/poe2/builds', `${artifact.id}.json`), 'utf8'),
+              );
+            }
+          } finally {
+            await rm(temp, { recursive: true, force: true });
+          }
+          NODE
       - name: Measure draft checkpoints with pinned PoB2
         run: scripts/spikes/pob2/run-docker.sh npm run builds:verify:poe2 -- --drafts
       - name: Round-trip draft checkpoints with pinned PoB2
