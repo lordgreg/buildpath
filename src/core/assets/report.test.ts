@@ -87,10 +87,57 @@ describe('synthetic asset validation report',()=>{
     expect(missingUse.findings.map(f=>f.code)).toContain('INVALID_INTENDED_USE');
     target.provenance.checksum='malformed';
     const malformed=validateAssetReport(r,manifest);
-    expect(malformed.findings.map(f=>f.code)).toContain('CHECKSUM_INVALID');
+    expect(malformed.findings.map(f=>f.code)).toContain('REGISTRY_INVALID_PROVENANCE');
     target.provenance.checksum='b'.repeat(64);
     const mismatch=validateAssetReport(r,{...manifest,references:[{...manifest.references[0],content:'fixture'}]},new Map(),()=> 'a'.repeat(64));
     expect(mismatch.findings.map(f=>f.code)).toContain('CHECKSUM_INVALID');
+  });
+  it('rejects sparse and duplicate operation lists',()=>{
+    const sparse = new Array(1) as unknown as readonly ('display')[];
+    for (const operations of [sparse, ['display', 'display'] as const]) {
+      const report=validateAssetReport(registry(),{
+        ...manifest,
+        references:[{...manifest.references[0],operations}],
+      },allowedPolicy);
+      expect(report.findings.map(f=>f.code)).toContain('INVALID_INTENDED_USE');
+      expect(report.operationDecisions).toHaveLength(0);
+    }
+  });
+  it('reports supplied content without a usable digest callback as unverifiable bytes',()=>{
+    const report=validateAssetReport(registry(),{
+      ...manifest,
+      references:[{...manifest.references[0],content:'synthetic bytes'}],
+    },allowedPolicy);
+    expect(report.findings.map(f=>f.code)).toContain('CHECKSUM_UNVERIFIABLE');
+    expect(report.findings.map(f=>f.code)).not.toContain('MISSING_ARTWORK');
+
+    const malformedDigest=validateAssetReport(registry(),{
+      ...manifest,
+      references:[{...manifest.references[0],content:'synthetic bytes'}],
+    },allowedPolicy,()=> 'not-a-sha256');
+    expect(malformedDigest.findings.map(f=>f.code)).toContain('CHECKSUM_INVALID');
+  });
+  it('fails closed on malformed registry entries without dereferencing them',()=>{
+    const r=registry();
+    (r.assets.get('poe1') as Map<string, unknown>).set('same', {
+      game:'poe1', id:'same', name:'same', representation:null, provenance:null,
+    });
+    expect(() => validateAssetReport(r,manifest,allowedPolicy)).not.toThrow();
+    const report=validateAssetReport(r,manifest,allowedPolicy);
+    expect(report.findings.some(f=>f.code.startsWith('REGISTRY_'))).toBe(true);
+    expect(report.coverage[0].resolved).toBe(0);
+    expect(report.operationDecisions).toHaveLength(0);
+  });
+  it('rejects conflicting duplicate references deterministically regardless of input order',()=>{
+    const references=[
+      {...manifest.references[0],operations:['display'] as const,content:'bytes-a'},
+      {...manifest.references[0],operations:['cache'] as const},
+    ];
+    const forward=validateAssetReport(registry(),{...manifest,references},allowedPolicy);
+    const reverse=validateAssetReport(registry(),{...manifest,references:[...references].reverse()},allowedPolicy);
+    expect(forward).toEqual(reverse);
+    expect(forward.findings.map(f=>f.code)).toContain('DUPLICATE_REFERENCE');
+    expect(forward.operationDecisions).toHaveLength(0);
   });
   it('detects conflicting checksums even without content and reports unverifiable bytes',()=>{
     const r=registry();

@@ -54,6 +54,13 @@ const cmp = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
 const key = (v: {game:string;patch:string;category:string}) => JSON.stringify([v.game,v.patch,v.category]);
 const critical = (code: string, r: AssetReference) => ({ severity: 'critical' as const, code, game:r.game, patch:r.patch, category:r.category, id:r.assetId });
 
+function validOperations(value: unknown): value is readonly AssetOperation[] {
+  return Array.isArray(value)
+    && value.length > 0
+    && Array.from(value).every(operation => assetOperations.includes(operation as AssetOperation))
+    && new Set(value).size === value.length;
+}
+
 /** Pure validation over explicit synthetic references and inventories. */
 export function validateAssetReport(
   registry: AssetRegistry, manifest: AssetValidationManifest,
@@ -62,15 +69,43 @@ export function validateAssetReport(
 ): AssetValidationReport {
   const findings: AssetFinding[] = [];
   const operationDecisions: AssetValidationReport['operationDecisions'] = [];
-  const seen = new Set<string>();
   const buckets = new Map<string, AssetInventoryBucket>();
   for (const b of manifest.buckets) buckets.set(key(b), b);
-  for (const r of manifest.references) {
+
+  // Validate before reading nested asset fields. A malformed registry is not
+  // traversable evidence, so fail closed for all references.
+  const registryErrors = validateRegistry(registry);
+  if (registryErrors.length > 0) {
+    for (const error of registryErrors) {
+      const game = error.game === 'poe2' ? 'poe2' : 'poe1';
+      findings.push({ severity:'critical', code:`REGISTRY_${error.code}`, game, patch:'unspecified', category:'equipment', id:error.id ?? error.alias ?? '' });
+    }
+    findings.sort((a,b)=>cmp(a.game,b.game)||cmp(a.patch,b.patch)||cmp(a.category,b.category)||cmp(a.id,b.id)||cmp(a.code,b.code));
+    const coverage = [...buckets.values()]
+      .sort((a,b)=>cmp(a.game,b.game)||cmp(a.patch,b.patch)||cmp(a.category,b.category))
+      .map(b => ({ ...b, references:manifest.references.filter(r=>key(r)===key(b)).length, resolved:0, missingArtwork:0 }));
+    return { schemaVersion:1, coverage, findings, operationDecisions };
+  }
+
+  const referencesByIdentity = new Map<string, AssetReference[]>();
+  for (const reference of manifest.references) {
+    const identity = JSON.stringify([key(reference), reference.assetId]);
+    const group = referencesByIdentity.get(identity) ?? [];
+    group.push(reference);
+    referencesByIdentity.set(identity, group);
+  }
+  const references: AssetReference[] = [];
+  for (const group of referencesByIdentity.values()) {
+    if (group.length > 1) {
+      findings.push(critical('DUPLICATE_REFERENCE', group[0]));
+    } else {
+      references.push(group[0]);
+    }
+  }
+
+  for (const r of references) {
     const bucket = key(r);
     if (!buckets.has(bucket)) { findings.push(critical('DANGLING_BUCKET', r)); continue; }
-    const duplicateKey = `${bucket}:${r.assetId}`;
-    if (seen.has(duplicateKey)) findings.push(critical('DUPLICATE_REFERENCE', r));
-    seen.add(duplicateKey);
     const own = registry.assets.get(r.game)?.get(r.assetId);
     const otherGame: GameId = r.game === 'poe1' ? 'poe2' : 'poe1';
     const cross = registry.assets.get(otherGame)?.get(r.assetId);
@@ -78,8 +113,8 @@ export function validateAssetReport(
       findings.push(critical(cross ? 'CROSS_GAME_REFERENCE' : 'UNKNOWN_ENTITY', r));
       continue;
     }
-    const intended = Array.isArray(r.operations) ? r.operations : [];
-    if (intended.length === 0 || intended.some(operation => !assetOperations.includes(operation))) {
+    const intended = r.operations;
+    if (!validOperations(intended)) {
       findings.push(critical('INVALID_INTENDED_USE', r));
     }
     const variants = r.variantIds ?? [];
@@ -92,16 +127,26 @@ export function validateAssetReport(
     if (suppliedDigest !== undefined && !/^[a-f0-9]{64}$/i.test(suppliedDigest)) findings.push(critical('CHECKSUM_INVALID', r));
     if (storedDigest !== undefined && suppliedDigest !== undefined
       && storedDigest.toLowerCase() !== suppliedDigest.toLowerCase()) findings.push(critical('CHECKSUM_INVALID', r));
-    if ((storedDigest !== undefined || suppliedDigest !== undefined)
-      && (r.content === undefined || !sha256)) findings.push(critical('CHECKSUM_UNVERIFIABLE', r));
-    if (r.content !== undefined && sha256) {
-      const actual = sha256(r.content).toLowerCase();
-      if ((storedDigest !== undefined && storedDigest.toLowerCase() !== actual)
-        || (suppliedDigest !== undefined && suppliedDigest.toLowerCase() !== actual)) {
+    const hasExpectedDigest = storedDigest !== undefined || suppliedDigest !== undefined;
+    if ((hasExpectedDigest && r.content === undefined) || (r.content !== undefined && !sha256)) {
+      findings.push(critical('CHECKSUM_UNVERIFIABLE', r));
+    } else if (r.content !== undefined && sha256) {
+      let actual: unknown;
+      try {
+        actual = sha256(r.content);
+      } catch {
+        findings.push(critical('CHECKSUM_UNVERIFIABLE', r));
+      }
+      if (actual !== undefined && (typeof actual !== 'string' || !/^[a-f0-9]{64}$/i.test(actual))) {
+        findings.push(critical('CHECKSUM_INVALID', r));
+      } else if (typeof actual === 'string' && (
+        (storedDigest !== undefined && storedDigest.toLowerCase() !== actual.toLowerCase())
+        || (suppliedDigest !== undefined && suppliedDigest.toLowerCase() !== actual.toLowerCase())
+      )) {
         findings.push(critical('CHECKSUM_INVALID', r));
       }
     }
-    if (intended.length > 0 && intended.every(operation => assetOperations.includes(operation))) {
+    if (validOperations(intended)) {
       const decisions = decideOperations(policy, own.provenance.source, intended);
       operationDecisions.push(...decisions.map(d => ({
         game:r.game, patch:r.patch, category:r.category, id:r.assetId, ...d,
@@ -118,17 +163,12 @@ export function validateAssetReport(
       findings.push(critical('INVALID_PASSIVE_NODE_MAPPING', r));
     }
   }
-  // Validate registry structural errors in a deterministic game scope.
-  const errors = validateRegistry(registry);
-  for (const error of errors) {
-    const game = error.game === 'poe2' ? 'poe2' : 'poe1';
-    findings.push({ severity:'critical', code:`REGISTRY_${error.code}`, game, patch:'unspecified', category:'equipment', id:error.id ?? error.alias ?? '' });
-  }
   const coverage = [...buckets.values()].sort((a,b)=>cmp(a.game,b.game)||cmp(a.patch,b.patch)||cmp(a.category,b.category)).map(b => {
     const refs = manifest.references.filter(r=>key(r)===key(b));
     const badIds = new Set(findings.filter(f=>f.severity==='critical'&&key(f)===key(b)).map(f=>f.id));
-    const missingArtwork = refs.filter(r=>registry.assets.get(r.game)?.has(r.assetId)&&r.content===undefined).length;
-    return { ...b, references:refs.length, resolved:refs.filter(r=>registry.assets.get(r.game)?.has(r.assetId)&&!badIds.has(r.assetId)).length, missingArtwork };
+    const uniqueRefs = references.filter(r=>key(r)===key(b));
+    const missingArtwork = uniqueRefs.filter(r=>registry.assets.get(r.game)?.has(r.assetId)&&r.content===undefined).length;
+    return { ...b, references:refs.length, resolved:uniqueRefs.filter(r=>registry.assets.get(r.game)?.has(r.assetId)&&!badIds.has(r.assetId)).length, missingArtwork };
   });
   findings.sort((a,b)=>cmp(a.game,b.game)||cmp(a.patch,b.patch)||cmp(a.category,b.category)||cmp(a.id,b.id)||cmp(a.code,b.code));
   operationDecisions.sort((a,b)=>cmp(a.game,b.game)||cmp(a.patch,b.patch)||cmp(a.category,b.category)||cmp(a.id,b.id)||cmp(a.operation,b.operation));
