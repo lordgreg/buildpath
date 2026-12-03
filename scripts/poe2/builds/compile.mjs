@@ -99,6 +99,9 @@ export async function compilePoe2Seeds({
   const schema = JSON.parse(schemaText);
   const inputNames = new Set(await listJsonFiles(inputsDir, { allowMissing: true }));
   const hasCompleteInputs = names.length > 0 && names.every((filename) => inputNames.has(filename));
+  // Draft compilation intentionally avoids PoB and cannot promote any report.
+  // This lets incomplete candidates remain inspectable without treating old
+  // verification files as current evidence.
   if (hasCompleteInputs && !allowDrafts) {
     await verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir: verificationDir, patchFacts });
   } else if (names.length > 0 && !allowDrafts) {
@@ -133,7 +136,10 @@ export async function compilePoe2Seeds({
     }
     const inputBytes = hasCompleteInputs ? await readFile(join(inputsDir, filename)) : null;
     const inputHash = inputBytes ? sha256(inputBytes) : '';
-    const verified = hasCompleteInputs && isEligibleVerification(report, seedSha256, seed, patchFacts.patchHash, inputHash) &&
+    // Even an otherwise eligible old report cannot turn --drafts into a
+    // verification path. Draft artifacts carry no checkpoint measurements.
+    const verified = !allowDrafts && hasCompleteInputs &&
+      isEligibleVerification(report, seedSha256, seed, patchFacts.patchHash, inputHash) &&
       report.checkpoints.every((checkpoint) => {
       const step = seed.progression.find(({ id }) => id === checkpoint.id);
       if (!step) return false;

@@ -28,7 +28,8 @@ test('candidate lifecycle covers six pinned reference pairs and reports individu
       if (!xml.includes('+50 to Intelligence') && !xml.includes('+50 to Dexterity')) {
         const error = new Error('test unmet attribute requirement');
         error.code = 'UNSUPPORTED_MECHANICS';
-        error.details = { errors: ['enabled gem requires 50 intelligence'] };
+        const attribute = activeReference?.archetype === 'attack' ? 'dexterity' : 'intelligence';
+        error.details = { errors: [`enabled gem requires 50 ${attribute}`] };
         throw error;
       }
       assert(activeReference, 'expected an active saved reference code');
@@ -36,14 +37,24 @@ test('candidate lifecycle covers six pinned reference pairs and reports individu
       for (const [element, metric] of [
         ['Fire', 'fireResist'], ['Cold', 'coldResist'], ['Lightning', 'lightningResist'],
       ]) {
-        if (!new RegExp(`\\+\\d+% to ${element} Resistance`).test(xml)) metrics[metric] = 0;
+        if (!new RegExp(`\\+\\d+% to ${element} Resistance`).test(xml)) {
+          metrics[metric] = activeReference.resistancePenalty;
+        }
       }
       return {
+        gameVersion: '0.5.0',
+        pobVersion: 'v0.23.1',
+        class: activeReference.class,
+        skill: activeReference.skill,
+        tree: '0_5',
+        level: activeReference.characterLevel,
+        allocatedNodeIds: activeReference.allocatedNodeIds,
+        weaponSetAssignments: activeReference.weaponSetAssignments,
         metrics,
         gemRequirements: activeReference.gemRequirements,
         errors: [],
         unsupportedMechanics: [],
-        inputSha256: activeReference.measurementXmlSha256,
+        inputSha256: sha256(xml),
         exportedCodeSha256: sha256(code),
       };
     },
@@ -55,8 +66,11 @@ test('candidate lifecycle covers six pinned reference pairs and reports individu
     'spell/campaign-42', 'spell/endgame-90',
   ]);
   assert(report.mustPass.every(({ matched }) => matched));
-  assert(report.mustFail.length >= 50);
+  assert.equal(report.mustFail.length, 84);
   assert(report.mustFail.every(({ matched }) => matched));
+  assert(report.mustFail.some(({ expectedGate }) => expectedGate === 'proposed-fireResist'));
+  assert(report.mustFail.some(({ expectedGate }) => expectedGate === 'enabled-gem-attributes'));
+  assert(report.mustFail.every((entry) => entry.unrelatedGateChecksPassed !== false));
   assert(report.mustFail.some(({ source }) => source === 'pinned-oracle-controlled-item-mod-ablation'));
   assert(report.mustFail.some(({ source }) => source === 'pinned-oracle-controlled-attribute-gear-removal'));
   assert(report.mustFail.some(({ source }) => source === 'pinned-oracle-controlled-unsupported-equipment-line'));

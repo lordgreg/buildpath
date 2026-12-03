@@ -69,7 +69,7 @@ cost times speed. Minion/player DPS is deliberately kept in separate fields.
 
 The report contains six pinned-oracle must-pass reference measurements, 30
 controlled oracle must-fail cases (18 resistance ablations, six attribute-gear
-removals and six invalid-modifier cases), and 60 evaluator-only negative
+removals and six invalid-modifier cases), and 54 evaluator-only negative
 mutations. The positive references are not accepted gameplay must-pass seeds;
 the evaluator-only mutations are not oracle measurements. Therefore this is a
 reproducible **calibration candidate**, not completed #68 acceptance evidence.

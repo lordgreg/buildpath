@@ -449,5 +449,6 @@
     "Attributes are satisfied by synthetic amulet assumptions; acquisition and stage availability are not claimed.",
     "DPS fields are archetype-specific and must not be directly compared.",
     "Not calibrated pass/fail examples. No universal thresholds are inferred."
-  ]
+  ],
+  "gameVersion": "0.5.0"
 }
