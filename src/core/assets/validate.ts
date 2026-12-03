@@ -210,8 +210,15 @@ export function validateAsset(
     }
   }
 
-  // --- Provenance validation (optional but validated if present) ---
-  if (asset.provenance) {
+  // --- Provenance validation ---
+  if (!asset.provenance) {
+    errors.push({
+      code: Code.MissingRequiredField,
+      message: 'asset.provenance is required',
+      id: asset.id,
+      game: asset.game,
+    });
+  } else {
     const p = asset.provenance;
     if (typeof p.source !== 'string' || p.source.trim().length === 0) {
       errors.push({

@@ -1,6 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "ExileFoundry Asset Registry Schema",
+  "description": "Validates registry JSON structure. Use validateRegistry for semantic checks, including agreement between game/id fields and their containing map keys.",
   "type": "object",
   "additionalProperties": false,
   "required": ["meta", "assets"],
@@ -185,6 +186,8 @@
                   "properties": {
                     "source": {
                       "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
                       "description": "Source of the asset data (e.g. 'repoe', 'poe.ninja', 'manual', 'synthetic')"
                     },
                     "sourceVersion": {
@@ -371,6 +374,8 @@
                   "properties": {
                     "source": {
                       "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S",
                       "description": "Source of the asset data (e.g. 'repoe', 'poe.ninja', 'manual', 'synthetic')"
                     },
                     "sourceVersion": {

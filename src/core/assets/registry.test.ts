@@ -315,6 +315,20 @@ describe('asset registry: validateAsset', () => {
     expect(errors.some((e) => e.code === AssetErrorCode.MissingRequiredField && e.message.includes('provenance.source'))).toBe(true);
   });
 
+  it('rejects missing provenance and blank provenance sources', () => {
+    const missingProvenance = createAsset({ provenance: undefined as unknown as Asset['provenance'] });
+    expect(vA(missingProvenance, buildExistingAssets()).some(
+      (error) => error.code === AssetErrorCode.MissingRequiredField && error.message.includes('provenance'),
+    )).toBe(true);
+
+    for (const source of ['', ' \t ']) {
+      const errors = vA(createAsset({ provenance: { source } }), buildExistingAssets());
+      expect(errors.some(
+        (error) => error.code === AssetErrorCode.MissingRequiredField && error.message.includes('provenance.source'),
+      )).toBe(true);
+    }
+  });
+
   it('validates provenance license field type', () => {
     const asset: Asset = {
       game: poe1,
@@ -464,6 +478,51 @@ describe('asset registry JSON schema representation constraints', () => {
         ),
       ).toBe(false);
     }
+  });
+
+  it('requires provenance and a non-blank source in both game schemas', () => {
+    for (const game of [poe1, poe2]) {
+      const missingProvenance = registryWithRepresentation(game, validRepresentation);
+      delete (missingProvenance.assets[game].sample as { provenance?: unknown }).provenance;
+      expect(validate(missingProvenance)).toBe(false);
+      for (const source of ['', ' \t ']) {
+        expect(validate(registryWithRepresentation(game, validRepresentation, { source }))).toBe(false);
+      }
+    }
+  });
+
+  it('keeps map-key agreement as a validateRegistry semantic check', () => {
+    for (const game of [poe1, poe2]) {
+      const registry = registryWithRepresentation(game, validRepresentation) as {
+        assets: Record<string, Record<string, { game: GameId; id: string }>>;
+      };
+      registry.assets[game].sample.game = game === poe1 ? poe2 : poe1;
+      expect(validate(registry)).toBe(true);
+
+      const asset = createAsset({ game: game === poe1 ? poe2 : poe1, id: 'sample' });
+      const internalRegistry: AssetRegistry = {
+        assets: new Map([[game, new Map([['sample', asset]])]]),
+        meta: { version: '1.0.0', generatedAt: '2026-01-01T00:00:00Z' },
+        aliasMap: new Map(),
+      };
+      expect(vR(internalRegistry).some((error) => error.message.includes('does not match registry game'))).toBe(true);
+    }
+  });
+
+  it('keeps asset id/key agreement as a validateRegistry semantic check', () => {
+    const raw = registryWithRepresentation(poe1, validRepresentation) as {
+      assets: Record<string, Record<string, { id: string }>>;
+    };
+    raw.assets.poe1.sample.id = 'different-id';
+    expect(validate(raw)).toBe(true);
+
+    const asset = createAsset({ id: 'different-id' });
+    const internalRegistry: AssetRegistry = {
+      assets: new Map([[poe1, new Map([['sample', asset]])]]),
+      meta: { version: '1.0.0', generatedAt: '2026-01-01T00:00:00Z' },
+      aliasMap: new Map(),
+    };
+    expect(vR(internalRegistry).some((error) => error.message.includes('does not match registry key'))).toBe(true);
   });
 });
 
