@@ -12,6 +12,7 @@ import {
   type Poe2CatalogueResult,
 } from '../../poe2/builds/catalogue.ts';
 import Poe2TreeThumbnail from './Poe2TreeThumbnail.tsx';
+import Poe2SkillAssets from './Poe2SkillAssets.tsx';
 
 const generatedArtifacts = import.meta.glob('../../generated/poe2/builds/*.json', {
   eager: true,
@@ -109,6 +110,28 @@ function CopyPoBCode({ code }: { code?: string }) {
   );
 }
 
+export function SkillSection({
+  skills,
+}: {
+  skills: Poe2BuildArtifact['skills'];
+}) {
+  return (
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading" className="text-xl font-semibold text-white">Skills and supports</h2>
+      <p className="mt-1 text-xs text-zinc-500">
+        Icons are synthetic placeholders, not official PoE 2 gem artwork.
+      </p>
+      <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+        {skills.map((skill, index) => (
+          <li key={`${skill.name}-${index}`} className="rounded border border-ink-700 p-3">
+            <Poe2SkillAssets skill={skill} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
   const steps = [...build.progression].sort((a, b) => a.order - b.order);
   return (
@@ -145,20 +168,7 @@ function BuildGuide({ build }: { build: Poe2BuildArtifact }) {
         </ol>
       </section>
 
-      <section aria-labelledby="skills-heading">
-        <h2 id="skills-heading" className="text-xl font-semibold text-white">Skills and supports</h2>
-        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-          {build.skills.map((skill, index) => (
-            <li key={`${skill.name}-${index}`} className="rounded border border-ink-700 p-3">
-              <p className="font-medium text-zinc-100">{skill.name}</p>
-              <p className="mt-1 text-xs text-zinc-400">
-                {skill.supports.length ? skill.supports.join(' · ') : 'No supports listed'}
-                {skill.weaponSet ? ` · Weapon set ${skill.weaponSet}` : ''}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <SkillSection skills={build.skills} />
 
       {build.equipment.length > 0 && (
         <section aria-labelledby="equipment-heading">
