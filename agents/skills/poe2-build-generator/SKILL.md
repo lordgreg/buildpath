@@ -58,10 +58,20 @@ description: Draft and verify Path of Exile 2 builds for the explicitly supporte
   and ascendancy membership only. It does not check point budgets, respec,
   weapon-set allocation, progression legality or optimality. Do not describe
   it as complete tree validation.
-- Do not imply PoE 2 `check:poe2`, signing or public PoB publication is
-  available. Those lifecycle operations have not been implemented. Never use
-  PoE 1 counterparts as fallbacks; existing commands do not promote a
-  candidate to verified publication.
+- `scripts/poe2/tree/progression.mjs` exports a separate bounded
+  `validateProgression` helper. Given a validated tree view, it checks authored
+  checkpoint topology, weapon-set node assignments and explicitly reviewed
+  removals. It does not establish point budgets, live respec legality,
+  progression legality or optimality.
+- `npm run builds:check:poe2` performs a read-only PoB2 code/report round-trip
+  check against the current seed, verification input and report. It checks
+  stored measurements and identities; it does not calibrate gates or make a
+  draft publishable. The compiler also requires reports to bind the exact raw
+  verification-input hash.
+- Do not imply PoE 2 signing or public PoB publication is available. Those
+  lifecycle operations have not been implemented. Never use PoE 1 counterparts
+  as fallbacks; existing commands do not promote an uncalibrated candidate to
+  verified publication.
 - Keep evidence explicitly scoped. PoB2 measurements do not establish
   quest/vendor availability, stage-obtainable gear, drops, live-client
   behavior or gameplay quality. Do not invent numerical claims, thresholds
