@@ -74,6 +74,12 @@ export function isAscendancyNode(node: Pick<TreeNodeGeometry, 'ascendancyName'>)
   return Boolean(node.ascendancyName);
 }
 
+export function passiveNodeClassification(node: Pick<TreeNodeGeometry, 'keystone' | 'notable'>): string {
+  if (node.keystone) return 'Keystone';
+  if (node.notable) return 'Notable';
+  return 'Small passive';
+}
+
 export function AscendancyLegendMarker() {
   return (
     <span>
@@ -144,6 +150,7 @@ export default function Poe2TreeThumbnail({
   const tooltipContent = active ? (
     <div>
       <strong className="text-gold-300">{active.name || `Passive ${active.id}`}</strong>
+      <p className="text-xs text-zinc-300">{passiveNodeClassification(active)}</p>
       <p className="mt-1 text-[10px] uppercase text-zinc-500">
         {previousNodes === undefined
           ? allocated.has(active.id) ? 'Allocated at this checkpoint' : 'Not allocated'

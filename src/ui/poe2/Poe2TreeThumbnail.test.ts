@@ -8,6 +8,7 @@ import {
   AscendancyLegendMarker,
   classifyWeaponSetAssignments,
   isAscendancyNode,
+  passiveNodeClassification,
   StageLegend,
   WeaponSetLegend,
 } from './Poe2TreeThumbnail.tsx';
@@ -20,6 +21,8 @@ interface FixtureNode {
   y: number | null;
   stats: readonly string[];
   ascendancyName?: string | null;
+  notable: boolean;
+  keystone: boolean;
 }
 
 const geometry = treeGeometryJson as unknown as { nodes: readonly FixtureNode[] };
@@ -96,6 +99,14 @@ describe('classifyWeaponSetAssignments', () => {
   });
 });
 
+describe('passiveNodeClassification', () => {
+  it('uses the pinned node flags to distinguish keystones, notables and small passives', () => {
+    expect(passiveNodeClassification({ keystone: true, notable: false })).toBe('Keystone');
+    expect(passiveNodeClassification({ keystone: false, notable: true })).toBe('Notable');
+    expect(passiveNodeClassification({ keystone: false, notable: false })).toBe('Small passive');
+  });
+});
+
 describe('PoE 2 rendered passive tree interaction', () => {
   it('navigates the compared allocation union before arbitrary nodes and keeps pointer inspection global', async () => {
     const currentAllocation = positioned[1200]!;
@@ -164,6 +175,26 @@ describe('PoE 2 rendered passive tree interaction', () => {
     expect(tooltip.textContent).toContain(third!.name);
     expect(tooltip.textContent).toContain('Refunded');
     expect(tooltip.textContent).toContain('Weapon set: 2');
+  });
+
+  it('shows authoritative classification in the interactive tooltip', async () => {
+    const nodes = [
+      positioned.find((node) => node.keystone)!,
+      positioned.find((node) => node.notable && !node.keystone)!,
+      positioned.find((node) => !node.notable && !node.keystone)!,
+    ];
+    const host = await mountTree({ nodes: nodes.map((node) => node.id) });
+
+    for (const [node, classification] of nodes.map((node, index) => [
+      node,
+      ['Keystone', 'Notable', 'Small passive'][index],
+    ] as const)) {
+      act(() => {
+        host.querySelector(`[data-node-id="${node.id}"]`)!
+          .dispatchEvent(new Event('pointerover', { bubbles: true }));
+      });
+      expect(document.querySelector('[role="tooltip"]')?.textContent).toContain(classification);
+    }
   });
 
   it('describes a normal single-checkpoint allocation as allocated, not new', async () => {
