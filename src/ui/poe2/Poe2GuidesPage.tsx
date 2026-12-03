@@ -14,6 +14,7 @@ import {
 } from '../../poe2/builds/catalogue.ts';
 import Poe2TreeThumbnail from './Poe2TreeThumbnail.tsx';
 import Poe2SkillAssets from './Poe2SkillAssets.tsx';
+import { validateDraftGuideEvidence } from '../../poe2/builds/draft-evidence.ts';
 
 const generatedArtifacts = import.meta.glob('../../generated/poe2/builds/*.json', {
   eager: true,
@@ -26,6 +27,7 @@ const files = Object.fromEntries(
     .map(([path, value]) => [path.slice(path.lastIndexOf('/') + 1), value]),
 );
 
+const localDraftBuildId = import.meta.env.DEV ? 'spark-sorceress-chronomancer-draft' : '';
 const emptyCatalogue: Poe2CatalogueResult = { builds: [], rejected: [] };
 const dps = (value: number) => value >= 1_000_000
   ? `${(value / 1_000_000).toFixed(2)}M`
@@ -78,7 +80,9 @@ export function Checkpoint({
   return (
     <section id={`checkpoint-${checkpoint.id}`} className="scroll-mt-24 rounded-lg border border-ink-700 bg-ink-900/40 p-4">
       <h3 className="font-semibold text-white">{checkpoint.id}</h3>
-      <p className="mt-1 text-xs text-emerald-300">PoB gate checks passed</p>
+      <p className={`mt-1 text-xs ${checkpoint.passed ? 'text-emerald-300' : 'text-amber-300'}`}>
+        {checkpoint.passed ? 'PoB gate checks passed' : 'Draft measurement · gates not evaluated'}
+      </p>
       {entries.length > 0 && (
         <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {entries.map(([key, value]) => (
@@ -375,31 +379,36 @@ export default function Poe2GuidesPage() {
   const [route, setRoute] = useState(() => parsePoe2GuideHash(window.location.hash));
   const [catalogue, setCatalogue] = useState(emptyCatalogue);
   const [localDraftBuild, setLocalDraftBuild] = useState<Poe2BuildArtifact>();
+  const [draftError, setDraftError] = useState('');
   const builds = catalogue.builds;
   const selected = builds.find((build) => build.id === route.buildId) ??
-    (import.meta.env.DEV && route.buildId === 'spark-sorceress-chronomancer-draft'
+    (route.buildId === localDraftBuildId
       ? localDraftBuild
       : undefined);
   useEffect(() => {
-    if (!import.meta.env.DEV || route.buildId !== 'spark-sorceress-chronomancer-draft') {
+    if (!import.meta.env.DEV || route.buildId !== localDraftBuildId) {
       setLocalDraftBuild(undefined);
       return;
     }
     let active = true;
-    void import('../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json').then(({ default: seed }) => {
+    setDraftError('');
+    void Promise.all([
+      import('../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json'),
+      import('../../poe2/builds/verification/spark-sorceress-chronomancer-draft.json'),
+      import('../../poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json'),
+      import('../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json?raw'),
+      import('../../poe2/builds/verification/spark-sorceress-chronomancer-draft.json?raw'),
+      import('../../poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json?raw'),
+    ]).then(async ([seed, report, input, rawSeed, rawReport, rawInput]) => {
+      const result = await validateDraftGuideEvidence(
+        seed.default, report.default, input.default,
+        rawSeed.default, rawReport.default, rawInput.default, buildIndex.patchHash,
+      );
       if (!active) return;
-      setLocalDraftBuild({
-        ...seed,
-        evidence: {
-          gameVersion: buildIndex.gameVersion,
-          pobVersion: buildIndex.pobVersion,
-          pobCommit: buildIndex.pobCommit,
-          patchHash: buildIndex.patchHash,
-          seedSha256: '',
-          status: 'draft',
-          checkpoints: [],
-        },
-      } as Poe2BuildArtifact);
+      if (result.ok) setLocalDraftBuild(result.build);
+      else setDraftError(result.reason);
+    }).catch(() => {
+      if (active) setDraftError('Local draft evidence could not be loaded. The draft guide is hidden.');
     });
     return () => { active = false; };
   }, [route.buildId]);
@@ -430,6 +439,11 @@ export default function Poe2GuidesPage() {
             title="Path of Exile 2 Guides"
             description={`Measurements use PoB2 v0.23.1 for PoE 2 ${POE2_PRODUCTION_VERSION}. Guides are limited to the eight classes and supported mechanics in that pinned data set.`}
           />
+          {draftError && route.buildId === localDraftBuildId && (
+            <p role="alert" className="mt-5 rounded border border-rose-700/50 p-3 text-sm text-rose-200">
+              {draftError}
+            </p>
+          )}
           {catalogue.rejected.length > 0 && (
             <p role="alert" className="mt-5 rounded border border-rose-700/50 p-3 text-sm text-rose-200">
               Some catalogue entries were excluded because their evidence or pin did not match.

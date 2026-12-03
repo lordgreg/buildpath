@@ -31,13 +31,23 @@ import {
   SkillSection,
   BuildLoadout,
 } from './Poe2GuidesPage.tsx';
-import Poe2GuidesPage from './Poe2GuidesPage.tsx';
 import draftIndex from '../../generated/poe2/builds/index.json';
 import draftSeed from '../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json';
 import { selectVerifiedPoe2Builds, type Poe2BuildIndex } from '../../poe2/builds/catalogue.ts';
+import { validateDraftGuideEvidence } from '../../poe2/builds/draft-evidence.ts';
+import draftReport from '../../poe2/builds/verification/spark-sorceress-chronomancer-draft.json';
+import draftInputs from '../../poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json';
+import rawDraftSeed from '../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json?raw';
+import rawDraftReport from '../../poe2/builds/verification/spark-sorceress-chronomancer-draft.json?raw';
+import rawDraftInputs from '../../poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json?raw';
 
 const mounted: Array<{ host: HTMLDivElement; root: Root }> = [];
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
+
+async function sha256(text: string): Promise<string> {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
 
 function comparisonBuild() {
   return {
@@ -142,24 +152,56 @@ describe('PoE 2 guide loadout rendering', () => {
 });
 
 describe('PoE 2 checkpoint evidence rendering', () => {
-  it('opens the structured Spark draft from a dev-only local guide URL', async () => {
-    const previousHash = window.location.hash;
-    window.history.replaceState(null, '', '#build=spark-sorceress-chronomancer-draft');
-    try {
-      const host = document.createElement('div');
-      document.body.append(host);
-      const root = createRoot(host);
-      mounted.push({ host, root });
-      await act(async () => {
-        root.render(createElement(Poe2GuidesPage));
-        await import('../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json');
-      });
-      expect(host.textContent).toContain('Spark Sorceress · Chronomancer (Uncalibrated Draft)');
-      expect(host.textContent).toContain('Uncalibrated draft · local review only');
-      expect(host.textContent).toContain('Inevitable Agony is enabled only at endgame');
-    } finally {
-      window.history.replaceState(null, '', previousHash || window.location.pathname);
+  it('validates the matching local draft bundle and rejects stale evidence', async () => {
+    const valid = await validateDraftGuideEvidence(
+      draftSeed, draftReport, draftInputs, rawDraftSeed, rawDraftReport, rawDraftInputs,
+      draftIndex.patchHash,
+    );
+    expect(valid.ok).toBe(true);
+    if (valid.ok) {
+      expect(valid.build.evidence.checkpoints).toHaveLength(2);
+      expect(valid.build.evidence.checkpoints[0]?.measurements?.hitDps).toBe(112.66);
     }
+
+    const stale = await validateDraftGuideEvidence(
+      draftSeed,
+      { ...draftReport, seedSha256: '0'.repeat(64) },
+      draftInputs,
+      rawDraftSeed,
+      rawDraftReport,
+      rawDraftInputs,
+      draftIndex.patchHash,
+    );
+    expect(stale).toEqual({ ok: false, reason: 'Draft report does not match the current seed.' });
+
+    const wrongPatch = await validateDraftGuideEvidence(
+      draftSeed, draftReport, draftInputs, rawDraftSeed, rawDraftReport, rawDraftInputs,
+      '0'.repeat(64),
+    );
+    expect(wrongPatch).toEqual({
+      ok: false,
+      reason: 'Draft report does not match the pinned patch facts or verification inputs.',
+    });
+
+    const alteredReport = structuredClone(draftReport);
+    alteredReport.checkpoints[0]!.inputSha256 = '0'.repeat(64);
+    alteredReport.oracleSha256 = await sha256(JSON.stringify({
+      seedSha256: alteredReport.seedSha256,
+      gameVersion: alteredReport.gameVersion,
+      pobCommit: alteredReport.pobCommit,
+      patchHash: alteredReport.patchHash,
+      inputSha256: alteredReport.inputSha256,
+      checkpoints: alteredReport.checkpoints,
+    }));
+    const rawAlteredReport = `${JSON.stringify(alteredReport, null, 2)}\n`;
+    const mismatchedInput = await validateDraftGuideEvidence(
+      draftSeed, alteredReport, draftInputs, rawDraftSeed, rawAlteredReport, rawDraftInputs,
+      draftIndex.patchHash,
+    );
+    expect(mismatchedInput).toEqual({
+      ok: false,
+      reason: 'Draft checkpoint "campaign-level-42" measurement input does not match its PoB2 code.',
+    });
   });
 
   it('renders the Spark draft locally while keeping it out of the verified catalogue', async () => {
