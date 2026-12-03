@@ -6,7 +6,10 @@ try {
   const tiers = result.snapshot.tiers;
   const count = (values, tier) => Object.values(values).filter((value) => value === tier).length;
   if (!result.changed) {
-    console.log('No tier changes; economy.json left untouched.');
+    console.log(
+      'No economy snapshot changes; fetchedAt remains the last snapshot-change ' +
+      'time, not the last successful API check.',
+    );
   } else {
     console.log(
       `${result.snapshot.league.name}: divine ${result.snapshot.divineChaos}c, ` +
