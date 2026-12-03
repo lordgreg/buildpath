@@ -14,11 +14,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { positionTooltip, type TooltipPosition } from './tooltipPosition.ts';
-import {
-  shouldDismissOnBlur,
-  shouldDismissUnfocused,
-  toggleTouchOpen,
-} from './tooltipState.ts';
+import { shouldDismissOnBlur } from './tooltipState.ts';
 
 const useIsomorphicLayoutEffect =
   typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -43,13 +39,15 @@ export default function Tooltip({
   asChild = false,
 }: TooltipProps) {
   const id = useId();
+  const descriptionId = `${id}-description`;
+  const tooltipId = `${id}-tooltip`;
   const triggerRef = useRef<HTMLElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const touchPointer = useRef(false);
+  const pointerOverTooltip = useRef(false);
   const [open, setOpen] = useState(false);
   const [touchOpen, setTouchOpen] = useState(false);
-  const [hovering, setHovering] = useState(false);
   const [position, setPosition] = useState<TooltipPosition | null>(null);
   const originalProps = children.props as HTMLAttributes<HTMLElement> & {
     'aria-describedby'?: string;
@@ -66,7 +64,6 @@ export default function Tooltip({
       originalProps.onPointerEnter?.(event);
       if (event.pointerType !== 'touch') {
         if (closeTimer.current) clearTimeout(closeTimer.current);
-        setHovering(true);
         setOpen(true);
       }
     },
@@ -80,7 +77,6 @@ export default function Tooltip({
     },
     onPointerLeave: (event: React.PointerEvent<HTMLElement>) => {
       originalProps.onPointerLeave?.(event);
-      setHovering(false);
       schedulePointerDismiss();
     },
     onFocus: (event: React.FocusEvent<HTMLElement>) => {
@@ -99,22 +95,38 @@ export default function Tooltip({
       }
     },
     onClick: (event: React.MouseEvent<HTMLElement>) => {
-      originalProps.onClick?.(event);
-      if (touchPointer.current || (event.nativeEvent instanceof PointerEvent && event.nativeEvent.pointerType === 'touch')) {
-        const next = toggleTouchOpen(open);
-        setTouchOpen(next.touchOpen);
-        setOpen(next.open);
+      const touchActivation =
+        touchPointer.current ||
+        ('pointerType' in event.nativeEvent && event.nativeEvent.pointerType === 'touch');
+      if (touchActivation) {
         touchPointer.current = false;
+        if (touchOpen) {
+          originalProps.onClick?.(event);
+          setTouchOpen(false);
+          setOpen(false);
+        } else {
+          // On touch, the first tap reveals details. A second tap performs the
+          // trigger's normal action (for example, following a wiki link).
+          event.preventDefault();
+          setTouchOpen(true);
+          setOpen(true);
+        }
+        return;
       }
+      originalProps.onClick?.(event);
     },
   };
   const describedTrigger = isValidElement(children)
     ? cloneElement(children, asChild ? {
         ...triggerHandlers,
         ref: setTriggerRef,
-        'aria-describedby': [originalProps['aria-describedby'], id].filter(Boolean).join(' '),
+        'aria-describedby': [originalProps['aria-describedby'], descriptionId, open ? tooltipId : null]
+          .filter(Boolean)
+          .join(' '),
       } as never : {
-        'aria-describedby': [originalProps['aria-describedby'], id].filter(Boolean).join(' '),
+        'aria-describedby': [originalProps['aria-describedby'], descriptionId, open ? tooltipId : null]
+          .filter(Boolean)
+          .join(' '),
       } as never)
     : children;
 
@@ -123,13 +135,18 @@ export default function Tooltip({
     closeTimer.current = null;
     setOpen(false);
     setTouchOpen(false);
-    setHovering(false);
   }, []);
 
   const schedulePointerDismiss = useCallback(() => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(() => {
-      if (!touchOpen && !triggerRef.current?.contains(document.activeElement)) dismiss();
+      if (
+        !touchOpen &&
+        !pointerOverTooltip.current &&
+        !triggerRef.current?.contains(document.activeElement)
+      ) {
+        dismiss();
+      }
     }, 120);
   }, [dismiss, touchOpen]);
 
@@ -166,42 +183,34 @@ export default function Tooltip({
         dismiss();
       }
     };
-    const onViewportChange = () => dismiss();
+    const onScroll = (event: Event) => {
+      const target = event.target;
+      if (target instanceof Node && tooltipRef.current?.contains(target)) return;
+      // Page/ancestor scroll moves the trigger; keep the tooltip open and
+      // reposition it. Scrolling inside the portal is intentionally ignored.
+      updatePosition();
+    };
+    const onResize = () => updatePosition();
     document.addEventListener('keydown', onKeyDown);
     document.addEventListener('pointerdown', onPointerDown);
-    window.addEventListener('resize', onViewportChange);
-    window.addEventListener('scroll', onViewportChange, true);
-    window.addEventListener('blur', onViewportChange);
+    window.addEventListener('resize', onResize);
+    window.addEventListener('scroll', onScroll, true);
+    window.addEventListener('blur', dismiss);
     return () => {
       document.removeEventListener('keydown', onKeyDown);
       document.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('resize', onViewportChange);
-      window.removeEventListener('scroll', onViewportChange, true);
-      window.removeEventListener('blur', onViewportChange);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', onScroll, true);
+      window.removeEventListener('blur', dismiss);
     };
-  }, [open, dismiss]);
-
-  useEffect(() => {
-    if (!open || hovering) return;
-    const active = document.activeElement;
-    if (
-      shouldDismissUnfocused({
-        open,
-        hovering,
-        touchOpen,
-        triggerFocused: Boolean(triggerRef.current?.contains(active)),
-      })
-    ) {
-      dismiss();
-    }
-  }, [open, hovering, touchOpen, dismiss]);
+  }, [open, dismiss, updatePosition]);
 
   const tooltip =
     open && typeof document !== 'undefined'
       ? createPortal(
           <div
             ref={tooltipRef}
-            id={id}
+            id={tooltipId}
             role="tooltip"
             className={`fixed z-[100] max-h-[calc(100dvh-1rem)] max-w-[calc(100vw-1rem)] overflow-auto rounded-md border border-ink-600 bg-ink-950/95 p-2 text-left text-[11px] leading-snug text-zinc-300 shadow-xl ${className}`}
             style={{
@@ -213,11 +222,11 @@ export default function Tooltip({
             onPointerEnter={(event) => {
               if (event.pointerType !== 'touch') {
                 if (closeTimer.current) clearTimeout(closeTimer.current);
-                setHovering(true);
+                pointerOverTooltip.current = true;
               }
             }}
             onPointerLeave={() => {
-              setHovering(false);
+              pointerOverTooltip.current = false;
               schedulePointerDismiss();
             }}
           >
@@ -233,7 +242,6 @@ export default function Tooltip({
         onPointerEnter={(event) => {
           if (event.pointerType !== 'touch') {
             if (closeTimer.current) clearTimeout(closeTimer.current);
-            setHovering(true);
             setOpen(true);
           }
         }}
@@ -244,7 +252,6 @@ export default function Tooltip({
           if (event.pointerType === 'touch') touchPointer.current = false;
         }}
         onPointerLeave={() => {
-          setHovering(false);
           schedulePointerDismiss();
         }}
         onFocus={() => {
@@ -261,18 +268,25 @@ export default function Tooltip({
           }
         }}
         onClick={(event) => {
-          if (
+          const touchActivation =
             touchPointer.current ||
-            (event.nativeEvent instanceof PointerEvent &&
-              event.nativeEvent.pointerType === 'touch')
-          ) {
-            const next = toggleTouchOpen(open);
-            setTouchOpen(next.touchOpen);
-            setOpen(next.open);
+            ('pointerType' in event.nativeEvent && event.nativeEvent.pointerType === 'touch');
+          if (touchActivation) {
             touchPointer.current = false;
+            if (touchOpen) {
+              setTouchOpen(false);
+              setOpen(false);
+            } else {
+              event.preventDefault();
+              setTouchOpen(true);
+              setOpen(true);
+            }
           }
         }} ref={(node) => { triggerRef.current = node?.firstElementChild as HTMLElement | null; }}>{describedTrigger}</span>}
       {tooltip}
+      <span id={descriptionId} className="sr-only">
+        Additional details are available on hover, focus, or tap.
+      </span>
     </>
   );
 }
