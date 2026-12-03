@@ -1,10 +1,11 @@
 # PoE 2 build seeds
 
-This directory is intentionally empty until a guide has authored, reviewed
-progression steps and checkpoint evidence. Do not add synthetic seeds here:
-fixtures for validator and infrastructure tests belong under
-`scripts/poe2/builds/fixtures/`.
+Authored production candidates belong here only after their progression and
+checkpoint evidence are reviewed. Uncalibrated candidates may be stored as
+explicit draft seeds when accompanied by checkpoint verification inputs; they
+remain absent from the verified catalogue. Synthetic infrastructure fixtures
+belong under scripts/poe2/builds/fixtures/.
 
-The compiler emits an empty verified catalogue while this directory has no
-JSON seeds. The standalone verifier fails if the directory is missing or
-empty, so a misconfigured verification run cannot be mistaken for success.
+The Spark Sorceress Chronomancer seed is currently an unsigned, uncalibrated
+draft. Its exact checkpoint codes and scenario assumptions are retained for
+local review; no gate thresholds or ratings are authored.

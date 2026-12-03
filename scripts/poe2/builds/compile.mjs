@@ -87,7 +87,7 @@ export async function compilePoe2Seeds({
   patchFactsPath = resolve(ROOT, 'src/generated/poe2/builds/patch-facts.json'),
   allowDrafts = false,
 } = {}) {
-  const [schemaText, names, patchFactsText] = await Promise.all([
+  const [schemaText, allNames, patchFactsText] = await Promise.all([
     readFile(schemaPath, 'utf8'),
     listJsonFiles(seedsDir),
     readFile(patchFactsPath, 'utf8'),
@@ -97,13 +97,28 @@ export async function compilePoe2Seeds({
     throw new Error('Current PoE 2 patch facts do not match the pinned production contract');
   }
   const schema = JSON.parse(schemaText);
+  const classified = [];
+  for (const filename of allNames) {
+    let seed;
+    try {
+      seed = JSON.parse(await readFile(join(seedsDir, filename), 'utf8'));
+    } catch (error) {
+      throw new Error(`${filename}: invalid JSON (${error.message})`);
+    }
+    if (!['production', 'draft'].includes(seed?.lifecycle)) {
+      throw new Error(`${filename}: lifecycle must be "production" or "draft"`);
+    }
+    classified.push({ filename, seed });
+  }
+  const lifecycle = allowDrafts ? 'draft' : 'production';
+  const names = classified.filter(({ seed }) => seed.lifecycle === lifecycle).map(({ filename }) => filename);
   const inputNames = new Set(await listJsonFiles(inputsDir, { allowMissing: true }));
   const hasCompleteInputs = names.length > 0 && names.every((filename) => inputNames.has(filename));
   // Draft compilation intentionally avoids PoB and cannot promote any report.
   // This lets incomplete candidates remain inspectable without treating old
   // verification files as current evidence.
   if (hasCompleteInputs && !allowDrafts) {
-    await verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir: verificationDir, patchFacts });
+    await verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir: verificationDir, patchFacts, lifecycle: 'production' });
   } else if (names.length > 0 && !allowDrafts) {
     throw new Error('Verification inputs are incomplete; use the explicit drafts mode to compile unpublished drafts.');
   }
