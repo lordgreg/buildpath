@@ -17,11 +17,12 @@ const manifest: AssetValidationManifest = {
     {game:'poe1',patch:'p',category:'equipment'},
     {game:'poe2',patch:'p',category:'equipment'},
   ],
-  references:[{game:'poe1',patch:'p',category:'equipment',assetId:'same'}],
+  references:[{game:'poe1',patch:'p',category:'equipment',assetId:'same',operations:['display']}],
 };
+const allowedPolicy = new Map([['fixture', { source:'fixture', decisions:{ display:{ state:'allowed' as const, evidenceRef:'synthetic-test' } } }]]);
 describe('synthetic asset validation report',()=>{
   it('keeps game identities independent and emits explicit zero buckets; missing art is noncritical',()=>{
-    const report=validateAssetReport(registry(),manifest);
+    const report=validateAssetReport(registry(),manifest,allowedPolicy);
     expect(report.coverage).toHaveLength(2);
     expect(report.coverage[1]).toMatchObject({game:'poe2',references:0,resolved:0});
     expect(report.findings).toContainEqual(expect.objectContaining({code:'MISSING_ARTWORK',severity:'noncritical'}));
@@ -44,7 +45,7 @@ describe('synthetic asset validation report',()=>{
     ]));
     expect(reportHasCriticalFindings(report)).toBe(true);
     const digest='a'.repeat(64);
-    const good=validateAssetReport(registry(),{...manifest,references:[{...manifest.references[0],content:'fixture',suppliedSha256:digest}]},new Map(),()=>digest);
+    const good=validateAssetReport(registry(),{...manifest,references:[{...manifest.references[0],content:'fixture',suppliedSha256:digest}]},allowedPolicy,()=>digest);
     expect(good.findings).toHaveLength(0);
   });
   it('distinguishes a cross-game reference and honors explicit denied permission decisions',()=>{
@@ -60,5 +61,36 @@ describe('synthetic asset validation report',()=>{
     },policy);
     expect(result.findings.map(({code})=>code)).toContain('CROSS_GAME_REFERENCE');
     expect(result.findings.map(({code})=>code)).toContain('OPERATION_NOT_ALLOWED');
+  });
+  it('requires explicit valid intended use and validates registry checksums',()=>{
+    const r=registry();
+    const target=r.assets.get('poe1')!.get('same')!;
+    const missingUse=validateAssetReport(r,{...manifest,references:[{...manifest.references[0],operations:[]}]});
+    expect(missingUse.findings.map(f=>f.code)).toContain('INVALID_INTENDED_USE');
+    target.provenance.checksum='malformed';
+    const malformed=validateAssetReport(r,manifest);
+    expect(malformed.findings.map(f=>f.code)).toContain('CHECKSUM_INVALID');
+    target.provenance.checksum='b'.repeat(64);
+    const mismatch=validateAssetReport(r,{...manifest,references:[{...manifest.references[0],content:'fixture'}]},new Map(),()=> 'a'.repeat(64));
+    expect(mismatch.findings.map(f=>f.code)).toContain('CHECKSUM_INVALID');
+  });
+  it('keeps coverage deterministic across patch/category buckets and primary/variant formats',()=>{
+    const r=registry();
+    const target=r.assets.get('poe1')!.get('same')!;
+    target.representation.format='png';
+    target.variants=[{id:'small',representation:{kind:'glyph',format:'webp'}}];
+    const expanded:AssetValidationManifest={
+      buckets:[
+        {game:'poe1',patch:'z',category:'skills-gems'},
+        {game:'poe1',patch:'a',category:'equipment'},
+      ],
+      references:[
+        {game:'poe1',patch:'z',category:'skills-gems',assetId:'same',operations:['display'],supportedFormats:['png','webp'],variantIds:['small']},
+        {game:'poe1',patch:'a',category:'equipment',assetId:'same',operations:['display'],supportedFormats:['png']},
+      ],
+    };
+    expect(validateAssetReport(r,expanded,allowedPolicy).coverage.map(({patch,category})=>[patch,category]))
+      .toEqual([['a','equipment'],['z','skills-gems']]);
+    expect(reportHasCriticalFindings(validateAssetReport(r,expanded,allowedPolicy))).toBe(false);
   });
 });

@@ -1,4 +1,4 @@
-import { decideOperations, type AssetOperation } from './permissions';
+import { assetOperations, decideOperations, type AssetOperation } from './permissions';
 import type { AssetRegistry, GameId } from './types';
 import { validateRegistry } from './validate';
 
@@ -72,14 +72,30 @@ export function validateAssetReport(
       findings.push(critical(cross ? 'CROSS_GAME_REFERENCE' : 'UNKNOWN_ENTITY', r));
       continue;
     }
+    const intended = Array.isArray(r.operations) ? r.operations : [];
+    if (intended.length === 0 || intended.some(operation => !assetOperations.includes(operation))) {
+      findings.push(critical('INVALID_INTENDED_USE', r));
+    }
     const variants = r.variantIds ?? [];
     for (const variant of variants) if (!own.variants?.some(v => v.id === variant)) findings.push(critical('INVALID_VARIANT', r));
     const formats = [own.representation.format, ...(own.variants ?? []).filter(v => variants.includes(v.id)).map(v => v.representation.format)].filter(Boolean);
     if (r.supportedFormats && formats.some(f => !r.supportedFormats!.includes(f!))) findings.push(critical('UNSUPPORTED_FORMAT', r));
-    if (r.suppliedSha256 !== undefined) {
-      if (!/^[a-f0-9]{64}$/i.test(r.suppliedSha256) || (r.content !== undefined && (!sha256 || sha256(r.content).toLowerCase() !== r.suppliedSha256.toLowerCase()))) findings.push(critical('CHECKSUM_INVALID', r));
+    const storedDigest = own.provenance.checksum;
+    const suppliedDigest = r.suppliedSha256;
+    if (storedDigest !== undefined && !/^[a-f0-9]{64}$/i.test(storedDigest)) findings.push(critical('CHECKSUM_INVALID', r));
+    if (suppliedDigest !== undefined && !/^[a-f0-9]{64}$/i.test(suppliedDigest)) findings.push(critical('CHECKSUM_INVALID', r));
+    if (r.content !== undefined && suppliedDigest !== undefined && !sha256) findings.push(critical('CHECKSUM_INVALID', r));
+    if (r.content !== undefined && sha256) {
+      const actual = sha256(r.content).toLowerCase();
+      if ((storedDigest !== undefined && storedDigest.toLowerCase() !== actual)
+        || (suppliedDigest !== undefined && suppliedDigest.toLowerCase() !== actual)
+        || (storedDigest !== undefined && suppliedDigest !== undefined && storedDigest.toLowerCase() !== suppliedDigest.toLowerCase())) {
+        findings.push(critical('CHECKSUM_INVALID', r));
+      }
     }
-    if (r.operations?.length && decideOperations(policy, own.provenance.source, r.operations).some(d => d.state !== 'allowed')) findings.push(critical('OPERATION_NOT_ALLOWED', r));
+    if (intended.length > 0 && intended.every(operation => assetOperations.includes(operation))) {
+      if (decideOperations(policy, own.provenance.source, intended).some(d => d.state !== 'allowed')) findings.push(critical('OPERATION_NOT_ALLOWED', r));
+    }
     if (r.content === undefined) findings.push({severity:'noncritical',code:'MISSING_ARTWORK',game:r.game,patch:r.patch,category:r.category,id:r.assetId});
   }
   for (const m of manifest.passiveMappings ?? []) {

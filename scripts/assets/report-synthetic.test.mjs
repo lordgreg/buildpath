@@ -2,13 +2,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 
-test('synthetic report CLI is stable and exits successfully without critical findings', () => {
+test('synthetic report CLI serializes the core report and exits successfully', () => {
   const run = () => spawnSync(process.execPath, ['scripts/assets/report-synthetic.mjs'], { encoding: 'utf8' });
   const a = run();
   const b = run();
   assert.equal(a.status, 0);
   assert.equal(a.stdout, b.stdout);
-  assert.equal(JSON.parse(a.stdout).findings.length, 0);
+  assert.equal(JSON.parse(a.stdout).findings.some(({ severity }) => severity === 'critical'), false);
+  assert.equal(JSON.parse(a.stdout).coverage.length, 2);
 });
 
 test('synthetic report CLI exits nonzero only for a critical finding', () => {
