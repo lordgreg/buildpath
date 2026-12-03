@@ -30,7 +30,7 @@ const source = {
   classNames,
   classes: geometry.classes,
   nodes,
-  edges: geometry.edges.map(([from, to]) => ({ from, to })),
+  edges: geometry.topologyEdges.map(([from, to]) => ({ from, to })),
   startsByClassIndex: Object.fromEntries(classNames.map((name, index) => [
     index,
     Object.values(nodes).find(node => node.classStartIndex.includes(index))?.id,

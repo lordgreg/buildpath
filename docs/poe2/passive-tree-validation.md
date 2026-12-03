@@ -30,6 +30,15 @@ over the source bytes and compares it with the pinned value. It normalizes PoB's
 start nodes are shared by pairs of class labels. Structure validation fails
 closed on malformed sources.
 
+PoB indexes its Lua tables from 1: a node's `group` field selects
+`groups[group - 1]` in the corresponding JS array, while `orbit` and
+`orbitIndex` index `orbitRadii` and `orbitAnglesByOrbit` directly. Generated
+geometry follows that mapping and applies PoB's connector exclusions
+(dangling, `OnlyImage`, self-loop, cross-ascendancy and class-start endpoints),
+so the pinned source yields 4,914 positioned nodes and 5,149 unique renderable
+edges. Allocation checks use the separate 5,187-edge `linkedId` topology, which
+keeps cross-ascendancy and class-start links that PoB does not draw.
+
 ## What is validated
 
 Source (`scripts/poe2/tree/validate.mjs`):
@@ -186,11 +195,15 @@ x64 fallback build), headless viewport `1280×720`, device scale factor `1`,
 960 CSS-pixel fixture width. The fixture uses generated PoE 2 `0.5.0` geometry
 from source blob `61655e3c4c1753f057e0cdfdfc1dfa75e75a7a3c`, with 41 current
 checkpoint IDs, 33 prior checkpoint IDs and a 72-node keyboard union. The
-render contained 4,903 node markers (including 7 ascendancy rectangles), 5,801
-edges and 20,538 DOM elements.
+corrected render contains 4,914 node markers (including 7 ascendancy
+rectangles) and 5,149 edges.
 
-The reviewed screenshot baseline is SHA-256
-`ba4d1747aced7971e365f720fa935a43af6b1671adea6e8392f3a04c853d708a`.
+The recorded screenshot baseline SHA-256
+`ba4d1747aced7971e365f720fa935a43af6b1671adea6e8392f3a04c853d708a` and the
+20,538 DOM-element observation were captured before the 1-based group-index
+correction. They must be refreshed by the browser task before being cited as
+current baselines; this geometry change intentionally did not regenerate
+screenshots.
 These are local observations, **not** calibrated budgets or cross-machine
 performance guarantees. Browser and page deadlines are harness safety timeouts;
 the previous 8,000 ms and 20,000-element assertions were removed rather than
