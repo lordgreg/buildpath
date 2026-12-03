@@ -2,6 +2,7 @@ import { useState, useCallback, useMemo } from 'react';
 import { parsePoe2ClipboardText, type Poe2ClipboardResult, type Poe2ClipboardItem, type Poe2ClipboardDiagnostic } from '../../../core/demo/poe2/parse-clipboard.ts';
 import SiteHeader from '../../SiteHeader.tsx';
 import SiteFooter from '../../SiteFooter.tsx';
+import { PageHeading } from '../../PageHeading.tsx';
 
 /**
  * Discriminated union for PoE2 rule evaluation results.
@@ -205,17 +206,17 @@ export default function Poe2ClipboardView({
       <SiteHeader active="demo" game="poe2" />
       <div className="mx-auto flex max-w-4xl flex-col px-4 py-6 sm:px-8 sm:py-10">
         <header className="mb-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-400">
-            PoE 2 Clipboard Preview
-          </p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Paste item clipboard text
-          </h1>
-          <p className="mt-2 max-w-xl text-sm text-zinc-400">
-            Paste the full item text from Path of Exile 2 (Ctrl+C on an item).
-            The parser extracts class, rarity, base type, and tier where evidenced.
-            <strong> Text is not retained after parsing.</strong>
-          </p>
+          <PageHeading
+            eyebrow="PoE 2 Clipboard Preview"
+            title="Paste item clipboard text"
+            description={
+              <>
+                Paste the full item text from Path of Exile 2 (Ctrl+C on an item).
+                The parser extracts class, rarity, base type, and tier where evidenced.
+                <strong> Text is not retained after parsing.</strong>
+              </>
+            }
+          />
         </header>
 
         <section className="mb-6 rounded-xl border border-ink-700 bg-ink-800/40 p-4">

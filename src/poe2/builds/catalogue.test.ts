@@ -34,12 +34,18 @@ const artifact = (
   const oracleSha256 = hash(JSON.stringify(facts));
   const human = { reviewer: 'fixture reviewer', evidence: 'https://example.test/review', seedSha256: 'abc', oracleSha256 };
   return ({
+  schemaVersion: 1,
   game: 'poe2',
   gameVersion: patch,
+  lifecycle: 'production',
   id: 'example',
   name: 'Example',
   class: className,
   ascendancy: null,
+  spirit: { enabled: false },
+  charms: [],
+  weaponSets: [{ set: 1, mainHand: null, offHand: null }],
+  requirements: { attributes: [], resources: [] },
   skills: [{ name: 'Spark', supports: [], weaponSet: 1 }],
   equipment: [],
   progression: [{
@@ -83,6 +89,27 @@ describe('selectVerifiedPoe2Builds', () => {
   });
 
   it.each([
+    ['missing Spirit data', (() => { const value = artifact(); return { ...value, spirit: undefined }; })()],
+    ['malformed charm data', (() => { const value = artifact(); return { ...value, charms: [{ slot: 0, item: '' }] }; })()],
+    ['noninteger charm slot', (() => { const value = artifact(); return { ...value, charms: [{ slot: 1.5, item: 'Charm' }] }; })()],
+    ['unknown equipment slot', (() => { const value = artifact(); return { ...value, equipment: [{ slot: 'flask1', item: 'Life Flask' }] }; })()],
+    ['invalid equipment notes', (() => { const value = artifact(); return { ...value, equipment: [{ slot: 'helmet', item: 'Helmet', notes: 3 }] }; })()],
+    ['malformed skill supports', (() => { const value = artifact(); return { ...value, skills: [{ name: 'Skill', supports: [3], weaponSet: 1 }] }; })()],
+    ['malformed progression order', (() => {
+      const value = artifact();
+      return { ...value, progression: [{ ...value.progression[0], order: 0 }] };
+    })()],
+    ['unknown seed field', (() => { const value = artifact(); return { ...value, surprise: true }; })()],
+    ['duplicate charm slots', (() => { const value = artifact(); return { ...value, charms: [{ slot: 1, item: 'Charm A' }, { slot: 1, item: 'Charm B' }] }; })()],
+    ['duplicate weapon sets', (() => { const value = artifact(); return { ...value, weaponSets: [{ set: 1, mainHand: null, offHand: null }, { set: 1, mainHand: null, offHand: null }] }; })()],
+    ['duplicate equipment slots', (() => { const value = artifact(); return { ...value, equipment: [{ slot: 'helmet', item: 'A' }, { slot: 'helmet', item: 'B' }] }; })()],
+    ['invalid requirement name and amount', (() => {
+      const value = artifact();
+      return { ...value, requirements: { attributes: [{ attribute: 'willpower', amount: -1, appliesTo: '' }], resources: [] } };
+    })()],
+    ['malformed optional notes', (() => { const value = artifact(); return { ...value, spirit: { enabled: false, allocationNotes: 2 } }; })()],
+    ['missing schema version', (() => { const value = artifact(); const { schemaVersion: _schemaVersion, ...withoutSchemaVersion } = value; return withoutSchemaVersion; })()],
+    ['unsupported schema version', { ...artifact(), schemaVersion: 2 }],
     ['newer patch', artifact('0.5.5h')],
     ['unsupported class', artifact('0.5.0', 'Marauder')],
     ['draft state', { ...artifact(), evidence: { ...artifact().evidence, status: 'draft' } }],

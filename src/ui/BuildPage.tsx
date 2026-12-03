@@ -32,6 +32,7 @@ import { buildGuideTitle } from './buildTitle.ts';
 import { APP_VERSION } from '../version.ts';
 import Tooltip from './Tooltip.tsx';
 import BuildGemTooltipFacts from './BuildGemTooltipFacts.tsx';
+import { PageHeading } from './PageHeading.tsx';
 
 const builds = import.meta.glob<{ default: Build }>(
   '../generated/builds/*.json',
@@ -222,6 +223,12 @@ export default function BuildPage() {
   const flatSteps = roots.flatMap((root) => root.steps);
   const stepIndex = flatSteps.findIndex((entry) => entry.id === step);
   const nextStep = stepIndex >= 0 ? flatSteps[stepIndex + 1] : undefined;
+  const previousTree = flatSteps
+    .slice(0, Math.max(stepIndex, 0))
+    .reverse()
+    .filter((entry) => entry.measured)
+    .map((entry) => build.gates?.[entry.gateKey ?? entry.id])
+    .find((entry) => entry?.pass && entry.tree)?.tree;
   const builderHash = `#mode=build&build=${build.id}&phase=leveling&strictness=soft`;
   const filterLinks = [
     { label: 'Leveling · Soft', href: `${builderHash}` },
@@ -251,7 +258,7 @@ export default function BuildPage() {
   return (
     <div className="min-h-dvh">
       <SiteHeader active="build" />
-      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+      <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
         <div className="lg:grid lg:grid-cols-[1fr_13rem] lg:gap-8">
           <div className="flex flex-col gap-10">
             <header>
@@ -267,10 +274,10 @@ export default function BuildPage() {
                     {build.mainSkill} · generated key art
                   </figcaption>
                 </figure>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-zinc-500">
-                  {build.class} / {build.mainSkill}
-                </p>
-                <h1 className="mt-1 text-2xl font-semibold text-white">{build.name}</h1>
+                <PageHeading
+                  eyebrow={`${build.class} / {build.mainSkill}`}
+                  title={build.name}
+                />
                 {catalogueEntry?.chips && <BuildChips chips={catalogueEntry.chips} />}
                 {(red || pinnacle) && (
                   <p className="mt-2 text-[11px] text-zinc-500">
@@ -362,6 +369,7 @@ export default function BuildPage() {
                   <div className="mt-3">
                     <TreeThumbnail
                       tree={gate.tree}
+                      previousTree={gate.pass ? previousTree : undefined}
                       label={step}
                       route={build.tree?.route?.[gateKey]}
                     />
@@ -851,7 +859,7 @@ export default function BuildPage() {
             </nav>
           </aside>
         </div>
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );

@@ -32,6 +32,7 @@ import {
 } from './savedBuilds.ts';
 import Poe2SavePanel from '../save/Poe2SavePanel.tsx';
 import SiteHeader from '../SiteHeader.tsx';
+import { PageHeading } from '../PageHeading.tsx';
 import type { Poe2CompileResult, Poe2ExportAdapter } from './export.ts';
 
 const BETA_NOTICE = getPoe2BetaNotice();
@@ -258,21 +259,18 @@ export function Poe2Builder({
       <SiteHeader active="filter" game="poe2" />
       <div className="mx-auto flex max-w-6xl flex-col px-5 py-8 pb-28 sm:px-8 sm:py-12 lg:pb-12">
         <header>
-          <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.28em] text-gold-400">
-            Path of Exile 2
-            <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] normal-case tracking-normal text-amber-300">
-              beta
-            </span>
-          </p>
-          <h1 className="mt-2 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-            Filter builder
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-zinc-400">
-            Pick a PoE 2 family, ascendancy profile or From Scratch selection,
-            then choose the phase and strictness. This beta validates the
-            selection and My rules. Compile runs the game-specific beta compiler;
-            diagnostics and notices are shown here.
-          </p>
+          <PageHeading
+            eyebrow={
+              <>
+                Path of Exile 2{' '}
+                <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] normal-case tracking-normal text-amber-300">
+                  beta
+                </span>
+              </>
+            }
+            title="Filter builder"
+            description="Pick a PoE 2 family, ascendancy profile or From Scratch selection, then choose the phase and strictness. This beta validates the selection and My rules. Compile runs the game-specific beta compiler; diagnostics and notices are shown here."
+          />
         </header>
 
         <main className="mt-6 flex-1 space-y-5">

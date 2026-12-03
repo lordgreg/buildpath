@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react';
 import type { TreeView } from '../core/builds/types.ts';
+import { treeProgression } from './treeProgression.ts';
 import type { StepRoute } from '../core/builds/tree-route.ts';
 import { boundsOf, fitView, focalPoint, focusPoint, panView, zoomView } from './treeView.ts';
 import type { View } from './treeView.ts';
@@ -88,10 +89,12 @@ function useElementSize(element: SVGSVGElement | null) {
  */
 export default function TreeThumbnail({
   tree,
+  previousTree,
   label,
   route,
 }: {
   tree: TreeView;
+  previousTree?: TreeView;
   label: string;
   /** Which direction this step's points go in, and in what order (docs/STEPS.md). */
   route?: StepRoute;
@@ -163,6 +166,7 @@ export default function TreeThumbnail({
     () => new Set(tree.nodes.filter((node) => node.notable).map((node) => node.id)),
     [tree],
   );
+  const progression = useMemo(() => treeProgression(tree, previousTree), [tree, previousTree]);
   const byId = useMemo(() => {
     const map = new Map<number, GeometryNode>();
     for (const node of geometry?.nodes ?? []) map.set(node.id, node);
@@ -255,7 +259,9 @@ export default function TreeThumbnail({
                 cy={node.y}
                 r={r}
                 fill={
-                  isTaken
+                  progression.get(node.id) === 'new'
+                    ? '#78d6a0'
+                    : isTaken
                     ? isNotable
                       ? '#e0c070'
                       : '#c9b27a'
@@ -264,7 +270,11 @@ export default function TreeThumbnail({
                       : 'none'
                 }
                 stroke={
-                  isTaken
+                  progression.get(node.id) === 'new'
+                    ? '#b5ffce'
+                    : progression.get(node.id) === 'refunded'
+                      ? '#ff8b8b'
+                      : isTaken
                     ? '#f0d898'
                     : node.socket
                       ? '#4a7fb5'
@@ -280,7 +290,7 @@ export default function TreeThumbnail({
         </g>
       </>
     );
-  }, [geometry, points, taken, takenNotable, radius, notableRadius, strokeWidth]);
+  }, [geometry, points, taken, takenNotable, progression, radius, notableRadius, strokeWidth]);
 
   const takenLayer = useMemo(() => {
     if (!geometry) return null;
@@ -754,7 +764,11 @@ export default function TreeThumbnail({
                 : tooltip.node.socket
                   ? 'Jewel socket'
                   : 'Passive'}
-            {taken.has(tooltip.node.id) ? ' · allocated' : ''}
+            {progression.has(tooltip.node.id)
+              ? ` · ${progression.get(tooltip.node.id)}`
+              : taken.has(tooltip.node.id)
+                ? ' · allocated'
+                : ''}
           </p>
           {tooltipJewel && (
             <p className="mt-1 rounded border border-[#3f4f8f] bg-[#1b2240]/60 px-2 py-1 text-[11px] text-[#b7d7ff]">
@@ -785,6 +799,23 @@ export default function TreeThumbnail({
         <span className="text-zinc-300">fit</span> frames the points you took,{' '}
         <span className="text-zinc-300">all</span> shows the whole tree.
       </figcaption>
+
+      <p className="sr-only" aria-live="polite">
+        {previousTree
+          ? 'Tree comparison: green nodes are newly allocated, gold nodes are retained, and red outlined nodes were refunded since the previous validated checkpoint.'
+          : 'No previous validated checkpoint is available for comparison. The allocation is shown without change highlighting.'}
+      </p>
+      <ul aria-label="Tree allocation changes" className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-zinc-400">
+        {previousTree ? (
+          <>
+            <li><span className="text-emerald-300">●</span> New</li>
+            <li><span className="text-gold-300">●</span> Retained</li>
+            <li><span className="text-rose-300">○</span> Refunded</li>
+          </>
+        ) : (
+          <li>No previous validated checkpoint — change highlighting is unavailable.</li>
+        )}
+      </ul>
 
       {tree.jewels && tree.jewels.length > 0 && (
         <div className="mt-2 rounded-md border border-[#3f4f8f]/70 bg-[#11182a]/60 px-2.5 py-2">
