@@ -36,6 +36,13 @@ export interface ResolveAssetResult {
   decisions: ReturnType<typeof decideOperations>;
 }
 
+const trustedResults = new WeakSet<object>();
+
+/** True only for immutable results issued by this resolver instance. */
+export function isTrustedResolveAssetResult(value: unknown): value is ResolveAssetResult {
+  return value !== null && typeof value === 'object' && trustedResults.has(value);
+}
+
 export function resolveAsset(
   registry: AssetRegistry,
   locators: ReadonlyMap<string, AssetLocator>,
@@ -81,14 +88,14 @@ export function resolveAsset(
     const decisions = decideOperations(trustedPolicy, candidate.source, request.operations);
     if (!decisions.every((decision) => decision.state === 'allowed')) continue;
     if (candidate.kind === 'remote' && !request.operations.includes('access')) continue;
-    return {
+    return trustedResult({
       descriptor: constructResolvedDescriptor(
         candidate, request.game, request.entityType, canonicalId, request.alt, representation,
       ),
       decisions,
-    };
+    });
   }
-    return placeholder(canonicalRequest, 'no candidate has explicit permission for every requested operation');
+  return placeholder(canonicalRequest, 'no candidate has explicit permission for every requested operation');
 }
 
 function isValidOperations(operations: unknown): operations is readonly AssetOperation[] {
@@ -103,7 +110,7 @@ function isSafeRelativePath(path: string): boolean {
 }
 
 function placeholder(request: ResolveAssetRequest, reason: string): ResolveAssetResult {
-  return {
+  return trustedResult({
     descriptor: createPlaceholder(
       request.game,
       request.entityType,
@@ -119,7 +126,26 @@ function placeholder(request: ResolveAssetRequest, reason: string): ResolveAsset
         state: 'unresolved' as const,
         evidenceRef: null,
       })),
-  };
+  });
+}
+
+function trustedResult(result: ResolveAssetResult): ResolveAssetResult {
+  const descriptor = { ...result.descriptor };
+  if (result.descriptor.representation) {
+    const sourceRepresentation = result.descriptor.representation;
+    const representation = {
+      ...sourceRepresentation,
+      ...(sourceRepresentation.size
+        ? { size: Object.freeze([...sourceRepresentation.size]) as unknown as typeof sourceRepresentation.size }
+        : {}),
+    };
+    descriptor.representation = Object.freeze(representation);
+  }
+  Object.freeze(descriptor);
+  const decisions = Object.freeze(result.decisions.map((decision) => Object.freeze({ ...decision })));
+  const trusted = Object.freeze({ descriptor, decisions }) as unknown as ResolveAssetResult;
+  trustedResults.add(trusted);
+  return trusted;
 }
 
 /** Convert a safe relative local path to a URL at the UI boundary. */

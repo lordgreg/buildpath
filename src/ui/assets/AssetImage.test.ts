@@ -2,6 +2,8 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { ResolveAssetResult } from '../../core/assets/resolve.ts';
+import { isTrustedResolveAssetResult, resolveAsset } from '../../core/assets/resolve.ts';
+import { createEmptyRegistry } from '../../core/assets/compile.ts';
 import type { AssetOperation } from '../../core/assets/permissions.ts';
 import AssetImage, { approvedAssetUrl } from './AssetImage.tsx';
 import AttributeIcon from './AttributeIcon.tsx';
@@ -35,6 +37,24 @@ const allowed = (operations: AssetOperation[]) => operations.map((operation) => 
 }));
 
 describe('asset UI components', () => {
+  it('accepts resolver-issued immutable results but rejects structural copies', () => {
+    const registry = createEmptyRegistry({ version: 'test', generatedAt: 'test' });
+    const issued = resolveAsset(registry, new Map(), {
+      game: 'poe2',
+      entityType: 'item',
+      canonicalId: 'missing',
+      alt: 'Unavailable item',
+      operations: ['display'],
+    });
+
+    expect(isTrustedResolveAssetResult(issued)).toBe(true);
+    expect(Object.isFrozen(issued)).toBe(true);
+    expect(Object.isFrozen(issued.descriptor)).toBe(true);
+    expect(Object.isFrozen(issued.decisions)).toBe(true);
+    expect(approvedAssetUrl(issued, '/app/')).toBeUndefined();
+    expect(isTrustedResolveAssetResult({ ...issued })).toBe(false);
+  });
+
   it('renders the synthetic category/game placeholder accessibly', () => {
     const html = renderToStaticMarkup(createElement(AssetImage, { result: result() }));
     expect(html).toContain('role="img"');
@@ -64,19 +84,22 @@ describe('asset UI components', () => {
     expect(renderToStaticMarkup(createElement(AssetImage, { result: badDescriptor }))).not.toContain('<img');
   });
 
-  it('resolves an authorized synthetic local path against root and subpath bases', () => {
-    const candidate = result('local', allowed(['display', 'redistribute']));
+  it('does not render a caller-fabricated remote grant', () => {
+    const candidate = result('remote', allowed(['display', 'access']));
+
+    expect(approvedAssetUrl(candidate, '/app/')).toBeUndefined();
     const html = renderToStaticMarkup(createElement(AssetImage, { result: candidate }));
-    expect(html).toContain('src="/synthetic/items/test%20icon.png"');
-    expect(approvedAssetUrl(candidate, '/app/')).toBe('/app/synthetic/items/test%20icon.png');
-    expect(html).not.toContain('localUrl');
+    expect(html).not.toContain('<img');
+    expect(html).not.toContain('assets.invalid');
+    expect(html).toContain('role="img"');
   });
 
-  it('only renders a remote candidate when display and access are allowed', () => {
-    const candidate = result('remote', allowed(['display', 'access']));
+  it('does not render a caller-fabricated local grant', () => {
+    const candidate = result('local', allowed(['display', 'redistribute']));
     const html = renderToStaticMarkup(createElement(AssetImage, { result: candidate }));
-    expect(html).toContain('src="https://assets.invalid/synthetic.png"');
-    expect(html).toContain('alt="Synthetic item icon"');
+    expect(html).not.toContain('<img');
+    expect(approvedAssetUrl(candidate, '/app/')).toBeUndefined();
+    expect(html).toContain('role="img"');
   });
 
   it('supports decorative images and rarity semantics independent of color', () => {

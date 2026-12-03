@@ -1,6 +1,9 @@
 import { useState } from 'react';
-import type { ResolveAssetResult } from '../../core/assets/resolve.ts';
-import { localAssetUrl } from '../../core/assets/resolve.ts';
+import {
+  isTrustedResolveAssetResult,
+  localAssetUrl,
+  type ResolveAssetResult,
+} from '../../core/assets/resolve.ts';
 import type { AssetDescriptor } from '../../core/assets/placeholders.ts';
 import AssetPlaceholder from './AssetPlaceholder.tsx';
 
@@ -32,7 +35,7 @@ function isDescriptor(value: unknown): value is AssetDescriptor {
 }
 
 export function approvedAssetUrl(result: ResolveAssetResult, baseUrl: string): string | undefined {
-  if (!isRecord(result) || !isDescriptor(result.descriptor)) return undefined;
+  if (!isTrustedResolveAssetResult(result) || !isRecord(result) || !isDescriptor(result.descriptor)) return undefined;
   const { descriptor } = result;
   if (descriptor.kind === 'placeholder' || !hasPermission(result, 'display')) return undefined;
 
