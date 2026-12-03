@@ -241,6 +241,7 @@ function decodeXml(xml: string): Poe2DecodedBuild {
     const skillTag = skillGroup.tag;
     const groupEnabled = (skillTag ? attribute(skillTag, 'enabled') : undefined) !== 'false';
     const gemTags = openTags(skillGroup.body, 'Gem');
+    if (gemTags.length === 0) continue;
     const mainActiveSkill = Number(attribute(skillTag ?? '', 'mainActiveSkill') ?? '1');
     if (!Number.isSafeInteger(mainActiveSkill) || mainActiveSkill < 1 || mainActiveSkill > gemTags.length) {
       throw new Poe2BuildCodeError('PoB2 XML skill group has an invalid main gem reference');

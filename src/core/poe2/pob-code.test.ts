@@ -25,6 +25,7 @@ const buildXml = `<?xml version="1.0" encoding="UTF-8"?>
       <Skill mainActiveSkill="1" enabled="false">
         <Gem nameSpec="Disabled Test Skill" level="5" enabled="true"/>
       </Skill>
+      <Skill enabled="true"></Skill>
     </SkillSet>
     <SkillSet id="2">
       <Skill mainActiveSkill="1" enabled="true">
