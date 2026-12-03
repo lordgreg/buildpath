@@ -9,6 +9,29 @@ const ajv = new Ajv({ allErrors: true, strict: false });
 addFormats(ajv);
 const validateSchema = ajv.compile(schema);
 
+/** Validates a complete serialized registry before it is used as promotion input. */
+export function validateAssetRegistryDocument(value: unknown): asserts value is {
+  meta: { version: string; generatedAt: string; sourceTree?: string };
+  assets: Partial<Record<GameId, Record<string, Asset>>>;
+} {
+  if (!validateSchema(value)) {
+    const details = (validateSchema.errors ?? []).map(({ instancePath, message }) => `${instancePath} ${message}`).join('; ');
+    throw new Error(`Existing registry failed JSON Schema validation: ${details}`);
+  }
+  const document = value as {
+    assets: Partial<Record<GameId, Record<string, Asset>>>;
+  };
+  for (const game of ['poe1', 'poe2'] as const) {
+    const entries = document.assets[game] ?? {};
+    for (const [id, asset] of Object.entries(entries)) {
+      if (asset.game !== game || asset.id !== id) {
+        throw new Error(`Existing registry failed full validation: ${game} entry "${id}" has mismatched identity`);
+      }
+    }
+    validateAssetCandidate(Object.values(entries), game);
+  }
+}
+
 /** Applies semantic validation, JSON Schema validation, and canonical compilation. */
 export function validateAssetCandidate(assets: readonly Asset[], game: GameId): Asset[] {
   const registry = createEmptyRegistry({ version: 'candidate', generatedAt: '2026-01-01T00:00:00Z' });

@@ -27,6 +27,7 @@ describe('offline sync safety utilities', () => {
     const second = { ...asset, id: 'second', aliases: ['shared'] };
     let writes = 0;
     const io: PromotionIo = {
+      async readFile() { throw new Error('not expected'); },
       async writeFile() { writes++; },
       async rename() {}, async unlink() {},
     };
@@ -46,7 +47,7 @@ describe('offline sync safety utilities', () => {
     const aliasOwner = { ...asset, id: 'first', aliases: ['second'] };
     const collidingId = { ...asset, id: 'second' };
     let writes = 0;
-    const io: PromotionIo = { async writeFile() { writes++; }, async rename() {}, async unlink() {} };
+    const io: PromotionIo = { async readFile() { throw new Error('not expected'); }, async writeFile() { writes++; }, async rename() {}, async unlink() {} };
     for (const candidate of [[aliasOwner, collidingId], [collidingId, aliasOwner]]) {
       expect(() => validatePromotionCandidate(candidate, 'poe1')).toThrow('alias conflicts');
       await expect(promoteLastValidRegistry({
@@ -60,6 +61,7 @@ describe('offline sync safety utilities', () => {
   it('denies synthetic sources and fabricated permission evidence without writing', async () => {
     let writes = 0;
     const io: PromotionIo = {
+      async readFile() { throw new Error('not expected'); },
       async writeFile() { writes++; },
       async rename() {}, async unlink() {},
     };

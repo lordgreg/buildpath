@@ -1,5 +1,5 @@
 import type { Asset, GameId } from './types';
-import { validateAssetCandidate } from './candidate-validation';
+import { validateAssetCandidate, validateAssetRegistryDocument } from './candidate-validation';
 import { isPromotionAuthorized } from './promotion-policy';
 
 export interface PermissionEvidence {
@@ -12,6 +12,7 @@ export interface PermissionEvidence {
 }
 
 export interface PromotionIo {
+  readFile(path: string): Promise<string>;
   writeFile(path: string, contents: string, options: { flag: 'wx' }): Promise<void>;
   /** Must atomically replace `to` when both paths are in the same directory/filesystem. */
   rename(from: string, to: string): Promise<void>;
@@ -41,11 +42,17 @@ async function writeRegistryAtomically(
   game: GameId,
   io: PromotionIo,
 ): Promise<void> {
+  const existingText = await io.readFile(registryPath);
+  let existing: unknown;
+  try {
+    existing = JSON.parse(existingText);
+  } catch {
+    throw new Error('Existing registry is not valid JSON');
+  }
+  validateAssetRegistryDocument(existing);
+  const assets = { ...existing.assets, [game]: Object.fromEntries(candidate.map((asset) => [asset.id, asset])) };
   const tempPath = `${registryPath}.stage-${processId()}-${temporarySequence++}`;
-  const registry = {
-    meta: { version: '1.0.0', generatedAt: new Date().toISOString() },
-    assets: { [game]: Object.fromEntries(candidate.map((asset) => [asset.id, asset])) },
-  };
+  const registry = { meta: existing.meta, assets };
   let staged = false;
   try {
     await io.writeFile(tempPath, `${JSON.stringify(registry, null, 2)}\n`, { flag: 'wx' });
