@@ -24,6 +24,7 @@ export interface Poe2CheckpointEvidence {
 }
 
 export interface Poe2BuildArtifact {
+  schemaVersion: 1;
   game: 'poe2';
   gameVersion: string;
   id: string;
@@ -137,6 +138,7 @@ export async function selectVerifiedPoe2Builds(
     return { builds, rejected: ['PoE 2 catalogue pin or shape is unsupported.'] };
   }
   const seen = new Set<string>();
+  let loadoutValidator: Promise<(value: unknown) => boolean> | undefined;
   for (const entry of index.builds) {
     if (!entry || typeof entry.id !== 'string' || seen.has(entry.id)) {
       rejected.push('Catalogue contains an invalid or duplicate build identity.');
@@ -144,8 +146,13 @@ export async function selectVerifiedPoe2Builds(
     }
     seen.add(entry.id);
     const candidate = artifacts[entry.file];
-    if (!isEligibleArtifact(candidate, entry.id, entry.seedSha256, index.patchHash) ||
-      !(await hasValidEvidenceDigests(candidate, digestText))) {
+    if (!isEligibleArtifact(candidate, entry.id, entry.seedSha256, index.patchHash)) {
+      rejected.push(`Build "${entry.id}" failed the production evidence check.`);
+      continue;
+    }
+    loadoutValidator ??= import('./loadout-validation.ts')
+      .then(({ isValidPoe2Loadout }) => isValidPoe2Loadout);
+    if (!(await loadoutValidator)(candidate) || !(await hasValidEvidenceDigests(candidate, digestText))) {
       rejected.push(`Build "${entry.id}" failed the production evidence check.`);
       continue;
     }
@@ -189,7 +196,7 @@ function isEligibleArtifact(
   seedSha256: string,
   patchHash: string,
 ): value is Poe2BuildArtifact {
-  if (!isRecord(value) || !isRecord(value.evidence)) return false;
+  if (!isRecord(value) || value.schemaVersion !== 1 || !isRecord(value.evidence)) return false;
   const { evidence } = value;
   return value.game === 'poe2' &&
     value.gameVersion === POE2_PRODUCTION_VERSION &&
@@ -237,7 +244,6 @@ function isEligibleArtifact(
       typeof checkpoint.pobCode === 'string' &&
       checkpoint.pobCode.length > 0;
     }) &&
-    isBuildLoadout(value) &&
     Array.isArray(value.skills) &&
     value.skills.every((skill) => isRecord(skill) &&
       typeof skill.name === 'string' &&
@@ -255,37 +261,6 @@ function isEligibleArtifact(
       evidence.checkpoints[index]?.pobCode === step.pobCode &&
       JSON.stringify(evidence.checkpoints[index]?.allocatedNodeIds) === JSON.stringify(step.expectedNodeIds) &&
       JSON.stringify(evidence.checkpoints[index]?.weaponSetAssignments) === JSON.stringify(step.expectedWeaponSetAssignments));
-}
-
-function isBuildLoadout(value: Record<string, any>): boolean {
-  const { spirit, charms, weaponSets, requirements } = value;
-  return isRecord(spirit) &&
-    typeof spirit.enabled === 'boolean' &&
-    (spirit.allocationNotes === undefined || typeof spirit.allocationNotes === 'string') &&
-    Array.isArray(charms) &&
-    charms.every((charm: any) => isRecord(charm) &&
-      Number.isInteger(charm.slot) && charm.slot > 0 &&
-      typeof charm.item === 'string' &&
-      (charm.notes === undefined || typeof charm.notes === 'string')) &&
-    Array.isArray(weaponSets) &&
-    weaponSets.every((set: any) => isRecord(set) &&
-      (set.set === 1 || set.set === 2) &&
-      (set.mainHand === null || typeof set.mainHand === 'string') &&
-      (set.offHand === null || typeof set.offHand === 'string') &&
-      (set.notes === undefined || typeof set.notes === 'string')) &&
-    isRecord(requirements) &&
-    Array.isArray(requirements.attributes) &&
-    requirements.attributes.every((requirement: any) => isRecord(requirement) &&
-      typeof requirement.attribute === 'string' &&
-      Number.isFinite(requirement.amount) &&
-      typeof requirement.appliesTo === 'string' &&
-      (requirement.notes === undefined || typeof requirement.notes === 'string')) &&
-    Array.isArray(requirements.resources) &&
-    requirements.resources.every((requirement: any) => isRecord(requirement) &&
-      typeof requirement.resource === 'string' &&
-      Number.isFinite(requirement.amount) &&
-      typeof requirement.appliesTo === 'string' &&
-      (requirement.notes === undefined || typeof requirement.notes === 'string'));
 }
 
 function isHash(value: unknown): value is string {

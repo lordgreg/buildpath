@@ -210,7 +210,8 @@ export function BuildLoadout({ build }: { build: Poe2BuildLoadout }) {
 
       {hasRequirements && (
         <section aria-labelledby="requirements-heading">
-          <h2 id="requirements-heading" className="text-xl font-semibold text-white">Requirements</h2>
+          <h2 id="requirements-heading" className="text-xl font-semibold text-white">Authored requirements</h2>
+          <p className="mt-1 text-xs text-zinc-500">Guide annotations, separate from measured checkpoint values.</p>
           <dl className="mt-3 grid gap-2 sm:grid-cols-2">
             {requirements.attributes.map((requirement, index) => (
               <div key={`attribute-${index}`} className="rounded border border-ink-700 p-3">
