@@ -167,15 +167,17 @@ calibration evidence.
 
 The tree-specific browser assertions and screenshot baseline live in the
 shared Chromium runner in [PR #197](https://github.com/lordgreg/exilefoundry/pull/197),
-not in this PR. They were refreshed against `Poe2TreeThumbnail.tsx` from
-[#194 commit `3f3ed0b`](https://github.com/lordgreg/exilefoundry/commit/3f3ed0b902c16b27751fe6d5602f38d43deb4b09).
+not in this PR. They were refreshed and run on shared-harness commit
+[`be07e2e`](https://github.com/lordgreg/exilefoundry/commit/be07e2e78d7491f716cec9e64b787d040cb4956c),
+against `Poe2TreeThumbnail.tsx` from merged [#194
+commit `3f3ed0b`](https://github.com/lordgreg/exilefoundry/commit/3f3ed0b902c16b27751fe6d5602f38d43deb4b09).
 
-Three full harness runs observed mount-to-render times of **305.3 ms**,
-**307.4 ms**, and **308.9 ms** (median **307.4 ms**). The timer starts before
+Three full shared-harness runs observed mount-to-render times of **316.7 ms**,
+**310.8 ms**, and **310.1 ms** (median **310.8 ms**). The timer starts before
 React mounts the component and stops when the SVG is ready; it includes the
 lazy geometry chunk load and rendering, but excludes Vite startup, page
-bootstrap, interaction assertions, and screenshot capture. Each run used a
-fresh Vite server and Chromium profile.
+bootstrap, interaction assertions, and screenshot capture. Each run used the
+same shared-harness revision, a fresh Vite server and a fresh Chromium profile.
 
 Conditions: Playwright `1.58.2`, Chromium `145.0.7632.6` (Linux Ubuntu 24.04
 x64 fallback build), headless viewport `1280×720`, device scale factor `1`,
