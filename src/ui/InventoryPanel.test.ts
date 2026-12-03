@@ -22,7 +22,7 @@ describe('InventoryPanel gear tooltip labels', () => {
     });
 
     expect(html).toContain('Build gear recommendation');
-    expect(html).toContain('Gate-tested target, not a specific found or dropped item.');
+    expect(html).not.toContain('Gate-tested target');
     expect(html).toContain('Hubris Circlet');
     expect(html).toContain('+80 to maximum Life');
   });
