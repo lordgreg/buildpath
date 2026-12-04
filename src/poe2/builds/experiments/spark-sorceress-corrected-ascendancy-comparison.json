@@ -14,6 +14,17 @@
       "path": "src/poe2/builds/seeds/spark-sorceress-chronomancer-draft.json",
       "sha256": "cf54d13e7583715681e5bb10e929488728c5a1b045373ea066215dd8be910a95"
     },
+    "correctedLifecycleAtMeasurement": {
+      "note": "These files were updated by the preceding candidate correction and were not modified by this route-comparison measurement.",
+      "verificationInputs": {
+        "path": "src/poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json",
+        "sha256": "8fdc8b51f90e8c74a20cb18f66023f0ff3ad76d0043dfc1597b5ac0eda7e808b"
+      },
+      "verificationReport": {
+        "path": "src/poe2/builds/verification/spark-sorceress-chronomancer-draft.json",
+        "sha256": "36ebc7e75f1d73973dce8fbcef1bddcfde8326052b6b732014d2420348732299"
+      }
+    },
     "correctedEvidence": {
       "path": "src/poe2/builds/experiments/spark-sorceress-corrected-candidate-evidence.json",
       "sha256": "6c2c37d569128bdd41fb47aff6a469a0c7557629dd0ce5150c22477ba6e295f4",
@@ -25,17 +36,6 @@
       "measurementIdentitySha256": "54cb66742e07409b77cb2d0a7f7ba1b25302fcfce6f63a548d0bb59589e86f47",
       "laterTerminologyOnlyEdits": true,
       "note": "The old Satin-based comparison is preserved as historical. Its measurement codes/metrics are pinned by measurementIdentitySha256; PR #230 may relabel terminology-only metadata without changing that identity. Its stale Satin Gloves and illegal Intelligence assumptions are not reused here."
-    },
-    "correctedLifecycleAtMeasurement": {
-      "note": "These files were updated by the preceding candidate correction and were not modified by this route-comparison measurement.",
-      "verificationInputs": {
-        "path": "src/poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json",
-        "sha256": "8fdc8b51f90e8c74a20cb18f66023f0ff3ad76d0043dfc1597b5ac0eda7e808b"
-      },
-      "verificationReport": {
-        "path": "src/poe2/builds/verification/spark-sorceress-chronomancer-draft.json",
-        "sha256": "36ebc7e75f1d73973dce8fbcef1bddcfde8326052b6b732014d2420348732299"
-      }
     }
   },
   "method": {
