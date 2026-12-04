@@ -14,6 +14,14 @@ const adapter: ProgressionInput['adapter'] = {
     checkpointId: checkpoint.id,
     game: 'example',
     dataVersion: 'patch-1',
+    source: 'test checkpoint binder',
+    phase: checkpoint.phase,
+    phaseEvidence: {
+      status: 'supported',
+      source: 'test phase specialist',
+      reference: `phase:${checkpoint.id}`,
+      gameVersion: 'patch-1',
+    },
     state: checkpoint.state,
     references: { tree: `tree:${checkpoint.id}`, loadout: `loadout:${checkpoint.id}` },
   }),
@@ -239,6 +247,15 @@ describe('shared progression contract', () => {
 
     input.adapter = {
       ...adapter,
+      bindCheckpoint: (checkpoint, context) => {
+        const bound = adapter.bindCheckpoint(checkpoint, context)!;
+        return checkpoint.id === 'opening' ? { ...bound, phase: 'false-claim' } : bound;
+      },
+    };
+    expect(messages(input)).toContain('binding evidence is missing, unsupported, or mismatched');
+
+    input.adapter = {
+      ...adapter,
       verifyScopeObligation: () => ({
         status: 'supported',
         source: 'specialist',
@@ -256,6 +273,9 @@ describe('shared progression contract', () => {
         checkpointId: checkpoint.id,
         game: 'example',
         dataVersion: 'patch-1',
+        source: 'test checkpoint binder',
+        phase: checkpoint.phase,
+        phaseEvidence: { status: 'supported' as const, source: 'test phase', reference: 'phase', gameVersion: 'patch-1' },
         state: { fields: { ...checkpoint.state.fields, skill: 'not-authored' } },
         references: { tree: 'tree:actual', loadout: 'loadout:actual' },
       }),
@@ -274,6 +294,9 @@ describe('shared progression contract', () => {
         checkpointId: checkpoint.id,
         game: 'example',
         dataVersion: 'patch-1',
+        source: 'test checkpoint binder',
+        phase: checkpoint.phase,
+        phaseEvidence: { status: 'supported' as const, source: 'test phase', reference: 'phase', gameVersion: 'patch-1' },
         state: checkpoint.state,
         references: { tree: 'tree:bound', loadout: 'loadout:bound' },
       }),
