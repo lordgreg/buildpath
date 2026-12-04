@@ -554,6 +554,67 @@ follow-up rather than duplicate or reopen work by implication.
   prohibition on inferred gameplay claims.
 - Existing guide renderer under #71 and shared site architecture.
 
+### WP2 downstream adapter contract
+
+`src/poe2/builds/progression.ts` adapts authored seeds to the shared
+`validateProgression` contract. Downstream validation and promotion code must
+consume its result; schema validity alone is not progression validation.
+Both specialist callbacks receive `{ game, dataVersion, scope }`; consumers
+must reject references from any other context.
+
+- A `single-state` seed has exactly one authored checkpoint, a declared scope
+  registry and acquisition mode, and **no transition paths**. Its result proves
+  only that checkpoint and its prerequisites; it does not imply journey or
+  campaign coverage.
+- `campaign`, `campaign-to-endgame` and `endgame` scopes require authored
+  ordered paths. Each scoped checkpoint carries its stable ID, order, claimed
+  phase and complete normalized-comparable state. The adapter maps registry
+  entries to phase candidates, but the shared validator never counts that map
+  as evidence by itself.
+- `ProgressionAdapter.verifyScopeObligation(checkpoint, obligation, context)` must
+  return `status: "supported"` with non-empty source/reference and the exact
+  pinned `gameVersion`, plus exact `buildId`, `checkpointId`, `game`,
+  `dataVersion`, `scope`, and `obligationKey`. It must establish from
+  specialist records that this checkpoint satisfies this exact obligation and
+  claimed phase. A label match, unsupported result, stale version, mismatched
+  identity or missing reference is uncovered.
+- `ProgressionAdapter.bindCheckpoint(checkpoint, context)` must resolve the stable
+  checkpoint ID in authoritative specialist artifacts and return the actual
+  state and phase plus the same build ID, checkpoint ID, game and data version. Its
+  `phaseEvidence` must have supported status, non-empty source/reference and
+  the exact pinned version and build/checkpoint/context identity. The shared
+  validator rejects a phase that only repeats the seed claim without matching
+  specialist evidence, normalizes both authored and bound states and requires exact
+  field equality. `references.tree` identifies the #67 tree/point-legality
+  result; `references.loadout` identifies the exact authored/verified loadout
+  input for that checkpoint. If the checkpoint has gates or a published PoB
+  code, also return `references.measurement` for its applicable measurement
+  record and calibrated gate output. WP2 marks measurement applicable when
+  gates or a PoB code are authored; it does not demand extra measurements for
+  transition actions. #69 owns durable hashes and provenance.
+  These are references to specialist outputs, not permission for WP2 or
+  downstream code to reimplement their validators.
+- Each binding also carries a non-empty `source`. The shared result returns
+  accepted phase/tree/loadout/measurement/scope references with build ID,
+  checkpoint ID, game and data version in `result.evidence` only when there
+  are no validation errors. Downstream lifecycle code should persist these
+  references alongside its exact artifact/input hashes.
+- The capability must fail closed (`undefined`/unsupported) unless references
+  resolve to the exact ID, game, patch/data version and measured/authored
+  state. The shared validator rejects contradictory normalized fields and
+  mismatched identities. A PoB measurement remains checkpoint-scoped; no
+  measurement per action is implied.
+- Only `status: "validated"` with no errors is suitable for downstream
+  progression claims. Legacy unscoped drafts return
+  `legacy-draft-unvalidated`; they are not production evidence. #69 owns
+  persisting lifecycle hashes and invoking this adapter before promotion.
+- Schema-valid seeds that lack the scoped progression contract (including older
+  lifecycle shapes) remain loadable for compatibility, but are not represented
+  as progression-valid production seeds and must be rejected by the adapter.
+- Invalid adapter results expose no partial `ProgressionResult` or accepted
+  evidence references. Consumers must persist only the evidence returned by a
+  `validated` result.
+
 ### Changes required later (not made in this PR)
 
 1. Implement shared coverage/transition semantics and generic ordered-path

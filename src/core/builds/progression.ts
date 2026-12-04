@@ -35,6 +35,45 @@ export interface ProgressionCheckpoint {
   phase: string;
   state: ProgressionState;
   obligations?: readonly string[];
+  /** Set by the game adapter when this checkpoint makes measured claims. */
+  measurementRequired?: boolean;
+}
+export interface SpecialistEvidence {
+  status: EvidenceStatus;
+  source: string;
+  reference: string;
+  gameVersion: string;
+  buildId: string;
+  checkpointId: string;
+  game: string;
+  dataVersion: string;
+  scope: GuideScope;
+}
+export interface ScopeObligationEvidence extends SpecialistEvidence {
+  obligationKey: string;
+}
+export interface CheckpointBinding {
+  buildId: string;
+  checkpointId: string;
+  game: string;
+  dataVersion: string;
+  source: string;
+  /** Phase resolved from specialist evidence, not copied from the authored label. */
+  phase: string;
+  phaseEvidence: SpecialistEvidence;
+  /** State resolved from the pinned specialist artifact, not copied from the seed. */
+  state: ProgressionState;
+  references: {
+    tree: string;
+    loadout: string;
+    measurement?: string;
+  };
+}
+export interface ProgressionEvidenceContext {
+  buildId: string;
+  game: string;
+  dataVersion: string;
+  scope: GuideScope;
 }
 export interface AvailabilityEvidence {
   classification: AvailabilityClass;
@@ -77,6 +116,17 @@ export interface DerivedObligation {
   actionId?: string;
 }
 export interface ProgressionAdapter {
+  /** Resolves this stable checkpoint ID to authoritative tree/loadout evidence. */
+  bindCheckpoint(
+    checkpoint: ProgressionCheckpoint,
+    context: ProgressionEvidenceContext,
+  ): CheckpointBinding | undefined;
+  /** Verifies that the checkpoint actually satisfies this registry obligation. */
+  verifyScopeObligation(
+    checkpoint: ProgressionCheckpoint,
+    obligation: ScopeObligation,
+    context: ProgressionEvidenceContext,
+  ): ScopeObligationEvidence | undefined;
   normalizeState(state: ProgressionState): ProgressionState | undefined;
   checkPrecondition(condition: string, state: ProgressionState): boolean | undefined;
   /** Computes effects; returning undefined means the action is unsupported. */
@@ -88,6 +138,7 @@ export interface ProgressionAdapter {
   checkPostcondition(condition: string, state: ProgressionState): boolean | undefined;
 }
 export interface ProgressionInput {
+  buildId: string;
   game: string;
   dataVersion: string;
   scope: GuideScope;
@@ -101,12 +152,23 @@ export interface ProgressionResult {
   errors: string[];
   obligations: DerivedObligation[];
   covered: string[];
+  evidence: ProgressionEvidenceReference[];
+}
+export interface ProgressionEvidenceReference {
+  buildId: string;
+  checkpointId: string;
+  game: string;
+  dataVersion: string;
+  kind: 'phase' | 'tree' | 'loadout' | 'measurement' | 'scope-obligation';
+  source: string;
+  reference: string;
+  obligationKey?: string;
 }
 
 function unique(values: readonly string[]): boolean { return new Set(values).size === values.length; }
 function same(a: unknown, b: unknown): boolean { return JSON.stringify(a) === JSON.stringify(b); }
 function validPredicateValue(value: unknown): value is PredicateValue {
-  return typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean' ||
+  return typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value)) || typeof value === 'boolean' ||
     (Array.isArray(value) && value.every((part) => typeof part === 'string'));
 }
 function evaluatePredicate(predicate: ProgressionPredicate, state: ProgressionState): boolean | undefined {
@@ -137,7 +199,7 @@ function evaluatePredicate(predicate: ProgressionPredicate, state: ProgressionSt
   }
 }
 function validPredicate(predicate: ProgressionPredicate): boolean {
-  if (!predicate || typeof predicate !== 'object') return false;
+  if (!predicate || typeof predicate !== 'object' || Array.isArray(predicate)) return false;
   switch (predicate.op) {
     case 'equals':
     case 'not-equals':
@@ -176,29 +238,42 @@ function validAvailability(e: AvailabilityEvidence | undefined, mode: Acquisitio
   return e.classification === 'A';
 }
 
-export function validateProgression(input: ProgressionInput): ProgressionResult {
+function validateProgressionInternal(input: ProgressionInput): ProgressionResult {
   const errors: string[] = [];
   const obligations: DerivedObligation[] = [];
   const covered = new Set<string>();
-  const empty = (message: string): ProgressionResult => ({ errors: [message], obligations: [], covered: [] });
-  if (!input || typeof input !== 'object' ||
+  const evidenceRecords: ProgressionEvidenceReference[] = [];
+  const empty = (message: string): ProgressionResult =>
+    ({ errors: [message], obligations: [], covered: [], evidence: [] });
+  if (!input || typeof input !== 'object' || Array.isArray(input) ||
       !Array.isArray(input.checkpoints) || !Array.isArray(input.paths))
     return empty('progression checkpoints and paths must be arrays');
   const { checkpoints, paths, registry, adapter } = input;
-  if (!adapter || typeof adapter !== 'object' ||
-      !['normalizeState', 'checkPrecondition', 'applyAction', 'checkPlayable', 'checkPostcondition']
+  if (typeof input.buildId !== 'string' || !input.buildId.trim() ||
+      typeof input.game !== 'string' || !input.game.trim() ||
+      typeof input.dataVersion !== 'string' || !input.dataVersion.trim() ||
+      !['league-start', 'trade', 'any'].includes(input.mode))
+    return empty('progression game, data version, or acquisition mode is unsupported');
+  if (!(GUIDE_SCOPES as readonly string[]).includes(input.scope))
+    return empty('unsupported progression scope');
+  if (!adapter || typeof adapter !== 'object' || Array.isArray(adapter) ||
+      !['bindCheckpoint', 'verifyScopeObligation', 'normalizeState', 'checkPrecondition', 'applyAction', 'checkPlayable', 'checkPostcondition']
         .every((key) => typeof (adapter as unknown as Record<string, unknown>)[key] === 'function'))
     return empty('progression adapter is malformed');
   const isState = (state: unknown): state is ProgressionState => !!state && typeof state === 'object' &&
+    !Array.isArray(state) &&
     !!(state as ProgressionState).fields && typeof (state as ProgressionState).fields === 'object' &&
-    !Array.isArray((state as ProgressionState).fields);
+    !Array.isArray((state as ProgressionState).fields) &&
+    Object.values((state as ProgressionState).fields).every(validPredicateValue);
   const stringArray = (value: unknown): value is readonly string[] =>
     Array.isArray(value) && value.every((part) => typeof part === 'string');
-  if (!checkpoints.every((c) => !!c && typeof c === 'object' &&
-      typeof c.id === 'string' && typeof c.phase === 'string' && typeof c.order === 'number' &&
-      isState(c.state) && (c.obligations === undefined || stringArray(c.obligations))))
+  if (!checkpoints.every((c) => !!c && typeof c === 'object' && !Array.isArray(c) &&
+      typeof c.id === 'string' && !!c.id.trim() && typeof c.phase === 'string' && !!c.phase.trim() &&
+      Number.isSafeInteger(c.order) && c.order > 0 &&
+      isState(c.state) && (c.obligations === undefined || stringArray(c.obligations)) &&
+      (c.measurementRequired === undefined || typeof c.measurementRequired === 'boolean')))
     return empty('checkpoints contain a malformed record');
-  if (!paths.every((p) => !!p && typeof p === 'object' &&
+  if (!paths.every((p) => !!p && typeof p === 'object' && !Array.isArray(p) &&
       typeof p.id === 'string' && typeof p.from === 'string' && typeof p.to === 'string' &&
       typeof p.required === 'boolean' &&
       (p.allowNoRoute === undefined || typeof p.allowNoRoute === 'boolean') &&
@@ -206,7 +281,7 @@ export function validateProgression(input: ProgressionInput): ProgressionResult 
       (p.fallbackIds === undefined || stringArray(p.fallbackIds)) &&
       Array.isArray(p.actions) && p.actions.every((raw: unknown) => {
         const a = raw as ProgressionAction | null;
-        return !!a && typeof a === 'object' &&
+        return !!a && typeof a === 'object' && !Array.isArray(a) &&
         typeof a.id === 'string' && stringArray(a.changes) && stringArray(a.preconditions) &&
         stringArray(a.postconditions) && typeof a.evidence === 'string' &&
         typeof a.atomicity === 'string' && (a.availability === undefined ||
@@ -222,7 +297,7 @@ export function validateProgression(input: ProgressionInput): ProgressionResult 
     return empty('paths contain a malformed record or action');
   if (!registry || registry.version !== 1 || registry.game !== input.game ||
       registry.dataVersion !== input.dataVersion)
-    return { errors: ['scope registry does not match the game/data version'], obligations: [], covered: [] };
+    return { errors: ['scope registry does not match the game/data version'], obligations: [], covered: [], evidence: [] };
   if (!registry.scopes || typeof registry.scopes !== 'object' || Array.isArray(registry.scopes))
     return empty('scope registry contains malformed scopes');
   const checkpointIdsValid = unique(checkpoints.map((c) => c.id)) && checkpoints.every((c) => !!c.id.trim());
@@ -232,38 +307,91 @@ export function validateProgression(input: ProgressionInput): ProgressionResult 
   if (!checkpointIdsValid) errors.push('checkpoint ids must be non-empty and unique');
   if (!pathIdsValid) errors.push('path ids must be non-empty and unique');
   if (!actionIdsValid) errors.push('action ids must be non-empty and globally unique');
-  if (!checkpointIdsValid || !pathIdsValid || !actionIdsValid) return { errors, obligations: [], covered: [] };
+  if (!checkpointIdsValid || !pathIdsValid || !actionIdsValid)
+    return { errors, obligations: [], covered: [], evidence: [] };
   const checkpointById = new Map(checkpoints.map((c) => [c.id, c]));
   const pathById = new Map(paths.map((p) => [p.id, p]));
   const validActions = new Set<string>();
   const actionEffects = new Map<string, Set<string>>();
 
-  if (!(GUIDE_SCOPES as readonly string[]).includes(input.scope))
-    return empty('unsupported progression scope');
+  if (input.scope === 'single-state' && (checkpoints.length !== 1 || paths.length !== 0))
+    errors.push('single-state scope requires exactly one checkpoint and no transitions');
   const rules = registry.scopes[input.scope];
   if (!Array.isArray(rules))
-    return { errors: [`no reviewed scope registry for "${input.scope}"`], obligations: [], covered: [] };
+    return { errors: [`no reviewed scope registry for "${input.scope}"`], obligations: [], covered: [], evidence: [] };
   const validApplicabilities = ['always', 'campaign', 'endgame', 'campaign-to-endgame'];
-  if (rules.some((rule) => !rule || typeof rule !== 'object' ||
+  if (rules.some((rule) => !rule || typeof rule !== 'object' || Array.isArray(rule) ||
       typeof rule.key !== 'string' || !rule.key.trim() ||
       typeof rule.phase !== 'string' || !rule.phase.trim() ||
       typeof rule.required !== 'boolean' ||
       typeof rule.source !== 'string' || !rule.source.trim() ||
       !validApplicabilities.includes(rule.applicability)))
-    return { errors: ['scope registry contains a malformed obligation'], obligations: [], covered: [] };
+    return { errors: ['scope registry contains a malformed obligation'], obligations: [], covered: [], evidence: [] };
   if (!checkpoints.length) errors.push('at least one checkpoint is required');
   for (let i = 1; i < checkpoints.length; i++) {
     if (checkpoints[i]!.order <= checkpoints[i - 1]!.order) {
       errors.push('checkpoints must be in strictly increasing authored order'); break;
     }
   }
+  const evidenceContext = {
+    buildId: input.buildId,
+    game: input.game,
+    dataVersion: input.dataVersion,
+    scope: input.scope,
+  };
   const normalizedCheckpoints = new Map<string, ProgressionState>();
   for (const checkpoint of checkpoints) {
     const normalized = adapter.normalizeState(checkpoint.state);
-    if (normalized) normalizedCheckpoints.set(checkpoint.id, normalized);
+    if (isState(normalized)) normalizedCheckpoints.set(checkpoint.id, normalized);
     else errors.push(`checkpoint "${checkpoint.id}" state normalization is unsupported`);
-    if (!normalized || adapter.checkPlayable(normalized) !== true)
+    if (!isState(normalized) || adapter.checkPlayable(normalized) !== true)
       errors.push(`checkpoint "${checkpoint.id}" is failed or unsupported as playable`);
+    const binding = adapter.bindCheckpoint(checkpoint, evidenceContext);
+    if (!binding || typeof binding !== 'object' || Array.isArray(binding) ||
+        binding.buildId !== input.buildId ||
+        binding.checkpointId !== checkpoint.id || binding.game !== input.game ||
+        binding.dataVersion !== input.dataVersion || !isState(binding.state) ||
+        typeof binding.source !== 'string' || !binding.source.trim() ||
+        binding.phase !== checkpoint.phase ||
+        !binding.phaseEvidence || typeof binding.phaseEvidence !== 'object' ||
+        Array.isArray(binding.phaseEvidence) || binding.phaseEvidence.status !== 'supported' ||
+        typeof binding.phaseEvidence.source !== 'string' || !binding.phaseEvidence.source.trim() ||
+        typeof binding.phaseEvidence.reference !== 'string' || !binding.phaseEvidence.reference.trim() ||
+        binding.phaseEvidence.gameVersion !== input.dataVersion ||
+        binding.phaseEvidence.buildId !== input.buildId ||
+        binding.phaseEvidence.checkpointId !== checkpoint.id ||
+        binding.phaseEvidence.game !== input.game ||
+        binding.phaseEvidence.dataVersion !== input.dataVersion ||
+        binding.phaseEvidence.scope !== input.scope ||
+        !binding.references || typeof binding.references !== 'object' || Array.isArray(binding.references) ||
+        typeof binding.references.tree !== 'string' || !binding.references.tree.trim() ||
+        typeof binding.references.loadout !== 'string' || !binding.references.loadout.trim() ||
+        (checkpoint.measurementRequired &&
+          (typeof binding.references.measurement !== 'string' || !binding.references.measurement.trim()))) {
+      errors.push(`checkpoint "${checkpoint.id}" binding evidence is missing, unsupported, or mismatched`);
+      continue;
+    }
+    evidenceRecords.push(
+      { checkpointId: checkpoint.id, game: input.game, dataVersion: input.dataVersion,
+        buildId: input.buildId, kind: 'phase', source: binding.phaseEvidence.source, reference: binding.phaseEvidence.reference },
+      { checkpointId: checkpoint.id, game: input.game, dataVersion: input.dataVersion,
+        buildId: input.buildId, kind: 'tree', source: binding.source, reference: binding.references.tree },
+      { checkpointId: checkpoint.id, game: input.game, dataVersion: input.dataVersion,
+        buildId: input.buildId, kind: 'loadout', source: binding.source, reference: binding.references.loadout },
+    );
+    if (binding.references.measurement)
+      evidenceRecords.push({
+        checkpointId: checkpoint.id,
+        buildId: input.buildId,
+        game: input.game,
+        dataVersion: input.dataVersion,
+        kind: 'measurement',
+        source: binding.source,
+        reference: binding.references.measurement,
+    });
+    const boundState = adapter.normalizeState(binding.state);
+    if (!isState(normalized) || !isState(boundState) || !same(normalized.fields, boundState.fields))
+      errors.push(`checkpoint "${checkpoint.id}" authored state contradicts its bound specialist state`);
   }
 
   const activeRules = (rules ?? []).filter((r) => r.required && applicable(input.scope, r.applicability));
@@ -275,7 +403,34 @@ export function validateProgression(input: ProgressionInput): ProgressionResult 
     obligations.push({ key: `scope:${r.key}`, kind: 'scope' });
     const cp = checkpoints.find((c) => c.phase === r.phase && c.obligations?.includes(r.key));
     if (!cp) errors.push(`missing scope obligation "${r.key}" in phase "${r.phase}"`);
-    else covered.add(`scope:${r.key}`);
+    else {
+      const evidence = adapter.verifyScopeObligation(cp, r, evidenceContext);
+      if (!evidence || typeof evidence !== 'object' || Array.isArray(evidence) ||
+          evidence.status !== 'supported' ||
+          typeof evidence.source !== 'string' || !evidence.source.trim() ||
+          typeof evidence.reference !== 'string' || !evidence.reference.trim() ||
+          evidence.gameVersion !== input.dataVersion ||
+          evidence.buildId !== input.buildId ||
+          evidence.checkpointId !== cp.id ||
+          evidence.game !== input.game ||
+          evidence.dataVersion !== input.dataVersion ||
+          evidence.scope !== input.scope ||
+          evidence.obligationKey !== r.key)
+        errors.push(`scope obligation "${r.key}" has unsupported or mismatched checkpoint evidence`);
+      else {
+        evidenceRecords.push({
+          buildId: input.buildId,
+          checkpointId: cp.id,
+          game: input.game,
+          dataVersion: input.dataVersion,
+          kind: 'scope-obligation',
+          source: evidence.source,
+          reference: evidence.reference,
+          obligationKey: r.key,
+        });
+        covered.add(`scope:${r.key}`);
+      }
+    }
   }
   for (const checkpoint of checkpoints) {
     const labels = checkpoint.obligations ?? [];
@@ -421,7 +576,8 @@ export function validateProgression(input: ProgressionInput): ProgressionResult 
   }
   const endpoint = checkpoints.at(-1);
   const canReachEndpoint = new Set<string>(endpoint ? [endpoint.id] : []);
-  if (start && endpoint && !reachable.has(endpoint.id)) errors.push('no connected entry-to-endpoint route');
+  if (input.scope !== 'single-state' && start && endpoint && !reachable.has(endpoint.id))
+    errors.push('no connected entry-to-endpoint route');
   if (endpoint) {
     let changed = true;
     while (changed) {
@@ -433,7 +589,7 @@ export function validateProgression(input: ProgressionInput): ProgressionResult 
         }
       }
     }
-    for (const id of reachable) {
+    for (const id of input.scope === 'single-state' ? [] : reachable) {
       if (!canReachEndpoint.has(id))
         errors.push(`reachable route from "${id}" cannot converge to scope endpoint "${endpoint.id}"`);
       if (id !== endpoint.id && !(selectedAdjacency.get(id)?.length))
@@ -472,12 +628,31 @@ export function validateProgression(input: ProgressionInput): ProgressionResult 
   }
   for (const r of activeRules) {
     const cp = checkpoints.find((c) => c.phase === r.phase && c.obligations?.includes(r.key));
-    if (cp && (!reachable.has(cp.id) || !endpoint || !reachable.has(endpoint.id)))
+    if (input.scope !== 'single-state' && cp && (!reachable.has(cp.id) || !endpoint || !reachable.has(endpoint.id)))
       errors.push(`scope obligation "${r.key}" is not on a connected entry-to-endpoint route`);
   }
   for (const actionId of validActions) covered.add(`action:${actionId}`);
   if (errors.length === 0) for (const obligation of coveredPaths) covered.add(obligation);
-  return { errors, obligations, covered: errors.length ? [] : [...covered].sort() };
+  return {
+    errors,
+    obligations,
+    covered: errors.length ? [] : [...covered].sort(),
+    evidence: errors.length ? [] : evidenceRecords,
+  };
+}
+
+/** Runtime boundary: malformed seeds, adapters or specialist callbacks fail closed. */
+export function validateProgression(input: ProgressionInput): ProgressionResult {
+  try {
+    return validateProgressionInternal(input);
+  } catch {
+    return {
+      errors: ['progression input or specialist evidence capability threw during validation'],
+      obligations: [],
+      covered: [],
+      evidence: [],
+    };
+  }
 }
 
 /** Class C evidence is trade-only; unsupported evidence is classified D. */
