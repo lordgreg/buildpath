@@ -56,6 +56,21 @@ on the recorded baseline it displayed no published verified guides. This
 route-shell result does not represent a populated guide catalogue or imply that
 the local candidate flow is public.
 
+## Tree interaction proof
+
+After building the production site and installing the pinned browser runtime,
+run `npm run tree:browser`. It opens the published PoE 1 Absolution guide and
+the explicitly enabled local PoE 2 draft in Chromium at 1365×900 and 375×812.
+It captures each game's actual SVG before and after **Fit**, then records
+node/edge counts and animation-frame intervals during twelve real wheel events
+and a 12-step drag (mouse on desktop, emulated touch at the mobile viewport).
+The runner checks that both renderers expose a zoom control and that neither
+route logs browser errors. Screenshots are written to `docs/review/tree-135/`.
+
+The PoE 2 sample uses the local Spark draft only; it is not a verified or
+published guide. The probe is a repeatable local observation, not a performance
+budget or mobile-device simulation. Frame intervals include browser scheduling
+and machine load; results should be compared only under similar conditions.
 
 The directory is an OPFS directory handle, not a handle returned by the
 operating-system directory picker. This proves Chromium IndexedDB structured

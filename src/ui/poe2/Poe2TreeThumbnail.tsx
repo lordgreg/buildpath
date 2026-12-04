@@ -82,6 +82,39 @@ export function isAscendancyNode(node: Pick<TreeNodeGeometry, 'ascendancyName'>)
   return Boolean(node.ascendancyName);
 }
 
+type AllocationStatus = 'allocated' | 'unallocated' | 'new' | 'retained' | 'refunded';
+
+function allocationStatus(
+  id: string,
+  allocated: ReadonlySet<string>,
+  previous: ReadonlySet<string>,
+  comparing: boolean,
+): AllocationStatus {
+  if (!comparing) return allocated.has(id) ? 'allocated' : 'unallocated';
+  if (allocated.has(id)) return previous.has(id) ? 'retained' : 'new';
+  return previous.has(id) ? 'refunded' : 'unallocated';
+}
+
+function describeTreeNode(
+  node: TreeNodeGeometry,
+  allocated: ReadonlySet<string>,
+  previous: ReadonlySet<string>,
+  comparing: boolean,
+  weaponSetByNode: ReadonlyMap<string, WeaponSetClassification>,
+): string {
+  const status = allocationStatus(node.id, allocated, previous, comparing);
+  const stage = status === 'new' ? 'new allocation'
+    : status === 'retained' ? 'allocated at both stages'
+      : status === 'refunded' ? 'refunded'
+        : status === 'allocated' ? 'allocated at this checkpoint'
+          : comparing ? 'not allocated at either stage' : 'not allocated';
+  const membership = weaponSetByNode.get(node.id);
+  const setLabel = membership === 'both' ? 'weapon sets 1 and 2'
+    : membership === 'set-1' ? 'weapon set 1'
+      : membership === 'set-2' ? 'weapon set 2' : '';
+  return `${node.name}${node.stats.length ? ` — ${node.stats.join(', ')}` : ''} (${stage})${node.ascendancyName ? ` (ascendancy node: ${node.ascendancyName})` : ''}${setLabel ? ` (${setLabel})` : ''}`;
+}
+
 export function passiveNodeClassification(node: Pick<TreeNodeGeometry, 'keystone' | 'notable'>): string {
   if (node.keystone) return 'Keystone';
   if (node.notable) return 'Notable';
@@ -295,30 +328,39 @@ export default function Poe2TreeThumbnail({
     if (geometry || loadError) onSettled?.();
   }, [geometry, loadError, onSettled]);
 
-  if (!geometry) {
-    return (
-      <div role="status" className="text-sm text-zinc-400">
-        {loadError ? 'Tree visualization unavailable; allocation node IDs follow.' : 'Loading passive tree…'}
-        {loadError && <p className="mt-1 break-all font-mono text-xs">{nodes.join(', ')}</p>}
-      </div>
-    );
-  }
-
   // Ascendancy trees are separate trees in-game; keep their nodes exclusively
   // in the dedicated ascendancy panel rather than duplicating them at the rim.
-  const passiveNodes = geometry.nodes.filter((node) => !isAscendancyNode(node));
-  const allNodesById = new Map(geometry.nodes.map((node) => [node.id, node]));
-  const byId = new Map(passiveNodes.map((node) => [node.id, node]));
-  const positioned = passiveNodes.filter((node) => node.x !== null && node.y !== null);
-  const passiveEdges = geometry.edges.filter(([from, to]) => byId.has(from) && byId.has(to));
+  const passiveNodes = useMemo(
+    () => (geometry?.nodes ?? []).filter((node) => !isAscendancyNode(node)),
+    [geometry],
+  );
+  const allNodesById = useMemo(
+    () => new Map((geometry?.nodes ?? []).map((node) => [node.id, node])),
+    [geometry],
+  );
+  const byId = useMemo(() => new Map(passiveNodes.map((node) => [node.id, node])), [passiveNodes]);
+  const positioned = useMemo(
+    () => passiveNodes.filter((node) => node.x !== null && node.y !== null),
+    [passiveNodes],
+  );
+  const passiveEdges = useMemo(
+    () => (geometry?.edges ?? []).filter(([from, to]) => byId.has(from) && byId.has(to)),
+    [geometry, byId],
+  );
   const unpositionedAllocated = nodes
     .filter((id) => !allNodesById.get(id)?.ascendancyName &&
       (byId.get(id)?.x == null || byId.get(id)?.y == null))
-    .map((id) => ({ id, name: byId.get(id)?.name ?? geometry.unpositionedNodes.find((node) => node.id === id)?.name ?? '' }));
-  const { minX, minY, maxX, maxY } = geometry.bounds;
+    .map((id) => ({
+      id,
+      name: byId.get(id)?.name ?? geometry?.unpositionedNodes.find((node) => node.id === id)?.name ?? '',
+    }));
+  const { minX, minY, maxX, maxY } = geometry?.bounds ?? { minX: 0, minY: 0, maxX: 1, maxY: 1 };
   const width = Math.max(1, maxX - minX);
   const height = Math.max(1, maxY - minY);
-  const navigable = positioned.filter((node) => allocated.has(node.id) || previous.has(node.id));
+  const navigable = useMemo(
+    () => positioned.filter((node) => allocated.has(node.id) || previous.has(node.id)),
+    [positioned, allocated, previous],
+  );
   const active = positioned.find((node) => node.id === activeNode);
   const tooltipContent = active ? (
     <div>
@@ -342,52 +384,100 @@ export default function Poe2TreeThumbnail({
       {active.stats.length > 0 && <ul className="mt-1 list-disc pl-4">{active.stats.map((stat) => <li key={stat}>{stat}</li>)}</ul>}
     </div>
   ) : <p>Focus the tree and use the arrow keys to inspect passive nodes.</p>;
-  const stageStatus = (id: string) => {
-    if (previousNodes === undefined) return allocated.has(id) ? 'allocated' : 'unallocated';
-    if (allocated.has(id)) return previous.has(id) ? 'retained' : 'new';
-    return previous.has(id) ? 'refunded' : 'unallocated';
-  };
-  const weaponSetLabel = (id: string) => {
-    const membership = weaponSetByNode.get(id);
-    if (!membership) return '';
-    return membership === 'both' ? 'weapon sets 1 and 2' : membership === 'set-1' ? 'weapon set 1' : 'weapon set 2';
-  };
-  const stageFill = (id: string) => {
-    switch (stageStatus(id)) {
-      case 'new': return '#34d399';
-      case 'retained': return '#f59e0b';
-      case 'refunded': return '#ef6b73';
-      case 'allocated': return '#f59e0b';
-      default: return '#52525b';
-    }
-  };
-  const weaponStroke = (id: string) => {
-    switch (weaponSetByNode.get(id)) {
-      case 'set-1': return '#38bdf8';
-      case 'set-2': return '#c084fc';
-      case 'both': return '#fbbf24';
-      default: return stageStatus(id) === 'new' ? '#a7f3d0'
-        : stageStatus(id) === 'refunded' ? '#fda4af'
-          : stageStatus(id) === 'retained' || stageStatus(id) === 'allocated' ? '#fde68a' : 'none';
-    }
-  };
-  const weaponDash = (id: string) => {
-    switch (weaponSetByNode.get(id)) {
-      case 'set-1': return undefined;
-      case 'set-2': return '3 2';
-      case 'both': return '1 1';
-      default: return undefined;
-    }
-  };
-  const nodeDescription = (node: TreeNodeGeometry) => {
-    const status = stageStatus(node.id);
-    const stage = status === 'new' ? 'new allocation'
-      : status === 'retained' ? 'allocated at both stages'
-        : status === 'refunded' ? 'refunded'
-          : status === 'allocated' ? 'allocated at this checkpoint'
-            : previousNodes === undefined ? 'not allocated' : 'not allocated at either stage';
-    return `${node.name}${node.stats.length ? ` — ${node.stats.join(', ')}` : ''} (${stage})${node.ascendancyName ? ` (ascendancy node: ${node.ascendancyName})` : ''}${weaponSetLabel(node.id) ? ` (${weaponSetLabel(node.id)})` : ''}`;
-  };
+  const artwork = useMemo(() => {
+    if (!geometry) return null;
+    const stageFill = (id: string) => {
+      switch (allocationStatus(id, allocated, previous, previousNodes !== undefined)) {
+        case 'new': return '#34d399';
+        case 'retained': return '#f59e0b';
+        case 'refunded': return '#ef6b73';
+        case 'allocated': return '#f59e0b';
+        default: return '#52525b';
+      }
+    };
+    const weaponStroke = (id: string) => {
+      switch (weaponSetByNode.get(id)) {
+        case 'set-1': return '#38bdf8';
+        case 'set-2': return '#c084fc';
+        case 'both': return '#fbbf24';
+        default: {
+          const status = allocationStatus(id, allocated, previous, previousNodes !== undefined);
+          return status === 'new' ? '#a7f3d0'
+            : status === 'refunded' ? '#fda4af'
+              : status === 'retained' || status === 'allocated' ? '#fde68a' : 'none';
+        }
+      }
+    };
+    const weaponDash = (id: string) => {
+      switch (weaponSetByNode.get(id)) {
+        case 'set-1': return undefined;
+        case 'set-2': return '3 2';
+        case 'both': return '1 1';
+        default: return undefined;
+      }
+    };
+    return (
+      <>
+        {passiveEdges.map(([from, to]) => {
+          const a = byId.get(from);
+          const b = byId.get(to);
+          if (a?.x === null || a?.y === null || b?.x === null || b?.y === null ||
+              a?.x === undefined || a?.y === undefined || b?.x === undefined || b?.y === undefined) return null;
+          const currentEdge = allocated.has(from) && allocated.has(to);
+          const previousEdge = previous.has(from) && previous.has(to);
+          const edgeColor = currentEdge && (previousNodes === undefined || previousEdge)
+            ? '#d4a84f'
+            : currentEdge
+              ? '#4ade80'
+              : previousEdge
+                ? '#fb7185'
+                : '#3f3f46';
+          return <line key={`${from}-${to}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
+            stroke={edgeColor} strokeWidth={Math.max(width, height) * (currentEdge || previousEdge ? 0.0007 : 0.00045)} />;
+        })}
+        {positioned.map((node) => (
+          <g key={node.id} data-node-id={node.id}>
+            {(allocated.has(node.id) || previous.has(node.id)) && isAscendancyNode(node) ? (
+              <rect
+                x={node.x! - Math.max(width, height) * 0.0017}
+                y={node.y! - Math.max(width, height) * 0.0017}
+                width={Math.max(width, height) * 0.0034}
+                height={Math.max(width, height) * 0.0034}
+                transform={`rotate(45 ${node.x} ${node.y})`}
+                fill={stageFill(node.id)}
+                stroke={weaponStroke(node.id)}
+                strokeDasharray={weaponDash(node.id)}
+                strokeWidth={Math.max(width, height) * 0.00055}
+              >
+                <title>{describeTreeNode(node, allocated, previous, previousNodes !== undefined, weaponSetByNode)}</title>
+              </rect>
+            ) : (
+              <circle
+                cx={node.x!}
+                cy={node.y!}
+                r={Math.max(width, height) * (node.keystone ? 0.0028 : node.notable ? 0.0021 : 0.00115)}
+                fill={stageFill(node.id)}
+                stroke={weaponStroke(node.id)}
+                strokeDasharray={weaponDash(node.id)}
+                strokeWidth={Math.max(width, height) * 0.0004}
+              >
+                <title>{describeTreeNode(node, allocated, previous, previousNodes !== undefined, weaponSetByNode)}</title>
+              </circle>
+            )}
+          </g>
+        ))}
+      </>
+    );
+  }, [geometry, passiveEdges, byId, positioned, allocated, previous, previousNodes, weaponSetByNode, width, height]);
+
+  if (!geometry) {
+    return (
+      <div role="status" className="text-sm text-zinc-400">
+        {loadError ? 'Tree visualization unavailable; allocation node IDs follow.' : 'Loading passive tree…'}
+        {loadError && <p className="mt-1 break-all font-mono text-xs">{nodes.join(', ')}</p>}
+      </div>
+    );
+  }
 
   return (
     <figure className="relative space-y-2">
@@ -438,54 +528,18 @@ export default function Poe2TreeThumbnail({
           }
         }}
       >
-        {passiveEdges.map(([from, to]) => {
-          const a = byId.get(from);
-          const b = byId.get(to);
-          if (a?.x === null || a?.y === null || b?.x === null || b?.y === null ||
-              a?.x === undefined || a?.y === undefined || b?.x === undefined || b?.y === undefined) return null;
-          const currentEdge = allocated.has(from) && allocated.has(to);
-          const previousEdge = previous.has(from) && previous.has(to);
-          const edgeColor = currentEdge && (previousNodes === undefined || previousEdge)
-            ? '#d4a84f'
-            : currentEdge
-              ? '#4ade80'
-              : previousEdge
-                ? '#fb7185'
-                : '#3f3f46';
-          return <line key={`${from}-${to}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-            stroke={edgeColor} strokeWidth={Math.max(width, height) * (currentEdge || previousEdge ? 0.0007 : 0.00045)} />;
-        })}
-        {positioned.map((node) => (
-          <g key={node.id} data-node-id={node.id}>
-            {(allocated.has(node.id) || previous.has(node.id)) && isAscendancyNode(node) ? (
-              <rect
-                x={node.x! - Math.max(width, height) * 0.0017}
-                y={node.y! - Math.max(width, height) * 0.0017}
-                width={Math.max(width, height) * 0.0034}
-                height={Math.max(width, height) * 0.0034}
-                transform={`rotate(45 ${node.x} ${node.y})`}
-                fill={stageFill(node.id)}
-                stroke={node.id === activeNode ? '#ffffff' : weaponStroke(node.id)}
-                strokeDasharray={weaponDash(node.id)}
-                strokeWidth={Math.max(width, height) * 0.00055}
-              >
-                <title>{nodeDescription(node)}</title>
-              </rect>
-            ) : (
-              <circle
-                cx={node.x!}
-                cy={node.y!}
-                r={Math.max(width, height) * (node.keystone ? 0.0028 : node.notable ? 0.0021 : 0.00115)}
-                fill={stageFill(node.id)}
-                stroke={node.id === activeNode ? '#ffffff' : weaponStroke(node.id)}
-                strokeDasharray={weaponDash(node.id)}
-                strokeWidth={Math.max(width, height) * 0.0004}
-              >
-                <title>{nodeDescription(node)}</title>
-              </circle>
-            )}
-          </g>
-        ))}
+        {artwork}
+        {active && active.x !== null && active.y !== null && (
+          <circle
+            cx={active.x}
+            cy={active.y}
+            r={Math.max(width, height) * 0.0035}
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth={Math.max(width, height) * 0.00055}
+            pointerEvents="none"
+          />
+        )}
         </svg>
       </Tooltip>
       <div role="group" aria-label="Passive tree view controls" className="absolute right-3 top-3 flex gap-1">
