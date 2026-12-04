@@ -26,6 +26,7 @@ export interface Poe2DecodedItem {
   rarity: string;
   name: string;
   itemLevel?: number;
+  requirements?: string;
   modifiers: readonly string[];
 }
 
@@ -168,6 +169,13 @@ function itemModifiers(body: string, name: string): string[] {
   );
 }
 
+function itemRequirements(body: string): string | undefined {
+  const line = body.split('\n').map((entry) => entry.trim())
+    .find((entry) => /^Requirements:/i.test(entry));
+  const requirements = line?.replace(/^Requirements:\s*/i, '').trim();
+  return requirements || undefined;
+}
+
 function validateXmlStructure(xml: string): string {
   const tokens = /<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<!\[CDATA\[[\s\S]*?\]\]>|<!DOCTYPE[^>]*>|<\/?[A-Za-z_][\w:.-]*\b[^>]*>/gi;
   const stack: string[] = [];
@@ -282,6 +290,7 @@ function decodeXml(xml: string): Poe2DecodedBuild {
   for (const { id, body } of (itemsRoot ? elements(itemsRoot.body, 'Item') : [])) {
     const name = itemName(body);
     const rarityMatch = body.match(/^Rarity:\s*(\S+)/im);
+    const requirements = itemRequirements(body);
     items.push({
       id: id ?? '',
       rarity: rarityMatch ? rarityMatch[1] : 'Unknown',
@@ -289,6 +298,7 @@ function decodeXml(xml: string): Poe2DecodedBuild {
       itemLevel: body.match(/Item Level:\s*(\d+)/i)?.[1]
         ? Number(body.match(/Item Level:\s*(\d+)/i)![1])
         : undefined,
+      ...(requirements ? { requirements } : {}),
       modifiers: itemModifiers(body, name),
     });
   }
