@@ -19,8 +19,8 @@ const commands = {
   },
   calibrate: { poe1: 'calibrate.mjs' },
   check: { poe1: 'check-pob-code.mjs', poe2: '../poe2/builds/check.mjs' },
-  sign: { poe1: 'sign-guide.mjs' },
-  publish: { poe1: 'publish-pobs.mjs' },
+  sign: { poe1: 'sign-guide.mjs', poe2: '../poe2/builds/sign.mjs' },
+  publish: { poe1: 'publish-pobs.mjs', poe2: '../poe2/builds/publish.mjs' },
 };
 
 export function resolveBuildCommand(operation, game = 'poe1') {

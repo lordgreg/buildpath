@@ -96,6 +96,9 @@ export async function verifyPoe2Seeds({
     const seed = JSON.parse(seedBytes);
     const inputBytes = await readFile(join(inputsDir, file));
     const input = JSON.parse(inputBytes);
+    if (Object.hasOwn(input, 'humanEvidence')) {
+      throw new Error(`${file}: human sign-off belongs in builds/reviews/<id>.json, outside measurement inputs`);
+    }
     if (!Array.isArray(input.checkpoints) || input.checkpoints.length !== seed.progression.length ||
         new Set(input.checkpoints.map((c) => c?.id)).size !== input.checkpoints.length ||
         input.checkpoints.some((checkpoint, index) => checkpoint?.id !== seed.progression[index]?.id)) {
@@ -162,11 +165,10 @@ export async function verifyPoe2Seeds({
       checkpoints,
     };
     const oracleSha256 = sha256(stable(oracleFacts));
-    const human = input.humanEvidence;
     const report = {
       ...oracleFacts, status: draftsOnly ? 'draft' : 'pass', oracleSha256,
-      review: draftsOnly ? null : human?.review ?? null,
-      ratings: draftsOnly ? [] : human?.ratings ?? [],
+      review: null,
+      ratings: [],
     };
     await writeFile(join(reportsDir, file), `${JSON.stringify(report, null, 2)}\n`);
   }

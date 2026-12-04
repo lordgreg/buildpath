@@ -1,15 +1,38 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { compilePoe2Seeds } from './compile.mjs';
+import { compilePoe2Seeds, resolveCompileOutput } from './compile.mjs';
 import { isEligibleVerification } from './compile.mjs';
 import { contract } from '../pob/oracle.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
 const readJson = async (path) => JSON.parse(await readFile(resolve(ROOT, path), 'utf8'));
+
+async function writeJson(path, value) {
+  await writeFile(path, `${JSON.stringify(value, null, 2)}\n`);
+}
+
+async function readJsonFile(path) {
+  return JSON.parse(await readFile(path, 'utf8'));
+}
+
+async function writePatchFactsCopy(path) {
+  const text = await readFile(resolve(ROOT, 'src/generated/poe2/builds/patch-facts.json'), 'utf8');
+  await writeFile(path, text);
+  return text;
+}
+
+async function snapshotDirectory(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = {};
+  for (const entry of entries.filter((value) => value.isFile()).sort((a, b) => a.name.localeCompare(b.name))) {
+    files[entry.name] = await readFile(join(directory, entry.name), 'utf8');
+  }
+  return files;
+}
 
 test('legacy booleans and placeholder code cannot publish a build', async () => {
   const temp = await mkdtemp(join(tmpdir(), 'poe2-compile-'));
@@ -45,6 +68,138 @@ test('legacy booleans and placeholder code cannot publish a build', async () => 
     assert.equal(first.artifacts[0].evidence.status, 'draft');
     assert.deepEqual(first.artifacts[0].evidence.checkpoints, []);
     assert.equal('oracleSha256' in first.artifacts[0].evidence, false);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+test('draft compilation writes only to the isolated scratch output', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'poe2-drafts-'));
+  try {
+    const seedsDir = join(temp, 'seeds');
+    const productionDir = resolveCompileOutput({ root: temp });
+    const draftDir = resolveCompileOutput({ drafts: true, root: temp });
+    const patchFactsPath = join(temp, 'patch-facts.json');
+    await Promise.all([mkdir(seedsDir), mkdir(productionDir, { recursive: true })]);
+    await writePatchFactsCopy(patchFactsPath);
+    const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+    seed.lifecycle = 'draft';
+    await writeJson(join(seedsDir, `${seed.id}.json`), seed);
+    const productionIndex = '{\n  "sentinel": true\n}\n';
+    await writeFile(join(productionDir, 'index.json'), productionIndex);
+
+    assert.equal(draftDir, join(temp, '.cache/poe2-builds/drafts'));
+    assert.notEqual(draftDir, productionDir);
+    const { artifacts } = await compilePoe2Seeds({
+      seedsDir,
+      inputsDir: join(temp, 'inputs'),
+      verificationDir: join(temp, 'verification'),
+      outputDir: draftDir,
+      patchFactsPath,
+      allowDrafts: true,
+    });
+
+    assert.deepEqual(artifacts.map(({ id }) => id), [seed.id]);
+    assert.equal(
+      await readFile(join(draftDir, `${seed.id}.json`), 'utf8'),
+      `${JSON.stringify(artifacts[0], null, 2)}\n`,
+    );
+    assert.equal((await readJsonFile(join(draftDir, 'index.json'))).builds.length, 0);
+    assert.equal(await readFile(join(productionDir, 'index.json'), 'utf8'), productionIndex);
+    await assert.rejects(readFile(join(productionDir, `${seed.id}.json`)), { code: 'ENOENT' });
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+test('production compilation prunes removed and demoted seed artifacts without touching preserved output files', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'poe2-prune-'));
+  try {
+    const seedsDir = join(temp, 'seeds');
+    const outputDir = join(temp, 'generated');
+    await Promise.all([mkdir(seedsDir), mkdir(outputDir)]);
+    const patchFactsText = await writePatchFactsCopy(join(outputDir, 'patch-facts.json'));
+    const patches = join(outputDir, 'patches');
+    await mkdir(patches);
+
+    const removed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+    removed.lifecycle = 'draft';
+    const demoted = { ...removed, id: 'demoted-example' };
+    await Promise.all([
+      writeJson(join(seedsDir, `${removed.id}.json`), removed),
+      writeJson(join(seedsDir, `${demoted.id}.json`), demoted),
+    ]);
+    const drafts = await compilePoe2Seeds({
+      seedsDir,
+      inputsDir: join(temp, 'inputs'),
+      verificationDir: join(temp, 'verification'),
+      outputDir,
+      patchFactsPath: join(outputDir, 'patch-facts.json'),
+      allowDrafts: true,
+    });
+    assert.deepEqual(drafts.artifacts.map(({ id }) => id).sort(), [removed.id, demoted.id].sort());
+
+    await rm(join(seedsDir, `${removed.id}.json`));
+    await writeJson(join(outputDir, 'unrelated.json'), { note: 'hand-written inspection file' });
+    await writeFile(join(outputDir, 'filename-mismatch.json'), JSON.stringify({
+      schemaVersion: 1, game: 'poe2', id: 'another-id',
+    }));
+    await writeFile(join(outputDir, 'broken.json'), '{not json');
+    await writeFile(join(outputDir, 'notes.txt'), 'keep me');
+    await writeJson(join(patches, 'nested.json'), { game: 'poe2', id: 'nested' });
+
+    const production = await compilePoe2Seeds({
+      seedsDir,
+      inputsDir: join(temp, 'inputs'),
+      verificationDir: join(temp, 'verification'),
+      outputDir,
+      patchFactsPath: join(outputDir, 'patch-facts.json'),
+    });
+
+    assert.deepEqual(production.artifacts, []);
+    assert.deepEqual(production.index.builds, []);
+    await assert.rejects(readFile(join(outputDir, `${removed.id}.json`)), { code: 'ENOENT' });
+    await assert.rejects(readFile(join(outputDir, `${demoted.id}.json`)), { code: 'ENOENT' });
+    assert.equal(await readFile(join(outputDir, 'patch-facts.json'), 'utf8'), patchFactsText);
+    assert.deepEqual(await readJsonFile(join(outputDir, 'unrelated.json')), { note: 'hand-written inspection file' });
+    assert.deepEqual(await readJsonFile(join(outputDir, 'filename-mismatch.json')), {
+      schemaVersion: 1, game: 'poe2', id: 'another-id',
+    });
+    assert.equal(await readFile(join(outputDir, 'broken.json'), 'utf8'), '{not json');
+    assert.equal(await readFile(join(outputDir, 'notes.txt'), 'utf8'), 'keep me');
+    assert.deepEqual(await readJsonFile(join(patches, 'nested.json')), { game: 'poe2', id: 'nested' });
+    assert.deepEqual((await readJsonFile(join(outputDir, 'index.json'))).builds, []);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+test('repeated compilation over the same inputs is byte-identical', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'poe2-deterministic-'));
+  try {
+    const seedsDir = join(temp, 'seeds');
+    const outputDir = join(temp, 'generated');
+    await mkdir(seedsDir);
+    const patchFactsPath = join(temp, 'patch-facts.json');
+    await writePatchFactsCopy(patchFactsPath);
+    const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
+    seed.lifecycle = 'draft';
+    await writeJson(join(seedsDir, `${seed.id}.json`), seed);
+
+    const compile = () => compilePoe2Seeds({
+      seedsDir,
+      inputsDir: join(temp, 'inputs'),
+      verificationDir: join(temp, 'verification'),
+      outputDir,
+      patchFactsPath,
+      allowDrafts: true,
+    });
+    await compile();
+    const first = await snapshotDirectory(outputDir);
+    await compile();
+    const second = await snapshotDirectory(outputDir);
+    assert.deepEqual(second, first);
+    assert.deepEqual(Object.keys(second).sort(), ['index.json', `${seed.id}.json`].sort());
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
@@ -194,7 +349,7 @@ test('compiler eligibility binds the report to the current raw verification-inpu
   const patchFacts = await readJson('src/generated/poe2/builds/patch-facts.json');
   const evidence = {
     reviewer: 'reviewer', evidence: 'https://example.test/review',
-    seedSha256: seedHash, oracleSha256: '',
+    seedSha256: seedHash, oracleSha256: '', patchHash: patchFacts.patchHash,
   };
   const checkpoint = {
     id: 'step', passed: true, allocatedNodeIds: [], weaponSetAssignments: [],
@@ -217,10 +372,29 @@ test('compiler eligibility binds the report to the current raw verification-inpu
   report.oracleSha256 = hash(JSON.stringify(facts));
   report.review.oracleSha256 = report.oracleSha256;
   for (const rating of report.ratings) rating.oracleSha256 = report.oracleSha256;
-  const seed = { progression: [{ id: 'step' }] };
+  const seed = { id: 'build', progression: [{ id: 'step' }] };
+  const review = {
+    schemaVersion: 1, build: 'build', seedSha256: seedHash, inputSha256: inputHash,
+    oracleSha256: report.oracleSha256, patchHash: patchFacts.patchHash,
+    review: report.review, ratings: report.ratings,
+  };
 
-  assert.equal(isEligibleVerification(report, seedHash, seed, patchFacts.patchHash, inputHash), true);
+  assert.equal(isEligibleVerification(report, seedHash, seed, patchFacts.patchHash, inputHash, review), true);
+  for (const mutate of [
+    (candidate) => { candidate.review.evidence = 'not-a-url'; },
+    (candidate) => { candidate.review.evidence = 'https://'; },
+    (candidate) => { candidate.review.evidence = 'https://user:pass@example.test/review'; },
+    (candidate) => { candidate.review.reviewer = '   '; },
+    (candidate) => { candidate.review.seedSha256 = 'f'.repeat(64); },
+    (candidate) => { candidate.review.oracleSha256 = 'f'.repeat(64); },
+    (candidate) => { candidate.ratings.pop(); },
+    (candidate) => { candidate.ratings[0].axis = candidate.ratings[1].axis; },
+  ]) {
+    const candidate = structuredClone(review);
+    mutate(candidate);
+    assert.equal(isEligibleVerification(report, seedHash, seed, patchFacts.patchHash, inputHash, candidate), false);
+  }
   const changedInputHash = hash(Buffer.from('{"checkpoints":[]}\r\n'));
   assert.notEqual(changedInputHash, inputHash);
-  assert.equal(isEligibleVerification(report, seedHash, seed, patchFacts.patchHash, changedInputHash), false);
+  assert.equal(isEligibleVerification(report, seedHash, seed, patchFacts.patchHash, changedInputHash, review), false);
 });
