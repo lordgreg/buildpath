@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -10,6 +11,46 @@ import { contract as treeContract, validateSourceStructure } from '../tree/valid
 import { matchesAuthoredIdentity, validateMeasuredTreeEvidence, verifyPoe2Seeds } from './verify.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
+const sha256 = (value) => createHash('sha256').update(value).digest('hex');
+const LIFECYCLE_SEED_PATH = join(ROOT, 'src/poe2/builds/seeds/spark-sorceress-chronomancer-draft.json');
+const LIFECYCLE_INPUT_PATH = join(ROOT, 'src/poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json');
+const EVIDENCE_SIDECAR_PATH = join(ROOT, 'src/poe2/builds/experiments/spark-sorceress-corrected-candidate-evidence.json');
+
+async function prepareDraftBundle(mutateSeed) {
+  const temp = await mkdtemp(join(tmpdir(), 'poe2-draft-verify-'));
+  const seedsDir = join(temp, 'seeds');
+  const inputsDir = join(temp, 'inputs');
+  const reportsDir = join(temp, 'reports');
+  await mkdir(seedsDir);
+  await mkdir(inputsDir);
+  const seed = JSON.parse(await readFile(LIFECYCLE_SEED_PATH, 'utf8'));
+  mutateSeed?.(seed);
+  const seedBytes = Buffer.from(`${JSON.stringify(seed)}\n`);
+  const inputBytes = await readFile(LIFECYCLE_INPUT_PATH);
+  const evidence = JSON.parse(await readFile(EVIDENCE_SIDECAR_PATH, 'utf8'));
+  await writeFile(join(seedsDir, 'spark-sorceress-chronomancer-draft.json'), seedBytes);
+  await writeFile(join(inputsDir, 'spark-sorceress-chronomancer-draft.json'), inputBytes);
+  const checkCode = (code) => {
+    const codeSha256 = sha256(code);
+    const stage = Object.keys(evidence.measurements)
+      .find((name) => evidence.measurements[name].codeSha256 === codeSha256);
+    if (!stage) throw new Error(`No recorded oracle fixture for code ${codeSha256}`);
+    const measured = evidence.measurements[stage];
+    return {
+      class: 'Sorceress',
+      ascendancy: 'Chronomancer',
+      tree: '0_5',
+      metrics: measured.metrics,
+      allocatedNodeIds: measured.allocatedNodeIds,
+      weaponSetAssignments: measured.weaponSetAssignments,
+      gemRequirements: measured.gemRequirements,
+      equipmentRequirements: measured.equipmentRequirements,
+      inputSha256: measured.inputSha256,
+      exportedCodeSha256: measured.codeSha256,
+    };
+  };
+  return { temp, seedsDir, inputsDir, reportsDir, seed, inputBytes, checkCode };
+}
 const SPARK_SEED = 'spark-sorceress-chronomancer-draft.json';
 const sparkSeed = JSON.parse(await readFile(join(ROOT, 'src/poe2/builds/seeds', SPARK_SEED), 'utf8'));
 const sparkReport = JSON.parse(await readFile(join(ROOT, 'src/poe2/builds/verification', SPARK_SEED), 'utf8'));
@@ -161,49 +202,9 @@ test('verifier rejects missing and unsupported lifecycle classifications before 
 });
 
 test('draft measurement checks pinned code identity and loadout without evaluating gates or promotion', async () => {
-  const temp = await mkdtemp(join(tmpdir(), 'poe2-draft-verify-'));
+  const { temp, seedsDir, inputsDir, reportsDir, checkCode } = await prepareDraftBundle();
   try {
-    const seedsDir = join(temp, 'seeds');
-    const inputsDir = join(temp, 'inputs');
-    const reportsDir = join(temp, 'reports');
-    await mkdir(seedsDir);
-    await mkdir(inputsDir);
-    const seedPath = join(ROOT, 'src/poe2/builds/seeds/spark-sorceress-chronomancer-draft.json');
-    const inputPath = join(ROOT, 'src/poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json');
-    const seedBytes = await readFile(seedPath);
-    const inputBytes = await readFile(inputPath);
-    const seed = JSON.parse(seedBytes);
-    await writeFile(join(seedsDir, 'spark-sorceress-chronomancer-draft.json'), seedBytes);
-    await writeFile(join(inputsDir, 'spark-sorceress-chronomancer-draft.json'), inputBytes);
-    const comparison = JSON.parse(await readFile(
-      join(ROOT, 'src/poe2/builds/experiments/spark-sorceress-ascendancy-comparison.json'),
-      'utf8',
-    ));
-
-    await verifyPoe2Seeds({
-      seedsDir,
-      inputsDir,
-      reportsDir,
-      draftsOnly: true,
-      checkCode: (code) => {
-        const key = seed.progression.find((step) => step.pobCode === code).id.startsWith('campaign')
-          ? 'campaign'
-          : 'endgame';
-        const source = comparison.checkpoints[key].ascendancies.Chronomancer;
-        return {
-          class: 'Sorceress',
-          ascendancy: 'Chronomancer',
-          tree: '0_5',
-          metrics: source.metrics,
-          allocatedNodeIds: source.allocatedNodeIds,
-          weaponSetAssignments: seed.progression.find((step) => step.pobCode === code).expectedWeaponSetAssignments,
-          gemRequirements: source.gemRequirements,
-          equipmentRequirements: source.equipmentRequirements,
-          inputSha256: source.inputSha256,
-          exportedCodeSha256: source.codeSha256,
-        };
-      },
-    });
+    await verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir, draftsOnly: true, checkCode });
 
     const report = JSON.parse(await readFile(join(reportsDir, 'spark-sorceress-chronomancer-draft.json'), 'utf8'));
     assert.equal(report.status, 'draft');
@@ -215,6 +216,50 @@ test('draft measurement checks pinned code identity and loadout without evaluati
       { passed: false, draftMeasured: true, gateChecks: [] },
       { passed: false, draftMeasured: true, gateChecks: [] },
     ]);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+test('draft verification rejects a missing recorded boot equipment requirement', async () => {
+  const { temp, seedsDir, inputsDir, reportsDir, checkCode } = await prepareDraftBundle((seed) => {
+    seed.progression[0].expectedEquipmentNames = seed.progression[0].expectedEquipmentNames
+      .filter((name) => name !== 'Ash Tread, Silk Slippers');
+  });
+  try {
+    await assert.rejects(
+      verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir, draftsOnly: true, checkCode }),
+      /campaign-level-42: measured equipment names do not match the authored expectations/,
+    );
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+test('draft verification rejects an extra unresolved equipment name', async () => {
+  const { temp, seedsDir, inputsDir, reportsDir, checkCode } = await prepareDraftBundle((seed) => {
+    seed.progression[1].expectedEquipmentNames.push('Satin Gloves');
+  });
+  try {
+    await assert.rejects(
+      verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir, draftsOnly: true, checkCode }),
+      /endgame-level-90: measured equipment names do not match the authored expectations/,
+    );
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+test('draft verification rejects a missing tree-granted gem requirement', async () => {
+  const { temp, seedsDir, inputsDir, reportsDir, checkCode } = await prepareDraftBundle((seed) => {
+    seed.progression[1].expectedGemNames = seed.progression[1].expectedGemNames
+      .filter((name) => name !== 'Inevitable Agony');
+  });
+  try {
+    await assert.rejects(
+      verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir, draftsOnly: true, checkCode }),
+      /endgame-level-90: measured gem names do not match the authored expectations/,
+    );
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

@@ -76,29 +76,29 @@ const checkpoints: Poe2CheckpointEvidence[] = [
     passed: false,
     measurements: {
       hitDps: 112.66,
-      life: 1023,
+      life: 1107,
       intelligence: 95,
       strength: 7,
       dexterity: 7,
-      ehp: 2513.776,
+      ehp: 2786.026,
       fireResist: 75,
       coldResist: 75,
       lightningResist: 75,
     },
     allocatedNodeIds: [1579, 1755],
     weaponSetAssignments: [{ weaponSet: 1 as const, nodeIds: [] as number[] }, { weaponSet: 2 as const, nodeIds: [] as number[] }],
-    codeSha256: '8c64fb8ec878cf9c95956859acb3816cd527edea7432cca68f32ad864cb89421',
-    inputSha256: '86015197f3ade6d0684565b7fddb21723500a6f65d6c39f71fb10713b35866f4',
+    codeSha256: '280bea671140141e7702285cfe78cf899207209a40740ff04aaddc99cdd24745',
+    inputSha256: '4713db66b359cf5fc4a6e096b0e917283bbcdea3f86bac4cfb151778a0952d15',
     pobCode: campaignCode,
   },
   {
     id: 'endgame-level-90',
     passed: false,
-    measurements: { hitDps: 1081.29, life: 1880, intelligence: 170 },
+    measurements: { hitDps: 1081.29, life: 2027, intelligence: 172 },
     allocatedNodeIds: [144, 1579],
     weaponSetAssignments: [{ weaponSet: 1 as const, nodeIds: [] as number[] }, { weaponSet: 2 as const, nodeIds: [] as number[] }],
-    codeSha256: 'abdf9b48fffa1aff612e36964024fc749cba913adebefd9955360cb20f296862',
-    inputSha256: '726d8d973eace63a7bedbbf23493d74e702208d6d3268ec3a159dc17d60b64d3',
+    codeSha256: '92d0c0d6d375d58253eab676185a1f3607d598f7052041db95a2ebd3fd0e3848',
+    inputSha256: 'ad5c50988305cd02e2d9a93a76928230cc38f7599a49a9ec0f69daf20081cfad',
     pobCode: endgameCode,
   },
 ];
@@ -154,7 +154,7 @@ describe('PoE 2 stage panel', () => {
     expect(text).toContain('Gate report');
     expect(host.querySelector<HTMLDetailsElement>('#gates')?.open).toBe(false);
     expect(text).toContain('112.66');
-    expect(text).toContain('1023');
+    expect(text).toContain('1107');
     expect(text).toContain('95');
     expect(text).toContain('65 required · 95 measured');
     expect(text).not.toContain('157 required');
@@ -173,7 +173,7 @@ describe('PoE 2 stage panel', () => {
     expect(text).toContain('this is not a gate failure');
     // Known attributes are not discarded from the measured table.
     expect(measured?.querySelector('[data-metric="intelligence"]')?.textContent).toContain('95');
-    expect(measured?.querySelector('[data-metric="ehp"]')?.textContent).toContain('2514');
+    expect(measured?.querySelector('[data-metric="ehp"]')?.textContent).toContain('2786');
     expect(measured?.querySelector('[data-metric="fireResist"]')?.textContent).toContain('75%');
     expect(measured?.querySelector('[data-metric="life"]')?.textContent).toContain('Maximum life');
   });
@@ -185,7 +185,7 @@ describe('PoE 2 stage panel', () => {
       checkpoint: {
         ...checkpoints[0],
         gateChecks: [
-          { metric: 'life', minimum: 1000, actual: 1023, passed: true },
+          { metric: 'life', minimum: 1000, actual: 1107, passed: true },
           { metric: 'hitDps', minimum: 200, actual: 112.66, passed: false },
         ],
       },
@@ -197,12 +197,12 @@ describe('PoE 2 stage panel', () => {
     const text = host.textContent ?? '';
     expect(text).toContain('Goals this step');
     expect(text).toContain('Maximum life ≥ 1000');
-    expect(text).toContain('measured 1023');
+    expect(text).toContain('measured 1107');
     expect(text).toContain('Hit DPS ≥ 200');
     expect(text).toContain('fail');
     const measured = host.querySelector('[data-testid="poe2-measured-values"]');
     expect(measured?.getAttribute('data-gate-state')).toBe('fail');
-    expect(measured?.querySelector('[data-metric="life"]')?.textContent).toContain('1023');
+    expect(measured?.querySelector('[data-metric="life"]')?.textContent).toContain('1107');
     expect(measured?.querySelector('[data-metric="life"]')?.textContent).toContain('>= 1000');
     expect(measured?.querySelector('[data-metric="hitDps"]')?.textContent).toContain('112.66');
     expect(measured?.querySelector('[data-metric="hitDps"]')?.textContent).toContain('>= 200');
@@ -326,7 +326,7 @@ describe('PoE 2 stage panel', () => {
     expect(text).toContain('Could not validate');
     expect(text).toContain('Copy PoB2 code');
     expect(text).not.toContain('Checkpoint provenance');
-    expect(text).not.toContain('8c64fb8ec878cf9c95956859acb3816cd527edea7432cca68f32ad864cb89421');
+    expect(text).not.toContain('280bea671140141e7702285cfe78cf899207209a40740ff04aaddc99cdd24745');
     expect(text).not.toContain('Siphoning Wand');
   });
 
@@ -530,7 +530,7 @@ describe('PoE 2 checkpoint diagnostics', () => {
     expect(markup).toContain('Raw campaign metrics and node IDs belong in diagnostics.');
     expect(markup).toContain('PoB2 code SHA-256');
     expect(markup).toContain('Measurement input SHA-256');
-    expect(markup).toContain('8c64fb8ec878cf9c95956859acb3816cd527edea7432cca68f32ad864cb89421');
+    expect(markup).toContain('280bea671140141e7702285cfe78cf899207209a40740ff04aaddc99cdd24745');
     expect(markup).toContain('Allocated node IDs');
     expect(markup).toContain('1579, 1755');
     expect(markup).toContain('PoB2 build code');
