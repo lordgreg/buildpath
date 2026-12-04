@@ -1,5 +1,7 @@
 # Build progression model: research and design
 
+> **Reset v2 (2026-12-04):** This historical design remains evidence. The PoE 2 delivery contract is now in #67, #70 and #74; #71 owns rendering, #69 lifecycle. Broad numerical calibration and mandatory competitor-route comparisons are deferred; retain essential hard legality checks and existing production promotion safeguards. No arbitrary checkpoint count or invented performance floors. #229 retains unresolved PoE 1 progression audit only; reviewed scope obligations from #243 remain applicable.
+
 **Issue:** [#229](https://github.com/lordgreg/exilefoundry/issues/229)
 **Status:** Research and design proposal; no production contract or implementation approved by this document
 **Repository revision audited:** `6166fc6b498db7a2d272380c9ed3a748cfdd4712` (master, 2026-12-04)
