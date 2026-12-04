@@ -17,6 +17,8 @@ export interface Poe2DecodedGem {
   quality: number;
   enabled: boolean;
   role: 'main' | 'support';
+  /** 1-based `<Skill>` group index inside the active skill set. */
+  group: number;
 }
 
 export interface Poe2DecodedItem {
@@ -237,7 +239,7 @@ function decodeXml(xml: string): Poe2DecodedBuild {
   if (!activeSkillSet) throw new Poe2BuildCodeError('PoB2 XML active skill set is missing or ambiguous');
 
   const skills: Poe2DecodedGem[] = [];
-  for (const skillGroup of elements(activeSkillSet.body, 'Skill')) {
+  for (const [groupIndex, skillGroup] of elements(activeSkillSet.body, 'Skill').entries()) {
     const skillTag = skillGroup.tag;
     const groupEnabled = (skillTag ? attribute(skillTag, 'enabled') : undefined) !== 'false';
     const gemTags = openTags(skillGroup.body, 'Gem');
@@ -258,6 +260,7 @@ function decodeXml(xml: string): Poe2DecodedBuild {
         quality: Number(attribute(tag, 'quality') ?? '0') || 0,
         enabled: groupEnabled && (attribute(tag, 'enabled') ?? 'true') === 'true',
         role: index + 1 === mainActiveSkill ? 'main' : 'support',
+        group: groupIndex + 1,
       });
     }
   }

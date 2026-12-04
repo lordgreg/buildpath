@@ -1,5 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Tooltip from '../Tooltip.tsx';
+import {
+  fitTreeView,
+  panTreeView,
+  treeBounds,
+  treeFocalPoint,
+  zoomTreeView,
+  type Poe2TreeView,
+} from './treeView.ts';
 
 interface TreeNodeGeometry {
   id: string;
@@ -92,6 +100,129 @@ export function AscendancyLegendMarker() {
   );
 }
 
+/** Pinned PoB2 ascendancy nodes with checkpoint-selected nodes highlighted. */
+export function Poe2AscendancyPanel({
+  ascendancy,
+  selectedNodeIds = [],
+}: {
+  ascendancy: string;
+  selectedNodeIds?: readonly number[];
+}) {
+  const [nodes, setNodes] = useState<readonly TreeNodeGeometry[]>();
+  const [edges, setEdges] = useState<TreeGeometry['edges']>([]);
+  const [loadError, setLoadError] = useState(false);
+  useEffect(() => {
+    let active = true;
+    setNodes(undefined);
+    setEdges([]);
+    setLoadError(false);
+    void loadGeometry().then((geometry) => {
+      if (active) {
+        const ascendancyNodes = geometry.nodes.filter((node) => node.ascendancyName === ascendancy);
+        const ids = new Set(ascendancyNodes.map((node) => node.id));
+        setNodes(ascendancyNodes);
+        setEdges(geometry.edges.filter(([from, to]) => ids.has(from) && ids.has(to)));
+      }
+    }, () => {
+      if (active) setLoadError(true);
+    });
+    return () => { active = false; };
+  }, [ascendancy]);
+  const selected = useMemo(() => new Set(selectedNodeIds.map(String)), [selectedNodeIds]);
+  const positionedNodes = (nodes ?? []).filter((node) => node.x !== null && node.y !== null);
+  const bounds = positionedNodes.length > 0 ? {
+    minX: Math.min(...positionedNodes.map((node) => node.x!)),
+    minY: Math.min(...positionedNodes.map((node) => node.y!)),
+    maxX: Math.max(...positionedNodes.map((node) => node.x!)),
+    maxY: Math.max(...positionedNodes.map((node) => node.y!)),
+  } : null;
+  const padding = bounds ? Math.max(bounds.maxX - bounds.minX, bounds.maxY - bounds.minY) * 0.12 : 0;
+  const nodesById = new Map((nodes ?? []).map((node) => [node.id, node]));
+  if (loadError) return <p role="status" className="text-xs text-zinc-500">Pinned ascendancy data is unavailable.</p>;
+  if (!nodes) return <p role="status" className="text-xs text-zinc-500">Loading pinned ascendancy nodes…</p>;
+  if (nodes.length === 0) return <p className="text-xs text-zinc-500">No {ascendancy} node data is present in the pinned PoB2 tree.</p>;
+  const chosen = nodes.filter((node) => selected.has(node.id));
+  return (
+    <div className="rounded-lg border border-ink-700 bg-ink-900/30 p-3" data-ascendancy={ascendancy}>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h4 className="text-sm font-medium text-gold-200">{ascendancy}</h4>
+        <span className="text-[10px] text-zinc-600">
+          {chosen.length} selected node{chosen.length === 1 ? '' : 's'} · pinned PoB2 tree
+        </span>
+      </div>
+      {bounds && (
+        <svg
+          role="img"
+          aria-label={`${ascendancy} ascendancy node connections`}
+          viewBox={`${bounds.minX - padding} ${bounds.minY - padding} ${Math.max(bounds.maxX - bounds.minX, 1) + padding * 2} ${Math.max(bounds.maxY - bounds.minY, 1) + padding * 2}`}
+          className="mt-2 h-48 w-full rounded border border-ink-800 bg-ink-950/30"
+        >
+          {edges.map(([from, to]) => {
+            const a = nodesById.get(from);
+            const b = nodesById.get(to);
+            if (a?.x === null || a?.y === null || b?.x === null || b?.y === null ||
+                a?.x === undefined || a?.y === undefined || b?.x === undefined || b?.y === undefined) return null;
+            const allocatedEdge = selected.has(from) && selected.has(to);
+            return (
+              <line
+                key={`${from}-${to}`}
+                x1={a.x}
+                y1={a.y}
+                x2={b.x}
+                y2={b.y}
+                stroke={allocatedEdge ? '#d4a84f' : '#3f3f46'}
+                strokeWidth={Math.max(bounds.maxX - bounds.minX, bounds.maxY - bounds.minY) * 0.004}
+              />
+            );
+          })}
+          {positionedNodes.map((node) => {
+            const allocated = selected.has(node.id);
+            const size = Math.max(bounds.maxX - bounds.minX, bounds.maxY - bounds.minY) *
+              (node.keystone ? 0.018 : node.notable ? 0.014 : 0.009);
+            return (
+              <g key={node.id}>
+                <circle cx={node.x!} cy={node.y!} r={size}
+                  fill={allocated ? '#d4a84f' : '#52525b'}
+                  stroke={allocated ? '#fef3c7' : '#a1a1aa'}
+                  strokeWidth={size * 0.25}>
+                  <title>{node.name}{node.stats.length ? ` — ${node.stats.join(', ')}` : ''}</title>
+                </circle>
+              </g>
+            );
+          })}
+        </svg>
+      )}
+      <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+        {nodes.map((node) => {
+          const allocated = selected.has(node.id);
+          return (
+            <li
+              key={node.id}
+              data-node-id={node.id}
+              data-selected={allocated ? 'true' : 'false'}
+              className={`rounded border p-2 ${allocated
+                ? 'border-gold-400/50 bg-gold-400/[0.07]'
+                : 'border-ink-800 bg-ink-950/20 opacity-60'}`}
+            >
+              <p className={`text-xs ${allocated ? 'text-gold-100' : 'text-zinc-400'}`}>
+                {allocated ? '◆ ' : ''}{node.name || passiveNodeClassification(node)}
+              </p>
+              {node.stats.length > 0 && (
+                <ul className="mt-1 space-y-0.5 text-[10px] leading-snug text-zinc-500">
+                  {node.stats.map((stat) => <li key={stat}>{stat}</li>)}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-2 text-[10px] text-zinc-600">
+        Highlighted nodes are the recorded allocation for this checkpoint. The display does not infer trial completion or gameplay effects beyond pinned node text.
+      </p>
+    </div>
+  );
+}
+
 let geometryPromise: Promise<TreeGeometry> | undefined;
 
 function loadGeometry(): Promise<TreeGeometry> {
@@ -105,17 +236,22 @@ export default function Poe2TreeThumbnail({
   label,
   previousNodes,
   weaponSetAssignments,
+  onSettled,
 }: {
   nodes: readonly string[];
   label: string;
   previousNodes?: readonly string[];
   weaponSetAssignments?: readonly WeaponSetAssignment[];
+  onSettled?: () => void;
 }) {
   const [geometry, setGeometry] = useState<TreeGeometry>();
   const [loadError, setLoadError] = useState(false);
+  const [view, setView] = useState<Poe2TreeView | null>(null);
   const allocated = useMemo(() => new Set(nodes), [nodes]);
   const previous = useMemo(() => new Set(previousNodes ?? []), [previousNodes]);
   const [activeNode, setActiveNode] = useState<string | null>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const drag = useRef<{ x: number; y: number } | null>(null);
   const weaponSetByNode = useMemo(
     () => classifyWeaponSetAssignments(weaponSetAssignments ?? []),
     [weaponSetAssignments],
@@ -124,11 +260,40 @@ export default function Poe2TreeThumbnail({
   useEffect(() => {
     let active = true;
     void loadGeometry().then(
-      (data) => { if (active) setGeometry(data); },
+      (data) => {
+        if (active) {
+          setGeometry(data);
+          setView(treeBounds(data.bounds));
+        }
+      },
       () => { if (active) setLoadError(true); },
     );
     return () => { active = false; };
   }, []);
+
+  const full = useMemo(() => geometry ? treeBounds(geometry.bounds) : null, [geometry]);
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || !full) return;
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const rect = svg.getBoundingClientRect();
+      const factor = Math.exp(event.deltaY * 0.0015);
+      setActiveNode(null);
+      setView((current) => {
+        if (!current) return current;
+        const { fx, fy } = treeFocalPoint(current, rect, event.clientX, event.clientY);
+        return zoomTreeView(current, current.w * factor, fx, fy, full);
+      });
+    };
+    svg.addEventListener('wheel', onWheel, { passive: false });
+    return () => svg.removeEventListener('wheel', onWheel);
+  }, [geometry, full]);
+
+  useEffect(() => {
+    if (geometry || loadError) onSettled?.();
+  }, [geometry, loadError, onSettled]);
 
   if (!geometry) {
     return (
@@ -139,15 +304,20 @@ export default function Poe2TreeThumbnail({
     );
   }
 
-  const byId = new Map(geometry.nodes.map((node) => [node.id, node]));
-  const positioned = geometry.nodes.filter((node) => node.x !== null && node.y !== null);
+  // Ascendancy trees are separate trees in-game; keep their nodes exclusively
+  // in the dedicated ascendancy panel rather than duplicating them at the rim.
+  const passiveNodes = geometry.nodes.filter((node) => !isAscendancyNode(node));
+  const allNodesById = new Map(geometry.nodes.map((node) => [node.id, node]));
+  const byId = new Map(passiveNodes.map((node) => [node.id, node]));
+  const positioned = passiveNodes.filter((node) => node.x !== null && node.y !== null);
+  const passiveEdges = geometry.edges.filter(([from, to]) => byId.has(from) && byId.has(to));
   const unpositionedAllocated = nodes
-    .filter((id) => byId.get(id)?.x == null || byId.get(id)?.y == null)
+    .filter((id) => !allNodesById.get(id)?.ascendancyName &&
+      (byId.get(id)?.x == null || byId.get(id)?.y == null))
     .map((id) => ({ id, name: byId.get(id)?.name ?? geometry.unpositionedNodes.find((node) => node.id === id)?.name ?? '' }));
   const { minX, minY, maxX, maxY } = geometry.bounds;
   const width = Math.max(1, maxX - minX);
   const height = Math.max(1, maxY - minY);
-  const padding = Math.max(width, height) * 0.025;
   const navigable = positioned.filter((node) => allocated.has(node.id) || previous.has(node.id));
   const active = positioned.find((node) => node.id === activeNode);
   const tooltipContent = active ? (
@@ -220,14 +390,37 @@ export default function Poe2TreeThumbnail({
   };
 
   return (
-    <figure className="space-y-2">
+    <figure className="relative space-y-2">
       <Tooltip asChild content={tooltipContent} className="max-w-72">
         <svg
-        viewBox={`${minX - padding} ${minY - padding} ${width + padding * 2} ${height + padding * 2}`}
+        ref={svgRef}
+        viewBox={view ? `${view.x} ${view.y} ${view.w} ${view.h}` : undefined}
         role="group"
         tabIndex={0}
-        aria-label={`${label}; ${nodes.length} allocated passive nodes. Use arrow keys to inspect allocations.`}
-        className="max-h-[34rem] w-full rounded-lg border border-ink-700 bg-ink-950"
+        aria-label={`${label}; ${nodes.length} allocated passive nodes. Use arrow keys to inspect allocations. Drag to pan and use the mouse wheel to zoom.`}
+        className="max-h-[34rem] w-full touch-none cursor-grab select-none rounded-lg border border-ink-700 bg-ink-950 active:cursor-grabbing"
+        onPointerDown={(event) => {
+          drag.current = { x: event.clientX, y: event.clientY };
+          event.currentTarget.setPointerCapture(event.pointerId);
+        }}
+        onPointerMove={(event) => {
+          const previousPoint = drag.current;
+          if (!previousPoint || !full) return;
+          const dx = event.clientX - previousPoint.x;
+          const dy = event.clientY - previousPoint.y;
+          const rect = event.currentTarget.getBoundingClientRect();
+          drag.current = { x: event.clientX, y: event.clientY };
+          if (dx === 0 && dy === 0) return;
+          setActiveNode(null);
+          setView((current) => {
+            if (!current) return current;
+            const pixelsPerUnit = Math.min(rect.width / current.w, rect.height / current.h);
+            return panTreeView(current, dx, dy, pixelsPerUnit, full);
+          });
+        }}
+        onPointerUp={() => { drag.current = null; }}
+        onPointerCancel={() => { drag.current = null; }}
+        onLostPointerCapture={() => { drag.current = null; }}
         onKeyDown={(event) => {
           if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(event.key) || navigable.length === 0) return;
           event.preventDefault();
@@ -245,13 +438,22 @@ export default function Poe2TreeThumbnail({
           }
         }}
       >
-        {geometry.edges.map(([from, to]) => {
+        {passiveEdges.map(([from, to]) => {
           const a = byId.get(from);
           const b = byId.get(to);
           if (a?.x === null || a?.y === null || b?.x === null || b?.y === null ||
               a?.x === undefined || a?.y === undefined || b?.x === undefined || b?.y === undefined) return null;
+          const currentEdge = allocated.has(from) && allocated.has(to);
+          const previousEdge = previous.has(from) && previous.has(to);
+          const edgeColor = currentEdge && (previousNodes === undefined || previousEdge)
+            ? '#d4a84f'
+            : currentEdge
+              ? '#4ade80'
+              : previousEdge
+                ? '#fb7185'
+                : '#3f3f46';
           return <line key={`${from}-${to}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-            stroke="#3f3f46" strokeWidth={Math.max(width, height) * 0.00045} />;
+            stroke={edgeColor} strokeWidth={Math.max(width, height) * (currentEdge || previousEdge ? 0.0007 : 0.00045)} />;
         })}
         {positioned.map((node) => (
           <g key={node.id} data-node-id={node.id}>
@@ -286,16 +488,77 @@ export default function Poe2TreeThumbnail({
         ))}
         </svg>
       </Tooltip>
+      <div role="group" aria-label="Passive tree view controls" className="absolute right-3 top-3 flex gap-1">
+        <button
+          type="button"
+          aria-label="Zoom out"
+          onClick={() => {
+            setActiveNode(null);
+            setView((current) => current && full
+              ? zoomTreeView(current, current.w * 1.35, 0.5, 0.5, full)
+              : current);
+          }}
+          className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
+        >−</button>
+        <button
+          type="button"
+          aria-label="Zoom in"
+          onClick={() => {
+            setActiveNode(null);
+            setView((current) => current && full
+              ? zoomTreeView(current, current.w / 1.35, 0.5, 0.5, full)
+              : current);
+          }}
+          className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
+        >+</button>
+        <button
+          type="button"
+          onClick={() => {
+            setActiveNode(null);
+            setView((current) => {
+              if (!full) return current;
+              const points = nodes.concat(previousNodes ?? [])
+                .map((id) => byId.get(id))
+                .filter((node): node is TreeNodeGeometry =>
+                  Boolean(node && node.x !== null && node.y !== null))
+                .map((node) => ({ x: node.x!, y: node.y! }));
+              return fitTreeView(points, full);
+            });
+          }}
+          className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
+        >Fit</button>
+        <button
+          type="button"
+          onClick={() => {
+            setActiveNode(null);
+            setView(full);
+          }}
+          className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
+        >All</button>
+      </div>
       <figcaption className="text-xs text-zinc-500">
-        Allocated nodes are highlighted. {previousNodes !== undefined
-          ? 'Green nodes are new, red nodes were refunded, and gold nodes remain allocated. '
-          : 'Gold nodes are allocated at this checkpoint. '}
-        Weapon-set membership uses outline patterns; ascendancy allocations use diamond markers. Coordinates and connections come from the pinned PoB2 tree.
+        Allocated nodes and their connecting paths are highlighted. Coordinates and connections come from the pinned PoB2 tree.
       </figcaption>
-      <StageLegend comparison={previousNodes !== undefined} />
-      {weaponSetAssignments && <WeaponSetLegend />}
-      <div role="group" aria-label="Tree node marker legend" className="flex flex-wrap gap-3 text-xs text-zinc-300">
-        <AscendancyLegendMarker />
+      <div className="grid gap-3 rounded-lg border border-ink-700 bg-ink-900/50 p-3 sm:grid-cols-2">
+        <div>
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Allocation</p>
+          <div className="flex flex-wrap gap-3 text-xs text-zinc-300">
+            <StageLegend comparison={previousNodes !== undefined} />
+          </div>
+        </div>
+        <div>
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Node type</p>
+          <div role="group" aria-label="Tree node marker legend" className="flex flex-wrap gap-3 text-xs text-zinc-300">
+            <span><i aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border border-zinc-400 align-middle" />Passive</span>
+            <span><i aria-hidden="true" className="mr-1 inline-block h-3 w-3 rotate-45 border border-amber-300 align-middle" />Ascendancy · separate tree</span>
+          </div>
+        </div>
+        {weaponSetAssignments && (
+          <div className="sm:col-span-2">
+            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Weapon sets</p>
+            <WeaponSetLegend />
+          </div>
+        )}
       </div>
       {unpositionedAllocated.length > 0 && (
         <ul aria-label="Allocated nodes without map coordinates" className="text-xs text-zinc-400">

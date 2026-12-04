@@ -2,9 +2,13 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { GearItem } from '../core/builds/types.ts';
-import { ItemTooltipContent, uniqueNameForItem } from './InventoryPanel.tsx';
+import InventoryPanel, {
+  ItemTooltipContent,
+  uniqueNameForItem,
+  type InventoryDisplayItem,
+} from './InventoryPanel.tsx';
 
-function renderItemTooltip(item: GearItem, uniqueName?: string) {
+function renderItemTooltip(item: InventoryDisplayItem, uniqueName?: string) {
   return renderToStaticMarkup(
     createElement(ItemTooltipContent, { item, slotLabel: item.slot, uniqueName }),
   );
@@ -97,5 +101,66 @@ describe('InventoryPanel gear tooltip labels', () => {
     expect(html).not.toContain('Doryani’s Catalyst');
     expect(html).toContain('Blood Sceptre');
     expect(html).toContain('(70-100)% increased Spell Damage');
+  });
+
+  it('keeps the PoE 1 slot, item level and budget line', () => {
+    const html = renderItemTooltip({
+      slot: 'Helmet',
+      base: 'Hubris Circlet',
+      mods: [],
+      budget: 'trade',
+      ilvl: 86,
+      rarity: 'RARE',
+    });
+
+    expect(html).toContain('Helmet · item level 86 · trade');
+  });
+
+  it('omits a PoE 1 budget band that is absent instead of printing undefined', () => {
+    const html = renderItemTooltip({
+      slot: 'Helmet',
+      base: 'Hubris Circlet',
+      mods: [],
+      ilvl: 86,
+      rarity: 'RARE',
+    });
+
+    expect(html).toContain('Helmet · item level 86');
+    expect(html).not.toContain('undefined');
+  });
+
+  it('keeps the PoE 1 sheet structure, flasks and jewels', () => {
+    const markup = renderToStaticMarkup(createElement(InventoryPanel, {
+      gear: [
+        {
+          slot: 'Helmet',
+          base: 'Hubris Circlet',
+          mods: ['+80 to maximum Life'],
+          budget: 'trade',
+          ilvl: 86,
+          rarity: 'UNIQUE',
+        },
+        {
+          slot: 'Jewel 2',
+          base: 'Cobalt Jewel',
+          mods: ['+10% to Critical Strike Multiplier'],
+          budget: 'trade',
+          ilvl: 80,
+          rarity: 'RARE',
+        },
+      ],
+      flasks: [{ slot: 'life' as const, name: 'Divine Life Flask', note: 'Bleed immunity' }],
+      uniques: [{ displayName: 'Cerberus Limb', slot: 'helmet', baseType: 'Hubris Circlet' }],
+    }));
+
+    expect(markup).toContain('Inventory');
+    expect(markup).toContain('budget gear');
+    expect(markup).toContain('Hubris Circlet');
+    expect(markup).toContain('+80 to maximum Life');
+    expect(markup).toContain('Flask 1');
+    expect(markup).toContain('Divine Life Flask');
+    expect(markup).toContain('Jewels socketed');
+    expect(markup).toContain('Cobalt Jewel');
+    expect(markup).toContain('grid-template-areas');
   });
 });

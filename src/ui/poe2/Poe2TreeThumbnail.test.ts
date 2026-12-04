@@ -11,8 +11,16 @@ import {
   passiveNodeClassification,
   StageLegend,
   WeaponSetLegend,
+  Poe2AscendancyPanel,
 } from './Poe2TreeThumbnail.tsx';
 import Poe2TreeThumbnail from './Poe2TreeThumbnail.tsx';
+import {
+  fitTreeView,
+  panTreeView,
+  treeBounds,
+  treeFocalPoint,
+  zoomTreeView,
+} from './treeView.ts';
 
 interface FixtureNode {
   id: string;
@@ -26,8 +34,12 @@ interface FixtureNode {
   keystone: boolean;
 }
 
-const geometry = treeGeometryJson as unknown as { nodes: readonly FixtureNode[] };
-const positioned = geometry.nodes.filter((node) => node.x !== null && node.y !== null);
+const geometry = treeGeometryJson as unknown as {
+  nodes: readonly FixtureNode[];
+  edges: readonly [string, string][];
+};
+const positioned = geometry.nodes.filter((node) =>
+  node.x !== null && node.y !== null && !node.ascendancyName);
 const [first, second, third] = positioned;
 const mounted: Array<{ host: HTMLDivElement; root: Root }> = [];
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
@@ -100,6 +112,46 @@ describe('classifyWeaponSetAssignments', () => {
   });
 });
 
+describe('PoE 2 tree viewport math', () => {
+  const full = treeBounds({ minX: -100, minY: -50, maxX: 100, maxY: 50 });
+
+  it('fits supplied points and falls back to the full tree when none are positioned', () => {
+    const fit = fitTreeView([{ x: -20, y: 10 }, { x: 30, y: 40 }], full);
+    expect(fit.w).toBeLessThan(full.w);
+    expect(fit.h).toBeLessThan(full.h);
+    expect(fit.x).toBeLessThan(0);
+    expect(fit.y).toBeGreaterThan(0);
+    expect(fitTreeView([], full)).toEqual(full);
+  });
+
+  it('zooms around the requested focal point and clamps the zoom range', () => {
+    const centerZoom = zoomTreeView(full, full.w / 2, 0.5, 0.5, full);
+    expect(centerZoom.w).toBeCloseTo(full.w / 2);
+    expect(centerZoom.x + centerZoom.w / 2).toBeCloseTo(full.x + full.w / 2);
+    expect(zoomTreeView(centerZoom, 0, 0.5, 0.5, full).w)
+      .toBeCloseTo(full.w * 0.02);
+    expect(zoomTreeView(full, full.w * 2, 0.5, 0.5, full)).toEqual(full);
+  });
+
+  it('bounds pans and ignores drags before the SVG has a measurable scale', () => {
+    const zoomed = zoomTreeView(full, full.w / 3, 0.5, 0.5, full);
+    expect(panTreeView(zoomed, 0, 0, 0, full)).toBe(zoomed);
+    expect(panTreeView(zoomed, 100000, 100000, 1, full)).toMatchObject({
+      x: full.x,
+      y: full.y,
+    });
+  });
+
+  it('accounts for the SVG letterboxing when mapping a pointer to a focal point', () => {
+    expect(treeFocalPoint(
+      { x: 0, y: 0, w: 100, h: 100 },
+      { left: 0, top: 0, width: 200, height: 100 },
+      0,
+      50,
+    )).toEqual({ fx: 0, fy: 0.5 });
+  });
+});
+
 describe('passiveNodeClassification', () => {
   it('uses positive pinned geometry flags for keystones and notables without guessing small passives', () => {
     expect(passiveNodeClassification({ keystone: true, notable: false })).toBe('Keystone');
@@ -132,6 +184,90 @@ describe('passiveNodeClassification', () => {
 });
 
 describe('PoE 2 rendered passive tree interaction', () => {
+  it('renders pinned Chronomancer nodes and marks the checkpoint selection', async () => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    mounted.push({ host, root });
+    await act(async () => {
+      root.render(createElement(Poe2AscendancyPanel, {
+        ascendancy: 'Chronomancer',
+        selectedNodeIds: [1579],
+      }));
+    });
+    for (let attempt = 0; attempt < 20 && !host.querySelector('[data-ascendancy="Chronomancer"]'); attempt += 1) {
+      await act(async () => new Promise((resolve) => setTimeout(resolve, 10)));
+    }
+
+    expect(host.textContent).toContain('Chronomancer');
+    expect(host.textContent).toContain('Cooldown Recovery Rate');
+    expect(host.querySelector('svg[aria-label="Chronomancer ascendancy node connections"]')).not.toBeNull();
+    expect(host.querySelectorAll('svg[aria-label="Chronomancer ascendancy node connections"] line').length).toBeGreaterThan(0);
+    expect(host.querySelector('[data-node-id="1579"]')?.getAttribute('data-selected')).toBe('true');
+    expect(host.textContent).toContain('1 selected node');
+  });
+
+  it('colors the connected allocation path and distinguishes newly allocated links', async () => {
+    const edge = geometry.edges.find(([from, to]) =>
+      positioned.some((node) => node.id === from) &&
+      positioned.some((node) => node.id === to),
+    )!;
+    const host = await mountTree({ nodes: edge, previousNodes: [] });
+    const lines = [...host.querySelectorAll('svg line')];
+    const linked = lines.find((line) =>
+      line.getAttribute('x1') === String(positioned.find((node) => node.id === edge[0])!.x) &&
+      line.getAttribute('y1') === String(positioned.find((node) => node.id === edge[0])!.y) &&
+      line.getAttribute('x2') === String(positioned.find((node) => node.id === edge[1])!.x) &&
+      line.getAttribute('y2') === String(positioned.find((node) => node.id === edge[1])!.y),
+    );
+
+    expect(linked?.getAttribute('stroke')).toBe('#4ade80');
+  });
+
+  it('exposes zoom, Fit and All controls that update the accessible tree view', async () => {
+    const host = await mountTree({ nodes: [first!.id, second!.id] });
+    const svg = host.querySelector<SVGSVGElement>('svg[role="group"]')!;
+    const initial = svg.getAttribute('viewBox');
+
+    expect(host.querySelector('[aria-label="Passive tree view controls"]')).not.toBeNull();
+    expect(host.querySelector('[aria-label="Zoom out"]')).not.toBeNull();
+    act(() => host.querySelector<HTMLButtonElement>('[aria-label="Zoom in"]')!.click());
+    const zoomed = svg.getAttribute('viewBox')!;
+    expect(Number(zoomed.split(' ')[2])).toBeLessThan(Number(initial!.split(' ')[2]));
+
+    act(() => host.querySelector<HTMLButtonElement>('button:not([aria-label])')!.click());
+    const fitted = svg.getAttribute('viewBox');
+    expect(fitted).not.toBe(initial);
+    expect(fitted).not.toBe(zoomed);
+
+    act(() => host.querySelector<HTMLButtonElement>('button:last-of-type')!.click());
+    expect(svg.getAttribute('viewBox')).toBe(initial);
+  });
+
+  it('zooms with the wheel without changing keyboard node inspection', async () => {
+    const host = await mountTree({ nodes: [first!.id] });
+    const svg = host.querySelector<SVGSVGElement>('svg[role="group"]')!;
+    Object.defineProperty(svg, 'getBoundingClientRect', {
+      value: () => ({ left: 0, top: 0, width: 400, height: 300, right: 400, bottom: 300 }),
+    });
+    const initial = svg.getAttribute('viewBox')!;
+    await act(async () => {
+      svg.dispatchEvent(new WheelEvent('wheel', {
+        bubbles: true,
+        cancelable: true,
+        deltaY: -120,
+        clientX: 200,
+        clientY: 150,
+      }));
+    });
+    const zoomed = svg.getAttribute('viewBox')!;
+    expect(Number(zoomed.split(' ')[2])).toBeLessThan(Number(initial.split(' ')[2]));
+
+    act(() => svg.focus());
+    arrow(svg, 'ArrowRight');
+    expect(document.querySelector('[role="tooltip"]')?.textContent).toContain(first!.name);
+  });
+
   it('navigates the compared allocation union before arbitrary nodes and keeps pointer inspection global', async () => {
     const currentAllocation = positioned[1200]!;
     const previousAllocation = positioned[3000]!;
@@ -208,8 +344,8 @@ describe('PoE 2 rendered passive tree interaction', () => {
       positioned.find((node) =>
         !node.notable && !node.keystone &&
         (node.name.toLowerCase().includes('mastery') ||
-          (node.classesStart?.length ?? 0) > 0 ||
-          Boolean(node.ascendancyName)))!,
+          (node.classesStart?.length ?? 0) > 0) &&
+        !node.ascendancyName)!,
     ];
     const host = await mountTree({ nodes: nodes.map((node) => node.id) });
 
@@ -255,15 +391,14 @@ describe('PoE 2 rendered passive tree interaction', () => {
     expect(marker(third!.id).getAttribute('fill')).toBe('#ef6b73');
   });
 
-  it('renders an allocated ascendancy as a diamond with its accessible legend', async () => {
-    const ascendancy = positioned.find((node) => node.ascendancyName);
+  it('omits ascendancy-owned nodes from the passive tree; they have their own panel', async () => {
+    const ascendancy = geometry.nodes.find((node) => node.x !== null && node.y !== null && node.ascendancyName);
     expect(ascendancy).toBeDefined();
     const host = await mountTree({ nodes: [ascendancy!.id] });
 
-    expect(host.querySelector(`[data-node-id="${ascendancy!.id}"] > rect title`)?.textContent)
-      .toContain(`ascendancy node: ${ascendancy!.ascendancyName}`);
+    expect(host.querySelector(`[data-node-id="${ascendancy!.id}"]`)).toBeNull();
     expect(host.querySelector('[aria-label="Tree node marker legend"]')?.textContent)
-      .toContain('Ascendancy node');
+      .toContain('Ascendancy · separate tree');
   });
 });
 
