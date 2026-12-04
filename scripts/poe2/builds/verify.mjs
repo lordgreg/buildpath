@@ -51,6 +51,24 @@ export function validateMeasuredTreeEvidence({ file, seed, measuredCheckpoints, 
   return result;
 }
 
+// PoB2's source-derived player-progress estimate is not evidence that the game
+// awarded the points needed by a checkpoint. Do not let passing measurements
+// or gates silently turn that unknown into production eligibility.
+export function productionLegalityBlockers(checkpoints) {
+  const blockers = [];
+  for (const checkpoint of checkpoints) {
+    const accounting = checkpoint.pointAccounting;
+    if (accounting?.gameLegality !== 'established') {
+      blockers.push(`${checkpoint.id}: legally available passive points are not established`);
+    }
+    if ((accounting?.counts?.ascendancy ?? 0) > 0 &&
+        accounting?.ascendancyTrialAwards !== 'established') {
+      blockers.push(`${checkpoint.id}: ascendancy trial award timing is not established`);
+    }
+  }
+  return blockers;
+}
+
 export async function verifyPoe2Seeds({
   seedsDir = resolve(ROOT, 'src/poe2/builds/seeds'),
   inputsDir = resolve(ROOT, 'src/poe2/builds/verification-inputs'),
@@ -156,6 +174,12 @@ export async function verifyPoe2Seeds({
       });
     }
     validateMeasuredTreeEvidence({ file, seed, measuredCheckpoints: checkpoints, treeSource: tree.source });
+    if (!draftsOnly) {
+      const blockers = productionLegalityBlockers(checkpoints);
+      if (blockers.length) {
+        throw new Error(`${file}: production legality is not established: ${blockers.join('; ')}`);
+      }
+    }
     const oracleFacts = {
       seedSha256: sha256(seedBytes),
       gameVersion: contract.approval.gameVersion,

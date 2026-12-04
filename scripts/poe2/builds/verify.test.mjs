@@ -8,7 +8,12 @@ import { fileURLToPath } from 'node:url';
 import { contract as oracleContract } from '../pob/oracle.mjs';
 import { loadPoe2TreeSource, buildTreeSourceFromGeometry } from '../tree/geometry-source.mjs';
 import { contract as treeContract, validateSourceStructure } from '../tree/validate.mjs';
-import { matchesAuthoredIdentity, validateMeasuredTreeEvidence, verifyPoe2Seeds } from './verify.mjs';
+import {
+  matchesAuthoredIdentity,
+  productionLegalityBlockers,
+  validateMeasuredTreeEvidence,
+  verifyPoe2Seeds,
+} from './verify.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
@@ -252,6 +257,33 @@ test('draft measurement checks pinned code identity and loadout without evaluati
       { passed: false, draftMeasured: true, gateChecks: [] },
       { passed: false, draftMeasured: true, gateChecks: [] },
     ]);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+test('production verification blocks unknown game point awards after measuring checkpoints', async () => {
+  const { temp, seedsDir, inputsDir, reportsDir, checkCode } = await prepareDraftBundle((seed) => {
+    seed.lifecycle = 'production';
+    for (const step of seed.progression) {
+      step.gates = [{ metric: 'life', category: 'survivability', minimum: 1 }];
+    }
+  });
+  try {
+    await assert.rejects(
+      verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir, checkCode }),
+      /production legality is not established: campaign-level-42: legally available passive points are not established; campaign-level-42: ascendancy trial award timing is not established/,
+    );
+    assert.deepEqual(productionLegalityBlockers([
+      {
+        id: 'known-unascended',
+        pointAccounting: {
+          gameLegality: 'established',
+          ascendancyTrialAwards: 'unknown',
+          counts: { ascendancy: 0 },
+        },
+      },
+    ]), []);
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
