@@ -29,8 +29,8 @@ test('unsupported game/operation combinations fail instead of falling back to Po
 
 test('PoE 2 sign and publish commands fail closed with game-specific preconditions', () => {
   for (const [operation, script, expected] of [
-    ['sign', 'sign.mjs', /humanEvidence/],
-    ['publish', 'publish.mjs', /no remote publisher/],
+    ['sign', 'sign.mjs', /usage:/],
+    ['publish', 'publish.mjs', /reviewed production registry and specialist adapter/],
   ]) {
     const result = spawnSync(process.execPath, [
       resolve(ROOT, 'scripts/builds/dispatch.mjs'), operation, '--game=poe2',

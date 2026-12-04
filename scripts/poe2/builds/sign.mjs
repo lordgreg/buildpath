@@ -1,9 +1,36 @@
 #!/usr/bin/env node
-// PoE 2 human evidence is bound to the exact seed, verification input and
-// oracle report in verification-inputs/<id>.json. There is no separate
-// signature document or guide-rating authoring contract yet. Never reuse
-// PoE 1's YAML stamping command: it would create evidence PoE 2 cannot verify.
-console.error(
-  'PoE 2 signing is unavailable: provide reviewed humanEvidence (reviewer, HTTPS evidence URL, and all five ratings) in the verification input, then rerun current PoB2 verification. This command will not create or alter evidence.',
-);
-process.exitCode = 1;
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { holdPipelineLock } from '../../builds/lock.mjs';
+import { signPoe2Build } from './human-evidence.mjs';
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    holdPipelineLock('poe2:builds:sign', { game: 'poe2' });
+    const args = process.argv.slice(2);
+    const value = (name) => {
+      const index = args.indexOf(`--${name}`);
+      return index < 0 ? undefined : args[index + 1];
+    };
+    const ratings = {};
+    for (let index = 0; index < args.length; index += 1) {
+      if (args[index] === '--rating') {
+        const [axis, scoreText] = (args[index + 1] ?? '').split('=');
+        if (ratings[axis]) throw new Error(`duplicate rating for ${axis}`);
+        ratings[axis] = { score: Number(scoreText), evidence: '' };
+      }
+      if (args[index] === '--rating-evidence') {
+        const [axis, url] = (args[index + 1] ?? '').split('=');
+        if (!ratings[axis]) ratings[axis] = { score: NaN, evidence: url };
+        else ratings[axis].evidence = url;
+      }
+    }
+    const result = await signPoe2Build({
+      build: value('build'), reviewer: value('by'), evidenceUrl: value('evidence'), ratings,
+    });
+    console.log(`${result.build}: PoE 2 human evidence signed and bound to ${result.oracleSha256}`);
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

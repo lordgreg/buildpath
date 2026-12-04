@@ -349,7 +349,7 @@ test('compiler eligibility binds the report to the current raw verification-inpu
   const patchFacts = await readJson('src/generated/poe2/builds/patch-facts.json');
   const evidence = {
     reviewer: 'reviewer', evidence: 'https://example.test/review',
-    seedSha256: seedHash, oracleSha256: '',
+    seedSha256: seedHash, oracleSha256: '', patchHash: patchFacts.patchHash,
   };
   const checkpoint = {
     id: 'step', passed: true, allocatedNodeIds: [], weaponSetAssignments: [],
@@ -372,22 +372,29 @@ test('compiler eligibility binds the report to the current raw verification-inpu
   report.oracleSha256 = hash(JSON.stringify(facts));
   report.review.oracleSha256 = report.oracleSha256;
   for (const rating of report.ratings) rating.oracleSha256 = report.oracleSha256;
-  const seed = { progression: [{ id: 'step' }] };
+  const seed = { id: 'build', progression: [{ id: 'step' }] };
+  const review = {
+    schemaVersion: 1, build: 'build', seedSha256: seedHash, inputSha256: inputHash,
+    oracleSha256: report.oracleSha256, patchHash: patchFacts.patchHash,
+    review: report.review, ratings: report.ratings,
+  };
 
-  assert.equal(isEligibleVerification(report, seedHash, seed, patchFacts.patchHash, inputHash), true);
+  assert.equal(isEligibleVerification(report, seedHash, seed, patchFacts.patchHash, inputHash, review), true);
   for (const mutate of [
     (candidate) => { candidate.review.evidence = 'not-a-url'; },
     (candidate) => { candidate.review.evidence = 'https://'; },
     (candidate) => { candidate.review.evidence = 'https://user:pass@example.test/review'; },
     (candidate) => { candidate.review.reviewer = '   '; },
+    (candidate) => { candidate.review.seedSha256 = 'f'.repeat(64); },
+    (candidate) => { candidate.review.oracleSha256 = 'f'.repeat(64); },
     (candidate) => { candidate.ratings.pop(); },
     (candidate) => { candidate.ratings[0].axis = candidate.ratings[1].axis; },
   ]) {
-    const candidate = structuredClone(report);
+    const candidate = structuredClone(review);
     mutate(candidate);
-    assert.equal(isEligibleVerification(candidate, seedHash, seed, patchFacts.patchHash, inputHash), false);
+    assert.equal(isEligibleVerification(report, seedHash, seed, patchFacts.patchHash, inputHash, candidate), false);
   }
   const changedInputHash = hash(Buffer.from('{"checkpoints":[]}\r\n'));
   assert.notEqual(changedInputHash, inputHash);
-  assert.equal(isEligibleVerification(report, seedHash, seed, patchFacts.patchHash, changedInputHash), false);
+  assert.equal(isEligibleVerification(report, seedHash, seed, patchFacts.patchHash, changedInputHash, review), false);
 });

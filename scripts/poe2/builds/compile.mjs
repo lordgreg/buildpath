@@ -8,6 +8,7 @@ import { validatePoe2Build } from './validate.mjs';
 import { verifyPoe2Seeds } from './verify.mjs';
 import { holdPipelineLock } from '../../builds/lock.mjs';
 import { validatePoe2PatchFacts } from './patch-facts.mjs';
+import { validHumanEvidence } from './human-evidence.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const DEFAULT_SEEDS = resolve(ROOT, 'src/poe2/builds/seeds');
@@ -72,7 +73,7 @@ async function pruneOrphanArtifacts(outputDir, artifactIds) {
   }
 }
 
-export function isEligibleVerification(report, seedHash, seed, patchHash, inputHash) {
+export function isEligibleVerification(report, seedHash, seed, patchHash, inputHash, humanEvidence) {
   const stepIds = new Set();
   const facts = report && {
     seedSha256: report.seedSha256,
@@ -83,19 +84,7 @@ export function isEligibleVerification(report, seedHash, seed, patchHash, inputH
     checkpoints: report.checkpoints,
   };
   const expectedOracleHash = facts ? sha256(Buffer.from(JSON.stringify(facts))) : '';
-  const validHumanEvidence = (item) => {
-    if (!item || typeof item.reviewer !== 'string' || !item.reviewer.trim() ||
-        typeof item.evidence !== 'string' || item.seedSha256 !== seedHash ||
-        item.oracleSha256 !== report.oracleSha256) return false;
-    try {
-      const evidenceUrl = new URL(item.evidence);
-      return evidenceUrl.protocol === 'https:' && Boolean(evidenceUrl.hostname) &&
-        !evidenceUrl.username && !evidenceUrl.password;
-    } catch {
-      return false;
-    }
-  };
-  return report?.status === 'pass' &&
+  return Boolean(report?.status === 'pass' &&
     report.gameVersion === contract.approval.gameVersion &&
     report.pobCommit === contract.commit &&
     report.patchHash === patchHash &&
@@ -103,12 +92,15 @@ export function isEligibleVerification(report, seedHash, seed, patchHash, inputH
     report.inputSha256 === inputHash &&
     typeof report.oracleSha256 === 'string' && /^[a-f0-9]{64}$/.test(report.oracleSha256) &&
     report.oracleSha256 === expectedOracleHash &&
-    validHumanEvidence(report.review) &&
-    Array.isArray(report.ratings) && report.ratings.length === 5 &&
-    report.ratings.every((rating) => ['tankiness', 'singleTarget', 'mapClear', 'cost', 'campaignLeveling'].includes(rating.axis) &&
-      Number.isFinite(rating.score) && rating.score >= 1 && rating.score <= 5 &&
-      validHumanEvidence(rating)) &&
-    new Set(report.ratings.map((rating) => rating.axis)).size === 5 &&
+    humanEvidence?.seedSha256 === seedHash &&
+    humanEvidence?.inputSha256 === inputHash &&
+    humanEvidence?.oracleSha256 === report.oracleSha256 &&
+    humanEvidence?.patchHash === patchHash &&
+    humanEvidence?.schemaVersion === 1 &&
+    humanEvidence?.build === seed.id &&
+    validHumanEvidence(humanEvidence, {
+      seedSha256: seedHash, oracleSha256: report.oracleSha256, patchHash,
+    }) &&
     Array.isArray(report.checkpoints) &&
     report.checkpoints.length === seed.progression.length &&
     report.checkpoints.every((checkpoint) => {
@@ -124,13 +116,14 @@ export function isEligibleVerification(report, seedHash, seed, patchHash, inputH
       /^[A-Za-z0-9_-]+={0,2}$/.test(checkpoint.pobCode) &&
       /^[a-f0-9]{64}$/.test(checkpoint.inputSha256) &&
       /^[a-f0-9]{64}$/.test(checkpoint.codeSha256);
-    });
+    }));
 }
 
 export async function compilePoe2Seeds({
   seedsDir = DEFAULT_SEEDS,
   inputsDir = resolve(ROOT, 'src/poe2/builds/verification-inputs'),
   verificationDir = DEFAULT_VERIFICATION,
+  reviewDir = resolve(ROOT, 'src/poe2/builds/reviews'),
   outputDir = DEFAULT_OUTPUT,
   schemaPath = SCHEMA_PATH,
   patchFactsPath = resolve(ROOT, 'src/generated/poe2/builds/patch-facts.json'),
@@ -200,10 +193,16 @@ export async function compilePoe2Seeds({
     }
     const inputBytes = hasCompleteInputs ? await readFile(join(inputsDir, filename)) : null;
     const inputHash = inputBytes ? sha256(inputBytes) : '';
+    let humanEvidence;
+    try {
+      humanEvidence = JSON.parse(await readFile(join(reviewDir, filename), 'utf8'));
+    } catch (error) {
+      if (error.code !== 'ENOENT' && !(error instanceof SyntaxError)) throw error;
+    }
     // Even an otherwise eligible old report cannot turn --drafts into a
     // verification path. Draft artifacts carry no checkpoint measurements.
     const verified = !allowDrafts && hasCompleteInputs &&
-      isEligibleVerification(report, seedSha256, seed, patchFacts.patchHash, inputHash) &&
+      isEligibleVerification(report, seedSha256, seed, patchFacts.patchHash, inputHash, humanEvidence) &&
       report.checkpoints.every((checkpoint) => {
       const step = seed.progression.find(({ id }) => id === checkpoint.id);
       if (!step) return false;
@@ -241,8 +240,8 @@ export async function compilePoe2Seeds({
         checkpoints: verified ? report.checkpoints : [],
         ...(verified ? {
           oracleSha256: report.oracleSha256,
-          review: report.review,
-          ratings: report.ratings,
+          review: humanEvidence.review,
+          ratings: humanEvidence.ratings,
         } : {}),
       },
     };
