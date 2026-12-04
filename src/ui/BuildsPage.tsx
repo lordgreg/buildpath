@@ -7,8 +7,8 @@ import { BUILDS, BUILD_VERSION } from '../meta/builds.ts';
 import { APP_VERSION } from '../version.ts';
 import SiteHeader from './SiteHeader.tsx';
 import SiteFooter from './SiteFooter.tsx';
-import BuildChips from './build/BuildChips.tsx';
 import MedalBadge from './MedalBadge.tsx';
+import { CatalogueCard, CatalogueRow, type CatalogueCardModel } from './build/CatalogueCard.tsx';
 import { PageHeading } from './PageHeading.tsx';
 import { presentableMedal, RATING_METHODOLOGY_URL } from './ratingView.ts';
 import {
@@ -26,6 +26,8 @@ import {
   type CatalogueState,
   type CatalogueView,
 } from './buildsCatalogue.ts';
+import Poe2GuidesPage from './poe2/Poe2GuidesPage.tsx';
+import { pageGame } from './siteHeaderNavigation.ts';
 
 const SORT_LABEL: Record<CatalogueSort, string> = {
   tier: 'Tier grade',
@@ -55,127 +57,42 @@ function step(entry: BuildIndexEntry, id: string): BuildStepSummary | undefined 
   return catalogueStep(entry, id);
 }
 
-/** The generated key art, kept quiet enough that the text stays the subject. */
-function Backdrop({ build }: { build: BuildIndexEntry }) {
-  return (
-    <>
-      <img
-        src={`./builds/${build.id}.webp`}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover object-center opacity-[0.22] transition-opacity duration-300 group-hover:opacity-[0.28]"
-      />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-ink-950/85 via-ink-950/65 to-ink-950/45" />
-    </>
-  );
-}
-
-function DamagePair({ build, compact = false }: { build: BuildIndexEntry; compact?: boolean }) {
+function cardModel(build: BuildIndexEntry): CatalogueCardModel {
   const red = step(build, 'maps-red');
   const pinnacle = step(build, 'pinnacle');
-  if (compact) {
-    return (
-      <p className="text-[11px] text-zinc-500">
-        red maps <span className={red?.pass ? 'text-zinc-200' : 'text-rose-300'}>{red ? dps(red.dps) : '—'}</span>
-        <span className="mx-1.5 text-zinc-700">·</span>
-        pinnacle{' '}
-        <span className={pinnacle?.pass ? 'text-zinc-200' : 'text-rose-300'}>
-          {pinnacle ? dps(pinnacle.dps) : '—'}
-        </span>
-      </p>
-    );
-  }
-  return (
-    <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-ink-700 pt-3 text-xs">
-      <div>
-        <dt className="text-[10px] uppercase tracking-wide text-zinc-600">red maps</dt>
-        <dd className={red?.pass ? 'text-zinc-200' : 'text-rose-300'}>
-          {red ? `${dps(red.dps)} DPS` : 'not measured'}
-        </dd>
-      </div>
-      <div>
-        <dt className="text-[10px] uppercase tracking-wide text-zinc-600">pinnacle</dt>
-        <dd className={pinnacle?.pass ? 'text-zinc-200' : 'text-rose-300'}>
-          {pinnacle ? `${dps(pinnacle.dps)} DPS` : 'not measured'}
-        </dd>
-      </div>
-    </dl>
-  );
+  const medal = presentableMedal(build, build.medal);
+  return {
+    classLine: `${build.class} / ${titleCase(build.ascendancyId)}`,
+    name: build.name,
+    href: `./build.html#build=${build.id}`,
+    subtitle: build.mainSkill,
+    summary: build.summary,
+    chips: build.chips,
+    image: `./builds/${build.id}.webp`,
+    badge: medal ? <MedalBadge medal={medal} small /> : <span aria-hidden="true" className="block h-7 w-7" />,
+    metrics: [
+      {
+        label: 'red maps',
+        value: red ? `${dps(red.dps)} DPS` : 'not measured',
+        compactValue: red ? dps(red.dps) : '—',
+        passed: red?.pass,
+      },
+      {
+        label: 'pinnacle',
+        value: pinnacle ? `${dps(pinnacle.dps)} DPS` : 'not measured',
+        compactValue: pinnacle ? dps(pinnacle.dps) : '—',
+        passed: pinnacle?.pass,
+      },
+    ],
+  };
 }
 
 export function BuildCard({ build }: { build: BuildIndexEntry }) {
-  const href = `./build.html#build=${build.id}`;
-  const medal = presentableMedal(build, build.medal);
-  return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-ink-700 bg-ink-900/40 p-4">
-      <Backdrop build={build} />
-      <div className="relative flex flex-1 flex-col">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-              {build.class} / {titleCase(build.ascendancyId)}
-            </p>
-            <h2 className="mt-1 text-lg font-semibold leading-tight text-white">
-              <a href={href} className="underline-offset-4 hover:underline">
-                {build.name}
-              </a>
-            </h2>
-            <p className="mt-0.5 text-[11px] text-zinc-500">{build.mainSkill}</p>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            {medal ? (
-              <MedalBadge medal={medal} small />
-            ) : (
-              <span aria-hidden="true" className="block h-7 w-7" />
-            )}
-          </div>
-        </div>
-
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">{build.summary}</p>
-
-        {build.chips && <BuildChips chips={build.chips} />}
-
-        <DamagePair build={build} />
-      </div>
-    </article>
-  );
+  return <CatalogueCard model={cardModel(build)} />;
 }
 
 export function BuildRow({ build }: { build: BuildIndexEntry }) {
-  const href = `./build.html#build=${build.id}`;
-  const medal = presentableMedal(build, build.medal);
-  return (
-    <article className="group relative overflow-hidden rounded-lg border border-ink-700 bg-ink-900/40">
-      <Backdrop build={build} />
-      <div className="relative flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-        <div className="flex items-center gap-3 sm:w-16 sm:shrink-0">
-          {medal ? (
-            <MedalBadge medal={medal} small />
-          ) : (
-            <span aria-hidden="true" className="block h-7 w-7" />
-          )}
-        </div>
-        <div className="min-w-0 flex-1">
-          <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-            {build.class} / {titleCase(build.ascendancyId)}
-          </p>
-          <h2 className="mt-0.5 text-base font-semibold leading-tight text-white">
-            <a href={href} className="underline-offset-4 hover:underline">
-              {build.name}
-            </a>
-          </h2>
-          <p className="mt-0.5 text-[11px] text-zinc-500">{build.mainSkill}</p>
-          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-500">{build.summary}</p>
-          <div className="mt-1.5 flex flex-wrap items-center gap-2">
-            {build.chips && <BuildChips chips={build.chips} bare />}
-            <DamagePair build={build} compact />
-          </div>
-        </div>
-      </div>
-    </article>
-  );
+  return <CatalogueRow model={cardModel(build)} />;
 }
 
 function ViewIcon({ view }: { view: CatalogueView }) {
@@ -249,7 +166,7 @@ function FilterRow({
   );
 }
 
-export default function BuildsPage() {
+function Poe1BuildsPage() {
   // A build that has not passed every checkpoint is not in the catalogue (R10);
   // its own page still shows the named failures.
   const published = BUILDS.filter((build) => build.status === 'verified');
@@ -473,4 +390,10 @@ export default function BuildsPage() {
       <SiteFooter />
     </div>
   );
+}
+
+export default function BuildsPage() {
+  return pageGame(window.location.search) === 'poe2'
+    ? <Poe2GuidesPage />
+    : <Poe1BuildsPage />;
 }

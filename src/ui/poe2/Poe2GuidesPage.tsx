@@ -3,7 +3,10 @@ import buildIndex from '../../generated/poe2/builds/index.json';
 import SiteFooter from '../SiteFooter.tsx';
 import SiteHeader from '../SiteHeader.tsx';
 import { PageHeading } from '../PageHeading.tsx';
+import { buildGuideTitle } from '../buildTitle.ts';
 import StepPicker from '../build/StepPicker.tsx';
+import BuildChips from '../build/BuildChips.tsx';
+import { CatalogueCard, CatalogueRow } from '../build/CatalogueCard.tsx';
 import {
   POE2_SUPPORTED_CLASSES,
   POE2_PRODUCTION_VERSION,
@@ -166,6 +169,19 @@ export function Poe2Ratings({ build }: { build: Poe2BuildArtifact }) {
   );
 }
 
+function Poe2BuildChips({ build }: { build: Poe2BuildArtifact }) {
+  return (
+    <BuildChips
+      ariaLabel="Build tags"
+      chips={[
+        { kind: 'note', label: build.class },
+        ...(build.ascendancy ? [{ kind: 'note' as const, label: build.ascendancy }] : []),
+        ...build.skills.slice(0, 2).map((skill) => ({ kind: 'note' as const, label: skill.name })),
+      ]}
+    />
+  );
+}
+
 /**
  * The guide introduction. Authored artifact data covers ratings, review and the
  * per-step descriptions/notes; there is no authored summary, pros/cons or play
@@ -325,94 +341,58 @@ export function Poe2Changelog() {
   );
 }
 
-/** One verified catalogue card, styled like the PoE 1 catalogue card. */
-function Poe2BuildChips({ build }: { build: Poe2BuildArtifact }) {
-  const chips = [
-    { kind: 'class', label: build.class },
-    ...(build.ascendancy ? [{ kind: 'ascendancy', label: build.ascendancy }] : []),
-    ...build.skills.slice(0, 2).map((skill) => ({ kind: 'skill', label: skill.name })),
-  ];
-  return (
-    <ul aria-label="Build tags" className="mt-2 flex flex-wrap gap-1.5">
-      {chips.map((chip) => (
-        <li key={`${chip.kind}-${chip.label}`}>
-          <span className="inline-flex items-center rounded border border-ink-600 bg-ink-900/70 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-zinc-400">
-            {chip.label}
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export function Poe2GuideCard({ build, draft = false }: { build: Poe2BuildArtifact; draft?: boolean }) {
-  const href = `#build=${encodeURIComponent(build.id)}`;
   const damage = measuredPoe2Stages(build);
   return (
-    <article className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-ink-900/40 p-4 transition-colors hover:border-gold-400/40 ${draft ? 'border-amber-500/25' : 'border-ink-700'}`} data-testid="poe2-guide-card">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-gold-400/[0.04] via-transparent to-ink-950/30 opacity-70 transition-opacity duration-300 group-hover:opacity-100" />
-      <div className="relative flex flex-1 flex-col">
-      <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-        {build.class}{build.ascendancy ? ` / ${build.ascendancy}` : ''}
-      </p>
-      <h2 className="mt-1 text-lg font-semibold leading-tight text-white">
-        <a href={href} className="underline-offset-4 hover:underline">
-          {build.name}
-        </a>
-      </h2>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">
-        {build.skills.map((skill) => skill.name).join(' · ')}
-      </p>
-      <Poe2BuildChips build={build} />
-      {damage.length > 0 && (
-        <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-ink-700 pt-3 text-xs">
-          {damage.map(({ id, label, dps: value }) => (
-            <div key={id}>
-              <dt className="text-[10px] uppercase tracking-wide text-zinc-600">{label}</dt>
-              <dd className="text-zinc-200">{formatDps(value)} Hit DPS</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-      </div>
-    </article>
+    <CatalogueCard
+      model={{
+        classLine: `${build.class}${build.ascendancy ? ` / ${build.ascendancy}` : ''}`,
+        name: build.name,
+        href: `./build.html?game=poe2#build=${encodeURIComponent(build.id)}`,
+        summary: build.skills.map((skill) => skill.name).join(' · '),
+        chips: [
+          { kind: 'note', label: build.class },
+          ...(build.ascendancy ? [{ kind: 'note' as const, label: build.ascendancy }] : []),
+          ...build.skills.slice(0, 2).map((skill) => ({ kind: 'note' as const, label: skill.name })),
+        ],
+        chipsLabel: 'Build tags',
+        metrics: damage.map((stage) => ({
+          label: stage.label,
+          value: `${formatDps(stage.dps)} Hit DPS`,
+          compactValue: `${formatDps(stage.dps)} DPS`,
+        })),
+        draft,
+        testId: 'poe2-guide-card',
+      }}
+    />
   );
 }
 
 /** The list layout, mirroring the PoE 1 catalogue row. */
 export function Poe2GuideRow({ build, draft = false }: { build: Poe2BuildArtifact; draft?: boolean }) {
-  const href = `#build=${encodeURIComponent(build.id)}`;
   const damage = measuredPoe2Stages(build);
   return (
-    <article className={`group relative overflow-hidden rounded-lg border bg-ink-900/40 ${draft ? 'border-amber-500/25' : 'border-ink-700'}`} data-testid="poe2-guide-row">
-      <div className="relative flex flex-col gap-3 p-4">
-        <div className="min-w-0 flex-1">
-          <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-            {build.class}{build.ascendancy ? ` / ${build.ascendancy}` : ''}
-          </p>
-          <h2 className="mt-0.5 text-base font-semibold leading-tight text-white">
-            <a href={href} className="underline-offset-4 hover:underline">
-              {build.name}
-            </a>
-          </h2>
-          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-500">
-            {build.skills.map((skill) => skill.name).join(' · ')}
-          </p>
-          <div className="mt-1.5 flex flex-wrap items-center gap-2">
-            <Poe2BuildChips build={build} />
-            {damage.length > 0 && (
-              <p className="flex flex-wrap items-baseline gap-x-2 text-[11px] text-zinc-500">
-                {damage.map(({ id, label, dps: value }) => (
-                  <span key={id}>
-                    {label} <span className="text-zinc-200">{formatDps(value)} DPS</span>
-                  </span>
-                ))}
-              </p>
-            )}
-          </div>
-        </div>
-      </div>
-    </article>
+    <CatalogueRow
+      model={{
+        classLine: `${build.class}${build.ascendancy ? ` / ${build.ascendancy}` : ''}`,
+        name: build.name,
+        href: `./build.html?game=poe2#build=${encodeURIComponent(build.id)}`,
+        subtitle: build.skills.map((skill) => skill.name).join(' · '),
+        chips: [
+          { kind: 'note', label: build.class },
+          ...(build.ascendancy ? [{ kind: 'note' as const, label: build.ascendancy }] : []),
+          ...build.skills.slice(0, 2).map((skill) => ({ kind: 'note' as const, label: skill.name })),
+        ],
+        chipsLabel: 'Build tags',
+        metrics: damage.map((stage) => ({
+          label: stage.label,
+          value: `${formatDps(stage.dps)} Hit DPS`,
+          compactValue: `${formatDps(stage.dps)} DPS`,
+        })),
+        draft,
+        testId: 'poe2-guide-row',
+      }}
+    />
   );
 }
 
@@ -502,17 +482,20 @@ const TOGGLE_OFF = 'border-ink-600 bg-ink-900/60 text-zinc-400 hover:border-ink-
  */
 export function Poe2CatalogueControls({
   builds,
+  draftBuild,
   state,
   onChange,
   visibleCount,
 }: {
   builds: readonly Poe2BuildArtifact[];
+  draftBuild?: Poe2BuildArtifact;
   state: Poe2CatalogueState;
   onChange: (next: Poe2CatalogueState) => void;
   visibleCount: number;
 }) {
-  const classes = builds.length > 0
-    ? poe2CatalogueClasses(builds)
+  const filterableBuilds = draftBuild ? [...builds, draftBuild] : builds;
+  const classes = filterableBuilds.length > 0
+    ? poe2CatalogueClasses(filterableBuilds)
     : [...POE2_SUPPORTED_CLASSES];
   const toggleClass = (name: string) => {
     const selected = state.classes.includes(name)
@@ -548,7 +531,7 @@ export function Poe2CatalogueControls({
 
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <span className="text-[10px] text-zinc-600" data-testid="poe2-catalogue-count">
-            {visibleCount}/{builds.length} shown
+            {visibleCount}/{filterableBuilds.length} shown
           </span>
           <div className="flex overflow-hidden rounded border border-ink-600" role="group" aria-label="Layout">
             {(['cards', 'list'] as const).map((view) => (
@@ -591,7 +574,7 @@ export function Poe2CatalogueControls({
               <button
                 key={name}
                 type="button"
-                disabled={builds.length === 0}
+                disabled={filterableBuilds.length === 0}
                 aria-pressed={state.classes.includes(name)}
                 onClick={() => toggleClass(name)}
                 className={`rounded-full border px-2 py-0.5 text-[11px] transition-colors ${
@@ -844,7 +827,8 @@ export default function Poe2GuidesPage() {
   const selected = builds.find((build) => build.id === route.buildId) ??
     (route.buildId === localDraftBuildId ? localDraftBuild : undefined);
   const isLocalDraftRoute = Boolean(localDraftBuildId) && route.buildId === localDraftBuildId;
-  const availableClasses = poe2CatalogueClasses(builds);
+  const filterableBuilds = localDraftBuild ? [...builds, localDraftBuild] : builds;
+  const availableClasses = poe2CatalogueClasses(filterableBuilds);
   const effectiveControls: Poe2CatalogueState = {
     ...catalogueControls,
     classes: catalogueControls.classes.filter((name) => availableClasses.includes(name)),
@@ -853,6 +837,13 @@ export default function Poe2GuidesPage() {
     filterPoe2Builds(builds, effectiveControls),
     effectiveControls.direction,
   );
+  const visibleDraftBuild = localDraftBuild &&
+    filterPoe2Builds([localDraftBuild], effectiveControls).length > 0
+    ? localDraftBuild
+    : undefined;
+  useEffect(() => {
+    document.title = selected ? buildGuideTitle(selected.name) : 'Builds · ExileFoundry';
+  }, [selected]);
   useEffect(() => {
     if (!import.meta.env.DEV) {
       setLocalDraftBuild(undefined);
@@ -968,16 +959,17 @@ export default function Poe2GuidesPage() {
           )}
           <Poe2CatalogueControls
             builds={builds}
+            draftBuild={localDraftBuild}
             state={effectiveControls}
             onChange={setCatalogueControls}
-            visibleCount={visibleBuilds.length}
+            visibleCount={visibleBuilds.length + (visibleDraftBuild ? 1 : 0)}
           />
           <Poe2Catalogue
             builds={visibleBuilds}
             view={effectiveControls.view}
             loading={catalogueLoading}
             error={catalogueError}
-            draftBuild={localDraftBuild}
+            draftBuild={visibleDraftBuild}
           />
         </main>
       )}
