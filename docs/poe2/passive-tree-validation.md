@@ -1,14 +1,17 @@
 # PoE 2 passive-tree topology validation
 
-Status: **implemented offline validation slice** for issue
+Status: **implemented offline validation and verifier integration** for issue
 [#67](https://github.com/lordgreg/exilefoundry/issues/67) (partial; #67 remains
-blocked downstream).
+blocked downstream by route-comparison evidence and supported available-point
+validation).
 
 This slice adds a bounded, offline passive-tree topology validator. It validates
 the exact tree embedded in the pinned production PoB2 source and a proposed
 allocation against it. This keeps tree inputs aligned with the measurement
-oracle. A separate authored progression helper validates checkpoint topology,
-weapon-set assignment coverage, and explicit reviewed evidence for removals.
+oracle. The build verifier now runs the authored progression helper over every
+measured checkpoint, including draft measurements, so measured allocations,
+weapon-set assignments, checkpoint order/kind and declared respec evidence are
+checked together. It does not establish a point budget or live-client legality.
 
 ## Pinned source contract
 
@@ -23,6 +26,16 @@ PoB2 embedded PoE 2 passive-tree source:
 | Git blob SHA-1 | `61655e3c4c1753f057e0cdfdfc1dfa75e75a7a3c` |
 | Byte length | `1910409` |
 | Expected classes / nodes / shared class-start nodes | `8` / `4914` / `6` |
+
+The committed browser geometry artifact
+(`src/generated/poe2/tree-geometry.json`) is pinned separately by git blob SHA-1
+and byte length in the same contract. The verifier rebuilds its allocation graph
+from that committed artifact and reads no upstream tree or network source during
+verification. The geometry `game`, `gameVersion`, `pobCommit` and
+`sourceBlobSha1` fields must match the tree contract and the approved production
+contract, and the class table must match the approved class list. Regenerating
+the geometry requires updating `geometry.blobSha1` and `geometry.byteLength` in
+the same commit; verification fails closed otherwise.
 
 The validator computes Git's blob object hash (`blob <byteLength>\0<sha1>`)
 over the source bytes and compares it with the pinned value. It normalizes PoB's
@@ -84,16 +97,30 @@ Progression (`scripts/poe2/tree/progression.mjs`):
   `reviewed: true`.
 - Reports point budget as `unknown` and makes no global-optimality claim.
 
+Verifier integration (`scripts/poe2/builds/verify.mjs`):
+
+- Rebuilds the tree source view from the pinned committed geometry, then runs
+  `validateProgression` over the oracle-returned allocations and weapon-set
+  assignments for every measured checkpoint, in authored order.
+- Requires checkpoint inputs to cover every authored step exactly once in
+  authored order, requires strictly increasing authored `order` values, and
+  rejects unsupported checkpoint kinds.
+- Applies to draft measurements too. Drafts remain unpromoted and unevaluated
+  by gates; tree validation is not a promotion path.
+- Reports topology/progression errors with the seed file and checkpoint ID.
+
 ## Explicit offline and scope limits
 
-This slice performs **no network requests**, invokes **no PoB2 oracle**, and
-downloads **no data**. The validator and the test suite are offline-only: the
-tests run the algorithm against synthetic fixtures and do not touch the live
-game or the pinned snapshot.
+The tree validation, geometry loader and their tests perform **no network
+requests**, invoke **no PoB2 oracle**, and download **no data**; they read only
+committed inputs. Checkpoint measurement remains the verifier's existing oracle
+step and is unchanged. The tree tests run the algorithm against synthetic
+sources or the committed geometry and do not touch the live game or download the
+pinned snapshot.
 
 The pinned-source smoke check in [Usage](#usage) is the single deliberate
-exception and is **manual** (maintainer-run, explicit download to a temp path).
-No test, script default or library entry point performs network access.
+network exception and is **manual** (maintainer-run, explicit download to a temp
+path). No test, script default or library entry point performs network access.
 
 The following are explicitly **not** validated by this slice and must not be
 claimed from its output:
@@ -101,15 +128,28 @@ claimed from its output:
 - Available point budgets (reported as unknown).
 - Exact pinned-source evidence is limited: `QuestRewards` defines weapon-set
   passive points, but it does not establish an ordinary passive-point budget.
+  The verifier does not add a point-budget rule; `pointCounts` and `level` from
+  the oracle are not sufficient to prove quest, weapon-set or `ExtraPoints`
+  scope.
 - Whether quests, respec points, or other in-game resources make a cited respec
   available. Reviewed evidence is an explicit input, not proof of game legality.
 - Optimality or a globally best tree path (no global-optimality claim).
-- Whether a progression was measured by the oracle or matches gameplay/
-  calibration evidence.
+- Whether a progression matches gameplay or calibration evidence beyond the
+  recorded oracle checkpoint allocation.
 - Measured-vs-published equivalence.
-- Representative external builds.
-- Verifier/oracle integration and representative external route comparisons.
+- Representative external builds and route comparisons.
+- Supported available-point validation.
 - Global optimality (related issue: #39).
+
+## Route comparison evidence and remaining limit
+
+The existing Spark candidate comparison records pinned PoB2 codes, measurement
+hashes and the measured Chronomancer/Stormweaver candidate results in
+[`spark-sorceress-candidate.md`](./spark-sorceress-candidate.md) and
+[`spark-sorceress-ascendancy-comparison.json`](../../src/poe2/builds/experiments/spark-sorceress-ascendancy-comparison.json).
+It is a comparison among authored candidate routes, not evidence that either is
+globally optimal. No representative external-build route comparison is
+currently documented; that remains open work for #67.
 
 ## Usage
 
@@ -151,20 +191,31 @@ Library entry points live in `scripts/poe2/tree/validate.mjs`
 (`validateSourceStructure`, `validateSourceFile`, `validateAllocation`,
 `validatePair`) and are exercised offline.
 
-The verifier should pass its already validated `source` view plus explicit
-authored data to `validateProgression({ class, ascendancy, orderedCheckpoints },
-source)`. Each checkpoint has `id`, `kind`, `allocatedNodeIds`,
-`weaponSetAssignments: [{ weaponSet, nodeIds }]`, and optional
-`respecEvidence: [{ nodeId, reviewed: true, ... }]`. Node IDs may be strings or
-safe integers; numeric IDs normalize to strings at the validation boundary.
-Other ID types fail validation rather than being coerced. This helper is not wired
-into the build verifier and does not establish oracle measurement or gameplay/
-calibration evidence.
+The verifier loads the committed geometry through
+`scripts/poe2/tree/geometry-source.mjs`, which checks the geometry git blob pin
+and production scope, then rebuilds the validated `source` view. It calls
+`validateProgression({ class, ascendancy, orderedCheckpoints }, source)` with
+the oracle-returned allocations and the authored step order. Each checkpoint has
+`id`, `kind`, `allocatedNodeIds`, `weaponSetAssignments:
+[{ weaponSet, nodeIds }]`, and optional `respecEvidence: [{ nodeId, reviewed:
+true, ... }]`. Node IDs may be strings or safe integers; numeric IDs normalize to
+strings inside `validateProgression`, so the verifier does not call
+`validateAllocation` with raw numeric IDs. Other ID types fail validation rather
+than being coerced.
+
+`respecEvidence` is a reviewed declaration attached to an authored step. It is
+not proof that the live client grants the respec, and the verifier still reports
+`pointBudget: 'unknown'` and `globalOptimality: 'not-claimed'`.
 
 ## Tests and fixtures
 
 - Tests: `node --test scripts/poe2/tree/validate.test.mjs` (18 tests, all passing).
 - Progression tests: `node --test scripts/poe2/tree/progression.test.mjs`.
+- Verifier integration tests: `node --test scripts/poe2/builds/verify.test.mjs`
+  cover the committed Spark draft progression, disconnected allocation, foreign
+  ascendancy, missing/invalid weapon-set assignment, undeclared and declared
+  node removal, geometry blob/scope pin mismatch, authored-order enforcement and
+  a small injected source view.
 - Rendering evidence: `node --test scripts/poe2/tree/render-evidence.test.mjs`
   includes a bounded 2,000-node synthetic topology fixture; it does not measure
   or establish algorithmic complexity.
@@ -209,11 +260,14 @@ targets. No rendering optimization was made based on the DOM count.
 - Validation fixtures use small class/node/root-edge counts and inject
   expectations instead of relying on pinned production counts. The separate
   geometry test covers a bounded 2,000-node synthetic topology, not production
-  performance or algorithmic complexity.
+  performance or algorithmic complexity. The verifier integration reads the
+  committed geometry only; its topology tests inject a small source view.
 - The pinned PoB source itself was verified offline (hash and structure)
   during development; no live-game or client validation is claimed here. The
   maintainer-run pinned-source smoke check (see [Usage](#usage)) re-verifies a
-  downloaded pinned snapshot on demand; normal tests stay offline and
-  synthetic-only.
-- #67 remains partially blocked; this slice unblocks only the offline topology
-  prerequisite.
+  downloaded pinned snapshot on demand; normal tests stay offline.
+- #67 remains partial. This slice wires offline topology, weapon-set and
+  declared-respec checks into verification, but representative external route
+  comparisons and supported available-point validation remain open. Point
+  budget stays `unknown`, and no live-client legality or global-optimality
+  claim follows from passing verification.

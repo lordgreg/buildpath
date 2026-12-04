@@ -64,6 +64,11 @@ export type Poe2AttributeRequirement = Poe2Requirement & {
 export type Poe2ResourceRequirement = Poe2Requirement & {
   resource: string;
 };
+export interface Poe2RespecEvidence {
+  nodeId: string | number;
+  reviewed: true;
+  evidence?: string;
+}
 export type Poe2ProgressionStep = {
   id: string;
   order: number;
@@ -71,7 +76,10 @@ export type Poe2ProgressionStep = {
   description: string;
   gates?: Array<{ metric: string; category: string; minimum: number }>;
   expectedNodeIds?: number[];
+  expectedGemNames?: string[];
+  expectedEquipmentNames?: string[];
   expectedWeaponSetAssignments?: Array<{ weaponSet: 1 | 2; nodeIds: number[] }>;
+  respecEvidence?: Poe2RespecEvidence[];
   pobCode?: string;
   notes?: string;
 } & (

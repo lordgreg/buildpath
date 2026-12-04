@@ -10,5 +10,10 @@
     "classes": 8,
     "nodes": 4914,
     "rootEdges": 6
+  },
+  "geometry": {
+    "path": "src/generated/poe2/tree-geometry.json",
+    "blobSha1": "162a94ef14d33996a1c06333ff1771f4b1cdbbc1",
+    "byteLength": 2697107
   }
 }
