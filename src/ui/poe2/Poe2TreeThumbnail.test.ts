@@ -11,6 +11,7 @@ import {
   passiveNodeClassification,
   StageLegend,
   WeaponSetLegend,
+  Poe2AscendancyPanel,
 } from './Poe2TreeThumbnail.tsx';
 import Poe2TreeThumbnail from './Poe2TreeThumbnail.tsx';
 import {
@@ -33,7 +34,10 @@ interface FixtureNode {
   keystone: boolean;
 }
 
-const geometry = treeGeometryJson as unknown as { nodes: readonly FixtureNode[] };
+const geometry = treeGeometryJson as unknown as {
+  nodes: readonly FixtureNode[];
+  edges: readonly [string, string][];
+};
 const positioned = geometry.nodes.filter((node) => node.x !== null && node.y !== null);
 const [first, second, third] = positioned;
 const mounted: Array<{ host: HTMLDivElement; root: Root }> = [];
@@ -179,6 +183,46 @@ describe('passiveNodeClassification', () => {
 });
 
 describe('PoE 2 rendered passive tree interaction', () => {
+  it('renders pinned Chronomancer nodes and marks the checkpoint selection', async () => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    mounted.push({ host, root });
+    await act(async () => {
+      root.render(createElement(Poe2AscendancyPanel, {
+        ascendancy: 'Chronomancer',
+        selectedNodeIds: [1579],
+      }));
+    });
+    for (let attempt = 0; attempt < 20 && !host.querySelector('[data-ascendancy="Chronomancer"]'); attempt += 1) {
+      await act(async () => new Promise((resolve) => setTimeout(resolve, 10)));
+    }
+
+    expect(host.textContent).toContain('Chronomancer');
+    expect(host.textContent).toContain('Cooldown Recovery Rate');
+    expect(host.querySelector('svg[aria-label="Chronomancer ascendancy node connections"]')).not.toBeNull();
+    expect(host.querySelectorAll('svg[aria-label="Chronomancer ascendancy node connections"] line').length).toBeGreaterThan(0);
+    expect(host.querySelector('[data-node-id="1579"]')?.getAttribute('data-selected')).toBe('true');
+    expect(host.textContent).toContain('1 selected node');
+  });
+
+  it('colors the connected allocation path and distinguishes newly allocated links', async () => {
+    const edge = geometry.edges.find(([from, to]) =>
+      positioned.some((node) => node.id === from) &&
+      positioned.some((node) => node.id === to),
+    )!;
+    const host = await mountTree({ nodes: edge, previousNodes: [] });
+    const lines = [...host.querySelectorAll('svg line')];
+    const linked = lines.find((line) =>
+      line.getAttribute('x1') === String(positioned.find((node) => node.id === edge[0])!.x) &&
+      line.getAttribute('y1') === String(positioned.find((node) => node.id === edge[0])!.y) &&
+      line.getAttribute('x2') === String(positioned.find((node) => node.id === edge[1])!.x) &&
+      line.getAttribute('y2') === String(positioned.find((node) => node.id === edge[1])!.y),
+    );
+
+    expect(linked?.getAttribute('stroke')).toBe('#4ade80');
+  });
+
   it('exposes zoom, Fit and All controls that update the accessible tree view', async () => {
     const host = await mountTree({ nodes: [first!.id, second!.id] });
     const svg = host.querySelector<SVGSVGElement>('svg[role="group"]')!;

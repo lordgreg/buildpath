@@ -22,7 +22,11 @@ vi.mock('./Poe2TreeThumbnail.tsx', () => {
     },
     `Allocated nodes: ${nodes.join(', ')}`,
   );
-  return { default: MockTreeThumbnail, Poe2TreeThumbnail: MockTreeThumbnail };
+  return {
+    default: MockTreeThumbnail,
+    Poe2TreeThumbnail: MockTreeThumbnail,
+    Poe2AscendancyPanel: () => createElement('div', null, 'Ascendancy fixture'),
+  };
 });
 
 import {
@@ -31,6 +35,7 @@ import {
   Poe2PobCodeDiagnostics,
 } from './Poe2GuideStage.tsx';
 import draftReport from '../../poe2/builds/verification/spark-sorceress-chronomancer-draft.json';
+import type { Poe2CheckpointEvidence } from '../../poe2/builds/catalogue.ts';
 
 const mounted: Array<{ host: HTMLDivElement; root: Root }> = [];
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
@@ -65,11 +70,21 @@ const steps = [
 const campaignCode = draftReport.checkpoints[0].pobCode;
 const endgameCode = draftReport.checkpoints[1].pobCode;
 
-const checkpoints = [
+const checkpoints: Poe2CheckpointEvidence[] = [
   {
     id: 'campaign-level-42',
     passed: false,
-    measurements: { hitDps: 112.66, life: 1023, intelligence: 95 },
+    measurements: {
+      hitDps: 112.66,
+      life: 1023,
+      intelligence: 95,
+      strength: 7,
+      dexterity: 7,
+      ehp: 2513.776,
+      fireResist: 75,
+      coldResist: 75,
+      lightningResist: 75,
+    },
     allocatedNodeIds: [1579, 1755],
     weaponSetAssignments: [{ weaponSet: 1 as const, nodeIds: [] as number[] }, { weaponSet: 2 as const, nodeIds: [] as number[] }],
     codeSha256: '8c64fb8ec878cf9c95956859acb3816cd527edea7432cca68f32ad864cb89421',
@@ -136,7 +151,7 @@ describe('PoE 2 stage panel', () => {
     expect(text).toContain("Hexer's Robe");
     expect(text).toContain('+1 to Level of all Spell Skills');
     expect(text).toContain('+80 to maximum Life');
-    expect(text).toContain('Measured values');
+    expect(text).toContain('Gate report · measured values');
     expect(text).toContain('112.66');
     expect(text).toContain('1023');
     expect(text).toContain('95');
@@ -144,13 +159,11 @@ describe('PoE 2 stage panel', () => {
     expect(text).not.toContain('157 required');
     expect(text).toContain('2 authored requirements do not match this checkpoint');
     expect(host.querySelector('[data-tree-label="campaign-level-42 passive tree"]')).not.toBeNull();
-    const details = [...host.querySelectorAll('details')];
-    expect(details.find((entry) => entry.textContent?.includes('Developer diagnostics'))?.open).toBe(false);
-    // Authored checkpoint notes belong in the normal reading flow.
-    expect(text).toContain('Checkpoint notes');
-    expect(text).toContain('Raw campaign metrics and node IDs');
+    // Internal checkpoint notes and hashes stay out of the reader flow.
+    expect(text).not.toContain('Checkpoint notes');
+    expect(text).not.toContain('Raw campaign metrics and node IDs');
     expect(text).toContain('Copy PoB2 code');
-    expect(text).toContain('Checkpoint provenance');
+    expect(text).not.toContain('Checkpoint provenance');
     // A draft checkpoint has no gate checks: it is not gate-evaluated, not failed.
     const measured = host.querySelector('[data-testid="poe2-measured-values"]');
     expect(measured?.getAttribute('data-gate-state')).toBe('not-evaluated');
@@ -159,6 +172,9 @@ describe('PoE 2 stage panel', () => {
     expect(text).toContain('this is not a gate failure');
     // Known attributes are not discarded from the measured table.
     expect(measured?.querySelector('[data-metric="intelligence"]')?.textContent).toContain('95');
+    expect(measured?.querySelector('[data-metric="ehp"]')?.textContent).toContain('2514');
+    expect(measured?.querySelector('[data-metric="fireResist"]')?.textContent).toContain('75%');
+    expect(measured?.querySelector('[data-metric="life"]')?.textContent).toContain('Maximum life');
   });
 
   it('renders checkpoint gate targets and measured values from the selected checkpoint only', async () => {
@@ -179,7 +195,8 @@ describe('PoE 2 stage panel', () => {
     });
     const text = host.textContent ?? '';
     expect(text).toContain('Goals this step');
-    expect(text).toContain('Life ≥ 1000');
+    expect(text).toContain('Maximum life ≥ 1000');
+    expect(text).toContain('measured 1023');
     expect(text).toContain('Hit DPS ≥ 200');
     expect(text).toContain('1 gate failure');
     const measured = host.querySelector('[data-testid="poe2-measured-values"]');
@@ -273,30 +290,28 @@ describe('PoE 2 stage panel', () => {
     expect(host.textContent).toContain('PoE 2 gem colour and attribute metadata is not available');
   });
 
-  it('keeps the exact code and provenance accessible when diagnostics are hidden', async () => {
+  it('keeps the exact matching code in the Path of Building section without exposing diagnostics', async () => {
     const { host } = mount(createElement(Poe2StagePanel, {
       step: { ...steps[0], pobCode: campaignCode },
       checkpoint: checkpoints[0],
       inflate: (bytes) => inflateSync(bytes),
-      showDiagnostics: false,
     }));
     await act(async () => {
       await flushPromises();
     });
     const text = host.textContent ?? '';
     expect(text).toContain('Copy PoB2 code');
-    expect(text).toContain('Checkpoint provenance');
-    expect(text).toContain('PoB2 code SHA-256');
-    expect(text).toContain('Checkpoint notes');
+    expect(text).not.toContain('Checkpoint provenance');
+    expect(text).not.toContain('PoB2 code SHA-256');
+    expect(text).not.toContain('Checkpoint notes');
     expect(text).not.toContain('Developer diagnostics');
   });
 
-  it('keeps the exact code and provenance accessible when the code cannot be decoded', async () => {
+  it('keeps the matching code available on decode failure while withholding evidence hashes', async () => {
     const { host } = mount(createElement(Poe2StagePanel, {
       step: { ...steps[0], pobCode: 'invalid-code!!!' },
       checkpoint: { ...checkpoints[0], pobCode: 'invalid-code!!!' },
       inflate: (bytes) => inflateSync(bytes),
-      showDiagnostics: false,
     }));
     await act(async () => {
       await flushPromises();
@@ -304,8 +319,8 @@ describe('PoE 2 stage panel', () => {
     const text = host.textContent ?? '';
     expect(text).toContain('Could not validate');
     expect(text).toContain('Copy PoB2 code');
-    expect(text).toContain('Checkpoint provenance');
-    expect(text).toContain('8c64fb8ec878cf9c95956859acb3816cd527edea7432cca68f32ad864cb89421');
+    expect(text).not.toContain('Checkpoint provenance');
+    expect(text).not.toContain('8c64fb8ec878cf9c95956859acb3816cd527edea7432cca68f32ad864cb89421');
     expect(text).not.toContain('Siphoning Wand');
   });
 
@@ -499,18 +514,39 @@ describe('PoE 2 tree comparison', () => {
 });
 
 describe('PoE 2 checkpoint diagnostics', () => {
-  it('renders expandable developer diagnostics with hashes and raw IDs', () => {
+  it('keeps notes, hashes and raw IDs in a quiet expandable diagnostics section', () => {
     const markup = renderToStaticMarkup(createElement(Poe2PobCodeDiagnostics, {
-      step: { id: 'campaign-level-42', pobCode: campaignCode },
+      step: { id: 'campaign-level-42', pobCode: campaignCode, notes: 'Raw campaign metrics and node IDs belong in diagnostics.' },
       checkpoint: checkpoints[0],
     }));
     expect(markup).toContain('Developer diagnostics');
-    expect(markup).toContain('Code SHA-256');
-    expect(markup).toContain('Input SHA-256');
+    expect(markup).toContain('Checkpoint provenance');
+    expect(markup).toContain('Raw campaign metrics and node IDs belong in diagnostics.');
+    expect(markup).toContain('PoB2 code SHA-256');
+    expect(markup).toContain('Measurement input SHA-256');
     expect(markup).toContain('8c64fb8ec878cf9c95956859acb3816cd527edea7432cca68f32ad864cb89421');
     expect(markup).toContain('Allocated node IDs');
     expect(markup).toContain('1579, 1755');
     expect(markup).toContain('PoB2 build code');
+  });
+
+  it('shows explicit TBD goals and attributes for an unmeasured outline step', () => {
+    const { host } = mount(createElement(Poe2StagePanel, {
+      step: {
+        id: 'campaign-act-1',
+        trigger: 'Act 1',
+        description: 'TBD — campaign guidance has not been authored for Act 1.',
+        placeholder: true,
+      },
+      checkpoint: undefined,
+    }));
+    const text = host.textContent ?? '';
+    expect(text).toContain('Goals this step');
+    expect(text).toContain('TBD — step goals have not been authored.');
+    expect(text).toContain('Attributes to look for');
+    expect(text).toContain('TBD — no verified attribute requirements');
+    expect(text).toContain('Placeholder step');
+    expect(text).not.toContain('gate failure');
   });
 
   it('renders nothing when there are no diagnostics', () => {

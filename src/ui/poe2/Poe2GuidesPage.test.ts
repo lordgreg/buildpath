@@ -21,6 +21,7 @@ vi.mock('./Poe2TreeThumbnail.tsx', () => ({
     },
     `Allocated nodes: ${nodes.join(', ')}`,
   ),
+  Poe2AscendancyPanel: () => createElement('div', null, 'Ascendancy fixture'),
 }));
 
 import {
@@ -150,6 +151,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
 
     expect(markup).toContain('Uncalibrated draft');
     expect(markup).toContain('Chronomancer');
+    expect(host.querySelector('[aria-label="Build tags"]')).not.toBeNull();
     // Skills are derived from the exact checkpoint PoB2 code, not authored seed
     // metadata. Neither committed Spark code contains Inevitable Agony, so it is
     // not presented as a supported gem for either stage.
@@ -186,6 +188,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(stage?.querySelectorAll('[data-tree-label]')).toHaveLength(1);
     expect(stage?.querySelector('[data-tree-label]')?.getAttribute('data-tree-label'))
       .toBe('endgame-level-90 passive tree');
+    expect(stage?.querySelector('[data-tree-label]')?.getAttribute('data-tree-previous')).toContain('1579');
 
     const compareButton = [...stage!.querySelectorAll('button')]
       .find((button) => button.textContent === 'Compare passive tree stages');
@@ -297,7 +300,7 @@ describe('PoE 2 guide introduction and optional sections', () => {
     expect(markup).toContain('No authored pros are recorded for this PoE 2 guide yet.');
     expect(markup).toContain('No authored cons are recorded for this PoE 2 guide yet.');
     expect(markup).toContain('No authored overview text is recorded for this guide yet.');
-    expect(markup).toContain('No authored gameplay tags are recorded for this PoE 2 guide yet.');
+    expect(markup).not.toContain('No authored gameplay tags');
     expect(markup).toContain('More play notes');
     expect(markup).toContain('No authored leveling, mapping or bossing notes');
     // It may show factual scope, but no PoE 1 prose or invented recommendation.
@@ -353,11 +356,15 @@ describe('PoE 2 guide introduction and optional sections', () => {
     expect(markup).not.toContain('👍');
   });
 
-  it('shows the filter as unavailable and TBD without linking a builder', () => {
+  it('shows PoE 1-style filter option cards without implying PoE 2 filter support', () => {
     const markup = renderToStaticMarkup(createElement(Poe2Filter));
     expect(markup).toContain('Unavailable');
     expect(markup).toContain('TBD');
     expect(markup).not.toContain('filter.html');
+    expect(markup).toContain('Campaign');
+    expect(markup).toContain('Early mapping');
+    expect(markup).toContain('Endgame');
+    expect(markup).toContain('Bossing');
   });
 
   it('shows an honest empty changelog state', () => {
@@ -390,6 +397,9 @@ describe('PoE 2 verified catalogue card', () => {
     expect(markup).toContain('Sorceress / Chronomancer');
     expect(markup).toContain('Arc Sorceress');
     expect(markup).toContain('Arc · Orb of Storms');
+    expect(markup).toContain('aria-label="Build tags"');
+    expect(markup).toContain('Sorceress');
+    expect(markup).toContain('Chronomancer');
     expect(markup).toContain('2 measured checkpoints passed');
     expect(markup).toContain('Open guide');
     expect(markup).toContain('#build=arc-sorceress');
@@ -419,6 +429,23 @@ describe('PoE 2 catalogue verification states', () => {
     expect(markup).not.toContain('could not be fully validated');
   });
 
+  it('shows a visibly draft-only Spark card in development, outside the verified list', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Catalogue, {
+      builds: [],
+      loading: false,
+      error: [],
+      draftBuild: {
+        ...minimalArtifact,
+        id: 'spark-sorceress-chronomancer-draft',
+        name: 'Spark Sorceress · Chronomancer (Uncalibrated Draft)',
+      },
+    }));
+    expect(markup).toContain('Local draft · development only');
+    expect(markup).toContain('Spark Sorceress · Chronomancer');
+    expect(markup).toContain('Uncalibrated · local review only');
+    expect(markup).not.toContain('measured checkpoint passed');
+  });
+
   it('renders no guide count while loading', () => {
     const markup = renderToStaticMarkup(createElement(Poe2Catalogue, {
       builds: [],
@@ -432,7 +459,10 @@ describe('PoE 2 catalogue verification states', () => {
 
 describe('PoE 2 guide contents navigation', () => {
   it('nests tree, gear and gems under Guide and marks an active section', () => {
-    const { host } = mount(createElement(BuildGuide, { build: minimalArtifact }));
+    const { host } = mount(createElement(BuildGuide, {
+      build: minimalArtifact,
+      requestedStepId: 'campaign-act-1',
+    }));
     const contents = host.querySelector('nav[aria-label="Contents"]');
     expect(contents).not.toBeNull();
     const items = [...contents!.querySelectorAll('li')];
@@ -440,6 +470,13 @@ describe('PoE 2 guide contents navigation', () => {
     expect(label('Passive Tree')?.className).toContain('lg:pl-3');
     expect(label('Gear')?.className).toContain('lg:pl-3');
     expect(label('Gems')?.className).toContain('lg:pl-3');
+    expect(label('Ascendancy')?.className).toContain('lg:pl-3');
+    expect(host.textContent).toContain('Act 1');
+    expect(host.textContent).toContain('Act 2');
+    expect(host.textContent).toContain('Act 3');
+    expect(host.textContent).toContain('Mapping');
+    expect(host.textContent).toContain('Endgame');
+    expect(host.textContent).toContain('TBD — campaign guidance has not been authored');
     expect(label('Introduction')?.className).not.toContain('lg:pl-3');
     expect(contents!.querySelectorAll('a[aria-current="location"]').length).toBe(1);
     // No redundant catalogue breadcrumb or version prefix in the guide header.
@@ -448,6 +485,12 @@ describe('PoE 2 guide contents navigation', () => {
     // No PoE 1 1–10 methodology link on a PoE 2 1–5 guide.
     expect(host.textContent).not.toContain('RATINGS.md');
     expect(host.textContent).not.toContain('Rating methodology');
+    const text = host.textContent ?? '';
+    expect(text.indexOf('Changelog')).toBeLessThan(text.indexOf('Developer diagnostics'));
+    expect(text.indexOf('Developer diagnostics')).toBeLessThan(text.indexOf('Scope and limitations'));
+    const diagnostics = [...host.querySelectorAll('summary')]
+      .find((summary) => summary.textContent?.includes('Developer diagnostics'));
+    expect(diagnostics?.className).toContain('text-zinc-600');
   });
 
   it('shows validated stage DPS below the guide title with stage context only', () => {

@@ -11,7 +11,7 @@ import {
   type Poe2BuildIndex,
   type Poe2CatalogueResult,
 } from '../../poe2/builds/catalogue.ts';
-import { Poe2StagePanel } from './Poe2GuideStage.tsx';
+import { Poe2PobCodeDiagnostics, Poe2StagePanel } from './Poe2GuideStage.tsx';
 import { validateDraftGuideEvidence } from '../../poe2/builds/draft-evidence.ts';
 
 const generatedArtifacts = import.meta.glob('../../generated/poe2/builds/*.json', {
@@ -194,9 +194,6 @@ export function Poe2Introduction({ build, stepId }: { build: Poe2BuildArtifact; 
             ? 'No authored overview text is recorded for this guide yet. The verified checkpoint measurements are the guide; every number is traceable to the selected checkpoint.'
             : 'No authored overview text is recorded for this guide yet. This is uncalibrated draft evidence for local review: it is not gate-evaluated and is not in the verified catalogue.'}
         </p>
-        <p className="mt-2 text-[10px] text-zinc-600">
-          No authored gameplay tags are recorded for this PoE 2 guide yet.
-        </p>
       </section>
 
       <Poe2Ratings build={build} />
@@ -209,8 +206,8 @@ export function Poe2Introduction({ build, stepId }: { build: Poe2BuildArtifact; 
         <div className="border-t border-ink-700 p-3">
           <p className="text-xs leading-relaxed text-zinc-500">
             No authored leveling, mapping or bossing notes are recorded for this PoE 2 guide
-            yet. Authored prose is limited to the per-step descriptions, checkpoint notes and
-            matched requirement notes shown in the guide below.
+            yet. Authored prose is limited to the per-step descriptions and matched requirement
+            notes shown in the guide below.
           </p>
         </div>
       </details>
@@ -247,22 +244,29 @@ export function Poe2Feedback() {
 
 /** Build-specific PoE 2 filters are not published; the general beta builder is separate. */
 export function Poe2Filter() {
+  const options = [
+    'Campaign · Soft · TBD',
+    'Early mapping · Strict · TBD',
+    'Endgame · Strict · TBD',
+    'Bossing · Uber · TBD',
+  ];
   return (
     <section id="filter" aria-labelledby="filter-title" className="scroll-mt-24">
       <h2 id="filter-title" className="text-lg font-semibold tracking-tight text-white">
         Filter
       </h2>
       <p className="mt-1 max-w-2xl text-[11px] leading-relaxed text-zinc-500">
-        Build-specific PoE 2 filters are not published or supported yet. The optional general
-        PoE 2 beta filter builder exists separately from these guides; this guide has no
-        build-specific filter download.
+        Build-specific PoE 2 filters are not available yet. These options are placeholders and
+        do not generate or download a filter.
       </p>
-      <p
-        role="status"
-        className="mt-3 inline-flex rounded border border-amber-500/40 bg-amber-500/10 px-2 py-1 text-[10px] uppercase tracking-wide text-amber-200"
-      >
-        Unavailable · TBD
-      </p>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        {options.map((label) => (
+          <div key={label} className="rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2 text-xs text-zinc-400">
+            {label}
+            <span className="mt-0.5 block text-[10px] text-zinc-600">Unavailable · placeholder</span>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
@@ -286,11 +290,41 @@ export function Poe2Changelog() {
 }
 
 /** One verified catalogue card, styled like the PoE 1 catalogue card. */
-export function Poe2GuideCard({ build }: { build: Poe2BuildArtifact }) {
+function Poe2BuildChips({ build, draft = false }: { build: Poe2BuildArtifact; draft?: boolean }) {
+  const chips = [
+    { kind: 'class', label: build.class },
+    ...(build.ascendancy ? [{ kind: 'ascendancy', label: build.ascendancy }] : []),
+    ...build.skills.slice(0, 2).map((skill) => ({ kind: 'skill', label: skill.name })),
+    ...(draft ? [{ kind: 'status', label: 'Local draft' }] : []),
+  ];
+  return (
+    <ul aria-label="Build tags" className="mt-2 flex flex-wrap gap-1.5">
+      {chips.map((chip) => (
+        <li key={`${chip.kind}-${chip.label}`}>
+          <span className={`inline-flex items-center rounded border px-1.5 py-0.5 text-[10px] uppercase tracking-wide ${
+            chip.kind === 'status'
+              ? 'border-amber-500/30 bg-amber-500/5 text-amber-200'
+              : 'border-ink-600 bg-ink-900/70 text-zinc-400'
+          }`}>{chip.label}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Poe2GuideCard({ build, draft = false }: { build: Poe2BuildArtifact; draft?: boolean }) {
   const href = `#build=${encodeURIComponent(build.id)}`;
   const checkpoints = build.evidence.checkpoints.length;
+  const damage = build.evidence.checkpoints.flatMap((checkpoint) => {
+    const value = checkpoint.measurements?.hitDps;
+    return Number.isFinite(value)
+      ? [{ id: checkpoint.id, value: value! }]
+      : [];
+  });
   return (
-    <article className="group flex h-full flex-col rounded-xl border border-ink-700 bg-ink-900/40 p-5 transition-colors hover:border-gold-400/40">
+    <article className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-ink-900/40 p-4 transition-colors hover:border-gold-400/40 ${draft ? 'border-amber-500/25' : 'border-ink-700'}`}>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-gold-400/[0.04] via-transparent to-ink-950/30" />
+      <div className="relative flex flex-1 flex-col">
       <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">
         {build.class}{build.ascendancy ? ` / ${build.ascendancy}` : ''}
       </p>
@@ -302,9 +336,22 @@ export function Poe2GuideCard({ build }: { build: Poe2BuildArtifact }) {
       <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">
         {build.skills.map((skill) => skill.name).join(' · ')}
       </p>
+      <Poe2BuildChips build={build} draft={draft} />
+      {damage.length > 0 && (
+        <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-ink-700 pt-3 text-xs">
+          {damage.map(({ id, value }) => (
+            <div key={id}>
+              <dt className="text-[10px] uppercase tracking-wide text-zinc-600">
+                {id.replace(/-level-(\d+)$/, ' · Lv $1').replaceAll('-', ' ')}
+              </dt>
+              <dd className="text-zinc-200">{formatDps(value)} Hit DPS</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-ink-700 pt-3">
-        <span className="text-[11px] text-emerald-300">
-          {checkpoints} measured checkpoint{checkpoints === 1 ? '' : 's'} passed
+        <span className={`text-[11px] ${draft ? 'text-amber-200' : 'text-emerald-300'}`}>
+          {draft ? 'Uncalibrated · local review only' : `${checkpoints} measured checkpoint${checkpoints === 1 ? '' : 's'} passed`}
         </span>
         <a
           href={href}
@@ -312,6 +359,7 @@ export function Poe2GuideCard({ build }: { build: Poe2BuildArtifact }) {
         >
           Open guide <span aria-hidden="true" className="ml-1">→</span>
         </a>
+      </div>
       </div>
     </article>
   );
@@ -325,10 +373,12 @@ export function Poe2Catalogue({
   builds,
   loading,
   error,
+  draftBuild,
 }: {
   builds: readonly Poe2BuildArtifact[];
   loading: boolean;
   error: readonly string[];
+  draftBuild?: Poe2BuildArtifact;
 }) {
   if (loading) {
     return (
@@ -364,6 +414,14 @@ export function Poe2Catalogue({
           ))}
         </ul>
       )}
+      {import.meta.env.DEV && draftBuild && (
+        <section aria-labelledby="local-drafts-heading" className="mt-8">
+          <h2 id="local-drafts-heading" className="text-sm font-semibold text-zinc-400">Local draft · development only</h2>
+          <ul className="mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <li><Poe2GuideCard build={draftBuild} draft /></li>
+          </ul>
+        </section>
+      )}
       {builds.length === 0 && error.length === 0 && (
         <section className="mt-8 rounded-xl border border-ink-700 bg-ink-900/40 p-6">
           <h2 className="text-lg font-semibold text-white">No verified PoE 2 guides are published yet.</h2>
@@ -383,6 +441,7 @@ const SECTION_IDS = [
   'tree',
   'gear',
   'gems',
+  'ascendancy',
   'pob',
   'filter',
   'changelog',
@@ -394,6 +453,7 @@ const CONTENTS: { anchor: (typeof SECTION_IDS)[number]; label: string; nested?: 
   { anchor: 'tree', label: 'Passive Tree', nested: true },
   { anchor: 'gear', label: 'Gear', nested: true },
   { anchor: 'gems', label: 'Gems', nested: true },
+  { anchor: 'ascendancy', label: 'Ascendancy', nested: true },
   { anchor: 'pob', label: 'Path of Building' },
   { anchor: 'filter', label: 'Filter' },
   { anchor: 'changelog', label: 'Changelog' },
@@ -410,26 +470,42 @@ export function BuildGuide({
   requestedStepId?: string | null;
   onSelectStep?: (id: string) => void;
 }) {
-  const steps = [...build.progression].sort((a, b) => a.order - b.order);
+  const authoredSteps = [...build.progression].sort((a, b) => a.order - b.order);
+  const steps = [
+    { id: 'campaign-act-1', order: -5, kind: 'campaign' as const, trigger: 'Act 1', description: 'TBD — campaign guidance has not been authored for Act 1.', placeholder: true },
+    { id: 'campaign-act-2', order: -4, kind: 'campaign' as const, trigger: 'Act 2', description: 'TBD — campaign guidance has not been authored for Act 2.', placeholder: true },
+    { id: 'campaign-act-3', order: -3, kind: 'campaign' as const, trigger: 'Act 3', description: 'TBD — campaign guidance has not been authored for Act 3.', placeholder: true },
+    ...authoredSteps.filter((step) => step.kind === 'campaign'),
+    { id: 'mapping-start', order: 90, kind: 'endgame' as const, trigger: 'Mapping', description: 'TBD — mapping guidance and a measured checkpoint have not been authored.', placeholder: true },
+    ...authoredSteps.filter((step) => step.kind === 'endgame'),
+  ];
   const checkpointsById = new Map(
     build.evidence.checkpoints.map((checkpoint) => [checkpoint.id, checkpoint]),
   );
   const [localStepId, setLocalStepId] = useState<string>();
-  const selectedStep = steps.find((step) => step.id === (localStepId ?? requestedStepId)) ?? steps[0];
+  const selectedStep = steps.find((step) => step.id === (localStepId ?? requestedStepId)) ??
+    steps.find((step) => !('placeholder' in step && step.placeholder)) ?? steps[0];
   const selectedStageId = selectedStep?.id ?? '';
-  const selectedCheckpoint = selectedStep ? checkpointsById.get(selectedStep.id) : undefined;
+  const selectedCheckpoint = selectedStep && !('placeholder' in selectedStep && selectedStep.placeholder)
+    ? checkpointsById.get(selectedStep.id)
+    : undefined;
+  const selectedPobCode = selectedStep && 'pobCode' in selectedStep ? selectedStep.pobCode : undefined;
   const selectedCodesMatch = Boolean(
-    selectedStep?.pobCode && selectedCheckpoint?.pobCode && selectedCheckpoint.codeSha256 &&
-    selectedStep.pobCode === selectedCheckpoint.pobCode,
+    selectedPobCode && selectedCheckpoint?.pobCode && selectedCheckpoint.codeSha256 &&
+    selectedPobCode === selectedCheckpoint.pobCode,
   );
   const selectedStageDps = selectedCodesMatch && Number.isFinite(selectedCheckpoint?.measurements?.hitDps)
     ? selectedCheckpoint!.measurements!.hitDps
     : undefined;
-  const roots = (['campaign', 'endgame'] as const).flatMap((kind) => {
-    const entries = steps.filter((step) => step.kind === kind)
-      .map((step) => ({ id: step.id, label: step.trigger.replace(/^Level (\d+) modeled checkpoint$/i, 'Lv $1') }));
-    return entries.length ? [{ id: kind, label: kind === 'campaign' ? 'Leveling' : 'Endgame', steps: entries }] : [];
-  });
+  const roots = [
+    { id: 'campaign', label: 'Campaign', steps: steps.filter((step) => step.kind === 'campaign').map((step) => ({ id: step.id, label: step.trigger.replace(/^Level (\d+) modeled checkpoint$/i, 'Lv $1') })) },
+    { id: 'mapping', label: 'Mapping', steps: steps.filter((step) => step.id === 'mapping-start').map((step) => ({ id: step.id, label: step.trigger })) },
+    { id: 'endgame', label: 'Endgame', steps: steps.filter((step) => step.kind === 'endgame' && step.id !== 'mapping-start').map((step) => ({ id: step.id, label: step.trigger.replace(/^Level (\d+) modeled checkpoint$/i, 'Lv $1') })) },
+  ].filter((root) => root.steps.length > 0);
+  const selectedIndex = authoredSteps.findIndex((step) => step.id === selectedStep?.id);
+  const previousCheckpoint = selectedIndex > 0
+    ? checkpointsById.get(authoredSteps[selectedIndex - 1]!.id)
+    : undefined;
   const selectStep = onSelectStep ?? setLocalStepId;
   const comparableCheckpoints = build.evidence.checkpoints.filter(
     (checkpoint) => checkpoint.allocatedNodeIds?.length,
@@ -490,6 +566,7 @@ export function BuildGuide({
               eyebrow={`${build.class}${build.ascendancy ? ` / ${build.ascendancy}` : ''}`}
               title={build.name}
             />
+            <Poe2BuildChips build={build} draft={build.evidence.status === 'draft'} />
             {build.evidence.status === 'draft' ? (
               <p role="status" className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
                 Uncalibrated draft · local review only · not in the verified catalogue
@@ -524,8 +601,10 @@ export function BuildGuide({
               <Poe2StagePanel
                 key={selectedStep.id}
                 step={selectedStep}
-                progression={steps}
-                checkpoint={checkpointsById.get(selectedStep.id)}
+                progression={authoredSteps}
+                checkpoint={selectedCheckpoint}
+                previousNodes={previousCheckpoint?.allocatedNodeIds}
+                ascendancy={build.ascendancy}
                 requirements={build.requirements}
                 comparing={comparing}
                 anchorId={anchorId}
@@ -544,8 +623,10 @@ export function BuildGuide({
 
           <Poe2Filter />
           <Poe2Changelog />
-
-          <details className="rounded-xl border border-ink-700 bg-ink-800/40 p-4 sm:p-5">
+          {import.meta.env.DEV && selectedStep && (
+            <Poe2PobCodeDiagnostics step={selectedStep} checkpoint={selectedCheckpoint} build={build} />
+          )}
+          <details className="rounded-xl border border-ink-800 bg-ink-900/10 p-4 sm:p-5">
             <summary className="cursor-pointer text-sm font-medium text-white">
               Scope and limitations
             </summary>
@@ -562,12 +643,6 @@ export function BuildGuide({
             </div>
           </details>
 
-          <div className="mt-auto border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-600">
-            <p>
-              Provenance: seed <code className="break-all font-mono">{build.evidence.seedSha256}</code> · PoE 2 {build.gameVersion}
-              {` · PoB2 ${build.evidence.pobVersion}`}
-            </p>
-          </div>
         </div>
 
         <aside className="order-first mb-6 lg:order-none lg:mb-0">
@@ -618,7 +693,7 @@ export default function Poe2GuidesPage() {
     (route.buildId === localDraftBuildId ? localDraftBuild : undefined);
   const isLocalDraftRoute = Boolean(localDraftBuildId) && route.buildId === localDraftBuildId;
   useEffect(() => {
-    if (!import.meta.env.DEV || route.buildId !== localDraftBuildId) {
+    if (!import.meta.env.DEV) {
       setLocalDraftBuild(undefined);
       setDraftLoading(false);
       return;
@@ -648,7 +723,7 @@ export default function Poe2GuidesPage() {
       setDraftError('Local draft evidence could not be loaded. The draft guide is hidden.');
     });
     return () => { active = false; };
-  }, [route.buildId]);
+  }, []);
   useEffect(() => {
     let active = true;
     void selectVerifiedPoe2Builds(buildIndex as unknown as Poe2BuildIndex, files)
@@ -733,7 +808,12 @@ export default function Poe2GuidesPage() {
               {draftError}
             </p>
           )}
-          <Poe2Catalogue builds={builds} loading={catalogueLoading} error={catalogueError} />
+          <Poe2Catalogue
+            builds={builds}
+            loading={catalogueLoading}
+            error={catalogueError}
+            draftBuild={localDraftBuild}
+          />
         </main>
       )}
       <SiteFooter />

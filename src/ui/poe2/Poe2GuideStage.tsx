@@ -5,7 +5,7 @@ import {
   type Poe2DecodedBuild,
   type Poe2DecodedGem,
 } from '../../core/poe2/pob-code.ts';
-import Poe2TreeThumbnail from './Poe2TreeThumbnail.tsx';
+import Poe2TreeThumbnail, { Poe2AscendancyPanel } from './Poe2TreeThumbnail.tsx';
 import Poe2GuideInventory from './Poe2GuideInventory.tsx';
 import Tooltip from '../Tooltip.tsx';
 import { copyText } from '../download.ts';
@@ -31,7 +31,7 @@ const measurementDefinitions = [
   ['hitDps', 'Hit DPS', dps],
   ['ehp', 'Effective hit pool', (value: number) => String(Math.round(value))],
   ['physicalMaxHit', 'Physical max hit', (value: number) => String(Math.round(value))],
-  ['life', 'Life', (value: number) => String(Math.round(value))],
+  ['life', 'Maximum life', (value: number) => String(Math.round(value))],
   ['energyShield', 'Energy shield', (value: number) => String(Math.round(value))],
   ['manaRegen', 'Mana regeneration', (value: number) => value.toFixed(1)],
   ['manaSpendRate', 'Mana spend rate', (value: number) => value.toFixed(1)],
@@ -75,19 +75,20 @@ interface Poe2StagePanelProps {
     trigger: string;
     description: string;
     notes?: string;
+    placeholder?: boolean;
     pobCode?: string;
     gates?: readonly { metric: string; category: string; minimum: number }[];
   };
   progression?: readonly { id: string; trigger: string }[];
   checkpoint: Poe2CheckpointEvidence | undefined;
+  previousNodes?: readonly number[];
   requirements?: Poe2BuildArtifact['requirements'];
+  ascendancy?: string | null;
   inflate?: Inflate;
   comparing?: boolean;
   onToggleComparison?: () => void;
   comparison?: Poe2TreeComparisonProps;
   anchorId?: string | null;
-  /** Developer-only evidence diagnostics; off in production builds. */
-  showDiagnostics?: boolean;
 }
 
 /** Copy the exact PoB2 code for this checkpoint, styled like the PoE 1 section. */
@@ -254,7 +255,7 @@ function Poe2MeasuredValues({ checkpoint }: { checkpoint: Poe2CheckpointEvidence
   if (entries.length === 0) {
     return (
       <section className={panelClass}>
-        <h3 className={sectionHeading}>Measured values</h3>
+        <h3 className={sectionHeading}>Gate report · measured values</h3>
         <p className="mt-1 text-xs text-zinc-500">
           No measured values are recorded for this checkpoint yet.
         </p>
@@ -266,7 +267,7 @@ function Poe2MeasuredValues({ checkpoint }: { checkpoint: Poe2CheckpointEvidence
   return (
     <section className={panelClass} data-testid="poe2-measured-values" data-gate-state={gateState}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className={sectionHeading}>Measured values</h3>
+        <h3 className={sectionHeading}>Gate report · measured values</h3>
         {gateState === 'pass' && (
           <span className="rounded border border-emerald-500/40 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-emerald-300">
             all gates met
@@ -348,8 +349,10 @@ function GoalsThisStep({
               </span>
               <span>
                 {metricLabel(gate.metric)} ≥ {formatMetric(gate.metric, gate.minimum)}
-                {!gate.passed && Number.isFinite(gate.actual ?? NaN) && (
-                  <span className="text-rose-300"> (measured {formatMetric(gate.metric, gate.actual!)})</span>
+                {Number.isFinite(gate.actual ?? NaN) && (
+                  <span className={gate.passed ? 'text-zinc-500' : 'text-rose-300'}>
+                    {' '}(measured {formatMetric(gate.metric, gate.actual!)})
+                  </span>
                 )}
               </span>
             </li>
@@ -374,7 +377,9 @@ function GoalsThisStep({
         </>
       ) : (
         <p className="mt-1.5 text-xs leading-snug text-zinc-500">
-          {hasMeasurements
+          {step.placeholder
+            ? 'TBD — step goals have not been authored.'
+            : hasMeasurements
             ? 'No gate targets are recorded for this checkpoint. The measured values below are recorded but not gate-evaluated.'
             : 'No gate targets or measurements are recorded for this checkpoint yet.'}
         </p>
@@ -384,24 +389,39 @@ function GoalsThisStep({
 }
 
 interface Poe2PobCodeDiagnosticsProps {
-  step: { id: string; pobCode?: string };
+  step: { id: string; pobCode?: string; notes?: string };
   checkpoint: Poe2CheckpointEvidence | undefined;
+  build?: Poe2BuildArtifact;
 }
 
 /**
- * Expandable developer evidence (hashes, raw IDs and precise values) for the
- * selected stage. Kept out of the normal reading flow and rendered only when
- * `Poe2StagePanel` is asked to show diagnostics.
+ * Expandable developer evidence for the selected stage, rendered below
+ * Changelog in development builds and kept out of the normal reading flow.
  */
-export function Poe2PobCodeDiagnostics({ step, checkpoint }: Poe2PobCodeDiagnosticsProps) {
-  const hasDiagnostics = Boolean(step.pobCode) ||
+export function Poe2PobCodeDiagnostics({ step, checkpoint, build }: Poe2PobCodeDiagnosticsProps) {
+  const hasDiagnostics = Boolean(step.pobCode) || Boolean(step.notes) ||
+    Boolean(build) ||
     Boolean(checkpoint?.codeSha256) || Boolean(checkpoint?.inputSha256) ||
     Boolean(checkpoint?.measurements);
   if (!hasDiagnostics) return null;
   return (
     <details className="rounded-lg border border-ink-700 bg-ink-900/20 p-4">
-      <summary className="cursor-pointer font-medium text-gold-300">Developer diagnostics</summary>
+      <summary className="cursor-pointer text-[11px] text-zinc-600 hover:text-zinc-400">Developer diagnostics</summary>
       <div className="mt-3 space-y-2">
+        {build && (
+          <div className="rounded border border-ink-800 p-2 text-[10px] text-zinc-500">
+            <p className="uppercase tracking-wide text-zinc-600">Build provenance</p>
+            <p className="mt-1 break-all font-mono">Seed SHA-256: {build.evidence.seedSha256}</p>
+            <p>PoE 2 {build.gameVersion} · PoB2 {build.evidence.pobVersion} · {build.evidence.status}</p>
+            <p className="break-all font-mono">Patch: {build.evidence.patchHash}</p>
+          </div>
+        )}
+        {step.notes && (
+          <div className="rounded border border-ink-800 p-2 text-[10px] leading-relaxed text-zinc-500">
+            <p className="uppercase tracking-wide text-zinc-600">Checkpoint notes</p>
+            <p className="mt-1 whitespace-pre-wrap">{step.notes}</p>
+          </div>
+        )}
         {step.pobCode && (
           <div className="rounded border border-ink-700 bg-ink-950 p-2">
             <dt className="text-[10px] uppercase tracking-wide text-zinc-500">PoB2 build code</dt>
@@ -411,16 +431,17 @@ export function Poe2PobCodeDiagnostics({ step, checkpoint }: Poe2PobCodeDiagnost
         )}
         {checkpoint && (
           <>
-            {checkpoint.codeSha256 && (
-              <div className="grid grid-cols-2 gap-2 text-sm">
-                <div>
-                  <dt className="text-[10px] uppercase tracking-wide text-zinc-500">Code SHA-256</dt>
-                  <dd className="break-all font-mono text-xs text-zinc-200">{checkpoint.codeSha256}</dd>
-                </div>
-                <div>
-                  <dt className="text-[10px] uppercase tracking-wide text-zinc-500">Input SHA-256</dt>
-                  <dd className="break-all font-mono text-xs text-zinc-200">{checkpoint.inputSha256}</dd>
-                </div>
+            {(checkpoint.codeSha256 || checkpoint.inputSha256) && (
+              <div className="rounded border border-ink-800 p-2">
+                <p className="text-[10px] uppercase tracking-wide text-zinc-600">Checkpoint provenance</p>
+                <dl className="mt-1 grid gap-1 text-[10px] text-zinc-500">
+                  {checkpoint.codeSha256 && (
+                    <div><dt>PoB2 code SHA-256</dt><dd className="break-all font-mono">{checkpoint.codeSha256}</dd></div>
+                  )}
+                  {checkpoint.inputSha256 && (
+                    <div><dt>Measurement input SHA-256</dt><dd className="break-all font-mono">{checkpoint.inputSha256}</dd></div>
+                  )}
+                </dl>
               </div>
             )}
             {checkpoint.allocatedNodeIds && checkpoint.allocatedNodeIds.length > 0 && (
@@ -567,14 +588,13 @@ function evidenceStateFor(
 
 /**
  * Renders the selected stage's decoded character, skills, equipment and measured
- * values, plus the PoB2 code copy and expandable diagnostics. Fails closed:
+ * values and the PoB2 code copy. Developer diagnostics render below Changelog. Fails closed:
  * when the code or evidence cannot be verified, code-derived content is hidden
  * and the exact measured code is only offered when the checkpoint matches it.
  */
 export function Poe2StagePanel({
-  step, progression = [step], checkpoint, requirements, inflate,
-  comparing, onToggleComparison, comparison, anchorId,
-  showDiagnostics = import.meta.env.DEV,
+  step, progression = [step], checkpoint, requirements, ascendancy, inflate,
+  previousNodes, comparing, onToggleComparison, comparison, anchorId,
 }: Poe2StagePanelProps) {
   const evidenceState = evidenceStateFor(step, checkpoint);
   const evidenceMessage = evidenceState === 'ready' ? null : EVIDENCE_MESSAGES[evidenceState];
@@ -622,14 +642,6 @@ export function Poe2StagePanel({
       <div>
         <h3 id="stage-content-heading" className={sectionHeading}>This step</h3>
         <p className="mt-1 text-xs leading-relaxed text-zinc-300">{step.description}</p>
-        {step.notes && (
-          <div className="mt-2 rounded border border-ink-700 bg-ink-950/40 p-2">
-            <p className="text-[10px] uppercase tracking-wide text-zinc-500">Checkpoint notes</p>
-            <p className="mt-1 break-words whitespace-pre-wrap text-[11px] leading-relaxed text-zinc-400">
-              {step.notes}
-            </p>
-          </div>
-        )}
         {decoded && (
           <p className="mt-1 text-[11px] text-zinc-500">
             Level {decoded.level} · {decoded.className}
@@ -638,7 +650,11 @@ export function Poe2StagePanel({
         )}
       </div>
 
-      {loading ? (
+      {step.placeholder ? (
+        <p role="status" className="rounded border border-ink-800 bg-ink-950/20 p-3 text-xs text-zinc-500">
+          Placeholder step · guide instructions and checkpoint measurements have not been authored.
+        </p>
+      ) : loading ? (
         <p className="text-sm text-zinc-400">Decoding this checkpoint's PoB2 build code…</p>
       ) : evidenceMessage ? (
         <div className="rounded border border-amber-700/50 bg-amber-900/20 p-3 text-sm text-amber-100">
@@ -651,17 +667,19 @@ export function Poe2StagePanel({
         <div className="rounded border border-rose-700/50 bg-rose-900/20 p-3 text-sm text-rose-200">
           Could not validate this checkpoint’s PoB2 build code: {decodeError}.
           <span className="mt-1 block text-[11px] leading-relaxed text-rose-200/80">
-            All stage evidence is withheld until this code validates. The exact recorded code and
-            its checkpoint hashes remain available below.
+            All stage evidence is withheld until this code validates. The exact recorded code
+            remains available below; checkpoint hashes are in developer diagnostics.
           </span>
         </div>
       ) : !decoded ? (
         <p className="text-sm text-zinc-500">No PoB2 build code is attached to this checkpoint.</p>
-      ) : (
+      ) : null}
+
+      {(decoded || step.placeholder) && (
         <>
           <div className={`${panelClass} grid gap-3 lg:grid-cols-2`}>
             <GoalsThisStep checkpoint={checkpoint} step={step} />
-            {requirements && (
+            {decoded && requirements ? (
               <AttributesToLookFor
                 requirements={requirements}
                 skills={decoded.skills}
@@ -669,6 +687,13 @@ export function Poe2StagePanel({
                 progression={progression}
                 measurements={checkpoint?.measurements ?? {}}
               />
+            ) : (
+              <section aria-labelledby={`look-${step.id}`}>
+                <h4 id={`look-${step.id}`} className="text-[10px] uppercase tracking-[0.16em] text-gold-200">
+                  Attributes to look for
+                </h4>
+                <p className="mt-1.5 text-xs text-zinc-500">TBD — no verified attribute requirements are recorded for this step.</p>
+              </section>
             )}
           </div>
           <Poe2MeasuredValues checkpoint={checkpoint} />
@@ -695,6 +720,7 @@ export function Poe2StagePanel({
             <div className="mt-3">
               <Poe2TreeThumbnail
                 nodes={selectedNodes.map(String)}
+                previousNodes={previousNodes?.map(String)}
                 weaponSetAssignments={checkpoint?.weaponSetAssignments}
                 label={`${step.id} passive tree`}
                 onSettled={markTreeSettled}
@@ -718,6 +744,17 @@ export function Poe2StagePanel({
             </section>
           )}
           <SkillsPanel skills={decoded.skills} level={decoded.level} />
+          {ascendancy && (
+            <section id="ascendancy" aria-labelledby="ascendancy-heading" className="scroll-mt-24">
+              <h3 id="ascendancy-heading" className={sectionHeading}>Ascendancy</h3>
+              <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">
+                The pinned Chronomancer node data, with this checkpoint&apos;s allocated ascendancy nodes highlighted.
+              </p>
+              <div className="mt-3">
+                <Poe2AscendancyPanel ascendancy={ascendancy} selectedNodeIds={checkpoint?.allocatedNodeIds} />
+              </div>
+            </section>
+          )}
         </>
       )}
 
@@ -733,11 +770,9 @@ export function Poe2StagePanel({
             <p className="text-[11px] leading-relaxed text-zinc-500">
               {decoded
                 ? 'Copy the exact PoB2 code measured for this checkpoint, then import it into Path of Building 2. The values above are what the pinned verifier measured from this code.'
-                : 'This checkpoint’s code could not be decoded, so all code-derived fields are withheld above. The exact recorded code and its checkpoint hashes remain available here for provenance; no measured values are implied.'}
+                : 'This checkpoint’s code could not be decoded, so all code-derived fields are withheld above. The exact recorded code remains available here; hashes are in developer diagnostics below. No measured values are implied.'}
             </p>
             <Poe2PobCode code={step.pobCode} />
-            <Poe2CheckpointProvenance checkpoint={checkpoint} />
-            {showDiagnostics && <Poe2PobCodeDiagnostics step={step} checkpoint={checkpoint} />}
           </>
         ) : (
           <p role="status" className="rounded border border-ink-700 bg-ink-950/40 p-3 text-[11px] leading-relaxed text-zinc-400">
@@ -752,40 +787,6 @@ export function Poe2StagePanel({
         )}
       </section>
     </section>
-  );
-}
-
-/**
- * Code and input hashes are provenance, not gameplay evidence. They stay
- * available in every build (collapsed) so a reader can still identify the
- * measured checkpoint when the decoded view cannot be rendered.
- */
-export function Poe2CheckpointProvenance({
-  checkpoint,
-}: {
-  checkpoint: Poe2CheckpointEvidence | undefined;
-}) {
-  if (!checkpoint?.codeSha256 && !checkpoint?.inputSha256) return null;
-  return (
-    <details className="text-[11px] text-zinc-500">
-      <summary className="cursor-pointer text-zinc-500 hover:text-zinc-300">
-        Checkpoint provenance
-      </summary>
-      <dl className="mt-2 space-y-1">
-        {checkpoint.codeSha256 && (
-          <div>
-            <dt className="text-[10px] uppercase tracking-wide text-zinc-600">PoB2 code SHA-256</dt>
-            <dd className="break-all font-mono text-[10px] text-zinc-400">{checkpoint.codeSha256}</dd>
-          </div>
-        )}
-        {checkpoint.inputSha256 && (
-          <div>
-            <dt className="text-[10px] uppercase tracking-wide text-zinc-600">Measurement input SHA-256</dt>
-            <dd className="break-all font-mono text-[10px] text-zinc-400">{checkpoint.inputSha256}</dd>
-          </div>
-        )}
-      </dl>
-    </details>
   );
 }
 
