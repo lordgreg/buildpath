@@ -71,14 +71,18 @@ function waitForServerExit() {
 }
 
 const browserErrors = [];
-const buildId = 'spark-sorceress-chronomancer-draft';
+const browserRequests = [];
+const buildId = 'spark-sorceress-chronomancer-guide-draft';
 const readJson = async (relativePath) =>
   JSON.parse(await readFile(path.join(repository, relativePath), 'utf8'));
-const [seed, report, inputs] = await Promise.all([
-  readJson('src/poe2/builds/seeds/spark-sorceress-chronomancer-draft.json'),
-  readJson('src/poe2/builds/verification/spark-sorceress-chronomancer-draft.json'),
-  readJson('src/poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json'),
+const [seed, report, inputs, draftCompilation] = await Promise.all([
+  readJson('src/poe2/builds/seeds/spark-sorceress-chronomancer-guide-draft.json'),
+  readJson('src/poe2/builds/verification/spark-sorceress-chronomancer-guide-draft.json'),
+  readJson('src/poe2/builds/verification-inputs/spark-sorceress-chronomancer-guide-draft.json'),
+  readJson('.cache/poe2-builds/drafts/spark-sorceress-chronomancer-guide-draft.json'),
 ]);
+const geometry = await readJson('src/generated/poe2/tree-geometry.json');
+const geometryById = new Map(geometry.nodes.map((node) => [String(node.id), node]));
 
 function decodePobCode(code) {
   assert.match(code, /^[A-Za-z0-9_-]+={0,2}$/, 'PoB2 code must use base64url');
@@ -100,6 +104,7 @@ const stages = report.checkpoints.map((checkpoint) => {
   const step = seed.progression.find(({ id }) => id === checkpoint.id);
   const code = inputs.checkpoints.find(({ id }) => id === checkpoint.id)?.pobCode;
   assert(step && code === step.pobCode, `No matching authored PoB2 input for ${checkpoint.id}`);
+  assert.equal(checkpoint.pobCode, code, `Report code differs from inputs at ${checkpoint.id}`);
   const xml = decodePobCode(code);
   const skillsMatch = xml.match(/<Skills\b([^>]*)>([\s\S]*?)<\/Skills>/);
   assert(skillsMatch, `PoB2 code has no complete skill section for ${checkpoint.id}`);
@@ -122,31 +127,82 @@ const stages = report.checkpoints.map((checkpoint) => {
   assert(itemXml, `PoB2 code has no item set for ${checkpoint.id}`);
   const itemLines = [...itemXml.matchAll(/<Item\b[^>]*>([\s\S]*?)<\/Item>/g)]
     .map(([, item]) => item.split('\n').map((line) => line.trim()).filter(Boolean));
+  const equipment = itemLines.map((lines) => {
+    const levelIndex = lines.findIndex((line) => /^Item Level:/i.test(line));
+    const base = lines.slice(1, levelIndex < 0 ? undefined : levelIndex).at(-1);
+    const modifierStart = levelIndex < 0 ? lines.length : levelIndex + 1;
+    return {
+      base,
+      modifiers: lines.slice(modifierStart),
+    };
+  }).filter(({ base }) => base);
   const spark = gems.find(({ name }) => name === 'Spark');
-  const wand = itemLines.flat().find((line) => /\bWand$/.test(line));
-  const requirements = seed.requirements.attributes.filter(({ appliesTo }) =>
-    spark && appliesTo.includes(`Spark level ${spark.level}`));
-  const hitDps = checkpoint.measurements.hitDps;
-  assert(spark && wand && Number.isFinite(hitDps), `Incomplete checkpoint data for ${checkpoint.id}`);
+  assert(spark && Number.isFinite(checkpoint.measurements.hitDps),
+    `Incomplete checkpoint data for ${checkpoint.id}`);
   return {
     id: checkpoint.id,
     trigger: step.trigger,
+    kind: step.kind,
+    description: step.description,
     label: step.trigger.replace(/^Level (\d+) modeled checkpoint$/i, 'Lv $1'),
-    characterLevel: Number(/^Level (\d+)/i.exec(step.trigger)?.[1]),
-    skillLevel: spark.level,
-    wand,
-    dps: formatDps(hitDps),
-    requirements: requirements.map(({ amount }) => String(amount)),
-    supports: gems.filter(({ name }) => name !== 'Spark').map(({ name }) => name),
-    nodeCount: checkpoint.allocatedNodeIds.length,
+    characterLevel: step.state.fields.characterLevel,
+    skillLevel: Number(spark.level),
+    mainGems: gems.filter(({ name }) => name === 'Spark'),
+    supports: gems.filter(({ name }) => name !== 'Spark').map(({ name, level }) => ({ name, level })),
+    equipment,
+    nodeIds: checkpoint.allocatedNodeIds.map(String).sort(),
+    ordinaryNodeIds: checkpoint.allocatedNodeIds.map(String)
+      .filter((id) => !geometryById.get(id)?.ascendancyName).sort(),
+    ascendancyNodeIds: checkpoint.allocatedNodeIds.map(String)
+      .filter((id) => geometryById.get(id)?.ascendancyName === seed.ascendancy).sort(),
+    measurements: checkpoint.measurements,
+    transitions: seed.transitions.filter(({ from, to }) => from === checkpoint.id || to === checkpoint.id),
     code,
   };
 });
 
-assert.deepEqual(stages.map(({ id }) => id), ['campaign-level-42', 'endgame-level-90']);
-const codeSupports = new Set(stages.flatMap(({ supports }) => supports));
-const unsupportedSeedSupports = seed.skills.flatMap(({ supports }) => supports)
-  .filter((support) => !codeSupports.has(support));
+assert.equal(seed.id, buildId);
+assert.equal(stages.length, 8, 'The browser proof covers exactly the authored eight checkpoints.');
+assert.deepEqual(
+  stages.map(({ id }) => id),
+  seed.progression.map(({ id }) => id),
+  'Every progression checkpoint has measured browser evidence.',
+);
+assert.equal(draftCompilation.id, buildId);
+assert.equal(draftCompilation.progression.length, 8);
+assert.equal(draftCompilation.evidence?.status, 'draft');
+assert.deepEqual(draftCompilation.evidence?.checkpoints, [],
+  'Draft compilation must not promote or synthesize checkpoint evidence.');
+assert.equal(report.status, 'draft');
+assert.equal(report.checkpoints.length, 8);
+
+const expectedRequestFragments = [
+  '/src/poe2/builds/seeds/spark-sorceress-chronomancer-guide-draft.json',
+  '/src/poe2/builds/verification/spark-sorceress-chronomancer-guide-draft.json',
+  '/src/poe2/builds/verification-inputs/spark-sorceress-chronomancer-guide-draft.json',
+];
+
+const metricFormatters = {
+  hitDps: formatDps,
+  ehp: (value) => String(Math.round(value)),
+  physicalMaxHit: (value) => String(Math.round(value)),
+  life: (value) => String(Math.round(value)),
+  energyShield: (value) => String(Math.round(value)),
+  manaRegen: (value) => value.toFixed(1),
+  manaSpendRate: (value) => value.toFixed(1),
+  manaUnreserved: (value) => String(Math.round(value)),
+  manaCost: (value) => value.toFixed(1),
+  fireResist: (value) => `${Math.round(value)}%`,
+  coldResist: (value) => `${Math.round(value)}%`,
+  lightningResist: (value) => `${Math.round(value)}%`,
+  chaosResist: (value) => `${Math.round(value)}%`,
+  strength: (value) => String(Math.round(value)),
+  dexterity: (value) => String(Math.round(value)),
+  intelligence: (value) => String(Math.round(value)),
+  spirit: (value) => String(Math.round(value)),
+  unreservedSpirit: (value) => String(Math.round(value)),
+  speed: (value) => value.toFixed(2),
+};
 
 async function assertProductionExcludesDraft() {
   const assetDirectory = path.join(repository, 'dist/assets');
@@ -160,8 +216,11 @@ async function assertProductionExcludesDraft() {
     .filter((name) => name.endsWith('.js'))
     .map((name) => readFile(path.join(assetDirectory, name), 'utf8')));
   const forbidden = [
+    'spark-sorceress-chronomancer-guide-draft',
     'spark-sorceress-chronomancer-draft',
+    'character-level-1',
     'campaign-level-42',
+    'Spark Sorceress · Chronomancer (Guide Draft)',
     'Spark Sorceress · Chronomancer (Uncalibrated Draft)',
   ];
   for (const identifier of forbidden) {
@@ -174,48 +233,118 @@ async function assertStage(page, stage) {
   const steps = page.getByLabel('Guide steps');
   let selector = steps.getByRole('button', { name: stage.label, exact: true });
   if (!(await selector.isVisible())) {
-    const root = stage.id.startsWith('campaign-') ? 'Campaign' : 'Endgame';
+    const root = stage.kind === 'campaign' ? 'Campaign' : 'Endgame';
     await steps.getByRole('button', { name: new RegExp(`^${root}`) }).click();
     selector = steps.getByRole('button', { name: stage.label, exact: true });
   }
   await selector.click();
   await selector.waitFor({ state: 'visible' });
   assert.equal(await selector.getAttribute('aria-current'), 'step');
-  await page.getByText(stage.wand, { exact: false }).first().waitFor({ state: 'visible' });
-  await page.getByText(stage.dps, { exact: false }).first().waitFor({ state: 'visible' });
+  const stagePanel = page.locator('[aria-labelledby="stage-content-heading"]');
+  await stagePanel.getByText(stage.description, { exact: true }).waitFor({ state: 'visible' });
+  const skillSection = stagePanel.getByRole('heading', {
+    name: `Gems at level ${stage.characterLevel}`,
+    exact: true,
+  }).locator('xpath=..');
+  await skillSection.waitFor({ state: 'visible' });
+  const mainGem = stage.mainGems[0];
+  assert(mainGem, `No main gem expectation for ${stage.id}`);
+  const mainEntry = skillSection.getByText(mainGem.name, { exact: true }).first();
+  await mainEntry.waitFor({ state: 'visible' });
+  assert((await mainEntry.locator('xpath=..').innerText()).includes(`Main skill · L${mainGem.level}`),
+    `Main gem level/role differs from PoB2 code at ${stage.id}`);
   for (const support of stage.supports) {
-    const supportName = page.getByText(support, { exact: true }).first();
+    const supportName = skillSection.getByText(support.name, { exact: true }).first();
     await supportName.waitFor({ state: 'visible' });
-    assert((await supportName.locator('xpath=../..').innerText()).includes('Support'),
-      `${support} is visible but is not identified as a support for ${stage.id}`);
+    assert((await supportName.locator('xpath=..').innerText()).includes(`Support · L${support.level}`),
+      `${support.name} role/level differs from PoB2 code at ${stage.id}`);
   }
-  const requirementPanel = page.getByRole('heading', { name: 'Attributes to look for', exact: true })
-    .locator('xpath=..');
-  for (const requirement of stage.requirements)
-    await requirementPanel.getByText(new RegExp(`${requirement} required`)).waitFor({ state: 'visible' });
-  await page.getByRole('heading', { name: `Gems at level ${stage.characterLevel}`, exact: true })
-    .waitFor({ state: 'visible' });
-  await page.getByRole('heading', { name: /gear at level/i }).waitFor({ state: 'visible' });
+  const attributePanel = stagePanel.getByRole('heading', {
+    name: 'Attributes to look for',
+    exact: true,
+  }).locator('xpath=..');
+  const applicableRequirements = seed.requirements.attributes.filter((requirement) => {
+    const match = /^(.+?)\s+level\s*[:#]?\s*(\d+)\b/i.exec(requirement.appliesTo.trim());
+    return match && stage.mainGems.some((gem) =>
+      gem.name.toLocaleLowerCase() === match[1].toLocaleLowerCase() &&
+      Number(gem.level) === Number(match[2]),
+    );
+  });
+  for (const requirement of applicableRequirements) {
+    const measured = stage.measurements[requirement.attribute];
+    assert(Number.isFinite(measured), `Missing measured ${requirement.attribute} at ${stage.id}`);
+    await attributePanel.getByText(
+      `${requirement.amount} required · ${Math.round(measured)} measured`,
+      { exact: true },
+    ).waitFor({ state: 'visible' });
+  }
+  const gearSection = stagePanel.getByRole('heading', {
+    name: `Gear at level ${stage.characterLevel}`,
+    exact: true,
+  });
+  if (stage.equipment.length) {
+    await gearSection.waitFor({ state: 'visible' });
+    const gearContent = gearSection.locator('xpath=..');
+    for (const item of stage.equipment) {
+      await gearContent.getByText(item.base, { exact: true }).first().waitFor({ state: 'visible' });
+      if (item.modifiers.length) {
+        await gearContent.getByText(item.modifiers[0], { exact: true }).first().waitFor({ state: 'visible' });
+      }
+    }
+  } else {
+    assert.equal(await gearSection.count(), 0, `Unexpected equipment displayed for empty start at ${stage.id}`);
+  }
   const gateReport = page.locator('#gates');
   if (await gateReport.getAttribute('open') === null) await gateReport.locator('summary').click();
-  await gateReport.locator('[data-testid="poe2-measured-values"]').waitFor({ state: 'visible' });
-
-  const bodyText = await page.locator('main').innerText();
-  assert(bodyText.includes(stage.skillLevel), `Skill level ${stage.skillLevel} is not visible for ${stage.id}`);
-  const skillsHeading = page.getByRole('heading', { name: `Gems at level ${stage.characterLevel}`, exact: true });
-  const skillsText = await skillsHeading.locator('xpath=..').innerText();
-  assert(skillsText.includes(`Main skill · L${stage.skillLevel}`),
-    `Main skill badge for level ${stage.skillLevel} is not shown at ${stage.id}`);
-  await gateReport.locator('[data-testid="poe2-measured-values"]').getByText(stage.dps, { exact: true })
-    .waitFor({ state: 'visible' });
-  for (const unsupported of unsupportedSeedSupports) {
-    assert(!skillsText.includes(unsupported),
-      `Seed-only support ${unsupported} was shown as active at ${stage.id}`);
+  const measurements = gateReport.locator('[data-testid="poe2-measured-values"]');
+  await measurements.waitFor({ state: 'visible' });
+  assert.equal(await measurements.getAttribute('data-gate-state'), 'not-evaluated',
+    `Draft measurements must not imply gates at ${stage.id}`);
+  for (const [key, value] of Object.entries(stage.measurements)) {
+    const displayed = metricFormatters[key]?.(value) ?? String(Math.round(value * 100) / 100);
+    const row = measurements.locator(`tr[data-metric="${key}"]`);
+    await row.waitFor({ state: 'visible' });
+    assert.equal((await row.locator('td').nth(1).innerText()).trim(), displayed,
+      `${key} does not match the selected checkpoint report at ${stage.id}`);
   }
-  const tree = page.locator(`[aria-label*="${stage.id} passive tree"]`).first();
+
+  const tree = page.locator(`svg[aria-label*="${stage.id} passive tree"]`).first();
   await tree.waitFor({ state: 'visible' });
-  assert((await tree.getAttribute('aria-label')).includes(`${stage.nodeCount} allocated passive nodes`),
+  assert((await tree.getAttribute('aria-label')).includes(`${stage.nodeIds.length} allocated passive nodes`),
     `Passive allocation count does not match report evidence for ${stage.id}`);
+  const selectedPassiveIds = await tree.locator('g[data-node-id]').evaluateAll((groups) =>
+    groups.filter((group) => ['#f59e0b', '#34d399'].includes(
+      group.querySelector('circle, rect')?.getAttribute('fill'),
+    )).map((group) => group.getAttribute('data-node-id')).sort(),
+  );
+  assert.deepEqual(selectedPassiveIds, stage.ordinaryNodeIds,
+    `Highlighted passive node IDs do not match report evidence for ${stage.id}`);
+  const selectedAscendancyIds = await page.locator(
+    '[data-ascendancy="Chronomancer"] li[data-node-id][data-selected="true"]',
+  ).evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-node-id')).sort());
+  assert.deepEqual(selectedAscendancyIds, stage.ascendancyNodeIds,
+    `Highlighted ascendancy nodes do not match report evidence for ${stage.id}`);
+
+  const transitionsSection = page.locator('[aria-label="Progression transitions"]');
+  const transitionCards = transitionsSection.locator('[data-transition-id]');
+  assert.equal(await transitionCards.count(), stage.transitions.length,
+    `Transition cards do not match this checkpoint at ${stage.id}`);
+  for (const transition of stage.transitions) {
+    const card = transitionsSection.locator(`[data-transition-id="${transition.id}"]`);
+    await card.waitFor({ state: 'visible' });
+    const transitionText = await card.innerText();
+    for (const action of transition.actions) {
+      for (const instruction of [...action.changes, ...action.preconditions]) {
+        assert(transitionText.includes(instruction),
+          `Transition ${transition.id} omits authored instruction: ${instruction}`);
+      }
+      if (action.availability.classification === 'D') {
+        assert(transitionText.includes(`Availability for PoE 2 ${action.availability.gameVersion} is unverified.`),
+          `Transition ${transition.id} omits its availability warning`);
+      }
+    }
+  }
+
   const copyButton = page.getByRole('button', { name: 'Copy PoB2 code', exact: true });
   await copyButton.waitFor({ state: 'visible' });
   const diagnostics = page.locator('details').filter({
@@ -264,6 +393,17 @@ try {
     for (const viewport of [{ width: 1365, height: 900 }, { width: 375, height: 812 }]) {
       const context = await browser.newContext({ viewport });
       const page = await context.newPage();
+      const requestStart = browserRequests.length;
+      page.on('request', (request) => browserRequests.push({ url: request.url() }));
+      page.on('response', (response) => {
+        const request = browserRequests.findLast((entry) => entry.url === response.url() && entry.status === undefined);
+        if (request) request.status = response.status();
+        if (response.status() >= 400) {
+          browserErrors.push(`HTTP ${response.status()}: ${response.url()}`);
+        }
+      });
+      page.on('requestfailed', (request) =>
+        browserErrors.push(`request failed: ${request.url()} (${request.failure()?.errorText})`));
       page.on('pageerror', (error) => browserErrors.push(`uncaught: ${error.message}`));
       page.on('console', (message) => {
         if (message.type() === 'error') browserErrors.push(`console: ${message.text()}`);
@@ -271,6 +411,12 @@ try {
       await page.goto(new URL(`poe2-builds.html#build=${encodeURIComponent(buildId)}`, address).href);
       await page.getByRole('heading', { name: /Spark Sorceress/i }).waitFor({ state: 'visible' });
       await page.getByText(/Uncalibrated draft · local review only/i).waitFor({ state: 'visible' });
+      assert.equal(await page.getByRole('heading', { name: /Spark Sorceress/i }).count(), 1);
+      assert.equal(await page.getByText('Loading draft evidence...', { exact: true }).count(), 0);
+      for (const fragment of expectedRequestFragments) {
+        assert(browserRequests.some(({ url }) => url.includes(fragment)),
+          `Browser did not request committed draft evidence ${fragment}`);
+      }
       for (const stage of stages) {
         await captureStage(page, viewport, stage);
       }
@@ -294,6 +440,18 @@ try {
         'Tree comparison changed the selected progression stage',
       );
       assert.deepEqual(browserErrors, [], `Browser errors at ${viewport.width}px`);
+      const viewportRequests = browserRequests.slice(requestStart);
+      assert(viewportRequests.every(({ status }) => Number.isInteger(status)),
+        `Some browser requests were not completed at ${viewport.width}px`);
+      console.log(
+        `Browser ${viewport.width}px: ${viewportRequests.length} completed network requests; ` +
+        `${browserErrors.length} console/page/network errors.`,
+      );
+      for (const fragment of expectedRequestFragments) {
+        const evidenceRequests = viewportRequests.filter(({ url }) => url.includes(fragment));
+        assert(evidenceRequests.length > 0, `No network evidence for ${fragment}`);
+        console.log(`  ${evidenceRequests.map(({ status, url }) => `${status} ${new URL(url).pathname}`).join('\n  ')}`);
+      }
       await context.close();
     }
   } finally {

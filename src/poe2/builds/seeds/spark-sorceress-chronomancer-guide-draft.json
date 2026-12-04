@@ -82,8 +82,8 @@
       {
         "attribute": "intelligence",
         "amount": 65,
-        "appliesTo": "Spark level 10 at campaign level 42",
-        "notes": "Pinned PoB2 gem requirement; measured character Intelligence is 95."
+        "appliesTo": "Spark level 10",
+        "notes": "Pinned PoB2 gem requirement. This Intelligence floor remains applicable at every checkpoint that uses Spark level 10; measured Intelligence varies with the scenario."
       },
       {
         "attribute": "intelligence",

@@ -152,6 +152,16 @@ describe('PoB2 build code decoder', () => {
     expect(build.slots).toEqual([{ name: 'Weapon 1', itemId: '4' }]);
   });
 
+  it('decodes an active self-closing empty item set as an unequipped character', async () => {
+    const xml = buildXml.replace(
+      /<Items activeItemSet="1">[\s\S]*?<\/Items>/,
+      '<Items activeItemSet="1"><ItemSet id="1" title="Default"/></Items>',
+    );
+    const build = await decodePoe2BuildCode(compressXml(xml));
+    expect(build.items).toEqual([]);
+    expect(build.slots).toEqual([]);
+  });
+
   it('fails closed on an empty code', async () => {
     const result = await tryDecodePoe2BuildCode('');
     expect(result.ok).toBe(false);
