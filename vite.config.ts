@@ -119,9 +119,5 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts', 'agents/skills/*/tests/**/*.test.ts'],
-    // GitHub-hosted runners can report far more CPUs than their job quota.
-    // Bound file-level worker contention so CPU-heavy audits keep their normal
-    // per-test timeout without spawning one worker for every test file.
-    maxWorkers: 4,
   },
 });
