@@ -69,6 +69,29 @@ export function productionLegalityBlockers(checkpoints) {
   return blockers;
 }
 
+export function validateMeasuredSkillSupports({ file, step, seed, gemRequirements }) {
+  const expectedSupports = seed.skills.flatMap(({ supports }) => supports).sort();
+  const measuredSupports = gemRequirements.filter(({ support }) => support).map(({ name }) => name).sort();
+  if (stable(measuredSupports) !== stable(expectedSupports)) {
+    throw new Error(`${file}/${step.id}: measured support gems do not match the authored skills`);
+  }
+  for (const skill of seed.skills) {
+    if (!gemRequirements.some(({ name, support }) => name === skill.name && support === false)) {
+      throw new Error(`${file}/${step.id}: authored skill "${skill.name}" was not measured as an active gem`);
+    }
+    for (const supportName of skill.supports) {
+      const support = gemRequirements.find(({ name, support: isSupport }) =>
+        name === supportName && isSupport === true);
+      if (!support) {
+        throw new Error(`${file}/${step.id}: authored support "${supportName}" was not measured`);
+      }
+      if (!support.compatibleSkills?.includes(skill.name)) {
+        throw new Error(`${file}/${step.id}: support "${supportName}" does not apply to authored skill "${skill.name}"`);
+      }
+    }
+  }
+}
+
 export async function verifyPoe2Seeds({
   seedsDir = resolve(ROOT, 'src/poe2/builds/seeds'),
   inputsDir = resolve(ROOT, 'src/poe2/builds/verification-inputs'),
@@ -155,6 +178,7 @@ export async function verifyPoe2Seeds({
           stable(gemNames) !== stable([...step.expectedGemNames].sort())) {
         throw new Error(`${file}/${step.id}: measured gem names do not match the authored expectations`);
       }
+      validateMeasuredSkillSupports({ file, step, seed, gemRequirements: result.gemRequirements ?? [] });
       if (Array.isArray(step.expectedEquipmentNames) &&
           stable(equipmentNames) !== stable([...step.expectedEquipmentNames].sort())) {
         throw new Error(`${file}/${step.id}: measured equipment names do not match the authored expectations`);

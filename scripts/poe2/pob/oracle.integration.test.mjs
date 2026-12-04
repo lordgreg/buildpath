@@ -42,6 +42,17 @@ function measure(kind) {
   assert(Number.isFinite(damage) && damage > 0);
   assert(Number.isFinite(result.metrics.manaRegen) && result.metrics.manaRegen >= 0);
   assert(Number.isFinite(result.metrics.manaSpendRate) && result.metrics.manaSpendRate >= 0);
+  assert(Number.isFinite(result.metrics.spirit));
+  assert(Number.isFinite(result.metrics.unreservedSpirit) && result.metrics.unreservedSpirit >= 0);
+  const spark = result.gemRequirements.find(({ name }) => name === 'Spark');
+  assert.equal(spark.level, 1);
+  assert.equal(spark.requiredLevel, 0);
+  assert.equal(spark.support, false);
+  for (const supportName of ['Rapid Casting I', 'Controlled Destruction']) {
+    const support = result.gemRequirements.find(({ name }) => name === supportName);
+    assert.equal(support.support, true);
+    assert.deepEqual(support.compatibleSkills, ['Spark']);
+  }
   assert.match(result.inputSha256, /^[a-f0-9]{64}$/);
   assert.equal(result.inputSha256, createHash('sha256').update(sample.xml).digest('hex'));
   assert.match(result.exportedCodeSha256, /^[a-f0-9]{64}$/);
@@ -129,6 +140,36 @@ if (process.argv.includes('--worker')) {
         luaUtf8Dir: process.env.POB2_LUA_UTF8_DIR,
       }), (error) => error.code === 'UNSUPPORTED_MECHANICS' &&
         error.details.errors.some((item) => item.includes('requires 48 dexterity')));
+
+      const incompatibleSupportXml = samples.spell.xml.replace(
+        'variantId="ControlledDestructionSupport"', 'variantId="AdhesiveGrenadesSupport"',
+      ).replace(
+        'nameSpec="Controlled Destruction"', 'nameSpec="Adhesive Grenades I"',
+      ).replace(
+        'skillId="SupportControlledDestructionPlayer"', 'skillId="SupportAdhesiveGrenadesPlayer"',
+      ).replace(
+        'gemId="Metadata/Items/Gems/SupportGemControlledDestruction"',
+        'gemId="Metadata/Items/Gems/SkillGemAdhesiveGrenadesSupport"',
+      );
+      assert.throws(() => checkExportedCode(encodeBuild(incompatibleSupportXml), {
+        tempRoot: root,
+        source: process.env.POB2_SOURCE,
+        luaUtf8Dir: process.env.POB2_LUA_UTF8_DIR,
+      }), (error) => error.code === 'UNSUPPORTED_MECHANICS' &&
+        error.details.unsupportedMechanics.some((item) =>
+          item.includes('support Adhesive Grenades I cannot apply to any active skill')));
+
+      const overlevelledGemXml = samples.spell.xml.replace(
+        'nameSpec="Spark" level="1"',
+        'nameSpec="Spark" level="20"',
+      );
+      assert.throws(() => checkExportedCode(encodeBuild(overlevelledGemXml), {
+        tempRoot: root,
+        source: process.env.POB2_SOURCE,
+        luaUtf8Dir: process.env.POB2_LUA_UTF8_DIR,
+      }), (error) => error.code === 'UNSUPPORTED_MECHANICS' &&
+        error.details.errors.some((item) =>
+          item.includes('enabled gem Spark level 20 requires character level 90')));
       assert.deepEqual(readdirSync(root), []);
     } finally {
       rmSync(root, { recursive: true, force: true });
