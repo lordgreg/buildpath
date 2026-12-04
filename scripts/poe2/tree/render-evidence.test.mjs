@@ -15,8 +15,8 @@ test('geometry rendering data retains topology when art is absent', () => {
     groups: [{ x: 4, y: 8 }],
     constants: { orbitRadii: [0, 3], orbitAnglesByOrbit: [[0], [Math.PI / 2]] },
     nodes: {
-      1: { group: 0, orbit: 0, orbitIndex: 0, name: 'Start', connections: [{ id: 2 }] },
-      2: { group: 0, orbit: 1, orbitIndex: 0, name: 'Path', connections: [{ id: 1 }] },
+      1: { group: 1, orbit: 0, orbitIndex: 0, name: 'Start', connections: [{ id: 2 }] },
+      2: { group: 1, orbit: 1, orbitIndex: 0, name: 'Path', connections: [{ id: 1 }] },
       3: { group: 9, orbit: 0, orbitIndex: 0, name: 'No coordinates', connections: [{ id: 2 }] },
     },
   };
@@ -32,7 +32,7 @@ test('compiled geometry preserves edges in a bounded 2,000-node synthetic topolo
   const nodes = Object.fromEntries(Array.from({ length: count }, (_, index) => [
     String(index + 1),
     {
-      group: 0,
+      group: 1,
       orbit: 0,
       orbitIndex: 0,
       connections: index + 1 < count ? [{ id: index + 2 }] : [],
@@ -67,7 +67,7 @@ test('geometry generation does not change the canonical allocation selection', a
     nodes: Object.fromEntries(Object.entries(source.nodes)
       .filter(([id]) => id !== 'root')
       .map(([id]) => [id, {
-      group: 0, orbit: 0, orbitIndex: 0, connections: [],
+      group: 1, orbit: 0, orbitIndex: 0, connections: [],
       }])),
   });
   const after = [...allocation.nodes];

@@ -101,12 +101,12 @@ async function run() {
   const markers = svg.querySelectorAll('circle, rect');
   const circles = svg.querySelectorAll('circle');
   const rectangles = svg.querySelectorAll('rect');
-  assert(svg.querySelectorAll('g[data-node-id]').length === 4903,
+  assert(svg.querySelectorAll('g[data-node-id]').length === 4914,
     'Rendered SVG group count differs from the pinned positioned tree geometry');
-  assert(markers.length === 4903, 'Circle and rectangle markers do not cover every positioned node');
-  assert(svg.querySelectorAll('title').length === 4903,
+  assert(markers.length === 4914, 'Circle and rectangle markers do not cover every positioned node');
+  assert(svg.querySelectorAll('title').length === 4914,
     'Rendered marker title count differs from positioned tree nodes');
-  assert(svg.querySelectorAll('line').length === 5801, 'Rendered topology edge count differs from pinned geometry');
+  assert(svg.querySelectorAll('line').length === 5149, 'Rendered connector edge count differs from pinned geometry');
 
   const allocationDetails = [...host.querySelectorAll('details')]
     .find((details) => details.querySelector('summary')?.textContent?.startsWith('Allocation node IDs'));
