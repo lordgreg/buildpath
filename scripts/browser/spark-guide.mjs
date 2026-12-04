@@ -129,11 +129,17 @@ const stages = report.checkpoints.map((checkpoint) => {
     .map(([, item]) => item.split('\n').map((line) => line.trim()).filter(Boolean));
   const equipment = itemLines.map((lines) => {
     const levelIndex = lines.findIndex((line) => /^Item Level:/i.test(line));
+    const rarity = lines.find((line) => /^Rarity:/i.test(line))?.replace(/^Rarity:\s*/i, '');
+    const requirements = lines.find((line) => /^Requirements:/i.test(line))
+      ?.replace(/^Requirements:\s*/i, '');
     const base = lines.slice(1, levelIndex < 0 ? undefined : levelIndex).at(-1);
     const modifierStart = levelIndex < 0 ? lines.length : levelIndex + 1;
     return {
       base,
-      modifiers: lines.slice(modifierStart),
+      rarity,
+      itemLevel: levelIndex < 0 ? undefined : Number(lines[levelIndex].replace(/^Item Level:\s*/i, '')),
+      requirements,
+      modifiers: lines.slice(modifierStart).filter((line) => !/^Requirements:/i.test(line)),
     };
   }).filter(({ base }) => base);
   const spark = gems.find(({ name }) => name === 'Spark');
@@ -151,6 +157,8 @@ const stages = report.checkpoints.map((checkpoint) => {
     supports: gems.filter(({ name }) => name !== 'Spark').map(({ name, level }) => ({ name, level })),
     equipment,
     nodeIds: checkpoint.allocatedNodeIds.map(String).sort(),
+    ordinaryPoints: checkpoint.pointAccounting.counts.ordinary,
+    ascendancyPoints: checkpoint.pointAccounting.counts.ascendancy,
     ordinaryNodeIds: checkpoint.allocatedNodeIds.map(String)
       .filter((id) => !geometryById.get(id)?.ascendancyName).sort(),
     ascendancyNodeIds: checkpoint.allocatedNodeIds.map(String)
@@ -170,11 +178,20 @@ assert.deepEqual(
 );
 assert.equal(draftCompilation.id, buildId);
 assert.equal(draftCompilation.progression.length, 8);
-assert.equal(draftCompilation.evidence?.status, 'draft');
+  assert.equal(draftCompilation.evidence?.status, 'draft');
 assert.deepEqual(draftCompilation.evidence?.checkpoints, [],
   'Draft compilation must not promote or synthesize checkpoint evidence.');
 assert.equal(report.status, 'draft');
 assert.equal(report.checkpoints.length, 8);
+for (const [index, stage] of stages.entries()) {
+  const expected = seed.progression[index].state.fields;
+  assert.equal(stage.ordinaryPoints, expected.ordinaryPassivePoints,
+    `Ordinary point count differs from the authored level budget at ${stage.id}`);
+  assert.equal(stage.ordinaryPoints, stage.characterLevel - 1,
+    `Ordinary point allocation does not use the confirmed level budget at ${stage.id}`);
+  assert.equal(stage.ascendancyPoints, expected.chronomancerPoints,
+    `Ascendancy point count differs from the authored trial event at ${stage.id}`);
+}
 
 const expectedRequestFragments = [
   '/src/poe2/builds/seeds/spark-sorceress-chronomancer-guide-draft.json',
@@ -290,7 +307,18 @@ async function assertStage(page, stage) {
       if (item.modifiers.length) {
         await gearContent.getByText(item.modifiers[0], { exact: true }).first().waitFor({ state: 'visible' });
       }
+      await gearContent.getByText(item.base, { exact: true }).first().hover();
+      const rarityLabel = item.rarity?.toLocaleLowerCase();
+      assert(rarityLabel, `PoB2 item rarity is missing for ${item.base} at ${stage.id}`);
+      await page.getByText(`${rarityLabel[0].toLocaleUpperCase()}${rarityLabel.slice(1)} item`, {
+        exact: true,
+      }).first().waitFor({ state: 'visible' });
+      if (item.requirements) {
+        await page.getByText(`requires ${item.requirements}`, { exact: false })
+          .first().waitFor({ state: 'visible' });
+      }
     }
+    await page.mouse.move(0, 0);
   } else {
     assert.equal(await gearSection.count(), 0, `Unexpected equipment displayed for empty start at ${stage.id}`);
   }

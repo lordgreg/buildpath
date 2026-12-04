@@ -195,8 +195,9 @@ describe('PoE 2 checkpoint evidence rendering', () => {
       await flushPromises();
     });
     const endgameButton = [...guideSteps!.querySelectorAll('button')]
-      .find((button) => button.textContent?.trim() === 'Lv 90');
+      .find((button) => button.textContent?.includes('all four two-point Ascension Trial reward sets'));
     expect(endgameButton).not.toBeUndefined();
+    const endgameLabel = endgameButton?.textContent?.trim();
     await act(async () => {
       endgameButton?.click();
       await flushPromises();
@@ -207,7 +208,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(stage?.textContent).toContain('+3 to Level of all Spell Skills');
     expect(stage?.textContent).toContain('Inevitable Agony');
     expect(stage?.textContent).not.toContain('Siphoning Wand');
-    expect(guideSteps?.querySelector('[aria-current="step"]')?.textContent).toBe('Lv 90');
+    expect(guideSteps?.querySelector('[aria-current="step"]')?.textContent).toBe(endgameLabel);
     expect(stage?.querySelectorAll('[data-tree-label]')).toHaveLength(1);
     expect(stage?.querySelector('[data-tree-label]')?.getAttribute('data-tree-label'))
       .toBe('endgame-level-90 passive tree');

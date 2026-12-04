@@ -28,9 +28,10 @@ and measurements from the compiled draft, authored seed, PoB2 inputs and
 matching draft report. It waits for the guide and validated draft badge rather
 than taking a screenshot at the initial loading state. It then switches through
 all eight checkpoints and checks gem roles/levels, equipment, requirement and
-measurement values, exact highlighted passive/ascendancy node IDs, transition
-instructions, and matching PoB2 code. It records the actual network responses,
-fails on request/console/page errors or horizontal overflow, checks the tree
+measurement values, exact highlighted passive/ascendancy node IDs, level-based
+ordinary-point accounting, trial-award instructions, item rarity and any
+source-supplied requirements, and matching PoB2 code. It records the actual
+network responses, fails on request/console/page errors or horizontal overflow, checks the tree
 comparison controls, and verifies that production JavaScript excludes the draft.
 
 The initial Firefox CLI screenshot that showed “Loading draft evidence...” was
