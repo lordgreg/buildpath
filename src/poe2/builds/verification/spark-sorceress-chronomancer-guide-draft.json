@@ -1,5 +1,5 @@
 {
-  "seedSha256": "f170b1e4c4bdae6a3d717746437ec9dcac57a4f38ba96e04a6d7fd033a4503db",
+  "seedSha256": "bee39f227bf6d53cee889e3bff1fc520f57ce2fa1da9044469be22eca5dc66c7",
   "gameVersion": "0.5.0",
   "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
   "patchHash": "846e6b9bd3176da6864c0abf5e74259cb6108f194b388ba52fa361e246c35aa7",
@@ -1023,7 +1023,7 @@
     }
   ],
   "status": "draft",
-  "oracleSha256": "0cdd90c58b5b60c22a1f0a08da3a681d999a872814dd5963eff9cab8bec8de20",
+  "oracleSha256": "49e6bb126bf9bd699298899ee2267124dd58ffcd830212630c71ac00881c6d9b",
   "review": null,
   "ratings": []
 }

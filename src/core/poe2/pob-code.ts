@@ -19,6 +19,8 @@ export interface Poe2DecodedGem {
   role: 'main' | 'support';
   /** 1-based `<Skill>` group index inside the active skill set. */
   group: number;
+  /** PoB2 metadata path, used only to look up verified gem colour metadata. */
+  gemId?: string;
 }
 
 export interface Poe2DecodedItem {
@@ -276,6 +278,7 @@ function decodeXml(xml: string): Poe2DecodedBuild {
         enabled: groupEnabled && (attribute(tag, 'enabled') ?? 'true') === 'true',
         role: index + 1 === mainActiveSkill ? 'main' : 'support',
         group: groupIndex + 1,
+        ...(attribute(tag, 'gemId') ? { gemId: attribute(tag, 'gemId') } : {}),
       });
     }
   }

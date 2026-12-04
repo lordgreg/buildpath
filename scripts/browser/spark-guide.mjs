@@ -72,6 +72,7 @@ function waitForServerExit() {
 
 const browserErrors = [];
 const browserRequests = [];
+const filterBorders = { poe2: null, poe1: null };
 const buildId = 'spark-sorceress-chronomancer-guide-draft';
 const readJson = async (relativePath) =>
   JSON.parse(await readFile(path.join(repository, relativePath), 'utf8'));
@@ -83,6 +84,8 @@ const [seed, report, inputs, draftCompilation] = await Promise.all([
 ]);
 const geometry = await readJson('src/generated/poe2/tree-geometry.json');
 const geometryById = new Map(geometry.nodes.map((node) => [String(node.id), node]));
+const ascendancyStartId = String(geometry.nodes.find((node) =>
+  node.name === seed.ascendancy && !node.notable && node.stats.length === 0)?.id ?? '');
 
 function decodePobCode(code) {
   assert.match(code, /^[A-Za-z0-9_-]+={0,2}$/, 'PoB2 code must use base64url');
@@ -145,12 +148,19 @@ const stages = report.checkpoints.map((checkpoint) => {
   const spark = gems.find(({ name }) => name === 'Spark');
   assert(spark && Number.isFinite(checkpoint.measurements.hitDps),
     `Incomplete checkpoint data for ${checkpoint.id}`);
+  const presentation = seed.presentation?.steps?.[checkpoint.id] ?? {};
+  const root = step.phase === 'campaign-endgame-handoff'
+    ? 'Maps'
+    : step.phase?.startsWith('endgame') || step.kind === 'endgame' ? 'Endgame' : 'Campaign';
   return {
     id: checkpoint.id,
     trigger: step.trigger,
     kind: step.kind,
+    phase: step.phase,
+    root,
     description: step.description,
-    label: step.trigger.replace(/^Level (\d+) modeled checkpoint$/i, 'Lv $1'),
+    presentation,
+    label: presentation.label ?? step.trigger.replace(/^Level (\d+) modeled checkpoint$/i, 'Lv $1'),
     characterLevel: step.state.fields.characterLevel,
     skillLevel: Number(spark.level),
     mainGems: gems.filter(({ name }) => name === 'Spark'),
@@ -162,7 +172,8 @@ const stages = report.checkpoints.map((checkpoint) => {
     ordinaryNodeIds: checkpoint.allocatedNodeIds.map(String)
       .filter((id) => !geometryById.get(id)?.ascendancyName).sort(),
     ascendancyNodeIds: checkpoint.allocatedNodeIds.map(String)
-      .filter((id) => geometryById.get(id)?.ascendancyName === seed.ascendancy).sort(),
+      .filter((id) => geometryById.get(id)?.ascendancyName === seed.ascendancy &&
+        id !== ascendancyStartId).sort(),
     measurements: checkpoint.measurements,
     transitions: seed.transitions.filter(({ from, to }) => from === checkpoint.id || to === checkpoint.id),
     code,
@@ -246,19 +257,19 @@ async function assertProductionExcludesDraft() {
   }
 }
 
-async function assertStage(page, stage) {
+async function assertStage(page, stage, index) {
   const steps = page.getByLabel('Guide steps');
   let selector = steps.getByRole('button', { name: stage.label, exact: true });
   if (!(await selector.isVisible())) {
-    const root = stage.kind === 'campaign' ? 'Campaign' : 'Endgame';
-    await steps.getByRole('button', { name: new RegExp(`^${root}`) }).click();
+    await steps.getByRole('button', { name: new RegExp(`^${stage.root}`) }).click();
     selector = steps.getByRole('button', { name: stage.label, exact: true });
   }
   await selector.click();
   await selector.waitFor({ state: 'visible' });
   assert.equal(await selector.getAttribute('aria-current'), 'step');
   const stagePanel = page.locator('[aria-labelledby="stage-content-heading"]');
-  await stagePanel.getByText(stage.description, { exact: true }).waitFor({ state: 'visible' });
+  const goal = stage.presentation.goal ?? stage.description;
+  await stagePanel.getByText(goal, { exact: true }).waitFor({ state: 'visible' });
   const skillSection = stagePanel.getByRole('heading', {
     name: `Gems at level ${stage.characterLevel}`,
     exact: true,
@@ -319,8 +330,10 @@ async function assertStage(page, stage) {
       }
     }
     await page.mouse.move(0, 0);
-  } else {
-    assert.equal(await gearSection.count(), 0, `Unexpected equipment displayed for empty start at ${stage.id}`);
+  } else if (await gearSection.count()) {
+    const gearContent = gearSection.locator('xpath=..');
+    assert((await gearContent.innerText()).includes('No equipment is modeled for this saved state'),
+      `Empty start displays modeled equipment at ${stage.id}`);
   }
   const gateReport = page.locator('#gates');
   if (await gateReport.getAttribute('open') === null) await gateReport.locator('summary').click();
@@ -336,10 +349,39 @@ async function assertStage(page, stage) {
       `${key} does not match the selected checkpoint report at ${stage.id}`);
   }
 
-  const tree = page.locator(`svg[aria-label*="${stage.id} passive tree"]`).first();
+  const counters = page.getByLabel('Passive point counters');
+  await counters.waitFor({ state: 'visible' });
+  const counterText = (await counters.innerText()).toLowerCase();
+  assert(counterText.includes(`ordinary\n${stage.ordinaryPoints} / ${stage.characterLevel - 1}`),
+    `Ordinary point counter does not match the level budget at ${stage.id}`);
+  assert(counterText.includes(`ascendancy\n${stage.ascendancyPoints} / 8`),
+    `Ascendancy counter does not match the report at ${stage.id}`);
+  assert(counterText.includes('weapon set 1\n0 / 24') && counterText.includes('weapon set 2\n0 / 24'),
+    `Weapon set counters do not show the unspent budget at ${stage.id}`);
+
+  const previous = index > 0 ? stages[index - 1] : undefined;
+  const addedOrdinary = previous
+    ? stage.ordinaryNodeIds.filter((id) => !previous.ordinaryNodeIds.includes(id))
+    : [];
+  if (addedOrdinary.length > 0) {
+    const routeMarkers = page.locator('[data-route-rank]');
+    assert(await routeMarkers.count() > 0, `No numbered allocation markers at ${stage.id}`);
+    const routeList = page.getByText('spend them in this order', { exact: false });
+    await routeList.first().waitFor({ state: 'visible' });
+    const markerLabels = await routeMarkers.evaluateAll((markers) =>
+      markers.map((marker) => marker.getAttribute('aria-label')).filter(Boolean));
+    assert(markerLabels.every((label) => /Allocation order \d+: .+, \d+ points to reach/.test(label)),
+      `Numbered allocation markers are missing node names or point costs at ${stage.id}`);
+    assert((await stagePanel.innerText()).includes('needs no passive refund'),
+      `Nested allocation is not described as refund-free at ${stage.id}`);
+  }
+
+  const tree = page.locator(`svg[aria-label*="${stage.label} passive tree"]`).first();
   await tree.waitFor({ state: 'visible' });
   assert((await tree.getAttribute('aria-label')).includes(`${stage.nodeIds.length} allocated passive nodes`),
     `Passive allocation count does not match report evidence for ${stage.id}`);
+  await page.getByText(`${stage.ordinaryPoints} ordinary points`, { exact: false })
+    .first().waitFor({ state: 'visible' });
   const selectedPassiveIds = await tree.locator('g[data-node-id]').evaluateAll((groups) =>
     groups.filter((group) => ['#f59e0b', '#34d399'].includes(
       group.querySelector('circle, rect')?.getAttribute('fill'),
@@ -353,41 +395,32 @@ async function assertStage(page, stage) {
   assert.deepEqual(selectedAscendancyIds, stage.ascendancyNodeIds,
     `Highlighted ascendancy nodes do not match report evidence for ${stage.id}`);
 
-  const transitionsSection = page.locator('[aria-label="Progression transitions"]');
-  const transitionCards = transitionsSection.locator('[data-transition-id]');
-  assert.equal(await transitionCards.count(), stage.transitions.length,
-    `Transition cards do not match this checkpoint at ${stage.id}`);
-  for (const transition of stage.transitions) {
-    const card = transitionsSection.locator(`[data-transition-id="${transition.id}"]`);
-    await card.waitFor({ state: 'visible' });
-    const transitionText = await card.innerText();
-    for (const action of transition.actions) {
-      for (const instruction of [...action.changes, ...action.preconditions]) {
-        assert(transitionText.includes(instruction),
-          `Transition ${transition.id} omits authored instruction: ${instruction}`);
-      }
-      if (action.availability.classification === 'D') {
-        assert(transitionText.includes(`Availability for PoE 2 ${action.availability.gameVersion} is unverified.`),
-          `Transition ${transition.id} omits its availability warning`);
-      }
-    }
+  const thisStep = page.locator('#this-step');
+  for (const change of stage.presentation.changes ?? []) {
+    await thisStep.getByText(change, { exact: true }).waitFor({ state: 'visible' });
+  }
+  if (stage.presentation.trial) {
+    await thisStep.getByText(stage.presentation.trial, { exact: false }).waitFor({ state: 'visible' });
+  }
+  const incoming = stage.transitions.find((transition) => transition.to === stage.id);
+  if (incoming) {
+    assert.equal(await thisStep.getAttribute('data-transition-id'), incoming.id,
+      `This step does not bind its incoming transition at ${stage.id}`);
+    await thisStep.getByText('Availability of the gems, items or trial points in this step is unverified', {
+      exact: false,
+    }).waitFor({ state: 'visible' });
+  }
+  for (const priority of stage.presentation.gearPriorities ?? []) {
+    await page.locator('#gear').getByText(priority, { exact: true }).waitFor({ state: 'visible' });
   }
 
+  assert.equal(await page.getByText('Developer diagnostics', { exact: true }).count(), 0,
+    `Developer diagnostics leaked into the reader flow at ${stage.id}`);
   const copyButton = page.getByRole('button', { name: 'Copy PoB2 code', exact: true });
   await copyButton.waitFor({ state: 'visible' });
-  const diagnostics = page.locator('details').filter({
-    has: page.getByText('Developer diagnostics', { exact: true }),
-  }).first();
-  await diagnostics.waitFor({ state: 'visible' });
-  assert.equal(await diagnostics.getAttribute('open'), null,
-    `Checkpoint diagnostics should start collapsed at ${stage.id}`);
-  await diagnostics.getByText('Developer diagnostics', { exact: true }).click();
-  assert.equal(await diagnostics.getAttribute('open'), '',
-    `Checkpoint diagnostics did not expand at ${stage.id}`);
-  const shownCode = await diagnostics.locator('textarea').inputValue();
+  const shownCode = await page.locator('textarea[aria-label="PoB2 build code"]').inputValue();
   assert.equal(shownCode, stage.code,
     `Rendered PoB2 code does not match ${stage.id} report evidence`);
-  await diagnostics.getByText('Developer diagnostics', { exact: true }).click();
   const openEvidence = page.locator('details[open]');
   assert.equal(await openEvidence.count(), 1, 'Only the explicitly opened gate report should be expanded');
   const pageSize = await page.evaluate(() => ({
@@ -398,9 +431,9 @@ async function assertStage(page, stage) {
     `Horizontal page overflow at ${pageSize.width}px: scrollWidth=${pageSize.scrollWidth}`);
 }
 
-async function captureStage(page, viewport, stage) {
+async function captureStage(page, viewport, stage, index) {
   await page.setViewportSize(viewport);
-  await assertStage(page, stage);
+  await assertStage(page, stage, index);
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => window.scrollTo(0, 0));
   await mkdir(screenshotDirectory, { recursive: true });
@@ -411,6 +444,78 @@ async function captureStage(page, viewport, stage) {
     animations: 'disabled',
   });
   console.log(`Captured ${filename}`);
+}
+
+async function captureElement(page, viewport, name, selector) {
+  const locator = page.locator(selector).first();
+  await locator.waitFor({ state: 'visible' });
+  await locator.scrollIntoViewIfNeeded();
+  await page.evaluate(() => {
+    const header = document.querySelector('header');
+    if (header instanceof HTMLElement) {
+      header.dataset.previousVisibility = header.style.visibility;
+      header.style.visibility = 'hidden';
+    }
+  });
+  await page.evaluate(() => document.fonts.ready);
+  const filename = `${name}-${viewport.width}x${viewport.height}.png`;
+  try {
+    await locator.screenshot({
+      path: path.join(screenshotDirectory, filename),
+      animations: 'disabled',
+    });
+  } finally {
+    await page.evaluate(() => {
+      const header = document.querySelector('header');
+      if (header instanceof HTMLElement) {
+        header.style.visibility = header.dataset.previousVisibility ?? '';
+        delete header.dataset.previousVisibility;
+      }
+    });
+  }
+  console.log(`Captured ${filename}`);
+}
+
+async function assertGuideSurfaces(page) {
+  const cover = page.locator('figure[aria-label="Cover art placeholder"]');
+  await cover.waitFor({ state: 'visible' });
+  assert.equal(await cover.getAttribute('aria-label'), 'Cover art placeholder',
+    'Cover placeholder is missing its label');
+  const phaseSummary = page.locator('[data-testid="poe2-stage-dps"] [data-stage-id]');
+  assert.equal(await phaseSummary.count(), 2,
+    'The guide header must show two phase metrics, not one per checkpoint');
+  const phaseLabels = await phaseSummary.evaluateAll((nodes) =>
+    nodes.map((node) => node.textContent?.toLowerCase() ?? ''));
+  assert(phaseLabels.some((label) => label.includes('campaign')) &&
+    phaseLabels.some((label) => label.includes('endgame')),
+  'Phase metrics do not cover campaign and endgame');
+  const tags = (await page.getByLabel('Build tags').first().innerText()).toLowerCase();
+  for (const tag of seed.presentation.tags) {
+    assert(tags.includes(tag.label.toLowerCase()), `Authored build tag is missing: ${tag.label}`);
+  }
+  const changelog = page.locator('#changelog');
+  await changelog.waitFor({ state: 'attached' });
+  assert.equal(await changelog.getAttribute('open'), null, 'Changelog should start collapsed');
+  assert((await changelog.locator('summary').innerText()).includes(
+    `${seed.presentation.changelog.length} update`),
+  'Changelog summary does not count the authored entries');
+  const contents = page.locator('nav[aria-label="Contents"]');
+  assert((await contents.getAttribute('class')).includes('lg:sticky'),
+    'Contents navigation is not sticky on desktop');
+  const guideHeader = page.locator('main header').first();
+  assert(!(await guideHeader.innerText()).includes('character-level-1'),
+    'Internal checkpoint ids leaked into the guide header');
+}
+
+/** A contents link must leave the heading below the sticky site header. */
+async function assertAnchorOffset(page) {
+  await page.locator('nav[aria-label="Contents"] a', { hasText: 'Passive Tree' }).first().click();
+  await page.waitForFunction(() => {
+    const header = document.querySelector('header');
+    const target = document.getElementById('tree');
+    if (!header || !target) return false;
+    return target.getBoundingClientRect().top >= header.getBoundingClientRect().bottom - 2;
+  }, null, { timeout: 5000 });
 }
 
 try {
@@ -445,9 +550,21 @@ try {
         assert(browserRequests.some(({ url }) => url.includes(fragment)),
           `Browser did not request committed draft evidence ${fragment}`);
       }
-      for (const stage of stages) {
-        await captureStage(page, viewport, stage);
+      await assertGuideSurfaces(page);
+      await assertAnchorOffset(page);
+      for (const [index, stage] of stages.entries()) {
+        await captureStage(page, viewport, stage, index);
       }
+
+      await captureElement(page, viewport, 'acceptance-cover-title-intro', 'main header');
+      await captureElement(page, viewport, 'acceptance-sidebar', 'nav[aria-label="Contents"]');
+      await captureElement(page, viewport, 'acceptance-this-step', '#this-step');
+      await captureElement(page, viewport, 'acceptance-equipment', '#gear');
+      await captureElement(page, viewport, 'acceptance-passive-tree', '#tree');
+      await captureElement(page, viewport, 'acceptance-ascendancy', '#ascendancy');
+      await captureElement(page, viewport, 'acceptance-gems', '#gems');
+      await captureElement(page, viewport, 'acceptance-pob-changelog', '#pob');
+      await captureElement(page, viewport, 'acceptance-changelog', '#changelog');
 
       await page.getByRole('button', { name: 'Compare passive tree stages', exact: true }).click();
       const treeSelectors = [
@@ -459,7 +576,7 @@ try {
       const comparison = page.locator('[aria-label*="passive tree comparison"]').first();
       await comparison.waitFor({ state: 'visible' });
       assert((await comparison.getAttribute('aria-label'))
-        .includes('endgame-level-90 to campaign-level-42 passive tree comparison'),
+        .includes('Level 90 to Second trial passive tree comparison'),
       'Tree comparison does not reflect the selected first and second stages');
       assert.equal(
         await page.getByLabel('Guide steps')
@@ -467,6 +584,32 @@ try {
         'step',
         'Tree comparison changed the selected progression stage',
       );
+
+      await page.goto(new URL('poe2-builds.html', address).href);
+      await page.getByRole('heading', { name: 'Builds', exact: true }).waitFor({ state: 'visible' });
+      const draftCard = page.locator('[data-testid="poe2-guide-card"]').first();
+      await draftCard.waitFor({ state: 'visible' });
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({
+        path: path.join(screenshotDirectory, `acceptance-catalogue-${viewport.width}x${viewport.height}.png`),
+        fullPage: true,
+        animations: 'disabled',
+      });
+      console.log(`Captured acceptance-catalogue-${viewport.width}x${viewport.height}.png`);
+      await draftCard.screenshot({
+        path: path.join(screenshotDirectory, `acceptance-build-card-${viewport.width}x${viewport.height}.png`),
+        animations: 'disabled',
+      });
+      console.log(`Captured acceptance-build-card-${viewport.width}x${viewport.height}.png`);
+      assert(await page.getByRole('button', { name: 'Card view' }).count() === 1,
+        'Catalogue card/list icon controls are missing');
+      assert(await page.getByRole('button', { name: 'List view' }).count() === 1,
+        'Catalogue list icon control is missing');
+      const tagFilter = page.getByRole('button', { name: 'Spell caster' });
+      assert(await tagFilter.count() === 1, 'Authored playstyle tag filter is missing');
+      await tagFilter.click();
+      filterBorders.poe2 = await tagFilter.evaluate((element) =>
+        getComputedStyle(element).borderColor);
       assert.deepEqual(browserErrors, [], `Browser errors at ${viewport.width}px`);
       const viewportRequests = browserRequests.slice(requestStart);
       assert(viewportRequests.every(({ status }) => Number.isInteger(status)),
@@ -482,6 +625,48 @@ try {
       }
       await context.close();
     }
+    // PoE 1 reference captures for the side-by-side acceptance review.
+    for (const viewport of [{ width: 1365, height: 900 }, { width: 375, height: 812 }]) {
+      const context = await browser.newContext({ viewport });
+      const page = await context.newPage();
+      await page.goto(new URL('builds.html', address).href);
+      await page.getByRole('heading', { name: 'Builds', exact: true }).waitFor({ state: 'visible' });
+      await page.evaluate(() => document.fonts.ready);
+      const poe1Filter = page.locator('[aria-label="Catalogue controls"] button.rounded-full').first();
+      await poe1Filter.click();
+      filterBorders.poe1 = await poe1Filter.evaluate((element) =>
+        getComputedStyle(element).borderColor);
+      await page.screenshot({
+        path: path.join(screenshotDirectory, `acceptance-poe1-catalogue-${viewport.width}x${viewport.height}.png`),
+        fullPage: true,
+        animations: 'disabled',
+      });
+      const poe1Card = page.locator('article').first();
+      if (await poe1Card.count()) {
+        await poe1Card.screenshot({
+          path: path.join(screenshotDirectory, `acceptance-poe1-build-card-${viewport.width}x${viewport.height}.png`),
+          animations: 'disabled',
+        });
+      }
+      await page.goto(new URL('build.html#build=arc-elementalist', address).href);
+      await page.locator('nav[aria-label="Contents"]').waitFor({ state: 'visible' });
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({
+        path: path.join(screenshotDirectory, `acceptance-poe1-guide-${viewport.width}x${viewport.height}.png`),
+        fullPage: true,
+        animations: 'disabled',
+      });
+      await captureElement(page, viewport, 'acceptance-poe1-cover-title-intro', 'main header');
+      await captureElement(page, viewport, 'acceptance-poe1-sidebar', 'nav[aria-label="Contents"]');
+      await captureElement(page, viewport, 'acceptance-poe1-passive-tree', 'section[aria-labelledby="tree"]');
+      await captureElement(page, viewport, 'acceptance-poe1-ascendancy', 'section[aria-labelledby="ascendancy"]');
+      await captureElement(page, viewport, 'acceptance-poe1-gems', 'section[aria-labelledby="gems"]');
+      await context.close();
+    }
+    assert(filterBorders.poe2 && filterBorders.poe1,
+      'Could not read the selected catalogue filter border in both games');
+    assert.equal(filterBorders.poe2, filterBorders.poe1,
+      'Selected catalogue filter border differs between PoE 1 and PoE 2');
   } finally {
     await browser.close();
   }

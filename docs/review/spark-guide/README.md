@@ -23,16 +23,27 @@ Open
 The local draft is shown only in Vite development mode. Production JavaScript
 remains checked for the absence of the draft ID and its checkpoint content.
 
-The browser regression reads expected checkpoint gems, equipment, requirements,
-and measurements from the compiled draft, authored seed, PoB2 inputs and
-matching draft report. It waits for the guide and validated draft badge rather
-than taking a screenshot at the initial loading state. It then switches through
-all eight checkpoints and checks gem roles/levels, equipment, requirement and
-measurement values, exact highlighted passive/ascendancy node IDs, level-based
-ordinary-point accounting, trial-award instructions, item rarity and any
-source-supplied requirements, and matching PoB2 code. It records the actual
-network responses, fails on request/console/page errors or horizontal overflow, checks the tree
-comparison controls, and verifies that production JavaScript excludes the draft.
+## What the regression checks
+
+The runner reads expected checkpoint gems, equipment, requirements and
+measurements from the compiled draft, authored seed, PoB2 inputs and matching
+draft report. It waits for the guide and validated draft badge rather than
+capturing the initial loading state, then checks all eight saved states:
+
+- authored short labels, Campaign/Maps/Endgame roots and the two phase metrics;
+- authored pros, cons, overview, playstyle tags and gear priorities;
+- gem groups, roles, levels and verified colour metadata;
+- equipment rarity and any source-supplied requirements;
+- every reported measurement and the collapsed Gate report state;
+- exact passive/ascendancy highlights, ordinary/ascendancy/weapon-set counters;
+- numbered allocation-order markers, node names, point costs and the refund note;
+- the incoming transition binding and the compact availability warning;
+- the exact PoB2 code and the absence of developer diagnostics from the normal flow;
+- horizontal overflow, sticky Contents navigation and anchor offset below the
+  sticky header, tree comparison behaviour and production draft exclusion.
+
+The runner also captures the PoE 1 catalogue and guide at the same viewports so
+the review can compare the two games side by side.
 
 The initial Firefox CLI screenshot that showed “Loading draft evidence...” was
 captured before the app's asynchronous imports and evidence hash validation had
@@ -42,9 +53,62 @@ PoB2 emits an active self-closing empty `<ItemSet/>` for the unequipped level-1
 scenario, which the decoder rejected. The decoder and regression test now accept
 that valid empty item set without synthesizing equipment.
 
-The runner captures a full-page screenshot for each checkpoint at both required
-viewports. The viewport sizes are **1365×900** (desktop) and **375×812** (mobile);
-the full-page images include the selected passive tree, measurements, skills,
-and equipment for owner review.
+## Screenshots
 
-Screenshots are retained here as review evidence, not used as site artwork.
+Viewports are **1365×900** (desktop) and **375×812** (mobile).
+
+- `acceptance-catalogue-*` and `acceptance-poe1-catalogue-*`: catalogue,
+  filters and view controls.
+- `acceptance-build-card-*` and `acceptance-poe1-build-card-*`: build cards.
+- `acceptance-cover-title-intro-*` and `acceptance-poe1-cover-title-intro-*`:
+  cover, title, tags and introduction.
+- `acceptance-sidebar-*` and `acceptance-poe1-sidebar-*`: sticky step and
+  contents navigation.
+- `acceptance-this-step-*`: concise goal, changes, trial note and warning.
+- `acceptance-equipment-*`: slot priorities and the preserved inventory design.
+- `acceptance-passive-tree-*` and `acceptance-poe1-passive-tree-*`: tree,
+  legend, counters, numbered order and comparison control.
+- `acceptance-ascendancy-*` and `acceptance-poe1-ascendancy-*`: ascendancy
+  topology, numbered allocation and node types.
+- `acceptance-gems-*` and `acceptance-poe1-gems-*`: gem presentation and colour.
+- `acceptance-pob-changelog-*`, `acceptance-changelog-*`: PoB2 copy and the
+  expandable changelog.
+- `<checkpoint>-<viewport>.png`: full-page evidence for each saved state.
+
+Screenshots are retained here as review evidence, not used as site artwork. The
+site uses a sized placeholder instead of restricted Path of Exile 2 artwork.
+
+## Acceptance checklist status (2026-12-05)
+
+| ID | Status | Evidence |
+|---|---|---|
+| UI-01 | FIXED | Both catalogues import one `TOGGLE_ON`/`TOGGLE_OFF` pair; the browser run compares the selected filter border between games. |
+| UI-02 | FIXED | Both catalogues use the shared card/list and direction icon controls. |
+| UI-03 | FIXED | Both games render the shared `CatalogueCard`/`CatalogueRow`; the draft card adds only a Draft badge. |
+| UI-04 | FIXED | Authored summary and coloured playstyle/defence tags; no generated tags. |
+| UI-05 | FIXED | Two measured phase metrics (campaign/endgame), not eight checkpoint labels; no ratings or invented DPS. |
+| UI-06 | FIXED | Sized gold-bordered cover placeholder with no restricted artwork. |
+| UI-07 | FIXED | Removed the second site header/footer the guide rendered; sidebar structure now matches PoE 1. |
+| UI-08 | FIXED | Sticky Contents navigation; responsive scroll margin keeps anchored headings below the sticky header (browser assertion). |
+| UI-09 | FIXED | Coloured authored tags below the title. |
+| UI-10 | FIXED | Header shows only campaign/endgame phase metrics. |
+| UI-11 | FIXED | Shared collapsed changelog renders for authored entries and the empty state. |
+| UI-12 | FIXED | Developer diagnostics are opt-in via `VITE_POE2_DIAGNOSTICS=1`; exact code stays in the PoB section. |
+| GUIDE-01 | FIXED | Authored, weighted pros and cons backed by pinned scope, not performance claims. |
+| GUIDE-02 | FIXED | Authored overview separates playstyle, strengths and trade-offs. |
+| GUIDE-03 | FIXED | Campaign/Maps/Endgame roots and short labels; level-42 trial states remain distinct saved checkpoints; Spark acquisition stays conditional. |
+| GUIDE-04 | FIXED | Same short labels in both selectors; no overflow at 375 px. |
+| GUIDE-05 | FIXED | Verbose transition cards replaced by concise This Step changes and one availability warning; transition id remains bound. |
+| GUIDE-06 | FIXED | Authored slot-specific priorities are separate from the measured Gate report; no invented gates. |
+| TREE-01 | FIXED | Tree shows an allocated-points/notables badge and a clear whole-tree control. |
+| TREE-02 | FIXED | Ordinary, ascendancy, weapon-set 1 and weapon-set 2 counters show allocations against their separate budgets. |
+| TREE-03 | FIXED | Compact single-line legend with PoE 2 semantics. |
+| TREE-04 | FIXED | Reuses the PoE 1 route derivation: numbered limbs, node names, costs, hover/click linking and a no-refund note. |
+| TREE-05 | FIXED | Player-facing allocation IDs replaced by node names, types and instructions; IDs remain in the opt-in diagnostics. |
+| TREE-06 | FIXED | Ascendancy start excluded from the spent-point count; node types, duplicates, count and ordered highlights match the pinned topology. |
+| GEM-01 | FIXED | PoE 1-style gem table adapted to PoE 2 skill groups. |
+| GEM-02 | FIXED | Committed colour metadata derived from pinned `Gems.lua`; neutral fallback for unknown gems and a unit test for both paths. |
+| POB-01 | BLOCKED | No published PoB2 paste exists and publishing is outside this draft. The guide offers the exact measured code and states that no external link is available; no URL is fabricated. |
+
+Accepted inventory design and the clearer PoE 2 tree connection lines are
+preserved. POE1-01, POE1-02 and POE1-03 remain separate follow-up work.

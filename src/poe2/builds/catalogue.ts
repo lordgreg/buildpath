@@ -20,9 +20,43 @@ export interface Poe2CheckpointEvidence {
   allocatedNodeIds?: readonly number[];
   weaponSetAssignments?: readonly { weaponSet: 1 | 2; nodeIds: readonly number[] }[];
   gateChecks?: readonly { metric: string; minimum: number; actual: number | null; passed: boolean }[];
+  pointAccounting?: {
+    counts?: {
+      ordinary?: number;
+      ascendancy?: number;
+      weaponSet1?: number;
+      weaponSet2?: number;
+    };
+    observedLevel?: number | null;
+  };
   pobCode?: string;
   inputSha256?: string;
   codeSha256?: string;
+}
+
+/** Authored, player-facing copy. Never derived from or conflated with evidence. */
+export interface Poe2Presentation {
+  summary?: string;
+  overview?: string;
+  tags?: readonly { kind: string; label: string; title?: string }[];
+  pros?: readonly { text: string; weight?: 1 | 2 | 3 }[];
+  cons?: readonly { text: string; weight?: 1 | 2 | 3 }[];
+  playNotes?: { leveling?: string; maps?: string; bossing?: string };
+  /** Authored spending order for ascendancy nodes, as PoB2 node ids. */
+  ascendancyOrder?: readonly string[];
+  steps?: Readonly<Record<string, {
+    label?: string;
+    goal?: string;
+    trial?: string;
+    changes?: readonly string[];
+    gearPriorities?: readonly string[];
+  }>>;
+  changelog?: readonly {
+    date: string;
+    season: string;
+    seasonName?: string;
+    notes: readonly string[];
+  }[];
 }
 
 export interface Poe2BuildArtifact {
@@ -32,6 +66,7 @@ export interface Poe2BuildArtifact {
   lifecycle: 'production' | 'draft';
   id: string;
   name: string;
+  presentation?: Poe2Presentation;
   scope?: 'campaign' | 'campaign-to-endgame' | 'endgame' | 'single-state';
   acquisitionMode?: 'league-start' | 'trade' | 'any';
   class: string;

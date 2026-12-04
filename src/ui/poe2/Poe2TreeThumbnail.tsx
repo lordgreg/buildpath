@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Tooltip from '../Tooltip.tsx';
+import { stepRoute, type StepRoute } from '../../core/builds/tree-route.ts';
+import TreeRouteList, { limbColour } from '../build/TreeRouteList.tsx';
 import {
   fitTreeView,
   panTreeView,
@@ -18,6 +20,7 @@ interface TreeNodeGeometry {
   stats: readonly string[];
   notable: boolean;
   keystone: boolean;
+  classesStart?: readonly string[];
 }
 
 interface TreeGeometry {
@@ -137,9 +140,14 @@ export function AscendancyLegendMarker() {
 export function Poe2AscendancyPanel({
   ascendancy,
   selectedNodeIds = [],
+  order,
+  pointCap = 8,
 }: {
   ascendancy: string;
   selectedNodeIds?: readonly number[];
+  /** Authored spending order, as PoB2 node ids. */
+  order?: readonly string[];
+  pointCap?: number;
 }) {
   const [nodes, setNodes] = useState<readonly TreeNodeGeometry[]>();
   const [edges, setEdges] = useState<TreeGeometry['edges']>([]);
@@ -162,6 +170,25 @@ export function Poe2AscendancyPanel({
     return () => { active = false; };
   }, [ascendancy]);
   const selected = useMemo(() => new Set(selectedNodeIds.map(String)), [selectedNodeIds]);
+  // The ascendancy start node carries the ascending class name; it is a route
+  // marker, not a spent ascendancy point.
+  const start = (nodes ?? []).find((node) =>
+    node.name === ascendancy && !node.notable && node.stats.length === 0);
+  const chosen = (nodes ?? []).filter((node) => selected.has(node.id) && node.id !== start?.id);
+  const orderIndex = new Map((order ?? []).map((id, index) => [id, index]));
+  // Duplicate names are disambiguated by the node-type label beside each name.
+  const displayName = (node: TreeNodeGeometry) => node.name;
+  const orderedChosen = [...chosen].sort((a, b) =>
+    (orderIndex.get(a.id) ?? Number.MAX_SAFE_INTEGER) -
+      (orderIndex.get(b.id) ?? Number.MAX_SAFE_INTEGER) ||
+    a.name.localeCompare(b.name));
+  const orderedNodes = [...(nodes ?? [])].sort((a, b) => {
+    const aRank = selected.has(a.id) && a.id !== start?.id
+      ? (orderIndex.get(a.id) ?? Number.MAX_SAFE_INTEGER) : Number.MAX_SAFE_INTEGER + 1;
+    const bRank = selected.has(b.id) && b.id !== start?.id
+      ? (orderIndex.get(b.id) ?? Number.MAX_SAFE_INTEGER) : Number.MAX_SAFE_INTEGER + 1;
+    return aRank - bRank || a.name.localeCompare(b.name);
+  });
   const positionedNodes = (nodes ?? []).filter((node) => node.x !== null && node.y !== null);
   const bounds = positionedNodes.length > 0 ? {
     minX: Math.min(...positionedNodes.map((node) => node.x!)),
@@ -174,15 +201,40 @@ export function Poe2AscendancyPanel({
   if (loadError) return <p role="status" className="text-xs text-zinc-500">Pinned ascendancy data is unavailable.</p>;
   if (!nodes) return <p role="status" className="text-xs text-zinc-500">Loading pinned ascendancy nodes…</p>;
   if (nodes.length === 0) return <p className="text-xs text-zinc-500">No {ascendancy} node data is present in the pinned PoB2 tree.</p>;
-  const chosen = nodes.filter((node) => selected.has(node.id));
   return (
     <div className="rounded-lg border border-ink-700 bg-ink-900/30 p-3" data-ascendancy={ascendancy}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h4 className="text-sm font-medium text-gold-200">{ascendancy}</h4>
         <span className="text-[10px] text-zinc-600">
-          {chosen.length} selected node{chosen.length === 1 ? '' : 's'} · pinned PoB2 tree
+          {chosen.length} / {pointCap} ascendancy points allocated · pinned PoB2 tree
         </span>
       </div>
+      {start && (
+        <p className="mt-1 text-[10px] text-zinc-600">
+          {start.name} is the ascendancy start and is not counted as a spent point. Points are
+          awarded in four two-point trial sets, for a maximum of {pointCap}.
+        </p>
+      )}
+      {orderedChosen.length > 0 && (
+        <ol aria-label="Ascendancy allocation order" className="mt-2 space-y-1">
+          {orderedChosen.map((node, index) => (
+            <li key={node.id} className="flex gap-2 text-xs text-zinc-300">
+              <span className="tabular-nums text-gold-300">{index + 1}.</span>
+              <span className="min-w-0 flex-1">
+                <span className="text-zinc-200">{displayName(node)}</span>
+                <span className="ml-1.5 rounded bg-ink-800 px-1 py-0.5 text-[9px] uppercase tracking-wide text-zinc-500">
+                  {passiveNodeClassification(node)}
+                </span>
+                {node.stats.length > 0 && (
+                  <span className="block text-[10px] leading-snug text-zinc-500">
+                    {node.stats.join('; ')}
+                  </span>
+                )}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
       {bounds && (
         <svg
           role="img"
@@ -209,7 +261,7 @@ export function Poe2AscendancyPanel({
             );
           })}
           {positionedNodes.map((node) => {
-            const allocated = selected.has(node.id);
+            const allocated = selected.has(node.id) && node.id !== start?.id;
             const size = Math.max(bounds.maxX - bounds.minX, bounds.maxY - bounds.minY) *
               (node.keystone ? 0.018 : node.notable ? 0.014 : 0.009);
             return (
@@ -218,7 +270,7 @@ export function Poe2AscendancyPanel({
                   fill={allocated ? '#d4a84f' : '#52525b'}
                   stroke={allocated ? '#fef3c7' : '#a1a1aa'}
                   strokeWidth={size * 0.25}>
-                  <title>{node.name}{node.stats.length ? ` — ${node.stats.join(', ')}` : ''}</title>
+                  <title>{displayName(node)}{node.stats.length ? ` — ${node.stats.join(', ')}` : ''}</title>
                 </circle>
               </g>
             );
@@ -226,8 +278,9 @@ export function Poe2AscendancyPanel({
         </svg>
       )}
       <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-        {nodes.map((node) => {
+        {orderedNodes.filter((node) => node.id !== start?.id).map((node) => {
           const allocated = selected.has(node.id);
+          const rank = orderIndex.get(node.id);
           return (
             <li
               key={node.id}
@@ -238,7 +291,13 @@ export function Poe2AscendancyPanel({
                 : 'border-ink-800 bg-ink-950/20 opacity-60'}`}
             >
               <p className={`text-xs ${allocated ? 'text-gold-100' : 'text-zinc-400'}`}>
-                {allocated ? '◆ ' : ''}{node.name || passiveNodeClassification(node)}
+                {allocated && rank !== undefined && (
+                  <span className="mr-1.5 tabular-nums text-gold-300">{rank + 1}.</span>
+                )}
+                {displayName(node)}
+                <span className="ml-1.5 text-[9px] uppercase tracking-wide text-zinc-500">
+                  {passiveNodeClassification(node)}
+                </span>
               </p>
               {node.stats.length > 0 && (
                 <ul className="mt-1 space-y-0.5 text-[10px] leading-snug text-zinc-500">
@@ -289,6 +348,8 @@ export default function Poe2TreeThumbnail({
     () => classifyWeaponSetAssignments(weaponSetAssignments ?? []),
     [weaponSetAssignments],
   );
+  const [routeHovered, setRouteHovered] = useState<number | null>(null);
+  const [routePinned, setRoutePinned] = useState<number | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -347,6 +408,35 @@ export default function Poe2TreeThumbnail({
     () => (geometry?.edges ?? []).filter(([from, to]) => byId.has(from) && byId.has(to)),
     [geometry, byId],
   );
+  // Reuse the PoE 1 route derivation on the pinned PoE 2 geometry. Ascendancy
+  // nodes are excluded: they are a separate tree and have no place in the
+  // ordinary spending order.
+  const route = useMemo<StepRoute | null>(() => {
+    if (!geometry || !previousNodes?.length) return null;
+    const usable = positioned.map((node) => ({
+      id: Number(node.id),
+      x: node.x!,
+      y: node.y!,
+      notable: node.notable,
+      keystone: node.keystone,
+      name: node.name,
+      stats: node.stats,
+    }));
+    if (usable.some((node) => !Number.isSafeInteger(node.id))) return null;
+    const usableIds = new Set(usable.map((node) => String(node.id)));
+    return stepRoute({
+      nodes: usable,
+      edges: geometry.edges
+        .filter(([from, to]) => usableIds.has(from) && usableIds.has(to))
+        .map(([from, to]) => [Number(from), Number(to)] as [number, number]),
+      previous: previousNodes.map(Number).filter((id) => Number.isSafeInteger(id)),
+      current: nodes.map(Number).filter((id) => Number.isSafeInteger(id)),
+    });
+  }, [geometry, positioned, previousNodes, nodes]);
+  const removedNodes = useMemo(() => (previousNodes ?? [])
+    .filter((id) => !nodes.includes(String(id)))
+    .map((id) => allNodesById.get(String(id))?.name)
+    .filter((name): name is string => Boolean(name)), [previousNodes, nodes, allNodesById]);
   const unpositionedAllocated = nodes
     .filter((id) => !allNodesById.get(id)?.ascendancyName &&
       (byId.get(id)?.x == null || byId.get(id)?.y == null))
@@ -357,6 +447,10 @@ export default function Poe2TreeThumbnail({
   const { minX, minY, maxX, maxY } = geometry?.bounds ?? { minX: 0, minY: 0, maxX: 1, maxY: 1 };
   const width = Math.max(1, maxX - minX);
   const height = Math.max(1, maxY - minY);
+  const allocatedOrdinary = positioned.filter((node) =>
+    allocated.has(node.id) && !(node.classesStart?.length));
+  const allocatedNotables = allocatedOrdinary.filter((node) =>
+    node.notable || node.keystone).length;
   const navigable = useMemo(
     () => positioned.filter((node) => allocated.has(node.id) || previous.has(node.id)),
     [positioned, allocated, previous],
@@ -473,8 +567,9 @@ export default function Poe2TreeThumbnail({
   if (!geometry) {
     return (
       <div role="status" className="text-sm text-zinc-400">
-        {loadError ? 'Tree visualization unavailable; allocation node IDs follow.' : 'Loading passive tree…'}
-        {loadError && <p className="mt-1 break-all font-mono text-xs">{nodes.join(', ')}</p>}
+        {loadError
+          ? `Tree visualization unavailable; ${nodes.length} allocated nodes are recorded in the checkpoint report.`
+          : 'Loading passive tree…'}
       </div>
     );
   }
@@ -529,6 +624,49 @@ export default function Poe2TreeThumbnail({
         }}
       >
         {artwork}
+        {route?.limbs.filter((limb) => limb.payoff !== null).map((limb) => {
+          const node = byId.get(String(limb.entry));
+          const index = route.limbs.indexOf(limb);
+          if (!node || node.x === null || node.y === null || limb.rank === null) return null;
+          const focused = routeHovered === index || (routeHovered === null && routePinned === index);
+          const dimmed = routeHovered !== null && routeHovered !== index ||
+            (routeHovered === null && routePinned !== null && routePinned !== index);
+          const radius = Math.max(width, height) * 0.0055;
+          return (
+            <g
+              key={`route-${limb.rank}`}
+              transform={`translate(${node.x} ${node.y})`}
+              data-route-rank={limb.rank}
+              data-route-entry={limb.entry}
+              role="button"
+              tabIndex={0}
+              aria-label={`Allocation order ${limb.rank}: ${limb.payoff!.name}, ${limb.cost} points to reach`}
+              onMouseEnter={() => setRouteHovered(index)}
+              onMouseLeave={() => setRouteHovered(null)}
+              onFocus={() => setRouteHovered(index)}
+              onBlur={() => setRouteHovered(null)}
+              onClick={() => setRoutePinned((current) => current === index ? null : index)}
+              className="cursor-pointer outline-none"
+              opacity={dimmed ? 0.4 : 1}
+            >
+              <circle
+                r={radius}
+                fill={limbColour(limb.rank - 1)}
+                stroke={focused ? '#ffffff' : '#0b0f16'}
+                strokeWidth={radius * (focused ? 0.3 : 0.22)}
+              />
+              <text
+                y={radius * 0.36}
+                textAnchor="middle"
+                fontSize={radius * 1.15}
+                fontWeight="700"
+                fill="#0b0f16"
+              >
+                {limb.rank}
+              </text>
+            </g>
+          );
+        })}
         {active && active.x !== null && active.y !== null && (
           <circle
             cx={active.x}
@@ -542,6 +680,11 @@ export default function Poe2TreeThumbnail({
         )}
         </svg>
       </Tooltip>
+      <div className="absolute left-3 top-12 rounded border border-ink-600 bg-ink-900/85 px-2 py-1 text-[10px] uppercase tracking-wide text-zinc-400 sm:top-3">
+        <span className="text-zinc-200">{allocatedOrdinary.length}</span> ordinary points
+        <span className="mx-1 text-zinc-700">·</span>
+        <span className="text-zinc-200">{allocatedNotables}</span> notables
+      </div>
       <div role="group" aria-label="Passive tree view controls" className="absolute right-3 top-3 flex gap-1">
         <button
           type="button"
@@ -580,55 +723,57 @@ export default function Poe2TreeThumbnail({
             });
           }}
           className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
-        >Fit</button>
+        >fit</button>
         <button
           type="button"
+          title="Show the whole passive tree, including nodes you have not allocated"
+          aria-label="Show the whole passive tree"
           onClick={() => {
             setActiveNode(null);
             setView(full);
           }}
           className="rounded border border-ink-600 bg-ink-900/80 px-2 py-1 text-xs text-zinc-300 hover:text-gold-300"
-        >All</button>
+        >all</button>
       </div>
       <figcaption className="text-xs text-zinc-500">
-        Allocated nodes and their connecting paths are highlighted. Coordinates and connections come from the pinned PoB2 tree.
+        Allocated nodes and their connecting paths are highlighted. Hover or focus a node to
+        read it; scroll to zoom and drag to pan. fit frames your points; all shows the whole
+        tree. Coordinates and connections come from the pinned PoB2 tree.
       </figcaption>
-      <div className="grid gap-3 rounded-lg border border-ink-700 bg-ink-900/50 p-3 sm:grid-cols-2">
-        <div>
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Allocation</p>
-          <div className="flex flex-wrap gap-3 text-xs text-zinc-300">
-            <StageLegend comparison={previousNodes !== undefined} />
-          </div>
-        </div>
-        <div>
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Node type</p>
-          <div role="group" aria-label="Tree node marker legend" className="flex flex-wrap gap-3 text-xs text-zinc-300">
-            <span><i aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border border-zinc-400 align-middle" />Passive</span>
-            <span><i aria-hidden="true" className="mr-1 inline-block h-3 w-3 rotate-45 border border-amber-300 align-middle" />Ascendancy · separate tree</span>
-          </div>
-        </div>
-        {weaponSetAssignments && (
-          <div className="sm:col-span-2">
-            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Weapon sets</p>
-            <WeaponSetLegend />
-          </div>
-        )}
+      <div
+        role="group"
+        aria-label="Tree node marker legend"
+        className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded border border-ink-700 bg-ink-900/50 px-3 py-1.5 text-[10px] text-zinc-400"
+      >
+        <StageLegend comparison={previousNodes !== undefined} />
+        <span><i aria-hidden="true" className="mr-1 inline-block h-2.5 w-2.5 rounded-full bg-zinc-500 align-middle" />Passive</span>
+        <span><i aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full bg-zinc-400 align-middle" />Notable</span>
+        <span><i aria-hidden="true" className="mr-1 inline-block h-3.5 w-3.5 rounded-full border-2 border-zinc-300 align-middle" />Keystone</span>
+        <span><i aria-hidden="true" className="mr-1 inline-block h-3 w-3 rotate-45 border border-amber-300 align-middle" />Ascendancy · separate tree</span>
+        {weaponSetAssignments?.some((assignment) => assignment.nodeIds.length > 0) && <WeaponSetLegend />}
       </div>
+      {route && (
+        <>
+          <TreeRouteList
+            limbs={route.limbs}
+            added={route.limbs.reduce((sum, limb) => sum + limb.points, 0)}
+            hovered={routeHovered}
+            pinned={routePinned}
+            onHover={setRouteHovered}
+            onPin={(index) => setRoutePinned((current) => current === index ? null : index)}
+            showSingle
+          />
+          <p className="text-[10px] leading-relaxed text-zinc-600">
+            {removedNodes.length > 0
+              ? `This step removes ${removedNodes.length} previously allocated node${removedNodes.length === 1 ? '' : 's'}: ${removedNodes.join(', ')}. Confirm the required respec in the client before spending the new points.`
+              : 'Every previously allocated node stays allocated, so this step needs no passive refund.'}
+          </p>
+        </>
+      )}
       {unpositionedAllocated.length > 0 && (
         <ul aria-label="Allocated nodes without map coordinates" className="text-xs text-zinc-400">
-          {unpositionedAllocated.map((node) => <li key={node.id}>{node.name || 'Passive node'} ({node.id})</li>)}
+          {unpositionedAllocated.map((node) => <li key={node.id}>{node.name || 'Passive node'}</li>)}
         </ul>
-      )}
-      <details>
-        <summary className="cursor-pointer text-xs text-zinc-400">Allocation node IDs ({nodes.length})</summary>
-        <p className="mt-1 break-all font-mono text-[10px] text-zinc-500">{nodes.join(', ')}</p>
-      </details>
-      {weaponSetAssignments && (
-        <details>
-          <summary className="cursor-pointer text-xs text-zinc-400">Weapon set assignment node IDs</summary>
-          <p className="mt-1 break-all font-mono text-[10px] text-sky-300">Set 1: {weaponSetAssignments.filter((assignment) => assignment.weaponSet === 1).flatMap((assignment) => assignment.nodeIds).map(String).join(', ') || 'none'}</p>
-          <p className="break-all font-mono text-[10px] text-purple-300">Set 2: {weaponSetAssignments.filter((assignment) => assignment.weaponSet === 2).flatMap((assignment) => assignment.nodeIds).map(String).join(', ') || 'none'}</p>
-        </details>
       )}
     </figure>
   );

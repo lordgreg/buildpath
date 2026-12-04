@@ -4,6 +4,193 @@
   "gameVersion": "0.5.0",
   "id": "spark-sorceress-chronomancer-guide-draft",
   "name": "Spark Sorceress · Chronomancer (Guide Draft)",
+  "presentation": {
+    "summary": "A ranged lightning Sorceress built around Spark, cast speed and projectile scaling, with Chronomancer cooldown tools for later fights. The route and gear are modeled with PoB2; gem sources and item availability are not verified for 0.5.0.",
+    "overview": "Spark is a lightning projectile spell. Damage comes from gem level, cast speed, additional projectiles and lightning penetration, so the tree spends its later points there. The first part of the guide is deliberately conditional: level with the skill the client grants, then switch to Spark only when an Uncut Skill Gem offers it and its level and Intelligence requirements are met. Chronomancer points are spent only after Ascension Trial awards, and the guide shows which saved state to use after each two-point award set.",
+    "tags": [
+      {
+        "kind": "playstyle",
+        "label": "Spell caster"
+      },
+      {
+        "kind": "playstyle",
+        "label": "Lightning"
+      },
+      {
+        "kind": "playstyle",
+        "label": "Projectiles"
+      },
+      {
+        "kind": "defence",
+        "label": "Energy Shield"
+      }
+    ],
+    "pros": [
+      {
+        "text": "Spark is a ranged lightning projectile spell, so the route can scale one skill with cast speed, projectile count and lightning penetration.",
+        "weight": 3
+      },
+      {
+        "text": "Chronomancer supplies cooldown recovery, cast speed and area tools from the pinned tree.",
+        "weight": 2
+      },
+      {
+        "text": "The passive route spends every level-based ordinary point on spell damage, mana sustain and Energy Shield.",
+        "weight": 1
+      }
+    ],
+    "cons": [
+      {
+        "text": "Spark depends on keeping the gem level and its Intelligence requirement current; the level-90 code needs 157 Intelligence.",
+        "weight": 3
+      },
+      {
+        "text": "The first Spark and support gem sources, and the modeled rare items, are not confirmed for 0.5.0.",
+        "weight": 3
+      },
+      {
+        "text": "Defence leans on Energy Shield and capped elemental resistances; chaos resistance is not solved by the modeled gear.",
+        "weight": 2
+      }
+    ],
+    "playNotes": {
+      "leveling": "Use the skill the client actually grants. Switch to Spark only when an Uncut Skill Gem offers it and the gem meets its character-level and Intelligence requirements. Spend passive points as they are awarded.",
+      "maps": "Carry usable campaign gear into maps and replace one slot at a time. Keep Spark at the highest level your Intelligence supports; do not wait for the modeled rares.",
+      "bossing": "Chronomancer cooldown recovery and cast speed are the modeled boss tools. No rotation, uptime or damage claim is made beyond the pinned PoB2 measurements."
+    },
+    "steps": {
+      "character-level-1": {
+        "label": "Start",
+        "goal": "Level with the skill the client grants. Do not assume Spark or either support gem is available.",
+        "changes": [
+          "No passive points are spent and no gear is required.",
+          "The Spark setup in the calculator is a planning snapshot, not the starting character."
+        ],
+        "gearPriorities": [
+          "Weapon: any wand or weapon you can equip",
+          "Armour: found pieces with life or resistances"
+        ]
+      },
+      "spark-level-10-unlock": {
+        "label": "Spark 10 gate",
+        "goal": "Switch to Spark only when an Uncut Skill Gem offers it, at character level 36 and 65 Intelligence for gem level 10.",
+        "changes": [
+          "Use Spark and any support gems the client has actually granted.",
+          "Spend the 35 ordinary points available at level 36 along the connected route."
+        ],
+        "gearPriorities": [
+          "Wand: +levels to Spell Skills",
+          "Amulet and rings: Intelligence for gem level 10 (65)",
+          "Armour: maximum Life and elemental resistances"
+        ]
+      },
+      "ordinary-tree-before-ascendancy": {
+        "label": "Pre-trial tree",
+        "goal": "Finish the level-42 ordinary tree. Do not spend Chronomancer points before a trial awards them.",
+        "changes": [
+          "Spend the 41 ordinary points available at level 42.",
+          "No Chronomancer points are allocated in this saved state."
+        ],
+        "trial": "No ascendancy points yet. Complete a qualifying Ascension Trial before using the next saved state.",
+        "gearPriorities": [
+          "Wand: +levels to Spell Skills",
+          "Amulet and rings: Intelligence and mana regeneration",
+          "Armour: maximum Life and elemental resistances"
+        ]
+      },
+      "chronomancer-first-point": {
+        "label": "First trial",
+        "goal": "After the first two-point Ascension Trial award set, take Cooldown Recovery Rate and Buff Expiry Rate.",
+        "changes": [
+          "Add the two Chronomancer nodes for the first award set.",
+          "Keep the same 41 ordinary points and Spark setup."
+        ],
+        "trial": "The committed route table lists Sekhemas floor 1 or seven Trial of Chaos rounds. Confirm the trial is available in 0.5.0 before allocating.",
+        "gearPriorities": [
+          "No ascendancy-specific item is required",
+          "Wand and jewellery: keep meeting the Spark Intelligence requirement",
+          "Armour: maximum Life and elemental resistances"
+        ]
+      },
+      "campaign-level-42": {
+        "label": "Second trial",
+        "goal": "After the second two-point award set, add Skill Speed and Area of Effect, then Cast Speed.",
+        "changes": [
+          "Add the next two Chronomancer nodes.",
+          "The ordinary tree stays unchanged; no refund is needed."
+        ],
+        "trial": "The committed route table lists Sekhemas floor 2 or four Trial of Chaos rounds. The level-42 scenario is not evidence that either was completed.",
+        "gearPriorities": [
+          "Wand: +levels to Spell Skills",
+          "Amulet and rings: Intelligence and mana regeneration",
+          "Armour: maximum Life and elemental resistances"
+        ]
+      },
+      "campaign-to-maps-level-66": {
+        "label": "Maps handoff",
+        "goal": "Spend all 65 level-based ordinary points and carry usable campaign gear into maps.",
+        "changes": [
+          "Add cast speed, mana sustain, Energy Shield and lightning penetration nodes.",
+          "Keep the four Chronomancer points only if both award sets were completed."
+        ],
+        "gearPriorities": [
+          "Wand: +levels to Spell Skills and cast speed",
+          "Amulet and rings: Intelligence and mana regeneration",
+          "Armour and belt: maximum Life and elemental resistances"
+        ]
+      },
+      "endgame-gear-requirements-level-75": {
+        "label": "Endgame gear",
+        "goal": "Move into endgame bases only when level and Intelligence requirements are met; keep Spark at level 10.",
+        "changes": [
+          "Spend the 74 ordinary points available at level 75.",
+          "Add lightning penetration, Overload, attributes and Energy Shield recoup."
+        ],
+        "gearPriorities": [
+          "Vaal Gloves: level 75 and 94 Intelligence",
+          "Frigid Wand: +levels to Spell Skills, mana regeneration and Intelligence",
+          "Amulet and rings: Intelligence and mana regeneration",
+          "Body armour, helmet, boots and belt: maximum Life and elemental resistances"
+        ]
+      },
+      "endgame-level-90": {
+        "label": "Level 90",
+        "goal": "Complete the remaining trial award sets, then upgrade Spark to level 20 at character level 90 and 157 Intelligence.",
+        "changes": [
+          "Spend the final ordinary points for 89 total.",
+          "Add the last four Chronomancer nodes for eight points.",
+          "Upgrade Spark only when both level and Intelligence requirements are met."
+        ],
+        "trial": "The committed route table lists Sekhemas floor 4 for the final award set. Actual completion remains player-specific.",
+        "gearPriorities": [
+          "Wand: +3 to Level of all Spell Skills and Intelligence",
+          "Amulet and rings: Intelligence to reach 157",
+          "Armour and belt: maximum Life and capped elemental resistances"
+        ]
+      }
+    },
+    "changelog": [
+      {
+        "date": "2026-12-05",
+        "season": "draft",
+        "seasonName": "Draft",
+        "notes": [
+          "Reorganized player-facing steps, short labels and allocation order for acceptance review.",
+          "Added authored pros, cons, overview and gear priorities; no ratings or gates were added."
+        ]
+      }
+    ],
+    "ascendancyOrder": [
+      "1579",
+      "18678",
+      "43128",
+      "54194",
+      "10731",
+      "27990",
+      "42035",
+      "50219"
+    ]
+  },
   "scope": "campaign-to-endgame",
   "acquisitionMode": "league-start",
   "class": "Sorceress",

@@ -168,8 +168,7 @@ describe('PoE 2 stage panel', () => {
     // A draft checkpoint has no gate checks: it is not gate-evaluated, not failed.
     const measured = host.querySelector('[data-testid="poe2-measured-values"]');
     expect(measured?.getAttribute('data-gate-state')).toBe('not-evaluated');
-    expect(text).toContain('No gate targets are recorded for this checkpoint');
-    expect(text).toContain('measured values below are recorded but not gate-evaluated');
+    expect(text).toContain('not gate-evaluated');
     expect(text).toContain('this is not a gate failure');
     // Known attributes are not discarded from the measured table.
     expect(measured?.querySelector('[data-metric="intelligence"]')?.textContent).toContain('95');
@@ -195,10 +194,10 @@ describe('PoE 2 stage panel', () => {
       await flushPromises();
     });
     const text = host.textContent ?? '';
-    expect(text).toContain('Goals this step');
-    expect(text).toContain('Maximum life ≥ 1000');
-    expect(text).toContain('measured 1107');
-    expect(text).toContain('Hit DPS ≥ 200');
+    expect(text).toContain('Maximum life');
+    expect(text).toContain('>= 1000');
+    expect(text).toContain('Hit DPS');
+    expect(text).toContain('>= 200');
     expect(text).toContain('fail');
     const measured = host.querySelector('[data-testid="poe2-measured-values"]');
     expect(measured?.getAttribute('data-gate-state')).toBe('fail');
@@ -293,7 +292,7 @@ describe('PoE 2 stage panel', () => {
     const described = [...group.querySelectorAll('[aria-describedby]')];
     expect(described.length).toBeGreaterThanOrEqual(3);
     expect(described.every((entry) => entry.getAttribute('tabindex') === '0')).toBe(true);
-    expect(host.textContent).toContain('PoE 2 gem colour and attribute metadata is not available');
+    expect(host.textContent).toContain('Colour follows the pinned gem attribute metadata');
   });
 
   it('keeps the exact matching code in the Path of Building section without exposing diagnostics', async () => {
@@ -311,6 +310,10 @@ describe('PoE 2 stage panel', () => {
     expect(text).not.toContain('PoB2 code SHA-256');
     expect(text).not.toContain('Checkpoint notes');
     expect(text).not.toContain('Developer diagnostics');
+    // No external paste exists for the draft, so no link may be fabricated.
+    expect(text).toContain('not published yet');
+    expect(text).not.toContain('pobb.in');
+    expect(host.querySelector('#pob a[href]')).toBeNull();
   });
 
   it('keeps the matching code available on decode failure while withholding evidence hashes', async () => {
@@ -547,8 +550,7 @@ describe('PoE 2 checkpoint diagnostics', () => {
       checkpoint: undefined,
     }));
     const text = host.textContent ?? '';
-    expect(text).toContain('Goals this step');
-    expect(text).toContain('TBD — step goals have not been authored.');
+    expect(text).toContain('TBD — no campaign checkpoint has been authored.');
     expect(text).toContain('Attributes to look for');
     expect(text).toContain('TBD — no verified attribute requirements');
     expect(text).toContain('Placeholder step');

@@ -18,9 +18,18 @@ read as a claim that its full PoB2 tree, gem group, or items can be assembled
 at that time.
 
 The shared draft guide renders all eight exact PoB2 snapshots, their tree,
-skills, gear, attributes, measurements and transition warnings at the PoE 2
-Builds page in a local development build. The branch does not add the draft to
-the verified catalogue.
+skills, gear, attributes and measured values at the PoE 2 Builds page in a
+local development build. The branch does not add the draft to the verified
+catalogue.
+
+Player-facing navigation groups the snapshots under **Campaign**, **Maps** and
+**Endgame**. Short labels ("Start", "Spark 10 gate", "Pre-trial tree", "First
+trial", "Second trial", "Maps handoff", "Endgame gear", "Level 90") keep the
+internal evidence ids but do not expose them in the reading flow. Each step
+carries an authored goal, concise changes, a trial note where a Chronomancer
+award set is required, and slot-specific gear priorities. Measured gate values
+remain in the collapsed Gate report; internal node ids, hashes and the exact
+code stay available for verification when diagnostics are explicitly enabled.
 
 ## The eight progression checkpoints
 

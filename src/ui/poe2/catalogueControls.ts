@@ -16,6 +16,8 @@ export interface Poe2CatalogueState {
   direction: Poe2SortDirection;
   /** Character classes; empty means every class. */
   classes: string[];
+  /** Authored playstyle tag labels; empty means every tag. */
+  tags: string[];
 }
 
 export const DEFAULT_POE2_CATALOGUE_STATE: Poe2CatalogueState = {
@@ -23,6 +25,7 @@ export const DEFAULT_POE2_CATALOGUE_STATE: Poe2CatalogueState = {
   sort: 'dps',
   direction: 'desc',
   classes: [],
+  tags: [],
 };
 
 /** The classes that actually have a verified guide, in stable order. */
@@ -31,13 +34,24 @@ export function poe2CatalogueClasses(builds: readonly Poe2BuildArtifact[]): stri
     .sort((a, b) => a.localeCompare(b));
 }
 
-/** Within Class it is multi-select (OR); an empty selection means every class. */
+/** Authored tag labels in stable order. Nothing is inferred from the class. */
+export function poe2CatalogueTags(builds: readonly Poe2BuildArtifact[]): string[] {
+  return [...new Set(builds.flatMap((build) =>
+    (build.presentation?.tags ?? []).map((tag) => tag.label)))].sort((a, b) => a.localeCompare(b));
+}
+
+/** Within a facet it is multi-select (OR); an empty selection means every value. */
 export function filterPoe2Builds(
   builds: readonly Poe2BuildArtifact[],
-  state: Pick<Poe2CatalogueState, 'classes'>,
+  state: Pick<Poe2CatalogueState, 'classes'> & Partial<Pick<Poe2CatalogueState, 'tags'>>,
 ): Poe2BuildArtifact[] {
-  if (state.classes.length === 0) return [...builds];
-  return builds.filter((build) => state.classes.includes(build.class));
+  const selectedTags = state.tags ?? [];
+  return builds.filter((build) => {
+    const classesMatch = state.classes.length === 0 || state.classes.includes(build.class);
+    const tags = (build.presentation?.tags ?? []).map((tag) => tag.label);
+    const tagsMatch = selectedTags.length === 0 || selectedTags.some((tag) => tags.includes(tag));
+    return classesMatch && tagsMatch;
+  });
 }
 
 /**
@@ -69,5 +83,6 @@ export function isDefaultPoe2CatalogueState(state: Poe2CatalogueState): boolean 
   return state.view === DEFAULT_POE2_CATALOGUE_STATE.view &&
     state.sort === DEFAULT_POE2_CATALOGUE_STATE.sort &&
     state.direction === DEFAULT_POE2_CATALOGUE_STATE.direction &&
-    state.classes.length === 0;
+    state.classes.length === 0 &&
+    state.tags.length === 0;
 }

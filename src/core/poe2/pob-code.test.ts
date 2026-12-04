@@ -81,8 +81,8 @@ describe('PoB2 build code decoder', () => {
     expect(build.classId).toBe('7');
 
     expect(build.skills).toEqual([
-      { name: 'Spark', level: 10, quality: 0, enabled: true, role: 'main', group: 1 },
-      { name: 'Rapid Casting I', level: 1, quality: 0, enabled: true, role: 'support', group: 1 },
+      { name: 'Spark', level: 10, quality: 0, enabled: true, role: 'main', group: 1, gemId: 'Metadata/Items/Gems/SkillGemSpark' },
+      { name: 'Rapid Casting I', level: 1, quality: 0, enabled: true, role: 'support', group: 1, gemId: 'Metadata/Items/Gems/SupportGemArcaneTempo' },
       { name: 'Disabled Test Skill', level: 5, quality: 0, enabled: false, role: 'main', group: 2 },
     ]);
     expect(build.skills.some((skill) => skill.name === 'Inactive Skill Set Gem')).toBe(false);

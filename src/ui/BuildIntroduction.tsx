@@ -1,23 +1,13 @@
 import type { Build } from '../core/builds/types.ts';
 import type { GuideSectionId } from '../core/builds/guide.ts';
 import { RATING_METHODOLOGY_URL } from './ratingView.ts';
+import { tradeoffClass } from './build/tradeoff.ts';
 
 const PLAY_NOTE_LABEL: Record<Exclude<GuideSectionId, 'summary'>, string> = {
   leveling: 'Leveling',
   maps: 'Maps',
   bossing: 'Bossing',
 };
-
-function tradeoffClass(kind: 'pro' | 'con', weight: number): string {
-  if (kind === 'pro') {
-    if (weight >= 3) return 'font-semibold text-emerald-200';
-    if (weight === 2) return 'text-emerald-300/90';
-    return 'text-emerald-400/70';
-  }
-  if (weight >= 3) return 'font-semibold text-rose-200';
-  if (weight === 2) return 'text-rose-300/90';
-  return 'text-rose-400/70';
-}
 
 function overviewPreview(text: string): { preview: string; rest: string } {
   let sentenceEnds = 0;

@@ -178,10 +178,10 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(markup).toContain('Passive Tree at level 42');
     expect(markup).toContain('Gear at level 42');
     expect(markup).toContain('Gems at level 42');
-    expect(markup).toContain('Next transition');
-    expect(markup).toContain('Not source-verified');
-    expect(markup).toContain('Availability for PoE 2 0.5.0 is unverified.');
-    expect(host.querySelectorAll('[data-transition-id="campaign-level-42-to-campaign-to-maps-level-66"]')).toHaveLength(1);
+    expect(markup).toContain('What changes');
+    expect(markup).toContain('Ascension trial:');
+    expect(markup).toContain('Availability of the gems, items or trial points in this step is unverified');
+    expect(host.querySelectorAll('[data-transition-id="chronomancer-first-point-to-campaign-level-42"]')).toHaveLength(1);
     expect(markup).not.toContain('Inevitable Agony');
     expect(host.querySelector('details')?.open).toBe(false);
     expect(catalogue.builds).toEqual([]);
@@ -195,7 +195,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
       await flushPromises();
     });
     const endgameButton = [...guideSteps!.querySelectorAll('button')]
-      .find((button) => button.textContent?.includes('all four two-point Ascension Trial reward sets'));
+      .find((button) => button.textContent?.trim() === 'Level 90');
     expect(endgameButton).not.toBeUndefined();
     const endgameLabel = endgameButton?.textContent?.trim();
     await act(async () => {
@@ -206,12 +206,12 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(stage?.textContent).toContain('Frigid Wand');
     expect(stage?.textContent).toContain('157 required · 172 measured');
     expect(stage?.textContent).toContain('+3 to Level of all Spell Skills');
-    expect(stage?.textContent).toContain('Inevitable Agony');
+    expect(stage?.textContent).toContain('Ascendancy fixture');
     expect(stage?.textContent).not.toContain('Siphoning Wand');
     expect(guideSteps?.querySelector('[aria-current="step"]')?.textContent).toBe(endgameLabel);
     expect(stage?.querySelectorAll('[data-tree-label]')).toHaveLength(1);
     expect(stage?.querySelector('[data-tree-label]')?.getAttribute('data-tree-label'))
-      .toBe('endgame-level-90 passive tree');
+      .toBe('Level 90 passive tree');
     expect(stage?.querySelector('[data-tree-label]')?.getAttribute('data-tree-previous')).toContain('1579');
 
     const compareButton = [...stage!.querySelectorAll('button')]
@@ -230,11 +230,11 @@ describe('PoE 2 checkpoint evidence rendering', () => {
 
     expect(stage?.querySelectorAll('[data-tree-label]')).toHaveLength(1);
     expect(stage?.querySelector('[data-tree-label]')?.getAttribute('data-tree-label'))
-      .toBe('endgame-level-90 to campaign-level-42 passive tree comparison');
+      .toBe('Level 90 to Second trial passive tree comparison');
     expect(stage?.textContent).toContain('Frigid Wand');
     act(() => compareButton?.click());
     expect(stage?.querySelector('[data-tree-label]')?.getAttribute('data-tree-label'))
-      .toBe('endgame-level-90 passive tree');
+      .toBe('Level 90 passive tree');
   });
 });
 
@@ -529,10 +529,11 @@ describe('PoE 2 catalogue controls and counts', () => {
       onChange: () => {},
       visibleCount: 1,
     }));
-    expect(markup).toContain('Tier grade and newest ordering are unavailable');
+    expect(markup).toContain('no authored playstyle tags are recorded');
     expect(markup).not.toContain('>Tier grade<');
     expect(markup).not.toContain('>Newest<');
-    expect(markup).toContain('no authored playstyle tags are recorded');
+    expect(markup).toContain('aria-label="Card view"');
+    expect(markup).toContain('aria-label="List view"');
     expect(markup).toContain('disabled=""');
   });
 
@@ -615,11 +616,9 @@ describe('PoE 2 guide contents navigation', () => {
     expect(host.textContent).not.toContain('Rating methodology');
     // Reader-facing guide no longer carries the old scope panel.
     expect(host.textContent).not.toContain('Scope and limitations');
-    const text = host.textContent ?? '';
-    expect(text.indexOf('Changelog')).toBeLessThan(text.indexOf('Developer diagnostics'));
-    const diagnostics = [...host.querySelectorAll('summary')]
-      .find((summary) => summary.textContent?.includes('Developer diagnostics'));
-    expect(diagnostics?.className).toContain('text-zinc-600');
+    // Internal diagnostics are opt-in and stay out of the normal reading flow.
+    expect(host.textContent).not.toContain('Developer diagnostics');
+    expect(host.querySelector('#changelog')).not.toBeNull();
   });
 
   it('shows an explicit no-steps state instead of inventing campaign placeholders', () => {
@@ -675,9 +674,9 @@ describe('PoE 2 guide contents navigation', () => {
     const summary = host.querySelector('[data-testid="poe2-stage-dps"]');
     expect(summary).not.toBeNull();
     expect(host.querySelector('header')?.contains(summary!)).toBe(true);
-    expect(summary?.textContent).toContain('Lv 42');
+    expect(summary?.textContent).toContain('campaign');
     expect(summary?.textContent).toContain('1.2k Hit DPS');
-    expect(summary?.textContent).toContain('Lv 90');
+    expect(summary?.textContent).toContain('endgame');
     expect(summary?.textContent).toContain('1.23M Hit DPS');
     // No red-map/pinnacle claim and no duplicate DPS line in the stage header.
     expect(summary?.textContent).not.toContain('red maps');
