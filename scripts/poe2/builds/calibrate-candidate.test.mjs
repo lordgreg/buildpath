@@ -3,15 +3,62 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { inflateSync } from 'node:zlib';
+import { deflateSync, inflateSync } from 'node:zlib';
 import { buildCalibrationCandidate } from './calibrate-candidate.mjs';
+import { contract } from '../pob/oracle.mjs';
 
 const root = resolve(import.meta.dirname, '../../..');
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
+const decode = (code) => inflateSync(Buffer.from(code.replaceAll('-', '+').replaceAll('_', '/'), 'base64')).toString();
+
+test('Spirit over-reservation oracle evidence binds the saved code, deterministic mutation, and fail-closed diagnostic', async () => {
+  const source = JSON.parse(await readFile(resolve(root, 'src/poe2/builds/experiments/poe2-calibration-cross-archetype-probes.json')));
+  const artifact = JSON.parse(await readFile(resolve(root, 'src/poe2/builds/experiments/poe2-spirit-overreservation-oracle-negative.json')));
+  const reference = source.records.find(({ archetype, checkpoint }) =>
+    archetype === 'spell' && checkpoint === 'campaign-42');
+  assert(reference, 'expected the saved spell campaign oracle input');
+  assert.equal(artifact.status, 'oracle-measured-negative-experiment-not-calibration');
+  assert.equal(artifact.pobCommit, contract.commit);
+  assert.equal(artifact.pobVersion, contract.approval.pobVersion);
+  assert.equal(artifact.gameVersion, contract.approval.gameVersion);
+  assert.equal(reference.codeSha256, artifact.source.codeSha256);
+  assert.equal(reference.measurementXmlSha256, artifact.source.inputSha256);
+  assert.equal(sha256(reference.pobCode), artifact.source.codeSha256);
+
+  const xml = decode(reference.pobCode);
+  const wandLine = 'Siphoning Wand\n+1 to Level of all Spell Skills';
+  assert.equal(xml.split(wandLine).length - 1, 1, 'expected one source wand to mutate');
+  const prepared = xml.replace(wandLine,
+    'Rattling Sceptre\nSpirit: 100\n+1 to Level of all Spell Skills');
+  const reservationSkill = '<Skill mainActiveSkillCalcs="2" mainActiveSkill="1" enabled="true"><Gem count="1" variantId="ExplosiveTransmutation" nameSpec="Explosive Transmutation" level="1" quality="0" skillId="ExplosiveTransmutationPlayer" gemId="Metadata/Items/Gems/SkillGemExplosiveTransmutation" enabled="true"/></Skill>';
+  const controlXml = prepared.replace('</SkillSet>', `${reservationSkill}</SkillSet>`);
+  const negativeXml = prepared.replace('</SkillSet>',
+    `${reservationSkill.repeat(8)}</SkillSet>`);
+  const controlCode = deflateSync(controlXml).toString('base64').replaceAll('+', '-').replaceAll('/', '_');
+  const negativeCode = deflateSync(negativeXml).toString('base64').replaceAll('+', '-').replaceAll('/', '_');
+  assert.equal(sha256(controlCode), artifact.mutation.control.codeSha256);
+  assert.equal(sha256(controlXml), artifact.mutation.control.inputSha256);
+  assert.equal(sha256(negativeCode), artifact.mutation.codeSha256);
+  assert.equal(sha256(negativeXml), artifact.mutation.inputSha256);
+
+  const rejection = artifact.rawOracleRejection;
+  assert.deepEqual(rejection.details.errors, ['Spirit reservation exceeds available Spirit']);
+  assert.deepEqual(rejection.details.unsupportedMechanics, []);
+  assert.equal(rejection.code, 'UNSUPPORTED_MECHANICS');
+  assert.equal(sha256(JSON.stringify({
+    code: rejection.code,
+    message: rejection.message,
+    details: rejection.details,
+  })), rejection.serializedSha256);
+  assert.equal(artifact.mutation.control.spirit - artifact.mutation.control.unreservedSpirit, 30);
+  assert.equal(artifact.provenance.acquisitionAndQuestTiming, 'unknown; this synthetic stress input makes no acquisition or quest-timing claim.');
+  assert.equal(artifact.provenance.gameplayAndPointLegality, 'unknown; this synthetic stress input is not a gameplay build and makes no point-legality claim.');
+  assert.equal(artifact.provenance.calibration,
+    'This is a fail-closed oracle negative only, not a representative must-fail calibration fixture. It does not calibrate or tune production gates.');
+});
 
 test('candidate lifecycle covers six pinned reference pairs and reports individual fail perturbations', async () => {
   const source = JSON.parse(await readFile(resolve(root, 'src/poe2/builds/experiments/poe2-calibration-cross-archetype-probes.json')));
-  const decode = (code) => inflateSync(Buffer.from(code.replaceAll('-', '+').replaceAll('_', '/'), 'base64')).toString();
   let activeReference;
   const report = await buildCalibrationCandidate({
     output: null,
