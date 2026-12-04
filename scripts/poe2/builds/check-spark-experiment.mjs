@@ -71,43 +71,42 @@ const topology = validateProgression(progression, sourceResult.source);
 assert(topology.valid, `Progression topology must validate: ${topology.errors.join('; ')}`);
 assert.equal(topology.globalOptimality, 'not-claimed');
 
-// PoB2's EstimatePlayerProgress treats ordinary passives as level - 1
-// (99 at level 100), separately from questPoints, which are weapon-set
-// points. The pinned Spark checkpoints have no weapon-set allocations.
-const pointEvidence = experiment.pointBudgetEvidence;
-assert(pointEvidence, 'Spark point-budget evidence must be recorded');
+// The experiment uses level - 1 as an authored comparison convention. It is
+// not PoB2's EstimatePlayerProgress output or a verified in-game point pool.
+const pointEvidence = experiment.pointAccountingEvidence;
+assert(pointEvidence, 'Spark authored point-accounting evidence must be recorded');
 assert.equal(pointEvidence.pobCommit, '7d6f530cbdab20389ff8bc6ba97a37ac27f74e41');
 assert.equal(pointEvidence.model,
-  'ordinary passive budget = measured character level - 1; raw allocated-node count is a conservative upper bound on ordinary points spent; weapon-set quest rewards are tracked separately');
+  'authored level-minus-one comparison convention; raw allocated-node counts are not point-spend or game-availability evidence');
 for (const checkpoint of experiment.progressionTopology.checkpoints) {
-  const budget = pointEvidence.checkpoints.find(({ id }) => id === checkpoint.id);
-  assert(budget, `${checkpoint.id}: point-budget evidence is missing`);
+  const convention = pointEvidence.checkpoints.find(({ id }) => id === checkpoint.id);
+  assert(convention, `${checkpoint.id}: authored point-convention evidence is missing`);
   const measured = measuredAfterById.get(checkpoint.id);
   assert(measured, `${checkpoint.id}: decoded checkpoint measurement is missing`);
-  assert.equal(budget.level, measured.level,
-    `${checkpoint.id}: budget level must come from the decoded PoB2 checkpoint`);
-  assert.equal(budget.availableOrdinaryPoints, budget.level - 1);
-  assert.equal(budget.rawAllocatedNodeCount, measured.allocatedNodeIds.length);
-  assert.equal(budget.conservativeMinimumHeadroom,
-    budget.availableOrdinaryPoints - budget.rawAllocatedNodeCount);
+  assert.equal(convention.level, measured.level,
+    `${checkpoint.id}: level must come from the decoded PoB2 checkpoint`);
+  assert.equal(convention.levelMinusOneValue, convention.level - 1);
+  assert.equal(convention.rawAllocatedNodeCount, measured.allocatedNodeIds.length);
+  assert.equal(convention.differenceFromConvention,
+    convention.levelMinusOneValue - convention.rawAllocatedNodeCount);
   assert(checkpoint.weaponSetAssignments.every(({ nodeIds }) => nodeIds.length === 0),
     `${checkpoint.id}: Spark has no weapon-set allocations`);
-  assert(budget.conservativeMinimumHeadroom >= 0,
-    `${checkpoint.id}: raw allocated-node count exceeds ordinary point budget`);
+  assert(convention.differenceFromConvention >= 0,
+    `${checkpoint.id}: raw node-array size exceeds the authored level-minus-one convention`);
 }
 const campaignIds = new Set(experiment.progressionTopology.checkpoints[0].allocatedNodeIds.map(String));
 const endgameIds = new Set(experiment.progressionTopology.checkpoints[1].allocatedNodeIds.map(String));
 assert.deepEqual(
   [...campaignIds].filter((id) => !endgameIds.has(id)),
   [],
-  'Endgame allocation must retain the entire campaign tree; no refunds/respecs are needed',
+  'Endgame allocation must retain the entire campaign tree; the authored route removes no nodes',
 );
 assert.equal(pointEvidence.progression.campaignAllocationIsSubsetOfEndgame, true);
-assert.equal(pointEvidence.progression.respecRequired, false);
+assert.equal(pointEvidence.progression.authoredRouteRequiresNodeRemovals, false);
 assert.equal(pointEvidence.liveClientLegality, 'not-established');
 for (const fact of pointEvidence.sourceFiles) {
   const bytes = await readFile(resolve(process.env.POB2_SOURCE, fact.path));
   assert.equal(createHash('sha256').update(bytes).digest('hex'), fact.sha256,
     `Pinned PoB2 fact source hash mismatch: ${fact.path}`);
 }
-console.log('Spark experiment PoB2 measurements and bounded progression topology match the committed evidence.');
+console.log('Spark experiment PoB2 measurements and authored allocation comparison match the committed evidence.');

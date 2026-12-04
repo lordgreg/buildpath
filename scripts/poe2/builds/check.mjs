@@ -7,6 +7,7 @@ import { checkExportedCode } from '../pob/check-code.mjs';
 import { contract } from '../pob/oracle.mjs';
 import { holdPipelineLock } from '../../builds/lock.mjs';
 import { evaluatePoe2Gates } from './gates.mjs';
+import { createPointAccounting } from '../tree/points.mjs';
 import { validatePoe2PatchFacts } from './patch-facts.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -107,6 +108,11 @@ export async function checkPoe2Seeds({
           !same(result.weaponSetAssignments, step.expectedWeaponSetAssignments) ||
           !same(result.weaponSetAssignments, recorded.weaponSetAssignments)) {
         throw new Error(`${file}/${step.id}: code hash or allocation mismatch`);
+      }
+      const measuredPointAccounting = createPointAccounting(result);
+      if ((report.status === 'pass' && !recorded.pointAccounting) ||
+          (recorded.pointAccounting && !same(recorded.pointAccounting, measuredPointAccounting))) {
+        throw new Error(`${file}/${step.id}: point-accounting evidence mismatch`);
       }
       if ((Array.isArray(step.expectedGemNames) &&
           !same(result.gemRequirements?.map(({ name }) => name).sort(), [...step.expectedGemNames].sort())) ||

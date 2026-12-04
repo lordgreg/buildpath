@@ -1,9 +1,9 @@
 # PoE 2 passive-tree topology validation
 
 Status: **implemented offline validation and verifier integration** for issue
-[#67](https://github.com/lordgreg/exilefoundry/issues/67) (partial; #67 remains
-blocked downstream by route-comparison evidence and supported available-point
-validation).
+[#67](https://github.com/lordgreg/exilefoundry/issues/67) (partial; the
+owner-approved route-comparison alternative is documented below; legal
+available-point and reward/trial-timing evidence remains outstanding).
 
 This slice adds a bounded, offline passive-tree topology validator. It validates
 the exact tree embedded in the pinned production PoB2 source and a proposed
@@ -15,7 +15,7 @@ checked together. It does not establish a point budget or live-client legality.
 
 ## Pinned source contract
 
-[`scripts/poe2/tree/contract.json`](../scripts/poe2/tree/contract.json) pins the
+[`scripts/poe2/tree/contract.json`](../../scripts/poe2/tree/contract.json) pins the
 PoB2 embedded PoE 2 passive-tree source:
 
 | Field | Value |
@@ -125,31 +125,92 @@ path). No test, script default or library entry point performs network access.
 The following are explicitly **not** validated by this slice and must not be
 claimed from its output:
 
-- Available point budgets (reported as unknown).
-- Exact pinned-source evidence is limited: `QuestRewards` defines weapon-set
-  passive points, but it does not establish an ordinary passive-point budget.
-  The verifier does not add a point-budget rule; `pointCounts` and `level` from
-  the oracle are not sufficient to prove quest, weapon-set or `ExtraPoints`
-  scope.
+- Live/game-pool point budgets (still reported as unknown).
+- The pinned PoB2 point model now records `CountAllocNodes` counts separately:
+  its `used` count includes weapon-set allocations, while global ordinary spend
+  is derived by subtracting both weapon-set counts. PoB2's
+  `EstimatePlayerProgress` minimum-level estimate is reproduced from the pinned
+  `QuestRewards` data and source hashes; it is not a game-rule legality check.
+  The estimate subtracts all cumulative weapon-set quest points even when none
+  are spent, so it can be permissive. Its output is evidence only and does not
+  establish available ordinary points at a level.
+- The pinned 0.5.0 quest data has twelve two-point weapon-set rewards (24 total)
+  and no ordinary-point quest rows. PoB2 models an ascendancy cap of eight but
+  does not provide an ascendancy-trial award schedule. These source facts do
+  not establish quest completion, trial completion, extra-point legality or
+  live-client behavior. See
+  [`pob2-point-model.json`](../../src/poe2/builds/experiments/pob2-point-model.json).
+- After the candidate correction in #235, the pinned oracle was rerun against
+  both corrected Spark Chronomancer checkpoint codes. Both loaded without
+  oracle errors or unsupported mechanics. The exact code hashes, input hashes,
+  point counts, modifiers, diagnostics and model outputs are recorded in
+  [`spark-corrected-point-accounting.json`](../../src/poe2/builds/experiments/spark-corrected-point-accounting.json).
+  These observations validate the changed probe fields and UI estimate for
+  these codes only:
+
+  | Checkpoint | Code SHA-256 | Level | `used` / global ordinary | Ascendancy | Weapon sets | `ExtraPoints` / `PassivePointsToWeaponSetPoints` / `WeaponSetPassivePoints` | PoB2 estimate |
+  |---|---|---:|---:|---:|---:|---:|---|
+  | Campaign | `280bea671140141e7702285cfe78cf899207209a40740ff04aaddc99cdd24745` | 42 | 41 / 41 | 4 | 0 / 0 | 0 / 0 / 0 | level 34, Act 3 |
+  | Endgame | `92d0c0d6d375d58253eab676185a1f3607d598f7052041db95a2ebd3fd0e3848` | 90 | 89 / 89 | 8 | 0 / 0 | 0 / 0 / 0 | level 66, model act index 7* |
+
+  Independent execution of pinned `Build:EstimatePlayerProgress()` matched
+  `points.mjs` exactly. The authored levels exceed these estimates; neither the
+  estimates nor the displayed caps establish legal game-pool points or
+  ascendancy-trial availability. Both codes have zero weapon-set allocations,
+  so nonzero weapon-set behavior is supported by pinned-source inspection and
+  synthetic tests, not by these two oracle fixtures.
+  \* The pinned quest data ends at Act 6 (area level 62); 7 is the model's
+  returned terminal index, not an Act 7 quest-data claim.
 - Whether quests, respec points, or other in-game resources make a cited respec
   available. Reviewed evidence is an explicit input, not proof of game legality.
 - Optimality or a globally best tree path (no global-optimality claim).
 - Whether a progression matches gameplay or calibration evidence beyond the
   recorded oracle checkpoint allocation.
 - Measured-vs-published equivalence.
-- Representative external builds and route comparisons.
-- Supported available-point validation.
+- Supported live available-point validation.
 - Global optimality (related issue: #39).
 
 ## Route comparison evidence and remaining limit
 
-The existing Spark candidate comparison records pinned PoB2 codes, measurement
-hashes and the measured Chronomancer/Stormweaver candidate results in
-[`spark-sorceress-candidate.md`](./spark-sorceress-candidate.md) and
-[`spark-sorceress-ascendancy-comparison.json`](../../src/poe2/builds/experiments/spark-sorceress-ascendancy-comparison.json).
-It is a comparison among authored candidate routes, not evidence that either is
-globally optimal. No representative external-build route comparison is
-currently documented; that remains open work for #67.
+The owner-approved comparison alternative is a bounded, reproducible internal
+comparison of authored candidate routes, not an exhaustive search. The corrected
+comparison is recorded in
+[`spark-sorceress-corrected-ascendancy-comparison.json`](https://github.com/lordgreg/exilefoundry/blob/730b9c8ee0512fe88fe650c35e3a3ac19392e3c2/src/poe2/builds/experiments/spark-sorceress-corrected-ascendancy-comparison.json)
+at candidate-evidence commit `730b9c8` (artifact SHA-256
+`82257f64a098af65905053271064a54eb5cd6d4b9340c21de91461451ed3c037`).
+It uses the corrected candidate's same checkpoint-specific equipment, Spark /
+Rapid Casting I / Controlled Destruction setup, ordinary allocation and
+calculation context. Chronomancer has higher modeled Spark hit DPS at both
+checkpoints; Stormweaver has slightly higher mana regeneration and lower modeled
+mana spend, but lower cast speed. Gear and ordinary allocation are held fixed,
+so life, Energy Shield, EHP, resistances and attributes are equal. The artifact
+records the exact pinned PoB2 codes, input/code hashes, allocations,
+gem/equipment requirements, metrics and diagnostics; consult it for the
+checkpoint-by-checkpoint comparison rather than duplicating its table here.
+
+These are modeled trade-offs between saved configurations, not gameplay results,
+proof of game legality, or a global route ranking. Chronomancer's endgame route
+grants Inevitable Agony as an active skill from node `42035`, not as a support;
+that route-granted skill is an outcome of the route and means this is not a pure
+ascendancy-stat comparison. Sands of Time is also granted by node `10731` but is
+not reported as an enabled gem. The Stormweaver route does not allocate
+Elemental Storm node `12882`.
+
+The earlier
+[`spark-sorceress-ascendancy-comparison.json`](../../src/poe2/builds/experiments/spark-sorceress-ascendancy-comparison.json)
+and its Satin-based measurements remain historical and are not evidence for the
+corrected gear profile. The corrected experiment documents its bounded
+methodology and the route sets searched; neither it nor the earlier public-source
+lookup claims global optimality.
+
+The bounded public-source lookup searched GitHub repositories for
+`PathOfBuilding-PoE2 0.5.0 build` and returned zero repositories. A web-search
+attempt failed with HTTP 402. No qualifying external code, source revision, and
+verifiable 0.5.0 page metadata were found. The lookup did not query GGG or
+poe.ninja build APIs, and its result is not proof that no compatible external
+build exists. The owner has accepted this internal comparison as the
+alternative; the exhausted lookup will not be repeated for this criterion.
+This alternative satisfies only the route-comparison scope decision.
 
 ## Usage
 
@@ -266,8 +327,8 @@ targets. No rendering optimization was made based on the DOM count.
   during development; no live-game or client validation is claimed here. The
   maintainer-run pinned-source smoke check (see [Usage](#usage)) re-verifies a
   downloaded pinned snapshot on demand; normal tests stay offline.
-- #67 remains partial. This slice wires offline topology, weapon-set and
-  declared-respec checks into verification, but representative external route
-  comparisons and supported available-point validation remain open. Point
-  budget stays `unknown`, and no live-client legality or global-optimality
-  claim follows from passing verification.
+- #67 remains partial. Verification records the pinned PoB2 minimum-level
+  estimate, distinct allocation counts, and approved internal route-comparison
+  evidence, but supported live/game-pool point-budget validation remains open.
+  The point budget stays `unknown`; no live-client legality, trial availability
+  or global-optimality claim follows from passing verification.

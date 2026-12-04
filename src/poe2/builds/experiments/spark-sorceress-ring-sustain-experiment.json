@@ -17,19 +17,19 @@
     "publicationEligibility": "draft-only; these are experiments, not production gate verification or gameplay evidence.",
     "notPublished": true
   },
-  "pointBudgetEvidence": {
+  "pointAccountingEvidence": {
     "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
-    "model": "ordinary passive budget = measured character level - 1; raw allocated-node count is a conservative upper bound on ordinary points spent; weapon-set quest rewards are tracked separately",
+    "model": "authored level-minus-one comparison convention; raw allocated-node counts are not point-spend or game-availability evidence",
     "sourceFiles": [
       {
         "path": "src/Modules/Build.lua",
         "sha256": "4829ba2633aedf5324204dd180992ecc0c9d8bfade5e871a1001d551e37de683",
-        "fact": "EstimatePlayerProgress sets usedMax to 99 plus weapon-set quest points; normalPassives subtracts the overlapping weapon-set allocations."
+        "fact": "EstimatePlayerProgress is a minimum-level/UI estimate. Its quest-point subtraction and displayed caps do not establish an ordinary-point game budget."
       },
       {
         "path": "src/Classes/PassiveSpec.lua",
         "sha256": "10c713e7083fefe4cf4b21d13bc6f4adfa36b84e7faeab50e0d2f5007025867c",
-        "fact": "CountAllocNodes excludes class starts and ascendancy starts, excludes free allocations, and counts ordinary allocated nodes separately from weapon-set allocation modes."
+        "fact": "CountAllocNodes excludes class starts, ascendancy starts and free allocations; its used count includes weapon-set allocations, with ascendancy and weapon-set counts returned separately."
       },
       {
         "path": "src/Data/QuestRewards.lua",
@@ -41,22 +41,22 @@
       {
         "id": "campaign-level-42",
         "level": 42,
-        "availableOrdinaryPoints": 41,
         "rawAllocatedNodeCount": 24,
-        "conservativeMinimumHeadroom": 17
+        "levelMinusOneValue": 41,
+        "differenceFromConvention": 17
       },
       {
         "id": "endgame-level-90",
         "level": 90,
-        "availableOrdinaryPoints": 89,
         "rawAllocatedNodeCount": 37,
-        "conservativeMinimumHeadroom": 52
+        "levelMinusOneValue": 89,
+        "differenceFromConvention": 52
       }
     ],
     "progression": {
       "campaignAllocationIsSubsetOfEndgame": true,
       "removedNodeIds": [],
-      "respecRequired": false
+      "authoredRouteRequiresNodeRemovals": false
     },
     "liveClientLegality": "not-established",
     "globalOptimality": "not-claimed"
@@ -72,7 +72,6 @@
     "class": "Sorceress",
     "ascendancy": null,
     "valid": true,
-    "pointBudget": "validated-by-pinned-pob2-model",
     "globalOptimality": "not-claimed",
     "checkpoints": [
       {
@@ -202,8 +201,9 @@
       }
     ],
     "limitations": [
-      "The reusable topology validator does not itself establish point-budget, respec, progression, or optimality. Spark-specific ordinary point-budget and no-respec evidence is recorded separately under pointBudgetEvidence using pinned PoB2 facts; live-client legality remains unestablished. See issue #67 and docs/poe2/passive-tree-validation.md."
-    ]
+      "The reusable topology validator does not itself establish point-budget, respec, progression, or optimality. Spark-specific point-accounting evidence and the authored level-minus-one comparison are recorded separately under pointAccountingEvidence; live-client legality remains unestablished. See issue #67 and docs/poe2/passive-tree-validation.md."
+    ],
+    "pointAccounting": "pinned-PoB2 accounting plus authored convention only; live-game point legality not established"
   },
   "comparison": {
     "baselineReportStatus": "pass",
@@ -903,7 +903,7 @@
   "selection": {
     "campaign": "Use the measured rare-ring/amulet scenario: hit DPS and capped elemental resistances are unchanged; Life, EHP and physical maximum hit rise while mana regeneration exceeds the modeled spend estimate.",
     "endgame": "Use the measured rare-ring scenario: hit DPS, Life, EHP, physical maximum hit and capped elemental resistances are unchanged; mana regeneration exceeds the modeled spend estimate.",
-    "manaEstimateCaveat": "manaSpendRate is the modeled mana cost × cast-speed estimate; it is not observed gameplay uptime or proof of in-game sustain."
+    "manaEstimateCaveat": "manaSpendRate is the modeled mana cost \u00d7 cast-speed estimate; it is not observed gameplay uptime or proof of in-game sustain."
   },
   "limitations": [
     "No quest/vendor/drop or market evidence for the assumed items; acquisition remains unresolved and is not inferred from pinned item data.",

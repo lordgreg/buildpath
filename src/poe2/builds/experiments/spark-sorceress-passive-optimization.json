@@ -11,28 +11,28 @@
         "returnedNodeIdsIncludingStarts": 29,
         "ordinaryPointsUsed": 23,
         "ascendancyPointsUsed": 4,
-        "ordinaryPointsAvailableAtLevel42": 41,
-        "ordinaryPointsRemaining": 18,
-        "ascendancyPointCapacity": 8
+        "authoredLevelMinusOneConvention": 41,
+        "differenceFromConvention": 18,
+        "pob2ModeledAscendancyCap": 8
       },
       "endgame": {
         "returnedNodeIdsIncludingStarts": 46,
         "ordinaryPointsUsed": 36,
         "ascendancyPointsUsed": 8,
-        "ordinaryPointsAvailableAtLevel90": 89,
-        "ordinaryPointsRemaining": 53,
-        "ascendancyPointCapacity": 8
+        "authoredLevelMinusOneConvention": 89,
+        "differenceFromConvention": 53,
+        "pob2ModeledAscendancyCap": 8
       }
     },
-    "pointCountSemantics": "Pinned PassiveSpec:CountAllocNodes excludes class starts, ascendancy starts and free allocations; ordinary and ascendancy points are separate counts. Raw returned node-ID length is not points spent.",
+    "pointCountSemantics": "Pinned PassiveSpec:CountAllocNodes excludes class starts, ascendancy starts and free allocations; used includes weapon-set allocations, while ascendancy and weapon-set counts are separate. Raw returned node-ID length is not points spent.",
     "limitations": [
       "PoB2 discarded requested nodes that are absent from its returned allocatedNodeIds; those nodes are not counted as spent or retained in the validated candidate.",
       "spark-sorceress-combined-measurements.json is a preliminary run of the invalid candidate XML inputs. Only the PoB2-returned Chronomancer node IDs were reused as a candidate source; none of its metric values are used in the validated comparison.",
-      "The 41/89 ordinary point budgets are level minus one. Ascendancy trial completion and actual point availability at each checkpoint are not established.",
+      "The 41/89 ordinary-point comparisons use the authored level-minus-one convention, not a PoB2-derived or verified game budget. Ascendancy trial completion and actual point availability at each checkpoint are not established.",
       "The old tree-only artifacts remain unchanged as historical evidence except for this supersession annotation."
     ]
   },
-  "description": "Conservative passive-tree optimization for Spark Sorceress using 17/52 point headroom at campaign/endgame. Evaluates three ascendancy paths (Stormweaver, Chronomancer, Disciple of Varashta) with measured PoB2 metrics at level 42 and 90.",
+  "description": "Superseded historical comparison of experimental Spark trees; its prior raw-node/convention comparisons are not game point budgets.",
   "parentExperiments": [
     "spark-sorceress-tree-37-iteration.json",
     "spark-sorceress-ring-sustain-experiment.json"
@@ -47,19 +47,19 @@
     "publicationEligibility": "draft-only; this is an optimization experiment, not production gate verification or gameplay evidence.",
     "notPublished": true
   },
-  "pointBudgetEvidence": {
+  "pointAccountingEvidence": {
     "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
-    "model": "ordinary passive budget = measured character level - 1; raw allocated-node count is a conservative upper bound on ordinary points spent; weapon-set quest rewards are tracked separately",
+    "model": "authored level-minus-one comparison convention; raw allocated-node counts are not point-spend or game-availability evidence",
     "sourceFiles": [
       {
         "path": "src/Modules/Build.lua",
         "sha256": "4829ba2633aedf5324204dd180992ecc0c9d8bfade5e871a1001d551e37de683",
-        "fact": "EstimatePlayerProgress sets usedMax to 99 plus weapon-set quest points; normalPassives subtracts the overlapping weapon-set allocations."
+        "fact": "EstimatePlayerProgress is a minimum-level/UI estimate. Its quest-point subtraction and displayed caps do not establish an ordinary-point game budget."
       },
       {
         "path": "src/Classes/PassiveSpec.lua",
         "sha256": "10c713e7083fefe4cf4b21d13bc6f4adfa36b84e7faeab50e0d2f5007025867c",
-        "fact": "CountAllocNodes excludes class starts and ascendancy starts, excludes free allocations, and counts ordinary allocated nodes separately from weapon-set allocation modes."
+        "fact": "CountAllocNodes excludes class starts, ascendancy starts and free allocations; its used count includes weapon-set allocations, with ascendancy and weapon-set counts returned separately."
       },
       {
         "path": "src/Data/QuestRewards.lua",
@@ -71,28 +71,28 @@
       {
         "id": "campaign-level-42",
         "level": 42,
-        "availableOrdinaryPoints": 41,
         "baselineRawAllocatedNodeCount": 24,
-        "baselineConservativeMinimumHeadroom": 17,
         "optimizedRawAllocatedNodeCount": 38,
-        "optimizedConservativeHeadroomUsed": 14,
-        "remainingHeadroom": 3
+        "levelMinusOneValue": 41,
+        "baselineDifferenceFromConvention": 17,
+        "optimizedAdditionalRawNodeCount": 14,
+        "remainingDifferenceFromConvention": 3
       },
       {
         "id": "endgame-level-90",
         "level": 90,
-        "availableOrdinaryPoints": 89,
         "baselineRawAllocatedNodeCount": 37,
-        "baselineConservativeMinimumHeadroom": 52,
         "optimizedRawAllocatedNodeCount": 84,
-        "optimizedConservativeHeadroomUsed": 47,
-        "remainingHeadroom": 5
+        "levelMinusOneValue": 89,
+        "baselineDifferenceFromConvention": 52,
+        "optimizedAdditionalRawNodeCount": 47,
+        "remainingDifferenceFromConvention": 5
       }
     ],
     "progression": {
       "campaignAllocationIsSubsetOfEndgame": true,
       "removedNodeIds": [],
-      "respecRequired": false
+      "authoredRouteRequiresNodeRemovals": false
     },
     "liveClientLegality": "not-established",
     "globalOptimality": "not-claimed"
@@ -108,7 +108,6 @@
     "class": "Sorceress",
     "ascendancy": "evaluated-per-candidate",
     "valid": true,
-    "pointBudget": "validated-by-pinned-pob2-model",
     "globalOptimality": "not-claimed",
     "checkpoints": [
       {
@@ -216,8 +215,9 @@
       }
     ],
     "limitations": [
-      "The reusable topology validator does not itself establish point-budget, respec, progression, or optimality. Spark-specific ordinary point-budget and no-respec evidence is recorded separately under pointBudgetEvidence using pinned PoB2 facts; live-client legality remains unestablished. See issue #67 and docs/poe2/passive-tree-validation.md."
-    ]
+      "The reusable topology validator does not itself establish point-budget, respec, progression, or optimality. Spark-specific point-accounting evidence and the authored level-minus-one comparison are recorded separately under pointAccountingEvidence; live-client legality remains unestablished. See issue #67 and docs/poe2/passive-tree-validation.md."
+    ],
+    "pointAccounting": "pinned-PoB2 accounting plus authored convention only; live-game point legality not established"
   },
   "candidates": [
     {
@@ -225,8 +225,15 @@
       "ascendancy": "Stormweaver",
       "description": "Stormweaver ascendancy path focusing on chill/shock mechanics, remnant collection, and elemental damage scaling. Campaign allocates 3 Stormweaver small nodes (Chill Duration, Remnant Range, Multiplying Squalls). Endgame adds Stormweaver notable (Shaper of Winter) and all 8 small nodes behind it.",
       "campaign": {
-        "addedAscendancyNodeIds": [29398, 12488, 38578],
-        "addedRegularNodeIds": [2732, 3823],
+        "addedAscendancyNodeIds": [
+          29398,
+          12488,
+          38578
+        ],
+        "addedRegularNodeIds": [
+          2732,
+          3823
+        ],
         "totalNodeCount": 38,
         "pointsUsed": 14,
         "pobCode": "eJylVd9v2zgMfs9fIeh12tmy5V-HOEOW9YIA626oe7fHg2ozqVBZ8mQ5W_77QbKTuEUHDLsXQSIpfiRFflq--95KdATTC61KTP8IMQJV60aoQ4n_uf_rbY7frRbLz9w-_r1_PwjpNNFqgdDSn9BRwLdb3UCJ7-9ubjCqJe_7T7yFElfa1GCg7zGqH7nhtQXzEY4g14PV4509lz1gZLk5gP33HEb4H8Wo5UJVun4CuzV66EpMMeJ9DarZzCCsNu034EcwGEnnu8QswoEPsHoSUvaI11YcwR8qsM6P0571FVgkmqv0LPf46-vVDZd174N4ofAyUPxBQlNiawa4eEJouYUW1XpQHhcduRFc2V1T4qrj5gkjxVuoOqgvgikJGmL0deBS2FOJQ4x6B3W591nyk8t4hN1K_cAlncDRAVpneAuWN9zyYGeh7YOtW3zAW2gnrOdRB78S9h3vRLPhvRXqUA1dp42dJ-HVaNKj3TWdn2Uzuph7_e3cRldbaNem5gruoe30b-W40coaLSU0H6C3Zqit0OqVZK92aGb4qzm_ivL_k3_V7U_LsBxbYhqI4DwRfnzGU-_3HmqaJLc_D5JX-PlheHXHjbCnP9HtervbLCrRPWrl2uALV83iDUVWIz_-SO8RlxJVHbjVoyx9NjN_9KW_j7wTPVq3gwS7eJOEzt1OWZBSHEDVMPdwHWpkhZVQ4g-w54O0eLWspLb-EUv8BXinFaIYCTvWluHgmcUId9VTpw8miGk3VujeAJypxnfHlWY6qJHSDTj6yJKE0DxKSRQljERZHJE4j2LCojAmLIsLkqZ5SgqWJ4RGLM8JjbO0IDTPWUKiKKaMREVc5CQqkjAiUZEWCYnDmKUkzpMsJ3ERxhlhtEgTwqIsTgmL_cryjDqIMCMJpTkjCWMsI0mSO0ka0ZSkYZonGFkDMCPjZGJ1V4DsvFcWjOJyks2I2bf4mfk9XfYWzOlmv4fa9iWeyDlwBfO7jVZ7cZhqNx6e8_RF9pKod6obLFJD-wCmxCzE06uBgvbkW23W6aNxb43_2t5r9y3NzHe9FwXnUbiAjtGOx9ViGbz8Cn8AalRLbQ==",
@@ -276,7 +283,19 @@
         "unsupportedMechanics": []
       },
       "endgame": {
-        "addedAscendancyNodeIds": [40721, 64789, 65413, 49759, 13673, 12488, 44484, 29398, 38578, 49189, 18849],
+        "addedAscendancyNodeIds": [
+          40721,
+          64789,
+          65413,
+          49759,
+          13673,
+          12488,
+          44484,
+          29398,
+          38578,
+          49189,
+          18849
+        ],
         "addedRegularNodeIds": [],
         "totalNodeCount": 84,
         "pointsUsed": 47,
@@ -332,8 +351,17 @@
       "ascendancy": "Chronomancer",
       "description": "Chronomancer ascendancy path focusing on cast speed, cooldown recovery, area of effect, and temporal mechanics. Campaign allocates Chronomancer notable + small nodes (Cast Speed, Cooldown Recovery, Buff Expiry, Skill Speed/AoE). Endgame adds all 8 small nodes and Inevitability notable.",
       "campaign": {
-        "addedAscendancyNodeIds": [22147, 54194, 1579, 18678, 43128],
-        "addedRegularNodeIds": [2732, 3823],
+        "addedAscendancyNodeIds": [
+          22147,
+          54194,
+          1579,
+          18678,
+          43128
+        ],
+        "addedRegularNodeIds": [
+          2732,
+          3823
+        ],
         "totalNodeCount": 38,
         "pointsUsed": 14,
         "pobCode": "eJylVW2P2zYM_p5fIehrtdmS5bciTnFNb0GA3lqcb-vHQWczOeFkyZPlbPn3g2Tn5Q5XoOi-GBRJ8eFDk9Tyw7-dQgewgzS6wvTXGCPQjWml3lf4j4fffinwh9Vi-VW4py-7j6NU3sJWC4SW4YQOEv65My1U-OH-9hajRolh-F10UOHa2AYsDANGzZOwonFgP8MB1M3ozHRnJ9QAGDlh9-D-PKUR_0Ux6oTUtWmewW2sGfsKU4zE0IBu1xeI9ZM12nRCN2AxUj54hTnDUciwfpZKDUg0Th4gHGpwPpC3nuw1OCTbi_akDwncXK6uhWqGkMUrQ9CBFo8K2go7O8I5EkLLDXSoMaMOuOggrBTabdsK172wzxhp0UHdQ3NWzCRojNHfo1DSHSscYzR4qPO9r0ocPeMJdqPMo1B0Bkd76LzjHTjRCieirYNuiDb-ExLeQDdjvcw6-pG070Uv27UYnNT7eux7Y901iWBGsx1tL3S-x2YKcR31p7lNoTbQ3dhGaHiArjc_xXFttLNGKWg_weDs2Dhp9BtkL37oyvFHOb-J8v_Jvxn2u2VYTi0xD0R0mogwPtNpCHKAmifJy6dBCoYwPxyv7oWV7vge3d1stutFLfsno30bfBO6XbyjyBkU5h-ZHRJKoboH_w0oy8DmKh59He-z6OWAbrpRgVu8S2MfbqsdKCX3oBu4jnAZauSkU1DhT7ATo3J4tayVceEnVvgbiN5oRDGSbqotx9ELjwnuYqfeHs0QszRV6MECnFZN6I7LmumhQdq04NdHmpeE5mlKaMEywljKCcsTRpKCJYSzOCE8T0qSZUVGSl6khCZ5VhJaZHlBaFHwlDBGeU4YSygnrExjRliZlSlJ4oRnJCnjJCeclllKOMuTjPCEsoLwJMi8yKmHiHOSUlpwknJa-i_nOUnTwuszRjOSxVmRYuQswNViTucN72uRn2TtwGqhZt3Vkg7dfnoFmN-cgwN7vN3toHFDhec9HfnaBWlt9E7u5zJOh5cr-6x7vbO3uh8d0mP3CLbCPMbzDwQN3TF03VXTT86Ds-GZ-2j8E3Xlvh2CKjpNxRl0ynY6rhbL6PWz-B8NfE3O",
@@ -383,7 +411,17 @@
         "unsupportedMechanics": []
       },
       "endgame": {
-        "addedAscendancyNodeIds": [22147, 54194, 1579, 18678, 43128, 10731, 50219, 27990, 42035],
+        "addedAscendancyNodeIds": [
+          22147,
+          54194,
+          1579,
+          18678,
+          43128,
+          10731,
+          50219,
+          27990,
+          42035
+        ],
         "addedRegularNodeIds": [],
         "totalNodeCount": 84,
         "pointsUsed": 47,
@@ -446,8 +484,17 @@
       "ascendancy": "Disciple of Varashta",
       "description": "Disciple of Varashta ascendancy path focusing on area of effect, mana, energy shield, cast speed, and granted skills (Kelari's Deception, Navira's Well, Kelari's Malediction). Campaign allocates Disciple notable + small nodes. Endgame adds all 8 small nodes behind the notable.",
       "campaign": {
-        "addedAscendancyNodeIds": [8305, 9843, 56783, 30265, 35880],
-        "addedRegularNodeIds": [2732, 3823],
+        "addedAscendancyNodeIds": [
+          8305,
+          9843,
+          56783,
+          30265,
+          35880
+        ],
+        "addedRegularNodeIds": [
+          2732,
+          3823
+        ],
         "totalNodeCount": 38,
         "pointsUsed": 14,
         "pobCode": "eJylVduO2zgMfc9XCHqtWt_k2yJOkabTIEBntxjPto8Ljc1khJElV5LTzd8vJNtJZjAFiu6LIJEUD0mRR8v3_3YCHUEbrmSFo3chRiAb1XJ5qPDf95_eFvj9arH8wuzjX_sPAxdOE68WCC39CR05_LhVLVT4_u7mBqNGMGP-ZB1UuFa6AQ3GYNQ8Ms0aC_ozHEGsB6vGO3smDGBkmT6A_TqHEf4TYdQxLmvVPIHdajX0FY4wYqYB2W4uEB-5aXgvAKk9-so0M4-WYSQcSIVpjAMfaf3EhTCINZYfwR9qsM6h0876Gizi7UU6y30g68vVDRON8dG8UHgZSPYgoK2w1QOcPSG03EKHGjVIj4uOTHMm7a6tcN0z_YSRZB3UPTRnwZREFGL0fWCC21OFQ4yMgzrf-yLYCfQMuxXqgYloAkcH6JzhLVjWMsuCnYXOBFu3-IC30E1Yz6MOfiXsO9bzdsOM5fJQD32vtL1OwqvRpEe7Szo_y2Z0ce31t3MbXW2hW-uGSbiHrle_leNGSauVENB-BGP10Fiu5CvJXuzQleGv5vwqyv9P_lW3Py3DcmyJaSCCeSL8-Iwn4_ceapokt58HySv8_FC8umOa29Mf6Ha93W0WNe8flXRt8I3JdvEmQlYhzwNuapkQqO7BrR5l6bO58he99PeZ9dygdTcIsIs3aejc7aQFIfgBZAPXHi5DjSy3wjEG7NkgLF4ta6Gsf8QKfwPWK4kijLgda0tx8MxihLvoI6cPJohpN1boXgPMVOO740IzPTRIqhYcfeRpSqIizkgcp5TEeRKTpIgTQuMwITRPSpJlRUaKJExJSYuUlAVNSJTkWUmioqApieMkoiQu0zAmcZmVKUnCOHNrQjOSpEURkqQMk5zQqMxSQuM8yQhN_EqLPHIwYU7SKCooSSmlOUnTwkmyOMpImuVFQrIwK1KMrAa44ud0InpXinzeSwtaMjHJrrjaN_v8GSSOOI0FfbrZ76GxpsITTQeudH63UXLPD1MVx8Nzxj7LXlL2TvaDRXLoHkBXmIZ4ej-Q0J180131_GhsrPa_3Qflfqor853xomAeijPoGO14XC2Wwcvf8T8bn1A8",
@@ -497,7 +544,19 @@
         "unsupportedMechanics": []
       },
       "endgame": {
-        "addedAscendancyNodeIds": [8305, 9843, 56783, 13289, 32705, 34207, 30265, 35880, 23265, 43426, 36109],
+        "addedAscendancyNodeIds": [
+          8305,
+          9843,
+          56783,
+          13289,
+          32705,
+          34207,
+          30265,
+          35880,
+          23265,
+          43426,
+          36109
+        ],
         "addedRegularNodeIds": [],
         "totalNodeCount": 84,
         "pointsUsed": 47,
@@ -614,7 +673,7 @@
     }
   },
   "limitations": [
-    "Point-budget legality based on pinned PoB2 model (level - 1 = ordinary points); live-client legality not established.",
+    "Authored level-minus-one comparison convention only; game-legal ordinary-point availability is not established.",
     "No respec cost or progression legality validated beyond topology subset check.",
     "Equipment remains hypothetical (Lapis Amulet, rings, wand modifiers); no acquisition claims.",
     "No calibrated production gate thresholds asserted.",
