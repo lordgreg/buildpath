@@ -365,6 +365,14 @@ obligations remain covered, and the same playable state is valid at every
 required landmark. Endpoint equality alone does not establish these
 conditions. Merely claiming “the build stays the same” does not waive coverage.
 
+The initial PoE 2 0.5.0 registry in
+`src/poe2/builds/scope-obligations.ts` encodes policy landmarks only: entry,
+endpoint and (for combined scope) the campaign/endgame handoff. These stable
+labels do not assert where game events occur or that a seed satisfies them.
+Production eligibility still requires the game adapter to bind each label to
+reviewed, version-pinned specialist evidence. Until that provider exists, the
+registry is policy input, not a production authorization.
+
 An exception may narrow the advertised scope or defer a nonmandatory optional
 route. It cannot waive registry obligations, derived deltas, a failed
 transition or missing mandatory availability evidence. If patch-compatible
