@@ -375,6 +375,18 @@ test('compiler eligibility binds the report to the current raw verification-inpu
   const seed = { progression: [{ id: 'step' }] };
 
   assert.equal(isEligibleVerification(report, seedHash, seed, patchFacts.patchHash, inputHash), true);
+  for (const mutate of [
+    (candidate) => { candidate.review.evidence = 'not-a-url'; },
+    (candidate) => { candidate.review.evidence = 'https://'; },
+    (candidate) => { candidate.review.evidence = 'https://user:pass@example.test/review'; },
+    (candidate) => { candidate.review.reviewer = '   '; },
+    (candidate) => { candidate.ratings.pop(); },
+    (candidate) => { candidate.ratings[0].axis = candidate.ratings[1].axis; },
+  ]) {
+    const candidate = structuredClone(report);
+    mutate(candidate);
+    assert.equal(isEligibleVerification(candidate, seedHash, seed, patchFacts.patchHash, inputHash), false);
+  }
   const changedInputHash = hash(Buffer.from('{"checkpoints":[]}\r\n'));
   assert.notEqual(changedInputHash, inputHash);
   assert.equal(isEligibleVerification(report, seedHash, seed, patchFacts.patchHash, changedInputHash), false);

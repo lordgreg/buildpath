@@ -83,10 +83,18 @@ export function isEligibleVerification(report, seedHash, seed, patchHash, inputH
     checkpoints: report.checkpoints,
   };
   const expectedOracleHash = facts ? sha256(Buffer.from(JSON.stringify(facts))) : '';
-  const validHumanEvidence = (item) => item && typeof item.reviewer === 'string' &&
-    item.reviewer.trim().length > 0 && typeof item.evidence === 'string' &&
-    /^https:\/\/\S+/.test(item.evidence) && item.seedSha256 === seedHash &&
-    item.oracleSha256 === report.oracleSha256;
+  const validHumanEvidence = (item) => {
+    if (!item || typeof item.reviewer !== 'string' || !item.reviewer.trim() ||
+        typeof item.evidence !== 'string' || item.seedSha256 !== seedHash ||
+        item.oracleSha256 !== report.oracleSha256) return false;
+    try {
+      const evidenceUrl = new URL(item.evidence);
+      return evidenceUrl.protocol === 'https:' && Boolean(evidenceUrl.hostname) &&
+        !evidenceUrl.username && !evidenceUrl.password;
+    } catch {
+      return false;
+    }
+  };
   return report?.status === 'pass' &&
     report.gameVersion === contract.approval.gameVersion &&
     report.pobCommit === contract.commit &&
