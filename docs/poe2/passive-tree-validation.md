@@ -140,6 +140,22 @@ claimed from its output:
   not establish quest completion, trial completion, extra-point legality or
   live-client behavior. See
   [`pob2-point-model.json`](../../src/poe2/builds/experiments/pob2-point-model.json).
+- The pinned oracle was run against both existing Spark Chronomancer checkpoint
+  codes. Both loaded without oracle errors, unsupported mechanics or build
+  warnings. These observations validate the changed probe fields and UI estimate
+  for these codes only:
+
+  | Checkpoint | Code SHA-256 | Level | `used` / global ordinary | Ascendancy | Weapon sets | `ExtraPoints` / `PassivePointsToWeaponSetPoints` / `WeaponSetPassivePoints` | PoB2 estimate |
+  |---|---|---:|---:|---:|---:|---:|---|
+  | Campaign | `8c64fb8ec878cf9c95956859acb3816cd527edea7432cca68f32ad864cb89421` | 42 | 41 / 41 | 4 | 0 / 0 | 0 / 0 / 0 | level 34, Act 3 |
+  | Endgame | `abdf9b48fffa1aff612e36964024fc749cba913adebefd9955360cb20f296862` | 90 | 89 / 89 | 8 | 0 / 0 | 0 / 0 / 0 | level 66, Act 7 |
+
+  Independent execution of pinned `Build:EstimatePlayerProgress()` matched
+  `points.mjs` exactly. The authored levels exceed these estimates; neither the
+  estimates nor the displayed caps establish legal game-pool points or
+  ascendancy-trial availability. Both codes have zero weapon-set allocations,
+  so nonzero weapon-set behavior is supported by pinned-source inspection and
+  synthetic tests, not by these two oracle fixtures.
 - Whether quests, respec points, or other in-game resources make a cited respec
   available. Reviewed evidence is an explicit input, not proof of game legality.
 - Optimality or a globally best tree path (no global-optimality claim).
@@ -151,34 +167,40 @@ claimed from its output:
 
 ## Route comparison evidence and remaining limit
 
-The owner-approved comparison alternative is a reproducible internal comparison
-of authored candidate routes. It records pinned PoB2 codes, input/code hashes,
-checkpoint allocations, normalized equipment and skill setup, and measured
-Chronomancer/Stormweaver results in
-[`spark-sorceress-candidate.md`](./spark-sorceress-candidate.md) and
-[`spark-sorceress-ascendancy-comparison.json`](../../src/poe2/builds/experiments/spark-sorceress-ascendancy-comparison.json).
-The method holds Sorceress class, checkpoint levels, shared non-ascendancy
-allocation, equipment, base skill setup, and calculation context constant while
-substituting the Chronomancer or Stormweaver identity and route nodes. It records
-exact PoB2 codes, input/code hashes, allocations, metrics, and diagnostics. This
-is a reproducible comparison of the saved configurations, but not a perfectly
-isolated ascendancy-only experiment: the endgame Chronomancer code includes
-Inevitable Agony while the Stormweaver code does not. Its classification and
-intended usage are under pinned-data review in #68, so interpret the endgame DPS
-difference as a configuration trade-off, not a causal ascendancy effect. The
-decision considers damage alongside defense and resource metrics, not DPS
-alone:
+The owner-approved comparison alternative is a bounded, reproducible internal
+comparison of authored candidate routes, not an exhaustive search. The corrected
+experiment, included in [draft PR #235](https://github.com/lordgreg/exilefoundry/pull/235),
+uses the corrected candidate's same checkpoint-specific equipment, Spark /
+Rapid Casting I / Controlled Destruction setup, ordinary allocation and
+calculation context. It swaps the ascendancy identity, start and selected route
+nodes, and records the exact pinned PoB2 codes, input/code hashes, allocations,
+gem/equipment requirements, metrics and diagnostics.
 
-| Checkpoint | Chronomancer hit DPS | Stormweaver hit DPS | Modeled EHP (both) | Mana regen: Chronomancer / Stormweaver | Elemental resist (both) |
-|---|---:|---:|---:|---:|---:|
-| Campaign, level 42 | 112.66 | 104.06 | 2,513.78 | 42.4 / 44.1 | 75% each |
-| Endgame, level 90 | 1,081.29 | 1,006.71 | 4,147.20 | 122.9 / 126.3 | 75% each |
+| Checkpoint | Route | Hit DPS | EHP | Life / ES | Mana regen / spend | Cast speed |
+|---|---|---:|---:|---:|---:|---:|
+| Campaign, level 42 | Chronomancer | 112.66 | 2,786.03 | 1,107 / 330 | 42.4 / 30.00 | 1.871 |
+| Campaign, level 42 | Stormweaver | 104.06 | 2,786.03 | 1,107 / 330 | 44.1 / 27.71 | 1.729 |
+| Endgame, level 90 | Chronomancer | 1,081.29 | 4,613.75 | 2,027 / 474 | 123.4 / 93.03 | 2.071 |
+| Endgame, level 90 | Stormweaver | 1,006.71 | 4,613.75 | 2,027 / 474 | 126.9 / 86.61 | 1.929 |
 
-Chronomancer has higher modeled hit DPS; Stormweaver has a modest mana
-regeneration advantage. The measurements describe the exact saved configurations
-and are not gameplay outcomes or evidence that either route is globally optimal.
-Re-run the comparison with corrected, equivalent gem usage before treating the
-endgame DPS difference as an isolated route effect.
+Chronomancer has higher modeled Spark hit DPS at both checkpoints; Stormweaver
+has slightly higher mana regeneration and lower modeled mana spend, but lower
+cast speed. Gear and ordinary allocation are held fixed, so life, Energy Shield,
+EHP, resistances and attributes are equal. Both routes loaded without oracle
+errors or unsupported mechanics. These are modeled trade-offs between the saved
+configurations, not gameplay results, proof of game legality, or a global route
+ranking. Chronomancer's endgame route grants Inevitable Agony as an active skill
+from node `42035`, not as a support; that route-granted skill is an outcome of
+the route and means this is not a pure ascendancy-stat comparison. Sands of Time
+is also granted by node `10731` but is not reported as an enabled gem. The
+Stormweaver route does not allocate Elemental Storm node `12882`.
+
+The earlier
+[`spark-sorceress-ascendancy-comparison.json`](../../src/poe2/builds/experiments/spark-sorceress-ascendancy-comparison.json)
+and its Satin-based measurements remain historical and are not evidence for the
+corrected gear profile. The corrected experiment documents its bounded
+methodology and the route sets searched; neither it nor the earlier public-source
+lookup claims global optimality.
 
 The bounded public-source lookup searched GitHub repositories for
 `PathOfBuilding-PoE2 0.5.0 build` and returned zero repositories. A web-search
