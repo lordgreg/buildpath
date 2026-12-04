@@ -671,6 +671,7 @@ export default function Poe2GuidesPage() {
   const selected = builds.find((build) => build.id === route.buildId) ??
     (route.buildId === localDraftBuildId ? localDraftBuild : undefined);
   const isLocalDraftRoute = Boolean(localDraftBuildId) && route.buildId === localDraftBuildId;
+  const catalogueCount = builds.length + (import.meta.env.DEV && localDraftBuild ? 1 : 0);
   useEffect(() => {
     if (!import.meta.env.DEV) {
       setLocalDraftBuild(undefined);
@@ -753,19 +754,15 @@ export default function Poe2GuidesPage() {
         <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
           <header>
             <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <div>
-                {!catalogueLoading && (
-                  <p className="mb-2">
-                    <span className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-500">
-                      {builds.length} guides
-                    </span>
-                  </p>
-                )}
-                <PageHeading
-                  title="Builds"
-                  description={`Verified builds measured with PoB2 ${buildIndex.pobVersion} for PoE 2 ${POE2_PRODUCTION_VERSION}. Each guide brings its progression, skills and gear together, with the numbers the gate measured.`}
-                />
-              </div>
+              <PageHeading
+                title="Builds"
+                description={`Verified builds measured with PoB2 ${buildIndex.pobVersion} for PoE 2 ${POE2_PRODUCTION_VERSION}. Each guide brings its progression, skills and gear together, with the numbers the gate measured.`}
+              />
+              {!catalogueLoading && (
+                <span className="shrink-0 rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-500">
+                  {catalogueCount} builds
+                </span>
+              )}
             </div>
           </header>
 
