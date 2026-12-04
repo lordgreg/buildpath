@@ -102,6 +102,16 @@ Verifier integration (`scripts/poe2/builds/verify.mjs`):
 - Rebuilds the tree source view from the pinned committed geometry, then runs
   `validateProgression` over the oracle-returned allocations and weapon-set
   assignments for every measured checkpoint, in authored order.
+- The pinned PoB2 probe reports enabled gem levels and their level
+  requirements, and rejects gems above the checkpoint character level. It also
+  reports whether each resolved support applies to an active skill in its
+  socket group; verification requires each authored support to apply to its
+  authored active skill. Missing gem-level data and incompatible socketed
+  supports fail closed. These checks establish modeled PoB2 compatibility, not
+  when the game awards or drops a gem.
+- The probe requires PoB2 to report available and unreserved Spirit, and rejects
+  negative unreserved Spirit. This is a measurement-consistency/resource check;
+  it does not establish gem or item acquisition.
 - Requires checkpoint inputs to cover every authored step exactly once in
   authored order, requires strictly increasing authored `order` values, and
   rejects unsupported checkpoint kinds.
@@ -276,7 +286,8 @@ not proof that the live client grants the respec, and the verifier still reports
   cover the committed Spark draft progression, disconnected allocation, foreign
   ascendancy, missing/invalid weapon-set assignment, undeclared and declared
   node removal, geometry blob/scope pin mismatch, authored-order enforcement and
-  a small injected source view.
+  a small injected source view. Pinned oracle integration tests also cover gem
+  level gates, support applicability and required Spirit outputs.
 - Rendering evidence: `node --test scripts/poe2/tree/render-evidence.test.mjs`
   includes a bounded 2,000-node synthetic topology fixture; it does not measure
   or establish algorithmic complexity.
