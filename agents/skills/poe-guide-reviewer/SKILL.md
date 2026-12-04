@@ -101,6 +101,8 @@ disagreement is a finding.
 | Why a rating was chosen | `ratingEvidence.<axis>` (`rationale`, `evidence`, `limitations`, `comparator`, `signOff`); the seed comment is supporting prose, not a substitute |
 | Derived medal | `src/core/builds/ratings.ts` (`medalFor`) |
 | Measured checkpoints | `gates.*.metrics`, `gates.*.pass`, `gates.*.failures` in the build JSON |
+| Checkpoint and transition model | `docs/PROGRESSION-DESIGN-229.md` §§4-6 (design target, not a production contract) |
+| Authored steps and transitions | `src/builds/<id>.yaml` `steps`, compiled `steps`/`gates` in the build JSON, and the invariants in `docs/STEPS.md` |
 | Gate floors | `scripts/builds/gates.yaml` and the profile named by the seed |
 | Calibration evidence | `src/generated/builds/calibration.json` |
 | Flasks-off evidence | `src/generated/builds/validation/no-flasks.json` |
@@ -160,6 +162,28 @@ relevant generator checks. Assess identity, main skill, leveling route, tree,
 gems, gear, resource sustain, damage configuration, defensive layers, mapping,
 bossing, guide clarity and every current rating.
 
+Trace the progression itself, not only its endpoints. Follow the in-scope
+journey through the authored step/checkpoint ids and their transitions:
+
+- Does each transition start from the exact predecessor and list its actions
+  in order, with prerequisites checked before each action?
+- Are level and campaign timing, quest/vendor access, gem and link
+  availability, attributes, gear, passive points, respec and ascendancy points
+  evidenced at the stage where they are used?
+- Is every intermediate state in which the player must play legal, or is the
+  change a genuinely atomic in-game operation?
+- Are branches and fallbacks deterministic, complete and convergent, and is
+  each action marked mandatory or optional?
+- Does any checkpoint change (gems, tree, gear, attributes, ascendancy) lack a
+  transition action, and does any mandatory obligation get skipped, dead-end,
+  or rest only on endpoint measurement, an import or a later-patch source?
+
+A valid measured endpoint proves its own snapshot, not the route to it. Record
+each gap as a finding with the step or transition id and the evidence read. The
+design is a target, not a mechanical guarantee: the compiler enforces the step
+invariants in `docs/STEPS.md`, and the remaining transition rules are reviewed
+evidence unless an artifact proves otherwise.
+
 Separate **critical correctness issues** from **optional improvements**. A
 published build can be legal and still have an unsupported 10.
 
@@ -172,7 +196,8 @@ Review every build in the selected verified snapshot with one rubric.
 3. Review every ID. Do not drop a build because its evidence is thin; include it
    and mark the limitation.
 4. Extract current ratings and the derived medal.
-5. Apply the same five-dimension rubric to every build.
+5. Apply the same five-dimension rubric and the same progression trace to every
+   build.
 6. Compare similar builds and name inconsistent scoring.
 7. Prioritise corrections by player impact.
 8. The JSON `catalogue.builds` array must cover the verified IDs exactly: no
@@ -208,6 +233,12 @@ Classify the result as an improvement, a regression, a trade-off or no material
 change. Higher DPS alone does not make a revision better. If the old evidence
 came from an illegal or different setup, say so and do not present the delta as
 a clean comparison.
+
+Use `boneshatter-juggernaut` and `meta-storm-burst-repulsion-hierophant` as the
+existing PoE 1 progression regression examples. Both author eight steps and
+separate transitions; keep their step ids, aliases and measured artifacts as
+the baseline. Their coverage is not evidence that other seeds have equivalent
+transitions, so do not infer it.
 
 ## 6. Evidence and confidence
 
@@ -340,6 +371,13 @@ A score is an integer from 1 to 10 or `null`. Missing evidence is explicit
 - [ ] Clear speed is not inferred from DPS alone.
 - [ ] Survivability is not inferred from EHP alone.
 - [ ] Passing gates are not presented as proof of quality.
+- [ ] The progression was traced through authored checkpoint and transition ids,
+      not only through endpoint measurements.
+- [ ] Each transition's ordered actions, prerequisites, timing, playable
+      intermediate states, branch/fallback and mandatory status were checked,
+      with evidence or an explicit gap.
+- [ ] Regression examples keep their step ids, aliases and measured artifacts;
+      no other seed is assumed to have equivalent coverage.
 - [ ] No gameplay observation, test or recording is invented; any supplied
       observation states patch, level, gear, content and frequency.
 - [ ] The generator's six-category grade was reused as evidence, not recreated.

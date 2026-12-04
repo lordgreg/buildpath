@@ -14,7 +14,8 @@ The separate corrected Chronomancer-vs-Stormweaver route comparison is in
 [`experiments/spark-sorceress-corrected-ascendancy-comparison.json`](./experiments/spark-sorceress-corrected-ascendancy-comparison.json).
 It holds the corrected gear, base skills and ordinary allocation fixed and varies
 only the ascendancy identity/start/route nodes; the route sets are the
-owner-approved #67 internal comparison sets, not an exhaustive search. It is an
+previously approved internal comparison sets, not an exhaustive search. This
+correctness evidence supports #67 and remains a draft fixture for #74. It is an
 uncalibrated draft experiment with no global-optimality claim. The old
 Satin-based comparison remains historical; PR #230 may relabel terminology-only
 metadata in five historical files without changing their pinned measurement

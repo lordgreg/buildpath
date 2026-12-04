@@ -48,7 +48,7 @@
         "sha256": "35e4f7db5b665ab18925557f84b128d3241f118c972e163c6fb41b7db5db0687",
         "historicalBaselineSha256": "35e4f7db5b665ab18925557f84b128d3241f118c972e163c6fb41b7db5db0687",
         "laterTerminologyOnlyEdits": true,
-        "measurementIdentitySha256": "54cb66742e07409b77cb2d0a7f7ba1b25302fcfce6f63a548d0bb59589e86f47"
+        "measurementIdentitySha256": "215703ff716915c65d5b507911dbac91d9ad1c7d61e314f1aabd43f20afd8cfb"
       },
       {
         "path": "src/poe2/builds/experiments/spark-sorceress-strong-equipment-candidate.json",
@@ -79,14 +79,14 @@
         "sha256": "0ad5d684e137208b0774c4058acc78e20c02923faf6f45bf0c51217ab06a4bc4",
         "historicalBaselineSha256": "0ad5d684e137208b0774c4058acc78e20c02923faf6f45bf0c51217ab06a4bc4",
         "laterTerminologyOnlyEdits": true,
-        "measurementIdentitySha256": "fb3cfeb87777737c4f6e78d77516b4f1d86095d423f0bde447cea7b0dfcb2e55"
+      "measurementIdentitySha256": "8d2a6e3b6fa49e3a3660f25f94be4849ad8ce786f344e7a8b58050fecd875380"
       },
       {
         "path": "src/poe2/builds/experiments/spark-sorceress-validated-comparison-measurements.json",
         "sha256": "4b786ac18c08a4cedd2f92d7cfb9c0e33e567d57c16e272e89db051cba309e44",
         "historicalBaselineSha256": "4b786ac18c08a4cedd2f92d7cfb9c0e33e567d57c16e272e89db051cba309e44",
         "laterTerminologyOnlyEdits": true,
-        "measurementIdentitySha256": "860cdc51fda9cc07b85c3625b8a16259ae97b197ff322848b483d27268c67381"
+      "measurementIdentitySha256": "9e9fa0b6f674702dfa9eac46cbbfe792005bdec75afc28853078f38e634bdb61"
       },
       {
         "path": "src/poe2/builds/experiments/spark-sorceress-ring-sustain-experiment.json",

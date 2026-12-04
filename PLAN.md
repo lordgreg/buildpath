@@ -1,5 +1,19 @@
 # ExileFoundry — Plan
 
+## Reset v2 — current PoE 2 delivery policy (2026-12-04)
+
+This section supersedes conflicting PoE 2 phased delivery and broad calibration requirements below; existing PoE 1 calibrated gates, completed work, and release safeguards remain unchanged.
+
+- KISS: reuse existing shared UI, game adapters, extractors, workflows, schemas and validators. Implement the smallest complete slice tied to its issue. Do not create a separate skill-document validator or speculative framework.
+- Remaining work: #71 shared website/navigation, #69 game data/lifecycle, #70 generator/reviewer, #67 essential correctness, #74 one complete first guide; #112 permitted assets, #122 asset UI, #135 tree visuals/performance. Website/filter work need not wait for guide publication.
+- Pin PoE 2 to 0.5.0 / PoB2 v0.23.1 until explicit new patch approval and validation. Spark is a local development fixture, never automatically promoted.
+- Use meaningful major checkpoints and transition instructions, stable IDs, exact PoB inputs/measurements, realistic level, gear, gem/support, attributes, Spirit, tree connectivity, ordinary/ascendancy/weapon-set/quest points and respec evidence. Critical unknowns block production. No invented metrics or availability. Broad threshold calibration and comparative route experiments are deferred (#68); do not weaken existing hard verification, signing or publication gates.
+- One independent guide review with GO/FIX/STOP; fix material findings and recheck affected evidence, not repetitive review cycles. Keep rating policy and editorial ratings separate from measured facts.
+- Reuse existing workflows: daily economy, weekly facts/assets/tree, manual patch dispatch and relevant PR checks. Fail safely, preserve prior good data, separate games, deterministic scratch outputs and independent stale delisting.
+- Use only source-specific permitted assets; retain licensing gate and provenance. No game resource extraction or competitor scraping.
+- Optional orchestration: only when genuinely useful, split independent tasks with clear file ownership, one integrator and one verification pass. Do not duplicate work or spawn review loops.
+
+
 Build-specific loot filters in three clicks. Path of Exile 1 is shipped;
 Path of Exile 2 is approved for phased support, not yet available.
 

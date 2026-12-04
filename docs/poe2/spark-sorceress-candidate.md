@@ -70,9 +70,10 @@ gem/equipment requirement fixtures and fail-closed counterfactuals are in
 
 - **Class / ascendancy:** Sorceress / Chronomancer.
 - **Tree:** the optimized connected campaign allocation is a subset of the
-  endgame allocation. It uses 41/41 ordinary points at level 42 and 89/89 at
-  level 90. The Chronomancer comparison adds four modeled ascendancy points in
-  campaign and eight in endgame.
+  endgame allocation. It contains 41 ordinary allocations at level 42 and 89 at
+  level 90; these are authored allocations, not evidence that those point totals
+  are available or legal at those levels. The Chronomancer comparison adds four
+  modeled ascendancy points in campaign and eight in endgame.
 - **Ascendancy route:** campaign nodes `1579, 18678, 43128, 54194`; endgame
   extends this to `1579, 10731, 18678, 27990, 42035, 43128, 50219, 54194`.
 - **Skill:** Spark with Rapid Casting I and Controlled Destruction. Inevitable
@@ -91,8 +92,8 @@ implying every support is active at both checkpoints.
 
 | Checkpoint | Ordinary / ascendancy points | Hit DPS | EHP | Physical max hit | Mana regen / spend | Elemental resistances |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Campaign, level 42 | 41/41 · 4 modeled | 112.66 | 2,786.03 | 1,437 | 42.4 / 30.0 | 75% each |
-| Endgame, level 90 | 89/89 · 8 modeled | 1,081.29 | 4,613.75 | 2,501 | 123.4 / 93.03 | 75% each |
+| Campaign, level 42 | 41 ordinary · 4 modeled ascendancy | 112.66 | 2,786.03 | 1,437 | 42.4 / 30.0 | 75% each |
+| Endgame, level 90 | 89 ordinary · 8 modeled ascendancy | 1,081.29 | 4,613.75 | 2,501 | 123.4 / 93.03 | 75% each |
 
 These are modeled calculations using PoE 2 0.5.0 and PoB2 v0.23.1 commit
 `7d6f530cbdab20389ff8bc6ba97a37ac27f74e41`; they are not gameplay results.
@@ -141,7 +142,7 @@ identity, start node and selected route nodes differ. The corrected lifecycle
 seed, verification inputs/report and historical artifacts are not modified.
 
 The method and source search are bounded: the route node sets are the
-owner-approved #67 internal comparison sets, with no exhaustive ascendancy,
+previously approved internal comparison sets, with no exhaustive ascendancy,
 passive-tree or gear search. Both checkpoints are measured with pinned PoB2
 v0.23.1 / game 0.5.0. The artifact records exact codes, code/input hashes, gem
 and equipment requirement arrays, allocations, metrics, errors/unsupported
@@ -173,6 +174,9 @@ DPS, so the comparison is not a pure ascendancy-stat comparison.
 The old Satin-based comparison remains historical. Its measurement identity is
 pinned, but PR #230 may relabel terminology-only metadata; it is not reused as
 corrected evidence. No route is declared a global optimum.
+
+This correction addresses essential PoE 2 correctness tracked by #67 and keeps
+the Spark candidate as a local draft fixture for the first-guide work in #74.
 
 ## Evidence and limits
 

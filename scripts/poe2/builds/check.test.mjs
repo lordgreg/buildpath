@@ -6,6 +6,7 @@ import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { checkPoe2Seeds } from './check.mjs';
 import { contract } from '../pob/oracle.mjs';
+import { createPointAccounting } from '../tree/points.mjs';
 
 const hash = (value) => createHash('sha256').update(value).digest('hex');
 const json = (value) => `${JSON.stringify(value)}\n`;
@@ -31,11 +32,19 @@ async function fixture({ status = 'pass', gates = [{ metric: 'life', category: '
     class: 'Warrior', ascendancy: 'None', tree: '0_5', inputSha256: 'a'.repeat(64),
     exportedCodeSha256: hash(code), allocatedNodeIds: [1],
     weaponSetAssignments: [{ nodeIds: [], weaponSet: 1 }, { nodeIds: [], weaponSet: 2 }],
+    level: 42,
+    pointCounts: {
+      ordinary: 20, used: 20, globalOrdinary: 20,
+      ascendancy: 0, secondaryAscendancy: 0, jewelSockets: 0,
+      weaponSet1: 0, weaponSet2: 0,
+    },
+    pointModifiers: { extraPoints: 0, extraWeaponSetPoints: 0, weaponSetPassivePoints: 0 },
     metrics,
   };
   const checkpoint = {
     id: 'start', pobCode: code, codeSha256: hash(code), inputSha256: codeResult.inputSha256,
     allocatedNodeIds: [1], weaponSetAssignments: codeResult.weaponSetAssignments, measurements: metrics,
+    pointAccounting: createPointAccounting(codeResult),
     ...(status === 'pass' ? {
       passed: true,
       gateChecks: [{ metric: 'life', category: 'survivability', minimum: 400, actual: 500, passed: true }],
@@ -134,6 +143,23 @@ test('PoE 2 check rejects round-trip metric mismatches', async () => {
   try {
     await assert.rejects(run(data, () => ({ ...data.codeResult, metrics: { life: 499, hitDps: 100 } })),
       /measurement mismatch for life/);
+  } finally { await rm(data.root, { recursive: true, force: true }); }
+});
+
+test('PoE 2 check recomputes point-accounting evidence from the pinned code', async () => {
+  const data = await fixture();
+  try {
+    data.report.checkpoints[0].pointAccounting.estimate.requiredLevel += 1;
+    data.report.oracleSha256 = hash(JSON.stringify({
+      seedSha256: data.report.seedSha256,
+      gameVersion: data.report.gameVersion,
+      pobCommit: data.report.pobCommit,
+      patchHash: data.report.patchHash,
+      inputSha256: data.report.inputSha256,
+      checkpoints: data.report.checkpoints,
+    }));
+    await writeFile(join(data.dirs.reports, 'fixture.json'), json(data.report));
+    await assert.rejects(run(data), /point-accounting evidence mismatch/);
   } finally { await rm(data.root, { recursive: true, force: true }); }
 });
 

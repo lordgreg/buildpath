@@ -27,13 +27,13 @@
     },
     "correctedEvidence": {
       "path": "src/poe2/builds/experiments/spark-sorceress-corrected-candidate-evidence.json",
-      "sha256": "6c2c37d569128bdd41fb47aff6a469a0c7557629dd0ce5150c22477ba6e295f4",
+      "sha256": "8093f2378f07aa234dfad238e79ee9147413fbc71fec7538e26fa109946cf4bd",
       "correctedProfileSha256": "090d19938cdf05f8e910f7f0b864c741be97cb1aa2efc3651cd1eebe48d3d733"
     },
     "historicalPriorComparison": {
       "path": "src/poe2/builds/experiments/spark-sorceress-ascendancy-comparison.json",
       "historicalBaselineSha256": "35e4f7db5b665ab18925557f84b128d3241f118c972e163c6fb41b7db5db0687",
-      "measurementIdentitySha256": "54cb66742e07409b77cb2d0a7f7ba1b25302fcfce6f63a548d0bb59589e86f47",
+      "measurementIdentitySha256": "215703ff716915c65d5b507911dbac91d9ad1c7d61e314f1aabd43f20afd8cfb",
       "laterTerminologyOnlyEdits": true,
       "note": "The old Satin-based comparison is preserved as historical. Its measurement codes/metrics are pinned by measurementIdentitySha256; PR #230 may relabel terminology-only metadata without changing that identity. Its stale Satin Gloves and illegal Intelligence assumptions are not reused here."
     }
