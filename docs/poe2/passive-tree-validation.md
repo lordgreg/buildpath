@@ -331,4 +331,7 @@ targets. No rendering optimization was made based on the DOM count.
   estimate, distinct allocation counts, and approved internal route-comparison
   evidence, but supported live/game-pool point-budget validation remains open.
   The point budget stays `unknown`; no live-client legality, trial availability
-  or global-optimality claim follows from passing verification.
+  or global-optimality claim follows from passing verification. Production
+  verification now fails closed while legal point availability is unknown (and
+  while ascendancy points lack trial-award timing evidence); draft measurement
+  remains available and does not imply promotion.
