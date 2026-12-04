@@ -139,4 +139,48 @@ describe('Tooltip DOM interactions', () => {
 
     expect(document.querySelector('[role="tooltip"]')).toBeNull();
   });
+
+  it('dismisses a tap-open tooltip when focus leaves the trigger', async () => {
+    renderTooltip(createElement('button', { type: 'button' }, 'Item'));
+    const trigger = document.querySelector('button')!;
+
+    // First, focus the trigger (simulating Tab to it)
+    act(() => trigger.focus());
+    // Then tap to open (touchOpen = true)
+    act(() => trigger.dispatchEvent(pointerEvent('pointerdown', 'touch')));
+    act(() => trigger.dispatchEvent(pointerEvent('click', 'touch')));
+    expect(document.querySelector('[role="tooltip"]')).not.toBeNull();
+
+    // Focus moves to another element (simulating Tab away)
+    const other = document.createElement('button');
+    other.type = 'button';
+    document.body.append(other);
+    act(() => other.focus());
+    await act(async () => {});
+
+    expect(document.querySelector('[role="tooltip"]')).toBeNull();
+    other.remove();
+  });
+
+  it('preserves a tap-open tooltip when focus moves within the trigger', async () => {
+    renderTooltip(
+      createElement(
+        'div',
+        null,
+        createElement('button', { type: 'button' }, 'First'),
+        createElement('button', { type: 'button' }, 'Second'),
+      ),
+    );
+    const [first, second] = document.querySelectorAll('button');
+
+    act(() => first.focus());
+    act(() => first.dispatchEvent(pointerEvent('pointerdown', 'touch')));
+    act(() => first.dispatchEvent(pointerEvent('click', 'touch')));
+    expect(document.querySelector('[role="tooltip"]')).not.toBeNull();
+
+    act(() => second.focus());
+    await act(async () => {});
+
+    expect(document.querySelector('[role="tooltip"]')).not.toBeNull();
+  });
 });

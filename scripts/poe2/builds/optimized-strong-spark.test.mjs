@@ -30,7 +30,7 @@ const source = {
   classNames,
   classes: geometry.classes,
   nodes,
-  edges: geometry.edges.map(([from, to]) => ({ from, to })),
+  edges: geometry.topologyEdges.map(([from, to]) => ({ from, to })),
   startsByClassIndex: Object.fromEntries(classNames.map((name, index) => [
     index,
     Object.values(nodes).find(node => node.classStartIndex.includes(index))?.id,
@@ -105,12 +105,12 @@ test('optimized strong Spark candidate preserves the full measured gear and bind
       const state = evidence[variant];
       assert.equal(state.diagnostics.errors.length, 0);
       assert.equal(state.diagnostics.unsupportedMechanics.length, 0);
-      assert.equal(state.availablePoints.ordinary.availableAtLevel, levelBudget);
-      assert.equal(state.availablePoints.ordinary.remaining,
+      assert.equal(state.authoredPointConvention.ordinary.levelMinusOneValue, levelBudget);
+      assert.equal(state.authoredPointConvention.ordinary.differenceFromConvention,
         levelBudget - state.pointCounts.ordinary);
-      assert.equal(state.availablePoints.ascendancy.used, 0);
-      assert.equal(state.availablePoints.weaponSet.set1, 0);
-      assert.equal(state.availablePoints.weaponSet.set2, 0);
+      assert.equal(state.pointCounts.ascendancy, 0);
+      assert.equal(state.authoredPointConvention.weaponSet.set1, 0);
+      assert.equal(state.authoredPointConvention.weaponSet.set2, 0);
       assert.ok(state.pobCode.length > 0);
       assert.equal(createHash('sha256').update(state.pobCode).digest('hex'), state.codeSha256);
 
@@ -150,7 +150,7 @@ test('optimized strong Spark candidate preserves the full measured gear and bind
   }
 });
 
-test('preferred Chronomancer comparison validates real allocations, progression, budgets and requirements', () => {
+test('preferred Chronomancer comparison validates allocations, authored convention and requirements', () => {
   const campaign = ascendancyReport.checkpoints.campaign.ascendancies.Chronomancer;
   const endgame = ascendancyReport.checkpoints.endgame.ascendancies.Chronomancer;
   assert.match(ascendancyReport.chronomancerIdentityCorrection.reason, /numeric ascendClassId/);

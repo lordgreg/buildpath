@@ -1,10 +1,23 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import type {
+  KeyboardEvent as ReactKeyboardEvent,
+  MouseEvent as ReactMouseEvent,
+  PointerEvent as ReactPointerEvent,
+} from 'react';
 import type { TreeView } from '../core/builds/types.ts';
 import { treeProgression } from './treeProgression.ts';
 import type { StepRoute } from '../core/builds/tree-route.ts';
 import { boundsOf, fitView, focalPoint, focusPoint, panView, zoomView } from './treeView.ts';
 import type { View } from './treeView.ts';
+import { directionForKey, nextNodeInDirection } from './treeKeyboard.ts';
 import TreeRouteList, { limbColour } from './build/TreeRouteList.tsx';
 
 interface GeometryNode {
@@ -100,10 +113,16 @@ export default function TreeThumbnail({
   route?: StepRoute;
 }) {
   const [geometry, setGeometry] = useState<Geometry | null>(null);
+  const [geometryFailed, setGeometryFailed] = useState(false);
   const [view, setView] = useState<View | null>(null);
   const [tooltip, setTooltip] = useState<Tooltip | null>(null);
   const [pulseNode, setPulseNode] = useState<number | null>(null);
   const [svg, setSvg] = useState<SVGSVGElement | null>(null);
+  /** The node the arrow keys move from; keyboard-only, so pointer gestures are untouched. */
+  const [keyboardNode, setKeyboardNode] = useState<number | null>(null);
+  /** A dismissal notice replaces the live description until the next node is picked. */
+  const [announcement, setAnnouncement] = useState<string | null>(null);
+  const instructionsId = useId();
   const [hoveredLimb, setHoveredLimb] = useState<number | null>(null);
   const [pinnedLimb, setPinnedLimb] = useState<number | null>(null);
   const size = useElementSize(svg);
@@ -116,8 +135,17 @@ export default function TreeThumbnail({
 
   const hideTooltip = useCallback(() => {
     pinned.current = false;
+    setKeyboardNode(null);
     setTooltip(null);
+    setAnnouncement(null);
   }, []);
+
+  // Picking a node supersedes a dismissal notice. Both pointer and arrow
+  // selection go through the tooltip, so this keeps the live region from
+  // replaying an old message once details are showing again.
+  useEffect(() => {
+    if (tooltip) setAnnouncement(null);
+  }, [tooltip]);
 
   // The tooltip is fixed-positioned, so it would otherwise float over the page
   // after a scroll or a fast pointer exit. Any scroll, resize, Escape or window
@@ -149,11 +177,15 @@ export default function TreeThumbnail({
 
   useEffect(() => {
     let cancelled = false;
-    void loadGeometry().then((loaded) => {
-      if (cancelled) return;
-      setGeometry(loaded);
-      setView(boundsOf(loaded.nodes));
-    });
+    void loadGeometry()
+      .then((loaded) => {
+        if (cancelled) return;
+        setGeometry(loaded);
+        setView(boundsOf(loaded.nodes));
+      })
+      .catch(() => {
+        if (!cancelled) setGeometryFailed(true);
+      });
     return () => {
       cancelled = true;
     };
@@ -589,8 +621,14 @@ export default function TreeThumbnail({
         return;
       }
       const hit = pick(event);
-      if (hit) setTooltip(hit);
-      else if (!pinned.current) setTooltip(null);
+      if (hit) {
+        setTooltip(hit);
+        // Continuing with the arrow keys from the node under the pointer is
+        // what readers expect; the gesture itself is unchanged.
+        setKeyboardNode(hit.node.id);
+      } else if (!pinned.current) {
+        setTooltip(null);
+      }
     },
     [pick, scale, full, hideTooltip],
   );
@@ -627,6 +665,7 @@ export default function TreeThumbnail({
       }
       const hit = pick(event);
       pinned.current = Boolean(hit);
+      if (hit) setKeyboardNode(hit.node.id);
       setTooltip(hit);
     },
     [pick],
@@ -650,6 +689,28 @@ export default function TreeThumbnail({
     return () => svg.removeEventListener('wheel', handler);
   }, [svg, full, hideTooltip]);
 
+  if (geometryFailed) {
+    return (
+      <section
+        role="alert"
+        className="rounded-lg border border-ink-700 bg-ink-950 p-4 text-sm text-zinc-300"
+      >
+        <p className="font-semibold text-zinc-100">Passive tree preview unavailable</p>
+        <p className="mt-1 text-zinc-400">
+          The tree data could not be loaded. The authored allocation for {label} is preserved:
+          {' '}{tree.nodes.length} allocated nodes.
+        </p>
+        {tree.nodes.length > 0 && (
+          <ul className="mt-2 max-h-48 list-inside list-disc overflow-y-auto text-xs text-zinc-400">
+            {tree.nodes.map((node) => (
+              <li key={node.id}>{node.name || `Node ${node.id}`} (ID {node.id})</li>
+            ))}
+          </ul>
+        )}
+      </section>
+    );
+  }
+
   if (!geometry || !view) {
     return <p className="text-sm text-zinc-500">Loading the tree…</p>;
   }
@@ -658,20 +719,94 @@ export default function TreeThumbnail({
   const tooltipTop = Math.min(tooltip ? tooltip.y + 14 : 0, window.innerHeight - 220);
   const tooltipJewel = tooltip ? jewelByNode.get(tooltip.node.id) : undefined;
 
+  /**
+   * The announced form of the tooltip: its visible text plus the comparisons a
+   * screen reader cannot infer from colour. Only geometry facts are used.
+   */
+  const describeNode = (node: GeometryNode): string => {
+    const kind = node.keystone
+      ? 'Keystone'
+      : node.notable
+        ? 'Notable'
+        : node.socket
+          ? 'Jewel socket'
+          : 'Passive node';
+    const change = progression.get(node.id);
+    const status =
+      change === 'new'
+        ? 'new since the comparison'
+        : change === 'retained'
+          ? 'allocated at both checkpoints'
+          : change === 'refunded'
+            ? 'refunded since the comparison'
+            : taken.has(node.id)
+              ? 'allocated'
+              : 'not allocated';
+    const jewel = jewelByNode.get(node.id);
+    const stats = node.stats?.length
+      ? node.stats.join('. ')
+      : node.name.endsWith('Mastery')
+        ? 'Mastery: choose one effect when you allocate it'
+        : 'No stats recorded';
+    return `${node.name || `Node ${node.id}`}. ${kind}. ${status}.${
+      jewel ? ` ${jewel.label}: ${jewel.base}.` : ''
+    } ${stats}.`;
+  };
+
+  /**
+   * Arrow keys move to a spatial neighbour and reuse the pointer tooltip, but
+   * anchor it near the tree instead of at a mouse position. The view, the
+   * allocation, the route and the URL are never touched.
+   */
+  const onTreeKeyDown = (event: ReactKeyboardEvent<SVGSVGElement>) => {
+    if (event.key === 'Escape') {
+      // Dismiss the visible details but keep the navigation origin, so the
+      // next arrow continues from the same node. Stopping propagation keeps
+      // the window-level Escape (there for pointer-pinned tooltips) from
+      // resetting `keyboardNode`.
+      event.preventDefault();
+      event.stopPropagation();
+      pinned.current = false;
+      setTooltip(null);
+      setAnnouncement(
+        keyboardNode === null
+          ? 'Node details dismissed.'
+          : 'Node details dismissed. Keyboard position preserved.',
+      );
+      return;
+    }
+    const direction = directionForKey(event.key);
+    if (!direction || !svg) return;
+    // The focused tree owns the arrow keys even at an edge, so the page behind
+    // it never scrolls away mid-navigation.
+    event.preventDefault();
+    const next = nextNodeInDirection(geometry.nodes, keyboardNode, direction);
+    if (!next) return;
+    const rect = svg.getBoundingClientRect();
+    pinned.current = true;
+    setKeyboardNode(next.id);
+    setTooltip({ node: next, x: rect.left + 16, y: rect.top + 48 });
+  };
+
   return (
     <figure className="relative">
       <svg
         ref={setSvg}
         viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
-        role="img"
+        role="group"
+        tabIndex={0}
         aria-label={`Passive tree at ${label}: ${tree.nodes.length} points, ${tree.notables.length} notables, ${tree.jewels?.length ?? 0} jewels`}
-        className="h-[34rem] w-full cursor-grab touch-none select-none rounded-lg border border-ink-700 bg-[#0b0d12]"
+        aria-describedby={instructionsId}
+        aria-keyshortcuts="ArrowUp ArrowRight ArrowDown ArrowLeft"
+        className="h-[34rem] w-full cursor-grab touch-none select-none rounded-lg border border-ink-700 bg-[#0b0d12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerCancel}
         onPointerLeave={onPointerLeave}
         onClick={onClick}
+        onKeyDown={onTreeKeyDown}
+        onBlur={hideTooltip}
       >
         {staticLayer}
         {takenLayer}
@@ -791,19 +926,33 @@ export default function TreeThumbnail({
         </div>
       )}
 
+      <p id={instructionsId} className="sr-only">
+        Passive tree, one focus stop. Use the arrow keys to move to the nearest
+        node in that direction; its name, type, allocation and stats are
+        announced. Escape dismisses the node details but keeps your place, so
+        the next arrow key continues from the same node; moving focus away from
+        the tree dismisses them and resets the starting point. Arrow keys never
+        change the allocation, the route or the zoom.
+      </p>
+
       <figcaption className="mt-2 text-xs text-zinc-500">
         {tree.nodes.length} points and {tree.notables.length} notables at {label}. Hover a
-        node to read it; click to pin it, and scrolling or Escape dismisses it. Scroll
-        to zoom; drag pans once you are zoomed in.
+        node to read it; click to pin it, and scrolling or Escape dismisses it. With the
+        tree focused, the arrow keys step between neighbouring nodes and announce them.
+        Scroll to zoom; drag pans once you are zoomed in.
         {namedLimbs.length >= 2 ? ' This step grows points in more than one direction, so it opens on those points.' : ''}{' '}
         <span className="text-zinc-300">fit</span> frames the points you took,{' '}
         <span className="text-zinc-300">all</span> shows the whole tree.
       </figcaption>
 
+      <p className="sr-only" role="status" aria-live="polite">
+        {tooltip ? describeNode(tooltip.node) : announcement ?? ''}
+      </p>
+
       <p className="sr-only" aria-live="polite">
         {previousTree
-          ? 'Tree comparison: green nodes are newly allocated, gold nodes are retained, and red outlined nodes were refunded since the previous validated checkpoint.'
-          : 'No previous validated checkpoint is available for comparison. The allocation is shown without change highlighting.'}
+          ? 'Tree comparison: green nodes are newly allocated, gold nodes are retained, and red outlined nodes were refunded since the comparison checkpoint.'
+          : 'No comparison checkpoint is available. The allocation is shown without change highlighting.'}
       </p>
       <ul aria-label="Tree allocation changes" className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-zinc-400">
         {previousTree ? (
@@ -813,7 +962,7 @@ export default function TreeThumbnail({
             <li><span className="text-rose-300">○</span> Refunded</li>
           </>
         ) : (
-          <li>No previous validated checkpoint — change highlighting is unavailable.</li>
+          <li>No comparison checkpoint — change highlighting is unavailable.</li>
         )}
       </ul>
 

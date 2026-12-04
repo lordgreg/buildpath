@@ -77,11 +77,11 @@
           "weaponSet1": 0,
           "weaponSet2": 0
         },
-        "availablePoints": {
+        "authoredPointConvention": {
           "ordinary": {
-            "availableAtLevel": 41,
+            "levelMinusOneValue": 41,
             "used": 41,
-            "remaining": 0
+            "differenceFromConvention": 0
           },
           "ascendancy": {
             "used": 0,
@@ -342,7 +342,7 @@
           },
           {
             "slot": "bodyArmour",
-            "base": "Hexer’s Robe",
+            "base": "Hexer\u2019s Robe",
             "modifiers": [
               "80 maximum Life",
               "campaign-tier fire, cold and lightning resistance"
@@ -1402,11 +1402,11 @@
           "weaponSet1": 0,
           "weaponSet2": 0
         },
-        "availablePoints": {
+        "authoredPointConvention": {
           "ordinary": {
-            "availableAtLevel": 89,
+            "levelMinusOneValue": 89,
             "used": 89,
-            "remaining": 0
+            "differenceFromConvention": 0
           },
           "ascendancy": {
             "used": 0,
@@ -1907,7 +1907,7 @@
             "base": "Silk Robe (Vast Mantle)",
             "modifiers": [
               "195 maximum Life",
-              "endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
             ]
           },
           {
@@ -1915,7 +1915,7 @@
             "base": "Gloom Casque",
             "modifiers": [
               "140 maximum Life",
-              "endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
             ]
           },
           {
@@ -1923,7 +1923,7 @@
             "base": "Dusk Grasp",
             "modifiers": [
               "140 maximum Life",
-              "endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
             ]
           },
           {
@@ -1931,7 +1931,7 @@
             "base": "Ash Tread",
             "modifiers": [
               "140 maximum Life",
-              "endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
             ]
           },
           {
@@ -1939,7 +1939,7 @@
             "base": "Vast Cord",
             "modifiers": [
               "165 maximum Life",
-              "endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
             ]
           }
         ],

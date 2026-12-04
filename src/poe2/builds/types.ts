@@ -1,5 +1,16 @@
+import type {
+  AcquisitionMode,
+  GuideScope,
+  ProgressionAction,
+  ProgressionPath,
+  ProgressionState,
+} from '../../core/builds/progression.ts';
+
 export type Poe2Attribute = 'strength' | 'dexterity' | 'intelligence';
 export type Poe2ProgressionKind = 'campaign' | 'endgame';
+export type Poe2ProgressionState = ProgressionState;
+export type Poe2ProgressionAction = ProgressionAction;
+export type Poe2ProgressionTransition = ProgressionPath;
 export type Poe2Spirit = {
   enabled: false;
   allocationNotes?: string;
@@ -64,14 +75,26 @@ export type Poe2AttributeRequirement = Poe2Requirement & {
 export type Poe2ResourceRequirement = Poe2Requirement & {
   resource: string;
 };
+export interface Poe2RespecEvidence {
+  nodeId: string | number;
+  reviewed: true;
+  evidence?: string;
+}
 export type Poe2ProgressionStep = {
   id: string;
   order: number;
   trigger: string;
   description: string;
+  /** Registry phase used by the shared scope-coverage validator. */
+  phase?: string;
+  /** Complete normalized-comparable state; required when transitions are authored. */
+  state?: Poe2ProgressionState;
   gates?: Array<{ metric: string; category: string; minimum: number }>;
   expectedNodeIds?: number[];
+  expectedGemNames?: string[];
+  expectedEquipmentNames?: string[];
   expectedWeaponSetAssignments?: Array<{ weaponSet: 1 | 2; nodeIds: number[] }>;
+  respecEvidence?: Poe2RespecEvidence[];
   pobCode?: string;
   notes?: string;
 } & (
@@ -79,11 +102,10 @@ export type Poe2ProgressionStep = {
   | { kind: 'endgame' }
 );
 
-export type Poe2BuildSeed = {
+type Poe2BuildSeedFields = {
   schemaVersion: 1;
   game: 'poe2';
   gameVersion: '0.5.0';
-  lifecycle: 'production' | 'draft';
   id: string;
   name: string;
   spirit: Poe2Spirit;
@@ -95,5 +117,35 @@ export type Poe2BuildSeed = {
     attributes: Poe2AttributeRequirement[];
     resources: Poe2ResourceRequirement[];
   };
-  progression: Poe2ProgressionStep[];
 } & Poe2ClassAscendancy;
+
+export type Poe2ScopedProgressionStep = Poe2ProgressionStep & {
+  phase: string;
+  state: Poe2ProgressionState;
+};
+
+type Poe2LegacyDraft = Poe2BuildSeedFields & {
+  lifecycle: 'draft';
+  progression: [Poe2ProgressionStep, ...Poe2ProgressionStep[]];
+  scope?: never;
+  acquisitionMode?: never;
+  transitions?: never;
+};
+
+type Poe2SingleStateSeed = Poe2BuildSeedFields & {
+  lifecycle: 'production' | 'draft';
+  scope: 'single-state';
+  acquisitionMode: AcquisitionMode;
+  progression: [Poe2ScopedProgressionStep];
+  transitions?: never;
+};
+
+type Poe2TransitionSeed = Poe2BuildSeedFields & {
+  lifecycle: 'production' | 'draft';
+  scope: Exclude<GuideScope, 'single-state'>;
+  acquisitionMode: AcquisitionMode;
+  progression: [Poe2ScopedProgressionStep, ...Poe2ScopedProgressionStep[]];
+  transitions: [Poe2ProgressionTransition, ...Poe2ProgressionTransition[]];
+};
+
+export type Poe2BuildSeed = Poe2LegacyDraft | Poe2SingleStateSeed | Poe2TransitionSeed;

@@ -92,21 +92,27 @@ async function run() {
 
   assert(
     svg.getAttribute('aria-label') ===
-      `${label}; ${currentNodes.length} allocated passive nodes. Use arrow keys to inspect allocations.`,
+      `${label}; ${currentNodes.length} allocated passive nodes. Use arrow keys to inspect allocations. Drag to pan and use the mouse wheel to zoom.`,
     'Rendered tree accessible name or keyboard instructions differ',
   );
   assert(svg.tabIndex === 0, 'Passive tree must provide one keyboard focus stop');
   assert(host.querySelectorAll('[tabindex]').length === 1, 'Passive tree added unexpected tabindex stops');
+  const viewControls = host.querySelector<HTMLElement>('[aria-label="Passive tree view controls"]');
+  assert(viewControls?.querySelector('[aria-label="Zoom in"]') &&
+    viewControls.querySelector('[aria-label="Zoom out"]') &&
+    [...viewControls.querySelectorAll('button')].some((button) => button.textContent === 'Fit') &&
+    [...viewControls.querySelectorAll('button')].some((button) => button.textContent === 'All'),
+  'Passive tree is missing an accessible zoom, Fit or All control');
 
   const markers = svg.querySelectorAll('circle, rect');
   const circles = svg.querySelectorAll('circle');
   const rectangles = svg.querySelectorAll('rect');
-  assert(svg.querySelectorAll('g[data-node-id]').length === 4903,
+  assert(svg.querySelectorAll('g[data-node-id]').length === 4914,
     'Rendered SVG group count differs from the pinned positioned tree geometry');
-  assert(markers.length === 4903, 'Circle and rectangle markers do not cover every positioned node');
-  assert(svg.querySelectorAll('title').length === 4903,
+  assert(markers.length === 4914, 'Circle and rectangle markers do not cover every positioned node');
+  assert(svg.querySelectorAll('title').length === 4914,
     'Rendered marker title count differs from positioned tree nodes');
-  assert(svg.querySelectorAll('line').length === 5801, 'Rendered topology edge count differs from pinned geometry');
+  assert(svg.querySelectorAll('line').length === 5149, 'Rendered connector edge count differs from pinned geometry');
 
   const allocationDetails = [...host.querySelectorAll('details')]
     .find((details) => details.querySelector('summary')?.textContent?.startsWith('Allocation node IDs'));
@@ -206,7 +212,7 @@ async function run() {
   const poe1Svg = await new Promise<SVGSVGElement>((resolve, reject) => {
     const deadline = performance.now() + 15_000;
     const poll = () => {
-      const svg = poe1Host.querySelector<SVGSVGElement>('svg[role="img"]');
+      const svg = poe1Host.querySelector<SVGSVGElement>('svg[role="group"]');
       if (svg) return resolve(svg);
       if (performance.now() > deadline) return reject(new Error('PoE 1 progression tree render timed out'));
       requestAnimationFrame(poll);

@@ -1,3 +1,5 @@
+import type { Poe2RespecEvidence } from './types.ts';
+
 export const POE2_PRODUCTION_VERSION = '0.5.0';
 export const POE2_POB_COMMIT = '7d6f530cbdab20389ff8bc6ba97a37ac27f74e41';
 export const POE2_SUPPORTED_CLASSES = [
@@ -80,7 +82,10 @@ export interface Poe2BuildArtifact {
     description: string;
     gates?: readonly { metric: string; category: string; minimum: number }[];
     expectedNodeIds?: readonly number[];
+    expectedGemNames?: readonly string[];
+    expectedEquipmentNames?: readonly string[];
     expectedWeaponSetAssignments?: readonly { weaponSet: 1 | 2; nodeIds: readonly number[] }[];
+    respecEvidence?: readonly Poe2RespecEvidence[];
     pobCode?: string;
     notes?: string;
   }[];

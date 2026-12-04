@@ -21,19 +21,28 @@ vi.mock('./Poe2TreeThumbnail.tsx', () => ({
     },
     `Allocated nodes: ${nodes.join(', ')}`,
   ),
+  Poe2AscendancyPanel: () => createElement('div', null, 'Ascendancy fixture'),
 }));
 
 import {
   BuildGuide,
   guideAnchorHash,
   parsePoe2GuideHash,
-  SkillSection,
-  BuildLoadout,
+  Poe2Introduction,
+  Poe2Feedback,
+  Poe2Filter,
+  Poe2Changelog,
+  Poe2GuideCard,
+  Poe2Ratings,
+  Poe2Catalogue,
+  Poe2CatalogueControls,
 } from './Poe2GuidesPage.tsx';
+import type { Poe2BuildArtifact } from '../../poe2/builds/catalogue.ts';
 import draftIndex from '../../generated/poe2/builds/index.json';
 import draftSeed from '../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json';
 import { selectVerifiedPoe2Builds, type Poe2BuildIndex } from '../../poe2/builds/catalogue.ts';
 import { validateDraftGuideEvidence } from '../../poe2/builds/draft-evidence.ts';
+import { DEFAULT_POE2_CATALOGUE_STATE } from './catalogueControls.ts';
 import draftReport from '../../poe2/builds/verification/spark-sorceress-chronomancer-draft.json';
 import draftInputs from '../../poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json';
 import rawDraftSeed from '../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json?raw';
@@ -61,106 +70,12 @@ async function sha256(text: string): Promise<string> {
   return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-function comparisonBuild() {
-  return {
-    schemaVersion: 1 as const,
-    game: 'poe2' as const,
-    gameVersion: '0.5.0',
-    lifecycle: 'production' as const,
-    id: 'fixture',
-    name: 'Fixture',
-    class: 'Ranger',
-    ascendancy: null,
-    skills: [],
-    spirit: { enabled: false },
-    charms: [],
-    weaponSets: [],
-    equipment: [],
-    requirements: { attributes: [], resources: [] },
-    progression: [],
-    evidence: {
-      gameVersion: '0.5.0',
-      pobVersion: '0.23.1',
-      pobCommit: 'pinned',
-      patchHash: 'patch',
-      seedSha256: 'seed',
-      status: 'verified' as const,
-      checkpoints: [
-        {
-          id: 'campaign',
-          passed: true,
-          allocatedNodeIds: [17, 29],
-          weaponSetAssignments: [{ weaponSet: 1 as const, nodeIds: [17] }],
-        },
-        {
-          id: 'maps',
-          passed: true,
-          allocatedNodeIds: [29, 41],
-          weaponSetAssignments: [{ weaponSet: 2 as const, nodeIds: [41] }],
-        },
-        { id: 'no-allocation-evidence', passed: true },
-      ],
-    },
-  };
-}
-
 afterEach(() => {
   for (const { host, root } of mounted.splice(0)) {
     act(() => root.unmount());
     host.remove();
   }
   document.body.replaceChildren();
-});
-
-describe('PoE 2 guide loadout rendering', () => {
-  it('renders only authored Spirit, charm, weapon-set, equipment, and requirement data', () => {
-    const markup = renderToStaticMarkup(createElement(BuildLoadout, {
-      build: {
-        spirit: { enabled: true, allocationNotes: 'Reserve for the aura setup.' },
-        charms: [{ slot: 1, item: 'Quicksand Charm', notes: 'Use for freeze removal.' }],
-        weaponSets: [
-          { set: 1, mainHand: 'Ashen Staff', offHand: null, notes: 'Primary damage set.' },
-          { set: 2, mainHand: null, offHand: null },
-        ],
-        equipment: [{ slot: 'helmet', item: 'Iron Circlet', notes: 'Cap attributes.' }],
-        requirements: {
-          attributes: [{ attribute: 'intelligence', amount: 42, appliesTo: 'Spark' }],
-          resources: [{ resource: 'Spirit', amount: 30, appliesTo: 'Aura setup' }],
-        },
-      },
-    }));
-
-    expect(markup).toContain('Spirit');
-    expect(markup).toContain('Enabled');
-    expect(markup).toContain('Reserve for the aura setup.');
-    expect(markup).toContain('Charm slot 1');
-    expect(markup).toContain('Quicksand Charm');
-    expect(markup).toContain('Weapon set 1');
-    expect(markup).toContain('Ashen Staff');
-    expect(markup).toContain('Primary damage set.');
-    expect(markup).toContain('Iron Circlet');
-    expect(markup).toContain('42');
-    expect(markup).toContain('Spark');
-    expect(markup).toContain('30');
-    expect(markup).toContain('Aura setup');
-  });
-
-  it('shows disabled Spirit and omits empty optional collections', () => {
-    const markup = renderToStaticMarkup(createElement(BuildLoadout, {
-      build: {
-        spirit: { enabled: false },
-        charms: [],
-        weaponSets: [{ set: 1, mainHand: null, offHand: null }],
-        equipment: [],
-        requirements: { attributes: [], resources: [] },
-      },
-    }));
-
-    expect(markup).toContain('Disabled');
-    expect(markup).not.toContain('Charm slot');
-    expect(markup).not.toContain('Equipment');
-    expect(markup).not.toContain('Requirements');
-  });
 });
 
 describe('PoE 2 checkpoint evidence rendering', () => {
@@ -173,6 +88,10 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     if (valid.ok) {
       expect(valid.build.evidence.checkpoints).toHaveLength(2);
       expect(valid.build.evidence.checkpoints[0]?.measurements?.hitDps).toBe(112.66);
+      expect(valid.build.progression.map(({ id }) => id)).toEqual([
+        'campaign-level-42',
+        'endgame-level-90',
+      ]);
     }
 
     const stale = await validateDraftGuideEvidence(
@@ -238,6 +157,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
 
     expect(markup).toContain('Uncalibrated draft');
     expect(markup).toContain('Chronomancer');
+    expect(host.querySelector('[aria-label="Build tags"]')).not.toBeNull();
     // Skills are derived from the exact checkpoint PoB2 code, not authored seed
     // metadata. Neither committed Spark code contains Inevitable Agony, so it is
     // not presented as a supported gem for either stage.
@@ -249,14 +169,17 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(markup).toContain('Siphoning Wand');
     expect(markup).toContain('65 required · 95 measured');
     expect(markup).toContain('+1 to Level of all Spell Skills');
-    expect(markup).toContain('Passive tree');
+    expect(markup).toContain('Passive Tree at level 42');
+    expect(markup).toContain('Gear at level 42');
+    expect(markup).toContain('Gems at level 42');
     expect(markup).not.toContain('Inevitable Agony');
     expect(host.querySelector('details')?.open).toBe(false);
     expect(catalogue.builds).toEqual([]);
     expect((draftIndex as unknown as Poe2BuildIndex).builds).toEqual([]);
 
-    const endgameButton = [...host.querySelectorAll('button')]
-      .find((button) => button.textContent === 'Level 90 modeled checkpoint');
+    const guideSteps = host.querySelector('[aria-label="Guide steps"]');
+    const endgameButton = [...guideSteps!.querySelectorAll('button')]
+      .find((button) => button.textContent?.startsWith('Endgame'));
     expect(endgameButton).not.toBeUndefined();
     await act(async () => {
       endgameButton?.click();
@@ -267,75 +190,33 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(stage?.textContent).toContain('157 required · 170 measured');
     expect(stage?.textContent).toContain('+3 to Level of all Spell Skills');
     expect(stage?.textContent).not.toContain('Siphoning Wand');
-    expect(endgameButton?.getAttribute('aria-pressed')).toBe('true');
-  });
+    expect(guideSteps?.querySelector('[aria-current="step"]')?.textContent).toBe('Lv 90');
+    expect(stage?.querySelectorAll('[data-tree-label]')).toHaveLength(1);
+    expect(stage?.querySelector('[data-tree-label]')?.getAttribute('data-tree-label'))
+      .toBe('endgame-level-90 passive tree');
+    expect(stage?.querySelector('[data-tree-label]')?.getAttribute('data-tree-previous')).toContain('1579');
 
-  it('lets readers compare any checkpoints with exact recorded allocations', () => {
-    const markup = renderToStaticMarkup(createElement(BuildGuide, {
-      build: comparisonBuild(),
-    }));
-
-    expect(markup).toContain('Compare passive tree stages');
-    expect(markup).toContain('First tree stage');
-    expect(markup).toContain('Second tree stage');
-    expect(markup).toContain('value="campaign" selected');
-    expect(markup).toContain('value="maps" selected');
-    expect(markup).toContain('data-tree-previous="17,29"');
-    expect(markup).toContain('data-weapon-set-assignments="2:41"');
-    expect(markup).toContain('data-tree-label="campaign to maps passive tree comparison"');
-    expect(markup).toContain('Allocated nodes: 29, 41');
-    expect(markup).not.toContain('value="no-allocation-evidence"');
-  });
-
-  it('updates comparison rendering when both accessible stage selectors change', () => {
-    const host = document.createElement('div');
-    document.body.append(host);
-    const root = createRoot(host);
-    mounted.push({ host, root });
-    act(() => root.render(createElement(BuildGuide, { build: comparisonBuild() })));
-
-    const selects = [...host.querySelectorAll('select')];
+    const compareButton = [...stage!.querySelectorAll('button')]
+      .find((button) => button.textContent === 'Compare passive tree stages');
+    expect(compareButton).toBeDefined();
+    act(() => compareButton?.click());
+    const selects = [...stage!.querySelectorAll('select')];
     expect(selects).toHaveLength(2);
-    expect(selects[0]?.closest('label')?.textContent).toContain('First tree stage');
-    expect(selects[1]?.closest('label')?.textContent).toContain('Second tree stage');
-    expect(host.querySelector('option[value="no-allocation-evidence"]')).toBeNull();
-    expect(host.querySelector('[data-tree-label="campaign to maps passive tree comparison"]')
-      ?.getAttribute('data-tree-previous')).toBe('17,29');
 
     act(() => {
-      selects[0]!.value = 'maps';
+      selects[0]!.value = 'endgame-level-90';
       selects[0]!.dispatchEvent(new Event('change', { bubbles: true }));
-      selects[1]!.value = 'campaign';
+      selects[1]!.value = 'campaign-level-42';
       selects[1]!.dispatchEvent(new Event('change', { bubbles: true }));
     });
 
-    const comparison = host.querySelector('[data-tree-label="maps to campaign passive tree comparison"]');
-    expect(comparison).not.toBeNull();
-    expect(comparison?.getAttribute('data-tree-previous')).toBe('29,41');
-    expect(comparison?.getAttribute('data-weapon-set-assignments')).toBe('1:17');
-    expect(comparison?.textContent).toContain('Allocated nodes: 17, 29');
-  });
-});
-
-describe('PoE 2 guide skill placeholders', () => {
-  it('preserves structured skills, supports, and weapon sets with nonredundant decorative placeholders', () => {
-    const markup = renderToStaticMarkup(createElement(SkillSection, {
-      skills: [{
-        name: 'Synthetic Main Skill',
-        supports: ['Synthetic Support A', 'Synthetic Support B'],
-        weaponSet: 2,
-      }],
-    }));
-
-    expect(markup.indexOf('Synthetic Main Skill')).toBeLessThan(markup.indexOf('Synthetic Support A'));
-    expect(markup.indexOf('Synthetic Support A')).toBeLessThan(markup.indexOf('Synthetic Support B'));
-    expect(markup).toContain('Weapon set 2');
-    expect(markup).toContain('synthetic placeholders, not official PoE 2 gem artwork');
-    expect((markup.match(/aria-hidden="true"/g) ?? []).length).toBeGreaterThanOrEqual(3);
-    expect(markup).not.toContain('role="img"');
-    expect(markup).not.toContain('<img');
-    expect(markup).toContain('sm:grid-cols-2');
-    expect(markup).toContain('flex-wrap');
+    expect(stage?.querySelectorAll('[data-tree-label]')).toHaveLength(1);
+    expect(stage?.querySelector('[data-tree-label]')?.getAttribute('data-tree-label'))
+      .toBe('endgame-level-90 to campaign-level-42 passive tree comparison');
+    expect(stage?.textContent).toContain('Frigid Wand');
+    act(() => compareButton?.click());
+    expect(stage?.querySelector('[data-tree-label]')?.getAttribute('data-tree-label'))
+      .toBe('endgame-level-90 passive tree');
   });
 });
 
@@ -346,12 +227,14 @@ describe('PoE 2 guide hash navigation', () => {
     expect(parsePoe2GuideHash(stepHash)).toEqual({
       buildId: 'spark-build',
       anchorId: 'step-campaign-start',
+      stepId: null,
     });
 
     const checkpointHash = guideAnchorHash('spark-build', 'checkpoint-campaign-start');
     expect(parsePoe2GuideHash(checkpointHash)).toEqual({
       buildId: 'spark-build',
       anchorId: 'checkpoint-campaign-start',
+      stepId: null,
     });
   });
 
@@ -359,10 +242,472 @@ describe('PoE 2 guide hash navigation', () => {
     expect(parsePoe2GuideHash('#build=spark-build')).toEqual({
       buildId: 'spark-build',
       anchorId: null,
+      stepId: null,
     });
     expect(parsePoe2GuideHash('#step-campaign&build=%E0%A4%A')).toEqual({
       buildId: null,
       anchorId: 'step-campaign',
+      stepId: null,
     });
+  });
+
+  it('retains the selected step when linking to a guide section', () => {
+    expect(parsePoe2GuideHash(guideAnchorHash('spark-build', 'gear', 'endgame-at-90'))).toEqual({
+      buildId: 'spark-build',
+      anchorId: 'gear',
+      stepId: 'endgame-at-90',
+    });
+  });
+});
+
+const minimalArtifact = {
+  id: 'spark-shadow',
+  name: 'Spark Shadow',
+  class: 'Sorceress',
+  ascendancy: 'Chronomancer',
+  gameVersion: '0.5.0',
+  spirit: { enabled: false },
+  charms: [],
+  weaponSets: [],
+  requirements: { attributes: [], resources: [] },
+  skills: [{ name: 'Spark', supports: [], weaponSet: null }],
+  equipment: [],
+  progression: [{
+    id: 'campaign-level-42',
+    order: 1,
+    kind: 'campaign' as const,
+    trigger: 'Level 42 modeled checkpoint',
+    description: 'Spark level 10 campaign allocation.',
+  }],
+  evidence: {
+    gameVersion: '0.5.0',
+    pobVersion: 'v0.23.1',
+    pobCommit: '7d6f530cbdab20389ff8bc6ba97a37ac27f74e41',
+    patchHash: 'a'.repeat(64),
+    seedSha256: 'b'.repeat(64),
+    status: 'draft' as const,
+    checkpoints: [{
+      id: 'campaign-level-42',
+      passed: false,
+      measurements: {},
+      allocatedNodeIds: [],
+    }],
+  },
+} as unknown as Poe2BuildArtifact;
+
+describe('PoE 2 guide introduction and optional sections', () => {
+  it('states every missing authored section honestly instead of inventing prose', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Introduction, {
+      build: minimalArtifact,
+      stepId: 'campaign-level-42',
+    }));
+    expect(markup).toContain('Jump to progression guide');
+    expect(markup).toContain('#guide&amp;build=spark-shadow&amp;step=campaign-level-42');
+    expect(markup).toContain('No authored pros are recorded for this PoE 2 guide yet.');
+    expect(markup).toContain('No authored cons are recorded for this PoE 2 guide yet.');
+    expect(markup).toContain('No authored overview text is recorded for this guide yet.');
+    expect(markup).not.toContain('No authored gameplay tags');
+    expect(markup).toContain('More play notes');
+    expect(markup).toContain('No authored leveling, mapping or bossing notes');
+    // It may show factual scope, but no PoE 1 prose or invented recommendation.
+    expect(markup).not.toContain('Stronger colour means');
+    // Drafts never claim verified ratings or review.
+    expect(markup).not.toContain('Editorial ratings');
+    expect(markup).not.toContain('Reviewed by');
+  });
+
+  it('shows verified editorial ratings as authored 1–5 scores and links the human review', () => {
+    const verified = {
+      ...minimalArtifact,
+      evidence: {
+        ...minimalArtifact.evidence,
+        status: 'verified',
+        ratings: [
+          { axis: 'tankiness', score: 3, reviewer: 'Reviewer', evidence: 'https://example.com/review', seedSha256: 'b'.repeat(64), oracleSha256: 'c'.repeat(64) },
+          { axis: 'singleTarget', score: 4, reviewer: 'Reviewer', evidence: 'https://example.com/review', seedSha256: 'b'.repeat(64), oracleSha256: 'c'.repeat(64) },
+          { axis: 'mapClear', score: 5, reviewer: 'Reviewer', evidence: 'https://example.com/review', seedSha256: 'b'.repeat(64), oracleSha256: 'c'.repeat(64) },
+          { axis: 'cost', score: 2, reviewer: 'Reviewer', evidence: 'https://example.com/review', seedSha256: 'b'.repeat(64), oracleSha256: 'c'.repeat(64) },
+          { axis: 'campaignLeveling', score: 4, reviewer: 'Reviewer', evidence: 'https://example.com/review', seedSha256: 'b'.repeat(64), oracleSha256: 'c'.repeat(64) },
+        ],
+        review: {
+          reviewer: 'Reviewer',
+          evidence: 'https://example.com/review',
+          seedSha256: 'b'.repeat(64),
+          oracleSha256: 'c'.repeat(64),
+        },
+      },
+    } as unknown as Poe2BuildArtifact;
+    const markup = renderToStaticMarkup(createElement(Poe2Ratings, { build: verified }));
+    expect(markup).toContain('Tankiness');
+    expect(markup).toContain('Single target');
+    expect(markup).toContain('3 / 5');
+    expect(markup).toContain('5 / 5');
+    expect(markup).toContain('Reviewed by Reviewer');
+    expect(markup).toContain('href="https://example.com/review"');
+    // No medal or inferred aggregate, and no PoE 1 1–10 methodology link.
+    expect(markup).not.toContain('medal');
+    expect(markup).not.toContain('RATINGS.md');
+  });
+
+  it('never shows ratings for a draft build', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Ratings, { build: minimalArtifact }));
+    expect(markup).toBe('');
+  });
+
+  it('shows an unavailable feedback state, not empty vote counts', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Feedback));
+    expect(markup).toContain('Not available for PoE 2 guides yet.');
+    expect(markup).toContain('Not collected');
+    expect(markup).not.toContain('Vote on GitHub');
+    expect(markup).not.toContain('👍');
+  });
+
+  it('shows PoE 1-style filter option cards without implying PoE 2 filter support', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Filter));
+    expect(markup).toContain('Unavailable');
+    expect(markup).toContain('TBD');
+    expect(markup).not.toContain('filter.html');
+    expect(markup).toContain('Campaign');
+    expect(markup).toContain('Early mapping');
+    expect(markup).toContain('Endgame');
+    expect(markup).toContain('Bossing');
+  });
+
+  it('shows an honest empty changelog state', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Changelog));
+    expect(markup).toContain('No changelog entries are recorded for this PoE 2 guide yet.');
+  });
+});
+
+describe('PoE 2 verified catalogue card', () => {
+  it('renders typography, checkpoint count and an explicit open-guide call to action', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2GuideCard, {
+      build: {
+        ...minimalArtifact,
+        id: 'arc-sorceress',
+        name: 'Arc Sorceress',
+        skills: [
+          { name: 'Arc', supports: [], weaponSet: 1 },
+          { name: 'Orb of Storms', supports: [], weaponSet: null },
+        ],
+        evidence: {
+          ...minimalArtifact.evidence,
+          status: 'verified',
+          checkpoints: [
+            { id: 'campaign', passed: true },
+            { id: 'endgame', passed: true },
+          ],
+        },
+      } as unknown as Poe2BuildArtifact,
+    }));
+    expect(markup).toContain('Sorceress / Chronomancer');
+    expect(markup).toContain('Arc Sorceress');
+    expect(markup).toContain('Arc · Orb of Storms');
+    expect(markup).toContain('aria-label="Build tags"');
+    expect(markup).toContain('Sorceress');
+    expect(markup).toContain('Chronomancer');
+    expect(markup).not.toContain('measured checkpoints passed');
+    expect(markup).not.toContain('Uncalibrated · local review only');
+    expect(markup).not.toContain('Open guide');
+    expect(markup).toContain('#build=arc-sorceress');
+    expect(markup).not.toContain('draft');
+  });
+});
+
+describe('PoE 2 catalogue verification states', () => {
+  it('shows a verification error instead of the successful empty state', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Catalogue, {
+      builds: [],
+      loading: false,
+      error: ['Build "spark" failed the production evidence check.'],
+    }));
+    expect(markup).toContain('could not be fully validated');
+    expect(markup).toContain('Build &quot;spark&quot; failed the production evidence check.');
+    expect(markup).not.toContain('No verified PoE 2 guides are published yet.');
+  });
+
+  it('does not add an empty-state card when there is no verification error', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Catalogue, {
+      builds: [],
+      loading: false,
+      error: [],
+    }));
+    expect(markup).toBe('');
+    expect(markup).not.toContain('could not be fully validated');
+  });
+
+  it('shows a visibly draft-only Spark card in development, outside the verified list', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Catalogue, {
+      builds: [],
+      loading: false,
+      error: [],
+      draftBuild: {
+        ...minimalArtifact,
+        id: 'spark-sorceress-chronomancer-draft',
+        name: 'Spark Sorceress · Chronomancer (Uncalibrated Draft)',
+      },
+    }));
+    expect(markup).not.toContain('Local draft · development only');
+    expect(markup).not.toContain('not counted as verified');
+    expect(markup).toContain('Spark Sorceress · Chronomancer');
+    expect(markup).not.toContain('Uncalibrated · local review only');
+    expect(markup).not.toContain('measured checkpoint passed');
+  });
+
+  it('renders the local draft in the selected list layout in development', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Catalogue, {
+      builds: [],
+      loading: false,
+      error: [],
+      view: 'list',
+      draftBuild: {
+        ...minimalArtifact,
+        id: 'spark-sorceress-chronomancer-draft',
+        name: 'Spark Sorceress · Chronomancer (Uncalibrated Draft)',
+      },
+    }));
+    expect(markup).not.toContain('Local draft · development only');
+    expect(markup).toContain('data-testid="poe2-guide-row"');
+    expect(markup).not.toContain('data-testid="poe2-guide-card"');
+  });
+
+  it('renders no guide count while loading', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Catalogue, {
+      builds: [],
+      loading: true,
+      error: [],
+    }));
+    expect(markup).toContain('Loading verified guides');
+    expect(markup).not.toContain('No verified PoE 2 guides');
+  });
+});
+
+describe('PoE 2 catalogue controls and counts', () => {
+  const verified = (id: string, name: string, className: string): Poe2BuildArtifact => ({
+    ...minimalArtifact,
+    id,
+    name,
+    class: className,
+    evidence: { ...minimalArtifact.evidence, status: 'verified' },
+  } as Poe2BuildArtifact);
+
+  it('renders the count from displayed verified guides without draft status copy', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2CatalogueControls, {
+      builds: [verified('a', 'Alpha', 'Sorceress'), verified('b', 'Beta', 'Warrior')],
+      state: DEFAULT_POE2_CATALOGUE_STATE,
+      onChange: () => {},
+      visibleCount: 1,
+    }));
+    expect(markup).toContain('1/2 shown');
+    expect(markup).not.toContain('local draft');
+    expect(markup).toContain('aria-pressed="true"');
+    expect(markup).not.toContain('0/0 shown');
+  });
+
+  it('states unavailable ordering and tags instead of rendering fake options', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2CatalogueControls, {
+      builds: [verified('a', 'Alpha', 'Sorceress')],
+      state: DEFAULT_POE2_CATALOGUE_STATE,
+      onChange: () => {},
+      visibleCount: 1,
+    }));
+    expect(markup).toContain('Tier grade and newest ordering are unavailable');
+    expect(markup).not.toContain('>Tier grade<');
+    expect(markup).not.toContain('>Newest<');
+    expect(markup).toContain('no authored playstyle tags are recorded');
+    expect(markup).toContain('disabled=""');
+  });
+
+  it('keeps the catalogue filter panel visible before verified guides are available', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2CatalogueControls, {
+      builds: [],
+      state: DEFAULT_POE2_CATALOGUE_STATE,
+      onChange: () => {},
+      visibleCount: 0,
+    }));
+    expect(markup).toContain('aria-label="Catalogue controls"');
+    expect(markup).toContain('>Class</span>');
+    expect(markup).toContain('Sorceress');
+    expect(markup).toContain('>Tags</span>');
+    expect(markup).toContain('no authored playstyle tags are recorded');
+    expect(markup).toContain('disabled=""');
+  });
+
+  it('renders the list layout when that layout is selected', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Catalogue, {
+      builds: [verified('a', 'Alpha', 'Sorceress')],
+      loading: false,
+      error: [],
+      view: 'list',
+    }));
+    expect(markup).toContain('data-testid="poe2-guide-row"');
+    expect(markup).not.toContain('data-testid="poe2-guide-card"');
+  });
+});
+
+describe('PoE 2 guide contents navigation', () => {
+  it('nests tree, gear and gems under Guide and marks an active section', () => {
+    const { host } = mount(createElement(BuildGuide, {
+      build: minimalArtifact,
+      requestedStepId: 'campaign-level-42',
+    }));
+    const contents = host.querySelector('nav[aria-label="Contents"]');
+    expect(contents).not.toBeNull();
+    const items = [...contents!.querySelectorAll('li')];
+    const label = (text: string) => items.find((item) => item.textContent === text);
+    expect(label('Passive Tree')?.className).toContain('lg:pl-3');
+    expect(label('Gear')?.className).toContain('lg:pl-3');
+    expect(label('Gems')?.className).toContain('lg:pl-3');
+    expect(label('Ascendancy')?.className).toContain('lg:pl-3');
+    // Navigation is authored progression only: no synthetic Act or Mapping steps.
+    expect(host.textContent).toContain('Campaign');
+    expect(host.textContent).toContain('Lv 42');
+    expect(host.textContent).not.toContain('Act 1');
+    expect(host.textContent).not.toContain('Act 2');
+    expect(host.textContent).not.toContain('Act 3');
+    expect(host.textContent).not.toContain('mapping-start');
+    expect(host.textContent).not.toContain('TBD — campaign guidance has not been authored');
+    expect(label('Introduction')?.className).not.toContain('lg:pl-3');
+    expect(contents!.querySelectorAll('a[aria-current="location"]').length).toBe(1);
+    // No redundant catalogue breadcrumb or version prefix in the guide header.
+    expect(host.textContent).not.toContain('← PoE 2 Guides');
+    expect(host.querySelector('header')?.textContent).not.toContain('PoE 2 0.5.0');
+    // No PoE 1 1–10 methodology link on a PoE 2 1–5 guide.
+    expect(host.textContent).not.toContain('RATINGS.md');
+    expect(host.textContent).not.toContain('Rating methodology');
+    // Reader-facing guide no longer carries the old scope panel.
+    expect(host.textContent).not.toContain('Scope and limitations');
+    const text = host.textContent ?? '';
+    expect(text.indexOf('Changelog')).toBeLessThan(text.indexOf('Developer diagnostics'));
+    const diagnostics = [...host.querySelectorAll('summary')]
+      .find((summary) => summary.textContent?.includes('Developer diagnostics'));
+    expect(diagnostics?.className).toContain('text-zinc-600');
+  });
+
+  it('shows an explicit no-steps state instead of inventing campaign placeholders', () => {
+    const artifact = {
+      ...minimalArtifact,
+      progression: [],
+      evidence: { ...minimalArtifact.evidence, checkpoints: [] },
+    } as unknown as Poe2BuildArtifact;
+    const { host } = mount(createElement(BuildGuide, { build: artifact }));
+    const guide = host.querySelector('#guide');
+    expect(guide?.textContent).toContain('This guide has no authored progression steps yet.');
+    expect(host.textContent).not.toContain('Act 1');
+    expect(host.textContent).not.toContain('Mapping');
+  });
+
+  it('shows each validated stage DPS below the build title, not inside the Guide section', () => {
+    const artifact = {
+      ...minimalArtifact,
+      progression: [
+        { ...minimalArtifact.progression[0]!, pobCode: 'aligned-code' },
+        {
+          id: 'endgame-level-90',
+          order: 2,
+          kind: 'endgame' as const,
+          trigger: 'Level 90 modeled checkpoint',
+          description: 'Endgame allocation.',
+          pobCode: 'endgame-code',
+        },
+      ],
+      evidence: {
+        ...minimalArtifact.evidence,
+        checkpoints: [
+          {
+            id: 'campaign-level-42',
+            passed: false,
+            measurements: { hitDps: 1234 },
+            allocatedNodeIds: [],
+            codeSha256: 'd'.repeat(64),
+            pobCode: 'aligned-code',
+          },
+          {
+            id: 'endgame-level-90',
+            passed: false,
+            measurements: { hitDps: 1234567 },
+            allocatedNodeIds: [],
+            codeSha256: 'e'.repeat(64),
+            pobCode: 'endgame-code',
+          },
+        ],
+      },
+    } as unknown as Poe2BuildArtifact;
+    const { host } = mount(createElement(BuildGuide, { build: artifact }));
+    const summary = host.querySelector('[data-testid="poe2-stage-dps"]');
+    expect(summary).not.toBeNull();
+    expect(host.querySelector('header')?.contains(summary!)).toBe(true);
+    expect(summary?.textContent).toContain('Lv 42');
+    expect(summary?.textContent).toContain('1.2k Hit DPS');
+    expect(summary?.textContent).toContain('Lv 90');
+    expect(summary?.textContent).toContain('1.23M Hit DPS');
+    // No red-map/pinnacle claim and no duplicate DPS line in the stage header.
+    expect(summary?.textContent).not.toContain('red maps');
+    expect(summary?.textContent).not.toContain('pinnacle');
+    expect(host.querySelector('#guide')?.querySelector('[data-testid="poe2-stage-dps"]')).toBeNull();
+    expect(host.querySelector('[aria-labelledby="stage-content-heading"]')?.textContent)
+      .not.toContain('Hit DPS');
+  });
+
+  it('omits stage DPS when the checkpoint code does not match the authored step', () => {
+    const artifact = {
+      ...minimalArtifact,
+      progression: [{ ...minimalArtifact.progression[0]!, pobCode: 'authored-code' }],
+      evidence: {
+        ...minimalArtifact.evidence,
+        checkpoints: [{
+          id: 'campaign-level-42',
+          passed: false,
+          measurements: { hitDps: 1234 },
+          allocatedNodeIds: [],
+          codeSha256: 'c'.repeat(64),
+          pobCode: 'different-code',
+        }],
+      },
+    } as unknown as Poe2BuildArtifact;
+    const { host } = mount(createElement(BuildGuide, { build: artifact }));
+    expect(host.querySelector('[data-testid="poe2-stage-dps"]')).toBeNull();
+  });
+
+  it('refreshes the active contents section when async guide geometry changes', async () => {
+    const tops: Record<string, number> = {
+      introduction: 0, guide: 400, tree: 700, gear: 900, gems: 1100, pob: 1300,
+      filter: 1500, changelog: 1700,
+    };
+    const rectSpy = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      return {
+        top: tops[this.id] ?? 0,
+        bottom: 0, left: 0, right: 0, width: 0, height: 0, x: 0, y: 0,
+        toJSON: () => ({}),
+      } as DOMRect;
+    });
+    let callback: ResizeObserverCallback | undefined;
+    const originalObserver = Object.getOwnPropertyDescriptor(globalThis, 'ResizeObserver');
+    class MockResizeObserver {
+      constructor(cb: ResizeObserverCallback) { callback = cb; }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+    Object.defineProperty(globalThis, 'ResizeObserver', {
+      configurable: true,
+      writable: true,
+      value: MockResizeObserver,
+    });
+    try {
+      const { host } = mount(createElement(BuildGuide, { build: minimalArtifact }));
+      const contents = host.querySelector('nav[aria-label="Contents"]');
+      expect(contents?.querySelector('a[aria-current="location"]')?.textContent).toBe('Introduction');
+      tops.guide = 100;
+      await act(async () => {
+        callback?.([], {} as ResizeObserver);
+        await new Promise((resolve) => setTimeout(resolve, 40));
+      });
+      expect(contents?.querySelector('a[aria-current="location"]')?.textContent).toBe('Guide');
+    } finally {
+      rectSpy.mockRestore();
+      if (originalObserver) Object.defineProperty(globalThis, 'ResizeObserver', originalObserver);
+      else delete (globalThis as { ResizeObserver?: unknown }).ResizeObserver;
+    }
   });
 });

@@ -87,7 +87,6 @@ export default function Tooltip({
       originalProps.onBlur?.(event);
       if (
         shouldDismissOnBlur(
-          touchOpen,
           event.currentTarget.contains(event.relatedTarget as Node | null),
         )
       ) {
@@ -261,7 +260,6 @@ export default function Tooltip({
         onBlur={(event) => {
           if (
             shouldDismissOnBlur(
-              touchOpen,
               event.currentTarget.contains(event.relatedTarget as Node | null),
             )
           ) {

@@ -5,6 +5,17 @@ description: Draft and verify Path of Exile 2 builds for the explicitly supporte
 
 # PoE 2 Build Generator
 
+## Reset v2 — current PoE 2 delivery policy (2026-12-04)
+
+This section supersedes conflicting PoE 2 phased delivery and broad calibration requirements below; existing PoE 1 calibrated gates, completed work, and release safeguards remain unchanged.
+
+- KISS: reuse existing shared UI, game adapters, extractors, workflows, schemas and validators. Implement the smallest complete slice tied to its issue. Do not create a separate skill-document validator or speculative framework.
+- Pin PoE 2 to 0.5.0 / PoB2 v0.23.1 until explicit new patch approval and validation. Spark is a local development fixture, never automatically promoted.
+- Use meaningful major checkpoints and transition instructions, stable IDs, exact PoB inputs/measurements, realistic level, gear, gem/support, attributes, Spirit, tree connectivity, ordinary/ascendancy/weapon-set/quest points and respec evidence. Critical unknowns block production. No invented metrics or availability. Broad threshold calibration and comparative route experiments are deferred (#68); do not weaken existing hard verification, signing or publication gates.
+- One independent guide review with GO/FIX/STOP; fix material findings and recheck affected evidence, not repetitive review cycles. Keep rating policy and editorial ratings separate from measured facts.
+- Use only source-specific permitted assets; retain licensing gate and provenance. No game resource extraction or competitor scraping.
+
+
 ## Scope
 
 - Supported game data: PoE 2 **0.5.0**, measured by Path of Building 2
@@ -84,3 +95,26 @@ description: Draft and verify Path of Exile 2 builds for the explicitly supporte
 - Until issues #66, #67, #68 and #69 implement and accept the missing lifecycle
   pieces, candidates remain unverified drafts. Passing available schema,
   compile or measurement steps alone is insufficient for publication.
+
+## Asset identifiers and artwork
+
+- Build generation and PoB verification must work independently of artwork.
+  Do not add artwork as a prerequisite or make PoB fail because artwork is
+  missing.
+- When referring to a catalogued asset, use its canonical game-qualified
+  identity (`poe2:<id>`), obtained from the current asset registry. Never infer
+  an ID from a display name, numeric ID, filename, URL or another game's
+  registry. For APIs that take separate fields, pass `game: 'poe2'` and the
+  canonical registry `id` separately; use
+  `src/core/assets/types.ts`'s `qualifyAssetId` and `parseQualifiedAssetId`
+  when converting the qualified form.
+- Validate registry-shaped data with
+  `src/core/assets/asset-registry.schema.json` and the semantic
+  `validateRegistry` API. For explicit inventory/reference checks, use
+  `validateAssetReport` and `reportHasCriticalFindings` from
+  `src/core/assets/report.ts`. Reject unknown, invalid or cross-game entities
+  and any critical report finding; `MISSING_ARTWORK` alone is noncritical.
+- Do not invent asset paths, URLs, catalog entries or provenance, and do not
+  download, extract, cache or generate artwork. Use only already available
+  registry/report inputs and synthetic fixtures where needed. Asset data must
+  never alter build generation or measurements.
