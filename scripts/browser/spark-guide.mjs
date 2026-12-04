@@ -18,7 +18,11 @@ const server = spawn(process.execPath, [
   viteCli,
   '--config',
   path.join(directory, 'vite.config.mjs'),
-], { cwd: repository, stdio: ['ignore', 'pipe', 'inherit'] });
+], {
+  cwd: repository,
+  env: { ...process.env, VITE_POE2_BETA_CANDIDATE: '1' },
+  stdio: ['ignore', 'pipe', 'inherit'],
+});
 let serverOutput = '';
 server.stdout.setEncoding('utf8');
 server.stdout.on('data', (chunk) => { serverOutput += chunk; });
@@ -127,6 +131,8 @@ const stages = report.checkpoints.map((checkpoint) => {
   return {
     id: checkpoint.id,
     trigger: step.trigger,
+    label: step.trigger.replace(/^Level (\d+) modeled checkpoint$/i, 'Lv $1'),
+    characterLevel: Number(/^Level (\d+)/i.exec(step.trigger)?.[1]),
     skillLevel: spark.level,
     wand,
     dps: formatDps(hitDps),
@@ -165,10 +171,16 @@ async function assertProductionExcludesDraft() {
 }
 
 async function assertStage(page, stage) {
-  const selector = page.getByRole('button', { name: stage.trigger, exact: true });
+  const steps = page.getByLabel('Guide steps');
+  let selector = steps.getByRole('button', { name: stage.label, exact: true });
+  if (!(await selector.isVisible())) {
+    const root = stage.id.startsWith('campaign-') ? 'Campaign' : 'Endgame';
+    await steps.getByRole('button', { name: new RegExp(`^${root}`) }).click();
+    selector = steps.getByRole('button', { name: stage.label, exact: true });
+  }
   await selector.click();
   await selector.waitFor({ state: 'visible' });
-  assert.equal(await selector.getAttribute('aria-pressed'), 'true');
+  assert.equal(await selector.getAttribute('aria-current'), 'step');
   await page.getByText(stage.wand, { exact: false }).first().waitFor({ state: 'visible' });
   await page.getByText(stage.dps, { exact: false }).first().waitFor({ state: 'visible' });
   for (const support of stage.supports) {
@@ -177,21 +189,24 @@ async function assertStage(page, stage) {
     assert((await supportName.locator('xpath=../..').innerText()).includes('Support'),
       `${support} is visible but is not identified as a support for ${stage.id}`);
   }
-  const requirementPanel = page.getByRole('heading', { name: 'Requirements', exact: true }).locator('xpath=..');
+  const requirementPanel = page.getByRole('heading', { name: 'Attributes to look for', exact: true })
+    .locator('xpath=..');
   for (const requirement of stage.requirements)
     await requirementPanel.getByText(new RegExp(`${requirement} required`)).waitFor({ state: 'visible' });
-  await page.getByRole('heading', { name: /skills and supports/i }).waitFor({ state: 'visible' });
-  await page.getByRole('heading', { name: /equipment/i }).waitFor({ state: 'visible' });
-  await page.getByRole('heading', { name: /measured values/i }).waitFor({ state: 'visible' });
+  await page.getByRole('heading', { name: `Gems at level ${stage.characterLevel}`, exact: true })
+    .waitFor({ state: 'visible' });
+  await page.getByRole('heading', { name: /gear at level/i }).waitFor({ state: 'visible' });
+  const gateReport = page.locator('#gates');
+  if (await gateReport.getAttribute('open') === null) await gateReport.locator('summary').click();
+  await gateReport.locator('[data-testid="poe2-measured-values"]').waitFor({ state: 'visible' });
 
   const bodyText = await page.locator('main').innerText();
   assert(bodyText.includes(stage.skillLevel), `Skill level ${stage.skillLevel} is not visible for ${stage.id}`);
-  const skillsHeading = page.getByRole('heading', { name: /skills and supports/i });
+  const skillsHeading = page.getByRole('heading', { name: `Gems at level ${stage.characterLevel}`, exact: true });
   const skillsText = await skillsHeading.locator('xpath=..').innerText();
   assert(skillsText.includes(`Main skill · L${stage.skillLevel}`),
     `Main skill badge for level ${stage.skillLevel} is not shown at ${stage.id}`);
-  const measurementsHeading = page.getByRole('heading', { name: /measured values/i });
-  await measurementsHeading.locator('xpath=..').getByText(stage.dps, { exact: true })
+  await gateReport.locator('[data-testid="poe2-measured-values"]').getByText(stage.dps, { exact: true })
     .waitFor({ state: 'visible' });
   for (const unsupported of unsupportedSeedSupports) {
     assert(!skillsText.includes(unsupported),
@@ -204,20 +219,20 @@ async function assertStage(page, stage) {
   const copyButton = page.getByRole('button', { name: 'Copy PoB2 code', exact: true });
   await copyButton.waitFor({ state: 'visible' });
   const diagnostics = page.locator('details').filter({
-    has: page.getByText('Checkpoint diagnostics', { exact: true }),
+    has: page.getByText('Developer diagnostics', { exact: true }),
   }).first();
   await diagnostics.waitFor({ state: 'visible' });
   assert.equal(await diagnostics.getAttribute('open'), null,
     `Checkpoint diagnostics should start collapsed at ${stage.id}`);
-  await diagnostics.getByText('Checkpoint diagnostics', { exact: true }).click();
+  await diagnostics.getByText('Developer diagnostics', { exact: true }).click();
   assert.equal(await diagnostics.getAttribute('open'), '',
     `Checkpoint diagnostics did not expand at ${stage.id}`);
   const shownCode = await diagnostics.locator('textarea').inputValue();
   assert.equal(shownCode, stage.code,
     `Rendered PoB2 code does not match ${stage.id} report evidence`);
-  await diagnostics.getByText('Checkpoint diagnostics', { exact: true }).click();
+  await diagnostics.getByText('Developer diagnostics', { exact: true }).click();
   const openEvidence = page.locator('details[open]');
-  assert.equal(await openEvidence.count(), 0, 'Raw evidence disclosures should start collapsed');
+  assert.equal(await openEvidence.count(), 1, 'Only the explicitly opened gate report should be expanded');
   const pageSize = await page.evaluate(() => ({
     width: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
@@ -260,6 +275,7 @@ try {
         await captureStage(page, viewport, stage);
       }
 
+      await page.getByRole('button', { name: 'Compare passive tree stages', exact: true }).click();
       const treeSelectors = [
         page.getByRole('combobox', { name: 'First tree stage' }),
         page.getByRole('combobox', { name: 'Second tree stage' }),
@@ -272,8 +288,9 @@ try {
         .includes('endgame-level-90 to campaign-level-42 passive tree comparison'),
       'Tree comparison does not reflect the selected first and second stages');
       assert.equal(
-        await page.getByRole('button', { name: stages.at(-1).trigger, exact: true }).getAttribute('aria-pressed'),
-        'true',
+        await page.getByLabel('Guide steps')
+          .getByRole('button', { name: stages.at(-1).label, exact: true }).getAttribute('aria-current'),
+        'step',
         'Tree comparison changed the selected progression stage',
       );
       assert.deepEqual(browserErrors, [], `Browser errors at ${viewport.width}px`);
