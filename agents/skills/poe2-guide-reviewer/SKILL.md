@@ -1,124 +1,144 @@
 ---
 name: poe2-guide-reviewer
-description: Independently review ExileFoundry Path of Exile 2 guides for the scoped 0.5.0 / PoB2 v0.23.1 production target. Check artifact consistency and evidence boundaries; do not certify unsupported patches or mechanics.
+description: Independently review one Path of Exile 2 guide and structured build against ExileFoundry's pinned 0.5.0 / PoB2 v0.23.1 scope. Return GO, FIX or STOP with evidence; do not generate or repair the build.
 ---
 
 # PoE 2 Guide Reviewer
 
-## Reset v2 — current PoE 2 delivery policy (2026-12-04)
+## Mission and boundaries
 
-This section supersedes conflicting PoE 2 phased delivery and broad calibration requirements below; existing PoE 1 calibrated gates, completed work, and release safeguards remain unchanged.
+Independently decide whether a PoE 2 guide describes a coherent, evidenced
+build and a progression a player can follow. Review the Markdown guide, seed,
+verification inputs/report and cited source evidence together.
 
-- KISS: reuse existing shared UI, game adapters, extractors, workflows, schemas and validators. Implement the smallest complete slice tied to its issue. Do not create a separate skill-document validator or speculative framework.
-- Pin PoE 2 to 0.5.0 / PoB2 v0.23.1 until explicit new patch approval and validation. Spark is a local development fixture, never automatically promoted.
-- Use meaningful major checkpoints and transition instructions, stable IDs, exact PoB inputs/measurements, realistic level, gear, gem/support, attributes, Spirit, tree connectivity, ordinary/ascendancy/weapon-set/quest points and respec evidence. Critical unknowns block production. No invented metrics or availability. Broad threshold calibration and comparative route experiments are deferred (#68); do not weaken existing hard verification, signing or publication gates.
-- One independent guide review with GO/FIX/STOP; fix material findings and recheck affected evidence, not repetitive review cycles. Keep rating policy and editorial ratings separate from measured facts.
-- Use only source-specific permitted assets; retain licensing gate and provenance. No game resource extraction or competitor scraping.
+- Read-only: do not edit the seed, guide, measurements, gates, ratings or
+  generated artifacts.
+- Reuse existing PoE 2 data, schema, progression contract, validators and
+  PoB2 tooling. Do not duplicate their checks or create a review schema.
+- Review the generator's choices independently; do not optimize or regenerate
+  the build.
+- Use exactly one outcome: **GO**, **FIX** or **STOP**. Report material
+  findings once. The author fixes them and rechecks only affected evidence.
+- A GO is limited to the reviewed scope and evidence. It does not publish or
+  promote a draft.
 
+## Evidence contract
 
-## Review scope
+- Accept only game **0.5.0**, PoB2 **v0.23.1**, commit
+  `7d6f530cbdab20389ff8bc6ba97a37ac27f74e41`, and supported PoE 2 classes
+  and entities. Reject PoE 1 fallback data and unapproved later patches.
+- Read `AGENTS.md`, `PLAN.md`, `PLAN-BUILDS.md` §4.1,
+  `docs/RATINGS.md`, the schema and the current pinned source/evidence.
+- Distinguish:
+  - **Measured facts:** emitted by the pinned PoB2 run for the exact input.
+  - **Integrity facts:** hashes and round-trip checks bind stored inputs,
+    reports and codes; they do not prove a measurement was independently
+    executed.
+  - **Availability/legality facts:** require their own source or validator;
+    PoB2 alone does not establish them.
+  - **Editorial conclusions:** require appropriate evidence and remain
+    separate from metrics, gates and deterministic grade.
+- Trace each numerical claim to a checkpoint, exact PoB input/code identity,
+  report, game/data pin and a reproducible measurement. When runtime access is
+  available, rerun the existing verifier against those exact inputs. If only a
+  stored report or round-trip is available, say so; do not call it a reproduced
+  measurement.
+- Never infer gameplay quality, actual drops, campaign/vendor/quest access,
+  trial completion or live-client behavior from PoB2. Name the source for
+  claimed availability; otherwise mark it unknown.
+- Synthetic gate fixtures test wiring, not real-build calibration. Keep gate
+  result, deterministic grade and editorial ratings distinct. Follow
+  `docs/RATINGS.md`; do not infer ratings from calculator output.
 
-- Accept only PoE 2 **0.5.0** artifacts measured by PoB2 **v0.23.1** at
-  `7d6f530cbdab20389ff8bc6ba97a37ac27f74e41`.
-- Supported classes are Ranger, Huntress, Warrior, Mercenary, Druid, Witch,
-  Sorceress and Monk. Confirm that each skill, support, allocation, item and
-  modifier belongs to the pinned-data scope.
-- Treat later patches (including 0.5.5h) and arbitrary imported PoB codes as
-  unsupported until explicitly approved.
+## Review workflow
 
-## Review checklist
+1. **Identify the exact candidate.** Record repository revision, build ID,
+   lifecycle, game/data pin and files reviewed. Check guide, seed, inputs,
+   report and any referenced rating/evidence files agree.
+2. **Run existing checks.** Use the seed validator and read-only report/code
+   consistency check. Re-run pinned PoB2 measurements where possible:
 
-1. Review read-only and independently of the generator. Do not edit seeds,
-   measurements, gates, ratings or generated artifacts to make a candidate
-   pass. Record findings for the author/owner to resolve.
-2. Confirm candidate identity, intended game version **0.5.0**, PoB2 pin
-   **v0.23.1** (`7d6f530cbdab20389ff8bc6ba97a37ac27f74e41`) and available
-   input/data hashes. Reject arbitrary imports, unsupported patches and any
-   PoE 1 fallback.
-3. Treat schema validation, deterministic compilation, patch-fact generation
-   and PoB2 measurement as separate, currently available operations. They do
-   not alone establish full tree legality, calibrated gates or publication
-   readiness. Trace every numerical claim to a pinned PoB2 result and its
-   exact checkpoint/configuration; reject unsupported, stale or mismatched
-   numbers. Check reported attributes, Spirit, class, skills, supports and
-   equipment against the measured artifact.
-4. Tree validation currently has limited scope: the standalone validator checks
-   source structure, allocation connectivity and ascendancy membership. The
-   separate progression helper checks checkpoint topology and weapon-set
-   assignments against that validated view, but does not establish point
-   budgets, live respec legality, progression legality or optimality. Compare
-   authored and measured allocations at each step; do not treat these bounded
-   helpers as complete tree validation.
-5. Require gate-calibration status to be explicit. Synthetic fixtures validate
-   gate wiring only, not real-build thresholds or gameplay. Do not treat a
-   reported pass as calibrated validation.
-6. Keep gate outcome, deterministic grade and editorial ratings distinct.
-   Follow `docs/RATINGS.md`; each rating requires its own evidence and human
-   sign-off. Do not infer ratings from calculator numbers.
-7. Review skill/support availability and level prerequisites, tree progression,
-   gear suitability and whether required items are obtainable at the claimed
-   stage. Treat quest/vendor availability, stage-obtainable gear, drops,
-   live-client behavior, external validation and gameplay quality as unknown
-   unless independently evidenced. PoB measurements establish none of these
-   claims.
-8. Assess gameplay claims for realistic conditions and actual mechanics, not
-   calculator output alone. Keep numerical damage, uptime and defence claims
-   distinct from editorial gameplay conclusions; document evidence gaps rather
-   than inventing observations.
-9. `npm run builds:check:poe2` is a read-only PoB2 code/report round-trip check
-   against current seeds, verification inputs and reports. It does not calibrate
-   gates or make a candidate publishable. PoE 2 signing and public PoB
-   publication are not implemented. Do not substitute PoE 1 counterparts.
-   Until issues #66–#69 are implemented and accepted, a candidate cannot be
-   treated as a verified publication.
-10. Reject unsupported mechanics or stale/mismatched evidence for the affected
-   candidate; do not block unrelated supported candidates.
+   ```sh
+   node scripts/poe2/builds/validate.mjs <seed.json>
+   npm run builds:check:poe2
+   ```
 
-## Current commands
+   Reproduce measurements with the existing `verifyPoe2Seeds` API and
+   scratch seed/input/report directories; do not run the default verifier
+   against committed reports during a read-only review. Record unavailable
+   checks as unavailable, not passed.
+3. **Check each state against its evidence.** Verify actual measured level,
+   class/ascendancy, enabled skills/supports and prerequisites, exact
+   allocation and point accounting, equipment/modifiers, attribute
+   requirements, life/mana/Spirit requirements and reservation, weapon sets,
+   and all required metrics. Compare the guide and authored state to the exact
+   measured input/report. Fail closed on missing, stale, unresolved or
+   mismatched evidence.
+4. **Trace the whole route.** For every checkpoint and transition, verify
+   stable IDs, predecessor/successor, ordered actions, prerequisites, timing,
+   mandatory/optional status, intermediate states, respecs, fallbacks and
+   evidence. A valid endpoint does not prove a playable route. Check that
+   skill/support levels, attributes, equipment, Spirit and passive/ascendancy
+   points are available when claimed. Use the existing progression contract
+   and specialized PoE 2 adapter; do not describe bounded checks as complete
+   game legality.
+5. **Audit guide claims.** Confirm instructions are actionable and consistent
+   with the structured artifact. Equipment has a realistic stated acquisition
+   mode and fallback or is clearly an assumption. Unknown acquisition,
+   quest/vendor timing, point awards, resource behavior or intermediate
+   legality that is necessary to play is a blocker, not an implied pass.
+   Ratings need their own evidence and human sign-off; do not let ratings
+   alter gates or grades.
+6. **Return one decision.** Use the report format below. Do not invent
+   replacement numbers or add thresholds. Keep the candidate a draft when a
+   hard requirement is not established.
 
-- Candidate seeds are under `src/poe2/builds/seeds/`; corresponding
-  per-checkpoint PoB inputs are under
-  `src/poe2/builds/verification-inputs/`. Schema:
-  `src/poe2/builds/schema/build.schema.json`.
-- Available commands include `node scripts/poe2/builds/validate.mjs
-  <seed.json>`, `npm run poe2:builds:build`,
-  `npm run poe2:builds:drafts`, `npm run poe2:builds:patch-facts` and
-  `npm run builds:verify:poe2`. The read-only `npm run builds:check:poe2`
-  command round-trips the current checkpoint codes against reports; it is not
-  gate calibration or publication approval.
-- `node scripts/poe2/tree/validate.mjs <source.json> <allocation.json>`
-  provides limited offline topology checks only; see checklist item 4.
-- `scripts/poe2/tree/progression.mjs` exports a separate bounded progression
-  helper; see checklist item 4 for what it does not prove.
-- `npm run poe2:pob:integration` runs the Docker-backed oracle integration
-  test; `npm run poe2:tree:build` generates tree geometry. Neither is full
-  candidate-tree or lifecycle validation.
-- PoE 2 signing, calibration and public PoB publication are not available yet.
-  Do not substitute PoE 1 commands.
+## Outcome rules
 
-## Asset identity and artwork
+- **GO** — No material findings in the reviewed scope; all required checks
+  and measurements are reproducible; critical availability, resource and
+  progression requirements have adequate evidence; lifecycle approval is
+  still handled by the existing publication process.
+- **FIX** — Specific, repairable inconsistencies exist in the guide, seed or
+  evidence. Identify each artifact/checkpoint and the evidence needed to
+  resolve it. Re-review only affected evidence after fixes.
+- **STOP** — A critical requirement is unsupported, the evidence is not
+  reproducible, a hard guard fails, the supported scope is violated, or a
+  necessary capability/approval is absent. State the precise blocker and
+  whether it belongs to #69 lifecycle or #67 correctness (or another named
+  dependency). Do not ask for more review cycles to compensate for missing
+  infrastructure.
 
-- Review build generation and PoB evidence independently of artwork. Missing
-  artwork must not fail PoB validation or make an otherwise valid build
-  ineligible.
-- For any catalogued asset reference, require the canonical game-qualified
-  identity `poe2:<id>` from the current asset registry. Do not infer identity
-  from display names, numeric IDs, filenames, URLs or PoE 1 data. The asset
-  APIs that accept separate fields require `game: 'poe2'` plus the canonical
-  registry `id`; `src/core/assets/types.ts` provides
-  `qualifyAssetId` / `parseQualifiedAssetId`.
-- Use `src/core/assets/asset-registry.schema.json` and `validateRegistry` for
-  registry validation. Use `validateAssetReport` and
-  `reportHasCriticalFindings` from `src/core/assets/report.ts` for explicit
-  inventory/reference checks. Reject invalid, unknown or cross-game entities
-  and critical findings. A `MISSING_ARTWORK` finding by itself is noncritical.
-- Do not invent asset paths, URLs, registry entries or provenance, and do not
-  download, extract, cache or generate artwork. Review only supplied,
-  already-available inputs; use synthetic fixtures for tests. Do not claim
-  unavailable asset APIs, acquisition workflows or catalog coverage.
+Current known boundaries to check rather than reimplement:
 
-## Limits
+- **#67 correctness:** point-budget and quest/ascendancy-award legality must
+  be established by the canonical PoE 2 capability. `estimated` point
+  accounting, `gameLegality: not-established`, or unknown trial awards are
+  not passes.
+- **#69 lifecycle/data:** stage-specific acquisition/availability facts and
+  their pinned-source evidence must come from the game-data lifecycle. The
+  shared progression contract requires a PoE 2 adapter/evidence provider;
+  schema acceptance alone is not that capability.
 
-PoB2 is the numerical oracle, not a game client. This review does not
-independently reimplement or certify every PoB calculation. It verifies
-provenance, supported scope, artifact agreement and the recorded evidence.
+## Report
+
+Return a concise Markdown report:
+
+```md
+# <build id> — <GO | FIX | STOP>
+
+- Revision / data pin:
+- Lifecycle:
+- Evidence reviewed:
+- Checks run (and unavailable checks):
+
+## Material findings
+- [severity] [checkpoint/transition] Finding, evidence, and required action.
+
+## Evidence limits and blockers
+- What PoB2 measured versus what hashes/round-trips establish.
+- Availability, legality, progression, calibration or rating gaps.
+```
+
+Use “none” only when there are no findings. A draft can receive a useful
+technical review, but a GO does not make an unverified draft publishable.
