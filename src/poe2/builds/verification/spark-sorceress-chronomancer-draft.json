@@ -1,14 +1,14 @@
 {
-  "seedSha256": "d57dadf2066c308278a37ca37336e8dac4c55666ee8880a917f566a6dfd8d73e",
+  "seedSha256": "cf54d13e7583715681e5bb10e929488728c5a1b045373ea066215dd8be910a95",
   "gameVersion": "0.5.0",
   "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
   "patchHash": "846e6b9bd3176da6864c0abf5e74259cb6108f194b388ba52fa361e246c35aa7",
-  "inputSha256": "ebbb31b8247c167c1e39d6d770bb7031e77ef23907c300ee80bbc2b32936c5a9",
+  "inputSha256": "8fdc8b51f90e8c74a20cb18f66023f0ff3ad76d0043dfc1597b5ac0eda7e808b",
   "checkpoints": [
     {
       "id": "campaign-level-42",
       "passed": false,
-      "pobCode": "eJy9V21v2zYQ_q5fQRAo9qHsLErUW2GncNzMNZB0hZW1HwdGOjtEKFKjqKz-94Mo-SVy2rUd1i8E757j3XMkTzxN33yuJHoE0witZpj-6mMEqtClUNsZ_uP2t1cpfnPhTT9we__75rIVskOCCw-hqZPQo4C_b3QJM3y7vrrCqJC8ad7zCmY416YAA02DUXHPDS8smGt4BDlvre7XbLhsACPLzRbsxz0N_0-KUcWFynXxAHZpdFvPMMWINwWocnEM8V4rwEh2TmeYBXjimOUPQsoG8cKKR3BCDrZz0KF7PAeLRHnU7vUu8Py4dMFl0bjoI8DpQPE7CeUMW9PCwRNC0yVUqNCtcnHRIzeCK7sqZzivuXnASPEK8hqKg2JIgvoY_dVyKexuhn2Mmi7UYd0HyXdg9mGXUt9xSYfgaAtVZ3gDlpfc8snKQtVMlt3gCC-hGmI9ZT35FtprXotywRsr1DZv61obe5qEg9GAo9UxnS9l07s49frDufWullDNTcEV3EJV6x_KcaGVNVpKKN9CY01bWKHVM8ke7dCJ4bfm_GyU_578s26_uA3T_koMBTHZV4Qrn15q3NyFGiqpm-8LyQGufhi-WHMj7O41upkvVwsvF_W9Vt01-MRV6b2kyGrk6h7pDeJSoryGbnRRPBq9QEIVBngDJbrhiqM1bEGB4V0GaM0teFOX80lUeoy6nq-vvGteiwbNq1aCfSq4JS78a8QC72Xgd3xWyoKUYguqAC_0_53CGYNgxCDndX0vDKC1UNuRNOYQOQ4V_yyqtkLXYgPP80p_gFc44rVu73Y9i-PsZ_KJRnzewWcw3WIroRd-adBa34H3Mn2OBnvRKX9zewmNaCzvqOz1Cy3L5_TXYntv3SU8gmfU4hG1pdS6Qh9Fw7fgfRLFAxh0K7jhX6X2XKjv5X1GLRlRe9s2D2hpeFN7ObdCoaXUj9B8ldj37M2XCJ8RS0fE5s09ujXASy8X8gHlUtQ1mK8T-18OMxvfMy4BLbQpvWuhQKFLkPannuOxwUBWWAkz_BY2vJUWX0xzqa17UGa4K0hEMRK2_8p3TcwZHhzxcIR_Al5rdeqBjSz6D-ERpyP8Upc7NDeVbs3RKBoZvQNZnTqJR3h_H494chZE2xM4HcMgT5xnHToZNnGY9e_RrQHYN3buLT42dTUUSOkSumYtSjJCkygiNA1iEgQRI2FAIxIGLCAs8EPCkjAjcZzGJI3ijGQsjQilsc-6MQkIDZM4IzSNk5TQNGURCQLKEhIEIWUkyJifkiCL_IAEWZxFJPRDFpOQpmlKQppFPglZ6PskTMMwJWHmhwlhNEwCwmgWR4QFSRgTFtIgJSx0c5YmtOPlJ4SlfugTlvksJhGlKSMRo1k3MpaQKIr8bky7MfZZRKI4oDGJ0jDISOzHaURiSrOYxAELY4ysATjprqOhTe_PaZgrC0ZxOehOOu3-UqKKNxbM7mqzgcI2Mzz02pPuRNxsodVGbIfD6YWnbfdBt3_BpytVtxaptroDM8OvQh8P18EcKuoDKC7t7qRzebqIHdaAgmrnHrUz48Ya90NzqbufkRPzVeNUk30fdKDY59aLF950cvYD9A_wbinG",
+      "pobCode": "eJy9V22P2ygQ_p5fgZCq-3D0Ygx-q5KtstttGmnbq5K99uOJtSdZtBh8GG-bf38ydl7WSaXunq5fEDMPzDwDDAyTt99LhR7B1tLoKaZ_BBiBzk0h9WaK_7p9_zrFby9Gk8_C3f-5vmykapHwYoTQxEvoUcK3j6aAKb5dXl9jlCtR159ECVO8MjYHC3WNUX4vrMgd2Bt4BDVrnOnmrIWqASMn7Abclx2N4G-KUSmkXpn8AdzcmqaaYoqRqHPQxdXBxSejASPVGp1iHuKxZ7Z6kErVSOROPoIXVuBaAy26w1fgkCwO2p3eO54dpl4Jldfe-wDwOtDiTkExxc42sLeE0GQOJcpNo71f9CisFNotiileVcI-YKRFCasK8r2iD4IGGP3TCCXddooDjOrW1X7eZyW2YHdu58rcCUV752gDZTvwIzhRCCfGCwdlPZ63jSc8h7L39ZT1-GdoL0UliytRO6k3q6aqjHXHQXgY9ThaHML5UTSdiWOrL46tMzWHcmZzoeEWysq8KMYro501SkHxDmpnm9xJo88EexiHjgb-bMxnvfz34M-a_eEyTLoj0SfEeJcRPn06qfZ976rPpLa_SyQP-Pzh-GIprHTbN2g5W16PVrK6N7o9BV-FLoain-YvgTeIh6PfKXKmk5FZI6EUWlXQtp7CiEavkNS5BVFDgT4KLdASNqDBijY8tBQOJn49jhjRAaMbUckazcpGgXsqDNmEQUtnoR0oJTegcxix4AUMwuGaiKq6lxbQUurNQBpyiDyHUnyXZVOiG7mG87zSF_BiA17L5m7bsTj0fiWfaMDnA3wH2052CjrhtxotzR2csErPseKvWuV7v7RQy9qJltlOf2VUcU5_Izf3zp_QA3jCNB4wnStjSvRF1mIDo68yfwCLbqWw4jlMz3l-bhgnTJMB03dN_YDmVtTVaKGdlblwgObKPEL9HK7PWb0fxXDCNR1wndX36NaCaK8N9YBWSlYV2Gfx_F92PxueU6EAXRlbjG6kBo0uQZ1eJr9w4w-1DHLSKZjid7AWjXL4YrJSxvm3a4rb_EYUI-m6B6Wtl07w8ICzAf4VRGX0sQU-GNHdqwecDvBLU2zRzJamsYdB0WDQB1DlsZF4gHeH94AnJ06MO4LTIQzqyHjWouN-Efte9_TdWoBdDemf_UP9WEGOtCmgrQujJCM0iSJC0zAmYRhxwkIaERbykPAwYIQnLCNxnMYkjeKMZDyNCKVxwNs2CQllSZwRmsZJSmia8oiEIeUJCUNGOQkzHqQkzKIgJGEWZxFhAeMxYTRNU8JoFgWEcRYEhKWMpYRlAUsIpywJCadZHBEeJiwmnNEwJZz5Pk8T2vIKEsLTgAWEZwGPSURpyknEada2nCckiqKgbdO2jQMekSgOaUyilIUZiYM4jUhMaRaTOOQsxshZgKNCPup_BN0-9X3twGqhet1RUd8dSlSK2oHdXq_XkLt6ivuyftzuiO9dGb2Wm35zOuFphb_X7QqCyUJXjUO6Ke_ATvFrFuD-ONh9Rn0GLZTbHhVJTyfx_RzQUG59qp8Mrp31f6dL0_57joYvaq8a70quPcUutk68GE3GJ3-tfwF99Esy",
       "draftMeasured": true,
       "allocatedNodeIds": [
         1579,
@@ -69,35 +69,67 @@
           "weaponSet": 2
         }
       ],
+      "pointAccounting": {
+        "status": "estimated",
+        "model": "pob2-estimate-player-progress",
+        "sourceCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+        "sourceModelSha256": "1d32d1a16b02f89588b311578f60f5e49786c488531fb7481ce2cce640439d10",
+        "counts": {
+          "used": 41,
+          "ordinary": 41,
+          "ascendancy": 4,
+          "secondaryAscendancy": 0,
+          "jewelSockets": 0,
+          "weaponSet1": 0,
+          "weaponSet2": 0
+        },
+        "observedLevel": 42,
+        "modifiers": {
+          "extraPoints": 0,
+          "extraWeaponSetPoints": 0,
+          "weaponSetPassivePoints": 0
+        },
+        "estimate": {
+          "requiredLevel": 34,
+          "act": 3,
+          "normalPassives": 41,
+          "usedMax": 123,
+          "weaponSetCap": 24,
+          "ascendancyCap": 8,
+          "secondaryAscendancyCap": 8
+        },
+        "gameLegality": "not-established",
+        "ascendancyTrialAwards": "unknown"
+      },
       "measurements": {
         "chaosResist": 0,
         "coldResist": 75,
         "dexterity": 7,
-        "ehp": 2513.7762885012,
-        "energyShield": 273,
+        "ehp": 2786.0260776153,
+        "energyShield": 330,
         "fireResist": 75,
         "hitDps": 112.66,
         "intelligence": 95,
-        "life": 1023,
+        "life": 1107,
         "lightningResist": 75,
         "manaCost": 16.030534351145,
         "manaRegen": 42.4,
         "manaSpendRate": 30,
         "manaUnreserved": 369,
-        "physicalMaxHit": 1296,
+        "physicalMaxHit": 1437,
         "speed": 1.8714285714286,
         "spirit": 100,
         "strength": 7,
         "unreservedSpirit": 100
       },
       "gateChecks": [],
-      "inputSha256": "86015197f3ade6d0684565b7fddb21723500a6f65d6c39f71fb10713b35866f4",
-      "codeSha256": "8c64fb8ec878cf9c95956859acb3816cd527edea7432cca68f32ad864cb89421"
+      "inputSha256": "4713db66b359cf5fc4a6e096b0e917283bbcdea3f86bac4cfb151778a0952d15",
+      "codeSha256": "280bea671140141e7702285cfe78cf899207209a40740ff04aaddc99cdd24745"
     },
     {
       "id": "endgame-level-90",
       "passed": false,
-      "pobCode": "eJy1V9ty2zYQfedXYDiTJ28r3ElkJHccJ1E947QZyW0eOzC5ljkGLwVBt_77DkjJUiSnTW8vGGDPYs9ZEAsC8-9-rx15RN9XbbNI2bc0JdgUbVk1m0X60837b_L0u_Nk_tGG-x_v3gyViwg_TwiZjyPyWOFvH9oSF-nN6t27lBTO9v0PtsZFum59gR77PiXFvfW2COiv8RHdxRDaac6ddT2mJFi_wfDzTgb9haWktlWzbosHDEvfDt0iZSmxfYFNebmn-KFtMCUuBl2khqazUdn6oXKuJ7YI1SOOgzWGGCCiO3yNgVTl3rqzj8QX-6mX1hX9yH4EjDZs7K3DcpEGP-BzJELmS6xJ0Q7NyEsera9sE67KRbrurH9ISWNrXHdYPBu2SXCakl8H66rwtEhpSvpI9Tzvo7NP6He0S9feWse25GSDdXT8gMGWNtjZVcC6ny1jMwpeYr3l-lz17Gtkr2xXlZe2D1WzWQ9d1_pwmMQIky1Orp7TYV_KZgpxGPUf5zaFWmJ94Qvb4A3WXfuPcrxsm-Bb57B8i33wQxGqtnkh2b0fOXD82pxfZPn3yb8Y9ovLMJ-2xLYgZruKGMtnGvVjf6TaVlLs7wppBMb6ken5yvoqPL0mHy6WV5fJe19tqpJ8sk2ZnAkSWjIWPWnviHWOrDuM7UiRSPWKVE3h0fZYkg-2sWSFG2zQ2yifrGzAZD4mfEDJjimvbVf15KIeHIbkTNFIetUEdK7aYFPgSQS-j7C6WL1L1rbr7iuPZFU1m6PROGlM4TXJTHImT8In6ivSONEgjjSshtuniXHf-7-41RH3z7YPcW5wmKwr90BW7S0mZ8yoyFfb36t6qMl1dYfJmVCvovH9uEDYV32wUcfOftm68iX7dbW5D008HfbgiS59pGvp2raOx8qvAyafquIBPbmprLfJGZvW4kVtL3H9XeEn2rIjbW-H_oEsve27ZG1D1ZClax-x_3Nlf2d1vqT4RFl-pOyivyc3Hm05fcu1q7oO_V8o-1--p3lpn122vkyuqwYb8gZdSM6Y_vI2-68_5f63T0IVHC7St3hnBxfS8_natWE85hfpJ7Rd2xCWkipMp69MZ595TKfNHmdHeKzfw_n8JZzvcXGEv2nLJ3Lh63bweyd15PQ9uvpQhD7Cpy25x7MTkjYcwPkxjO4guInobLuI2970l7jxiLvr1viH3F-1OixI05YYr1BSAlOZAaapAJYpBSznGjhXEriUGngmOAjOFAguOYicC5BUGZCcCpCZMKB1riGTVEGutAEjcwVGMQqMMsOBUaVimwkGjGkqY5txYCKTeWy1ASa1yoEpSXNgWhsFTGeGAst1lgPLc6mAsyzq4UxmwLlgMrbKAOfaMOA85wy4ZJwClzr6KKVim_MMuFYmB54ZQ4GbyMKNohy4iVzcZFqAoEJqEFQpBYLleQ6CGUVB8IwyEFJQCkJmLAOhBY1LIUQOItdMgjBUZCCMjKvDKDcgmcg4SGa0GpcqtpnQIAXjOUgRNUsxWmSeMZCaChnXk2YgMx39cyooSEOlBmk4p6AoZwYUY7kExakSoASnGShhNAUlmZGgpJQZKMUlA6VURFUeW02lAqU506AyxiioXHADysQvr4wWGjTVuQLNKM9AM2Y0aGa4Bs2ZMqC5jD48lwy0EkakJHjEgyeC2r41pm297TcBfWPd1nbwXJgqkNS2D-if3t3dYRH6Rbp9MMziBh57l21zV222e3kafP52eLbtbiLzq6YbAmmG-hb9Iv1G03RbPf75APqIjXXh6eD69fkk8zwHG6yfxh_-iXMf_Pgqe9PGF9WB-1U_mma7y9yzxCm3aXiezGcnr7g_ANc-Qic",
+      "pobCode": "eJy1V9tu4zYQffdXEAL2qdOad4kLO0WSzboBsu3CTncfC0aaOEKoSykqbf6-oGTHjp1gL21fCHLOcM4ZikORs5__rhx5QN-VTT1P2E80IVjnTVHW63ny-_X7H7Pk55PJ7KMNd7_dnvWliwg_mRAyG0bkocS_PjQFzpPr5cVFQnJnu-5XW-E8WTU-R49dl5D8znqbB_RX-IDutA_NOOfWug4TEqxfY_i0lUH_YAmpbFmvmvwew8I3fTtPWEJsl2NdnO8ofm1qTIiLQeeJocl0ULa6L53riM1D-YDDYIUhBojoFl9hIGWxs27tA_Hpbuq5dXk3sB8Agw1re-OwmCfB9_gUiZDZAiuSN3098JIH60tbh8tinqxa6-8TUtsKVy3mT4ZNEpwm5M_eujI8zhOakC5SPc376Owj-i3twjU31rENOVljFR0_YLCFDXZ6GbDqpovYDIIXWG24nquefo3spW3L4tx2oazXq75tGx_2kxhgssHJ5VM67LVsxhD7Ub87tzHUAqtTn9sar7Fqm-_K8bypg2-cw-IddsH3eSib-oVkd35kz_Frc36R5d8n_2LYV5dhNm6JTUFMtxUxlM846ob-QLWppNjfFtIADPUjk5Ol9WV4fEuWp8uLyXtfrsuCfLZ18aw_TBjK_y1JzeQHQUIzjklzS6xzZNVibAfyiVRvSFnnHm2HBflga0uWuMYavY2JkaUNOPlBDFEu64DOlWusc5wNq7Onj-30fThdXJ5PrmxbduS06h2G54MjiV-Ozg-yX9m2vSs9kmVZrw9GXw4_UV-R9ZEGcaBh2d88joy73v_FrQ64P9kuxLnB4WRVunuybG7wiJ0ZFekr-3dZ9RW5Km_jt1RvovH9sF7YlV2wUdbWft644iX7Vbm-C3U8dXbgkUx9IHPhmqaKx9WfPU4-l_k9enJdWm-PpUr6qtSXqL81jyOp6YHUd313Txbedu3kk7WOLFzzgN036fyWpXtN_5HO7EDnaXdHrj3aYvzuK1e2LfpvE_q_fHvz0hY9b3wxuSprrMkZuuPSZ_r1Hfpff_bdTYSEMjicJ-_w1vYuJCezlWvC8OeZJ5_Rtk1NWELKMP4QZDJ95jEeYzucHeDxJNifz1_C-Q4XB_hZUzySU181vd85qQOnX9BV-yL0AT7u3x2eHpE0YQ_ODmF0e8FNRKebRdz0xh_XtUfc3gCHn_bu9tdiTuqmwHirkxKYSg0wTQWwVClgGdfAuZLApdTAU8FBcKZAcMlBZFyApMqA5FSATIUBrTMNqaQKMqUNGJkpMIpRYJQZDowqFdtUMGBMUxnblAMTqcxiqw0wqVUGTEmaAdPaKGA6NRRYptMMWJZJBZylUQ9nMgXOBZOxVQY414YB5xlnwCXjFLjU0UcpFduMp8C1Mhnw1BgK3EQWbhTlwE3k4ibVAgQVUoOgSikQLMsyEMwoCoKnlIGQglIQMmUpCC1oXAohMhCZZhKEoSIFYWRcHUa5AclEykEyo9WwVLFNhQYpGM9AiqhZisEis5SB1FTIuJ40BZnq6J9RQUEaKjVIwzkFRTkzoBjLJChOlQAlOE1BCaMpKMmMBCWlTEEpLhkopSKqsthqKhUozZkGlTJGQWWCG1AmfnlltNCgqc4UaEZ5Cpoxo0EzwzVozpQBzWX04ZlkoJUwIiHBI-69WtTm-TNu602_Duhr6za2vRfMWIGksl1A_3hxe4t56ObJ5g0zjRt46J039W253uzlcfD8OfNk2953Zpd12wdS99UN-nnyo6bJpnr80wH0EWvrwuPejfD5JPM0B2usHoej8ci5C354KJ418ZG3537ZDabp9n75JHHMbRyeTGbTo4flP6AGb_I=",
       "draftMeasured": true,
       "allocatedNodeIds": [
         144,
@@ -210,34 +242,66 @@
           "weaponSet": 2
         }
       ],
+      "pointAccounting": {
+        "status": "estimated",
+        "model": "pob2-estimate-player-progress",
+        "sourceCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+        "sourceModelSha256": "1d32d1a16b02f89588b311578f60f5e49786c488531fb7481ce2cce640439d10",
+        "counts": {
+          "used": 89,
+          "ordinary": 89,
+          "ascendancy": 8,
+          "secondaryAscendancy": 0,
+          "jewelSockets": 0,
+          "weaponSet1": 0,
+          "weaponSet2": 0
+        },
+        "observedLevel": 90,
+        "modifiers": {
+          "extraPoints": 0,
+          "extraWeaponSetPoints": 0,
+          "weaponSetPassivePoints": 0
+        },
+        "estimate": {
+          "requiredLevel": 66,
+          "act": 7,
+          "normalPassives": 89,
+          "usedMax": 123,
+          "weaponSetCap": 24,
+          "ascendancyCap": 8,
+          "secondaryAscendancyCap": 8
+        },
+        "gameLegality": "not-established",
+        "ascendancyTrialAwards": "unknown"
+      },
       "measurements": {
         "chaosResist": 0,
         "coldResist": 75,
         "dexterity": 12,
-        "ehp": 4147.2045805618,
-        "energyShield": 353,
+        "ehp": 4613.7524919224,
+        "energyShield": 474,
         "fireResist": 75,
         "hitDps": 1081.2857142857,
-        "intelligence": 170,
-        "life": 1880,
+        "intelligence": 172,
+        "life": 2027,
         "lightningResist": 75,
         "manaCost": 44.910179640719,
-        "manaRegen": 122.9,
+        "manaRegen": 123.4,
         "manaSpendRate": 93.028229255774,
-        "manaUnreserved": 713,
-        "physicalMaxHit": 2233,
+        "manaUnreserved": 716,
+        "physicalMaxHit": 2501,
         "speed": 2.0714285714286,
         "spirit": 100,
         "strength": 7,
         "unreservedSpirit": 100
       },
       "gateChecks": [],
-      "inputSha256": "726d8d973eace63a7bedbbf23493d74e702208d6d3268ec3a159dc17d60b64d3",
-      "codeSha256": "abdf9b48fffa1aff612e36964024fc749cba913adebefd9955360cb20f296862"
+      "inputSha256": "ad5c50988305cd02e2d9a93a76928230cc38f7599a49a9ec0f69daf20081cfad",
+      "codeSha256": "92d0c0d6d375d58253eab676185a1f3607d598f7052041db95a2ebd3fd0e3848"
     }
   ],
   "status": "draft",
-  "oracleSha256": "2a71e1fe2a30b757ae877127d215fd8d6c043ef52aa8c9ffd240ca27b63a3193",
+  "oracleSha256": "32f502e0dfebe4035afb40e3bf94d79e50cfccee4054fad6a0032ab518c1c423",
   "review": null,
   "ratings": []
 }

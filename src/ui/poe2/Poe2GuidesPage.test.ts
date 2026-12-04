@@ -187,7 +187,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     });
     const stage = host.querySelector('[aria-labelledby="stage-content-heading"]');
     expect(stage?.textContent).toContain('Frigid Wand');
-    expect(stage?.textContent).toContain('157 required · 170 measured');
+    expect(stage?.textContent).toContain('157 required · 172 measured');
     expect(stage?.textContent).toContain('+3 to Level of all Spell Skills');
     expect(stage?.textContent).not.toContain('Siphoning Wand');
     expect(guideSteps?.querySelector('[aria-current="step"]')?.textContent).toBe('Lv 90');
