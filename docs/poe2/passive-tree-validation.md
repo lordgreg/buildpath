@@ -146,19 +146,40 @@ claimed from its output:
 - Whether a progression matches gameplay or calibration evidence beyond the
   recorded oracle checkpoint allocation.
 - Measured-vs-published equivalence.
-- Representative external builds and route comparisons.
 - Supported live available-point validation.
 - Global optimality (related issue: #39).
 
 ## Route comparison evidence and remaining limit
 
-The existing Spark candidate comparison records pinned PoB2 codes, measurement
-hashes and the measured Chronomancer/Stormweaver candidate results in
+The owner-approved comparison alternative is a reproducible internal comparison
+of authored candidate routes. It records pinned PoB2 codes, input/code hashes,
+checkpoint allocations, normalized equipment and skill setup, and measured
+Chronomancer/Stormweaver results in
 [`spark-sorceress-candidate.md`](./spark-sorceress-candidate.md) and
 [`spark-sorceress-ascendancy-comparison.json`](../../src/poe2/builds/experiments/spark-sorceress-ascendancy-comparison.json).
-It is a comparison among authored candidate routes, not evidence that either is
-globally optimal. No representative external-build route comparison is
-currently documented; that remains open work for #67.
+The method holds Sorceress class, checkpoint levels, ordinary allocation,
+equipment, skills, gems, and calculation context constant while changing the
+ascendancy route from Chronomancer to Stormweaver. It records exact PoB2 codes,
+input/code hashes, allocations, metrics, and diagnostics. The decision considers
+damage alongside defense and resource metrics, not DPS alone:
+
+| Checkpoint | Chronomancer hit DPS | Stormweaver hit DPS | Modeled EHP (both) | Mana regen: Chronomancer / Stormweaver | Elemental resist (both) |
+|---|---:|---:|---:|---:|---:|
+| Campaign, level 42 | 112.66 | 104.06 | 2,513.78 | 42.4 / 44.1 | 75% each |
+| Endgame, level 90 | 1,081.29 | 1,006.71 | 4,147.20 | 122.9 / 126.3 | 75% each |
+
+Chronomancer has higher modeled hit DPS; Stormweaver has a modest mana
+regeneration advantage. These are modeled candidate differences, not gameplay
+outcomes or evidence that either route is globally optimal.
+
+The bounded public-source lookup searched GitHub repositories for
+`PathOfBuilding-PoE2 0.5.0 build` and returned zero repositories. A web-search
+attempt failed with HTTP 402. No qualifying external code, source revision, and
+verifiable 0.5.0 page metadata were found. The lookup did not query GGG or
+poe.ninja build APIs, and its result is not proof that no compatible external
+build exists. The owner has accepted this internal comparison as the
+alternative; the exhausted lookup will not be repeated for this criterion.
+This alternative satisfies only the route-comparison scope decision.
 
 ## Usage
 
@@ -276,7 +297,7 @@ targets. No rendering optimization was made based on the DOM count.
   maintainer-run pinned-source smoke check (see [Usage](#usage)) re-verifies a
   downloaded pinned snapshot on demand; normal tests stay offline.
 - #67 remains partial. Verification records the pinned PoB2 minimum-level
-  estimate and distinct allocation counts, but representative external route
-  comparisons and supported live/game-pool point-budget validation remain open.
+  estimate, distinct allocation counts, and approved internal route-comparison
+  evidence, but supported live/game-pool point-budget validation remains open.
   The point budget stays `unknown`; no live-client legality, trial availability
   or global-optimality claim follows from passing verification.

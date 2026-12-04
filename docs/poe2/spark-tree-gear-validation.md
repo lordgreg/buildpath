@@ -15,7 +15,7 @@ again from exact accepted node lists.
 
 ## Why the earlier 38/84 totals were wrong
 
-The old artifact mixed raw node-array sizes and point budgets:
+The old artifact mixed raw node-array sizes and an authored point-count convention:
 
 - It claimed 38 campaign nodes and 84 endgame nodes for every candidate, but
   its XML builder actually submitted 29/31/31 campaign IDs and 48/46/48
@@ -33,14 +33,15 @@ ascendancy counts are separate, and global ordinary spend can be derived by
 subtracting the two weapon-set counts. The selected validated Chronomancer
 allocation measures:
 
-| Checkpoint | Ordinary used / available | Ascendancy used / cap | Returned IDs |
+| Checkpoint | Ordinary allocations / level-minus-one convention (not a budget) | Ascendancy allocations / modeled cap | Returned IDs |
 |---|---:|---:|---:|
-| Campaign, level 42 | 23 / 41 (18 remaining) | 4 / 8 | 29 |
-| Endgame, level 90 | 36 / 89 (53 remaining) | 8 / 8 | 46 |
+| Campaign, level 42 | 23 / 41 (difference: 18) | 4 / 8 | 29 |
+| Endgame, level 90 | 36 / 89 (difference: 53) | 8 / 8 | 46 |
 
 The 41/89 figures use the authored level-minus-one convention; they are not
 outputs of PoB2's `EstimatePlayerProgress` and do not establish the live
-ordinary-point pool. Pinned quest rewards are weapon-set points; this candidate
+ordinary-point pool. Differences are comparisons with the authored convention,
+not available headroom. Pinned quest rewards are weapon-set points; this candidate
 assigns none. PoB2's minimum-level estimate is recorded separately and is not a
 game-rule legality check. Ascendancy point capacity is eight, but trial
 completion by a checkpoint is not established here.

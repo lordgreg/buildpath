@@ -31,14 +31,14 @@ const checkpointConfig = {
     id: 'campaign-level-42',
     kind: 'campaign',
     level: 42,
-    budget: 41,
+    levelMinusOneConvention: 41,
     targets: [38338, 34300, 3215, 3242, 41372],
   },
   endgame: {
     id: 'endgame-level-90',
     kind: 'endgame',
     level: 90,
-    budget: 89,
+    levelMinusOneConvention: 89,
     targets: [47635, 1603, 24120, 41372, 15408, 62841, 34717, 10192, 13748, 144, 49220, 10552, 22359, 2446, 7405, 38614],
   },
 };
@@ -199,7 +199,8 @@ function measure(checkpoint, variant) {
     })}`);
   }
   assert.deepEqual(returned, requested, `${checkpoint}/${variant} PoB2 allocation`);
-  assert.ok(result.pointCounts.ordinary <= config.budget, `${checkpoint}/${variant} ordinary point budget`);
+  assert.ok(result.pointCounts.ordinary <= config.levelMinusOneConvention,
+    `${checkpoint}/${variant} ordinary points exceed the authored level-minus-one convention`);
   assert.equal(result.pointCounts.ascendancy, 0, `${checkpoint}/${variant} unexpected ascendancy points`);
   assert.equal(result.pointCounts.weaponSet1, 0, `${checkpoint}/${variant} unexpected weapon-set 1 points`);
   assert.equal(result.pointCounts.weaponSet2, 0, `${checkpoint}/${variant} unexpected weapon-set 2 points`);
@@ -248,15 +249,16 @@ function measure(checkpoint, variant) {
     codeSha256: createHash('sha256').update(code).digest('hex'),
     allocatedNodeIds: result.allocatedNodeIds,
     pointCounts: result.pointCounts,
-    availablePoints: {
+    authoredPointConvention: {
       ordinary: {
-        availableAtLevel: config.budget,
+        model: 'authored-level-minus-one-not-a-point-budget',
+        levelMinusOneValue: config.levelMinusOneConvention,
         used: result.pointCounts.ordinary,
-        remaining: config.budget - result.pointCounts.ordinary,
+        differenceFromConvention: config.levelMinusOneConvention - result.pointCounts.ordinary,
       },
       ascendancy: {
         used: result.pointCounts.ascendancy,
-        maximum: 8,
+        modeledMaximum: 8,
         checkpointAvailability: 'not applicable; no ascendancy allocation in this candidate',
       },
       weaponSet: {
@@ -308,12 +310,12 @@ const report = {
     validator: 'scripts/poe2/tree/progression.mjs:validateProgression',
     valid: progression.valid,
     campaignIdsSubsetOfEndgame: [...candidateNodes.campaign].every(id => candidateNodes.endgame.has(id)),
-    noRespecRequired: true,
+    authoredRouteRequiresNodeRemovals: false,
   },
-  pointBudgetModel: {
-    ordinaryAvailableAtLevel: 'level - 1; weapon-set quest rewards are separately tracked',
+  pointAccountingModel: {
+    authoredLevelMinusOneConvention: 'comparison convention only; weapon-set quest rewards are separately tracked, and game-available ordinary points remain unknown',
     countOracle: 'Pinned PoB2 PassiveSpec:CountAllocNodes; used includes weapon-set allocations, with ascendancy and each weapon-set count returned separately.',
-    sourceFiles: ringExperiment.pointBudgetEvidence.sourceFiles,
+    sourceFiles: ringExperiment.pointAccountingEvidence.sourceFiles,
   },
   checkpoints,
   comparisonDeltas: Object.fromEntries(['campaign', 'endgame'].map(checkpoint => {

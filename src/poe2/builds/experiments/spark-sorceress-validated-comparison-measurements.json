@@ -23,7 +23,7 @@
     "treeOnlyValid": true,
     "campaignIdsSubsetOfEndgame": true,
     "topologyEvidence": "scripts/poe2/tree/validate.mjs:validateAllocation against pinned tree source",
-    "noRespecRequired": true
+    "authoredRouteRequiresNodeRemovals": false
   },
   "comparisonDeltas": {
     "campaign": {
@@ -114,11 +114,6 @@
         "unreservedSpirit": 0
       }
     }
-  },
-  "pointBudgetModel": {
-    "ordinaryAvailableAtLevel": "level - 1; quest passive rewards are separately tracked as weapon-set points in pinned PoB2",
-    "ascendancy": "CountAllocNodes reports used ascendancy points separately; pinned maximum is 8. Availability at the checkpoint is not inferred without trial-completion evidence.",
-    "countOracle": "Pinned PassiveSpec:CountAllocNodes; used includes weapon-set allocations. Global ordinary spend is derived by subtracting both weapon-set counts; ascendancy counts are separate."
   },
   "sources": {
     "baseline": "spark-sorceress-tree-37-iteration.json allocation and checkpoint identity; inputs are freshly remeasured here with its scenario equipment.",
@@ -288,14 +283,14 @@
           "weaponSet1": 0,
           "weaponSet2": 0
         },
-        "availablePoints": {
+        "authoredPointConvention": {
           "ordinary": {
-            "availableAtLevel": 41,
-            "remaining": 18
+            "levelMinusOneValue": 41,
+            "differenceFromConvention": 18
           },
           "ascendancy": {
-            "maximum": 8,
-            "remainingToMaximum": 8,
+            "modeledMaximum": 8,
+            "differenceFromModeledMaximum": 8,
             "checkpointAvailability": "lab/trial completion is not established by this experiment"
           },
           "weaponSetPoints": {
@@ -575,14 +570,14 @@
           "weaponSet1": 0,
           "weaponSet2": 0
         },
-        "availablePoints": {
+        "authoredPointConvention": {
           "ordinary": {
-            "availableAtLevel": 41,
-            "remaining": 18
+            "levelMinusOneValue": 41,
+            "differenceFromConvention": 18
           },
           "ascendancy": {
-            "maximum": 8,
-            "remainingToMaximum": 4,
+            "modeledMaximum": 8,
+            "differenceFromModeledMaximum": 4,
             "checkpointAvailability": "lab/trial completion is not established by this experiment"
           },
           "weaponSetPoints": {
@@ -862,14 +857,14 @@
           "weaponSet1": 0,
           "weaponSet2": 0
         },
-        "availablePoints": {
+        "authoredPointConvention": {
           "ordinary": {
-            "availableAtLevel": 41,
-            "remaining": 18
+            "levelMinusOneValue": 41,
+            "differenceFromConvention": 18
           },
           "ascendancy": {
-            "maximum": 8,
-            "remainingToMaximum": 4,
+            "modeledMaximum": 8,
+            "differenceFromModeledMaximum": 4,
             "checkpointAvailability": "lab/trial completion is not established by this experiment"
           },
           "weaponSetPoints": {
@@ -1199,14 +1194,14 @@
           "weaponSet1": 0,
           "weaponSet2": 0
         },
-        "availablePoints": {
+        "authoredPointConvention": {
           "ordinary": {
-            "availableAtLevel": 89,
-            "remaining": 53
+            "levelMinusOneValue": 89,
+            "differenceFromConvention": 53
           },
           "ascendancy": {
-            "maximum": 8,
-            "remainingToMaximum": 8,
+            "modeledMaximum": 8,
+            "differenceFromModeledMaximum": 8,
             "checkpointAvailability": "lab/trial completion is not established by this experiment"
           },
           "weaponSetPoints": {
@@ -1608,14 +1603,14 @@
           "weaponSet1": 0,
           "weaponSet2": 0
         },
-        "availablePoints": {
+        "authoredPointConvention": {
           "ordinary": {
-            "availableAtLevel": 89,
-            "remaining": 53
+            "levelMinusOneValue": 89,
+            "differenceFromConvention": 53
           },
           "ascendancy": {
-            "maximum": 8,
-            "remainingToMaximum": 0,
+            "modeledMaximum": 8,
+            "differenceFromModeledMaximum": 0,
             "checkpointAvailability": "lab/trial completion is not established by this experiment"
           },
           "weaponSetPoints": {
@@ -2024,14 +2019,14 @@
           "weaponSet1": 0,
           "weaponSet2": 0
         },
-        "availablePoints": {
+        "authoredPointConvention": {
           "ordinary": {
-            "availableAtLevel": 89,
-            "remaining": 53
+            "levelMinusOneValue": 89,
+            "differenceFromConvention": 53
           },
           "ascendancy": {
-            "maximum": 8,
-            "remainingToMaximum": 0,
+            "modeledMaximum": 8,
+            "differenceFromModeledMaximum": 0,
             "checkpointAvailability": "lab/trial completion is not established by this experiment"
           },
           "weaponSetPoints": {
@@ -2154,5 +2149,11 @@
     "Modeled PoB2 results only; no item availability, attainable roll, quest/trial completion, live-client legality, or gameplay quality claim.",
     "Ascendancy point capacity is reported separately from ordinary points; checkpoint availability remains unestablished.",
     "All results remain uncalibrated draft evidence and do not authorize production gates, ratings, signing, or publication."
-  ]
+  ],
+  "pointAccountingModel": {
+    "ascendancy": "CountAllocNodes reports used ascendancy points separately; pinned maximum is 8. Availability at the checkpoint is not inferred without trial-completion evidence.",
+    "countOracle": "Pinned PassiveSpec:CountAllocNodes; used includes weapon-set allocations. Global ordinary spend is derived by subtracting both weapon-set counts; ascendancy counts are separate.",
+    "authoredLevelMinusOneConvention": "level - 1; quest passive rewards are separately tracked as weapon-set points in pinned PoB2",
+    "gameLegality": "not-established; this convention does not provide an available-point budget"
+  }
 }

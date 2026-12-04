@@ -175,17 +175,17 @@ for (const checkpoint of ['campaign', 'endgame']) {
       allocatedNodeIds: result.allocatedNodeIds,
       allocatedNodes: result.allocatedNodes,
       pointCounts: result.pointCounts,
-      availablePoints: {
+      authoredPointConvention: {
         ordinary: {
-          model: 'authored-level-minus-one-convention-not-pob2-budget',
-          availableAtLevel: specs[checkpoint].levelMinusOneConvention,
-          remaining: specs[checkpoint].levelMinusOneConvention - (result.pointCounts.globalOrdinary ??
+          model: 'authored-level-minus-one-not-a-point-budget',
+          levelMinusOneValue: specs[checkpoint].levelMinusOneConvention,
+          differenceFromConvention: specs[checkpoint].levelMinusOneConvention - (result.pointCounts.globalOrdinary ??
             result.pointCounts.ordinary - result.pointCounts.weaponSet1 - result.pointCounts.weaponSet2),
         },
         ascendancy: {
-          maximum: 8,
-          remainingToMaximum: 8 - result.pointCounts.ascendancy,
-          checkpointAvailability: 'lab/trial completion is not established by this experiment',
+          modeledMaximum: 8,
+          differenceFromModeledMaximum: 8 - result.pointCounts.ascendancy,
+          checkpointAvailability: 'unknown; lab/trial completion is not established by this experiment',
         },
         weaponSetPoints: {
           allocatedSet1: result.pointCounts.weaponSet1,
@@ -234,7 +234,7 @@ const report = {
     treeOnlyValid: progression.valid,
     campaignIdsSubsetOfEndgame: allocations.treeOnly.campaign.every(id => allocations.treeOnly.endgame.includes(id)),
     topologyEvidence: 'scripts/poe2/tree/validate.mjs:validateAllocation against pinned tree source',
-    noRespecRequired: true,
+    authoredRouteRequiresNodeRemovals: false,
   },
   comparisonDeltas: Object.fromEntries(['campaign', 'endgame'].map(checkpoint => {
     const values = results[checkpoint];
@@ -243,8 +243,8 @@ const report = {
       combinedMinusTreeOnly: metricDeltas(values.treeOnly.metrics, values.combined.metrics),
     }];
   })),
-  pointBudgetModel: {
-    ordinaryAvailableAtLevel: 'authored level-minus-one comparison convention; not the PoB2 EstimatePlayerProgress result or a verified game pool',
+  pointAccountingModel: {
+    authoredLevelMinusOneConvention: 'comparison convention only; not the PoB2 EstimatePlayerProgress result or a verified game pool',
     ascendancy: 'CountAllocNodes reports used ascendancy points separately; pinned maximum is 8. Availability at the checkpoint is not inferred without trial-completion evidence.',
     countOracle: 'Pinned PassiveSpec:CountAllocNodes used includes weapon-set allocations; global ordinary spend is derived by subtracting both weapon-set counts. Ascendancy counts are separate.',
     estimateOracle: 'Pinned Build:EstimatePlayerProgress minimum-level/UI estimate reproduced separately by scripts/poe2/tree/points.mjs; not a game-rule legality validator.',

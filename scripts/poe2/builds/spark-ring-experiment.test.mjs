@@ -20,15 +20,16 @@ test('Spark ring experiment binds exact oracle codes, corrected topology, and me
 
   const topology = experiment.progressionTopology;
   assert.equal(topology.valid, true);
-  assert.equal(topology.pointBudget, 'validated-by-pinned-pob2-model');
+  assert.equal(topology.pointAccounting,
+    'pinned-PoB2 accounting plus authored convention only; live-game point legality not established');
   assert.equal(topology.globalOptimality, 'not-claimed');
   assert.equal(topology.source.commit, experiment.pobCommit);
   assert.equal(topology.source.gitBlobSha1, '61655e3c4c1753f057e0cdfdfc1dfa75e75a7a3c');
   assert.match(topology.limitations[0], /issue #67/);
 
-  const points = experiment.pointBudgetEvidence;
+  const points = experiment.pointAccountingEvidence;
   assert.equal(points.liveClientLegality, 'not-established');
-  assert.equal(points.progression.respecRequired, false);
+  assert.equal(points.progression.authoredRouteRequiresNodeRemovals, false);
   const campaignIds = new Set(topology.checkpoints[0].allocatedNodeIds.map(String));
   const endgameIds = new Set(topology.checkpoints[1].allocatedNodeIds.map(String));
   const removedNodeIds = [...campaignIds].filter((id) => !endgameIds.has(id));
@@ -41,9 +42,9 @@ test('Spark ring experiment binds exact oracle codes, corrected topology, and me
   assert.deepEqual(points.checkpoints.map((checkpoint) => [
     checkpoint.id,
     checkpoint.level,
-    checkpoint.availableOrdinaryPoints,
+    checkpoint.levelMinusOneValue,
     checkpoint.rawAllocatedNodeCount,
-    checkpoint.conservativeMinimumHeadroom,
+    checkpoint.differenceFromConvention,
   ]), [
     ['campaign-level-42', 42, 41, 24, 17],
     ['endgame-level-90', 90, 89, 37, 52],
