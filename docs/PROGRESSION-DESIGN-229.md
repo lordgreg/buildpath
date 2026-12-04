@@ -606,6 +606,12 @@ must reject references from any other context.
   progression claims. Legacy unscoped drafts return
   `legacy-draft-unvalidated`; they are not production evidence. #69 owns
   persisting lifecycle hashes and invoking this adapter before promotion.
+- Schema-valid seeds that lack the scoped progression contract (including older
+  lifecycle shapes) remain loadable for compatibility, but are not represented
+  as progression-valid production seeds and must be rejected by the adapter.
+- Invalid adapter results expose no partial `ProgressionResult` or accepted
+  evidence references. Consumers must persist only the evidence returned by a
+  `validated` result.
 
 ### Changes required later (not made in this PR)
 

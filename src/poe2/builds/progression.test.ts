@@ -189,8 +189,9 @@ describe('PoE 2 progression adapter', () => {
         scope: context.scope,
       }),
     };
-    expect(validatePoe2Progression(seed, { registry: singleRegistry, adapter: unsupported }).errors.join('\n'))
-      .toContain('unsupported or mismatched checkpoint evidence');
+    const unsupportedResult = validatePoe2Progression(seed, { registry: singleRegistry, adapter: unsupported });
+    expect(unsupportedResult.errors.join('\n')).toContain('unsupported or mismatched checkpoint evidence');
+    expect(unsupportedResult).toMatchObject({ status: 'invalid', result: null });
 
     const falsePhase = {
       ...specialist,

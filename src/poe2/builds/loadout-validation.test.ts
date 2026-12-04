@@ -22,6 +22,21 @@ describe('PoE 2 transition schema compatibility', () => {
     expect(isValidPoe2Loadout(seed)).toBe(true);
   });
 
+  it('rejects multiple authored checkpoints in a single-state guide', () => {
+    const checkpoint = {
+      ...draft.progression[0],
+      phase: 'snapshot',
+      state: { fields: { playable: true } },
+    };
+    expect(isValidPoe2Loadout({
+      ...draft,
+      lifecycle: 'draft',
+      scope: 'single-state',
+      acquisitionMode: 'league-start',
+      progression: [checkpoint, { ...checkpoint, id: 'another-snapshot', order: 2 }],
+    })).toBe(false);
+  });
+
   it('rejects a progression scope without transitions and a single-state self-loop', () => {
     expect(isValidPoe2Loadout({
       ...draft,
@@ -69,12 +84,16 @@ describe('PoE 2 transition schema compatibility', () => {
     const seed = {
       ...draft,
       lifecycle: 'draft',
-      scope: 'single-state',
+      scope: 'campaign',
       acquisitionMode: 'league-start',
+      progression: [
+        { ...draft.progression[0], id: 'campaign-level-42', order: 1 },
+        { ...draft.progression[0], id: 'campaign-level-43', order: 2 },
+      ],
       transitions: [{
         id: 'route',
         from: 'campaign-level-42',
-        to: 'campaign-level-42',
+        to: 'campaign-level-43',
         required: true,
         actions: [{
           id: 'change',

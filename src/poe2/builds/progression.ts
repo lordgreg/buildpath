@@ -10,7 +10,7 @@ import type { Poe2BuildSeed } from './types.ts';
 
 export type Poe2ProgressionValidation =
   | { status: 'legacy-draft-unvalidated'; result: null; errors: string[] }
-  | { status: 'invalid'; result: ProgressionResult | null; errors: string[] }
+  | { status: 'invalid'; result: null; errors: string[] }
   | { status: 'validated'; result: ProgressionResult; errors: [] };
 
 export interface Poe2ProgressionValidationOptions {
@@ -74,7 +74,7 @@ function validatePoe2ProgressionInternal(
   };
   const result = validateProgression(input);
   return result.errors.length
-    ? { status: 'invalid', result, errors: result.errors }
+    ? { status: 'invalid', result: null, errors: result.errors }
     : { status: 'validated', result, errors: [] };
 }
 

@@ -195,7 +195,10 @@
           "required": ["scope"],
           "properties": { "scope": { "const": "single-state" } }
         },
-        "then": { "not": { "required": ["transitions"] } }
+        "then": {
+          "not": { "required": ["transitions"] },
+          "properties": { "progression": { "type": "array", "maxItems": 1 } }
+        }
       },
       {
         "if": {

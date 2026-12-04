@@ -126,7 +126,7 @@ export type Poe2ScopedProgressionStep = Poe2ProgressionStep & {
 
 type Poe2LegacyDraft = Poe2BuildSeedFields & {
   lifecycle: 'draft';
-  progression: Poe2ProgressionStep[];
+  progression: [Poe2ProgressionStep, ...Poe2ProgressionStep[]];
   scope?: never;
   acquisitionMode?: never;
   transitions?: never;
@@ -144,7 +144,7 @@ type Poe2TransitionSeed = Poe2BuildSeedFields & {
   lifecycle: 'production' | 'draft';
   scope: Exclude<GuideScope, 'single-state'>;
   acquisitionMode: AcquisitionMode;
-  progression: Poe2ScopedProgressionStep[];
+  progression: [Poe2ScopedProgressionStep, ...Poe2ScopedProgressionStep[]];
   transitions: [Poe2ProgressionTransition, ...Poe2ProgressionTransition[]];
 };
 
