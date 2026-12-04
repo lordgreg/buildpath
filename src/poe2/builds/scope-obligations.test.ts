@@ -9,30 +9,35 @@ describe('PoE 2 0.5.0 scope obligations', () => {
       dataVersion: '0.5.0',
     });
 
-    expect(Object.keys(POE2_SCOPE_OBLIGATIONS.scopes).sort()).toEqual([
-      'campaign',
-      'campaign-to-endgame',
-      'endgame',
-      'single-state',
-    ]);
+    expect(POE2_SCOPE_OBLIGATIONS.scopes).toMatchObject({
+      campaign: [
+        { key: 'campaign-entry', phase: 'campaign-entry', applicability: 'campaign' },
+        { key: 'campaign-endpoint', phase: 'campaign-endpoint', applicability: 'campaign' },
+      ],
+      'campaign-to-endgame': [
+        { key: 'campaign-entry', phase: 'campaign-entry', applicability: 'campaign' },
+        { key: 'campaign-endpoint', phase: 'campaign-endpoint', applicability: 'campaign' },
+        { key: 'campaign-endgame-handoff', phase: 'campaign-endgame-handoff', applicability: 'campaign-to-endgame' },
+        { key: 'endgame-entry', phase: 'endgame-entry', applicability: 'endgame' },
+        { key: 'endgame-endpoint', phase: 'endgame-endpoint', applicability: 'endgame' },
+      ],
+      endgame: [
+        { key: 'endgame-entry', phase: 'endgame-entry', applicability: 'endgame' },
+        { key: 'endgame-endpoint', phase: 'endgame-endpoint', applicability: 'endgame' },
+      ],
+      'single-state': [
+        { key: 'single-state-snapshot', phase: 'single-state-snapshot', applicability: 'always' },
+      ],
+    });
 
     for (const obligations of Object.values(POE2_SCOPE_OBLIGATIONS.scopes)) {
       expect(obligations!.length).toBeGreaterThan(0);
       expect(new Set(obligations!.map(({ key }) => key)).size).toBe(obligations!.length);
       for (const obligation of obligations!) {
         expect(obligation.required).toBe(true);
-        expect(obligation.source).toContain('PROGRESSION-DESIGN-229.md');
+        expect(obligation.source)
+          .toBe('docs/PROGRESSION-DESIGN-229.md#5-objectively-enforceable-coverage-by-scope');
       }
     }
-  });
-
-  it('requires explicit campaign, handoff and endgame coverage for a combined guide', () => {
-    expect(POE2_SCOPE_OBLIGATIONS.scopes['campaign-to-endgame']!.map(({ key }) => key)).toEqual([
-      'campaign-entry',
-      'campaign-endpoint',
-      'campaign-endgame-handoff',
-      'endgame-entry',
-      'endgame-endpoint',
-    ]);
   });
 });
