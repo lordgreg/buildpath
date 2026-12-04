@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { contract } from '../pob/oracle.mjs';
@@ -12,8 +12,21 @@ import { validatePoe2PatchFacts } from './patch-facts.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const DEFAULT_SEEDS = resolve(ROOT, 'src/poe2/builds/seeds');
 const DEFAULT_VERIFICATION = resolve(ROOT, 'src/poe2/builds/verification');
-const DEFAULT_OUTPUT = resolve(ROOT, 'src/generated/poe2/builds');
+const PRODUCTION_OUTPUT_RELATIVE = 'src/generated/poe2/builds';
+const DEFAULT_OUTPUT = resolve(ROOT, PRODUCTION_OUTPUT_RELATIVE);
+const DRAFT_OUTPUT_RELATIVE = '.cache/poe2-builds/drafts';
+export const DRAFT_OUTPUT_DIR = resolve(ROOT, DRAFT_OUTPUT_RELATIVE);
 const SCHEMA_PATH = resolve(ROOT, 'src/poe2/builds/schema/build.schema.json');
+const RESERVED_OUTPUT_FILES = new Set(['index.json', 'patch-facts.json']);
+
+/**
+ * Drafts are inspection output, not catalogue output. The command line keeps
+ * them in a git-ignored scratch directory so they can never replace the
+ * committed production index or its per-build artifacts.
+ */
+export function resolveCompileOutput({ drafts = false, root = ROOT } = {}) {
+  return resolve(root, drafts ? DRAFT_OUTPUT_RELATIVE : PRODUCTION_OUTPUT_RELATIVE);
+}
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
@@ -31,6 +44,34 @@ async function listJsonFiles(directory, { allowMissing = false } = {}) {
   }
 }
 
+/**
+ * Removes per-build artifacts that the current compilation no longer owns.
+ * The output directory also holds `index.json` and the committed
+ * `patch-facts.json`, and may hold unrelated files during local inspection, so
+ * only a well-formed PoE 2 artifact whose id matches its file name is eligible
+ * for deletion. Anything unreadable or unrecognised is left alone.
+ */
+async function pruneOrphanArtifacts(outputDir, artifactIds) {
+  const entries = (await readdir(outputDir, { withFileTypes: true }))
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.json'))
+    .filter((entry) => !RESERVED_OUTPUT_FILES.has(entry.name))
+    .sort((left, right) => left.name.localeCompare(right.name));
+  for (const entry of entries) {
+    let artifact;
+    try {
+      artifact = JSON.parse(await readFile(join(outputDir, entry.name), 'utf8'));
+    } catch {
+      continue;
+    }
+    if (artifact?.schemaVersion !== 1 || artifact?.game !== 'poe2' ||
+        typeof artifact.id !== 'string' || entry.name !== `${artifact.id}.json`) {
+      continue;
+    }
+    if (artifactIds.has(artifact.id)) continue;
+    await unlink(join(outputDir, entry.name));
+  }
+}
+
 export function isEligibleVerification(report, seedHash, seed, patchHash, inputHash) {
   const stepIds = new Set();
   const facts = report && {
@@ -42,10 +83,18 @@ export function isEligibleVerification(report, seedHash, seed, patchHash, inputH
     checkpoints: report.checkpoints,
   };
   const expectedOracleHash = facts ? sha256(Buffer.from(JSON.stringify(facts))) : '';
-  const validHumanEvidence = (item) => item && typeof item.reviewer === 'string' &&
-    item.reviewer.trim().length > 0 && typeof item.evidence === 'string' &&
-    /^https:\/\/\S+/.test(item.evidence) && item.seedSha256 === seedHash &&
-    item.oracleSha256 === report.oracleSha256;
+  const validHumanEvidence = (item) => {
+    if (!item || typeof item.reviewer !== 'string' || !item.reviewer.trim() ||
+        typeof item.evidence !== 'string' || item.seedSha256 !== seedHash ||
+        item.oracleSha256 !== report.oracleSha256) return false;
+    try {
+      const evidenceUrl = new URL(item.evidence);
+      return evidenceUrl.protocol === 'https:' && Boolean(evidenceUrl.hostname) &&
+        !evidenceUrl.username && !evidenceUrl.password;
+    } catch {
+      return false;
+    }
+  };
   return report?.status === 'pass' &&
     report.gameVersion === contract.approval.gameVersion &&
     report.pobCommit === contract.commit &&
@@ -213,16 +262,20 @@ export async function compilePoe2Seeds({
     builds: eligible,
   };
   await writeFile(join(outputDir, 'index.json'), json(index));
+  if (!allowDrafts) {
+    await pruneOrphanArtifacts(outputDir, new Set(artifacts.map(({ id }) => id)));
+  }
   return { artifacts, index };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
+    const drafts = process.argv.includes('--drafts');
+    const outputDir = resolveCompileOutput({ drafts });
     holdPipelineLock('poe2:builds:build', { game: 'poe2' });
-    const { artifacts, index } = await compilePoe2Seeds({
-      allowDrafts: process.argv.includes('--drafts'),
-    });
+    const { artifacts, index } = await compilePoe2Seeds({ allowDrafts: drafts, outputDir });
     console.log(`Compiled ${artifacts.length} PoE 2 build seed(s); ${index.builds.length} verified and catalogue-eligible.`);
+    if (drafts) console.log(`Draft output: ${outputDir}`);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
