@@ -10,7 +10,8 @@ const registry: ProgressionInput['registry'] = {
   ] },
 };
 const adapter: ProgressionInput['adapter'] = {
-  bindCheckpoint: (checkpoint) => ({
+  bindCheckpoint: (checkpoint, context) => ({
+    buildId: context.buildId,
     checkpointId: checkpoint.id,
     game: 'example',
     dataVersion: 'patch-1',
@@ -21,10 +22,11 @@ const adapter: ProgressionInput['adapter'] = {
       source: 'test phase specialist',
       reference: `phase:${checkpoint.id}`,
       gameVersion: 'patch-1',
+      buildId: context.buildId,
       checkpointId: checkpoint.id,
       game: 'example',
       dataVersion: 'patch-1',
-      scope: 'campaign-to-endgame',
+      scope: context.scope,
     },
     state: checkpoint.state,
     references: { tree: `tree:${checkpoint.id}`, loadout: `loadout:${checkpoint.id}` },
@@ -34,10 +36,12 @@ const adapter: ProgressionInput['adapter'] = {
     source: 'test specialist',
     reference: `scope:${obligation.key}`,
     gameVersion: 'patch-1',
+    buildId: context.buildId,
     checkpointId: checkpoint.id,
     game: context.game,
     dataVersion: context.dataVersion,
     scope: context.scope,
+    obligationKey: obligation.key,
   }),
   normalizeState: (state) => state,
   checkPrecondition: (condition) => condition !== 'unknown' && condition !== 'false',
@@ -65,7 +69,7 @@ function fixture(): ProgressionInput {
     availability: evidence, atomicity: 'playable' as const,
   });
   return {
-    game: 'example', dataVersion: 'patch-1', scope: 'campaign-to-endgame', mode: 'league-start',
+    buildId: 'example-build', game: 'example', dataVersion: 'patch-1', scope: 'campaign-to-endgame', mode: 'league-start',
     registry, adapter, checkpoints: [start, middle, end],
     paths: [
       { id: 'first-transition', from: start.id, to: middle.id, required: true, actions: [action('switch-skill', ['skill']), action('finish-campaign', ['campaignDone'])] },
@@ -265,15 +269,18 @@ describe('shared progression contract', () => {
         source: 'specialist',
         reference: `scope:${obligation.key}`,
         gameVersion: 'patch-1',
+        buildId: context.buildId,
         checkpointId: checkpoint.id,
         game: context.game,
         dataVersion: context.dataVersion,
         scope: context.scope,
+        obligationKey: obligation.key,
       }),
     };
     const unsupported = validateProgression(input);
     expect(unsupported.errors).toContain('scope obligation "start" has unsupported or mismatched checkpoint evidence');
     expect(unsupported.covered).toEqual([]);
+    expect(unsupported.evidence).toEqual([]);
 
     input.adapter = {
       ...adapter,
@@ -291,10 +298,12 @@ describe('shared progression contract', () => {
         source: 'specialist',
         reference: 'phase-assertion',
         gameVersion: 'wrong-patch',
+        buildId: context.buildId,
         checkpointId: checkpoint.id,
         game: context.game,
         dataVersion: context.dataVersion,
         scope: context.scope,
+        obligationKey: _obligation.key,
       }),
     };
     expect(messages(input)).toContain('unsupported or mismatched checkpoint evidence');
@@ -304,6 +313,26 @@ describe('shared progression contract', () => {
       verifyScopeObligation: (checkpoint, obligation, context) => ({
         ...adapter.verifyScopeObligation(checkpoint, obligation, context)!,
         checkpointId: 'different-checkpoint',
+      }),
+    };
+    expect(messages(input)).toContain('unsupported or mismatched checkpoint evidence');
+  });
+  it('binds checkpoint and obligation evidence to build identity and exact obligation key', () => {
+    const input = fixture();
+    input.adapter = {
+      ...adapter,
+      bindCheckpoint: (checkpoint, context) => ({
+        ...adapter.bindCheckpoint(checkpoint, context)!,
+        buildId: 'another-build-with-same-checkpoint-id-and-version',
+      }),
+    };
+    expect(messages(input)).toContain('binding evidence is missing, unsupported, or mismatched');
+
+    input.adapter = {
+      ...adapter,
+      verifyScopeObligation: (checkpoint, obligation, context) => ({
+        ...adapter.verifyScopeObligation(checkpoint, obligation, context)!,
+        obligationKey: 'different-obligation',
       }),
     };
     expect(messages(input)).toContain('unsupported or mismatched checkpoint evidence');
@@ -324,13 +353,15 @@ describe('shared progression contract', () => {
     input.adapter = {
       ...adapter,
       bindCheckpoint: (checkpoint, context) => ({
+        buildId: context.buildId,
         checkpointId: checkpoint.id,
         game: 'example',
         dataVersion: 'patch-1',
         source: 'test checkpoint binder',
         phase: checkpoint.phase,
         phaseEvidence: { status: 'supported' as const, source: 'test phase', reference: 'phase', gameVersion: 'patch-1',
-          checkpointId: checkpoint.id, game: context.game, dataVersion: context.dataVersion, scope: context.scope },
+          buildId: context.buildId, checkpointId: checkpoint.id, game: context.game,
+          dataVersion: context.dataVersion, scope: context.scope },
         state: { fields: { ...checkpoint.state.fields, skill: 'not-authored' } },
         references: { tree: 'tree:actual', loadout: 'loadout:actual' },
       }),
@@ -346,13 +377,15 @@ describe('shared progression contract', () => {
     input.adapter = {
       ...adapter,
       bindCheckpoint: (checkpoint, context) => ({
+        buildId: context.buildId,
         checkpointId: checkpoint.id,
         game: 'example',
         dataVersion: 'patch-1',
         source: 'test checkpoint binder',
         phase: checkpoint.phase,
         phaseEvidence: { status: 'supported' as const, source: 'test phase', reference: 'phase', gameVersion: 'patch-1',
-          checkpointId: checkpoint.id, game: context.game, dataVersion: context.dataVersion, scope: context.scope },
+          buildId: context.buildId, checkpointId: checkpoint.id, game: context.game,
+          dataVersion: context.dataVersion, scope: context.scope },
         state: checkpoint.state,
         references: { tree: 'tree:bound', loadout: 'loadout:bound' },
       }),
