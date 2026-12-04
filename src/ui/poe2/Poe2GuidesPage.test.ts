@@ -400,8 +400,8 @@ describe('PoE 2 verified catalogue card', () => {
     expect(markup).toContain('aria-label="Build tags"');
     expect(markup).toContain('Sorceress');
     expect(markup).toContain('Chronomancer');
-    expect(markup).toContain('2 measured checkpoints passed');
-    expect(markup).toContain('Open guide');
+    expect(markup).not.toContain('measured checkpoints passed');
+    expect(markup).not.toContain('Open guide');
     expect(markup).toContain('#build=arc-sorceress');
     expect(markup).not.toContain('draft');
   });
@@ -419,13 +419,13 @@ describe('PoE 2 catalogue verification states', () => {
     expect(markup).not.toContain('No verified PoE 2 guides are published yet.');
   });
 
-  it('keeps the honest empty state only when there is no verification error', () => {
+  it('does not add an empty-state card when there is no verification error', () => {
     const markup = renderToStaticMarkup(createElement(Poe2Catalogue, {
       builds: [],
       loading: false,
       error: [],
     }));
-    expect(markup).toContain('No verified PoE 2 guides are published yet.');
+    expect(markup).toBe('');
     expect(markup).not.toContain('could not be fully validated');
   });
 
@@ -442,7 +442,7 @@ describe('PoE 2 catalogue verification states', () => {
     }));
     expect(markup).toContain('Local draft · development only');
     expect(markup).toContain('Spark Sorceress · Chronomancer');
-    expect(markup).toContain('Uncalibrated · local review only');
+    expect(markup).not.toContain('Uncalibrated · local review only');
     expect(markup).not.toContain('measured checkpoint passed');
   });
 

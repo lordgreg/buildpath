@@ -314,7 +314,6 @@ function Poe2BuildChips({ build, draft = false }: { build: Poe2BuildArtifact; dr
 
 export function Poe2GuideCard({ build, draft = false }: { build: Poe2BuildArtifact; draft?: boolean }) {
   const href = `#build=${encodeURIComponent(build.id)}`;
-  const checkpoints = build.evidence.checkpoints.length;
   const damage = build.evidence.checkpoints.flatMap((checkpoint) => {
     const value = checkpoint.measurements?.hitDps;
     return Number.isFinite(value)
@@ -349,17 +348,6 @@ export function Poe2GuideCard({ build, draft = false }: { build: Poe2BuildArtifa
           ))}
         </dl>
       )}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-ink-700 pt-3">
-        <span className={`text-[11px] ${draft ? 'text-amber-200' : 'text-emerald-300'}`}>
-          {draft ? 'Uncalibrated · local review only' : `${checkpoints} measured checkpoint${checkpoints === 1 ? '' : 's'} passed`}
-        </span>
-        <a
-          href={href}
-          className="inline-flex min-h-9 items-center rounded border border-gold-400/40 bg-gold-400/[0.05] px-3 py-1.5 text-xs font-medium text-gold-200 transition-colors hover:border-gold-400/70 hover:bg-gold-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
-        >
-          Open guide <span aria-hidden="true" className="ml-1">→</span>
-        </a>
-      </div>
       </div>
     </article>
   );
@@ -420,15 +408,6 @@ export function Poe2Catalogue({
           <ul className="mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             <li><Poe2GuideCard build={draftBuild} draft /></li>
           </ul>
-        </section>
-      )}
-      {builds.length === 0 && error.length === 0 && (
-        <section className="mt-8 rounded-xl border border-ink-700 bg-ink-900/40 p-6">
-          <h2 className="text-lg font-semibold text-white">No verified PoE 2 guides are published yet.</h2>
-          <p className="mt-2 max-w-2xl text-sm text-zinc-400">
-            Drafts stay hidden until every checkpoint passes, the exported PoB2 code reloads,
-            and independent review and rating evidence are recorded.
-          </p>
         </section>
       )}
     </>
@@ -773,22 +752,20 @@ export default function Poe2GuidesPage() {
       ) : (
         <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
           <header>
-            <PageHeading
-              eyebrow="Path of Exile 2"
-              title="PoE 2 Guides"
-              description={`Verified builds measured with PoB2 ${buildIndex.pobVersion} for PoE 2 ${POE2_PRODUCTION_VERSION}. Each guide brings its progression, skills and gear together, with the numbers the gate measured.`}
-            />
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              {!catalogueLoading && (
-                <span className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-500">
-                  {builds.length} guide{builds.length === 1 ? '' : 's'}
-                </span>
-              )}
-              <p className="max-w-2xl text-[11px] leading-relaxed text-zinc-500">
-                Only builds that pass every checkpoint are listed. Drafts stay hidden. Editorial
-                ratings are authored 1–5 scores recorded with the verified evidence; no PoE 2
-                rating methodology page is published yet.
-              </p>
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <div>
+                {!catalogueLoading && (
+                  <p className="mb-2">
+                    <span className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-500">
+                      {builds.length} guides
+                    </span>
+                  </p>
+                )}
+                <PageHeading
+                  title="Builds"
+                  description={`Verified builds measured with PoB2 ${buildIndex.pobVersion} for PoE 2 ${POE2_PRODUCTION_VERSION}. Each guide brings its progression, skills and gear together, with the numbers the gate measured.`}
+                />
+              </div>
             </div>
           </header>
 
@@ -808,6 +785,39 @@ export default function Poe2GuidesPage() {
               {draftError}
             </p>
           )}
+          <section aria-label="Catalogue filters" className="mt-6 rounded-xl border border-ink-700 bg-ink-900/40 p-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="mr-1 text-[10px] uppercase tracking-[0.16em] text-zinc-600">Order</span>
+                {['Tier grade', 'Hit DPS', 'Newest'].map((option) => (
+                  <button key={option} type="button" disabled className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-600 disabled:cursor-not-allowed">
+                    {option}
+                  </button>
+                ))}
+              </div>
+              <span className="text-[10px] text-zinc-600">0/0 shown</span>
+              <div role="group" aria-label="Layout" className="flex overflow-hidden rounded border border-ink-700">
+                <button type="button" aria-label="Card view" disabled className="px-2 py-1 text-[11px] text-zinc-600">Cards</button>
+                <button type="button" aria-label="List view" disabled className="border-l border-ink-700 px-2 py-1 text-[11px] text-zinc-600">List</button>
+              </div>
+              <button type="button" disabled className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-600">Reset</button>
+            </div>
+            <div className="mt-3 space-y-2 border-t border-ink-700/80 pt-3 text-[11px]">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="w-12 text-zinc-500">Class</span>
+                {['Sorceress', 'Warrior', 'Ranger', 'Witch', 'Mercenary', 'Monk', 'Druid', 'Huntress'].map((name) => (
+                  <span key={name} className="rounded-full border border-ink-700 px-2 py-0.5 text-zinc-600">{name}</span>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="w-12 text-zinc-500">Tags</span>
+                {['Spell', 'Attack', 'Minion', 'Melee', 'Ranged', 'Bossing', 'Mapping'].map((name) => (
+                  <span key={name} className="rounded-full border border-ink-700 px-2 py-0.5 text-zinc-600">{name}</span>
+                ))}
+                <span className="text-zinc-600">Options appear as verified guides are published.</span>
+              </div>
+            </div>
+          </section>
           <Poe2Catalogue
             builds={builds}
             loading={catalogueLoading}

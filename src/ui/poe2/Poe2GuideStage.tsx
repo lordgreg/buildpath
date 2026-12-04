@@ -10,6 +10,7 @@ import Poe2GuideInventory from './Poe2GuideInventory.tsx';
 import Tooltip from '../Tooltip.tsx';
 import { copyText } from '../download.ts';
 import type { Poe2BuildArtifact, Poe2CheckpointEvidence } from '../../poe2/builds/catalogue.ts';
+import CollapsibleSection from '../build/CollapsibleSection.tsx';
 
 const sectionHeading = 'text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500';
 const panelClass = 'rounded-lg border border-ink-700 bg-ink-900/40 p-4';
@@ -254,31 +255,33 @@ function Poe2MeasuredValues({ checkpoint }: { checkpoint: Poe2CheckpointEvidence
   }
   if (entries.length === 0) {
     return (
-      <section className={panelClass}>
-        <h3 className={sectionHeading}>Gate report · measured values</h3>
-        <p className="mt-1 text-xs text-zinc-500">
-          No measured values are recorded for this checkpoint yet.
-        </p>
-      </section>
+      <CollapsibleSection id="gates" title="Gate report" storageKey="poe2-build-gate-open">
+        <p className="mt-3 text-xs text-zinc-500">No measured values are recorded for this checkpoint yet.</p>
+      </CollapsibleSection>
     );
   }
   const failures = gateChecks.filter((gate) => !gate.passed).length;
   const gateState = gateChecks.length === 0 ? 'not-evaluated' : failures === 0 ? 'pass' : 'fail';
   return (
-    <section className={panelClass} data-testid="poe2-measured-values" data-gate-state={gateState}>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className={sectionHeading}>Gate report · measured values</h3>
-        {gateState === 'pass' && (
-          <span className="rounded border border-emerald-500/40 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-emerald-300">
-            all gates met
+    <CollapsibleSection
+      id="gates"
+      title="Gate report"
+      storageKey="poe2-build-gate-open"
+      summary={
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-zinc-500">
+          <span className={gateState === 'pass'
+            ? 'rounded border border-emerald-500/40 bg-emerald-500/10 px-1.5 py-0.5 uppercase tracking-wide text-emerald-300'
+            : gateState === 'fail'
+              ? 'rounded border border-rose-500/40 bg-rose-500/10 px-1.5 py-0.5 uppercase tracking-wide text-rose-300'
+              : 'rounded border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 uppercase tracking-wide text-amber-300'}>
+            {gateState === 'pass' ? 'pass' : gateState === 'fail' ? 'fail' : 'not evaluated'}
           </span>
-        )}
-        {gateState === 'fail' && (
-          <span className="rounded border border-rose-500/40 bg-rose-500/10 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-rose-300">
-            {failures} gate {failures === 1 ? 'failure' : 'failures'}
-          </span>
-        )}
-      </div>
+          <span>Hit DPS <span className="text-zinc-200">{measurements.hitDps === undefined ? '—' : formatMetric('hitDps', measurements.hitDps)}</span></span>
+          <span>Life <span className="text-zinc-200">{measurements.life === undefined ? '—' : formatMetric('life', measurements.life)}</span></span>
+        </span>
+      }
+    >
+      <div data-testid="poe2-measured-values" data-gate-state={gateState}>
       <p className="mt-1 text-xs text-zinc-500">
         From the selected checkpoint's validated report; not authored.
       </p>
@@ -313,7 +316,8 @@ function Poe2MeasuredValues({ checkpoint }: { checkpoint: Poe2CheckpointEvidence
           </tbody>
         </table>
       </div>
-    </section>
+      </div>
+    </CollapsibleSection>
   );
 }
 

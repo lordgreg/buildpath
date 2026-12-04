@@ -151,7 +151,8 @@ describe('PoE 2 stage panel', () => {
     expect(text).toContain("Hexer's Robe");
     expect(text).toContain('+1 to Level of all Spell Skills');
     expect(text).toContain('+80 to maximum Life');
-    expect(text).toContain('Gate report · measured values');
+    expect(text).toContain('Gate report');
+    expect(host.querySelector<HTMLDetailsElement>('#gates')?.open).toBe(false);
     expect(text).toContain('112.66');
     expect(text).toContain('1023');
     expect(text).toContain('95');
@@ -198,7 +199,7 @@ describe('PoE 2 stage panel', () => {
     expect(text).toContain('Maximum life ≥ 1000');
     expect(text).toContain('measured 1023');
     expect(text).toContain('Hit DPS ≥ 200');
-    expect(text).toContain('1 gate failure');
+    expect(text).toContain('fail');
     const measured = host.querySelector('[data-testid="poe2-measured-values"]');
     expect(measured?.getAttribute('data-gate-state')).toBe('fail');
     expect(measured?.querySelector('[data-metric="life"]')?.textContent).toContain('1023');

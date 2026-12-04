@@ -304,10 +304,16 @@ export default function Poe2TreeThumbnail({
     );
   }
 
-  const byId = new Map(geometry.nodes.map((node) => [node.id, node]));
-  const positioned = geometry.nodes.filter((node) => node.x !== null && node.y !== null);
+  // Ascendancy trees are separate trees in-game; keep their nodes exclusively
+  // in the dedicated ascendancy panel rather than duplicating them at the rim.
+  const passiveNodes = geometry.nodes.filter((node) => !isAscendancyNode(node));
+  const allNodesById = new Map(geometry.nodes.map((node) => [node.id, node]));
+  const byId = new Map(passiveNodes.map((node) => [node.id, node]));
+  const positioned = passiveNodes.filter((node) => node.x !== null && node.y !== null);
+  const passiveEdges = geometry.edges.filter(([from, to]) => byId.has(from) && byId.has(to));
   const unpositionedAllocated = nodes
-    .filter((id) => byId.get(id)?.x == null || byId.get(id)?.y == null)
+    .filter((id) => !allNodesById.get(id)?.ascendancyName &&
+      (byId.get(id)?.x == null || byId.get(id)?.y == null))
     .map((id) => ({ id, name: byId.get(id)?.name ?? geometry.unpositionedNodes.find((node) => node.id === id)?.name ?? '' }));
   const { minX, minY, maxX, maxY } = geometry.bounds;
   const width = Math.max(1, maxX - minX);
@@ -432,7 +438,7 @@ export default function Poe2TreeThumbnail({
           }
         }}
       >
-        {geometry.edges.map(([from, to]) => {
+        {passiveEdges.map(([from, to]) => {
           const a = byId.get(from);
           const b = byId.get(to);
           if (a?.x === null || a?.y === null || b?.x === null || b?.y === null ||
@@ -531,15 +537,28 @@ export default function Poe2TreeThumbnail({
         >All</button>
       </div>
       <figcaption className="text-xs text-zinc-500">
-        Allocated nodes and their connecting paths are highlighted. {previousNodes !== undefined
-          ? 'Green is new, red is refunded, and gold remains allocated. '
-          : 'Gold nodes are allocated at this checkpoint. '}
-        Weapon-set membership uses outline patterns; ascendancy allocations use diamond markers. Coordinates and connections come from the pinned PoB2 tree.
+        Allocated nodes and their connecting paths are highlighted. Coordinates and connections come from the pinned PoB2 tree.
       </figcaption>
-      <StageLegend comparison={previousNodes !== undefined} />
-      {weaponSetAssignments && <WeaponSetLegend />}
-      <div role="group" aria-label="Tree node marker legend" className="flex flex-wrap gap-3 text-xs text-zinc-300">
-        <AscendancyLegendMarker />
+      <div className="grid gap-3 rounded-lg border border-ink-700 bg-ink-900/50 p-3 sm:grid-cols-2">
+        <div>
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Allocation</p>
+          <div className="flex flex-wrap gap-3 text-xs text-zinc-300">
+            <StageLegend comparison={previousNodes !== undefined} />
+          </div>
+        </div>
+        <div>
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Node type</p>
+          <div role="group" aria-label="Tree node marker legend" className="flex flex-wrap gap-3 text-xs text-zinc-300">
+            <span><i aria-hidden="true" className="mr-1 inline-block h-3 w-3 rounded-full border border-zinc-400 align-middle" />Passive</span>
+            <span><i aria-hidden="true" className="mr-1 inline-block h-3 w-3 rotate-45 border border-amber-300 align-middle" />Ascendancy · separate tree</span>
+          </div>
+        </div>
+        {weaponSetAssignments && (
+          <div className="sm:col-span-2">
+            <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Weapon sets</p>
+            <WeaponSetLegend />
+          </div>
+        )}
       </div>
       {unpositionedAllocated.length > 0 && (
         <ul aria-label="Allocated nodes without map coordinates" className="text-xs text-zinc-400">

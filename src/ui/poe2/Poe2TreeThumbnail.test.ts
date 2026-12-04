@@ -38,7 +38,8 @@ const geometry = treeGeometryJson as unknown as {
   nodes: readonly FixtureNode[];
   edges: readonly [string, string][];
 };
-const positioned = geometry.nodes.filter((node) => node.x !== null && node.y !== null);
+const positioned = geometry.nodes.filter((node) =>
+  node.x !== null && node.y !== null && !node.ascendancyName);
 const [first, second, third] = positioned;
 const mounted: Array<{ host: HTMLDivElement; root: Root }> = [];
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
@@ -343,8 +344,8 @@ describe('PoE 2 rendered passive tree interaction', () => {
       positioned.find((node) =>
         !node.notable && !node.keystone &&
         (node.name.toLowerCase().includes('mastery') ||
-          (node.classesStart?.length ?? 0) > 0 ||
-          Boolean(node.ascendancyName)))!,
+          (node.classesStart?.length ?? 0) > 0) &&
+        !node.ascendancyName)!,
     ];
     const host = await mountTree({ nodes: nodes.map((node) => node.id) });
 
@@ -390,15 +391,14 @@ describe('PoE 2 rendered passive tree interaction', () => {
     expect(marker(third!.id).getAttribute('fill')).toBe('#ef6b73');
   });
 
-  it('renders an allocated ascendancy as a diamond with its accessible legend', async () => {
-    const ascendancy = positioned.find((node) => node.ascendancyName);
+  it('omits ascendancy-owned nodes from the passive tree; they have their own panel', async () => {
+    const ascendancy = geometry.nodes.find((node) => node.x !== null && node.y !== null && node.ascendancyName);
     expect(ascendancy).toBeDefined();
     const host = await mountTree({ nodes: [ascendancy!.id] });
 
-    expect(host.querySelector(`[data-node-id="${ascendancy!.id}"] > rect title`)?.textContent)
-      .toContain(`ascendancy node: ${ascendancy!.ascendancyName}`);
+    expect(host.querySelector(`[data-node-id="${ascendancy!.id}"]`)).toBeNull();
     expect(host.querySelector('[aria-label="Tree node marker legend"]')?.textContent)
-      .toContain('Ascendancy node');
+      .toContain('Ascendancy · separate tree');
   });
 });
 
