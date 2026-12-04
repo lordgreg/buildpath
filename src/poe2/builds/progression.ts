@@ -52,6 +52,7 @@ function validatePoe2ProgressionInternal(
   }
 
   const input: ProgressionInput = {
+    buildId: seed.id,
     game: 'poe2',
     dataVersion: seed.gameVersion,
     scope: seed.scope,

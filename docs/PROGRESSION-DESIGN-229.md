@@ -573,15 +573,16 @@ must reject references from any other context.
   as evidence by itself.
 - `ProgressionAdapter.verifyScopeObligation(checkpoint, obligation, context)` must
   return `status: "supported"` with non-empty source/reference and the exact
-  pinned `gameVersion`, plus exact `checkpointId`, `game`, `dataVersion`, and
-  `scope`. It must establish from specialist records that this checkpoint
-  satisfies the obligation and claimed phase. A label match, unsupported
-  result, stale version, mismatched identity or missing reference is uncovered.
+  pinned `gameVersion`, plus exact `buildId`, `checkpointId`, `game`,
+  `dataVersion`, `scope`, and `obligationKey`. It must establish from
+  specialist records that this checkpoint satisfies this exact obligation and
+  claimed phase. A label match, unsupported result, stale version, mismatched
+  identity or missing reference is uncovered.
 - `ProgressionAdapter.bindCheckpoint(checkpoint, context)` must resolve the stable
   checkpoint ID in authoritative specialist artifacts and return the actual
-  state and phase plus the same checkpoint ID, game and data version. Its
+  state and phase plus the same build ID, checkpoint ID, game and data version. Its
   `phaseEvidence` must have supported status, non-empty source/reference and
-  the exact pinned version and checkpoint/context identity. The shared
+  the exact pinned version and build/checkpoint/context identity. The shared
   validator rejects a phase that only repeats the seed claim without matching
   specialist evidence, normalizes both authored and bound states and requires exact
   field equality. `references.tree` identifies the #67 tree/point-legality
@@ -594,9 +595,10 @@ must reject references from any other context.
   These are references to specialist outputs, not permission for WP2 or
   downstream code to reimplement their validators.
 - Each binding also carries a non-empty `source`. The shared result returns
-  the accepted phase/tree/loadout/measurement/scope references with checkpoint ID,
-  game and data version in `result.evidence`; downstream lifecycle code should
-  persist these references alongside its exact artifact/input hashes.
+  accepted phase/tree/loadout/measurement/scope references with build ID,
+  checkpoint ID, game and data version in `result.evidence` only when there
+  are no validation errors. Downstream lifecycle code should persist these
+  references alongside its exact artifact/input hashes.
 - The capability must fail closed (`undefined`/unsupported) unless references
   resolve to the exact ID, game, patch/data version and measured/authored
   state. The shared validator rejects contradictory normalized fields and

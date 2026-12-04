@@ -38,6 +38,7 @@ const singleRegistry: ScopeObligationRegistry = {
 
 const specialist: ProgressionAdapter = {
   bindCheckpoint: (checkpoint, context) => ({
+    buildId: context.buildId,
     checkpointId: checkpoint.id,
     game: 'poe2',
     dataVersion: '0.5.0',
@@ -48,6 +49,7 @@ const specialist: ProgressionAdapter = {
       source: 'test phase specialist',
       reference: `phase:${checkpoint.id}`,
       gameVersion: '0.5.0',
+      buildId: context.buildId,
       checkpointId: checkpoint.id,
       game: context.game,
       dataVersion: context.dataVersion,
@@ -61,10 +63,12 @@ const specialist: ProgressionAdapter = {
     source: 'reviewed PoE 2 capability',
     reference: `obligation:${obligation.key}`,
     gameVersion: '0.5.0',
+    buildId: context.buildId,
     checkpointId: checkpoint.id,
     game: context.game,
     dataVersion: context.dataVersion,
     scope: context.scope,
+    obligationKey: obligation.key,
   }),
   normalizeState: (state) => state,
   checkPrecondition: () => true,
@@ -183,10 +187,12 @@ describe('PoE 2 progression adapter', () => {
         source: 'reviewed PoE 2 capability',
         reference: 'unverified',
         gameVersion: '0.5.0',
+        buildId: context.buildId,
         checkpointId: checkpoint.id,
         game: context.game,
         dataVersion: context.dataVersion,
         scope: context.scope,
+        obligationKey: _obligation.key,
       }),
     };
     const unsupportedResult = validatePoe2Progression(seed, { registry: singleRegistry, adapter: unsupported });
@@ -195,12 +201,9 @@ describe('PoE 2 progression adapter', () => {
 
     const falsePhase = {
       ...specialist,
-      bindCheckpoint: (checkpoint: Parameters<ProgressionAdapter['bindCheckpoint']>[0]) => ({
-        ...specialist.bindCheckpoint(checkpoint, {
-          game: 'poe2',
-          dataVersion: '0.5.0',
-          scope: 'single-state',
-        })!,
+      bindCheckpoint: (checkpoint: Parameters<ProgressionAdapter['bindCheckpoint']>[0],
+        context: Parameters<ProgressionAdapter['bindCheckpoint']>[1]) => ({
+        ...specialist.bindCheckpoint(checkpoint, context)!,
         phase: 'verified-phase-does-not-match-seed',
       }),
     };
@@ -211,13 +214,15 @@ describe('PoE 2 progression adapter', () => {
       ...specialist,
       bindCheckpoint: (checkpoint: Parameters<ProgressionAdapter['bindCheckpoint']>[0],
         context: Parameters<ProgressionAdapter['bindCheckpoint']>[1]) => ({
+        buildId: context.buildId,
         checkpointId: checkpoint.id,
         game: 'poe2',
         dataVersion: '0.5.0',
         source: 'test checkpoint binder',
         phase: checkpoint.phase,
         phaseEvidence: { status: 'supported' as const, source: 'test phase', reference: 'phase', gameVersion: '0.5.0',
-          checkpointId: checkpoint.id, game: context.game, dataVersion: context.dataVersion, scope: context.scope },
+          buildId: context.buildId, checkpointId: checkpoint.id, game: context.game,
+          dataVersion: context.dataVersion, scope: context.scope },
         state: { fields: { playable: true, skill: 'Different skill' } },
         references: { tree: 'tree:actual', loadout: 'loadout:actual' },
       }),
@@ -277,13 +282,15 @@ describe('PoE 2 progression adapter', () => {
     const adapter = {
       bindCheckpoint: (checkpoint: Parameters<ProgressionAdapter['bindCheckpoint']>[0],
         context: Parameters<ProgressionAdapter['bindCheckpoint']>[1]) => ({
+        buildId: context.buildId,
         checkpointId: checkpoint.id,
         game: 'poe2',
         dataVersion: '0.5.0',
         source: 'test checkpoint binder',
         phase: checkpoint.phase,
         phaseEvidence: { status: 'supported' as const, source: 'test phase', reference: 'phase', gameVersion: '0.5.0',
-          checkpointId: checkpoint.id, game: context.game, dataVersion: context.dataVersion, scope: context.scope },
+          buildId: context.buildId, checkpointId: checkpoint.id, game: context.game,
+          dataVersion: context.dataVersion, scope: context.scope },
         state: checkpoint.state,
         references: {
           tree: `tree:${checkpoint.id}`,
@@ -298,10 +305,12 @@ describe('PoE 2 progression adapter', () => {
         source: 'test specialist',
         reference: `scope:${obligation.key}`,
         gameVersion: '0.5.0',
+        buildId: context.buildId,
         checkpointId: checkpoint.id,
         game: context.game,
         dataVersion: context.dataVersion,
         scope: context.scope,
+        obligationKey: obligation.key,
       }),
       normalizeState: (state: { fields: Readonly<Record<string, string | number | boolean | readonly string[]>> }) => state,
       checkPrecondition: () => true,
