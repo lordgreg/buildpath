@@ -10,6 +10,16 @@ const registry: ProgressionInput['registry'] = {
   ] },
 };
 const adapter: ProgressionInput['adapter'] = {
+  bindCheckpoint: (checkpoint) => ({
+    checkpointId: checkpoint.id,
+    game: 'example',
+    dataVersion: 'patch-1',
+    state: checkpoint.state,
+    references: { tree: `tree:${checkpoint.id}`, loadout: `loadout:${checkpoint.id}` },
+  }),
+  verifyScopeObligation: (checkpoint, obligation) => checkpoint.phase === obligation.phase
+    ? { status: 'supported', source: 'test specialist', reference: `scope:${obligation.key}`, gameVersion: 'patch-1' }
+    : { status: 'unsupported', source: 'test specialist', reference: `scope:${obligation.key}`, gameVersion: 'patch-1' },
   normalizeState: (state) => state,
   checkPrecondition: (condition) => condition !== 'unknown' && condition !== 'false',
   checkPlayable: (state) => state.fields.playable === true,
@@ -60,6 +70,69 @@ describe('shared progression contract', () => {
     const input = fixture();
     input.checkpoints = [input.checkpoints[0]!]; input.paths = [];
     expect(messages(input)).toContain('missing scope obligation "handoff"');
+  });
+  it('accepts a bound single-state guide without any route', () => {
+    const input = fixture();
+    input.scope = 'single-state';
+    input.checkpoints = [{
+      id: 'one-state',
+      order: 1,
+      phase: 'snapshot',
+      state: { fields: { skill: 'A', playable: true } },
+      obligations: ['snapshot'],
+    }];
+    input.paths = [];
+    input.registry = {
+      version: 1,
+      game: 'example',
+      dataVersion: 'patch-1',
+      scopes: {
+        'single-state': [{
+          key: 'snapshot',
+          phase: 'snapshot',
+          required: true,
+          source: 'registry:test',
+          applicability: 'always',
+        }],
+      },
+    };
+    expect(validateProgression(input).errors).toEqual([]);
+    expect(validateProgression(input).covered).toContain('scope:snapshot');
+  });
+  it('rejects artificial routes and unsupported scope claims for single-state guides', () => {
+    const input = fixture();
+    input.scope = 'single-state';
+    input.checkpoints = [{
+      id: 'one-state',
+      order: 1,
+      phase: 'claimed-phase',
+      state: { fields: { skill: 'A', playable: true } },
+      obligations: ['snapshot'],
+    }];
+    input.registry = {
+      version: 1,
+      game: 'example',
+      dataVersion: 'patch-1',
+      scopes: {
+        'single-state': [{
+          key: 'snapshot',
+          phase: 'verified-phase',
+          required: true,
+          source: 'registry:test',
+          applicability: 'always',
+        }],
+      },
+    };
+    input.paths = [{
+      id: 'fake-self-loop',
+      from: 'one-state',
+      to: 'one-state',
+      required: true,
+      actions: [],
+    }];
+    const result = validateProgression(input);
+    expect(result.errors).toContain('single-state scope requires exactly one checkpoint and no transitions');
+    expect(result.errors).toContain('missing scope obligation "snapshot" in phase "verified-phase"');
   });
   it('rejects unexplained deltas, backward edges, missing actions and duplicate action identities', () => {
     const input = fixture();
@@ -148,6 +221,85 @@ describe('shared progression contract', () => {
       ? { ...cp, obligations: ['start', 'handoff'] }
       : cp);
     expect(messages(input)).toContain('assigned more than once');
+  });
+  it('does not accept phase labels without supported specialist obligation evidence', () => {
+    const input = fixture();
+    input.adapter = {
+      ...adapter,
+      verifyScopeObligation: (checkpoint, obligation) => ({
+        status: checkpoint.phase === obligation.phase ? 'unsupported' : 'supported',
+        source: 'specialist',
+        reference: `scope:${obligation.key}`,
+        gameVersion: 'patch-1',
+      }),
+    };
+    const unsupported = validateProgression(input);
+    expect(unsupported.errors).toContain('scope obligation "start" has unsupported or mismatched checkpoint evidence');
+    expect(unsupported.covered).toEqual([]);
+
+    input.adapter = {
+      ...adapter,
+      verifyScopeObligation: () => ({
+        status: 'supported',
+        source: 'specialist',
+        reference: 'phase-assertion',
+        gameVersion: 'wrong-patch',
+      }),
+    };
+    expect(messages(input)).toContain('unsupported or mismatched checkpoint evidence');
+  });
+  it('fails closed when the authored checkpoint contradicts specialist-bound tree/loadout state', () => {
+    const input = fixture();
+    input.adapter = {
+      ...adapter,
+      bindCheckpoint: (checkpoint) => ({
+        checkpointId: checkpoint.id,
+        game: 'example',
+        dataVersion: 'patch-1',
+        state: { fields: { ...checkpoint.state.fields, skill: 'not-authored' } },
+        references: { tree: 'tree:actual', loadout: 'loadout:actual' },
+      }),
+    };
+    expect(messages(input)).toContain('authored state contradicts its bound specialist state');
+  });
+  it('requires measurement binding only for checkpoints that make measured claims', () => {
+    const input = fixture();
+    input.checkpoints = input.checkpoints.map((checkpoint) => ({
+      ...checkpoint,
+      measurementRequired: checkpoint.id === 'opening',
+    }));
+    input.adapter = {
+      ...adapter,
+      bindCheckpoint: (checkpoint) => ({
+        checkpointId: checkpoint.id,
+        game: 'example',
+        dataVersion: 'patch-1',
+        state: checkpoint.state,
+        references: { tree: 'tree:bound', loadout: 'loadout:bound' },
+      }),
+    };
+    expect(messages(input)).toContain('binding evidence is missing, unsupported, or mismatched');
+  });
+  it('returns a closed failure for malformed runtime input and thrown capabilities', () => {
+    expect(validateProgression(null as unknown as ProgressionInput).errors).toContain(
+      'progression checkpoints and paths must be arrays',
+    );
+    const input = fixture();
+    input.adapter = {
+      ...adapter,
+      bindCheckpoint: () => { throw new Error('specialist runtime failure'); },
+    };
+    expect(validateProgression(input).covered).toEqual([]);
+    expect(validateProgression(input).errors).toContain(
+      'progression input or specialist evidence capability threw during validation',
+    );
+    const malformedState = fixture();
+    malformedState.checkpoints = [{
+      ...malformedState.checkpoints[0]!,
+      order: Number.NaN,
+      state: { fields: { playable: true, nested: { unsupported: true } } } as never,
+    }];
+    expect(validateProgression(malformedState).errors).toContain('checkpoints contain a malformed record');
   });
   it('requires deterministic, non-overlapping route predicates and keeps invalid results uncovered', () => {
     const input = fixture();
