@@ -19,3 +19,10 @@ The pre-correction lifecycle files were overwritten by the candidate
 correction; only their baseline hashes and metrics are retained in the evidence
 sidecar. The later route-comparison run left those corrected files unchanged;
 their hashes at measurement are recorded in the route-comparison artifact.
+
+The #74 guide draft (`spark-sorceress-chronomancer-guide-draft`) and its authored 42-to-90 transition are in
+`docs/poe2/guides/spark-sorceress-chronomancer-draft.md`. It keeps the existing
+two exact PoB2 checkpoints and marks unsupported campaign availability, point
+legality, trial timing and item acquisition as blockers. Local development
+renders the draft through the shared PoE 2 guide page; draft compilation writes
+only to `.cache/poe2-builds/drafts`.

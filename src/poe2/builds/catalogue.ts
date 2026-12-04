@@ -1,4 +1,4 @@
-import type { Poe2RespecEvidence } from './types.ts';
+import type { Poe2ProgressionTransition, Poe2RespecEvidence } from './types.ts';
 
 export const POE2_PRODUCTION_VERSION = '0.5.0';
 export const POE2_POB_COMMIT = '7d6f530cbdab20389ff8bc6ba97a37ac27f74e41';
@@ -32,6 +32,8 @@ export interface Poe2BuildArtifact {
   lifecycle: 'production' | 'draft';
   id: string;
   name: string;
+  scope?: 'campaign' | 'campaign-to-endgame' | 'endgame' | 'single-state';
+  acquisitionMode?: 'league-start' | 'trade' | 'any';
   class: string;
   ascendancy: string | null;
   spirit: {
@@ -89,6 +91,7 @@ export interface Poe2BuildArtifact {
     pobCode?: string;
     notes?: string;
   }[];
+  transitions?: readonly Poe2ProgressionTransition[];
   evidence: {
     gameVersion: string;
     pobVersion: string;

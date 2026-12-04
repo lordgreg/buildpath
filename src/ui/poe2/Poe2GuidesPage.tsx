@@ -744,6 +744,9 @@ export function BuildGuide({
             <nav aria-label="Guide steps">
               <StepPicker roots={roots} step={selectedStageId} onSelect={selectStep} />
             </nav>
+            {selectedStep && build.transitions?.length ? (
+              <Poe2TransitionGuidance transitions={build.transitions} stepId={selectedStep.id} />
+            ) : null}
             {selectedStep ? (
               <Poe2StagePanel
                 key={selectedStep.id}
@@ -808,6 +811,64 @@ export function BuildGuide({
         </aside>
       </div>
     </main>
+  );
+}
+
+function Poe2TransitionGuidance({
+  transitions,
+  stepId,
+}: {
+  transitions: NonNullable<Poe2BuildArtifact['transitions']>;
+  stepId: string;
+}) {
+  const relevant = transitions.filter((transition) =>
+    transition.from === stepId || transition.to === stepId,
+  );
+  if (!relevant.length) return null;
+  return (
+    <section aria-label="Progression transitions" className="space-y-3">
+      {relevant.map((transition) => {
+        const incoming = transition.to === stepId;
+        return (
+          <article
+            key={transition.id}
+            className="rounded-lg border border-amber-700/40 bg-amber-950/10 p-4"
+            data-transition-id={transition.id}
+          >
+            <h3 className="text-sm font-medium text-amber-100">
+              {incoming ? 'Transition into this checkpoint' : 'Next transition'} · {transition.from} → {transition.to}
+            </h3>
+            <ol className="mt-3 space-y-3">
+              {transition.actions.map((action) => (
+                <li key={action.id} className="border-t border-ink-800 pt-3 first:border-0 first:pt-0">
+                  <p className="text-xs font-medium text-zinc-200">
+                    {action.evidence === 'unsupported'
+                      ? 'Not source-verified'
+                      : action.evidence === 'unmeasured'
+                        ? 'Unmeasured transition'
+                        : 'Supported transition'}
+                  </p>
+                  <ul className="mt-1 list-disc space-y-1 pl-4 text-xs leading-relaxed text-zinc-400">
+                    {action.changes.map((change) => <li key={change}>{change}</li>)}
+                  </ul>
+                  {action.preconditions.length > 0 && (
+                    <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">
+                      Before you do this: {action.preconditions.join(' ')}
+                    </p>
+                  )}
+                  {action.availability.classification === 'D' && (
+                    <p role="status" className="mt-2 text-[11px] leading-relaxed text-amber-200/80">
+                      Availability for PoE 2 {action.availability.gameVersion} is unverified.
+                      This draft does not claim the required reward, item or point is obtainable at this stage.
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </article>
+        );
+      })}
+    </section>
   );
 }
 

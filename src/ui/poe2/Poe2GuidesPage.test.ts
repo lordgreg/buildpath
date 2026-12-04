@@ -39,15 +39,15 @@ import {
 } from './Poe2GuidesPage.tsx';
 import type { Poe2BuildArtifact } from '../../poe2/builds/catalogue.ts';
 import draftIndex from '../../generated/poe2/builds/index.json';
-import draftSeed from '../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json';
+import draftSeed from '../../poe2/builds/seeds/spark-sorceress-chronomancer-guide-draft.json';
 import { selectVerifiedPoe2Builds, type Poe2BuildIndex } from '../../poe2/builds/catalogue.ts';
 import { validateDraftGuideEvidence } from '../../poe2/builds/draft-evidence.ts';
 import { DEFAULT_POE2_CATALOGUE_STATE } from './catalogueControls.ts';
-import draftReport from '../../poe2/builds/verification/spark-sorceress-chronomancer-draft.json';
-import draftInputs from '../../poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json';
-import rawDraftSeed from '../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json?raw';
-import rawDraftReport from '../../poe2/builds/verification/spark-sorceress-chronomancer-draft.json?raw';
-import rawDraftInputs from '../../poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json?raw';
+import draftReport from '../../poe2/builds/verification/spark-sorceress-chronomancer-guide-draft.json';
+import draftInputs from '../../poe2/builds/verification-inputs/spark-sorceress-chronomancer-guide-draft.json';
+import rawDraftSeed from '../../poe2/builds/seeds/spark-sorceress-chronomancer-guide-draft.json?raw';
+import rawDraftReport from '../../poe2/builds/verification/spark-sorceress-chronomancer-guide-draft.json?raw';
+import rawDraftInputs from '../../poe2/builds/verification-inputs/spark-sorceress-chronomancer-guide-draft.json?raw';
 
 const mounted: Array<{ host: HTMLDivElement; root: Root }> = [];
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
@@ -172,6 +172,10 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(markup).toContain('Passive Tree at level 42');
     expect(markup).toContain('Gear at level 42');
     expect(markup).toContain('Gems at level 42');
+    expect(markup).toContain('Next transition');
+    expect(markup).toContain('Not source-verified');
+    expect(markup).toContain('Availability for PoE 2 0.5.0 is unverified.');
+    expect(host.querySelectorAll('[data-transition-id="campaign-to-level-90-scenario"]')).toHaveLength(1);
     expect(markup).not.toContain('Inevitable Agony');
     expect(host.querySelector('details')?.open).toBe(false);
     expect(catalogue.builds).toEqual([]);
