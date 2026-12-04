@@ -33,9 +33,11 @@ interpolate performance or infer availability between them.
 
 **Recommendation:** accept this model as the design target, then implement it
 through existing PoE 2 schema, validator, gate, lifecycle, renderer and skill
-workstreams rather than a parallel pipeline. Do not change published PoE 1
-IDs, measured outputs, calibrated profiles or gate aliases as part of the
-initial implementation.
+workstreams rather than a parallel pipeline. Issue #229 owns the cross-cutting
+progression contract and integration acceptance; existing issue owners retain
+their specialized validator, calibration, lifecycle, skill and UI deliverables.
+Do not change published PoE 1 IDs, measured outputs, calibrated profiles or
+gate aliases as part of the initial implementation.
 
 ## 1. Scope and evidence boundaries
 
@@ -235,7 +237,56 @@ Transition language must distinguish deterministic requirements from
 recommendations. A required unique item with no realistic acquisition path is a
 blocker, not an ordinary upgrade suggestion.
 
-### 4.3 Relationship and identity rules
+### 4.3 Transition execution semantics
+
+A transition is an **executable ordered path**, not a prose assertion that
+valid-looking endpoints imply a valid route. Each path consists of one or more
+ordered actions. Every action records its preconditions, state changes,
+postconditions, timing and supporting evidence. The transition identifies its
+source, destination and all intermediate states where the player must act or
+play.
+
+The validator/reviewer contract should enforce these semantics:
+
+1. **Start from the exact predecessor.** Apply actions in declared order to
+   that state; do not validate from an unspecified generic leveling setup.
+2. **Check preconditions immediately before each action.** Include level or
+   campaign event, quest/reward/vendor access, attributes, resources, gear,
+   passive points, respec access and conditions established by earlier actions.
+3. **Check each resulting state.** After every separately executed action,
+   validate the resulting configuration against supported hard guards. Group
+   steps only when they are one mechanically atomic in-game operation; name
+   that boundary and cite evidence. Authors cannot declare a sequence atomic
+   merely to hide an invalid intermediate state.
+4. **Require playable-boundary validity.** Every state in which the character
+   must move, fight, enter a zone or otherwise continue play must satisfy all
+   applicable hard legality guards. If an action temporarily removes a skill,
+   weapon, attribute source or passive needed for play, the sequence is invalid
+   unless the game supports the whole sequence as one atomic operation. “Do
+   not enter combat until complete” is acceptable only for a bounded,
+   mechanically supported operation that can actually finish without combat.
+5. **Validate the destination independently.** It must match the authored
+   checkpoint and exact verification identity. Passing endpoints does not
+   validate the path.
+6. **Validate every branch.** Conditional alternatives are explicit,
+   mutually-exclusive paths, each with a decidable condition, ordered actions,
+   intermediate guards and convergence target. “If needed” is not a validated
+   branch.
+7. **Validate each fallback as a complete path.** State its selection
+   condition, prerequisites, actions, intermediate states and valid
+   destination or narrower scope. If a mandatory route has no valid fallback,
+   that promised scope is blocked.
+8. **Do not infer unseen history.** A measured checkpoint validates its
+   snapshot only. Missing intermediate inputs or unsupported preconditions
+   leave the transition unvalidated.
+
+The author must distinguish legal play states from intermediate execution
+states. Every separate action and resulting playable boundary needs sufficient
+evidence, but not every button press needs a PoB checkpoint. A transition may
+be unmeasured; it may not lack the evidence needed to establish ordered
+prerequisites and playable states.
+
+### 4.4 Relationship and identity rules
 
 - The ordered sequence belongs to the guide, but checkpoint IDs and transition
   IDs are authored identity. Never derive them from level, trigger, skill or
@@ -244,6 +295,9 @@ blocker, not an ordinary upgrade suggestion.
 - A transition may have no independent measurement. In that case it remains
   authored guidance with its own evidence status and must not borrow the
   predecessor's or successor's metrics without clear labelling.
+- Checkpoint measurement is not transition validation. Two passing endpoints
+  do not imply a valid path if any action, branch, prerequisite or intermediate
+  playable state is missing or unsupported.
 - Checkpoint order and transition connectivity are validated. A guide cannot
   jump from a later state back to an earlier one without an explicit, legal
   handoff/rebuild explanation.
@@ -252,42 +306,111 @@ blocker, not an ordinary upgrade suggestion.
 - “Full progression” means the guide scope's required meaningful coverage,
   not a fixed number of checkpoints.
 
-## 5. Meaningful coverage by scope
+## 5. Objectively enforceable coverage by scope
 
 Issue #229 suggests approximately six to eight major checkpoints for a
 full PoE 2 league-start-to-endgame guide. This is a planning hypothesis, not a
 quota, validation constant or acceptance threshold.
 
-For a full campaign-to-endgame guide, the author should consider whether the
-following **change events** warrant distinct states:
+Coverage is computed from **canonical scope obligations and mechanically
+derived authored-input obligations**, not an author-curated list, fixed
+checkpoint count or unsupported exception:
 
-1. opening setup / initial skill;
-2. early campaign after a meaningful skill, support or tree unlock;
-3. build-enabling skill, support, ascendancy or resource unlock;
-4. late-campaign setup with its actual skill/tree/gear progression;
-5. campaign completion and endgame handoff;
-6. initial maps / entry-level endgame;
-7. established mapping or a major defensive/offensive transition;
-8. targeted endgame specialization, if within the guide promise.
+1. **Versioned scope registry:** the game adapter supplies a committed,
+   version-keyed list of semantic landmarks for each supported guide scope.
+   The registry identifies required entry/endpoint and intermediate phases,
+   plus applicability conditions. Each obligation has a stable key,
+   source/version provenance and an applicability rule. The author declares
+   scope; the validator selects obligations from the registry. A seed cannot
+   delete or rename them. If a target game/version has no reviewed registry,
+   full-scope production coverage is unsupported and fails closed.
+2. **Derived change obligations:** the validator derives obligations from
+   every authored checkpoint, transition action, build/gear/skill plan and
+   player-facing progression claim. It computes normalized predecessor-to-
+   successor differences across supported state dimensions (skills, supports,
+   equipment, attributes/resources, tree/weapon sets, ascendancy and
+   scope/endgame handoff). Every changed field must be explained by an ordered
+   action or explicitly classified as a non-player-visible,
+   measurement-only difference. Every required item/skill and progression
+   claim must resolve to a transition or checkpoint. Authors cannot omit a
+   derived delta from the obligation set.
+3. **Coverage mapping:** map every scope obligation and material change to
+   either (a) a complete checkpoint or (b) an ordered, validated transition
+   with prerequisites, playable-boundary guards, availability evidence,
+   branch/fallback handling and a named destination. A transition-only mapping
+   is valid only when it does not claim a materially different playable
+   configuration. A new measured checkpoint is required for a distinct
+   performance claim or when the configuration cannot be represented by an
+   existing state.
+4. **Continuity:** construct a directed route from declared entry through all
+   mandatory obligations to the scope endpoint. Every mandatory branch reaches
+   a valid endpoint. Endpoint measurements or generic prose cannot cover a
+   missing obligation.
+5. **Evidence closure:** every mandatory action and state has an evidence
+   status. Unsupported assumptions are uncovered obligations. Optional
+   unsupported branches must be labeled unavailable and cannot support the
+   guide's core claim.
+6. **No silent exclusions:** applicability may be controlled only by
+   adapter-defined conditions or an explicitly narrower guide scope, not a
+   free-form seed exception. A declared exception records its reason and
+   evidence but cannot override a failed or uncovered mandatory obligation.
 
-This list is not a mandated eight-step staircase. Merge stages when the build
-does not materially change; split only where a player decision/state change
-matters and evidence supports it. A transition can explain several actions
-without requiring a measured checkpoint for each.
+A guide passes coverage only when all applicable obligations map to validated
+states or transitions and mandatory routes connect. It fails or remains draft
+when any obligation is missing, unsupported or unreachable. A genuinely
+unchanged build need not add a build-swap transition only when normalized
+playable state fields are identical across the interval, the derived input
+inventory has no unexplained progression action/claim, applicable scope
+obligations remain covered, and the same playable state is valid at every
+required landmark. Endpoint equality alone does not establish these
+conditions. Merely claiming “the build stays the same” does not waive coverage.
+
+An exception may narrow the advertised scope or defer a nonmandatory optional
+route. It cannot waive registry obligations, derived deltas, a failed
+transition or missing mandatory availability evidence. If patch-compatible
+evidence is missing, the affected obligation remains unsupported and the guide
+cannot claim validated coverage of it.
+
+For automation, the compiler/validator under #229 consumes a reviewed,
+versioned scope registry and derives a coverage matrix from authored sources,
+checkpoints, transition graph, normalized state deltas and evidence statuses.
+It rejects unmapped deltas, missing registry obligations, disconnected
+mandatory routes and ungrounded exclusions. Generator prose cannot override
+the result. The independent reviewer checks whether claims or source inputs
+omitted relevant game actions that are not machine-readable; such omissions
+are a documented limit of deterministic validation, not an author exception or
+automatic pass.
 
 | Guide scope | Coverage expectation |
 |---|---|
-| Campaign-only | Start state and all material campaign transitions through the stated endpoint; no endgame checkpoints required. |
-| Endgame-only | Explicit entry assumptions, a valid starting setup, and transitions within the advertised endgame investment/progression range. Do not imply it is a leveling guide. |
-| Campaign-to-endgame | Campaign route, material skill/build switches, campaign completion handoff, and each materially distinct promised endgame stage. Explain any intentionally omitted interval. |
-| Specialized one-state guide | Scope and prerequisites must make clear why a single snapshot is enough; do not label it full progression. |
+| Campaign-only | Declare start assumptions and campaign endpoint; cover applicable campaign landmarks and all material change events. No endgame obligation is implied. |
+| Endgame-only | Declare and validate entry state/gear assumptions; cover material transitions and investment states within advertised endgame scope. Do not imply leveling coverage. |
+| Campaign-to-endgame | Cover campaign landmarks and changes, campaign handoff, then all material transitions/endgame states promised by the guide. |
+| Specialized one-state guide | Explicitly narrow the promise to that state and its prerequisites. It is not full progression; verify the assumptions and state. |
 
-Exceptions are valid when the guide has a deliberately narrower scope, the
-build genuinely remains stable, a transition is optional/conditional, or
-patch-compatible evidence is missing. Exceptions must be explicit and must
-not turn a missing mandatory journey segment into a verified full guide.
+## 6. Availability evidence hierarchy
 
-## 6. Shared contract versus game-specific adapter
+Every mandatory league-start action needs target-patch evidence for the
+player's assumed mode. “In PoB,” “on a trade site,” or “a competitor guide says
+so” does not establish campaign availability.
+
+| Class | Meaning | Evidence needed | Mandatory league-start use |
+|---|---|---|---|
+| **A — Deterministic acquisition** | Guaranteed, repeatable in-scope route by the stated stage, without trade or random-drop dependence. | Patch-pinned official/game data or reproducible in-game quest/vendor/reward evidence, with prerequisites and timing. | **Acceptable** when the source establishes target-patch mechanics and the route is reachable in the declared mode. |
+| **B — Conditional deterministic acquisition** | Guaranteed only after an explicit choice, quest, reward, vendor unlock, craft or earlier branch. | Class A source plus condition, order, cost/resources and mutually exclusive choices. | **Acceptable only if** attainable on the mandatory route, stated before use, validated in order, and any claimed alternative/fallback is complete. |
+| **C — Trade-dependent acquisition** | Purchasable but dependent on another player or market. | Dated, target-patch trade evidence and explicit trade-mode assumptions; this proves a trade route only. | **Not acceptable as a mandatory league-start dependency.** May support an explicitly trade-only optional route or separately scoped trade endgame state. |
+| **D — Unsupported assumption** | Missing, stale, version-incompatible, anecdotal without provenance, or does not show the claimed stage/mode. Includes unverified drops/vendor stock and imported later-patch guide claims. | No sufficient evidence for the claim. | **Unacceptable** for a mandatory route or production claim. Remove the dependency, produce acceptable evidence, or block/narrow scope. |
+
+Evidence records source, patch/version, retrieval date where relevant,
+acquisition mode, prerequisites and the exact claim supported. Random drops
+are not deterministic. Crafting is conditional if its inputs/timing are
+conditional. Market presence proves a trade route, not a league-start
+guarantee. Later-patch sources may inspire research but do not support an older
+pin without compatible evidence. These classes concern acquisition, not build
+strength. Unsupported required availability leaves the transition
+unvalidated; PoB cannot elevate it to Class A or B.
+
+## 7. Shared contract versus game-specific adapter
 
 | Shared progression concept | Game-specific mechanics/data/policy |
 |---|---|
@@ -304,11 +427,11 @@ universal “level range,” passive-budget formula or performance floor. Game
 adapters answer what a valid state and transition mean for that game/version.
 Unknown adapter capability is not “valid by default.”
 
-## 7. Stage-aware validation design
+## 8. Stage-aware validation design
 
 The following is a design inventory; it does not redefine #67 or #68.
 
-### 7.1 Hard structural and legality guards
+### 8.1 Hard structural and legality guards
 
 Fail closed for production when a supported guard fails or an essential
 production claim depends on unavailable evidence:
@@ -331,7 +454,7 @@ If a guard is not implemented or the pinned data cannot establish it, report a
 blocking evidence gap for the affected production claim. Do not mark the
 unsupported check as passed.
 
-### 7.2 Performance/readiness gates
+### 8.2 Performance/readiness gates
 
 Damage, defense/max hits, resistance, resource sustain and gameplay capability
 remain separate from structural validity. They may use only metrics supported
@@ -345,7 +468,7 @@ Every result names checkpoint, game/version, gate profile and provenance.
 - A gate pass, deterministic grade and editorial rating remain separate
   concepts.
 
-## 8. Gap assessment
+## 9. Gap assessment
 
 ### Spark Chronomancer draft
 
@@ -386,7 +509,39 @@ candidate/draft lifecycle until #67, #68, #69 and independent review pass.
   ensure shared step IDs, gate aliases, generated bytes and reports remain
   unchanged. Do not use these examples to declare all PoE 1 guides complete.
 
-## 9. Reuse, changes and dependencies
+## 10. Ownership, reuse, changes and dependencies
+
+### Issue ownership and dependency direction
+
+Issue #229 owns the cross-cutting semantic contract and its generic
+implementation: the versioned scope-obligation registry, authored transition
+representation, mechanically derived coverage matrix, ordered-path and
+exception validation, availability evidence vocabulary, cross-game regression
+tests, audit findings, compatibility requirements and integrated acceptance.
+These checks consume specialist adapter results; they do not reimplement
+game-specific legality or calibration. The central coverage deliverable has an
+explicit owner in #229 rather than being deferred to a future assignment.
+
+| Issue | Owns | Does not own here |
+|---|---|---|
+| **#229** | Cross-game policy; shared transition data contract; versioned scope-obligation registry; generic count-independent coverage and ordered-path validator; availability evidence classification; PoE 1 generator/reviewer alignment and cross-game regression tests; pilot audit and integrated acceptance. | Game-specific tree/point legality, calibrated thresholds, artifact lifecycle, PoE 2 skill implementation or UI rendering. |
+| **#67** | PoE 2 measured tree identity/topology, game point budgets/awards, ascendancy and weapon-set legality, supported respec and ordered checkpoint tree checks, evidence-backed route comparisons. | Generic guide coverage graph, transition content, item/gem acquisition proof, performance calibration. |
+| **#68** | PoE 2 loadout/gem/resource checks within its defined scope and game-version gate calibration; unsupported metrics and acquisition assumptions relevant to gates. | Cross-game progression semantics, transition graph/coverage validator, PoE 1 threshold changes. |
+| **#69** | Game-specific commands/lifecycle, exact artifact/input/report provenance, draft/production separation, stale evidence and promotion safeguards. | Deciding whether a journey is complete or an acquisition claim acceptable. |
+| **#70** | PoE 2 generator and independent-reviewer skill changes: plan/check #229's accepted contract, gather evidence, report gaps and respect game boundaries. | Deterministic machine validation or calibration; skill prose cannot substitute for #67/#68/#69. |
+| **#71** | Player-facing rendering/navigation of authored progression and artifact-bound evidence. | Progression policy, authoring, validation, or a parallel progression model. |
+
+Dependency direction is acyclic: #229 defines the shared contract from #66's
+existing checkpoint model; #67 and #68 independently supply game-specific
+guard/gate outcomes; #69 binds available outcomes into lifecycle evidence;
+#70 and #71 consume the accepted contract and bound results. #67/#68 do not
+depend on #229 implementation. #69 may continue gate-independent lifecycle
+work before upstream checks finish, but production promotion consumes all
+required results. #70/#71 can prepare against the accepted model; verified
+production claims remain dependent on authoritative outcomes. The Spark pilot
+and integrated acceptance under #229 depend on applicable specialist outputs.
+If a scope is already closed or an active PR conflicts, create a narrow
+follow-up rather than duplicate or reopen work by implication.
 
 ### Reuse
 
@@ -401,34 +556,41 @@ candidate/draft lifecycle until #67, #68, #69 and independent review pass.
 
 ### Changes required later (not made in this PR)
 
-1. Adopt the two-level semantics in docs and both generator/reviewer policies.
-2. Extend the PoE 2 progression model to represent transition instructions and
-   evidence without pretending every transition is a PoB checkpoint.
-3. Add deterministic checks for scope-appropriate coverage, unique ordered
-   IDs, reachable/valid triggers, transition links, prerequisites and
-   supported availability evidence.
-4. Distinguish machine-checkable guards from unavailable/uncalibrated checks in
-   validation output.
-5. Render checkpoint purpose, current goal, changed state, prerequisite,
-   “when not to switch,” fallback and evidence status through #71.
-6. Author a Spark pilot only after target-patch evidence is available; preserve
-   existing two measured states and never create synthetic interpolated
-   measurements.
-7. Add regression tests for both PoE 1 seeds and PoE 2 campaign-only,
-   endgame-only and full-scope journeys; assert unchanged PoE 1 outputs absent
-   explicit approval.
+1. Implement shared coverage/transition semantics and generic ordered-path
+   validation under #229; do not duplicate them in #67 or #68.
+2. Extend the canonical authored model with transition data under #229, using
+   #66's checkpoint identity. #67/#68 validate only their respective
+   game-specific mechanics; #69 binds outcomes to lifecycle evidence.
+3. Keep #229's generic checks explicit about unsupported adapter results:
+   intermediate play states, prerequisites, alternatives, fallbacks and
+   mandatory availability must not pass by default.
+4. Have #70 encode PoE 2 generation and independent-review procedures from
+   accepted policy; machine outcomes remain authoritative. #229 aligns the
+   PoE 1 generator/reviewer skills within its original cross-game scope.
+5. Have #71 render authored goals, transitions, prerequisites/fallbacks and
+   bound evidence.
+6. Author a Spark pilot only with target-patch evidence; preserve the two
+   measured states and never interpolate metrics. Add regression coverage for
+   both PoE 1 examples and PoE 2 narrow/full scopes; assert unchanged PoE 1
+   outputs absent explicit approval.
 
-### Dependencies and active work
+### Latest dependencies and active work (reconciled 2026-12-04)
 
 - **#66 (closed):** provides PoE 2 schema and progression checkpoint support.
-- **#67 (open):** owns measured tree/progression legality, budgets and route
-  comparisons. It is an essential guard dependency.
-- **#68 (open):** owns PoE 2 gate calibration and evidence-backed thresholds.
-- **#69 (open):** owns draft/production artifact lifecycle; full promotion must
-  remain blocked until relevant checks pass.
-- **#70 (open), PR #193 (draft):** owns PoE 2 skill scope and offline
-  validation. Skill edits here would overlap; this PR avoids them.
-- **#71 (open, under #45):** owns guide rendering; transition UX belongs there.
+- **#67 (open/In Progress):** PR #228 is merged. PR #230 is open/draft and
+  records pinned point accounting; game/legal point budgets and route
+  comparison remain. #67 owns tree/progression legality, not shared
+  transition/coverage policy.
+- **#68 (open/In Progress):** owns PoE 2 gate calibration. This design adds no
+  thresholds and does not pre-empt calibration.
+- **#69 (open/In Progress):** PR #231 is open/draft for draft-output isolation.
+  #69 owns lifecycle/provenance, not progression completeness.
+- **#70 (open/In Progress), PR #193 (open/draft):** owns skill procedures and
+  validation. This PR changes no skill files and assigns machine checks to
+  their canonical implementation owner.
+- **#71 (open/In Review, under #45):** PR #227 is merged and delivers a
+  rendering/presentation slice; production-bound rendering remains. Transition
+  UX belongs here, while authored policy and validation do not.
 - **#44 and #45:** parent infrastructure and guides/catalogue.
 - **#39 (closed):** PoE 1 benchmark precedent and regression context, not a
   reason to rewrite measured builds.
@@ -436,63 +598,62 @@ candidate/draft lifecycle until #67, #68, #69 and independent review pass.
 - **Open PR #221:** browser evidence for the Spark guide; no files from it are
   changed here.
 
-Implementation should be sequenced so the canonical contract informs #67/#68
-without editing their active branches. Changes should be merged through their
-owners' normal branches and reviewed against latest master. This document is a
-separate documentation-only branch.
+PR #232 is based on latest master `6166fc6` at this reconciliation. PRs #193,
+#221, #230 and #231 remain separate active branches and are not changed here.
+The design is an upstream contract, not a blocking code dependency requiring
+cherry-picks into those branches. Specialist owners adopt the accepted
+semantics through their normal work. The generic coverage implementation is
+explicitly assigned to #229.
 
-## 10. Proposed implementation phases
+## 11. Proposed implementation phases
 
-1. **Contract adoption:** review this proposal with #67, #68, #69, #70 and
-   #71 owners; settle terminology, coverage policy and evidence-state behavior.
-   No schema change before that alignment.
-2. **PoE 2 model and validators:** add transition semantics to the existing
-   PoE 2 authored model; enforce identity/order/connectivity/scope and
-   stage-specific supported hard guards. Keep unsupported checks explicitly
-   blocking.
-3. **Policy and skill alignment:** update PoE 1/PoE 2 generator and independent
-   reviewer instructions; validate skill contracts without overlapping PR
-   #193, and preserve PoE 1 semantics.
-4. **Spark pilot evidence:** collect target-patch-compatible unlock,
-   availability and tree evidence; author supported checkpoints/transitions.
-   Do not interpolate metrics. Keep draft until #67/#68/#69 plus review pass.
-5. **Guide UX and regression:** implement through #71; test a full journey and
-   valid narrow-scope guides; verify PoE 1 identifiers, verified outputs,
-   aliases and reports are unchanged.
-6. **Production readiness:** run the complete pinned validation/calibration,
-   build, typecheck and test workflow; independent reviewer checks usability
-   and evidence before any promotion.
+1. **Contract and shared model (#229):** finalize policy, versioned scope
+   registry, transition fields, derived coverage matrix, graph semantics,
+   availability evidence and generic regression tests. This work uses #66's
+   checkpoint model and does not wait for #67/#68.
+2. **Specialist outcomes (#67/#68/#69):** complete game-specific tree/loadout
+   legality, calibrated gates and evidence lifecycle independently; keep
+   interfaces explicit and reuse canonical outputs.
+3. **Skills and UI (#70/#71):** adopt the accepted policy for PoE 2 generation
+   and review (#70), and render authored transitions/statuses (#71). #229
+   aligns PoE 1 skills and verifies cross-game compatibility.
+4. **Spark pilot (#229 with specialist evidence):** collect target-patch
+   availability/tree evidence; author supported checkpoints/transitions.
+   Never interpolate metrics. Keep draft until #67/#68/#69 and independent
+   review pass.
+5. **Production readiness:** test full and narrow scopes, ordered intermediate
+   states, branches/fallbacks and unchanged PoE 1 IDs/outputs/aliases; run
+   pinned validation, calibration, build, typecheck and tests.
+6. **Independent acceptance:** review usability and evidence before promotion.
 
-## 11. Decisions and open questions
+## 12. Decisions and open questions
 
 ### Recommended decisions
 
 - Adopt checkpoints and transitions as distinct authored concepts.
-- Define minimum coverage by promised guide scope and material change events,
-  not by an exact checkpoint count.
+- Enforce versioned scope obligations, mechanically derived state changes,
+  transition-graph continuity and evidence closure; do not use fixed counts or
+  unauditable “stable build” exceptions.
 - Keep transition prose/data authored; do not generate transitions from
   triggers or infer player actions from checkpoint deltas alone.
-- Require evidence status and availability support for mandatory transitions.
+- Require Class A or qualifying Class B availability evidence for mandatory
+  league-start transitions; Class C is optional trade-only, and Class D blocks.
 - Keep all game-specific mechanics, point rules, thresholds and version pins in
   their game adapters.
 - Preserve existing PoE 1 IDs and outputs while adding coverage or validation.
 
 ### Questions for implementation owners
 
-- Which current PoE 2 `progression` entries should remain checkpoint-only, and
-  what smallest additive representation cleanly models transition records?
 - Which target-patch sources can establish PoE 2 quest/vendor/reward and
   stage-obtainability facts reproducibly?
-- Should an unsupported mandatory transition make all production promotion
-  fail, or can a narrowly scoped guide avoid it by declaring a restricted
-  scope? The recommendation is to block only claims within the unsupported
-  scope and require explicit scope boundaries.
+- Which operations are genuinely atomic in each game, and what evidence can
+  establish that a temporary invalid state cannot occur during required play?
 - What exact guide UX is feasible within #71 without duplicating existing
   skill, tree and equipment panels?
 - Which current PoE 1 seeds fail the proposed coverage audit beyond the two
   positive regression examples?
 
-## 12. Verification record
+## 13. Verification record
 
 This document is based on source review at the pinned revision and public page
 inspection. No code, schemas, validators, skills, build seeds, generated
@@ -512,8 +673,8 @@ claimed.
 - PoE 2 Spark seed, schema, types, catalogue/draft evidence, loadout validation,
   calibration proposal and Spark progression research docs
 - Generator/reviewer skills for both games
-- GitHub issues #39, #44, #45, #66–#71, #151, #212, #214 and #220; active PRs
-  #193 and #221
+- GitHub issues #39, #44, #45, #66–#71, #151, #212, #214, #220 and #229;
+  active PRs #193, #221, #230, #231 and #232; merged PRs #227 and #228
 
 ### Not verified
 
