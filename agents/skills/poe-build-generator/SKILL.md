@@ -286,8 +286,24 @@ acceptance criteria (section 13) hold.
 
 ## 8. Steps and checkpoints
 
-If the ExileFoundry repo defines checkpoint ids and counts (the public site describes six
-checkpoints), use exactly those. Otherwise use this spine, then insert swap checkpoints:
+Progression is two authored things, and they are not interchangeable
+(`docs/PROGRESSION-DESIGN-229.md` §§4-6):
+
+- **Major checkpoints** are complete build snapshots with stable authored ids. They carry the
+  tree, skills, supports, gear, attributes and ascendancy of that point. A step marked
+  `measure: true` gets its own PoB checkpoint and gate report; editorial/unmeasured steps do not.
+  They may show another step's metrics only when explicitly labelled as borrowed, per
+  `docs/STEPS.md`. A checkpoint's measurement validates that snapshot only. A checkpoint id is
+  identity: never derive it from a level, trigger, skill or item, and never rename one because a
+  trigger moved.
+- **Transitions** are the ordered instructions that take the player from one checkpoint to the
+  next. They may be authored guidance without their own PoB snapshot, and they never borrow a
+  neighbour's numbers without labelling which step those numbers belong to.
+
+If the ExileFoundry repo defines checkpoint ids and counts, use exactly those: read the seed's
+authored `steps` and the compiled build JSON, not a remembered number. Counts are per guide and
+may differ (the reviewed PoE 1 guides author eight steps); there is no six- or eight-state rule,
+and no level interval creates a step. Otherwise use this spine, then insert swap checkpoints:
 
 | Step | Scope | Default level |
 |------|-------|---------------|
@@ -300,17 +316,48 @@ checkpoints), use exactly those. Otherwise use this spine, then insert swap chec
 Phases map to steps: leveling = steps 1-2, maps = steps 3-4, pinnacle = step 5 (swap checkpoints inherit the phase they sit in).
 Levels, lab timing and the pinnacle list are defaults to verify for the version. Insert a swap
 checkpoint whenever a main skill swaps, a key support becomes available, weapon or gear swaps,
-ascendancy points are gained, the tree is rerouted or a defence layer comes online. Merge
-steps that change nothing measurable.
+ascendancy points are gained, the tree is rerouted or a defence layer comes online; inserting one
+never renames an existing id. Merge steps that change nothing measurable.
 
 Passive point budget per step = level - 1 + quest points obtained by that progress, checked by
 the script. Reference defaults used by earlier ExileFoundry work: 40, 88, 103, 113, 118 for steps
 1-5 (118 includes all 24 quest points); verify against PoB.
 
+### Transition path
+
+A transition is an executable, ordered path between the exact source and destination checkpoints,
+not a claim that two valid endpoints are connected. It must:
+
+1. Start from the predecessor snapshot; never validate from an unnamed generic leveling state.
+2. List the player's actions in order: skill or support swap, gear or stat change, passive
+   allocation or respec, weapon-set or ascendancy change, campaign handoff.
+3. Check each action's prerequisites immediately before it: level or campaign event,
+   quest/vendor/reward access, gems, sockets and links, attributes, gear, passive points, respec
+   access, and conditions created by earlier actions.
+4. Keep every state in which the player must fight or move legal and playable. Group actions only
+   when the game performs them as one atomic operation; never group them to hide an invalid
+   intermediate.
+5. Mark each action mandatory or optional with a deterministic selection condition. "If needed"
+   is not a condition.
+6. Give a "do not switch yet" rule when the swap is worse before a prerequisite lands, and a
+   complete fallback path when a prerequisite is unmet: selection condition, actions, playable
+   states, valid destination or explicitly narrower scope.
+7. Name the state dimensions that change (gems, tree, gear, attributes, resources, ascendancy) so
+   the next checkpoint's delta is explained.
+8. Record the evidence status. A transition may stay `UNMEASURED`; it may not lack the evidence
+   for its order, prerequisites and playable states. Endpoint gates, the deterministic grade and
+   editorial ratings are separate evidence and never verify the path.
+
+Every mandatory branch reaches the applicable scope endpoint and converges with the alternatives;
+no mandatory obligation is silently skipped, and a required item with no realistic acquisition
+path is a blocker, not a recommendation. A measured checkpoint validates its own snapshot only.
+Coverage is the scope's meaningful obligations, not a fixed checkpoint count.
+
 Each step uses `references/step-template.md` and defines: target level or milestone, main skill,
 supports, tree changes, ascendancy requirements, gear and weapon requirements, gem acquisition,
-transition instructions (what changes, when, why, prerequisites, what happens if unmet),
-expected PoB statistics, gates, optimization opportunities, grade, known limitations.
+transition instructions (source, destination, ordered actions, prerequisites, mandatory or
+optional, do not-switch-yet, fallback, evidence status), expected PoB statistics, gates,
+optimization opportunities, grade, known limitations.
 A step must be a playable snapshot: never combine a level 90 tree with level 40 gear.
 Each step starts from the previous accepted build, so swaps are real deltas. Document every
 item, quest or passive the player must have.
@@ -362,6 +409,10 @@ Normalization rules (0-100). The LLM supplies only facts (booleans and counts) i
 - Playability = 100 x share true: mana sustainable, reservation fits, config flags all sourced, APM fits the stated playstyle.
 - Tree efficiency = 100 x share true: points used within budget, no unused keystone or dead
   travel node, attribute needs met without detours.
+
+The Progression facts record that the authored material exists; they do not validate a transition
+path, and a `PASS` grade is not route evidence. Keep the category score, the per-step gates and
+the editorial ratings separate from the §8 transition check.
 
 Availability and validity checks enter as 0/1 gates (value 1, target 1). Weighted score = sum(category x
 weight); grade = score / 10, one decimal. A hard-gate failure caps the grade at 4.0 and sets the
@@ -443,7 +494,8 @@ Without a writable filesystem, return BUILD.md plus the blueprint as one JSON bl
 overview; requirements and assumptions; architecture; recommended ascendancy and
 alternatives; leveling, mapping and pinnacle skills; supports; gem acquisition; passive tree
 alternatives and recommended tree; gear and weapon progression; leveling, lab, mapping and
-pinnacle instructions; all checkpoints; swap timeline table; gates and results; PoB
+pinnacle instructions; all checkpoints; transition table (source, destination, ordered actions,
+prerequisites, mandatory or optional, fallback, evidence status); gates and results; PoB
 calculations with provenance; step grades; editorial ratings with status, confidence and
 comparator (ExileFoundry only); optimization summary; final review; known
 weaknesses; PoB import codes or links. Mark every number `VERIFIED`, `PROPOSED`,
