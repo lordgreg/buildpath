@@ -122,6 +122,11 @@ Run existing release checks and record exact revision, PoB2 output and GO/FIX/ST
 
 ## Issue #112: [Assets] Retrieve and maintain permitted game assets (PoE1 and PoE2)
 
+**Reset-v2 scheduling note (2026-12-05):** #112 remains an active P0 track under #111 and should proceed concurrently with #69 game-data refresh, subsequent #70/#74 guide authoring and PoE2 filter development, not as optional post-build polish. Coordinate one shared versioned game/patch/asset-ID mapping and existing registry/resolver rather than fetching art separately per build or filter. Work in a separate branch/worktree from PR #251, with explicit file ownership. Finish #251's human UI acceptance first without mixing an asset-acquisition diff into that PR. No image dependency for correct loot-filter generation.
+
+**Order of work:** (1) audit per-source/per-operation rights and record precise allowed/unknown/no-go decisions in docs/ASSET-LICENSING.md; (2) map legitimate official version-pinned tree exports, documented item image references and permissible metadata to stable PoE1/PoE2 identifiers; (3) use permitted images in shared guide/catalogue/gem/gear/tree UI via #122/#135, neutral placeholder otherwise; (4) verify deterministic weekly/manual refresh, game isolation, no public unauthorized artwork, and last-good retention. Keep source/operation permission checks for display, remote embedding, caching, conversion and redistribution separate. Prior poe.ninja approval covers only derived economy tiers, not art. Neither official export publication nor general wiki CC licenses automatically clear GGG artwork. #112 remains open until its acceptance is fully met. Coordinate explicit #69 and build/filter consumers without introducing duplicate asset infrastructure.
+
+
 Read AGENTS.md, PLAN.md, PLAN-BUILDS.md and the linked issue. Inspect current master and existing work first. KISS: minimal complete change, reuse current architecture, no unrelated refactor or speculative edge cases. Optional orchestration only for disjoint work with clear file ownership and a single integrator. Run relevant tests, typecheck/build where applicable, report exact evidence and blockers. One independent review only where required; resolve material findings, no review loops. Open/update a focused PR; do not merge.
 
 Maintain a permitted, patch-aware game asset catalogue.
