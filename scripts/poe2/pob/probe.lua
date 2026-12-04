@@ -68,9 +68,42 @@ local ok, failure = pcall(function()
         if not gem.gemData then
           unsupported[#unsupported + 1] = "unresolved enabled gem: " .. tostring(gem.nameSpec)
         else
+          local grantedEffect = gem.gemData.grantedEffect
+          local level = tonumber(gem.level)
+          local levelData = grantedEffect and grantedEffect.levels and grantedEffect.levels[level]
+          local requiredLevel = tonumber(gem.reqLevel) or (levelData and tonumber(levelData.levelRequirement))
+          if not level or not requiredLevel then
+            unsupported[#unsupported + 1] = "missing level requirement for enabled gem: " .. tostring(gem.nameSpec)
+          elseif requiredLevel > (tonumber(build.characterLevel) or 0) then
+            errors[#errors + 1] = string.format("enabled gem %s level %d requires character level %d; character is level %d",
+              tostring(gem.nameSpec), level, requiredLevel, tonumber(build.characterLevel) or 0)
+          end
+          local compatibleSkills = {}
+          local support = grantedEffect and grantedEffect.support == true
+          if support then
+            local supportEffect = gem.supportEffect or gem.displayEffect
+            for _, activeSkill in ipairs(group.displaySkillList or {}) do
+              local activeEffect = activeSkill.activeEffect
+              local sourceGem = activeEffect and activeEffect.srcInstance
+              if sourceGem and supportEffect and supportEffect.isSupporting and supportEffect.isSupporting[sourceGem] then
+                compatibleSkills[#compatibleSkills + 1] = tostring(sourceGem.nameSpec or
+                  (activeEffect.grantedEffect and activeEffect.grantedEffect.name) or "unknown skill")
+              end
+            end
+            table.sort(compatibleSkills)
+            if #(group.displaySkillList or {}) > 0 and #compatibleSkills == 0 then
+              unsupported[#unsupported + 1] = string.format(
+                "support %s cannot apply to any active skill in group %s",
+                tostring(gem.nameSpec), tostring(group.slot or "unknown slot"))
+            end
+          end
           gemRequirements[#gemRequirements + 1] = {
             name = tostring(gem.nameSpec or ""),
             slot = tostring(group.slot or ""),
+            level = level,
+            requiredLevel = requiredLevel,
+            support = support,
+            compatibleSkills = compatibleSkills,
             str = tonumber(gem.reqStr) or 0,
             dex = tonumber(gem.reqDex) or 0,
             int = tonumber(gem.reqInt) or 0,
@@ -150,6 +183,9 @@ local ok, failure = pcall(function()
   }
   if metrics.life == nil or measuredDps <= 0 then
     errors[#errors + 1] = "PoB2 did not produce required Life and positive damage measurements"
+  end
+  if metrics.spirit == nil or metrics.unreservedSpirit == nil then
+    errors[#errors + 1] = "PoB2 did not report available and unreserved Spirit"
   end
   if metrics.unreservedSpirit and metrics.unreservedSpirit < 0 then
     errors[#errors + 1] = "Spirit reservation exceeds available Spirit"

@@ -12,6 +12,7 @@ import {
   matchesAuthoredIdentity,
   productionLegalityBlockers,
   validateMeasuredTreeEvidence,
+  validateMeasuredSkillSupports,
   verifyPoe2Seeds,
 } from './verify.mjs';
 
@@ -40,8 +41,9 @@ async function prepareDraftBundle(mutateSeed) {
     const stage = Object.keys(evidence.measurements)
       .find((name) => evidence.measurements[name].codeSha256 === codeSha256);
     if (!stage) throw new Error(`No recorded oracle fixture for code ${codeSha256}`);
-    const measured = evidence.measurements[stage];
-    return {
+      const measured = evidence.measurements[stage];
+      const authoredSupportNames = new Set(seed.skills.flatMap(({ supports }) => supports));
+      return {
       class: 'Sorceress',
       ascendancy: 'Chronomancer',
       tree: '0_5',
@@ -55,7 +57,13 @@ async function prepareDraftBundle(mutateSeed) {
       },
       allocatedNodeIds: measured.allocatedNodeIds,
       weaponSetAssignments: measured.weaponSetAssignments,
-      gemRequirements: measured.gemRequirements,
+        gemRequirements: measured.gemRequirements.map((gem) => ({
+          ...gem,
+          level: gem.name === 'Spark' ? (stage === 'campaign' ? 10 : 20) : 1,
+          requiredLevel: stage === 'campaign' ? 0 : (gem.name === 'Spark' ? 90 : 0),
+          support: authoredSupportNames.has(gem.name),
+          compatibleSkills: authoredSupportNames.has(gem.name) ? ['Spark'] : [],
+        })),
       equipmentRequirements: measured.equipmentRequirements,
       inputSha256: measured.inputSha256,
       exportedCodeSha256: measured.codeSha256,
@@ -289,6 +297,28 @@ test('production verification blocks unknown game point awards after measuring c
   }
 });
 
+test('measured Spark supports must resolve and apply to the authored active skill', () => {
+  const step = sparkSeed.progression[0];
+  const gemRequirements = [
+    { name: 'Spark', support: false },
+    { name: 'Rapid Casting I', support: true, compatibleSkills: ['Spark'] },
+    { name: 'Controlled Destruction', support: true, compatibleSkills: ['Spark'] },
+  ];
+  assert.doesNotThrow(() => validateMeasuredSkillSupports({
+    file: SPARK_SEED, step, seed: sparkSeed, gemRequirements,
+  }));
+  assert.throws(() => validateMeasuredSkillSupports({
+    file: SPARK_SEED, step, seed: sparkSeed,
+    gemRequirements: gemRequirements.map((gem) => gem.name === 'Controlled Destruction'
+      ? { ...gem, compatibleSkills: [] }
+      : gem),
+  }), /support "Controlled Destruction" does not apply to authored skill "Spark"/);
+  assert.throws(() => validateMeasuredSkillSupports({
+    file: SPARK_SEED, step, seed: sparkSeed,
+    gemRequirements: gemRequirements.filter(({ name }) => name !== 'Rapid Casting I'),
+  }), /measured support gems do not match the authored skills/);
+});
+
 test('draft verification rejects a missing recorded boot equipment requirement', async () => {
   const { temp, seedsDir, inputsDir, reportsDir, checkCode } = await prepareDraftBundle((seed) => {
     seed.progression[0].expectedEquipmentNames = seed.progression[0].expectedEquipmentNames
@@ -509,7 +539,11 @@ test('draft verification runs passive-tree validation and names the seed/checkpo
         metrics: {},
         allocatedNodeIds: [50459],
         weaponSetAssignments: emptyWeaponSets(),
-        gemRequirements: step.expectedGemNames.map((name) => ({ name })),
+        gemRequirements: step.expectedGemNames.map((name) => ({
+          name,
+          support: seed.skills.some(({ supports }) => supports.includes(name)),
+          compatibleSkills: seed.skills.some(({ supports }) => supports.includes(name)) ? ['Spark'] : [],
+        })),
         equipmentRequirements: step.expectedEquipmentNames.map((name) => ({ name })),
         inputSha256: 'a'.repeat(64),
         exportedCodeSha256: 'b'.repeat(64),
