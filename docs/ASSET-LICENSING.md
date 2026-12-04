@@ -1,12 +1,12 @@
 # Asset Licensing — Source Provenance and Permissions
 
-**Reviewed:** 2026-12-03. This is factual source-policy documentation, not legal advice. It records source terms and project uses; it is not a legal opinion or a claim that attribution or public availability grants permission.
+**Reviewed:** 2026-12-04. This is factual source-policy documentation, not legal advice. It records source terms and project uses; it is not a legal opinion or a claim that attribution or public availability grants permission.
 
 **Scope:** Data and assets used by ExileFoundry, assessed separately for Path of Exile 1 (PoE 1) and Path of Exile 2 (PoE 2). Software licenses apply to software, not automatically to bundled or derived game data, images, icons, or other artwork. Brand assets are covered separately in `docs/BRAND.md` and `docs/site/licensing.md`.
 
 **Project context:** At the repository snapshot reviewed, PoE 1 is the published game. The PoE 2 build catalogue/status page is also public; candidate-generation tooling and other gated PoE 2 development tools remain local. Project data is generally compiled and bundled at build time; there are no runtime browser network calls. Existing uses are recorded for review, not approved by virtue of being in use. The conclusions below apply to the named source and operation; they do not declare every existing data use either permitted or prohibited. In particular, an applicable grant for software, documented API access, or compliant API-client caching does not automatically grant a separate right to publish derived data or artwork. This review does not direct removal or disabling of existing functionality. The owner confirms that both provider responses below were genuine direct emails and retains the original correspondence privately. This is owner verification, not independent verification by this review; private email publication is not required.
 
-**Permission request status (updated 2026-12-03):** The owner verifies direct written responses from GGG and poe.ninja; the original emails are retained privately by the owner and are not independently verified here. GGG said it could not provide additional information or permissions. This grants no additional artwork permission. The requested artwork use remains unresolved; do not acquire, resize, convert, host, display, or redistribute such artwork. Rasmus at poe.ninja affirmatively approved the specifically requested derived-tier use; see §2. That scoped approval does not clear unrelated GGG assets or other sources. ASSET-01 is partially satisfied and remains open.
+**Permission request status (updated 2026-12-04):** The owner verifies direct written responses from GGG and poe.ninja; the original emails are retained privately by the owner and are not independently verified here. GGG said it could not provide additional information or permissions. This grants no additional artwork permission. The requested artwork use remains unresolved; do not acquire, resize, convert, host, display, or redistribute such artwork. Rasmus at poe.ninja affirmatively approved the specifically requested derived-tier use; see §2. That scoped approval does not clear unrelated GGG assets or other sources. The issue #112 visual-category assessment below records no newly cleared art source and no asset acquisition. ASSET-01 is partially satisfied and remains open.
 
 ## 1. Official GGG policy and game data
 
@@ -56,6 +56,29 @@ The repositories expose README/data/assets, but no root `LICENSE` file was prese
 | **Path of Building Community software** | MIT license permits obtaining/using the software subject to notices. | MIT permits software copying with copyright and permission notice. | MIT permits software modification with notices. | MIT permits software distribution/hosting subject to notices, for software covered by the license. | MIT permits distribution and sale of licensed software subject to notice. | MIT permits commercial and non-commercial use of the licensed software. It does not automatically license bundled/derived GGG game data, artwork, icons, or third-party components; assess those separately. |
 | **LocalIdentity/poe2-data** | [Pinned repository](https://github.com/LocalIdentity/poe2-data/tree/6a49dbd72e745d338958525c4c570b4891719c72); public access only. No data-use grant identified. | Unresolved; precautionary policy: do not use publicly pending a grant or clarification. | Unresolved; precautionary policy: do not use publicly pending a grant or clarification. | Unresolved; precautionary policy: do not use publicly pending a grant or clarification. | Unresolved; precautionary policy: do not use publicly pending a grant or clarification. | Unresolved; no license located. |
 | **`ggpk-exposed` / other linked extraction tools** | The source reference name `ggpk-exposed` did not identify a verifiable repository URL in the materials checked; no specific repository license is asserted here. A hyperlink, if provided, is an external reference, not permission to use the tool or extract assets. | Unresolved; ExileFoundry interim policy: do not use publicly pending a grant or clarification. | Unresolved; ExileFoundry interim policy: do not use publicly pending a grant or clarification; extraction/conversion of game data remains subject to GGG Terms. | Unresolved; ExileFoundry interim policy: do not use publicly pending a grant or clarification. | Unresolved; ExileFoundry interim policy: do not use publicly pending a grant or clarification. | No independent commercial grant for GGG material established. |
+
+### Issue #112 visual asset scope
+
+The requested icon and artwork categories were checked against the source/use
+decisions above for **both PoE 1 and PoE 2**. This category mapping applies the
+existing policy and owner-reported correspondence recorded here; it does not
+independently verify private correspondence or establish a new license.
+
+| Requested assets | Candidate source | Current permission evidence | Acquisition/publication decision |
+|---|---|---|---|
+| Skill and support gem icons | GGG game artwork; poe.ninja website materials or API responses | GGG's owner-reported response provides no additional permission. poe.ninja's owner-verified approval is limited to derived economy tiers; its website terms restrict copying and public display of website images. No permission for API icon fields or raw responses was established. | **NO-GO** to download, cache, convert, hotlink, display, or redistribute. |
+| Equipment and item-base icons | GGG game artwork; RePoE exports; poe.ninja website materials or API responses | RePoE software licensing does not license generated GGG-owned data or artwork. The export's public availability is not an asset-use grant. poe.ninja's scoped tier approval does not cover icons. | **NO-GO** for the same operations; do not treat an MIT license on extractor software as a license to its output. |
+| Currency icons | GGG game artwork; poe.ninja website materials or API responses | The poe.ninja approval covers derived currency values/tiers for filters, not currency images, website materials, or raw API-response redistribution. GGG granted no additional artwork permission. | **NO-GO** for image acquisition or publication. The separately approved derived-tier refresh remains allowed within its documented scope. |
+| Passive-tree node icons and graphical assets | Official GGG PoE 1/PoE 2 tree export repositories | GGG identifies these as official exports, but the reviewed repositories had no explicit reuse license. Official access does not establish permission to cache, convert, display, or redistribute associated art. | Access/linking to the official export is distinct from asset reuse. **NO-GO** for asset acquisition and publication pending applicable permission. |
+| Class and ascendancy artwork | GGG game artwork; poe.ninja website materials | GGG's response grants no additional permission; poe.ninja website terms do not allow public display or mirroring of its artwork. | **NO-GO** for download, cache, conversion, hotlink, display, or redistribution. |
+
+No requested visual category currently has a source/use combination cleared for
+production. Do not populate production locators or enable source refresh for
+these images. Keep the existing per-game placeholders and fail-closed resolver.
+The current asset sync is fixture-only and dry-run; it is not authorization or
+a production acquisition mechanism. Reassess a source only when traceable,
+source-specific permission covers each intended operation. This finding does
+not block the separately approved poe.ninja derived-tier use described below.
 
 ### poe.ninja API / Terms scope
 
