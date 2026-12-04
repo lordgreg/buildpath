@@ -58,8 +58,8 @@ export function productionLegalityBlockers(checkpoints) {
   const blockers = [];
   for (const checkpoint of checkpoints) {
     const accounting = checkpoint.pointAccounting;
-    if (accounting?.gameLegality !== 'established') {
-      blockers.push(`${checkpoint.id}: legally available passive points are not established`);
+    if (accounting?.ordinaryPointLegality?.status !== 'pass') {
+      blockers.push(`${checkpoint.id}: ordinary passive-point legality is not established`);
     }
     if ((accounting?.counts?.ascendancy ?? 0) > 0 &&
         accounting?.ascendancyTrialAwards !== 'established') {

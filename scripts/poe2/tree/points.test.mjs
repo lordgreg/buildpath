@@ -114,3 +114,42 @@ test('point accounting rejects non-integer and out-of-range observed levels', ()
     assert.equal(accounting.estimate, null);
   }
 });
+
+test('ordinary allocations use level-minus-one points, not weapon-set quest rewards', () => {
+  const checkpoints = [
+    { level: 1, ordinary: 0 },
+    { level: 36, ordinary: 20 },
+    { level: 42, ordinary: 41 },
+    { level: 42, ordinary: 41 },
+    { level: 42, ordinary: 41 },
+    { level: 66, ordinary: 41 },
+    { level: 75, ordinary: 41 },
+    { level: 90, ordinary: 89 },
+  ];
+  for (const { level, ordinary } of checkpoints) {
+    const accounting = createPointAccounting({
+      level,
+      pointCounts: {
+        used: ordinary, ordinary, ascendancy: 0, secondaryAscendancy: 0,
+        jewelSockets: 0, weaponSet1: 0, weaponSet2: 0,
+      },
+      pointModifiers: { extraPoints: 0, extraWeaponSetPoints: 0 },
+    });
+    assert.deepEqual(accounting.ordinaryPointLegality, {
+      status: 'pass',
+      available: level - 1,
+      allocated: ordinary,
+      source: pointModel.ordinaryPointRules.sources[0],
+    });
+  }
+  const overallocated = createPointAccounting({
+    level: 42,
+    pointCounts: {
+      used: 42, ordinary: 42, ascendancy: 0, secondaryAscendancy: 0,
+      jewelSockets: 0, weaponSet1: 0, weaponSet2: 0,
+    },
+    pointModifiers: { extraPoints: 0, extraWeaponSetPoints: 0 },
+  });
+  assert.equal(overallocated.ordinaryPointLegality.status, 'fail');
+  assert.equal(overallocated.ordinaryPointLegality.available, 41);
+});

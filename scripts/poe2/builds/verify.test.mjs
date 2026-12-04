@@ -280,13 +280,14 @@ test('production verification blocks unknown game point awards after measuring c
   try {
     await assert.rejects(
       verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir, checkCode }),
-      /production legality is not established: campaign-level-42: legally available passive points are not established; campaign-level-42: ascendancy trial award timing is not established/,
+      /production legality is not established: campaign-level-42: ascendancy trial award timing is not established/,
     );
     assert.deepEqual(productionLegalityBlockers([
       {
         id: 'known-unascended',
         pointAccounting: {
           gameLegality: 'established',
+          ordinaryPointLegality: { status: 'pass' },
           ascendancyTrialAwards: 'unknown',
           counts: { ascendancy: 0 },
         },

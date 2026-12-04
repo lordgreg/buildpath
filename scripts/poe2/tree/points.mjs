@@ -63,6 +63,19 @@ export function createPointAccounting(result) {
   const complete = counts && validLevel &&
     Number.isFinite(modifiers?.extraPoints) &&
     Number.isFinite(modifiers?.extraWeaponSetPoints);
+  const ordinaryAvailable = validLevel
+    ? pointModel.ordinaryPointRules.startingPoints +
+      (result.level - 1) * pointModel.ordinaryPointRules.pointsPerLevel +
+      pointModel.ordinaryPointRules.questAwardPoints
+    : null;
+  const ordinaryPointLegality = complete
+    ? {
+      status: counts.ordinary <= ordinaryAvailable ? 'pass' : 'fail',
+      available: ordinaryAvailable,
+      allocated: counts.ordinary,
+      source: pointModel.ordinaryPointRules.sources[0],
+    }
+    : { status: 'unknown', available: ordinaryAvailable, allocated: counts?.ordinary ?? null };
   return {
     status: complete ? 'estimated' : 'unknown',
     model: 'pob2-estimate-player-progress',
@@ -82,6 +95,7 @@ export function createPointAccounting(result) {
       extraPoints: modifiers.extraPoints,
       extraWeaponSetPoints: modifiers.extraWeaponSetPoints,
     }) : null,
+    ordinaryPointLegality,
     gameLegality: 'not-established',
     ascendancyTrialAwards: 'unknown',
   };
