@@ -1,5 +1,16 @@
+import type {
+  AcquisitionMode,
+  GuideScope,
+  ProgressionAction,
+  ProgressionPath,
+  ProgressionState,
+} from '../../core/builds/progression.ts';
+
 export type Poe2Attribute = 'strength' | 'dexterity' | 'intelligence';
 export type Poe2ProgressionKind = 'campaign' | 'endgame';
+export type Poe2ProgressionState = ProgressionState;
+export type Poe2ProgressionAction = ProgressionAction;
+export type Poe2ProgressionTransition = ProgressionPath;
 export type Poe2Spirit = {
   enabled: false;
   allocationNotes?: string;
@@ -74,6 +85,10 @@ export type Poe2ProgressionStep = {
   order: number;
   trigger: string;
   description: string;
+  /** Registry phase used by the shared scope-coverage validator. */
+  phase?: string;
+  /** Complete normalized-comparable state; required when transitions are authored. */
+  state?: Poe2ProgressionState;
   gates?: Array<{ metric: string; category: string; minimum: number }>;
   expectedNodeIds?: number[];
   expectedGemNames?: string[];
@@ -104,4 +119,8 @@ export type Poe2BuildSeed = {
     resources: Poe2ResourceRequirement[];
   };
   progression: Poe2ProgressionStep[];
+  /** Optional for legacy drafts; production validation rejects missing route scope/data. */
+  scope?: GuideScope;
+  acquisitionMode?: AcquisitionMode;
+  transitions?: Poe2ProgressionTransition[];
 } & Poe2ClassAscendancy;
