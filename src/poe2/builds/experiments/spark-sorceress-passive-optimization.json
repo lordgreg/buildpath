@@ -24,11 +24,11 @@
         "ascendancyPointCapacity": 8
       }
     },
-    "pointCountSemantics": "Pinned PassiveSpec:CountAllocNodes excludes class starts, ascendancy starts and free allocations; ordinary and ascendancy points are separate counts. Raw returned node-ID length is not points spent.",
+    "pointCountSemantics": "Pinned PassiveSpec:CountAllocNodes excludes class starts, ascendancy starts and free allocations; used includes weapon-set allocations, while ascendancy and weapon-set counts are separate. Raw returned node-ID length is not points spent.",
     "limitations": [
       "PoB2 discarded requested nodes that are absent from its returned allocatedNodeIds; those nodes are not counted as spent or retained in the validated candidate.",
       "spark-sorceress-combined-measurements.json is a preliminary run of the invalid candidate XML inputs. Only the PoB2-returned Chronomancer node IDs were reused as a candidate source; none of its metric values are used in the validated comparison.",
-      "The 41/89 ordinary point budgets are level minus one. Ascendancy trial completion and actual point availability at each checkpoint are not established.",
+      "The 41/89 ordinary-point comparisons use the authored level-minus-one convention, not a PoB2-derived or verified game budget. Ascendancy trial completion and actual point availability at each checkpoint are not established.",
       "The old tree-only artifacts remain unchanged as historical evidence except for this supersession annotation."
     ]
   },
@@ -49,17 +49,17 @@
   },
   "pointBudgetEvidence": {
     "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
-    "model": "ordinary passive budget = measured character level - 1; raw allocated-node count is a conservative upper bound on ordinary points spent; weapon-set quest rewards are tracked separately",
+    "model": "authored ordinary-point comparison = measured character level - 1; raw allocated-node count is a conservative upper bound on ordinary points spent; not the PoB2 minimum-level estimate or verified game pool",
     "sourceFiles": [
       {
         "path": "src/Modules/Build.lua",
         "sha256": "4829ba2633aedf5324204dd180992ecc0c9d8bfade5e871a1001d551e37de683",
-        "fact": "EstimatePlayerProgress sets usedMax to 99 plus weapon-set quest points; normalPassives subtracts the overlapping weapon-set allocations."
+        "fact": "EstimatePlayerProgress is a minimum-level/UI estimate. Its quest-point subtraction and displayed caps do not establish an ordinary-point game budget."
       },
       {
         "path": "src/Classes/PassiveSpec.lua",
         "sha256": "10c713e7083fefe4cf4b21d13bc6f4adfa36b84e7faeab50e0d2f5007025867c",
-        "fact": "CountAllocNodes excludes class starts and ascendancy starts, excludes free allocations, and counts ordinary allocated nodes separately from weapon-set allocation modes."
+        "fact": "CountAllocNodes excludes class starts, ascendancy starts and free allocations; its used count includes weapon-set allocations, with ascendancy and weapon-set counts returned separately."
       },
       {
         "path": "src/Data/QuestRewards.lua",

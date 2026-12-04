@@ -312,7 +312,7 @@ const report = {
   },
   pointBudgetModel: {
     ordinaryAvailableAtLevel: 'level - 1; weapon-set quest rewards are separately tracked',
-    countOracle: 'Pinned PoB2 PassiveSpec:CountAllocNodes; ordinary, ascendancy and weapon-set points are separate.',
+    countOracle: 'Pinned PoB2 PassiveSpec:CountAllocNodes; used includes weapon-set allocations, with ascendancy and each weapon-set count returned separately.',
     sourceFiles: ringExperiment.pointBudgetEvidence.sourceFiles,
   },
   checkpoints,

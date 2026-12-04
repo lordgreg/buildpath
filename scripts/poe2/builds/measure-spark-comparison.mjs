@@ -77,8 +77,8 @@ if (!baselineProgression.valid) throw new Error(`Baseline progression invalid: $
 if (!progression.valid) throw new Error(`Tree progression invalid: ${progression.errors.join('; ')}`);
 
 const specs = {
-  campaign: { level: 42, gemLevel: 10, enemyLevel: 40, pointBudget: 41 },
-  endgame: { level: 90, gemLevel: 20, enemyLevel: 90, pointBudget: 89 },
+  campaign: { level: 42, gemLevel: 10, enemyLevel: 40, levelMinusOneConvention: 41 },
+  endgame: { level: 90, gemLevel: 20, enemyLevel: 90, levelMinusOneConvention: 89 },
 };
 
 function encodeBuild(xml) {
@@ -129,8 +129,10 @@ function assertCompleteMeasurement(result, checkpoint, state, expectedNodes) {
   for (const key of ['life', 'energyShield', 'ehp', 'physicalMaxHit', 'fireResist', 'coldResist', 'lightningResist', 'chaosResist', 'strength', 'dexterity', 'intelligence', 'hitDps', 'spirit', 'unreservedSpirit', 'manaRegen', 'manaSpendRate']) {
     if (!Number.isFinite(result.metrics[key])) throw new Error(`${state}/${checkpoint} missing finite ${key}`);
   }
-  if (result.pointCounts.ascendancy > 8 || result.pointCounts.ordinary > specs[checkpoint].pointBudget) {
-    throw new Error(`${state}/${checkpoint} exceeds pinned PoB2 point limits: ${JSON.stringify(result.pointCounts)}`);
+  const globalOrdinary = result.pointCounts.globalOrdinary ??
+    result.pointCounts.ordinary - result.pointCounts.weaponSet1 - result.pointCounts.weaponSet2;
+  if (result.pointCounts.ascendancy > 8 || globalOrdinary > specs[checkpoint].levelMinusOneConvention) {
+    throw new Error(`${state}/${checkpoint} exceeds the authored level-minus-one comparison convention: ${JSON.stringify(result.pointCounts)}`);
   }
 }
 
@@ -175,8 +177,10 @@ for (const checkpoint of ['campaign', 'endgame']) {
       pointCounts: result.pointCounts,
       availablePoints: {
         ordinary: {
-          availableAtLevel: specs[checkpoint].pointBudget,
-          remaining: specs[checkpoint].pointBudget - result.pointCounts.ordinary,
+          model: 'authored-level-minus-one-convention-not-pob2-budget',
+          availableAtLevel: specs[checkpoint].levelMinusOneConvention,
+          remaining: specs[checkpoint].levelMinusOneConvention - (result.pointCounts.globalOrdinary ??
+            result.pointCounts.ordinary - result.pointCounts.weaponSet1 - result.pointCounts.weaponSet2),
         },
         ascendancy: {
           maximum: 8,
@@ -240,9 +244,10 @@ const report = {
     }];
   })),
   pointBudgetModel: {
-    ordinaryAvailableAtLevel: 'level - 1; quest passive rewards are separately tracked as weapon-set points in pinned PoB2',
+    ordinaryAvailableAtLevel: 'authored level-minus-one comparison convention; not the PoB2 EstimatePlayerProgress result or a verified game pool',
     ascendancy: 'CountAllocNodes reports used ascendancy points separately; pinned maximum is 8. Availability at the checkpoint is not inferred without trial-completion evidence.',
-    countOracle: 'Pinned PassiveSpec:CountAllocNodes; ordinary excludes class starts, ascendancy starts, free allocations and counts ascendancy separately.',
+    countOracle: 'Pinned PassiveSpec:CountAllocNodes used includes weapon-set allocations; global ordinary spend is derived by subtracting both weapon-set counts. Ascendancy counts are separate.',
+    estimateOracle: 'Pinned Build:EstimatePlayerProgress minimum-level/UI estimate reproduced separately by scripts/poe2/tree/points.mjs; not a game-rule legality validator.',
   },
   sources: {
     baseline: 'spark-sorceress-tree-37-iteration.json allocation and checkpoint identity; inputs are freshly remeasured here with its scenario equipment.',

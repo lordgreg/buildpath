@@ -28,18 +28,22 @@ The old artifact mixed raw node-array sizes and point budgets:
   including class/ascendancy starts. They are **not** 29/46 points.
 
 The pinned `PassiveSpec:CountAllocNodes` excludes class starts, ascendancy
-starts and free allocations; it returns ordinary and ascendancy point counts
-separately. The selected validated Chronomancer allocation measures:
+starts and free allocations. Its `used` return includes weapon-set allocations;
+ascendancy counts are separate, and global ordinary spend can be derived by
+subtracting the two weapon-set counts. The selected validated Chronomancer
+allocation measures:
 
 | Checkpoint | Ordinary used / available | Ascendancy used / cap | Returned IDs |
 |---|---:|---:|---:|
 | Campaign, level 42 | 23 / 41 (18 remaining) | 4 / 8 | 29 |
 | Endgame, level 90 | 36 / 89 (53 remaining) | 8 / 8 | 46 |
 
-The available ordinary budget is level minus one. Quest rewards are weapon-set
-points in the pinned PoB2 model and are reported separately; this candidate
-assigns none. Ascendancy point capacity is eight, but trial completion by a
-checkpoint is not established here.
+The 41/89 figures use the authored level-minus-one convention; they are not
+outputs of PoB2's `EstimatePlayerProgress` and do not establish the live
+ordinary-point pool. Pinned quest rewards are weapon-set points; this candidate
+assigns none. PoB2's minimum-level estimate is recorded separately and is not a
+game-rule legality check. Ascendancy point capacity is eight, but trial
+completion by a checkpoint is not established here.
 
 The exact allocations used for the fresh tree-only and combined measurements
 are the IDs returned by PoB2 for Chronomancer. They pass the pinned tree

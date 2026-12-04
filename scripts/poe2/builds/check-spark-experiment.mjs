@@ -71,14 +71,13 @@ const topology = validateProgression(progression, sourceResult.source);
 assert(topology.valid, `Progression topology must validate: ${topology.errors.join('; ')}`);
 assert.equal(topology.globalOptimality, 'not-claimed');
 
-// PoB2's EstimatePlayerProgress treats ordinary passives as level - 1
-// (99 at level 100), separately from questPoints, which are weapon-set
-// points. The pinned Spark checkpoints have no weapon-set allocations.
+// The experiment uses level - 1 as an authored comparison convention. It is
+// not PoB2's EstimatePlayerProgress output or a verified in-game point pool.
 const pointEvidence = experiment.pointBudgetEvidence;
 assert(pointEvidence, 'Spark point-budget evidence must be recorded');
 assert.equal(pointEvidence.pobCommit, '7d6f530cbdab20389ff8bc6ba97a37ac27f74e41');
 assert.equal(pointEvidence.model,
-  'ordinary passive budget = measured character level - 1; raw allocated-node count is a conservative upper bound on ordinary points spent; weapon-set quest rewards are tracked separately');
+  'authored ordinary-point comparison = measured character level - 1; raw allocated-node count is a conservative upper bound on ordinary points spent; not the PoB2 minimum-level estimate or verified game pool');
 for (const checkpoint of experiment.progressionTopology.checkpoints) {
   const budget = pointEvidence.checkpoints.find(({ id }) => id === checkpoint.id);
   assert(budget, `${checkpoint.id}: point-budget evidence is missing`);

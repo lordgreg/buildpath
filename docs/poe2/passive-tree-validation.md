@@ -125,12 +125,21 @@ path). No test, script default or library entry point performs network access.
 The following are explicitly **not** validated by this slice and must not be
 claimed from its output:
 
-- Available point budgets (reported as unknown).
-- Exact pinned-source evidence is limited: `QuestRewards` defines weapon-set
-  passive points, but it does not establish an ordinary passive-point budget.
-  The verifier does not add a point-budget rule; `pointCounts` and `level` from
-  the oracle are not sufficient to prove quest, weapon-set or `ExtraPoints`
-  scope.
+- Live/game-pool point budgets (still reported as unknown).
+- The pinned PoB2 point model now records `CountAllocNodes` counts separately:
+  its `used` count includes weapon-set allocations, while global ordinary spend
+  is derived by subtracting both weapon-set counts. PoB2's
+  `EstimatePlayerProgress` minimum-level estimate is reproduced from the pinned
+  `QuestRewards` data and source hashes; it is not a game-rule legality check.
+  The estimate subtracts all cumulative weapon-set quest points even when none
+  are spent, so it can be permissive. Its output is evidence only and does not
+  establish available ordinary points at a level.
+- The pinned 0.5.0 quest data has twelve two-point weapon-set rewards (24 total)
+  and no ordinary-point quest rows. PoB2 models an ascendancy cap of eight but
+  does not provide an ascendancy-trial award schedule. These source facts do
+  not establish quest completion, trial completion, extra-point legality or
+  live-client behavior. See
+  [`pob2-point-model.json`](../../src/poe2/builds/experiments/pob2-point-model.json).
 - Whether quests, respec points, or other in-game resources make a cited respec
   available. Reviewed evidence is an explicit input, not proof of game legality.
 - Optimality or a globally best tree path (no global-optimality claim).
@@ -138,7 +147,7 @@ claimed from its output:
   recorded oracle checkpoint allocation.
 - Measured-vs-published equivalence.
 - Representative external builds and route comparisons.
-- Supported available-point validation.
+- Supported live available-point validation.
 - Global optimality (related issue: #39).
 
 ## Route comparison evidence and remaining limit
@@ -266,8 +275,8 @@ targets. No rendering optimization was made based on the DOM count.
   during development; no live-game or client validation is claimed here. The
   maintainer-run pinned-source smoke check (see [Usage](#usage)) re-verifies a
   downloaded pinned snapshot on demand; normal tests stay offline.
-- #67 remains partial. This slice wires offline topology, weapon-set and
-  declared-respec checks into verification, but representative external route
-  comparisons and supported available-point validation remain open. Point
-  budget stays `unknown`, and no live-client legality or global-optimality
-  claim follows from passing verification.
+- #67 remains partial. Verification records the pinned PoB2 minimum-level
+  estimate and distinct allocation counts, but representative external route
+  comparisons and supported live/game-pool point-budget validation remain open.
+  The point budget stays `unknown`; no live-client legality, trial availability
+  or global-optimality claim follows from passing verification.

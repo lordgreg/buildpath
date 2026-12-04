@@ -118,7 +118,7 @@
   "pointBudgetModel": {
     "ordinaryAvailableAtLevel": "level - 1; quest passive rewards are separately tracked as weapon-set points in pinned PoB2",
     "ascendancy": "CountAllocNodes reports used ascendancy points separately; pinned maximum is 8. Availability at the checkpoint is not inferred without trial-completion evidence.",
-    "countOracle": "Pinned PassiveSpec:CountAllocNodes; ordinary excludes class starts, ascendancy starts, free allocations and counts ascendancy separately."
+    "countOracle": "Pinned PassiveSpec:CountAllocNodes; used includes weapon-set allocations. Global ordinary spend is derived by subtracting both weapon-set counts; ascendancy counts are separate."
   },
   "sources": {
     "baseline": "spark-sorceress-tree-37-iteration.json allocation and checkpoint identity; inputs are freshly remeasured here with its scenario equipment.",

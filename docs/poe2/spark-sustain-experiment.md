@@ -49,12 +49,14 @@ calculator comparisons.
 ## Validation and publication boundary
 
 The corrected tree was checked with the existing progression helper against
-the pinned PoB tree. The point-budget evidence uses PoB2 v0.23.1's
-`EstimatePlayerProgress` model: 99 ordinary passive points at level 100, with
-weapon-set quest points tracked separately. `CountAllocNodes` excludes
-class-start and ascendancy-start nodes and separates ordinary allocations from
-weapon-set allocations. The pinned evidence files and SHA-256 hashes, counts,
-and checkpoint comparison are recorded in the experiment JSON.
+the pinned PoB tree. The 41/89 values below use the authored level-minus-one
+convention; they are not outputs of PoB2 v0.23.1's `EstimatePlayerProgress` and
+do not establish the live ordinary-point pool. That pinned minimum-level
+estimate is recorded separately in the verification report. It subtracts all
+cumulative weapon-set quest points even when none are spent, so it is not a
+game-rule legality check. `CountAllocNodes`'s `used` count includes weapon-set
+allocations; the report derives global ordinary spend separately. Its returned
+node-ID counts below remain conservative upper bounds rather than point counts.
 
 | Checkpoint | Measured level | Ordinary point budget | Raw allocated-node count (upper bound) | Minimum headroom |
 |---|---:|---:|---:|---:|
@@ -64,7 +66,8 @@ and checkpoint comparison are recorded in the experiment JSON.
 The level values are read from the exact decoded PoB2 checkpoint codes during
 the Docker-based check, not inferred from checkpoint names. Counts are raw
 allocated node IDs, deliberately used as a conservative upper bound rather than
-claimed `CountAllocNodes` counts; therefore minimum headroom is a lower bound.
+claimed `CountAllocNodes` counts; therefore remaining headroom is only a lower
+bound under the authored convention.
 Both weapon-set assignment lists are empty. Offline tests independently compute
 campaign/endgame set inclusion and verify the empty assignments. Campaign
 allocations are a subset of endgame allocations, so this progression removes no
