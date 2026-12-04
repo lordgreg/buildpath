@@ -10,6 +10,8 @@
     "game": { "const": "poe2" },
     "gameVersion": { "const": "0.5.0" },
     "lifecycle": { "enum": ["production", "draft"] },
+    "scope": { "enum": ["campaign", "campaign-to-endgame", "endgame", "single-state"] },
+    "acquisitionMode": { "enum": ["league-start", "trade", "any"] },
     "id": { "$ref": "#/$defs/id" },
     "name": { "type": "string", "minLength": 1 },
     "class": { "type": "string", "enum": ["Ranger", "Huntress", "Warrior", "Mercenary", "Druid", "Witch", "Sorceress", "Monk"] },
@@ -106,6 +108,8 @@
           "kind": { "type": "string", "enum": ["campaign", "endgame"] },
           "trigger": { "type": "string", "minLength": 1 },
           "description": { "type": "string", "minLength": 1 },
+          "phase": { "type": "string", "minLength": 1 },
+          "state": { "$ref": "#/$defs/progressionState" },
           "gates": {
             "type": "array",
             "items": {
@@ -146,7 +150,69 @@
           "notes": { "type": "string" }
         }
       }
+    },
+    "transitions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/progressionPath" }
     }
+  },
+  "if": {
+    "anyOf": [
+      { "required": ["transitions"], "properties": { "transitions": {} } },
+      {
+        "required": ["acquisitionMode"],
+        "properties": { "acquisitionMode": {} }
+      },
+      {
+        "required": ["scope"],
+        "properties": {
+          "scope": { "enum": ["campaign", "campaign-to-endgame", "endgame", "single-state"] }
+        }
+      }
+    ]
+  },
+  "then": {
+    "required": ["scope", "acquisitionMode"],
+    "properties": {
+      "scope": { "enum": ["campaign", "campaign-to-endgame", "endgame", "single-state"] },
+      "acquisitionMode": { "enum": ["league-start", "trade", "any"] },
+      "progression": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["phase", "state"],
+          "properties": {
+            "phase": { "type": "string", "minLength": 1 },
+            "state": { "$ref": "#/$defs/progressionState" }
+          }
+        }
+      },
+      "transitions": { "type": "array", "minItems": 1 }
+    },
+    "allOf": [
+      {
+        "if": {
+          "required": ["scope"],
+          "properties": { "scope": { "const": "single-state" } }
+        },
+        "then": {
+          "not": { "required": ["transitions"] },
+          "properties": { "progression": { "type": "array", "maxItems": 1 } }
+        }
+      },
+      {
+        "if": {
+          "required": ["scope"],
+          "properties": {
+            "scope": { "enum": ["campaign", "campaign-to-endgame", "endgame"] }
+          }
+        },
+        "then": {
+          "required": ["transitions"],
+          "properties": { "transitions": { "type": "array", "minItems": 1 } }
+        }
+      }
+    ]
   },
   "allOf": [
     { "if": { "properties": { "class": { "const": "Ranger" } } }, "then": { "properties": { "ascendancy": { "$ref": "#/$defs/rangerAscendancy" } } } },
@@ -160,6 +226,123 @@
   ],
   "$defs": {
     "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "progressionState": {
+      "type": "object", "additionalProperties": false, "required": ["fields"],
+      "properties": {
+        "fields": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              { "type": "string" },
+              { "type": "number" },
+              { "type": "boolean" },
+              { "type": "array", "items": { "type": "string" } }
+            ]
+          }
+        }
+      }
+    },
+    "progressionPredicate": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "field", "value"],
+          "properties": {
+            "op": { "enum": ["equals", "not-equals"] },
+            "field": { "type": "string", "minLength": 1 },
+            "value": {
+              "anyOf": [
+                { "type": "string" },
+                { "type": "number" },
+                { "type": "boolean" },
+                { "type": "array", "items": { "type": "string" } }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "field", "values"],
+          "properties": {
+            "op": { "const": "in" },
+            "field": { "type": "string", "minLength": 1 },
+            "values": {
+              "type": "array", "minItems": 1, "uniqueItems": true,
+              "items": {
+                "anyOf": [
+                  { "type": "string" },
+                  { "type": "number" },
+                  { "type": "boolean" },
+                  { "type": "array", "items": { "type": "string" } }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "field"],
+          "properties": {
+            "op": { "const": "exists" },
+            "field": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "predicates"],
+          "properties": {
+            "op": { "enum": ["all", "any"] },
+            "predicates": {
+              "type": "array", "minItems": 1,
+              "items": { "$ref": "#/$defs/progressionPredicate" }
+            }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["op", "predicate"],
+          "properties": {
+            "op": { "const": "not" },
+            "predicate": { "$ref": "#/$defs/progressionPredicate" }
+          }
+        }
+      ]
+    },
+    "availabilityEvidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["classification", "source", "gameVersion", "mode", "claim", "prerequisites"],
+      "properties": {
+        "classification": { "enum": ["A", "B", "C", "D"] },
+        "source": { "type": "string", "minLength": 1 },
+        "gameVersion": { "type": "string", "minLength": 1 },
+        "mode": { "enum": ["league-start", "trade", "any"] },
+        "claim": { "type": "string", "minLength": 1 },
+        "prerequisites": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "retrievedAt": { "type": "string" }
+      }
+    },
+    "progressionAction": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "changes", "preconditions", "postconditions", "evidence", "availability", "atomicity"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "changes": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "preconditions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "postconditions": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "evidence": { "enum": ["supported", "unmeasured", "unsupported"] },
+        "availability": { "$ref": "#/$defs/availabilityEvidence" },
+        "atomicity": { "enum": ["atomic", "playable"] }
+      }
+    },
+    "progressionPath": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "from", "to", "required", "actions"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "from": { "$ref": "#/$defs/id" },
+        "to": { "$ref": "#/$defs/id" },
+        "required": { "type": "boolean" },
+        "condition": { "$ref": "#/$defs/progressionPredicate" },
+        "allowNoRoute": { "type": "boolean" },
+        "fallbackIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+        "actions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/progressionAction" } }
+      }
+    },
     "ascendancy": {
       "anyOf": [
         { "type": "null" },
