@@ -75,28 +75,7 @@
     "validator": "scripts/poe2/tree/progression.mjs:validateProgression",
     "valid": true,
     "campaignIdsSubsetOfEndgame": true,
-    "noRespecRequired": true
-  },
-  "pointBudgetModel": {
-    "ordinaryAvailableAtLevel": "level - 1; weapon-set quest rewards are separately tracked",
-    "countOracle": "Pinned PoB2 PassiveSpec:CountAllocNodes; ordinary, ascendancy and weapon-set points are separate.",
-    "sourceFiles": [
-      {
-        "path": "src/Modules/Build.lua",
-        "sha256": "4829ba2633aedf5324204dd180992ecc0c9d8bfade5e871a1001d551e37de683",
-        "fact": "EstimatePlayerProgress sets usedMax to 99 plus weapon-set quest points; normalPassives subtracts the overlapping weapon-set allocations."
-      },
-      {
-        "path": "src/Classes/PassiveSpec.lua",
-        "sha256": "10c713e7083fefe4cf4b21d13bc6f4adfa36b84e7faeab50e0d2f5007025867c",
-        "fact": "CountAllocNodes excludes class starts and ascendancy starts, excludes free allocations, and counts ordinary allocated nodes separately from weapon-set allocation modes."
-      },
-      {
-        "path": "src/Data/QuestRewards.lua",
-        "sha256": "66429f8ef76747aecf0a449dc898fc749a499f066711b08a4e5cd7a6690b35af",
-        "fact": "questPoints rewards are explicitly labeled Weapon Set Passive Skill Points."
-      }
-    ]
+    "authoredRouteRequiresNodeRemovals": false
   },
   "checkpoints": {
     "campaign": {
@@ -141,11 +120,11 @@
           "weaponSet1": 0,
           "weaponSet2": 0
         },
-        "availablePoints": {
+        "authoredPointConvention": {
           "ordinary": {
-            "availableAtLevel": 41,
+            "levelMinusOneValue": 41,
             "used": 23,
-            "remaining": 18
+            "differenceFromConvention": 18
           },
           "ascendancy": {
             "used": 0,
@@ -316,7 +295,7 @@
           },
           {
             "slot": "bodyArmour",
-            "base": "Hexer’s Robe",
+            "base": "Hexer\u2019s Robe",
             "modifiers": [
               "80 maximum Life",
               "campaign-tier fire, cold and lightning resistance"
@@ -513,11 +492,11 @@
           "weaponSet1": 0,
           "weaponSet2": 0
         },
-        "availablePoints": {
+        "authoredPointConvention": {
           "ordinary": {
-            "availableAtLevel": 41,
+            "levelMinusOneValue": 41,
             "used": 41,
-            "remaining": 0
+            "differenceFromConvention": 0
           },
           "ascendancy": {
             "used": 0,
@@ -778,7 +757,7 @@
           },
           {
             "slot": "bodyArmour",
-            "base": "Hexer’s Robe",
+            "base": "Hexer\u2019s Robe",
             "modifiers": [
               "80 maximum Life",
               "campaign-tier fire, cold and lightning resistance"
@@ -972,11 +951,11 @@
           "weaponSet1": 0,
           "weaponSet2": 0
         },
-        "availablePoints": {
+        "authoredPointConvention": {
           "ordinary": {
-            "availableAtLevel": 89,
+            "levelMinusOneValue": 89,
             "used": 36,
-            "remaining": 53
+            "differenceFromConvention": 53
           },
           "ascendancy": {
             "used": 0,
@@ -1212,7 +1191,7 @@
             "base": "Silk Robe (Vast Mantle)",
             "modifiers": [
               "195 maximum Life",
-              "endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
             ]
           },
           {
@@ -1220,7 +1199,7 @@
             "base": "Gloom Casque",
             "modifiers": [
               "140 maximum Life",
-              "endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
             ]
           },
           {
@@ -1228,7 +1207,7 @@
             "base": "Dusk Grasp",
             "modifiers": [
               "140 maximum Life",
-              "endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
             ]
           },
           {
@@ -1236,7 +1215,7 @@
             "base": "Ash Tread",
             "modifiers": [
               "140 maximum Life",
-              "endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
             ]
           },
           {
@@ -1244,7 +1223,7 @@
             "base": "Vast Cord",
             "modifiers": [
               "165 maximum Life",
-              "endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
             ]
           }
         ],
@@ -1454,11 +1433,11 @@
           "weaponSet1": 0,
           "weaponSet2": 0
         },
-        "availablePoints": {
+        "authoredPointConvention": {
           "ordinary": {
-            "availableAtLevel": 89,
+            "levelMinusOneValue": 89,
             "used": 89,
-            "remaining": 0
+            "differenceFromConvention": 0
           },
           "ascendancy": {
             "used": 0,
@@ -1959,7 +1938,7 @@
             "base": "Silk Robe (Vast Mantle)",
             "modifiers": [
               "195 maximum Life",
-              "endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
             ]
           },
           {
@@ -1967,7 +1946,7 @@
             "base": "Gloom Casque",
             "modifiers": [
               "140 maximum Life",
-              "endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
             ]
           },
           {
@@ -1975,7 +1954,7 @@
             "base": "Dusk Grasp",
             "modifiers": [
               "140 maximum Life",
-              "endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
             ]
           },
           {
@@ -1983,7 +1962,7 @@
             "base": "Ash Tread",
             "modifiers": [
               "140 maximum Life",
-              "endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
             ]
           },
           {
@@ -1991,7 +1970,7 @@
             "base": "Vast Cord",
             "modifiers": [
               "165 maximum Life",
-              "endgame-tier fire, cold and lightning resistance (31–35% per resistance affix)"
+              "endgame-tier fire, cold and lightning resistance (31\u201335% per resistance affix)"
             ]
           }
         ],
@@ -2145,5 +2124,27 @@
     "The exact prior measured equipment inputs are retained; item availability, legality, attainable rolls and acquisition are not established.",
     "No arbitrary calibration threshold, production gate, rating, or global-optimality claim is made.",
     "Ascendancy is not allocated; no trial availability claim is made."
-  ]
+  ],
+  "pointAccountingModel": {
+    "countOracle": "Pinned PoB2 PassiveSpec:CountAllocNodes; used includes weapon-set allocations, with ascendancy and each weapon-set count returned separately.",
+    "sourceFiles": [
+      {
+        "path": "src/Modules/Build.lua",
+        "sha256": "4829ba2633aedf5324204dd180992ecc0c9d8bfade5e871a1001d551e37de683",
+        "fact": "EstimatePlayerProgress is a minimum-level/UI estimate. Its quest-point subtraction and displayed caps do not establish an ordinary-point game budget."
+      },
+      {
+        "path": "src/Classes/PassiveSpec.lua",
+        "sha256": "10c713e7083fefe4cf4b21d13bc6f4adfa36b84e7faeab50e0d2f5007025867c",
+        "fact": "CountAllocNodes excludes class starts, ascendancy starts and free allocations; its used count includes weapon-set allocations, with ascendancy and weapon-set counts returned separately."
+      },
+      {
+        "path": "src/Data/QuestRewards.lua",
+        "sha256": "66429f8ef76747aecf0a449dc898fc749a499f066711b08a4e5cd7a6690b35af",
+        "fact": "questPoints rewards are explicitly labeled Weapon Set Passive Skill Points."
+      }
+    ],
+    "authoredLevelMinusOneConvention": "level - 1; weapon-set quest rewards are separately tracked",
+    "gameLegality": "not-established; this convention does not provide an available-point budget"
+  }
 }

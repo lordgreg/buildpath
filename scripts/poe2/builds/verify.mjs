@@ -8,6 +8,7 @@ import { checkExportedCode } from '../pob/check-code.mjs';
 import { contract } from '../pob/oracle.mjs';
 import { loadPoe2TreeSource } from '../tree/geometry-source.mjs';
 import { validateProgression } from '../tree/progression.mjs';
+import { createPointAccounting } from '../tree/points.mjs';
 import { evaluatePoe2Gates } from './gates.mjs';
 import { holdPipelineLock } from '../../builds/lock.mjs';
 import { validatePoe2PatchFacts } from './patch-facts.mjs';
@@ -146,6 +147,7 @@ export async function verifyPoe2Seeds({
         ...(draftsOnly ? { draftMeasured: true } : {}),
         allocatedNodeIds: result.allocatedNodeIds,
         weaponSetAssignments: result.weaponSetAssignments,
+        pointAccounting: createPointAccounting(result),
         measurements: result.metrics, gateChecks: draftsOnly ? [] : gates.checks,
         inputSha256: result.inputSha256, codeSha256: result.exportedCodeSha256,
       });

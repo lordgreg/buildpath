@@ -194,7 +194,14 @@ test('draft measurement checks pinned code identity and loadout without evaluati
           class: 'Sorceress',
           ascendancy: 'Chronomancer',
           tree: '0_5',
+          level: key === 'campaign' ? 42 : 90,
           metrics: source.metrics,
+          pointCounts: source.pointCounts,
+          pointModifiers: {
+            extraPoints: 0,
+            extraWeaponSetPoints: 0,
+            weaponSetPassivePoints: 0,
+          },
           allocatedNodeIds: source.allocatedNodeIds,
           weaponSetAssignments: seed.progression.find((step) => step.pobCode === code).expectedWeaponSetAssignments,
           gemRequirements: source.gemRequirements,
@@ -209,6 +216,35 @@ test('draft measurement checks pinned code identity and loadout without evaluati
     assert.equal(report.status, 'draft');
     assert.equal(report.review, null);
     assert.deepEqual(report.ratings, []);
+    assert.deepEqual(report.checkpoints.map(({ pointAccounting }) => ({
+      status: pointAccounting.status,
+      sourceCommit: pointAccounting.sourceCommit,
+      ordinary: pointAccounting.counts.ordinary,
+      weaponSet1: pointAccounting.counts.weaponSet1,
+      weaponSet2: pointAccounting.counts.weaponSet2,
+      gameLegality: pointAccounting.gameLegality,
+      ascendancyTrialAwards: pointAccounting.ascendancyTrialAwards,
+    })), [
+      {
+        status: 'estimated',
+        sourceCommit: oracleContract.commit,
+        ordinary: 41,
+        weaponSet1: 0,
+        weaponSet2: 0,
+        gameLegality: 'not-established',
+        ascendancyTrialAwards: 'unknown',
+      },
+      {
+        status: 'estimated',
+        sourceCommit: oracleContract.commit,
+        ordinary: 89,
+        weaponSet1: 0,
+        weaponSet2: 0,
+        gameLegality: 'not-established',
+        ascendancyTrialAwards: 'unknown',
+      },
+    ]);
+    assert.match(report.checkpoints[0].pointAccounting.sourceModelSha256, /^[a-f0-9]{64}$/);
     assert.deepEqual(report.checkpoints.map(({ passed, draftMeasured, gateChecks }) => ({
       passed, draftMeasured, gateChecks,
     })), [

@@ -194,12 +194,21 @@ local ok, failure = pcall(function()
     allocatedNodeIds = allocatedNodeIds,
     allocatedNodes = allocatedNodes,
     pointCounts = {
-      ordinary = normalPoints,
+      -- `used` is PoB2's CountAllocNodes return and includes weapon-set nodes.
+      -- Keep `ordinary` as global ordinary spend for existing consumers.
+      ordinary = normalPoints - weaponSet1Points - weaponSet2Points,
+      used = normalPoints,
+      globalOrdinary = normalPoints - weaponSet1Points - weaponSet2Points,
       ascendancy = ascendancyPoints,
       secondaryAscendancy = secondaryAscendancyPoints,
       jewelSockets = jewelSockets,
       weaponSet1 = weaponSet1Points,
       weaponSet2 = weaponSet2Points,
+    },
+    pointModifiers = {
+      extraPoints = tonumber(output.ExtraPoints) or 0,
+      extraWeaponSetPoints = tonumber(output.PassivePointsToWeaponSetPoints) or 0,
+      weaponSetPassivePoints = tonumber(output.WeaponSetPassivePoints) or 0,
     },
     weaponSetAssignments = {
       { weaponSet = 1, nodeIds = weaponSetNodes[1] },

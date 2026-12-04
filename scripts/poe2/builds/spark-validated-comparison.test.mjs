@@ -13,13 +13,13 @@ const oldTree = JSON.parse(readFileSync(
   'utf8',
 ));
 
-test('validated Spark comparison binds legal allocations, point budgets, and fresh PoB2 inputs', () => {
+test('validated Spark comparison binds allocations, authored point conventions, and fresh PoB2 inputs', () => {
   assert.equal(report.status, 'uncalibrated-experiment');
   assert.equal(report.pobCommit, '7d6f530cbdab20389ff8bc6ba97a37ac27f74e41');
   assert.equal(report.progression.baselineValid, true);
   assert.equal(report.progression.treeOnlyValid, true);
   assert.equal(report.progression.campaignIdsSubsetOfEndgame, true);
-  assert.equal(report.progression.noRespecRequired, true);
+  assert.equal(report.progression.authoredRouteRequiresNodeRemovals, false);
   assert.equal(oldTree.status, 'superseded-historical-experiment');
   assert.equal(oldTree.supersededBy, 'spark-sorceress-validated-comparison-measurements.json');
 
@@ -38,8 +38,8 @@ test('validated Spark comparison binds legal allocations, point budgets, and fre
       assert.equal(createHash('sha256').update(evidence.pobCode).digest('hex'), evidence.codeSha256);
       const submittedIds = xml.match(/<Spec nodes="([^"]+)"/)?.[1].split(',').map(Number);
       assert.deepEqual(submittedIds, evidence.allocatedNodeIds);
-      assert.equal(evidence.availablePoints.ordinary.availableAtLevel, levelBudget);
-      assert.equal(evidence.availablePoints.ordinary.remaining,
+      assert.equal(evidence.authoredPointConvention.ordinary.levelMinusOneValue, levelBudget);
+      assert.equal(evidence.authoredPointConvention.ordinary.differenceFromConvention,
         levelBudget - evidence.pointCounts.ordinary);
       assert.equal(evidence.pointCounts.weaponSet1, 0);
       assert.equal(evidence.pointCounts.weaponSet2, 0);
