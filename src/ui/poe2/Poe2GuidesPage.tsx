@@ -40,7 +40,7 @@ const files = Object.fromEntries(
     .map(([path, value]) => [path.slice(path.lastIndexOf('/') + 1), value]),
 );
 
-const localDraftBuildId = import.meta.env.DEV ? 'spark-sorceress-chronomancer-draft' : '';
+const localDraftBuildId = import.meta.env.DEV ? 'spark-sorceress-chronomancer-guide-draft' : '';
 const emptyCatalogue: Poe2CatalogueResult = { builds: [], rejected: [] };
 
 export function parsePoe2GuideHash(hash: string): { buildId: string | null; anchorId: string | null; stepId: string | null } {
@@ -915,12 +915,12 @@ export default function Poe2GuidesPage() {
     setDraftError('');
     setDraftLoading(true);
     void Promise.all([
-      import('../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json'),
-      import('../../poe2/builds/verification/spark-sorceress-chronomancer-draft.json'),
-      import('../../poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json'),
-      import('../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json?raw'),
-      import('../../poe2/builds/verification/spark-sorceress-chronomancer-draft.json?raw'),
-      import('../../poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json?raw'),
+      import('../../poe2/builds/seeds/spark-sorceress-chronomancer-guide-draft.json'),
+      import('../../poe2/builds/verification/spark-sorceress-chronomancer-guide-draft.json'),
+      import('../../poe2/builds/verification-inputs/spark-sorceress-chronomancer-guide-draft.json'),
+      import('../../poe2/builds/seeds/spark-sorceress-chronomancer-guide-draft.json?raw'),
+      import('../../poe2/builds/verification/spark-sorceress-chronomancer-guide-draft.json?raw'),
+      import('../../poe2/builds/verification-inputs/spark-sorceress-chronomancer-guide-draft.json?raw'),
     ]).then(async ([seed, report, input, rawSeed, rawReport, rawInput]) => {
       const result = await validateDraftGuideEvidence(
         seed.default, report.default, input.default,

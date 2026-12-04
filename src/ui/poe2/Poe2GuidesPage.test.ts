@@ -86,10 +86,16 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     );
     expect(valid.ok).toBe(true);
     if (valid.ok) {
-      expect(valid.build.evidence.checkpoints).toHaveLength(2);
-      expect(valid.build.evidence.checkpoints[0]?.measurements?.hitDps).toBe(112.66);
+      expect(valid.build.evidence.checkpoints).toHaveLength(8);
+      expect(valid.build.evidence.checkpoints[0]?.measurements?.hitDps).toBe(8.05);
       expect(valid.build.progression.map(({ id }) => id)).toEqual([
+        'character-level-1',
+        'spark-level-10-unlock',
+        'ordinary-tree-before-ascendancy',
+        'chronomancer-first-point',
         'campaign-level-42',
+        'campaign-to-maps-level-66',
+        'endgame-gear-requirements-level-75',
         'endgame-level-90',
       ]);
     }
@@ -131,7 +137,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     );
     expect(mismatchedInput).toEqual({
       ok: false,
-      reason: 'Draft checkpoint "campaign-level-42" measurement input does not match its PoB2 code.',
+      reason: 'Draft checkpoint "character-level-1" measurement input does not match its PoB2 code.',
     });
   });
 
@@ -145,6 +151,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     const draftArtifact = validated.build;
     const { host } = mount(createElement(BuildGuide, {
       build: draftArtifact,
+      requestedStepId: 'campaign-level-42',
     }));
     await act(async () => {
       await flushPromises();
@@ -159,8 +166,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(markup).toContain('Chronomancer');
     expect(host.querySelector('[aria-label="Build tags"]')).not.toBeNull();
     // Skills are derived from the exact checkpoint PoB2 code, not authored seed
-    // metadata. Neither committed Spark code contains Inevitable Agony, so it is
-    // not presented as a supported gem for either stage.
+    // metadata. Inevitable Agony is absent before its endgame tree grant.
     expect(markup).toContain('Spark');
     expect(markup).toContain('Rapid Casting I');
     expect(markup).toContain('Controlled Destruction');
@@ -175,15 +181,21 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(markup).toContain('Next transition');
     expect(markup).toContain('Not source-verified');
     expect(markup).toContain('Availability for PoE 2 0.5.0 is unverified.');
-    expect(host.querySelectorAll('[data-transition-id="campaign-to-level-90-scenario"]')).toHaveLength(1);
+    expect(host.querySelectorAll('[data-transition-id="campaign-level-42-to-campaign-to-maps-level-66"]')).toHaveLength(1);
     expect(markup).not.toContain('Inevitable Agony');
     expect(host.querySelector('details')?.open).toBe(false);
     expect(catalogue.builds).toEqual([]);
     expect((draftIndex as unknown as Poe2BuildIndex).builds).toEqual([]);
 
     const guideSteps = host.querySelector('[aria-label="Guide steps"]');
-    const endgameButton = [...guideSteps!.querySelectorAll('button')]
+    const endgameGroup = [...guideSteps!.querySelectorAll('button')]
       .find((button) => button.textContent?.startsWith('Endgame'));
+    await act(async () => {
+      endgameGroup?.click();
+      await flushPromises();
+    });
+    const endgameButton = [...guideSteps!.querySelectorAll('button')]
+      .find((button) => button.textContent?.trim() === 'Lv 90');
     expect(endgameButton).not.toBeUndefined();
     await act(async () => {
       endgameButton?.click();
@@ -193,6 +205,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(stage?.textContent).toContain('Frigid Wand');
     expect(stage?.textContent).toContain('157 required · 172 measured');
     expect(stage?.textContent).toContain('+3 to Level of all Spell Skills');
+    expect(stage?.textContent).toContain('Inevitable Agony');
     expect(stage?.textContent).not.toContain('Siphoning Wand');
     expect(guideSteps?.querySelector('[aria-current="step"]')?.textContent).toBe('Lv 90');
     expect(stage?.querySelectorAll('[data-tree-label]')).toHaveLength(1);
