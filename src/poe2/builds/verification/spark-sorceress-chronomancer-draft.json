@@ -69,6 +69,38 @@
           "weaponSet": 2
         }
       ],
+      "pointAccounting": {
+        "status": "estimated",
+        "model": "pob2-estimate-player-progress",
+        "sourceCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+        "sourceModelSha256": "1d32d1a16b02f89588b311578f60f5e49786c488531fb7481ce2cce640439d10",
+        "counts": {
+          "used": 41,
+          "ordinary": 41,
+          "ascendancy": 4,
+          "secondaryAscendancy": 0,
+          "jewelSockets": 0,
+          "weaponSet1": 0,
+          "weaponSet2": 0
+        },
+        "observedLevel": 42,
+        "modifiers": {
+          "extraPoints": 0,
+          "extraWeaponSetPoints": 0,
+          "weaponSetPassivePoints": 0
+        },
+        "estimate": {
+          "requiredLevel": 34,
+          "act": 3,
+          "normalPassives": 41,
+          "usedMax": 123,
+          "weaponSetCap": 24,
+          "ascendancyCap": 8,
+          "secondaryAscendancyCap": 8
+        },
+        "gameLegality": "not-established",
+        "ascendancyTrialAwards": "unknown"
+      },
       "measurements": {
         "chaosResist": 0,
         "coldResist": 75,
@@ -210,6 +242,38 @@
           "weaponSet": 2
         }
       ],
+      "pointAccounting": {
+        "status": "estimated",
+        "model": "pob2-estimate-player-progress",
+        "sourceCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+        "sourceModelSha256": "1d32d1a16b02f89588b311578f60f5e49786c488531fb7481ce2cce640439d10",
+        "counts": {
+          "used": 89,
+          "ordinary": 89,
+          "ascendancy": 8,
+          "secondaryAscendancy": 0,
+          "jewelSockets": 0,
+          "weaponSet1": 0,
+          "weaponSet2": 0
+        },
+        "observedLevel": 90,
+        "modifiers": {
+          "extraPoints": 0,
+          "extraWeaponSetPoints": 0,
+          "weaponSetPassivePoints": 0
+        },
+        "estimate": {
+          "requiredLevel": 66,
+          "act": 7,
+          "normalPassives": 89,
+          "usedMax": 123,
+          "weaponSetCap": 24,
+          "ascendancyCap": 8,
+          "secondaryAscendancyCap": 8
+        },
+        "gameLegality": "not-established",
+        "ascendancyTrialAwards": "unknown"
+      },
       "measurements": {
         "chaosResist": 0,
         "coldResist": 75,

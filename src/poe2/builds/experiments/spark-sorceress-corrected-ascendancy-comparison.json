@@ -22,7 +22,7 @@
       },
       "verificationReport": {
         "path": "src/poe2/builds/verification/spark-sorceress-chronomancer-draft.json",
-        "sha256": "1881d94d38528e31ea68901cee61beafb6836e288e14766848c9d58f5ce28119"
+        "sha256": "59a1b6b84bdfec14be95500312c147a60e3b0e7ec61b63f7c23f45f6fd45bf92"
       }
     },
     "correctedEvidence": {
