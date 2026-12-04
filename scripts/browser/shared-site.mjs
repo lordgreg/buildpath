@@ -155,6 +155,7 @@ try {
       await page.getByRole('button', { name: 'Compile filter', exact: true }).click();
       await page.getByText('Compiled the PoE 2 beta filter.').waitFor();
       assert.equal(await page.getByRole('button', { name: 'Path of Exile 2' }).getAttribute('aria-pressed'), 'true');
+      await assertNoOverflow(page, viewport.width);
 
       assert.deepEqual(errors, [], `Browser errors at ${viewport.width}px`);
       console.log(`Shared catalogue, filter, guide and progression at ${viewport.width}px: PASS`);

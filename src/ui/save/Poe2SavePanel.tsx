@@ -111,7 +111,7 @@ export default function Poe2SavePanel({
         files. The browser learns only the folder name, not its full path, so
         use the game&apos;s Open Folder button to confirm the real location.
       </p>
-      <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">
+      <p className="mt-1 break-words text-[11px] leading-relaxed text-zinc-500">
         {poe2FilterPathHint(folder.platform)}
       </p>
 
