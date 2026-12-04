@@ -7,7 +7,7 @@ import path from 'node:path';
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const repository = path.resolve(directory, '../..');
-const treeScreenshotSha256 = 'ba4d1747aced7971e365f720fa935a43af6b1671adea6e8392f3a04c853d708a';
+const treeScreenshotSha256 = 'e60b62d86daa7122cf361e05126136661b1d6f8b1b541aef55faa8a2d8aafc09';
 process.env.PLAYWRIGHT_BROWSERS_PATH = path.join(directory, '.runtime/browsers');
 const require = createRequire(path.join(directory, '.runtime', 'runner.cjs'));
 const { chromium } = require('playwright');
@@ -253,12 +253,52 @@ try {
     })));
     if (treeResult.status !== 'pass') throw new Error(treeResult.text ?? 'Tree browser evidence failed');
     const accessibleTree = page.getByRole('group', {
-      name: `Synthetic checkpoint comparison; ${treeResult.currentAllocations} allocated passive nodes. Use arrow keys to inspect allocations.`,
+      name: `Synthetic checkpoint comparison; ${treeResult.currentAllocations} allocated passive nodes. Use arrow keys to inspect allocations. Drag to pan and use the mouse wheel to zoom.`,
     });
+    const poe2TreeControls = page.locator('#tree-host [aria-label="Passive tree view controls"]');
     if (await failOnBrowserError(pageWatch, accessibleTree.count()) !== 1) {
       throw new Error('Passive tree is not exposed as an accessible group with keyboard instructions');
     }
     await failOnBrowserError(pageWatch, accessibleTree.evaluate((svg) => svg.blur()));
+
+    const fullView = await accessibleTree.getAttribute('viewBox');
+    const viewWidth = (value) => Number(value?.trim().split(/\s+/)[2]);
+    await failOnBrowserError(pageWatch, poe2TreeControls.getByRole('button', { name: 'Zoom in' }).click());
+    const zoomedView = await accessibleTree.getAttribute('viewBox');
+    if (!(viewWidth(zoomedView) < viewWidth(fullView))) {
+      throw new Error('PoE 2 Zoom in control did not narrow the tree viewport');
+    }
+    await failOnBrowserError(pageWatch, poe2TreeControls.getByRole('button', { name: 'Fit', exact: true }).click());
+    const fittedView = await accessibleTree.getAttribute('viewBox');
+    if (!fittedView || fittedView.trim().split(/\s+/).length !== 4 ||
+        fittedView.trim().split(/\s+/).some((value) => !Number.isFinite(Number(value)))) {
+      throw new Error('PoE 2 Fit control produced an invalid tree viewport');
+    }
+    await failOnBrowserError(pageWatch, poe2TreeControls.getByRole('button', { name: 'All', exact: true }).click());
+    if (await accessibleTree.getAttribute('viewBox') !== fullView) {
+      throw new Error('PoE 2 All control did not restore the full-tree viewport');
+    }
+
+    await failOnBrowserError(pageWatch, poe2TreeControls.getByRole('button', { name: 'Zoom in' }).click());
+    const treeBox = await failOnBrowserError(pageWatch, accessibleTree.boundingBox());
+    if (!treeBox) throw new Error('PoE 2 tree has no browser bounds for pan interaction');
+    const panStart = { x: treeBox.x + treeBox.width / 2, y: treeBox.y + treeBox.height / 2 };
+    const beforePan = await accessibleTree.getAttribute('viewBox');
+    await failOnBrowserError(pageWatch, page.mouse.move(panStart.x, panStart.y));
+    await failOnBrowserError(pageWatch, page.mouse.down());
+    await failOnBrowserError(pageWatch, page.mouse.move(panStart.x + 45, panStart.y + 25, { steps: 4 }));
+    await failOnBrowserError(pageWatch, page.mouse.up());
+    const pannedView = await accessibleTree.getAttribute('viewBox');
+    if (pannedView === beforePan) throw new Error('Dragging the PoE 2 tree did not pan its viewport');
+    await failOnBrowserError(pageWatch, page.mouse.wheel(0, -160));
+    if (await accessibleTree.getAttribute('viewBox') === pannedView) {
+      throw new Error('Mouse-wheel interaction did not zoom the PoE 2 tree');
+    }
+    await failOnBrowserError(pageWatch, poe2TreeControls.getByRole('button', { name: 'All', exact: true }).click());
+    if (await accessibleTree.getAttribute('viewBox') !== fullView) {
+      throw new Error('PoE 2 view controls could not return to the full tree after pan and zoom');
+    }
+
     await failOnBrowserError(pageWatch, page.mouse.move(0, 0));
     await failOnBrowserError(pageWatch, page.waitForTimeout(150));
     if (await failOnBrowserError(pageWatch, page.locator('[role="tooltip"]').count()) !== 0) {
