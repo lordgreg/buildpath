@@ -91,6 +91,24 @@ describe('selectVerifiedPoe2Builds', () => {
     });
   });
 
+  it('keeps a verified sibling when another index entry is stale', async () => {
+    const valid = { ...artifact(), id: 'valid-example' };
+    const stale = { ...artifact(), evidence: { ...artifact().evidence, status: 'draft' } };
+    const mixedIndex: Poe2BuildIndex = {
+      ...index,
+      builds: [
+        { id: 'stale-example', file: 'stale-example.json', seedSha256: 'abc' },
+        { id: 'valid-example', file: 'valid-example.json', seedSha256: 'abc' },
+      ],
+    };
+    const result = await selectVerifiedPoe2Builds(mixedIndex, {
+      'stale-example.json': stale,
+      'valid-example.json': valid,
+    });
+    expect(result.builds.map(({ id }) => id)).toEqual(['valid-example']);
+    expect(result.rejected).toHaveLength(1);
+  });
+
   it.each([
     ['missing Spirit data', (() => { const value = artifact(); return { ...value, spirit: undefined }; })()],
     ['malformed charm data', (() => { const value = artifact(); return { ...value, charms: [{ slot: 0, item: '' }] }; })()],
