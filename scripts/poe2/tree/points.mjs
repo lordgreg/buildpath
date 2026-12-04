@@ -76,6 +76,15 @@ export function createPointAccounting(result) {
       source: pointModel.ordinaryPointRules.sources[0],
     }
     : { status: 'unknown', available: ordinaryAvailable, allocated: counts?.ordinary ?? null };
+  const ascendancyRoute = counts ? {
+    requiredPoints: counts.ascendancy,
+    requiredAwardSets: Math.ceil(counts.ascendancy / pointModel.ascendancyTrialRules.pointsPerAwardSet),
+    awardSets: pointModel.ascendancyTrialRules.routes.slice(
+      0,
+      Math.ceil(counts.ascendancy / pointModel.ascendancyTrialRules.pointsPerAwardSet),
+    ),
+    completionEvidence: 'not-recorded',
+  } : null;
   return {
     status: complete ? 'estimated' : 'unknown',
     model: 'pob2-estimate-player-progress',
@@ -96,6 +105,7 @@ export function createPointAccounting(result) {
       extraWeaponSetPoints: modifiers.extraWeaponSetPoints,
     }) : null,
     ordinaryPointLegality,
+    ascendancyRoute,
     gameLegality: 'not-established',
     ascendancyTrialAwards: 'unknown',
   };

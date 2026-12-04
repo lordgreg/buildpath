@@ -61,6 +61,12 @@ export function productionLegalityBlockers(checkpoints) {
     if (accounting?.ordinaryPointLegality?.status !== 'pass') {
       blockers.push(`${checkpoint.id}: ordinary passive-point legality is not established`);
     }
+    if ((accounting?.counts?.weaponSet1 ?? 0) > 0 ||
+        (accounting?.counts?.weaponSet2 ?? 0) > 0) {
+      if (accounting?.gameLegality !== 'established') {
+        blockers.push(`${checkpoint.id}: weapon-set passive-point legality is not established`);
+      }
+    }
     if ((accounting?.counts?.ascendancy ?? 0) > 0 &&
         accounting?.ascendancyTrialAwards !== 'established') {
       blockers.push(`${checkpoint.id}: ascendancy trial award timing is not established`);

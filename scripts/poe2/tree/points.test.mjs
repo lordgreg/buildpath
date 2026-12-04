@@ -153,3 +153,21 @@ test('ordinary allocations use level-minus-one points, not weapon-set quest rewa
   assert.equal(overallocated.ordinaryPointLegality.status, 'fail');
   assert.equal(overallocated.ordinaryPointLegality.available, 41);
 });
+
+test('ascendancy allocations retain the versioned trial-award route without claiming completion', () => {
+  const accounting = createPointAccounting({
+    level: 42,
+    pointCounts: {
+      used: 41, ordinary: 41, ascendancy: 4, secondaryAscendancy: 0,
+      jewelSockets: 0, weaponSet1: 0, weaponSet2: 0,
+    },
+    pointModifiers: { extraPoints: 0, extraWeaponSetPoints: 0 },
+  });
+  assert.deepEqual(accounting.ascendancyRoute, {
+    requiredPoints: 4,
+    requiredAwardSets: 2,
+    awardSets: pointModel.ascendancyTrialRules.routes.slice(0, 2),
+    completionEvidence: 'not-recorded',
+  });
+  assert.equal(accounting.ascendancyTrialAwards, 'unknown');
+});

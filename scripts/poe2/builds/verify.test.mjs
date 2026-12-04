@@ -293,6 +293,16 @@ test('production verification blocks unknown game point awards after measuring c
         },
       },
     ]), []);
+    assert.deepEqual(productionLegalityBlockers([
+      {
+        id: 'weapon-set-unknown',
+        pointAccounting: {
+          ordinaryPointLegality: { status: 'pass' },
+          gameLegality: 'not-established',
+          counts: { ascendancy: 0, weaponSet1: 1, weaponSet2: 0 },
+        },
+      },
+    ]), ['weapon-set-unknown: weapon-set passive-point legality is not established']);
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
