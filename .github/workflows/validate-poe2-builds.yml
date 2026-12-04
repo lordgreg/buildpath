@@ -8,6 +8,10 @@ on:
       - 'src/generated/poe2/tree-geometry.json'
       - 'scripts/poe2/**'
       - 'scripts/spikes/pob2/**'
+      - 'scripts/extract-repoe-poe2.mjs'
+      - 'docs/poe2/registry-review.json'
+      - 'docs/poe2/filter-registry.json'
+      - 'docs/poe2/game-data-sources.md'
       - 'scripts/builds/dispatch.mjs'
       - 'scripts/builds/dispatch.test.mjs'
       - 'scripts/builds/lock.mjs'
@@ -16,6 +20,11 @@ on:
       - 'package.json'
       - '.github/workflows/validate-poe2-builds.yml'
   workflow_dispatch:
+  # Re-check the pinned PoE 2 facts and derived tree geometry weekly. This is
+  # deliberately a validation-only refresh; a changed upstream pin needs a
+  # reviewed commit and the same manual dispatch before it can be adopted.
+  schedule:
+    - cron: '29 6 * * 1'
 
 permissions:
   contents: read
@@ -37,8 +46,28 @@ jobs:
       - run: npm ci
       - name: Pinned PoB2 runtime integration
         run: npm run poe2:pob:integration
+      - name: Re-extract the reviewed PoE 2 filter registry
+        run: |
+          npm run --silent extract:repoe:poe2 > "$RUNNER_TEMP/poe2-filter-registry.json"
+          diff -u docs/poe2/filter-registry.json "$RUNNER_TEMP/poe2-filter-registry.json"
+      - name: Check pinned PoE 2 maintenance source
+        run: |
+          npm run --silent extract:repoe:poe2 -- --maintenance > "$RUNNER_TEMP/poe2-maintenance.json"
+          node --input-type=module - "$RUNNER_TEMP/poe2-maintenance.json" <<'NODE'
+          import assert from 'node:assert/strict';
+          import { readFile } from 'node:fs/promises';
+          const data = JSON.parse(await readFile(process.argv[2], 'utf8'));
+          assert.equal(data.meta.targetBuildId, '26744644');
+          assert.equal(data.meta.dataCommit, '4eb0262760c83dde068921479bfa689bb9d576cd');
+          assert.equal(data.meta.dataExport, '0.5.5.10');
+          assert(data.itemClasses.length > 0);
+          assert(data.baseItems.length > 0);
+          console.log(`Pinned ${data.meta.dataExport}: ${data.itemClasses.length} item classes, ${data.baseItems.length} bases`);
+          NODE
       - name: Regenerate the pinned PoE 2 patch facts
         run: npm run builds:patch-facts:poe2
+      - name: Regenerate pinned PoE 2 passive-tree geometry
+        run: npm run poe2:tree:build
       - name: Validate the production catalogue independently of drafts
         run: |
           node --input-type=module <<'NODE'
@@ -88,3 +117,5 @@ jobs:
         run: git diff --exit-code -- src/generated/poe2/builds
       - name: Committed PoE 2 patch facts are current
         run: git diff --exit-code -- src/generated/poe2/builds/patch-facts.json
+      - name: Committed PoE 2 tree geometry is current
+        run: git diff --exit-code -- src/generated/poe2/tree-geometry.json
