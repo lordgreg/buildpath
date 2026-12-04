@@ -35,12 +35,14 @@ import {
   Poe2GuideCard,
   Poe2Ratings,
   Poe2Catalogue,
+  Poe2CatalogueControls,
 } from './Poe2GuidesPage.tsx';
 import type { Poe2BuildArtifact } from '../../poe2/builds/catalogue.ts';
 import draftIndex from '../../generated/poe2/builds/index.json';
 import draftSeed from '../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json';
 import { selectVerifiedPoe2Builds, type Poe2BuildIndex } from '../../poe2/builds/catalogue.ts';
 import { validateDraftGuideEvidence } from '../../poe2/builds/draft-evidence.ts';
+import { DEFAULT_POE2_CATALOGUE_STATE } from './catalogueControls.ts';
 import draftReport from '../../poe2/builds/verification/spark-sorceress-chronomancer-draft.json';
 import draftInputs from '../../poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json';
 import rawDraftSeed from '../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json?raw';
@@ -401,6 +403,7 @@ describe('PoE 2 verified catalogue card', () => {
     expect(markup).toContain('Sorceress');
     expect(markup).toContain('Chronomancer');
     expect(markup).not.toContain('measured checkpoints passed');
+    expect(markup).not.toContain('Uncalibrated · local review only');
     expect(markup).not.toContain('Open guide');
     expect(markup).toContain('#build=arc-sorceress');
     expect(markup).not.toContain('draft');
@@ -441,9 +444,27 @@ describe('PoE 2 catalogue verification states', () => {
       },
     }));
     expect(markup).toContain('Local draft · development only');
+    expect(markup).toContain('1 local draft · not counted as verified');
     expect(markup).toContain('Spark Sorceress · Chronomancer');
     expect(markup).not.toContain('Uncalibrated · local review only');
     expect(markup).not.toContain('measured checkpoint passed');
+  });
+
+  it('renders the local draft in the selected list layout in development', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Catalogue, {
+      builds: [],
+      loading: false,
+      error: [],
+      view: 'list',
+      draftBuild: {
+        ...minimalArtifact,
+        id: 'spark-sorceress-chronomancer-draft',
+        name: 'Spark Sorceress · Chronomancer (Uncalibrated Draft)',
+      },
+    }));
+    expect(markup).toContain('Local draft · development only');
+    expect(markup).toContain('data-testid="poe2-guide-row"');
+    expect(markup).not.toContain('data-testid="poe2-guide-card"');
   });
 
   it('renders no guide count while loading', () => {
@@ -457,11 +478,71 @@ describe('PoE 2 catalogue verification states', () => {
   });
 });
 
+describe('PoE 2 catalogue controls and counts', () => {
+  const verified = (id: string, name: string, className: string): Poe2BuildArtifact => ({
+    ...minimalArtifact,
+    id,
+    name,
+    class: className,
+    evidence: { ...minimalArtifact.evidence, status: 'verified' },
+  } as Poe2BuildArtifact);
+
+  it('renders the count from the displayed verified guides and the local draft state', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2CatalogueControls, {
+      builds: [verified('a', 'Alpha', 'Sorceress'), verified('b', 'Beta', 'Warrior')],
+      state: DEFAULT_POE2_CATALOGUE_STATE,
+      onChange: () => {},
+      visibleCount: 1,
+      draftCount: 1,
+    }));
+    expect(markup).toContain('1/2 verified shown');
+    expect(markup).toContain('1 local draft');
+    expect(markup).toContain('aria-pressed="true"');
+    expect(markup).not.toContain('0/0 shown');
+  });
+
+  it('states unavailable ordering and tags instead of rendering fake options', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2CatalogueControls, {
+      builds: [verified('a', 'Alpha', 'Sorceress')],
+      state: DEFAULT_POE2_CATALOGUE_STATE,
+      onChange: () => {},
+      visibleCount: 1,
+    }));
+    expect(markup).toContain('Tier grade and newest ordering are unavailable');
+    expect(markup).not.toContain('>Tier grade<');
+    expect(markup).not.toContain('>Newest<');
+    expect(markup).toContain('no authored playstyle tags are recorded');
+    expect(markup).toContain('disabled=""');
+  });
+
+  it('does not render catalogue controls without a verified guide', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2CatalogueControls, {
+      builds: [],
+      state: DEFAULT_POE2_CATALOGUE_STATE,
+      onChange: () => {},
+      visibleCount: 0,
+      draftCount: 1,
+    }));
+    expect(markup).toBe('');
+  });
+
+  it('renders the list layout when that layout is selected', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2Catalogue, {
+      builds: [verified('a', 'Alpha', 'Sorceress')],
+      loading: false,
+      error: [],
+      view: 'list',
+    }));
+    expect(markup).toContain('data-testid="poe2-guide-row"');
+    expect(markup).not.toContain('data-testid="poe2-guide-card"');
+  });
+});
+
 describe('PoE 2 guide contents navigation', () => {
   it('nests tree, gear and gems under Guide and marks an active section', () => {
     const { host } = mount(createElement(BuildGuide, {
       build: minimalArtifact,
-      requestedStepId: 'campaign-act-1',
+      requestedStepId: 'campaign-level-42',
     }));
     const contents = host.querySelector('nav[aria-label="Contents"]');
     expect(contents).not.toBeNull();
@@ -471,12 +552,14 @@ describe('PoE 2 guide contents navigation', () => {
     expect(label('Gear')?.className).toContain('lg:pl-3');
     expect(label('Gems')?.className).toContain('lg:pl-3');
     expect(label('Ascendancy')?.className).toContain('lg:pl-3');
-    expect(host.textContent).toContain('Act 1');
-    expect(host.textContent).toContain('Act 2');
-    expect(host.textContent).toContain('Act 3');
-    expect(host.textContent).toContain('Mapping');
-    expect(host.textContent).toContain('Endgame');
-    expect(host.textContent).toContain('TBD — campaign guidance has not been authored');
+    // Navigation is authored progression only: no synthetic Act or Mapping steps.
+    expect(host.textContent).toContain('Campaign');
+    expect(host.textContent).toContain('Lv 42');
+    expect(host.textContent).not.toContain('Act 1');
+    expect(host.textContent).not.toContain('Act 2');
+    expect(host.textContent).not.toContain('Act 3');
+    expect(host.textContent).not.toContain('mapping-start');
+    expect(host.textContent).not.toContain('TBD — campaign guidance has not been authored');
     expect(label('Introduction')?.className).not.toContain('lg:pl-3');
     expect(contents!.querySelectorAll('a[aria-current="location"]').length).toBe(1);
     // No redundant catalogue breadcrumb or version prefix in the guide header.
@@ -485,40 +568,76 @@ describe('PoE 2 guide contents navigation', () => {
     // No PoE 1 1–10 methodology link on a PoE 2 1–5 guide.
     expect(host.textContent).not.toContain('RATINGS.md');
     expect(host.textContent).not.toContain('Rating methodology');
+    // Reader-facing guide no longer carries the old scope panel.
+    expect(host.textContent).not.toContain('Scope and limitations');
     const text = host.textContent ?? '';
     expect(text.indexOf('Changelog')).toBeLessThan(text.indexOf('Developer diagnostics'));
-    expect(text.indexOf('Developer diagnostics')).toBeLessThan(text.indexOf('Scope and limitations'));
     const diagnostics = [...host.querySelectorAll('summary')]
       .find((summary) => summary.textContent?.includes('Developer diagnostics'));
     expect(diagnostics?.className).toContain('text-zinc-600');
   });
 
-  it('shows validated stage DPS below the guide title with stage context only', () => {
+  it('shows an explicit no-steps state instead of inventing campaign placeholders', () => {
     const artifact = {
       ...minimalArtifact,
-      progression: [{
-        ...minimalArtifact.progression[0]!,
-        pobCode: 'aligned-code',
-      }],
+      progression: [],
+      evidence: { ...minimalArtifact.evidence, checkpoints: [] },
+    } as unknown as Poe2BuildArtifact;
+    const { host } = mount(createElement(BuildGuide, { build: artifact }));
+    const guide = host.querySelector('#guide');
+    expect(guide?.textContent).toContain('This guide has no authored progression steps yet.');
+    expect(host.textContent).not.toContain('Act 1');
+    expect(host.textContent).not.toContain('Mapping');
+  });
+
+  it('shows each validated stage DPS below the build title, not inside the Guide section', () => {
+    const artifact = {
+      ...minimalArtifact,
+      progression: [
+        { ...minimalArtifact.progression[0]!, pobCode: 'aligned-code' },
+        {
+          id: 'endgame-level-90',
+          order: 2,
+          kind: 'endgame' as const,
+          trigger: 'Level 90 modeled checkpoint',
+          description: 'Endgame allocation.',
+          pobCode: 'endgame-code',
+        },
+      ],
       evidence: {
         ...minimalArtifact.evidence,
-        checkpoints: [{
-          id: 'campaign-level-42',
-          passed: false,
-          measurements: { hitDps: 1234 },
-          allocatedNodeIds: [],
-          codeSha256: 'd'.repeat(64),
-          pobCode: 'aligned-code',
-        }],
+        checkpoints: [
+          {
+            id: 'campaign-level-42',
+            passed: false,
+            measurements: { hitDps: 1234 },
+            allocatedNodeIds: [],
+            codeSha256: 'd'.repeat(64),
+            pobCode: 'aligned-code',
+          },
+          {
+            id: 'endgame-level-90',
+            passed: false,
+            measurements: { hitDps: 1234567 },
+            allocatedNodeIds: [],
+            codeSha256: 'e'.repeat(64),
+            pobCode: 'endgame-code',
+          },
+        ],
       },
     } as unknown as Poe2BuildArtifact;
     const { host } = mount(createElement(BuildGuide, { build: artifact }));
     const summary = host.querySelector('[data-testid="poe2-stage-dps"]');
-    expect(summary?.textContent).toContain('Level 42 modeled checkpoint');
-    expect(summary?.textContent).toContain('Hit DPS 1.2k');
+    expect(summary).not.toBeNull();
+    expect(host.querySelector('header')?.contains(summary!)).toBe(true);
+    expect(summary?.textContent).toContain('Lv 42');
+    expect(summary?.textContent).toContain('1.2k Hit DPS');
+    expect(summary?.textContent).toContain('Lv 90');
+    expect(summary?.textContent).toContain('1.23M Hit DPS');
     // No red-map/pinnacle claim and no duplicate DPS line in the stage header.
     expect(summary?.textContent).not.toContain('red maps');
     expect(summary?.textContent).not.toContain('pinnacle');
+    expect(host.querySelector('#guide')?.querySelector('[data-testid="poe2-stage-dps"]')).toBeNull();
     expect(host.querySelector('[aria-labelledby="stage-content-heading"]')?.textContent)
       .not.toContain('Hit DPS');
   });
@@ -534,6 +653,7 @@ describe('PoE 2 guide contents navigation', () => {
           passed: false,
           measurements: { hitDps: 1234 },
           allocatedNodeIds: [],
+          codeSha256: 'c'.repeat(64),
           pobCode: 'different-code',
         }],
       },

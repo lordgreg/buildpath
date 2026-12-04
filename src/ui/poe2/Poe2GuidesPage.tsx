@@ -13,6 +13,18 @@ import {
 } from '../../poe2/builds/catalogue.ts';
 import { Poe2PobCodeDiagnostics, Poe2StagePanel } from './Poe2GuideStage.tsx';
 import { validateDraftGuideEvidence } from '../../poe2/builds/draft-evidence.ts';
+import { measuredPoe2Stages, poe2StageLabel } from './stageMetrics.ts';
+import {
+  DEFAULT_POE2_CATALOGUE_STATE,
+  filterPoe2Builds,
+  isDefaultPoe2CatalogueState,
+  poe2CatalogueClasses,
+  poe2CatalogueDirectionLabel,
+  poe2VerifiedCountLabel,
+  sortPoe2Builds,
+  type Poe2CatalogueState,
+  type Poe2CatalogueView,
+} from './catalogueControls.ts';
 
 const generatedArtifacts = import.meta.glob('../../generated/poe2/builds/*.json', {
   eager: true,
@@ -73,6 +85,30 @@ const RATING_AXES: readonly { axis: string; label: string }[] = [
   { axis: 'cost', label: 'Cost' },
   { axis: 'campaignLeveling', label: 'Campaign leveling' },
 ];
+
+/**
+ * The measured Hit DPS line under the build title, matching the PoE 1 header.
+ * Only checkpoints whose authored code and recorded code agree contribute a
+ * number; the line disappears when no stage has a validated measurement.
+ */
+export function Poe2StageDamageSummary({ build }: { build: Poe2BuildArtifact }) {
+  const stages = measuredPoe2Stages(build);
+  if (stages.length === 0) return null;
+  return (
+    <p
+      className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[11px] text-zinc-500"
+      data-testid="poe2-stage-dps"
+    >
+      {stages.map((stage, index) => (
+        <span key={stage.id} data-stage-id={stage.id}>
+          {index > 0 && <span aria-hidden="true" className="mr-2 text-zinc-700">·</span>}
+          {stage.label}{' '}
+          <span className="text-zinc-200">{formatDps(stage.dps)} Hit DPS</span>
+        </span>
+      ))}
+    </p>
+  );
+}
 
 /**
  * Verified editorial ratings and the human review that signed them. Drafts
@@ -314,14 +350,9 @@ function Poe2BuildChips({ build, draft = false }: { build: Poe2BuildArtifact; dr
 
 export function Poe2GuideCard({ build, draft = false }: { build: Poe2BuildArtifact; draft?: boolean }) {
   const href = `#build=${encodeURIComponent(build.id)}`;
-  const damage = build.evidence.checkpoints.flatMap((checkpoint) => {
-    const value = checkpoint.measurements?.hitDps;
-    return Number.isFinite(value)
-      ? [{ id: checkpoint.id, value: value! }]
-      : [];
-  });
+  const damage = measuredPoe2Stages(build);
   return (
-    <article className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-ink-900/40 p-4 transition-colors hover:border-gold-400/40 ${draft ? 'border-amber-500/25' : 'border-ink-700'}`}>
+    <article className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-ink-900/40 p-4 transition-colors hover:border-gold-400/40 ${draft ? 'border-amber-500/25' : 'border-ink-700'}`} data-testid="poe2-guide-card">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-gold-400/[0.04] via-transparent to-ink-950/30" />
       <div className="relative flex flex-1 flex-col">
       <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">
@@ -338,16 +369,51 @@ export function Poe2GuideCard({ build, draft = false }: { build: Poe2BuildArtifa
       <Poe2BuildChips build={build} draft={draft} />
       {damage.length > 0 && (
         <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-ink-700 pt-3 text-xs">
-          {damage.map(({ id, value }) => (
+          {damage.map(({ id, label, dps: value }) => (
             <div key={id}>
-              <dt className="text-[10px] uppercase tracking-wide text-zinc-600">
-                {id.replace(/-level-(\d+)$/, ' · Lv $1').replaceAll('-', ' ')}
-              </dt>
+              <dt className="text-[10px] uppercase tracking-wide text-zinc-600">{label}</dt>
               <dd className="text-zinc-200">{formatDps(value)} Hit DPS</dd>
             </div>
           ))}
         </dl>
       )}
+      </div>
+    </article>
+  );
+}
+
+/** The list layout, mirroring the PoE 1 catalogue row. */
+export function Poe2GuideRow({ build, draft = false }: { build: Poe2BuildArtifact; draft?: boolean }) {
+  const href = `#build=${encodeURIComponent(build.id)}`;
+  const damage = measuredPoe2Stages(build);
+  return (
+    <article className={`group relative overflow-hidden rounded-lg border bg-ink-900/40 ${draft ? 'border-amber-500/25' : 'border-ink-700'}`} data-testid="poe2-guide-row">
+      <div className="relative flex flex-col gap-3 p-4">
+        <div className="min-w-0 flex-1">
+          <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+            {build.class}{build.ascendancy ? ` / ${build.ascendancy}` : ''}
+          </p>
+          <h2 className="mt-0.5 text-base font-semibold leading-tight text-white">
+            <a href={href} className="underline-offset-4 hover:underline">
+              {build.name}
+            </a>
+          </h2>
+          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-500">
+            {build.skills.map((skill) => skill.name).join(' · ')}
+          </p>
+          <div className="mt-1.5 flex flex-wrap items-center gap-2">
+            <Poe2BuildChips build={build} draft={draft} />
+            {damage.length > 0 && (
+              <p className="flex flex-wrap items-baseline gap-x-2 text-[11px] text-zinc-500">
+                {damage.map(({ id, label, dps: value }) => (
+                  <span key={id}>
+                    {label} <span className="text-zinc-200">{formatDps(value)} DPS</span>
+                  </span>
+                ))}
+              </p>
+            )}
+          </div>
+        </div>
       </div>
     </article>
   );
@@ -362,11 +428,13 @@ export function Poe2Catalogue({
   loading,
   error,
   draftBuild,
+  view = 'cards',
 }: {
   builds: readonly Poe2BuildArtifact[];
   loading: boolean;
   error: readonly string[];
   draftBuild?: Poe2BuildArtifact;
+  view?: Poe2CatalogueView;
 }) {
   if (loading) {
     return (
@@ -375,6 +443,7 @@ export function Poe2Catalogue({
       </p>
     );
   }
+  const draftCount = draftBuild ? 1 : 0;
   return (
     <>
       {error.length > 0 && (
@@ -393,7 +462,7 @@ export function Poe2Catalogue({
           </p>
         </section>
       )}
-      {builds.length > 0 && (
+      {builds.length > 0 && view === 'cards' && (
         <ul className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {builds.map((build) => (
             <li key={build.id}>
@@ -402,15 +471,157 @@ export function Poe2Catalogue({
           ))}
         </ul>
       )}
+      {builds.length > 0 && view === 'list' && (
+        <ul className="mt-8 flex flex-col gap-2">
+          {builds.map((build) => (
+            <li key={build.id}>
+              <Poe2GuideRow build={build} />
+            </li>
+          ))}
+        </ul>
+      )}
       {import.meta.env.DEV && draftBuild && (
         <section aria-labelledby="local-drafts-heading" className="mt-8">
-          <h2 id="local-drafts-heading" className="text-sm font-semibold text-zinc-400">Local draft · development only</h2>
-          <ul className="mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            <li><Poe2GuideCard build={draftBuild} draft /></li>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="local-drafts-heading" className="text-sm font-semibold text-zinc-400">Local draft · development only</h2>
+            <span className="text-[10px] uppercase tracking-wide text-zinc-600">
+              {draftCount} local draft · not counted as verified
+            </span>
+          </div>
+          <ul className={`mt-3 ${view === 'list' ? 'flex flex-col gap-2' : 'grid gap-4 md:grid-cols-2 xl:grid-cols-3'}`}>
+            <li>
+              {view === 'list'
+                ? <Poe2GuideRow build={draftBuild} draft />
+                : <Poe2GuideCard build={draftBuild} draft />}
+            </li>
           </ul>
         </section>
       )}
     </>
+  );
+}
+
+const TOGGLE_ON = 'border-gold-400/70 bg-gold-400/10 text-gold-200';
+const TOGGLE_OFF = 'border-ink-600 bg-ink-900/60 text-zinc-400 hover:border-ink-500 hover:text-zinc-200';
+
+/**
+ * Catalogue controls for the data a verified PoE 2 guide actually records.
+ * Only Hit DPS ordering, card/list layout and class filtering are backed by
+ * the artifacts; tier/newest ordering and playstyle tags are stated as
+ * unavailable instead of rendering disabled controls with invented options.
+ */
+export function Poe2CatalogueControls({
+  builds,
+  state,
+  onChange,
+  visibleCount,
+  draftCount = 0,
+}: {
+  builds: readonly Poe2BuildArtifact[];
+  state: Poe2CatalogueState;
+  onChange: (next: Poe2CatalogueState) => void;
+  visibleCount: number;
+  draftCount?: number;
+}) {
+  if (builds.length === 0) return null;
+  const classes = poe2CatalogueClasses(builds);
+  const toggleClass = (name: string) => {
+    const selected = state.classes.includes(name)
+      ? state.classes.filter((entry) => entry !== name)
+      : [...state.classes, name];
+    onChange({ ...state, classes: selected });
+  };
+  return (
+    <section aria-label="Catalogue controls" className="mt-6 rounded-xl border border-ink-700 bg-ink-900/40 p-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="mr-1 text-[10px] uppercase tracking-[0.16em] text-zinc-600">Order</span>
+          {/* Hit DPS is the only recorded ordering, so it is a fixed label rather
+              than a button that would only re-select the current sort. */}
+          <span
+            title="Order by the highest measured Hit DPS across this guide's validated checkpoints."
+            className="rounded border border-ink-600 bg-ink-900/60 px-2 py-1 text-[11px] text-zinc-300"
+          >
+            Hit DPS
+          </span>
+          <button
+            type="button"
+            aria-label={`Change direction; now: ${poe2CatalogueDirectionLabel(state.direction)}`}
+            onClick={() => onChange({
+              ...state,
+              direction: state.direction === 'desc' ? 'asc' : 'desc',
+            })}
+            className={`rounded border px-2 py-1 text-[11px] transition-colors ${TOGGLE_OFF}`}
+          >
+            {poe2CatalogueDirectionLabel(state.direction)}
+          </button>
+        </div>
+
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <span className="text-[10px] text-zinc-600" data-testid="poe2-catalogue-count">
+            {visibleCount}/{builds.length} verified shown
+            {draftCount > 0 ? ` · ${draftCount} local draft` : ''}
+          </span>
+          <div className="flex overflow-hidden rounded border border-ink-600" role="group" aria-label="Layout">
+            {(['cards', 'list'] as const).map((view) => (
+              <button
+                key={view}
+                type="button"
+                aria-pressed={state.view === view}
+                onClick={() => onChange({ ...state, view })}
+                className={`px-2 py-1 text-[11px] transition-colors ${
+                  view === 'list' ? 'border-l border-ink-600 ' : ''
+                }${
+                  state.view === view
+                    ? 'bg-gold-400/15 text-gold-200'
+                    : 'text-zinc-500 hover:bg-ink-800/70 hover:text-zinc-200'
+                }`}
+              >
+                {view === 'cards' ? 'Cards' : 'List'}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => onChange({ ...DEFAULT_POE2_CATALOGUE_STATE, classes: [] })}
+            disabled={isDefaultPoe2CatalogueState(state)}
+            className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-400 transition-colors hover:border-ink-400 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-ink-600 disabled:hover:text-zinc-400"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+      <p className="mt-2 text-[10px] leading-relaxed text-zinc-600">
+        Tier grade and newest ordering are unavailable for PoE 2 guides: no editorial medal or
+        verification-date data is recorded.
+      </p>
+      <div className="mt-3 space-y-2 border-t border-ink-700/80 pt-3 text-[11px]">
+        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline">
+          <span className="w-12 shrink-0 text-[10px] uppercase tracking-[0.16em] text-zinc-600">Class</span>
+          <div className="flex flex-wrap gap-1.5">
+            {classes.map((name) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={state.classes.includes(name)}
+                onClick={() => toggleClass(name)}
+                className={`rounded-full border px-2 py-0.5 text-[11px] transition-colors ${
+                  state.classes.includes(name) ? TOGGLE_ON : TOGGLE_OFF
+                }`}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline">
+          <span className="w-12 shrink-0 text-[10px] uppercase tracking-[0.16em] text-zinc-600">Tags</span>
+          <span className="text-[11px] text-zinc-600">
+            Unavailable — no authored playstyle tags are recorded for PoE 2 guides.
+          </span>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -449,41 +660,31 @@ export function BuildGuide({
   requestedStepId?: string | null;
   onSelectStep?: (id: string) => void;
 }) {
-  const authoredSteps = [...build.progression].sort((a, b) => a.order - b.order);
-  const steps = [
-    { id: 'campaign-act-1', order: -5, kind: 'campaign' as const, trigger: 'Act 1', description: 'TBD — campaign guidance has not been authored for Act 1.', placeholder: true },
-    { id: 'campaign-act-2', order: -4, kind: 'campaign' as const, trigger: 'Act 2', description: 'TBD — campaign guidance has not been authored for Act 2.', placeholder: true },
-    { id: 'campaign-act-3', order: -3, kind: 'campaign' as const, trigger: 'Act 3', description: 'TBD — campaign guidance has not been authored for Act 3.', placeholder: true },
-    ...authoredSteps.filter((step) => step.kind === 'campaign'),
-    { id: 'mapping-start', order: 90, kind: 'endgame' as const, trigger: 'Mapping', description: 'TBD — mapping guidance and a measured checkpoint have not been authored.', placeholder: true },
-    ...authoredSteps.filter((step) => step.kind === 'endgame'),
-  ];
+  const steps = [...build.progression].sort((a, b) => a.order - b.order);
   const checkpointsById = new Map(
     build.evidence.checkpoints.map((checkpoint) => [checkpoint.id, checkpoint]),
   );
   const [localStepId, setLocalStepId] = useState<string>();
   const selectedStep = steps.find((step) => step.id === (localStepId ?? requestedStepId)) ??
-    steps.find((step) => !('placeholder' in step && step.placeholder)) ?? steps[0];
+    steps[0];
   const selectedStageId = selectedStep?.id ?? '';
-  const selectedCheckpoint = selectedStep && !('placeholder' in selectedStep && selectedStep.placeholder)
-    ? checkpointsById.get(selectedStep.id)
-    : undefined;
-  const selectedPobCode = selectedStep && 'pobCode' in selectedStep ? selectedStep.pobCode : undefined;
-  const selectedCodesMatch = Boolean(
-    selectedPobCode && selectedCheckpoint?.pobCode && selectedCheckpoint.codeSha256 &&
-    selectedPobCode === selectedCheckpoint.pobCode,
-  );
-  const selectedStageDps = selectedCodesMatch && Number.isFinite(selectedCheckpoint?.measurements?.hitDps)
-    ? selectedCheckpoint!.measurements!.hitDps
-    : undefined;
-  const roots = [
-    { id: 'campaign', label: 'Campaign', steps: steps.filter((step) => step.kind === 'campaign').map((step) => ({ id: step.id, label: step.trigger.replace(/^Level (\d+) modeled checkpoint$/i, 'Lv $1') })) },
-    { id: 'mapping', label: 'Mapping', steps: steps.filter((step) => step.id === 'mapping-start').map((step) => ({ id: step.id, label: step.trigger })) },
-    { id: 'endgame', label: 'Endgame', steps: steps.filter((step) => step.kind === 'endgame' && step.id !== 'mapping-start').map((step) => ({ id: step.id, label: step.trigger.replace(/^Level (\d+) modeled checkpoint$/i, 'Lv $1') })) },
-  ].filter((root) => root.steps.length > 0);
-  const selectedIndex = authoredSteps.findIndex((step) => step.id === selectedStep?.id);
+  const selectedCheckpoint = selectedStep ? checkpointsById.get(selectedStep.id) : undefined;
+  // Steps are authored, never generated: a guide with no authored progression
+  // says so instead of inventing Act or Mapping placeholders.
+  const roots = (['campaign', 'endgame'] as const).flatMap((kind) => {
+    const entries = steps
+      .filter((step) => step.kind === kind)
+      .map((step) => ({ id: step.id, label: poe2StageLabel(step.trigger) }));
+    if (entries.length === 0) return [];
+    return [{
+      id: kind,
+      label: kind === 'campaign' ? 'Campaign' : 'Endgame',
+      steps: entries,
+    }];
+  });
+  const selectedIndex = steps.findIndex((step) => step.id === selectedStep?.id);
   const previousCheckpoint = selectedIndex > 0
-    ? checkpointsById.get(authoredSteps[selectedIndex - 1]!.id)
+    ? checkpointsById.get(steps[selectedIndex - 1]!.id)
     : undefined;
   const selectStep = onSelectStep ?? setLocalStepId;
   const comparableCheckpoints = build.evidence.checkpoints.filter(
@@ -546,6 +747,7 @@ export function BuildGuide({
               title={build.name}
             />
             <Poe2BuildChips build={build} draft={build.evidence.status === 'draft'} />
+            <Poe2StageDamageSummary build={build} />
             {build.evidence.status === 'draft' ? (
               <p role="status" className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
                 Uncalibrated draft · local review only · not in the verified catalogue
@@ -566,12 +768,6 @@ export function BuildGuide({
               <p className="mt-1 text-[11px] leading-relaxed text-zinc-500">
                 Pick a root step, then a checkpoint. The tree, gear, gems and measurements below follow that choice.
               </p>
-              {selectedStageDps !== undefined && selectedStep && (
-                <p className="mt-1 text-[11px] text-zinc-500" data-testid="poe2-stage-dps">
-                  {selectedStep.trigger} · Hit DPS{' '}
-                  <span className="text-zinc-300">{formatDps(selectedStageDps)}</span>
-                </p>
-              )}
             </div>
             <nav aria-label="Guide steps">
               <StepPicker roots={roots} step={selectedStageId} onSelect={selectStep} />
@@ -580,7 +776,7 @@ export function BuildGuide({
               <Poe2StagePanel
                 key={selectedStep.id}
                 step={selectedStep}
-                progression={authoredSteps}
+                progression={steps}
                 checkpoint={selectedCheckpoint}
                 previousNodes={previousCheckpoint?.allocatedNodeIds}
                 ascendancy={build.ascendancy}
@@ -605,22 +801,6 @@ export function BuildGuide({
           {import.meta.env.DEV && selectedStep && (
             <Poe2PobCodeDiagnostics step={selectedStep} checkpoint={selectedCheckpoint} build={build} />
           )}
-          <details className="rounded-xl border border-ink-800 bg-ink-900/10 p-4 sm:p-5">
-            <summary className="cursor-pointer text-sm font-medium text-white">
-              Scope and limitations
-            </summary>
-            <div className="mt-2 space-y-2 border-t border-ink-700 pt-2 text-[11px] leading-relaxed text-zinc-500">
-              <p>
-                Supported scope: PoE 2 {POE2_PRODUCTION_VERSION} and PoB2 {build.evidence.pobVersion}.
-                No claim is made for later patches, quest availability, actual item drops or gameplay
-                performance. Editorial ratings are separate from PoB gates; no PoE 2 rating
-                methodology page is published yet.
-              </p>
-              <p>
-                Draft evidence is shown locally only and never enters the verified catalogue.
-              </p>
-            </div>
-          </details>
 
         </div>
 
@@ -667,11 +847,24 @@ export default function Poe2GuidesPage() {
   const [localDraftBuild, setLocalDraftBuild] = useState<Poe2BuildArtifact>();
   const [draftLoading, setDraftLoading] = useState(false);
   const [draftError, setDraftError] = useState('');
+  const [catalogueControls, setCatalogueControls] = useState<Poe2CatalogueState>(() => ({
+    ...DEFAULT_POE2_CATALOGUE_STATE,
+    classes: [],
+  }));
   const builds = catalogue.builds;
   const selected = builds.find((build) => build.id === route.buildId) ??
     (route.buildId === localDraftBuildId ? localDraftBuild : undefined);
   const isLocalDraftRoute = Boolean(localDraftBuildId) && route.buildId === localDraftBuildId;
-  const catalogueCount = builds.length + (import.meta.env.DEV && localDraftBuild ? 1 : 0);
+  const availableClasses = poe2CatalogueClasses(builds);
+  const effectiveControls: Poe2CatalogueState = {
+    ...catalogueControls,
+    classes: catalogueControls.classes.filter((name) => availableClasses.includes(name)),
+  };
+  const visibleBuilds = sortPoe2Builds(
+    filterPoe2Builds(builds, effectiveControls),
+    effectiveControls.direction,
+  );
+  const localDraftCount = import.meta.env.DEV && localDraftBuild ? 1 : 0;
   useEffect(() => {
     if (!import.meta.env.DEV) {
       setLocalDraftBuild(undefined);
@@ -763,7 +956,7 @@ export default function Poe2GuidesPage() {
               </div>
               {!catalogueLoading && (
                 <span className="shrink-0 rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-500">
-                  {catalogueCount} builds
+                  {poe2VerifiedCountLabel(builds.length, localDraftCount)}
                 </span>
               )}
             </div>
@@ -785,41 +978,16 @@ export default function Poe2GuidesPage() {
               {draftError}
             </p>
           )}
-          <section aria-label="Catalogue filters" className="mt-6 rounded-xl border border-ink-700 bg-ink-900/40 p-3">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-[10px] uppercase tracking-[0.16em] text-zinc-600">Order</span>
-                {['Tier grade', 'Hit DPS', 'Newest'].map((option) => (
-                  <button key={option} type="button" disabled className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-600 disabled:cursor-not-allowed">
-                    {option}
-                  </button>
-                ))}
-              </div>
-              <span className="text-[10px] text-zinc-600">0/0 shown</span>
-              <div role="group" aria-label="Layout" className="flex overflow-hidden rounded border border-ink-700">
-                <button type="button" aria-label="Card view" disabled className="px-2 py-1 text-[11px] text-zinc-600">Cards</button>
-                <button type="button" aria-label="List view" disabled className="border-l border-ink-700 px-2 py-1 text-[11px] text-zinc-600">List</button>
-              </div>
-              <button type="button" disabled className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-600">Reset</button>
-            </div>
-            <div className="mt-3 space-y-2 border-t border-ink-700/80 pt-3 text-[11px]">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="w-12 text-zinc-500">Class</span>
-                {['Sorceress', 'Warrior', 'Ranger', 'Witch', 'Mercenary', 'Monk', 'Druid', 'Huntress'].map((name) => (
-                  <span key={name} className="rounded-full border border-ink-700 px-2 py-0.5 text-zinc-600">{name}</span>
-                ))}
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="w-12 text-zinc-500">Tags</span>
-                {['Spell', 'Attack', 'Minion', 'Melee', 'Ranged', 'Bossing', 'Mapping'].map((name) => (
-                  <span key={name} className="rounded-full border border-ink-700 px-2 py-0.5 text-zinc-600">{name}</span>
-                ))}
-                <span className="text-zinc-600">Options appear as verified guides are published.</span>
-              </div>
-            </div>
-          </section>
-          <Poe2Catalogue
+          <Poe2CatalogueControls
             builds={builds}
+            state={effectiveControls}
+            onChange={setCatalogueControls}
+            visibleCount={visibleBuilds.length}
+            draftCount={localDraftCount}
+          />
+          <Poe2Catalogue
+            builds={visibleBuilds}
+            view={effectiveControls.view}
             loading={catalogueLoading}
             error={catalogueError}
             draftBuild={localDraftBuild}

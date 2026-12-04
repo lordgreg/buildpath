@@ -206,6 +206,11 @@ describe('PoE 2 stage panel', () => {
     expect(measured?.querySelector('[data-metric="life"]')?.textContent).toContain('>= 1000');
     expect(measured?.querySelector('[data-metric="hitDps"]')?.textContent).toContain('112.66');
     expect(measured?.querySelector('[data-metric="hitDps"]')?.textContent).toContain('>= 200');
+    // The gate report is a collapsed PoE 1-style section, not an open panel.
+    const gateReport = host.querySelector('#gates');
+    expect(gateReport?.tagName).toBe('DETAILS');
+    expect(gateReport?.hasAttribute('open')).toBe(false);
+    expect(gateReport?.querySelector('summary')?.textContent).toContain('Gate report');
   });
 
   it('keeps DPS out of the stage header and shows it only in the measured table', async () => {
@@ -534,9 +539,9 @@ describe('PoE 2 checkpoint diagnostics', () => {
   it('shows explicit TBD goals and attributes for an unmeasured outline step', () => {
     const { host } = mount(createElement(Poe2StagePanel, {
       step: {
-        id: 'campaign-act-1',
-        trigger: 'Act 1',
-        description: 'TBD — campaign guidance has not been authored for Act 1.',
+        id: 'outline-campaign',
+        trigger: 'Campaign outline',
+        description: 'TBD — no campaign checkpoint has been authored.',
         placeholder: true,
       },
       checkpoint: undefined,
