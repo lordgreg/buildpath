@@ -7,6 +7,53 @@ if (pointModel.pobCommit !== contract.commit) {
 }
 const pointModelSha256 = createHash('sha256').update(JSON.stringify(pointModel)).digest('hex');
 
+// Keep legality facts beside the existing PoE 2 point validator, not in the
+// measured PoB2 model: its hash is part of historical report identity.
+export const pointAvailabilityRules = Object.freeze({
+  ordinary: Object.freeze({
+    startingPoints: 0,
+    pointsPerLevel: 1,
+    questAwardPoints: 0,
+    sources: Object.freeze([
+      'https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/7d6f530cbdab20389ff8bc6ba97a37ac27f74e41/src/Data/QuestRewards.lua',
+      'https://www.poe2wiki.net/wiki/Passive_skill',
+    ]),
+  }),
+  ascendancy: Object.freeze({
+    pointsPerAwardSet: 2,
+    sources: Object.freeze([
+      'https://www.poe2wiki.net/wiki/Ascension_Trials',
+      'https://www.poe2wiki.net/wiki/Trial_of_the_Sekhemas',
+      'https://www.poe2wiki.net/wiki/Trial_of_Chaos',
+    ]),
+    awardSets: Object.freeze([
+      Object.freeze({ set: 1, sekhemasFloor: 1, chaosTrials: 7 }),
+      Object.freeze({ set: 2, sekhemasFloor: 2, chaosTrials: 4 }),
+      Object.freeze({ set: 3, sekhemasFloor: 3, chaosTrials: 10 }),
+      Object.freeze({ set: 4, sekhemasFloor: 4, chaosTrials: null }),
+    ]),
+    minimumKeyAreaLevels: Object.freeze({
+      sekhemasFloor1: 22,
+      sekhemasFloor2: 45,
+      sekhemasFloor3: 60,
+      sekhemasFloor4: 75,
+      chaosTrials4: 40,
+      chaosTrials7: 55,
+      chaosTrials10: 65,
+    }),
+  }),
+});
+
+export function assessOrdinaryPointLegality(level, allocated) {
+  if (!Number.isSafeInteger(level) || level < 1 || level > pointModel.constants.levelMax ||
+      !Number.isSafeInteger(allocated) || allocated < 0) {
+    return { status: 'unknown', available: null, allocated: Number.isSafeInteger(allocated) ? allocated : null };
+  }
+  const { startingPoints, pointsPerLevel, questAwardPoints } = pointAvailabilityRules.ordinary;
+  const available = startingPoints + (level - 1) * pointsPerLevel + questAwardPoints;
+  return { status: allocated <= available ? 'pass' : 'fail', available, allocated };
+}
+
 export function deriveActs(questRewards) {
   const acts = [{ level: 1, questPoints: 0 }];
   for (const reward of questRewards) {

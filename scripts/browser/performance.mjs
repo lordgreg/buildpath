@@ -88,7 +88,7 @@ try {
   browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   const routes = [
     { name: 'poe1-builder', path: '/filter.html', expectedHeading: 'Filter' },
-    { name: 'poe2-production-guides-route', path: '/poe2-builds.html', expectedHeading: 'Path of Exile 2 Guides' },
+    { name: 'poe2-production-guides-route', path: '/poe2-builds.html', expectedHeading: 'Builds' },
     {
       name: 'poe1-guide-absolution-guardian',
       path: '/build.html#build=absolution-guardian&step=endgame-pinnacle',
@@ -117,13 +117,13 @@ try {
         let passiveTree;
         if (route.passiveTree) {
           await page.waitForFunction(() => {
-            const tree = [...document.querySelectorAll('svg[role="img"]')]
+            const tree = [...document.querySelectorAll('svg[role="group"]')]
               .find((element) => element.getAttribute('aria-label')?.startsWith('Passive tree at '));
             return tree && tree.querySelectorAll('circle').length > 0 && tree.querySelectorAll('line').length > 0;
           }, { timeout: 30_000 });
           passiveTree = await page.evaluate(() => {
             const nav = performance.getEntriesByType('navigation')[0];
-            const tree = [...document.querySelectorAll('svg[role="img"]')]
+            const tree = [...document.querySelectorAll('svg[role="group"]')]
               .find((element) => element.getAttribute('aria-label')?.startsWith('Passive tree at '));
             if (!nav || !tree) throw new Error('Passive tree became unavailable before measurement');
             const resources = performance.getEntriesByType('resource')

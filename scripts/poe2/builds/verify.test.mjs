@@ -280,18 +280,51 @@ test('production verification blocks unknown game point awards after measuring c
   try {
     await assert.rejects(
       verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir, checkCode }),
-      /production legality is not established: campaign-level-42: legally available passive points are not established; campaign-level-42: ascendancy trial award timing is not established/,
+      /production legality is not established: campaign-level-42: ascendancy trial award timing is not established/,
     );
     assert.deepEqual(productionLegalityBlockers([
       {
         id: 'known-unascended',
         pointAccounting: {
+          observedLevel: 42,
           gameLegality: 'established',
           ascendancyTrialAwards: 'unknown',
-          counts: { ascendancy: 0 },
+          counts: { ordinary: 41, ascendancy: 0, weaponSet1: 0, weaponSet2: 0 },
         },
       },
     ]), []);
+    assert.deepEqual(productionLegalityBlockers([
+      {
+        id: 'weapon-set-unknown',
+        pointAccounting: {
+          observedLevel: 42,
+          gameLegality: 'not-established',
+          counts: { ordinary: 41, ascendancy: 0, weaponSet1: 1, weaponSet2: 0 },
+        },
+      },
+    ]), ['weapon-set-unknown: weapon-set passive-point legality is not established']);
+    assert.deepEqual(productionLegalityBlockers([
+      {
+        id: 'secondary-ascendancy-unknown',
+        pointAccounting: {
+          observedLevel: 42,
+          gameLegality: 'not-established',
+          counts: { ordinary: 41, ascendancy: 0, secondaryAscendancy: 1 },
+        },
+      },
+      {
+        id: 'modified-point-budget-unknown',
+        pointAccounting: {
+          observedLevel: 42,
+          gameLegality: 'not-established',
+          modifiers: { extraPoints: 1, extraWeaponSetPoints: 0, weaponSetPassivePoints: 0 },
+          counts: { ordinary: 41, ascendancy: 0 },
+        },
+      },
+    ]), [
+      'secondary-ascendancy-unknown: secondary ascendancy trial award timing is not established',
+      'modified-point-budget-unknown: modified passive-point legality is not established',
+    ]);
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
