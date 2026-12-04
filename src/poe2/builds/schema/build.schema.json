@@ -156,13 +156,26 @@
       "items": { "$ref": "#/$defs/progressionPath" }
     }
   },
-  "if": { "required": ["transitions"], "properties": { "transitions": {} } },
+  "if": {
+    "anyOf": [
+      { "required": ["transitions"], "properties": { "transitions": {} } },
+      {
+        "required": ["acquisitionMode"],
+        "properties": { "acquisitionMode": {} }
+      },
+      {
+        "required": ["scope"],
+        "properties": {
+          "scope": { "enum": ["campaign", "campaign-to-endgame", "endgame", "single-state"] }
+        }
+      }
+    ]
+  },
   "then": {
     "required": ["scope", "acquisitionMode"],
     "properties": {
       "scope": { "enum": ["campaign", "campaign-to-endgame", "endgame", "single-state"] },
       "acquisitionMode": { "enum": ["league-start", "trade", "any"] },
-      "transitions": { "type": "array", "minItems": 1 },
       "progression": {
         "type": "array",
         "items": {
@@ -173,8 +186,30 @@
             "state": { "$ref": "#/$defs/progressionState" }
           }
         }
+      },
+      "transitions": { "type": "array", "minItems": 1 }
+    },
+    "allOf": [
+      {
+        "if": {
+          "required": ["scope"],
+          "properties": { "scope": { "const": "single-state" } }
+        },
+        "then": { "not": { "required": ["transitions"] } }
+      },
+      {
+        "if": {
+          "required": ["scope"],
+          "properties": {
+            "scope": { "enum": ["campaign", "campaign-to-endgame", "endgame"] }
+          }
+        },
+        "then": {
+          "required": ["transitions"],
+          "properties": { "transitions": { "type": "array", "minItems": 1 } }
+        }
       }
-    }
+    ]
   },
   "allOf": [
     { "if": { "properties": { "class": { "const": "Ranger" } } }, "then": { "properties": { "ascendancy": { "$ref": "#/$defs/rangerAscendancy" } } } },
@@ -227,7 +262,7 @@
             "op": { "const": "in" },
             "field": { "type": "string", "minLength": 1 },
             "values": {
-              "type": "array", "minItems": 1,
+              "type": "array", "minItems": 1, "uniqueItems": true,
               "items": {
                 "anyOf": [
                   { "type": "string" },

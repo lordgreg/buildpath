@@ -21,13 +21,24 @@ const adapter: ProgressionInput['adapter'] = {
       source: 'test phase specialist',
       reference: `phase:${checkpoint.id}`,
       gameVersion: 'patch-1',
+      checkpointId: checkpoint.id,
+      game: 'example',
+      dataVersion: 'patch-1',
+      scope: 'campaign-to-endgame',
     },
     state: checkpoint.state,
     references: { tree: `tree:${checkpoint.id}`, loadout: `loadout:${checkpoint.id}` },
   }),
-  verifyScopeObligation: (checkpoint, obligation) => checkpoint.phase === obligation.phase
-    ? { status: 'supported', source: 'test specialist', reference: `scope:${obligation.key}`, gameVersion: 'patch-1' }
-    : { status: 'unsupported', source: 'test specialist', reference: `scope:${obligation.key}`, gameVersion: 'patch-1' },
+  verifyScopeObligation: (checkpoint, obligation, context) => ({
+    status: checkpoint.phase === obligation.phase ? 'supported' : 'unsupported',
+    source: 'test specialist',
+    reference: `scope:${obligation.key}`,
+    gameVersion: 'patch-1',
+    checkpointId: checkpoint.id,
+    game: context.game,
+    dataVersion: context.dataVersion,
+    scope: context.scope,
+  }),
   normalizeState: (state) => state,
   checkPrecondition: (condition) => condition !== 'unknown' && condition !== 'false',
   checkPlayable: (state) => state.fields.playable === true,
@@ -102,6 +113,21 @@ describe('shared progression contract', () => {
           source: 'registry:test',
           applicability: 'always',
         }],
+      },
+    };
+    input.adapter = {
+      ...adapter,
+      bindCheckpoint: (checkpoint, context) => {
+        const binding = adapter.bindCheckpoint(checkpoint, context)!;
+        return {
+          ...binding,
+          checkpointId: checkpoint.id,
+          phaseEvidence: {
+            ...binding.phaseEvidence,
+            checkpointId: checkpoint.id,
+            scope: context.scope,
+          },
+        };
       },
     };
     expect(validateProgression(input).errors).toEqual([]);
@@ -234,11 +260,15 @@ describe('shared progression contract', () => {
     const input = fixture();
     input.adapter = {
       ...adapter,
-      verifyScopeObligation: (checkpoint, obligation) => ({
+      verifyScopeObligation: (checkpoint, obligation, context) => ({
         status: checkpoint.phase === obligation.phase ? 'unsupported' : 'supported',
         source: 'specialist',
         reference: `scope:${obligation.key}`,
         gameVersion: 'patch-1',
+        checkpointId: checkpoint.id,
+        game: context.game,
+        dataVersion: context.dataVersion,
+        scope: context.scope,
       }),
     };
     const unsupported = validateProgression(input);
@@ -256,11 +286,24 @@ describe('shared progression contract', () => {
 
     input.adapter = {
       ...adapter,
-      verifyScopeObligation: () => ({
+      verifyScopeObligation: (checkpoint, _obligation, context) => ({
         status: 'supported',
         source: 'specialist',
         reference: 'phase-assertion',
         gameVersion: 'wrong-patch',
+        checkpointId: checkpoint.id,
+        game: context.game,
+        dataVersion: context.dataVersion,
+        scope: context.scope,
+      }),
+    };
+    expect(messages(input)).toContain('unsupported or mismatched checkpoint evidence');
+
+    input.adapter = {
+      ...adapter,
+      verifyScopeObligation: (checkpoint, obligation, context) => ({
+        ...adapter.verifyScopeObligation(checkpoint, obligation, context)!,
+        checkpointId: 'different-checkpoint',
       }),
     };
     expect(messages(input)).toContain('unsupported or mismatched checkpoint evidence');
@@ -269,13 +312,25 @@ describe('shared progression contract', () => {
     const input = fixture();
     input.adapter = {
       ...adapter,
-      bindCheckpoint: (checkpoint) => ({
+      bindCheckpoint: (checkpoint, context) => ({
+        ...adapter.bindCheckpoint(checkpoint, context)!,
+        checkpointId: 'another-checkpoint',
+      }),
+    };
+    expect(messages(input)).toContain('binding evidence is missing, unsupported, or mismatched');
+
+    input.adapter = adapter;
+    expect(validateProgression(input).errors).toEqual([]);
+    input.adapter = {
+      ...adapter,
+      bindCheckpoint: (checkpoint, context) => ({
         checkpointId: checkpoint.id,
         game: 'example',
         dataVersion: 'patch-1',
         source: 'test checkpoint binder',
         phase: checkpoint.phase,
-        phaseEvidence: { status: 'supported' as const, source: 'test phase', reference: 'phase', gameVersion: 'patch-1' },
+        phaseEvidence: { status: 'supported' as const, source: 'test phase', reference: 'phase', gameVersion: 'patch-1',
+          checkpointId: checkpoint.id, game: context.game, dataVersion: context.dataVersion, scope: context.scope },
         state: { fields: { ...checkpoint.state.fields, skill: 'not-authored' } },
         references: { tree: 'tree:actual', loadout: 'loadout:actual' },
       }),
@@ -290,13 +345,14 @@ describe('shared progression contract', () => {
     }));
     input.adapter = {
       ...adapter,
-      bindCheckpoint: (checkpoint) => ({
+      bindCheckpoint: (checkpoint, context) => ({
         checkpointId: checkpoint.id,
         game: 'example',
         dataVersion: 'patch-1',
         source: 'test checkpoint binder',
         phase: checkpoint.phase,
-        phaseEvidence: { status: 'supported' as const, source: 'test phase', reference: 'phase', gameVersion: 'patch-1' },
+        phaseEvidence: { status: 'supported' as const, source: 'test phase', reference: 'phase', gameVersion: 'patch-1',
+          checkpointId: checkpoint.id, game: context.game, dataVersion: context.dataVersion, scope: context.scope },
         state: checkpoint.state,
         references: { tree: 'tree:bound', loadout: 'loadout:bound' },
       }),
@@ -307,6 +363,10 @@ describe('shared progression contract', () => {
     expect(validateProgression(null as unknown as ProgressionInput).errors).toContain(
       'progression checkpoints and paths must be arrays',
     );
+    expect(validateProgression({ ...fixture(), game: '' }).errors).toContain(
+      'progression game, data version, or acquisition mode is unsupported',
+    );
+    expect(validateProgression({ ...fixture(), mode: 'unsupported' as never }).covered).toEqual([]);
     const input = fixture();
     input.adapter = {
       ...adapter,

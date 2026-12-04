@@ -5,6 +5,7 @@ import {
   type ProgressionResult,
   type ScopeObligationRegistry,
 } from '../../core/builds/progression.ts';
+import { isValidPoe2Loadout } from './loadout-validation.ts';
 import type { Poe2BuildSeed } from './types.ts';
 
 export type Poe2ProgressionValidation =
@@ -22,11 +23,16 @@ export interface Poe2ProgressionValidationOptions {
  * Adapts authored PoE 2 states and transitions to the shared progression contract.
  * The PoE 2 adapter is mandatory: this module does not infer legality or calibration.
  */
-export function validatePoe2Progression(
-  seed: Poe2BuildSeed,
+function validatePoe2ProgressionInternal(
+  value: unknown,
   options?: Poe2ProgressionValidationOptions,
 ): Poe2ProgressionValidation {
-  if (!seed.transitions?.length) {
+  if (!value || typeof value !== 'object' || Array.isArray(value) || !isValidPoe2Loadout(value)) {
+    return { status: 'invalid', result: null, errors: ['PoE 2 seed is malformed'] };
+  }
+  const seed = value as Poe2BuildSeed;
+  const isSingleState = seed.scope === 'single-state';
+  if (!isSingleState && !seed.transitions?.length) {
     const errors = ['authored transitions are required for progression validation'];
     if (seed.lifecycle === 'draft') {
       return { status: 'legacy-draft-unvalidated', result: null, errors };
@@ -55,13 +61,14 @@ export function validatePoe2Progression(
       order: step.order,
       phase: step.phase!,
       state: step.state!,
+      measurementRequired: !!(step.gates?.length || step.pobCode),
       obligations: (options.registry.scopes[seed.scope!] ?? [])
         .filter((obligation) =>
           obligation.phase === step.phase &&
           seed.progression.find((candidate) => candidate.phase === obligation.phase)?.id === step.id)
         .map(({ key }) => key),
     })),
-    paths: seed.transitions,
+    paths: seed.transitions ?? [],
     registry: options.registry,
     adapter: options.adapter,
   };
@@ -69,4 +76,20 @@ export function validatePoe2Progression(
   return result.errors.length
     ? { status: 'invalid', result, errors: result.errors }
     : { status: 'validated', result, errors: [] };
+}
+
+/** Untrusted runtime boundary: malformed seeds/options and thrown providers fail closed. */
+export function validatePoe2Progression(
+  value: unknown,
+  options?: Poe2ProgressionValidationOptions,
+): Poe2ProgressionValidation {
+  try {
+    return validatePoe2ProgressionInternal(value, options);
+  } catch {
+    return {
+      status: 'invalid',
+      result: null,
+      errors: ['PoE 2 progression seed or specialist capability failed during validation'],
+    };
+  }
 }

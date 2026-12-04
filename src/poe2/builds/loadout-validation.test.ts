@@ -7,6 +7,64 @@ describe('PoE 2 transition schema compatibility', () => {
     expect(isValidPoe2Loadout({ ...draft, lifecycle: 'draft' })).toBe(true);
   });
 
+  it('accepts a scoped single-state guide without any route', () => {
+    const seed = {
+      ...draft,
+      lifecycle: 'draft',
+      scope: 'single-state',
+      acquisitionMode: 'league-start',
+      progression: [{
+        ...draft.progression[0],
+        phase: 'snapshot',
+        state: { fields: { playable: true } },
+      }],
+    };
+    expect(isValidPoe2Loadout(seed)).toBe(true);
+  });
+
+  it('rejects a progression scope without transitions and a single-state self-loop', () => {
+    expect(isValidPoe2Loadout({
+      ...draft,
+      lifecycle: 'draft',
+      scope: 'campaign-to-endgame',
+      acquisitionMode: 'league-start',
+    })).toBe(false);
+
+    expect(isValidPoe2Loadout({
+      ...draft,
+      lifecycle: 'draft',
+      scope: 'single-state',
+      acquisitionMode: 'league-start',
+      progression: [{
+        ...draft.progression[0],
+        phase: 'snapshot',
+        state: { fields: { playable: true } },
+      }],
+      transitions: [{
+        id: 'fake-loop',
+        from: draft.progression[0].id,
+        to: draft.progression[0].id,
+        required: true,
+        actions: [{
+          id: 'fake-action',
+          changes: ['skill'],
+          preconditions: [],
+          postconditions: [],
+          evidence: 'supported',
+          availability: {
+            classification: 'A',
+            source: 'test',
+            gameVersion: '0.5.0',
+            mode: 'league-start',
+            claim: 'test',
+            prerequisites: [],
+          },
+          atomicity: 'playable',
+        }],
+      }],
+    })).toBe(false);
+  });
+
   it('rejects authored transitions with no endpoint state', () => {
     const seed = {
       ...draft,

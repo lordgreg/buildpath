@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { validatePoe2Progression } from './progression.ts';
 import type { Poe2BuildSeed } from './types.ts';
+import type { ProgressionAdapter, ScopeObligationRegistry } from '../../core/builds/progression.ts';
 
 const legacyDraft = {
   schemaVersion: 1,
@@ -20,6 +21,74 @@ const legacyDraft = {
   progression: [{ id: 'campaign', order: 1, kind: 'campaign', trigger: 'level', description: 'Draft' }],
 } as Poe2BuildSeed;
 
+const singleRegistry: ScopeObligationRegistry = {
+  version: 1,
+  game: 'poe2',
+  dataVersion: '0.5.0',
+  scopes: {
+    'single-state': [{
+      key: 'snapshot',
+      phase: 'snapshot',
+      required: true,
+      source: 'reviewed registry',
+      applicability: 'always',
+    }],
+  },
+};
+
+const specialist: ProgressionAdapter = {
+  bindCheckpoint: (checkpoint, context) => ({
+    checkpointId: checkpoint.id,
+    game: 'poe2',
+    dataVersion: '0.5.0',
+    source: 'test checkpoint binder',
+    phase: checkpoint.phase,
+    phaseEvidence: {
+      status: 'supported',
+      source: 'test phase specialist',
+      reference: `phase:${checkpoint.id}`,
+      gameVersion: '0.5.0',
+      checkpointId: checkpoint.id,
+      game: context.game,
+      dataVersion: context.dataVersion,
+      scope: context.scope,
+    },
+    state: checkpoint.state,
+    references: { tree: `tree:${checkpoint.id}`, loadout: `loadout:${checkpoint.id}` },
+  }),
+  verifyScopeObligation: (checkpoint, obligation, context) => ({
+    status: checkpoint.phase === obligation.phase ? 'supported' : 'unsupported',
+    source: 'reviewed PoE 2 capability',
+    reference: `obligation:${obligation.key}`,
+    gameVersion: '0.5.0',
+    checkpointId: checkpoint.id,
+    game: context.game,
+    dataVersion: context.dataVersion,
+    scope: context.scope,
+  }),
+  normalizeState: (state) => state,
+  checkPrecondition: () => true,
+  applyAction: () => undefined,
+  checkPlayable: (state) => state.fields.playable === true,
+  checkPostcondition: () => true,
+};
+
+const singleStateSeed = (): Poe2BuildSeed => ({
+  ...legacyDraft,
+  id: 'one-state-guide',
+  scope: 'single-state',
+  acquisitionMode: 'league-start',
+  progression: [{
+    id: 'snapshot',
+    order: 1,
+    kind: 'endgame',
+    trigger: 'level 90',
+    description: 'One verified state',
+    phase: 'snapshot',
+    state: { fields: { playable: true, skill: 'Spark' } },
+  }],
+} as Poe2BuildSeed);
+
 describe('PoE 2 progression adapter', () => {
   it('keeps legacy drafts explicitly unvalidated when they have no transitions', () => {
     expect(validatePoe2Progression(legacyDraft)).toMatchObject({
@@ -38,7 +107,7 @@ describe('PoE 2 progression adapter', () => {
   it('fails closed when PoE 2 specialist capabilities are not supplied', () => {
     const seed = {
       ...legacyDraft,
-      scope: 'single-state',
+      scope: 'campaign-to-endgame',
       acquisitionMode: 'league-start',
       progression: [{
         ...legacyDraft.progression[0],
@@ -67,13 +136,106 @@ describe('PoE 2 progression adapter', () => {
           atomicity: 'playable',
         }],
       }],
-    } as Poe2BuildSeed;
+    } as unknown as Poe2BuildSeed;
 
     expect(validatePoe2Progression(seed)).toMatchObject({
       status: 'invalid',
       result: null,
       errors: ['PoE 2 progression capabilities are unavailable'],
     });
+  });
+
+  it('validates a legitimate single-state guide without actions or self-loops', () => {
+    const seed = singleStateSeed();
+    expect(validatePoe2Progression(seed, { registry: singleRegistry, adapter: specialist })).toMatchObject({
+      status: 'validated',
+      errors: [],
+    });
+  });
+
+  it('rejects a single-state route, false phase claim, unsupported obligation and contradictory bound state', () => {
+    const seed = singleStateSeed();
+    const routeSeed = {
+      ...seed,
+      transitions: [{
+        id: 'artificial-loop',
+        from: 'snapshot',
+        to: 'snapshot',
+        required: true,
+        actions: [],
+      }],
+    } as unknown as Poe2BuildSeed;
+    expect(validatePoe2Progression(routeSeed, { registry: singleRegistry, adapter: specialist }).status).toBe('invalid');
+
+    const mislabeled = {
+      ...seed,
+      progression: seed.progression.map((step) => ({ ...step, phase: 'unsupported-phase' })),
+    } as Poe2BuildSeed;
+    expect(validatePoe2Progression(mislabeled, { registry: singleRegistry, adapter: specialist }).errors.join('\n'))
+      .toContain('missing scope obligation "snapshot"');
+
+    const unsupported = {
+      ...specialist,
+      verifyScopeObligation: (checkpoint: Parameters<ProgressionAdapter['verifyScopeObligation']>[0],
+        _obligation: Parameters<ProgressionAdapter['verifyScopeObligation']>[1],
+        context: Parameters<ProgressionAdapter['verifyScopeObligation']>[2]) => ({
+        status: 'unsupported' as const,
+        source: 'reviewed PoE 2 capability',
+        reference: 'unverified',
+        gameVersion: '0.5.0',
+        checkpointId: checkpoint.id,
+        game: context.game,
+        dataVersion: context.dataVersion,
+        scope: context.scope,
+      }),
+    };
+    expect(validatePoe2Progression(seed, { registry: singleRegistry, adapter: unsupported }).errors.join('\n'))
+      .toContain('unsupported or mismatched checkpoint evidence');
+
+    const falsePhase = {
+      ...specialist,
+      bindCheckpoint: (checkpoint: Parameters<ProgressionAdapter['bindCheckpoint']>[0]) => ({
+        ...specialist.bindCheckpoint(checkpoint, {
+          game: 'poe2',
+          dataVersion: '0.5.0',
+          scope: 'single-state',
+        })!,
+        phase: 'verified-phase-does-not-match-seed',
+      }),
+    };
+    expect(validatePoe2Progression(seed, { registry: singleRegistry, adapter: falsePhase }).errors.join('\n'))
+      .toContain('binding evidence is missing, unsupported, or mismatched');
+
+    const contradictory = {
+      ...specialist,
+      bindCheckpoint: (checkpoint: Parameters<ProgressionAdapter['bindCheckpoint']>[0],
+        context: Parameters<ProgressionAdapter['bindCheckpoint']>[1]) => ({
+        checkpointId: checkpoint.id,
+        game: 'poe2',
+        dataVersion: '0.5.0',
+        source: 'test checkpoint binder',
+        phase: checkpoint.phase,
+        phaseEvidence: { status: 'supported' as const, source: 'test phase', reference: 'phase', gameVersion: '0.5.0',
+          checkpointId: checkpoint.id, game: context.game, dataVersion: context.dataVersion, scope: context.scope },
+        state: { fields: { playable: true, skill: 'Different skill' } },
+        references: { tree: 'tree:actual', loadout: 'loadout:actual' },
+      }),
+    };
+    expect(validatePoe2Progression(seed, { registry: singleRegistry, adapter: contradictory }).errors.join('\n'))
+      .toContain('authored state contradicts its bound specialist state');
+  });
+
+  it('fails closed for malformed runtime seeds and thrown specialist capabilities', () => {
+    expect(validatePoe2Progression(null)).toMatchObject({ status: 'invalid' });
+    expect(validatePoe2Progression({ ...singleStateSeed(), progression: null })).toMatchObject({ status: 'invalid' });
+    expect(validatePoe2Progression(singleStateSeed(), {
+      registry: singleRegistry,
+      adapter: { ...specialist, bindCheckpoint: () => { throw new Error('bad evidence'); } },
+    })).toMatchObject({ status: 'invalid' });
+    expect(validatePoe2Progression(singleStateSeed(), {
+      registry: null as unknown as ScopeObligationRegistry,
+      adapter: specialist,
+    })).toMatchObject({ status: 'invalid' });
   });
 
   it('maps authored checkpoints and routes into the shared coverage validator', () => {
@@ -112,6 +274,34 @@ describe('PoE 2 progression adapter', () => {
       },
     };
     const adapter = {
+      bindCheckpoint: (checkpoint: Parameters<ProgressionAdapter['bindCheckpoint']>[0],
+        context: Parameters<ProgressionAdapter['bindCheckpoint']>[1]) => ({
+        checkpointId: checkpoint.id,
+        game: 'poe2',
+        dataVersion: '0.5.0',
+        source: 'test checkpoint binder',
+        phase: checkpoint.phase,
+        phaseEvidence: { status: 'supported' as const, source: 'test phase', reference: 'phase', gameVersion: '0.5.0',
+          checkpointId: checkpoint.id, game: context.game, dataVersion: context.dataVersion, scope: context.scope },
+        state: checkpoint.state,
+        references: {
+          tree: `tree:${checkpoint.id}`,
+          loadout: `loadout:${checkpoint.id}`,
+          measurement: checkpoint.measurementRequired ? `measurement:${checkpoint.id}` : undefined,
+        },
+      }),
+      verifyScopeObligation: (checkpoint: Parameters<ProgressionAdapter['verifyScopeObligation']>[0],
+        obligation: Parameters<ProgressionAdapter['verifyScopeObligation']>[1],
+        context: Parameters<ProgressionAdapter['verifyScopeObligation']>[2]) => ({
+        status: checkpoint.phase === obligation.phase ? 'supported' as const : 'unsupported' as const,
+        source: 'test specialist',
+        reference: `scope:${obligation.key}`,
+        gameVersion: '0.5.0',
+        checkpointId: checkpoint.id,
+        game: context.game,
+        dataVersion: context.dataVersion,
+        scope: context.scope,
+      }),
       normalizeState: (state: { fields: Readonly<Record<string, string | number | boolean | readonly string[]>> }) => state,
       checkPrecondition: () => true,
       checkPlayable: (state: { fields: Readonly<Record<string, string | number | boolean | readonly string[]>> }) => state.fields.playable === true,
@@ -122,9 +312,27 @@ describe('PoE 2 progression adapter', () => {
       }),
     };
 
-    expect(validatePoe2Progression(seed, { registry, adapter })).toMatchObject({
+    const result = validatePoe2Progression(seed, { registry, adapter });
+    expect(result).toMatchObject({
       status: 'validated',
       errors: [],
     });
+    expect(result.status === 'validated' && result.result.evidence).toEqual(expect.arrayContaining([
+      expect.objectContaining({ checkpointId: 'start', kind: 'tree', reference: 'tree:start' }),
+      expect.objectContaining({ checkpointId: 'start', kind: 'loadout', reference: 'loadout:start' }),
+      expect.objectContaining({ checkpointId: 'start', kind: 'scope-obligation', obligationKey: 'campaign' }),
+    ]));
+  });
+
+  it('requires bound measurement evidence when the checkpoint carries gates or a PoB code', () => {
+    const seed = {
+      ...singleStateSeed(),
+      progression: [{
+        ...singleStateSeed().progression[0],
+        gates: [{ metric: 'life', category: 'survivability', minimum: 1 }],
+      }],
+    } as Poe2BuildSeed;
+    expect(validatePoe2Progression(seed, { registry: singleRegistry, adapter: specialist }).errors.join('\n'))
+      .toContain('binding evidence is missing, unsupported, or mismatched');
   });
 });
