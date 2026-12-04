@@ -59,7 +59,9 @@ async function mountTree() {
   await act(async () => {
     root.render(createElement(TreeThumbnail, { tree, label: 'Keyboard fixture' }));
   });
-  for (let attempt = 0; attempt < 20 && !host.querySelector('svg[role="group"]'); attempt += 1) {
+  // The geometry is loaded through a lazy dynamic import. CI can take longer
+  // than the old 200 ms polling window when the worker is under load.
+  for (let attempt = 0; attempt < 200 && !host.querySelector('svg[role="group"]'); attempt += 1) {
     await act(async () => new Promise((resolve) => setTimeout(resolve, 10)));
   }
   return host;
