@@ -157,11 +157,17 @@ checkpoint allocations, normalized equipment and skill setup, and measured
 Chronomancer/Stormweaver results in
 [`spark-sorceress-candidate.md`](./spark-sorceress-candidate.md) and
 [`spark-sorceress-ascendancy-comparison.json`](../../src/poe2/builds/experiments/spark-sorceress-ascendancy-comparison.json).
-The method holds Sorceress class, checkpoint levels, ordinary allocation,
-equipment, skills, gems, and calculation context constant while changing the
-ascendancy route from Chronomancer to Stormweaver. It records exact PoB2 codes,
-input/code hashes, allocations, metrics, and diagnostics. The decision considers
-damage alongside defense and resource metrics, not DPS alone:
+The method holds Sorceress class, checkpoint levels, shared non-ascendancy
+allocation, equipment, base skill setup, and calculation context constant while
+substituting the Chronomancer or Stormweaver identity and route nodes. It records
+exact PoB2 codes, input/code hashes, allocations, metrics, and diagnostics. This
+is a reproducible comparison of the saved configurations, but not a perfectly
+isolated ascendancy-only experiment: the endgame Chronomancer code includes
+Inevitable Agony while the Stormweaver code does not. Its classification and
+intended usage are under pinned-data review in #68, so interpret the endgame DPS
+difference as a configuration trade-off, not a causal ascendancy effect. The
+decision considers damage alongside defense and resource metrics, not DPS
+alone:
 
 | Checkpoint | Chronomancer hit DPS | Stormweaver hit DPS | Modeled EHP (both) | Mana regen: Chronomancer / Stormweaver | Elemental resist (both) |
 |---|---:|---:|---:|---:|---:|
@@ -169,8 +175,10 @@ damage alongside defense and resource metrics, not DPS alone:
 | Endgame, level 90 | 1,081.29 | 1,006.71 | 4,147.20 | 122.9 / 126.3 | 75% each |
 
 Chronomancer has higher modeled hit DPS; Stormweaver has a modest mana
-regeneration advantage. These are modeled candidate differences, not gameplay
-outcomes or evidence that either route is globally optimal.
+regeneration advantage. The measurements describe the exact saved configurations
+and are not gameplay outcomes or evidence that either route is globally optimal.
+Re-run the comparison with corrected, equivalent gem usage before treating the
+endgame DPS difference as an isolated route effect.
 
 The bounded public-source lookup searched GitHub repositories for
 `PathOfBuilding-PoE2 0.5.0 build` and returned zero repositories. A web-search

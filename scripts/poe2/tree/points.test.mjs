@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import pointModel from '../../../src/poe2/builds/experiments/pob2-point-model.json' with { type: 'json' };
 import {
+  createPointAccounting,
   deriveActs,
   estimatePlayerProgress,
   normalizePointCounts,
@@ -87,4 +88,29 @@ test('PoB2 estimate applies extra-point caps and clamps its level to 100', () =>
 
 test('missing point inputs remain explicitly unknown', () => {
   assert.equal(normalizePointCounts(null), null);
+});
+
+test('point accounting rejects non-integer and out-of-range observed levels', () => {
+  const base = {
+    pointCounts: {
+      used: 41,
+      ordinary: 41,
+      ascendancy: 4,
+      secondaryAscendancy: 0,
+      jewelSockets: 0,
+      weaponSet1: 0,
+      weaponSet2: 0,
+    },
+    pointModifiers: {
+      extraPoints: 0,
+      extraWeaponSetPoints: 0,
+      weaponSetPassivePoints: 0,
+    },
+  };
+  for (const level of [0, 1.5, 101, Number.NaN]) {
+    const accounting = createPointAccounting({ ...base, level });
+    assert.equal(accounting.status, 'unknown');
+    assert.equal(accounting.observedLevel, null);
+    assert.equal(accounting.estimate, null);
+  }
 });

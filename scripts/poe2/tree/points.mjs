@@ -58,7 +58,9 @@ export function createPointAccounting(result) {
     weaponSet2: rawCounts.weaponSet2,
   });
   const modifiers = result.pointModifiers;
-  const complete = counts && Number.isFinite(result.level) &&
+  const validLevel = Number.isSafeInteger(result.level) && result.level >= 1 &&
+    result.level <= pointModel.constants.levelMax;
+  const complete = counts && validLevel &&
     Number.isFinite(modifiers?.extraPoints) &&
     Number.isFinite(modifiers?.extraWeaponSetPoints);
   return {
@@ -67,7 +69,7 @@ export function createPointAccounting(result) {
     sourceCommit: pointModel.pobCommit,
     sourceModelSha256: pointModelSha256,
     counts,
-    observedLevel: Number.isFinite(result.level) ? result.level : null,
+    observedLevel: validLevel ? result.level : null,
     modifiers: {
       extraPoints: Number.isFinite(modifiers?.extraPoints) ? modifiers.extraPoints : null,
       extraWeaponSetPoints: Number.isFinite(modifiers?.extraWeaponSetPoints) ? modifiers.extraWeaponSetPoints : null,
