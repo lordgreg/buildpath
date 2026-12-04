@@ -82,9 +82,10 @@ this source audit.
 
 | Fact | Source and conclusion | Boundary |
 |---|---|---|
-| Skill/support acquisition object | GGG's [PoE 2 Build Planner file format](https://www.pathofexile.com/developer/docs/game#buildplanner) says a build skill is accessible from an **Uncut Skill Gem** and support skills from an **Uncut Support Gem**. | This confirms the item type used to access the skills, not where/when the campaign awards or drops the uncut gems. |
+| Skill/support access object | GGG's [PoE 2 Build Planner file format](https://www.pathofexile.com/developer/docs/game#buildplanner) says build skills are accessible from an **Uncut Skill Gem and/or Uncut Spirit Gem**, and support skills from an **Uncut Support Gem and/or Uncut Spirit Gem**. The official page does not state a game-patch version. | Confirms documented access-item types only. It does not show that Spark or either authored support is awarded, sold, or drops by any campaign checkpoint; exact acquisition timing remains unknown. |
 | Spark level requirements | Pinned PoB2 v0.23.1 `src/Data/Skills/act_int.lua` records Spark level 10 at character level 36 and level 20 at character level 90 ([pinned source](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/7d6f530cbdab20389ff8bc6ba97a37ac27f74e41/src/Data/Skills/act_int.lua#L19893-L19928)). Thus the authored level-42 and level-90 checkpoints meet those modeled level gates. | PoB2 game-data evidence, not an acquisition or live-client observation. The separate Intelligence requirements are the existing pinned oracle facts in the seed/report. |
 | Support level requirements | The same pinned PoB2 source records Rapid Casting I and Controlled Destruction as level-1 supports with `levelRequirement = 0` ([Rapid Casting I](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/7d6f530cbdab20389ff8bc6ba97a37ac27f74e41/src/Data/Skills/sup_int.lua#L7534-L7563), [Controlled Destruction](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/7d6f530cbdab20389ff8bc6ba97a37ac27f74e41/src/Data/Skills/sup_int.lua#L2178-L2190)). | This is the support level gate, not evidence that the campaign has granted either support gem by a given checkpoint. |
+| 0.5.0 campaign changes and passive refund | GGG's [0.5.0 Return of the Ancients announcement and patch notes](https://www.pathofexile.com/forum/view-thread/3932540) say some campaign areas were shortened/reordered, the Tribal Medicine quest reward was improved, and a free passive-tree refund was granted to characters from the Early Access launch. | The announcement does not enumerate the updated Tribal Medicine reward or ordinary-point rewards. The refund is expressly for existing characters during the update; it does not establish a repeatable respec system, a new character's point budget, or any of the Spark checkpoints. |
 | Campaign side-quest point rewards represented in PoB2 | Pinned PoB2 [`src/Data/QuestRewards.lua`](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/7d6f530cbdab20389ff8bc6ba97a37ac27f74e41/src/Data/QuestRewards.lua) records +2 **Weapon Set Passive Skill Points** for Crowbell (Hunting Grounds), Una's Lute (Ogham Farmlands), Kabala (Keth), The Final Letter (Deshar), Mighty Silverfist (Jungle Ruins), Blood Sacrifice (Aggorat), Blind Beast (Isle of Kin), Hinekora (Trial of the Ancestors), Oswin (Wolvenhold), Clearing the Way (Khari Bazaar), Abominable Yeti (Howling Caves), and Siege of Oriath (Kingsmarch). The pinned [point model](../../src/poe2/builds/experiments/pob2-point-model.json) classifies these as weapon-set points and totals 24 across all 12 rows. | These are PoB2-maintained quest facts, not an official GGG reward table or proof the quest/reward is available/completed in the 0.5.0 client. The Spark seed assigns no weapon-set nodes, so it does not spend them. |
 | Equipment base requirements | Pinned RePoE PoE 2 `base_items.json` (commit `4eb0262760c83dde068921479bfa689bb9d576cd`, export `0.5.5.10`) lists the exact bases and base requirements below. ([Siphoning Wand](https://github.com/repoe-fork/poe2/blob/4eb0262760c83dde068921479bfa689bb9d576cd/data/base_items.json), [Frigid Wand](https://github.com/repoe-fork/poe2/blob/4eb0262760c83dde068921479bfa689bb9d576cd/data/base_items.json), other rows in the same pinned file.) | `drop_level` and `release_state` are source metadata; neither proves a base drops in a campaign area or is purchasable. Character level/attribute requirements are not acquisition evidence. |
 | Relevant modifier tiers | Pinned PoB2 `src/Data/ModItem.lua` records modifier classes and roll ranges; pinned RePoE `mods_by_base.json` records per-base modifier pools and item-level tier thresholds. The candidate's model item levels 42/79 meet the exported thresholds for its chosen rolls: campaign +50 Life (24), +80 Life (38), +24% resistance (36–38), +20 Intelligence (33), +30–38% mana regeneration (29), and +1 spell level (5); endgame +140–195 Life (60–75), +35% resistance (60), +33 Intelligence (74), +45–55% mana regeneration (42–55), and +3 spell levels (55). Sources: [PoB2 ModItem.lua](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/7d6f530cbdab20389ff8bc6ba97a37ac27f74e41/src/Data/ModItem.lua) and [RePoE mods_by_base.json](https://github.com/repoe-fork/poe2/blob/4eb0262760c83dde068921479bfa689bb9d576cd/data/mods_by_base.json). | This establishes that the pinned exports contain compatible base/modifier pools and tiers for the authored scenario. It does not prove a drop, crafting-material availability, market availability, or obtaining the combination at a checkpoint. |
@@ -120,25 +121,31 @@ This only checks requirements against the exported base rows.
 | Requested fact | What was checked | Result |
 |---|---|---|
 | Quest/vendor/drop source and first available checkpoint for Spark, Rapid Casting I and Controlled Destruction | GGG Build Planner schema; pinned PoB2 gem/skill records; pinned RePoE `skill_gems.json`. RePoE rows contain identifiers, `crafting_level`, tags and `release_state`, but no campaign quest/vendor reward mapping. | The uncut-gem acquisition object and level gates are confirmed; act/quest/vendor availability is **unknown**. Do not infer it from `release_state` or `crafting_level`. |
-| Actual campaign passive-point reward schedule and checkpoint completion | PoB2's pinned `QuestRewards.lua` provides the 12 named +2 weapon-set-point rows above, and the point model explicitly treats them as weapon-set points. GGG's official [PoE 2 data-export documentation](https://www.pathofexile.com/developer/docs/data) says the passive tree is the exception to its lack of official in-game data exports. The Spark report's point accounting is explicitly `estimated`, `gameLegality: not-established`. | The source-backed PoB2 list is usable as a candidate reference, but not an official or live 0.5.0 reward/completion proof. No source establishes which listed quests the level-42 Spark character has completed, and the model does not prove the ordinary passive-point budget is legal. The 41/89 ordinary-point counts remain estimates, not quest facts. |
-| Which ascendancy trials, trial-item requirements, unlock conditions, and awards grant the 4/8 modeled Chronomancer points | The pinned tree and PoB2 report show the selected ascendancy nodes/counts only; the report marks `ascendancyTrialAwards: unknown`. GGG's public data export does not include trial progression. | Trial sequence, availability, requirements and awards remain **unknown**; do not state that the modeled 4/8 points are attainable. |
-| Base/mod acquisition at level-42 and level-90 progression checkpoints | Pinned base and modifier tables were checked as above. The exported `drop_level`, item-level thresholds and spawn-pool metadata are not area/drop observations. | The profile's exact bases and rolls are valid as **scenario inputs**, but their campaign/endgame acquisition and checkpoint availability remain **unknown**. |
-| Respec NPC/feature availability and cost | The current Spark allocations have no removed nodes, so this transition requires no refund on the authored route. No version-matched authoritative source for the respec feature/cost was available from the checked sources. | Not needed for this exact route transition; NPC, availability, and cost remain **unknown** if a future route needs refunds. |
+| Ordinary passive-point rules and the legal budget at levels 42 and 90 | The pinned PoB2 point model accounts for an `ordinaryBase` of 99 and modeled level-minus-one allocations of 41/89; neither is a GGG rule source. The 0.5.0 announcement does not enumerate ordinary point gains/rewards, and GGG's [data-export policy](https://www.pathofexile.com/developer/docs/data) says it does not publish general in-game data outside supported APIs, except passive trees. | The base level-up rule, quest reward schedule, and legal available-point total at either checkpoint remain **unconfirmed**. The 41/89 values remain modeled/authored counts, not proven budgets. Do not mark either checkpoint legal from PoB2 alone. |
+| Ordinary passive quest rewards and character completion | PoB2's pinned `QuestRewards.lua` lists the 12 +2 weapon-set-point rewards above. GGG's 0.5.0 notes say only that the Act 4 Tribal Medicine reward was improved; the official [0.5.0b notes](https://www.pathofexile.com/forum/view-thread/3935437) later mention a bug with the updated reward but do not name it. | No exact 0.5.0 ordinary-point quest schedule, per-quest completion record, or point count for the level-42/90 character was found. Do not reinterpret weapon-set points as ordinary points or infer reward completion from level. |
+| Which ascendancy trials, entry requirements/timing, and awards grant the 4/8 modeled Chronomancer points | The 0.5.0 announcement includes Chronomancer passive changes and a Sekhemas Honour change, but does not state campaign ascendancy trial entry conditions, trial sequence, award timing, or points per completion. PoB2 measures selected nodes but its report marks `ascendancyTrialAwards: unknown`. | Trial prerequisites, required item/area/character level, exact point awards, and the player's completion remain **unknown**. Do not state that either 4 or 8 points is attainable at these checkpoints. |
+| Base/mod acquisition at level-42 and level-90 progression checkpoints | Pinned base and modifier tables were checked as above. GGG's [0.5.0 announcement](https://www.pathofexile.com/forum/view-thread/3932540) describes the Runes of Aldur Runeforging unlocks and league crafting, but does not identify a source for the authored rare bases or their exact affix combinations. The exported `drop_level`, item-level thresholds and spawn-pool metadata are not area/drop observations. | The profile's exact bases and rolls are valid as **scenario inputs**, but their campaign/endgame acquisition and checkpoint availability remain **unknown**. In the Runes of Aldur league, use an armour actually found and the Act 1 Runeforging unlock only as an optional defense upgrade; do not treat it as proof of the modeled rares or attributes. |
+| Repeatable respec NPC/feature availability, requirements, and cost | The 0.5.0 announcement confirms only a free tree refund for characters that existed from Early Access launch. The two authored Spark allocations retain all level-42 nodes at level 90, so the authored transition removes no nodes. | The legacy-character refund is not evidence for a new character or repeatable respec. Respec NPC/access conditions and costs remain **unknown** if another route requires refunds; this exact tree transition needs none. |
 
 ### Sources checked and version boundary
 
-- **GGG official:** the Build Planner format and data-export pages above were
-  reachable. GGG states it does not officially publish general in-game data
-  outside supported APIs; the passive tree is the exception. The [official
-  0.5.5h patch-note thread](https://www.pathofexile.com/forum/view-thread/4016665)
-  was also checked, but it does not supply these acquisition/reward tables and
-  is not the repository's pinned `0.5.0` target.
+- **GGG official:** checked the exact [0.5.0 Return of the Ancients announcement
+  and patch notes](https://www.pathofexile.com/forum/view-thread/3932540),
+  [0.5.0b patch notes](https://www.pathofexile.com/forum/view-thread/3935437),
+  the [Build Planner file format](https://www.pathofexile.com/developer/docs/game#buildplanner),
+  and [data-export policy](https://www.pathofexile.com/developer/docs/data).
+  The 0.5.0 notes cover campaign area changes, the unspecified Tribal Medicine
+  reward improvement, a legacy-character passive refund, and Chronomancer node
+  changes; they do not supply the missing ordinary-point schedule, trial
+  requirements/awards, or Spark/support/equipment acquisition tables. The 0.5.0b
+  notes are explicitly a later patch, not a substitute for 0.5.0 facts.
 - **Pinned local data:** PoB2 v0.23.1 commit
   `7d6f530cbdab20389ff8bc6ba97a37ac27f74e41`; RePoE export 0.5.5.10 commit
   `4eb0262760c83dde068921479bfa689bb9d576cd`. The PoB2 point-model source
   evidence pins `src/Data/QuestRewards.lua` at SHA-256
   `66429f8ef76747aecf0a449dc898fc749a499f066711b08a4e5cd7a6690b35af`.
-- **PoE 2 Wiki:** direct reads were attempted for [Spark](https://www.poe2wiki.net/wiki/Spark),
+- **PoE 2 Wiki:** direct article, raw-page, and API reads were attempted for
+  [Spark](https://www.poe2wiki.net/wiki/Spark),
   [Rapid Casting I](https://www.poe2wiki.net/wiki/Rapid_Casting_I),
   [Controlled Destruction](https://www.poe2wiki.net/wiki/Controlled_Destruction),
   [campaign quests](https://www.poe2wiki.net/wiki/Campaign_quest),
@@ -148,15 +155,18 @@ This only checks requirements against the exported base rows.
   [Siphoning Wand](https://www.poe2wiki.net/wiki/Siphoning_Wand),
   [Frigid Wand](https://www.poe2wiki.net/wiki/Frigid_Wand),
   [modifiers](https://www.poe2wiki.net/wiki/Modifiers), [respec](https://www.poe2wiki.net/wiki/Respec),
-  and [gold](https://www.poe2wiki.net/wiki/Gold). Each returned the
-  site's Anubis JavaScript anti-bot interstitial rather than article content;
-  no claim below is sourced from those pages.
+  and [gold](https://www.poe2wiki.net/wiki/Gold). The article, raw-page, and
+  API requests returned the site's Anubis JavaScript anti-bot interstitial
+  rather than article content; no claim below is sourced from those pages. No
+  anti-bot workaround or scraper was used.
 
-The repo contract remains pinned to game version **0.5.0**, while the available
-RePoE export is **0.5.5.10**, the checked official patch notes are **0.5.5h**,
-and PoB2 is **v0.23.1**. Equivalence among these labels is not established.
-These records are therefore usable as pinned-source evidence for data fields
-and modeled requirements, but not as proof of campaign facts for 0.5.0.
+The repo contract remains pinned to game version **0.5.0**. The official 0.5.0
+announcement was inspected directly, but it does not contain the missing
+checkpoint reward/acquisition schedules; later official 0.5.0b and 0.5.5h
+notes were not treated as 0.5.0 evidence. The available RePoE export is
+**0.5.5.10**, and the oracle is **PoB2 v0.23.1**. Equivalence among those data
+versions and game 0.5.0 is not established. They support pinned-source and
+modeled-requirement statements only, not the missing campaign facts.
 Changing that target requires explicit patch approval under the repository
 policy. Until then, the Spark candidate remains draft-only.
 
