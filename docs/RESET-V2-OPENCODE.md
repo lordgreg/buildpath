@@ -191,3 +191,7 @@ Keep gems visible as before; only higher-quality gem drops get minimap icons. Ve
 Read AGENTS.md, PLAN.md, PLAN-BUILDS.md and the linked issue. Inspect current master and existing work first. KISS: minimal complete change, reuse current architecture, no unrelated refactor or speculative edge cases. Optional orchestration only for disjoint work with clear file ownership and a single integrator. Run relevant tests, typecheck/build where applicable, report exact evidence and blockers. One independent review only where required; resolve material findings, no review loops. Open/update a focused PR; do not merge.
 
 Implement exact AreaLevel/StackSize thresholds in issue #234, preserve Gold-only Hide before catch-all, test boundaries; verify PoE2 client semantics before rollout.
+
+## Issue #229 — remaining PoE 1 scope
+
+Read the revised issue, audit the two named PoE1 guides and actual checkpoint convention. KISS: preserve verified IDs, gates and outputs, identify specific player-impacting transition gaps, propose additive fixes with evidence. No duplicate validator or broad rewrite. Optional bounded orchestration only for independent audits; one integrator. Report gaps and relevant regression checks; do not merge.
