@@ -29,11 +29,14 @@ export async function publishPoe2({
   }
   const names = (await readdir(seedsDir)).filter((name) => name.endsWith('.json')).sort();
   const validatedEvidence = new Map();
-  let productionSeeds = 0;
+  const productionIds = new Set();
   for (const name of names) {
     const seed = JSON.parse(await readFile(join(seedsDir, name), 'utf8'));
     if (seed.lifecycle !== 'production') continue;
-    productionSeeds += 1;
+    if (typeof seed.id !== 'string' || productionIds.has(seed.id)) {
+      throw new Error(`${name}: production seed id is missing or duplicated; no artifact was written`);
+    }
+    productionIds.add(seed.id);
     const validation = validatePoe2Progression(seed, { registry, adapter });
     if (validation?.status !== 'validated' || !validation.result) {
       throw new Error(`${name}: canonical PoE 2 progression validation did not return validated`);
@@ -43,7 +46,7 @@ export async function publishPoe2({
     }
     validatedEvidence.set(seed.id, validation.result.evidence);
   }
-  if (!productionSeeds) throw new Error('No production PoE 2 build seeds found; no artifact was written.');
+  if (!productionIds.size) throw new Error('No production PoE 2 build seeds found; no artifact was written.');
   const parent = dirname(resolve(outputDir));
   await mkdir(parent, { recursive: true });
   const workspace = await mkdtemp(join(parent, `.${basename(outputDir)}.publish-`));
@@ -63,9 +66,13 @@ export async function publishPoe2({
       patchFactsPath, seedsDir, allowDrafts: false,
     });
     const index = compiled?.index ?? JSON.parse(await readFile(join(stageOutput, 'index.json'), 'utf8'));
-    const eligible = new Set(index.builds?.map(({ id }) => id));
-    for (const id of validatedEvidence.keys()) {
-      if (!eligible.has(id)) throw new Error(`${id}: compiled artifact is not eligible for publication`);
+    const compiledIds = (index.builds ?? []).map(({ id }) => id);
+    const eligible = new Set(compiledIds);
+    for (const id of productionIds) {
+      if (!eligible.has(id)) throw new Error(`${id}: production seed is not eligible for publication`);
+    }
+    if (compiledIds.length !== productionIds.size || eligible.size !== productionIds.size) {
+      throw new Error('Compiled catalogue does not exactly match the production seed set; drafts or unexpected builds cannot be published');
     }
     for (const [id, evidence] of validatedEvidence) {
       const artifactPath = join(stageOutput, `${id}.json`);

@@ -7,6 +7,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { signPoe2Build, validHumanEvidence } from './human-evidence.mjs';
 import { publishPoe2 } from './publish.mjs';
+import { parseSignArguments } from './sign.mjs';
 import { contract } from '../pob/oracle.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
@@ -102,6 +103,19 @@ test('sign refuses missing or non-production seeds without creating sidecars', a
   }
 });
 
+test('sign CLI rejects duplicate, unknown and malformed rating options without truncating URLs', () => {
+  const args = [
+    '--build', 'fixture', '--by', 'Reviewer', '--evidence', 'https://example.test/review',
+    '--rating', 'tankiness=3',
+    '--rating-evidence', 'tankiness=https://example.test/rating?source=a=b',
+  ];
+  assert.equal(parseSignArguments(args).ratings.tankiness.evidence, 'https://example.test/rating?source=a=b');
+  assert.throws(() => parseSignArguments([...args, '--rating-evidence', 'tankiness=https://example.test/other']), /duplicate rating evidence/);
+  assert.throws(() => parseSignArguments([...args, '--rating-evidence', 'invented=https://example.test/other']), /unknown rating axis/);
+  assert.throws(() => parseSignArguments([...args, '--rating', 'mapClear=3.0']), /invalid rating score/);
+  assert.throws(() => parseSignArguments([...args, '--by', 'Another']), /duplicate --by/);
+});
+
 test('publish remains blocked without reviewed capabilities and leaves output untouched', async () => {
   const temp = await mkdtemp(join(tmpdir(), 'poe2-publish-block-'));
   try {
@@ -183,6 +197,20 @@ test('publish rejects ineligible compilation without changing output', async () 
       return { index: { builds: [] } };
     };
     await assert.rejects(publishPoe2(options), /not eligible for publication/);
+    assert.equal(await readFile(join(outputDir, 'reserved.txt'), 'utf8'), 'preserve');
+  });
+});
+
+test('publish requires every production seed and no unexpected or draft artifact', async () => {
+  await publishFixture(async ({ outputDir, options }) => {
+    options.compile = async ({ outputDir: stagedOutput, verificationDir }) => {
+      await mkdir(verificationDir, { recursive: true });
+      await writeJson(join(stagedOutput, 'fixture.json'), {
+        id: 'fixture', evidence: { status: 'verified' },
+      });
+      return { index: { builds: [{ id: 'unexpected' }] } };
+    };
+    await assert.rejects(publishPoe2(options), /production seed is not eligible/);
     assert.equal(await readFile(join(outputDir, 'reserved.txt'), 'utf8'), 'preserve');
   });
 });
