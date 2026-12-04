@@ -1,9 +1,11 @@
+import { createHash } from 'node:crypto';
 import pointModel from '../../../src/poe2/builds/experiments/pob2-point-model.json' with { type: 'json' };
 import { contract } from '../pob/oracle.mjs';
 
 if (pointModel.pobCommit !== contract.commit) {
   throw new Error('PoE 2 point model does not match the pinned PoB2 commit');
 }
+const pointModelSha256 = createHash('sha256').update(JSON.stringify(pointModel)).digest('hex');
 
 export function deriveActs(questRewards) {
   const acts = [{ level: 1, questPoints: 0 }];
@@ -63,8 +65,14 @@ export function createPointAccounting(result) {
     status: complete ? 'estimated' : 'unknown',
     model: 'pob2-estimate-player-progress',
     sourceCommit: pointModel.pobCommit,
+    sourceModelSha256: pointModelSha256,
     counts,
     observedLevel: Number.isFinite(result.level) ? result.level : null,
+    modifiers: {
+      extraPoints: Number.isFinite(modifiers?.extraPoints) ? modifiers.extraPoints : null,
+      extraWeaponSetPoints: Number.isFinite(modifiers?.extraWeaponSetPoints) ? modifiers.extraWeaponSetPoints : null,
+      weaponSetPassivePoints: Number.isFinite(modifiers?.weaponSetPassivePoints) ? modifiers.weaponSetPassivePoints : null,
+    },
     estimate: complete ? estimatePlayerProgress({
       used: counts.used,
       weaponSet1Used: counts.weaponSet1,

@@ -244,6 +244,7 @@ test('draft measurement checks pinned code identity and loadout without evaluati
         ascendancyTrialAwards: 'unknown',
       },
     ]);
+    assert.match(report.checkpoints[0].pointAccounting.sourceModelSha256, /^[a-f0-9]{64}$/);
     assert.deepEqual(report.checkpoints.map(({ passed, draftMeasured, gateChecks }) => ({
       passed, draftMeasured, gateChecks,
     })), [
