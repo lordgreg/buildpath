@@ -174,21 +174,18 @@ calibration evidence.
 
 ## Browser rendering performance observation
 
-The tree-specific browser assertions and screenshot baseline live in the
-shared Chromium runner in [PR #197](https://github.com/lordgreg/exilefoundry/pull/197),
-not in this PR. They were refreshed and run on shared-harness commit
-[`be07e2e`](https://github.com/lordgreg/exilefoundry/commit/be07e2e78d7491f716cec9e64b787d040cb4956c),
-against `Poe2TreeThumbnail.tsx` from merged [#194
-commit `3f3ed0b`](https://github.com/lordgreg/exilefoundry/commit/3f3ed0b902c16b27751fe6d5602f38d43deb4b09).
+The tree-specific browser assertions are in `scripts/browser/tree.ts`, run by
+`scripts/browser/run.mjs`. They cover the pinned geometry, checkpoint states,
+keyboard/pointer inspection, accessible zoom/Fit/All controls, and a PoE 1
+progression-tree compatibility fixture.
 
-Four full shared-harness runs observed mount-to-render times of **316.7 ms**,
-**310.8 ms**, **310.1 ms**, and **330.5 ms** (median **313.8 ms**). Three ran
-on the #197 head; the fourth ran on this reconciled PR head, with identical
-shared-harness code. The timer starts before
-React mounts the component and stops when the SVG is ready; it includes the
-lazy geometry chunk load and rendering, but excludes Vite startup, page
-bootstrap, interaction assertions, and screenshot capture. Each run used the
-the same fixture, a fresh Vite server and a fresh Chromium profile.
+Three current local runs observed **351.1 ms**, **381.1 ms**, and **345.4 ms**
+mount-to-render times (median **351.1 ms**). These are local observations, not a
+calibrated budget or a performance guarantee. Earlier timings were captured
+before the 1-based geometry correction and are not comparable. The timer starts
+before React mounts the component and stops when the SVG is ready; it includes
+the lazy geometry chunk load and rendering, but excludes Vite startup, page
+bootstrap, interaction assertions, and screenshot capture.
 
 Conditions: Playwright `1.58.2`, Chromium `145.0.7632.6` (Linux Ubuntu 24.04
 x64 fallback build), headless viewport `1280×720`, device scale factor `1`,
@@ -198,17 +195,14 @@ checkpoint IDs, 33 prior checkpoint IDs and a 72-node keyboard union. The
 corrected render contains 4,914 node markers (including 7 ascendancy
 rectangles) and 5,149 edges.
 
-The recorded screenshot baseline SHA-256
-`ba4d1747aced7971e365f720fa935a43af6b1671adea6e8392f3a04c853d708a` and the
-20,538 DOM-element observation were captured before the 1-based group-index
-correction. They must be refreshed by the browser task before being cited as
-current baselines; this geometry change intentionally did not regenerate
-screenshots.
-These are local observations, **not** calibrated budgets or cross-machine
-performance guarantees. Browser and page deadlines are harness safety timeouts;
-the previous 8,000 ms and 20,000-element assertions were removed rather than
-treated as performance targets. No rendering optimization was made based on
-the DOM count.
+The refreshed screenshot baseline SHA-256 is
+`e60b62d86daa7122cf361e05126136661b1d6f8b1b541aef55faa8a2d8aafc09`; the
+current fixture rendered 19,924 DOM elements, 4,914 node markers and 5,149
+connectors. These are deterministic local observations for the pinned fixture,
+not performance budgets.
+Browser and page deadlines are harness safety timeouts; the previous 8,000 ms
+and 20,000-element assertions were removed rather than treated as performance
+targets. No rendering optimization was made based on the DOM count.
 
 ## Known limitations
 
