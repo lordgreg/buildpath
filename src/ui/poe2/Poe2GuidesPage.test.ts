@@ -88,6 +88,10 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     if (valid.ok) {
       expect(valid.build.evidence.checkpoints).toHaveLength(2);
       expect(valid.build.evidence.checkpoints[0]?.measurements?.hitDps).toBe(112.66);
+      expect(valid.build.progression.map(({ id }) => id)).toEqual([
+        'campaign-level-42',
+        'endgame-level-90',
+      ]);
     }
 
     const stale = await validateDraftGuideEvidence(
@@ -443,8 +447,8 @@ describe('PoE 2 catalogue verification states', () => {
         name: 'Spark Sorceress · Chronomancer (Uncalibrated Draft)',
       },
     }));
-    expect(markup).toContain('Local draft · development only');
-    expect(markup).toContain('1 local draft · not counted as verified');
+    expect(markup).not.toContain('Local draft · development only');
+    expect(markup).not.toContain('not counted as verified');
     expect(markup).toContain('Spark Sorceress · Chronomancer');
     expect(markup).not.toContain('Uncalibrated · local review only');
     expect(markup).not.toContain('measured checkpoint passed');
@@ -462,7 +466,7 @@ describe('PoE 2 catalogue verification states', () => {
         name: 'Spark Sorceress · Chronomancer (Uncalibrated Draft)',
       },
     }));
-    expect(markup).toContain('Local draft · development only');
+    expect(markup).not.toContain('Local draft · development only');
     expect(markup).toContain('data-testid="poe2-guide-row"');
     expect(markup).not.toContain('data-testid="poe2-guide-card"');
   });
@@ -487,16 +491,15 @@ describe('PoE 2 catalogue controls and counts', () => {
     evidence: { ...minimalArtifact.evidence, status: 'verified' },
   } as Poe2BuildArtifact);
 
-  it('renders the count from the displayed verified guides and the local draft state', () => {
+  it('renders the count from displayed verified guides without draft status copy', () => {
     const markup = renderToStaticMarkup(createElement(Poe2CatalogueControls, {
       builds: [verified('a', 'Alpha', 'Sorceress'), verified('b', 'Beta', 'Warrior')],
       state: DEFAULT_POE2_CATALOGUE_STATE,
       onChange: () => {},
       visibleCount: 1,
-      draftCount: 1,
     }));
-    expect(markup).toContain('1/2 verified shown');
-    expect(markup).toContain('1 local draft');
+    expect(markup).toContain('1/2 shown');
+    expect(markup).not.toContain('local draft');
     expect(markup).toContain('aria-pressed="true"');
     expect(markup).not.toContain('0/0 shown');
   });
@@ -515,15 +518,19 @@ describe('PoE 2 catalogue controls and counts', () => {
     expect(markup).toContain('disabled=""');
   });
 
-  it('does not render catalogue controls without a verified guide', () => {
+  it('keeps the catalogue filter panel visible before verified guides are available', () => {
     const markup = renderToStaticMarkup(createElement(Poe2CatalogueControls, {
       builds: [],
       state: DEFAULT_POE2_CATALOGUE_STATE,
       onChange: () => {},
       visibleCount: 0,
-      draftCount: 1,
     }));
-    expect(markup).toBe('');
+    expect(markup).toContain('aria-label="Catalogue controls"');
+    expect(markup).toContain('>Class</span>');
+    expect(markup).toContain('Sorceress');
+    expect(markup).toContain('>Tags</span>');
+    expect(markup).toContain('no authored playstyle tags are recorded');
+    expect(markup).toContain('disabled=""');
   });
 
   it('renders the list layout when that layout is selected', () => {

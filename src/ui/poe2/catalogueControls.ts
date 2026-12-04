@@ -71,15 +71,3 @@ export function isDefaultPoe2CatalogueState(state: Poe2CatalogueState): boolean 
     state.direction === DEFAULT_POE2_CATALOGUE_STATE.direction &&
     state.classes.length === 0;
 }
-
-/**
- * The verified catalogue count. A development-only draft is shown beside it but
- * never added to the verified number, so a draft cannot read as production
- * eligible.
- */
-export function poe2VerifiedCountLabel(verified: number, draftCount = 0): string {
-  const base = `${verified} verified ${verified === 1 ? 'build' : 'builds'}`;
-  return draftCount > 0
-    ? `${base} · ${draftCount} local draft${draftCount === 1 ? '' : 's'}`
-    : base;
-}

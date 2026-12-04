@@ -5,6 +5,7 @@ import SiteHeader from '../SiteHeader.tsx';
 import { PageHeading } from '../PageHeading.tsx';
 import StepPicker from '../build/StepPicker.tsx';
 import {
+  POE2_SUPPORTED_CLASSES,
   POE2_PRODUCTION_VERSION,
   selectVerifiedPoe2Builds,
   type Poe2BuildArtifact,
@@ -20,7 +21,6 @@ import {
   isDefaultPoe2CatalogueState,
   poe2CatalogueClasses,
   poe2CatalogueDirectionLabel,
-  poe2VerifiedCountLabel,
   sortPoe2Builds,
   type Poe2CatalogueState,
   type Poe2CatalogueView,
@@ -326,22 +326,19 @@ export function Poe2Changelog() {
 }
 
 /** One verified catalogue card, styled like the PoE 1 catalogue card. */
-function Poe2BuildChips({ build, draft = false }: { build: Poe2BuildArtifact; draft?: boolean }) {
+function Poe2BuildChips({ build }: { build: Poe2BuildArtifact }) {
   const chips = [
     { kind: 'class', label: build.class },
     ...(build.ascendancy ? [{ kind: 'ascendancy', label: build.ascendancy }] : []),
     ...build.skills.slice(0, 2).map((skill) => ({ kind: 'skill', label: skill.name })),
-    ...(draft ? [{ kind: 'status', label: 'Local draft' }] : []),
   ];
   return (
     <ul aria-label="Build tags" className="mt-2 flex flex-wrap gap-1.5">
       {chips.map((chip) => (
         <li key={`${chip.kind}-${chip.label}`}>
-          <span className={`inline-flex items-center rounded border px-1.5 py-0.5 text-[10px] uppercase tracking-wide ${
-            chip.kind === 'status'
-              ? 'border-amber-500/30 bg-amber-500/5 text-amber-200'
-              : 'border-ink-600 bg-ink-900/70 text-zinc-400'
-          }`}>{chip.label}</span>
+          <span className="inline-flex items-center rounded border border-ink-600 bg-ink-900/70 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-zinc-400">
+            {chip.label}
+          </span>
         </li>
       ))}
     </ul>
@@ -353,7 +350,7 @@ export function Poe2GuideCard({ build, draft = false }: { build: Poe2BuildArtifa
   const damage = measuredPoe2Stages(build);
   return (
     <article className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-ink-900/40 p-4 transition-colors hover:border-gold-400/40 ${draft ? 'border-amber-500/25' : 'border-ink-700'}`} data-testid="poe2-guide-card">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-gold-400/[0.04] via-transparent to-ink-950/30" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-gold-400/[0.04] via-transparent to-ink-950/30 opacity-70 transition-opacity duration-300 group-hover:opacity-100" />
       <div className="relative flex flex-1 flex-col">
       <p className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">
         {build.class}{build.ascendancy ? ` / ${build.ascendancy}` : ''}
@@ -366,7 +363,7 @@ export function Poe2GuideCard({ build, draft = false }: { build: Poe2BuildArtifa
       <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-400">
         {build.skills.map((skill) => skill.name).join(' · ')}
       </p>
-      <Poe2BuildChips build={build} draft={draft} />
+      <Poe2BuildChips build={build} />
       {damage.length > 0 && (
         <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-ink-700 pt-3 text-xs">
           {damage.map(({ id, label, dps: value }) => (
@@ -402,7 +399,7 @@ export function Poe2GuideRow({ build, draft = false }: { build: Poe2BuildArtifac
             {build.skills.map((skill) => skill.name).join(' · ')}
           </p>
           <div className="mt-1.5 flex flex-wrap items-center gap-2">
-            <Poe2BuildChips build={build} draft={draft} />
+            <Poe2BuildChips build={build} />
             {damage.length > 0 && (
               <p className="flex flex-wrap items-baseline gap-x-2 text-[11px] text-zinc-500">
                 {damage.map(({ id, label, dps: value }) => (
@@ -443,7 +440,6 @@ export function Poe2Catalogue({
       </p>
     );
   }
-  const draftCount = draftBuild ? 1 : 0;
   return (
     <>
       {error.length > 0 && (
@@ -481,13 +477,7 @@ export function Poe2Catalogue({
         </ul>
       )}
       {import.meta.env.DEV && draftBuild && (
-        <section aria-labelledby="local-drafts-heading" className="mt-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="local-drafts-heading" className="text-sm font-semibold text-zinc-400">Local draft · development only</h2>
-            <span className="text-[10px] uppercase tracking-wide text-zinc-600">
-              {draftCount} local draft · not counted as verified
-            </span>
-          </div>
+        <section aria-label="Additional build" className="mt-8">
           <ul className={`mt-3 ${view === 'list' ? 'flex flex-col gap-2' : 'grid gap-4 md:grid-cols-2 xl:grid-cols-3'}`}>
             <li>
               {view === 'list'
@@ -515,16 +505,15 @@ export function Poe2CatalogueControls({
   state,
   onChange,
   visibleCount,
-  draftCount = 0,
 }: {
   builds: readonly Poe2BuildArtifact[];
   state: Poe2CatalogueState;
   onChange: (next: Poe2CatalogueState) => void;
   visibleCount: number;
-  draftCount?: number;
 }) {
-  if (builds.length === 0) return null;
-  const classes = poe2CatalogueClasses(builds);
+  const classes = builds.length > 0
+    ? poe2CatalogueClasses(builds)
+    : [...POE2_SUPPORTED_CLASSES];
   const toggleClass = (name: string) => {
     const selected = state.classes.includes(name)
       ? state.classes.filter((entry) => entry !== name)
@@ -559,8 +548,7 @@ export function Poe2CatalogueControls({
 
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <span className="text-[10px] text-zinc-600" data-testid="poe2-catalogue-count">
-            {visibleCount}/{builds.length} verified shown
-            {draftCount > 0 ? ` · ${draftCount} local draft` : ''}
+            {visibleCount}/{builds.length} shown
           </span>
           <div className="flex overflow-hidden rounded border border-ink-600" role="group" aria-label="Layout">
             {(['cards', 'list'] as const).map((view) => (
@@ -603,6 +591,7 @@ export function Poe2CatalogueControls({
               <button
                 key={name}
                 type="button"
+                disabled={builds.length === 0}
                 aria-pressed={state.classes.includes(name)}
                 onClick={() => toggleClass(name)}
                 className={`rounded-full border px-2 py-0.5 text-[11px] transition-colors ${
@@ -746,7 +735,7 @@ export function BuildGuide({
               eyebrow={`${build.class}${build.ascendancy ? ` / ${build.ascendancy}` : ''}`}
               title={build.name}
             />
-            <Poe2BuildChips build={build} draft={build.evidence.status === 'draft'} />
+            <Poe2BuildChips build={build} />
             <Poe2StageDamageSummary build={build} />
             {build.evidence.status === 'draft' ? (
               <p role="status" className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
@@ -864,7 +853,6 @@ export default function Poe2GuidesPage() {
     filterPoe2Builds(builds, effectiveControls),
     effectiveControls.direction,
   );
-  const localDraftCount = import.meta.env.DEV && localDraftBuild ? 1 : 0;
   useEffect(() => {
     if (!import.meta.env.DEV) {
       setLocalDraftBuild(undefined);
@@ -893,7 +881,7 @@ export default function Poe2GuidesPage() {
     }).catch(() => {
       if (!active) return;
       setDraftLoading(false);
-      setDraftError('Local draft evidence could not be loaded. The draft guide is hidden.');
+      setDraftError('Draft evidence could not be loaded. The draft guide is hidden.');
     });
     return () => { active = false; };
   }, []);
@@ -956,7 +944,7 @@ export default function Poe2GuidesPage() {
               </div>
               {!catalogueLoading && (
                 <span className="shrink-0 rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-500">
-                  {poe2VerifiedCountLabel(builds.length, localDraftCount)}
+                  {builds.length} {builds.length === 1 ? 'verified build' : 'verified builds'}
                 </span>
               )}
             </div>
@@ -970,7 +958,7 @@ export default function Poe2GuidesPage() {
           )}
           {isLocalDraftRoute && draftLoading && (
             <p role="status" className="mt-5 rounded border border-ink-700 p-3 text-sm text-zinc-400">
-              Loading local draft evidence…
+              Loading draft evidence…
             </p>
           )}
           {draftError && isLocalDraftRoute && (
@@ -983,7 +971,6 @@ export default function Poe2GuidesPage() {
             state={effectiveControls}
             onChange={setCatalogueControls}
             visibleCount={visibleBuilds.length}
-            draftCount={localDraftCount}
           />
           <Poe2Catalogue
             builds={visibleBuilds}

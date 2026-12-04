@@ -7,7 +7,6 @@ import {
   poe2CatalogueClasses,
   poe2CatalogueDirectionLabel,
   poe2CatalogueDps,
-  poe2VerifiedCountLabel,
   sortPoe2Builds,
 } from './catalogueControls.ts';
 
@@ -107,12 +106,5 @@ describe('PoE 2 catalogue controls', () => {
     expect(isDefaultPoe2CatalogueState({ ...DEFAULT_POE2_CATALOGUE_STATE, view: 'list' })).toBe(false);
     expect(poe2CatalogueDirectionLabel('desc')).toBe('Highest DPS first');
     expect(poe2CatalogueDirectionLabel('asc')).toBe('Lowest DPS first');
-  });
-
-  it('labels the verified count with draft visibility kept separate', () => {
-    expect(poe2VerifiedCountLabel(0)).toBe('0 verified builds');
-    expect(poe2VerifiedCountLabel(1)).toBe('1 verified build');
-    expect(poe2VerifiedCountLabel(0, 1)).toBe('0 verified builds · 1 local draft');
-    expect(poe2VerifiedCountLabel(2, 1)).toBe('2 verified builds · 1 local draft');
   });
 });
