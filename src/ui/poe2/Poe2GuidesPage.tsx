@@ -753,12 +753,14 @@ export default function Poe2GuidesPage() {
       ) : (
         <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
           <header>
-            <div className="grid gap-3 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)_auto] sm:items-center">
-              <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">Builds</h1>
-              <p className="max-w-xl text-sm text-zinc-400">
-                Verified builds measured with PoB2 {buildIndex.pobVersion} for PoE 2 {POE2_PRODUCTION_VERSION}.
-                {' '}Each guide brings its progression, skills and gear together, with the numbers the gate measured.
-              </p>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">Builds</h1>
+                <p className="mt-2 max-w-xl text-sm text-zinc-400">
+                  Verified builds measured with PoB2 {buildIndex.pobVersion} for PoE 2 {POE2_PRODUCTION_VERSION}.
+                  {' '}Each guide brings its progression, skills and gear together, with the numbers the gate measured.
+                </p>
+              </div>
               {!catalogueLoading && (
                 <span className="shrink-0 rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-500">
                   {catalogueCount} builds
