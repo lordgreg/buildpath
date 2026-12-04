@@ -1,10 +1,5 @@
 # PoE 2 Build Generator
 
-## Current delivery
-
-Follow reset v2 in `AGENTS.md` and `SKILL.md`: one complete guide, meaningful progression and one independent review; broad PoE2 numerical calibration is deferred. Existing production safeguards remain mandatory.
-
-
-Repository-specific agent instructions for creating PoE 2 build seeds within
-the scoped production approval. See `SKILL.md` for the supported pin, classes,
-fail-closed rules and verification workflow.
+Follow `SKILL.md` to produce a matching complete Markdown guide, schema-valid
+build seed and evidence-backed PoB2 report. Keep unsupported facts explicit
+and candidates in draft lifecycle unless existing production requirements pass.

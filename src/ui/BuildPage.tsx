@@ -35,6 +35,8 @@ import { APP_VERSION } from '../version.ts';
 import Tooltip from './Tooltip.tsx';
 import BuildGemTooltipFacts from './BuildGemTooltipFacts.tsx';
 import { PageHeading } from './PageHeading.tsx';
+import Poe2GuidesPage from './poe2/Poe2GuidesPage.tsx';
+import { pageGame } from './siteHeaderNavigation.ts';
 
 const builds = import.meta.glob<{ default: Build }>(
   '../generated/builds/*.json',
@@ -151,7 +153,7 @@ const SECTION_IDS = [
   'changelog',
 ] as const;
 
-export default function BuildPage() {
+function Poe1BuildPage() {
   const [id, setId] = useState(currentId);
   const [stepOverride, setStepOverride] = useState<string | null>(
     () => hashParam('step'),
@@ -912,4 +914,10 @@ export default function BuildPage() {
       <SiteFooter />
     </div>
   );
+}
+
+export default function BuildPage() {
+  return pageGame(window.location.search) === 'poe2'
+    ? <Poe2GuidesPage />
+    : <Poe1BuildPage />;
 }

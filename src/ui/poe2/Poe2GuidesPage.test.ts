@@ -409,7 +409,7 @@ describe('PoE 2 verified catalogue card', () => {
     expect(markup).not.toContain('measured checkpoints passed');
     expect(markup).not.toContain('Uncalibrated · local review only');
     expect(markup).not.toContain('Open guide');
-    expect(markup).toContain('#build=arc-sorceress');
+    expect(markup).toContain('./build.html?game=poe2#build=arc-sorceress');
     expect(markup).not.toContain('draft');
   });
 });
@@ -531,6 +531,26 @@ describe('PoE 2 catalogue controls and counts', () => {
     expect(markup).toContain('>Tags</span>');
     expect(markup).toContain('no authored playstyle tags are recorded');
     expect(markup).toContain('disabled=""');
+  });
+
+  it('lets the local draft fixture drive development catalogue filters without counting as verified', () => {
+    const markup = renderToStaticMarkup(createElement(Poe2CatalogueControls, {
+      builds: [],
+      draftBuild: {
+        ...minimalArtifact,
+        id: 'spark-sorceress-chronomancer-draft',
+        class: 'Sorceress',
+      },
+      state: DEFAULT_POE2_CATALOGUE_STATE,
+      onChange: () => {},
+      visibleCount: 1,
+    }));
+    expect(markup).toContain('1/1 shown');
+    expect(markup).toContain('aria-label="Catalogue controls"');
+    expect(markup).not.toContain('local draft');
+    const sorceress = markup.match(/<button[^>]*>Sorceress<\/button>/)?.[0];
+    expect(sorceress).toBeDefined();
+    expect(sorceress).not.toContain('disabled=""');
   });
 
   it('renders the list layout when that layout is selected', () => {

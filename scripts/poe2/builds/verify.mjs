@@ -51,6 +51,47 @@ export function validateMeasuredTreeEvidence({ file, seed, measuredCheckpoints, 
   return result;
 }
 
+// PoB2's source-derived player-progress estimate is not evidence that the game
+// awarded the points needed by a checkpoint. Do not let passing measurements
+// or gates silently turn that unknown into production eligibility.
+export function productionLegalityBlockers(checkpoints) {
+  const blockers = [];
+  for (const checkpoint of checkpoints) {
+    const accounting = checkpoint.pointAccounting;
+    if (accounting?.gameLegality !== 'established') {
+      blockers.push(`${checkpoint.id}: legally available passive points are not established`);
+    }
+    if ((accounting?.counts?.ascendancy ?? 0) > 0 &&
+        accounting?.ascendancyTrialAwards !== 'established') {
+      blockers.push(`${checkpoint.id}: ascendancy trial award timing is not established`);
+    }
+  }
+  return blockers;
+}
+
+export function validateMeasuredSkillSupports({ file, step, seed, gemRequirements }) {
+  const expectedSupports = seed.skills.flatMap(({ supports }) => supports).sort();
+  const measuredSupports = gemRequirements.filter(({ support }) => support).map(({ name }) => name).sort();
+  if (stable(measuredSupports) !== stable(expectedSupports)) {
+    throw new Error(`${file}/${step.id}: measured support gems do not match the authored skills`);
+  }
+  for (const skill of seed.skills) {
+    if (!gemRequirements.some(({ name, support }) => name === skill.name && support === false)) {
+      throw new Error(`${file}/${step.id}: authored skill "${skill.name}" was not measured as an active gem`);
+    }
+    for (const supportName of skill.supports) {
+      const support = gemRequirements.find(({ name, support: isSupport }) =>
+        name === supportName && isSupport === true);
+      if (!support) {
+        throw new Error(`${file}/${step.id}: authored support "${supportName}" was not measured`);
+      }
+      if (!support.compatibleSkills?.includes(skill.name)) {
+        throw new Error(`${file}/${step.id}: support "${supportName}" does not apply to authored skill "${skill.name}"`);
+      }
+    }
+  }
+}
+
 export async function verifyPoe2Seeds({
   seedsDir = resolve(ROOT, 'src/poe2/builds/seeds'),
   inputsDir = resolve(ROOT, 'src/poe2/builds/verification-inputs'),
@@ -137,6 +178,7 @@ export async function verifyPoe2Seeds({
           stable(gemNames) !== stable([...step.expectedGemNames].sort())) {
         throw new Error(`${file}/${step.id}: measured gem names do not match the authored expectations`);
       }
+      validateMeasuredSkillSupports({ file, step, seed, gemRequirements: result.gemRequirements ?? [] });
       if (Array.isArray(step.expectedEquipmentNames) &&
           stable(equipmentNames) !== stable([...step.expectedEquipmentNames].sort())) {
         throw new Error(`${file}/${step.id}: measured equipment names do not match the authored expectations`);
@@ -156,6 +198,12 @@ export async function verifyPoe2Seeds({
       });
     }
     validateMeasuredTreeEvidence({ file, seed, measuredCheckpoints: checkpoints, treeSource: tree.source });
+    if (!draftsOnly) {
+      const blockers = productionLegalityBlockers(checkpoints);
+      if (blockers.length) {
+        throw new Error(`${file}: production legality is not established: ${blockers.join('; ')}`);
+      }
+    }
     const oracleFacts = {
       seedSha256: sha256(seedBytes),
       gameVersion: contract.approval.gameVersion,

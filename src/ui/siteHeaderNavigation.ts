@@ -12,6 +12,10 @@ export type SitePage =
 export type SharedNavItem = 'builds' | 'filter';
 export type FilterTool = 'filter' | 'demo' | 'tests';
 
+export function pageGame(search: string): GameId {
+  return new URLSearchParams(search).get('game') === 'poe2' ? 'poe2' : 'poe1';
+}
+
 /** Selecting another game starts at that game's matching tool or catalogue. */
 export function gameSelectionDestination(
   game: GameId,
@@ -30,7 +34,7 @@ export function gameSelectionDestination(
   if (poe2Candidate && active === 'demo') {
     return './demo.html#game=poe2';
   }
-  return './poe2-builds.html';
+  return './builds.html?game=poe2';
 }
 
 export function sharedNavHref(
@@ -39,7 +43,7 @@ export function sharedNavHref(
   poe2Candidate: boolean,
 ): string | null {
   if (item === 'builds') {
-    return game === 'poe2' ? './poe2-builds.html' : './';
+    return game === 'poe2' ? './builds.html?game=poe2' : './';
   }
   if (game === 'poe2' && !poe2Candidate) return null;
   return `./filter.html${game === 'poe2' ? '#game=poe2' : ''}`;

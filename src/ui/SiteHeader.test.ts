@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import SiteHeader from './SiteHeader.tsx';
 import {
   filterToolHref,
+  pageGame,
   gameSelectionDestination,
   sharedNavHref,
 } from './siteHeaderNavigation.ts';
@@ -17,16 +18,16 @@ describe('site header game selection', () => {
       './demo.html#game=poe2',
     );
     expect(gameSelectionDestination('poe2', 'filter', false)).toBe(
-      './poe2-builds.html',
+      './builds.html?game=poe2',
     );
     expect(gameSelectionDestination('poe2', 'demo', false)).toBe(
-      './poe2-builds.html',
+      './builds.html?game=poe2',
     );
   });
 
   it('switches detail pages to the other game catalogue, not an incompatible id', () => {
     expect(gameSelectionDestination('poe2', 'build', true)).toBe(
-      './poe2-builds.html',
+      './builds.html?game=poe2',
     );
     expect(gameSelectionDestination('poe1', 'poe2builds', true)).toBe('./');
     expect(gameSelectionDestination('poe1', 'filter', true)).toBe(
@@ -37,7 +38,7 @@ describe('site header game selection', () => {
 
   it('keeps shared navigation game-aware and marks unavailable tools', () => {
     expect(sharedNavHref('builds', 'poe1', false)).toBe('./');
-    expect(sharedNavHref('builds', 'poe2', false)).toBe('./poe2-builds.html');
+    expect(sharedNavHref('builds', 'poe2', false)).toBe('./builds.html?game=poe2');
     expect(sharedNavHref('filter', 'poe1', false)).toBe('./filter.html');
     expect(sharedNavHref('filter', 'poe2', true)).toBe(
       './filter.html#game=poe2',
@@ -45,6 +46,12 @@ describe('site header game selection', () => {
     expect(sharedNavHref('filter', 'poe2', false)).toBeNull();
     expect(filterToolHref('tests', 'poe2', true)).toBeNull();
     expect(filterToolHref('demo', 'poe2', false)).toBeNull();
+  });
+
+  it('resolves the selected game for the shared catalogue and guide routes', () => {
+    expect(pageGame('?game=poe2')).toBe('poe2');
+    expect(pageGame('?game=poe1')).toBe('poe1');
+    expect(pageGame('')).toBe('poe1');
   });
 
   it('renders the full-size brand and grouped, accessible game controls above shared navigation', () => {
