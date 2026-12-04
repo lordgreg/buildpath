@@ -1,9 +1,9 @@
 # PoE 2 passive-tree topology validation
 
 Status: **implemented offline validation and verifier integration** for issue
-[#67](https://github.com/lordgreg/exilefoundry/issues/67) (partial; #67 remains
-blocked downstream by route-comparison evidence and supported available-point
-validation).
+[#67](https://github.com/lordgreg/exilefoundry/issues/67) (partial; the
+owner-approved route-comparison alternative is documented below; legal
+available-point and reward/trial-timing evidence remains outstanding).
 
 This slice adds a bounded, offline passive-tree topology validator. It validates
 the exact tree embedded in the pinned production PoB2 source and a proposed
@@ -15,7 +15,7 @@ checked together. It does not establish a point budget or live-client legality.
 
 ## Pinned source contract
 
-[`scripts/poe2/tree/contract.json`](../scripts/poe2/tree/contract.json) pins the
+[`scripts/poe2/tree/contract.json`](../../scripts/poe2/tree/contract.json) pins the
 PoB2 embedded PoE 2 passive-tree source:
 
 | Field | Value |
@@ -140,15 +140,18 @@ claimed from its output:
   not establish quest completion, trial completion, extra-point legality or
   live-client behavior. See
   [`pob2-point-model.json`](../../src/poe2/builds/experiments/pob2-point-model.json).
-- The pinned oracle was run against both existing Spark Chronomancer checkpoint
-  codes. Both loaded without oracle errors, unsupported mechanics or build
-  warnings. These observations validate the changed probe fields and UI estimate
-  for these codes only:
+- After the candidate correction in #235, the pinned oracle was rerun against
+  both corrected Spark Chronomancer checkpoint codes. Both loaded without
+  oracle errors or unsupported mechanics. The exact code hashes, input hashes,
+  point counts, modifiers, diagnostics and model outputs are recorded in
+  [`spark-corrected-point-accounting.json`](../../src/poe2/builds/experiments/spark-corrected-point-accounting.json).
+  These observations validate the changed probe fields and UI estimate for
+  these codes only:
 
   | Checkpoint | Code SHA-256 | Level | `used` / global ordinary | Ascendancy | Weapon sets | `ExtraPoints` / `PassivePointsToWeaponSetPoints` / `WeaponSetPassivePoints` | PoB2 estimate |
   |---|---|---:|---:|---:|---:|---:|---|
-  | Campaign | `8c64fb8ec878cf9c95956859acb3816cd527edea7432cca68f32ad864cb89421` | 42 | 41 / 41 | 4 | 0 / 0 | 0 / 0 / 0 | level 34, Act 3 |
-  | Endgame | `abdf9b48fffa1aff612e36964024fc749cba913adebefd9955360cb20f296862` | 90 | 89 / 89 | 8 | 0 / 0 | 0 / 0 / 0 | level 66, Act 7 |
+  | Campaign | `280bea671140141e7702285cfe78cf899207209a40740ff04aaddc99cdd24745` | 42 | 41 / 41 | 4 | 0 / 0 | 0 / 0 / 0 | level 34, Act 3 |
+  | Endgame | `92d0c0d6d375d58253eab676185a1f3607d598f7052041db95a2ebd3fd0e3848` | 90 | 89 / 89 | 8 | 0 / 0 | 0 / 0 / 0 | level 66, model act index 7* |
 
   Independent execution of pinned `Build:EstimatePlayerProgress()` matched
   `points.mjs` exactly. The authored levels exceed these estimates; neither the
@@ -156,6 +159,8 @@ claimed from its output:
   ascendancy-trial availability. Both codes have zero weapon-set allocations,
   so nonzero weapon-set behavior is supported by pinned-source inspection and
   synthetic tests, not by these two oracle fixtures.
+  \* The pinned quest data ends at Act 6 (area level 62); 7 is the model's
+  returned terminal index, not an Act 7 quest-data claim.
 - Whether quests, respec points, or other in-game resources make a cited respec
   available. Reviewed evidence is an explicit input, not proof of game legality.
 - Optimality or a globally best tree path (no global-optimality claim).
@@ -169,31 +174,27 @@ claimed from its output:
 
 The owner-approved comparison alternative is a bounded, reproducible internal
 comparison of authored candidate routes, not an exhaustive search. The corrected
-experiment, included in [draft PR #235](https://github.com/lordgreg/exilefoundry/pull/235),
-uses the corrected candidate's same checkpoint-specific equipment, Spark /
+comparison is recorded in
+[`spark-sorceress-corrected-ascendancy-comparison.json`](https://github.com/lordgreg/exilefoundry/blob/730b9c8ee0512fe88fe650c35e3a3ac19392e3c2/src/poe2/builds/experiments/spark-sorceress-corrected-ascendancy-comparison.json)
+at candidate-evidence commit `730b9c8` (artifact SHA-256
+`82257f64a098af65905053271064a54eb5cd6d4b9340c21de91461451ed3c037`).
+It uses the corrected candidate's same checkpoint-specific equipment, Spark /
 Rapid Casting I / Controlled Destruction setup, ordinary allocation and
-calculation context. It swaps the ascendancy identity, start and selected route
-nodes, and records the exact pinned PoB2 codes, input/code hashes, allocations,
-gem/equipment requirements, metrics and diagnostics.
+calculation context. Chronomancer has higher modeled Spark hit DPS at both
+checkpoints; Stormweaver has slightly higher mana regeneration and lower modeled
+mana spend, but lower cast speed. Gear and ordinary allocation are held fixed,
+so life, Energy Shield, EHP, resistances and attributes are equal. The artifact
+records the exact pinned PoB2 codes, input/code hashes, allocations,
+gem/equipment requirements, metrics and diagnostics; consult it for the
+checkpoint-by-checkpoint comparison rather than duplicating its table here.
 
-| Checkpoint | Route | Hit DPS | EHP | Life / ES | Mana regen / spend | Cast speed |
-|---|---|---:|---:|---:|---:|---:|
-| Campaign, level 42 | Chronomancer | 112.66 | 2,786.03 | 1,107 / 330 | 42.4 / 30.00 | 1.871 |
-| Campaign, level 42 | Stormweaver | 104.06 | 2,786.03 | 1,107 / 330 | 44.1 / 27.71 | 1.729 |
-| Endgame, level 90 | Chronomancer | 1,081.29 | 4,613.75 | 2,027 / 474 | 123.4 / 93.03 | 2.071 |
-| Endgame, level 90 | Stormweaver | 1,006.71 | 4,613.75 | 2,027 / 474 | 126.9 / 86.61 | 1.929 |
-
-Chronomancer has higher modeled Spark hit DPS at both checkpoints; Stormweaver
-has slightly higher mana regeneration and lower modeled mana spend, but lower
-cast speed. Gear and ordinary allocation are held fixed, so life, Energy Shield,
-EHP, resistances and attributes are equal. Both routes loaded without oracle
-errors or unsupported mechanics. These are modeled trade-offs between the saved
-configurations, not gameplay results, proof of game legality, or a global route
-ranking. Chronomancer's endgame route grants Inevitable Agony as an active skill
-from node `42035`, not as a support; that route-granted skill is an outcome of
-the route and means this is not a pure ascendancy-stat comparison. Sands of Time
-is also granted by node `10731` but is not reported as an enabled gem. The
-Stormweaver route does not allocate Elemental Storm node `12882`.
+These are modeled trade-offs between saved configurations, not gameplay results,
+proof of game legality, or a global route ranking. Chronomancer's endgame route
+grants Inevitable Agony as an active skill from node `42035`, not as a support;
+that route-granted skill is an outcome of the route and means this is not a pure
+ascendancy-stat comparison. Sands of Time is also granted by node `10731` but is
+not reported as an enabled gem. The Stormweaver route does not allocate
+Elemental Storm node `12882`.
 
 The earlier
 [`spark-sorceress-ascendancy-comparison.json`](../../src/poe2/builds/experiments/spark-sorceress-ascendancy-comparison.json)
