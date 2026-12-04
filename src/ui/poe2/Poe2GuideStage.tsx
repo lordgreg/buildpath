@@ -625,7 +625,7 @@ export function Poe2StagePanel({
         {step.notes && (
           <div className="mt-2 rounded border border-ink-700 bg-ink-950/40 p-2">
             <p className="text-[10px] uppercase tracking-wide text-zinc-500">Checkpoint notes</p>
-            <p className="mt-1 whitespace-pre-wrap text-[11px] leading-relaxed text-zinc-400">
+            <p className="mt-1 break-words whitespace-pre-wrap text-[11px] leading-relaxed text-zinc-400">
               {step.notes}
             </p>
           </div>

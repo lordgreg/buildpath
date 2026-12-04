@@ -564,7 +564,7 @@ export function BuildGuide({
 
           <div className="mt-auto border-t border-ink-700 pt-4 text-[11px] leading-relaxed text-zinc-600">
             <p>
-              Provenance: seed <code>{build.evidence.seedSha256}</code> · PoE 2 {build.gameVersion}
+              Provenance: seed <code className="break-all font-mono">{build.evidence.seedSha256}</code> · PoE 2 {build.gameVersion}
               {` · PoB2 ${build.evidence.pobVersion}`}
             </p>
           </div>
