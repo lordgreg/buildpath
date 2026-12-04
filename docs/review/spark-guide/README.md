@@ -40,7 +40,11 @@ capturing the initial loading state, then checks all eight saved states:
 - the incoming transition binding and the compact availability warning;
 - the exact PoB2 code and the absence of developer diagnostics from the normal flow;
 - horizontal overflow, sticky Contents navigation and anchor offset below the
-  sticky header, tree comparison behaviour and production draft exclusion.
+  sticky header, tree comparison behaviour and production draft exclusion;
+- passive-tree viewport persistence: zoom and pan, then switch backward and
+  forward across Campaign/Maps/Endgame steps and confirm the exact viewBox is
+  unchanged while allocations update. Fit/All/zoom controls are rechecked after
+  the switches.
 
 The runner also captures the PoE 1 catalogue and guide at the same viewports so
 the review can compare the two games side by side.

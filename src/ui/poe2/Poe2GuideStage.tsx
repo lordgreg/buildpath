@@ -685,9 +685,13 @@ export function Poe2StagePanel({
   const [treeSettled, setTreeSettled] = useState(false);
   const markTreeSettled = useCallback(() => setTreeSettled(true), []);
   const stageId = `step-${step.id}`;
-  const selectedNodes = decoded ? checkpoint?.allocatedNodeIds : undefined;
+  // The tree is driven by the selected checkpoint report, not by the transient
+  // decoded state. That keeps the same tree component mounted while a step's
+  // code decodes, so its zoom and pan survive the switch (as in PoE 1).
+  const treeNodes = evidenceState === 'ready' ? checkpoint?.allocatedNodeIds : undefined;
+  const treeLevel = checkpoint?.pointAccounting?.observedLevel ?? decoded?.level;
   const showComparison = Boolean(comparing && comparison);
-  const hasTree = showComparison || Boolean(selectedNodes?.length);
+  const hasTree = showComparison || Boolean(treeNodes?.length);
   useEffect(() => {
     if (loading || !anchorId || !['tree', 'gear', 'gems', 'pob'].includes(anchorId)) return;
     const target = document.getElementById(anchorId);
@@ -749,12 +753,13 @@ export function Poe2StagePanel({
 
       {(decoded || step.placeholder) && <Poe2MeasuredValues checkpoint={checkpoint} />}
 
-      {((decoded && (hasTree || onToggleComparison)) || (showComparison && comparison)) && (
+      {(((evidenceState === 'ready' && (hasTree || onToggleComparison)) ||
+        (showComparison && comparison))) && (
         <section id="tree" aria-labelledby="tree-heading" className="scroll-mt-[15rem] lg:scroll-mt-24">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 id="tree-heading" className={sectionHeading}>
               {showComparison ? 'Passive Tree Comparison' :
-                decoded ? `Passive Tree at level ${decoded.level}` : 'Passive Tree'}
+                treeLevel ? `Passive Tree at level ${treeLevel}` : 'Passive Tree'}
             </h3>
             {onToggleComparison && (
               <button type="button" onClick={onToggleComparison} aria-pressed={showComparison}
@@ -763,15 +768,15 @@ export function Poe2StagePanel({
               </button>
             )}
           </div>
-          {decoded && <PointCounters checkpoint={checkpoint} level={decoded.level} />}
+          {treeLevel && <PointCounters checkpoint={checkpoint} level={treeLevel} />}
           {showComparison && comparison ? (
             <div className="mt-3">
               <Poe2TreeComparison {...comparison} labels={stageLabels} onTreeSettled={markTreeSettled} />
             </div>
-          ) : selectedNodes?.length ? (
+          ) : treeNodes?.length ? (
             <div className="mt-3">
               <Poe2TreeThumbnail
-                nodes={selectedNodes.map(String)}
+                nodes={treeNodes.map(String)}
                 previousNodes={previousNodes?.map(String)}
                 weaponSetAssignments={checkpoint?.weaponSetAssignments}
                 label={`${stageLabels?.get(step.id) ?? step.id} passive tree`}

@@ -566,6 +566,51 @@ try {
       await captureElement(page, viewport, 'acceptance-pob-changelog', '#pob');
       await captureElement(page, viewport, 'acceptance-changelog', '#changelog');
 
+      // The tree viewport must survive step switches, as it does in PoE 1.
+      const treeFor = (label) => page.locator(`svg[aria-label*="${label} passive tree"]`).first();
+      const viewBoxOf = async (locator) => (await locator.getAttribute('viewBox'))?.trim();
+      const fullViewBox = await viewBoxOf(treeFor('Level 90'));
+      assert(fullViewBox, 'Tree has no initial viewBox at the level-90 step');
+      const fullWidth = Number(fullViewBox.split(/\s+/)[2]);
+      assert(Number.isFinite(fullWidth) && fullWidth > 0,
+        `Tree initial viewBox is invalid: ${fullViewBox}`);
+      await page.getByRole('button', { name: 'Zoom in' }).click();
+      await page.getByRole('button', { name: 'Zoom in' }).click();
+      const zoomed = await viewBoxOf(treeFor('Level 90'));
+      assert(Number(zoomed.split(/\s+/)[2]) < fullWidth, 'Zoom control did not narrow the tree viewBox');
+      const box = await treeFor('Level 90').boundingBox();
+      assert(box, 'Tree has no bounding box for panning');
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width / 2 + 45, box.y + box.height / 2 + 35);
+      await page.mouse.up();
+      const panned = await viewBoxOf(treeFor('Level 90'));
+      assert.notEqual(panned, zoomed, 'Drag did not pan the tree viewBox');
+
+      const stepsNav = page.getByLabel('Guide steps');
+      await stepsNav.getByRole('button', { name: 'Endgame gear', exact: true }).click();
+      await treeFor('Endgame gear').waitFor({ state: 'visible' });
+      assert.equal(await viewBoxOf(treeFor('Endgame gear')), panned,
+        'Tree viewport reset when moving one step back');
+      await stepsNav.getByRole('button', { name: /^Maps/ }).click();
+      await treeFor('Maps handoff').waitFor({ state: 'visible' });
+      assert.equal(await viewBoxOf(treeFor('Maps handoff')), panned,
+        'Tree viewport reset when moving two steps back');
+      await stepsNav.getByRole('button', { name: /^Endgame/ }).click();
+      await treeFor('Endgame gear').waitFor({ state: 'visible' });
+      await stepsNav.getByRole('button', { name: 'Level 90', exact: true }).click();
+      await treeFor('Level 90').waitFor({ state: 'visible' });
+      assert.equal(await viewBoxOf(treeFor('Level 90')), panned,
+        'Tree viewport reset when returning to the endgame step');
+
+      await page.getByRole('button', { name: 'Show the whole passive tree' }).click();
+      const resetView = await viewBoxOf(treeFor('Level 90'));
+      assert.equal(Number(resetView.split(/\s+/)[2]), fullWidth,
+        'All control did not restore the whole-tree view');
+      await page.getByRole('button', { name: 'Zoom in' }).click();
+      assert(Number((await viewBoxOf(treeFor('Level 90'))).split(/\s+/)[2]) < fullWidth,
+        'Zoom control stopped working after a step switch');
+
       await page.getByRole('button', { name: 'Compare passive tree stages', exact: true }).click();
       const treeSelectors = [
         page.getByRole('combobox', { name: 'First tree stage' }),

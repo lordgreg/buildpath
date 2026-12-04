@@ -834,7 +834,6 @@ export function BuildGuide({
               </nav>
               {selectedStep ? (
                 <Poe2StagePanel
-                  key={selectedStep.id}
                   step={selectedStep}
                   presentationStep={build.presentation?.steps?.[selectedStep.id]}
                   transition={incomingTransition}
