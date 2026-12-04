@@ -4,9 +4,59 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { matchesAuthoredIdentity, verifyPoe2Seeds } from './verify.mjs';
+import { contract as oracleContract } from '../pob/oracle.mjs';
+import { loadPoe2TreeSource, buildTreeSourceFromGeometry } from '../tree/geometry-source.mjs';
+import { contract as treeContract, validateSourceStructure } from '../tree/validate.mjs';
+import { matchesAuthoredIdentity, validateMeasuredTreeEvidence, verifyPoe2Seeds } from './verify.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
+const SPARK_SEED = 'spark-sorceress-chronomancer-draft.json';
+const sparkSeed = JSON.parse(await readFile(join(ROOT, 'src/poe2/builds/seeds', SPARK_SEED), 'utf8'));
+const sparkReport = JSON.parse(await readFile(join(ROOT, 'src/poe2/builds/verification', SPARK_SEED), 'utf8'));
+const sparkMeasured = sparkReport.checkpoints.map(({ allocatedNodeIds, weaponSetAssignments }) => ({
+  allocatedNodeIds,
+  weaponSetAssignments,
+}));
+const approvedContract = { ...oracleContract.approval, commit: oracleContract.commit };
+const tree = loadPoe2TreeSource({ approval: approvedContract });
+const emptyWeaponSets = () => [
+  { weaponSet: 1, nodeIds: [] },
+  { weaponSet: 2, nodeIds: [] },
+];
+
+// Small synthetic source view for topology/progression fail-closed tests. It
+// mirrors the production shapes without reading committed geometry or PoB.
+const fixtureTree = {
+  classes: [{
+    name: 'Sorceress',
+    ascendancies: [
+      { id: 'Chronomancer', name: 'Chronomancer' },
+      { id: 'Stormweaver', name: 'Stormweaver' },
+    ],
+  }],
+  nodes: {
+    1: { classesStart: ['Sorceress'], connections: [{ id: '2' }, { id: '3' }] },
+    2: { connections: [{ id: '1' }, { id: '4' }] },
+    3: { connections: [{ id: '1' }] },
+    4: { ascendancyName: 'Chronomancer', connections: [{ id: '2' }] },
+    5: { ascendancyName: 'Stormweaver', connections: [{ id: '1' }] },
+    99: { connections: [] },
+  },
+  groups: {},
+};
+const fixtureSource = validateSourceStructure(fixtureTree, {
+  source: treeContract.source,
+  counts: { classes: 1, nodes: 6, rootEdges: 1 },
+}).source;
+const fixtureSeed = (progression = [{
+  id: 'campaign-level-42', order: 1, kind: 'campaign',
+}]) => ({ class: 'Sorceress', ascendancy: 'Chronomancer', progression });
+const fixtureCheckpoint = (allocatedNodeIds, weaponSetAssignments = emptyWeaponSets()) => ({
+  allocatedNodeIds,
+  weaponSetAssignments,
+});
+
+if (!tree.valid) throw new Error(`Pinned PoE 2 tree geometry is invalid: ${tree.errors.join('; ')}`);
 
 test('normalizes PoB2 no-ascendancy identity to the authored null', () => {
   assert.equal(matchesAuthoredIdentity({
@@ -182,4 +232,209 @@ test('verification rejects stale patch facts before measuring checkpoints', asyn
     }),
     /Current PoE 2 patch facts do not match the pinned production contract/,
   );
+});
+
+test('tree evidence accepts the measured Spark draft progression and keeps budget unknown', () => {
+  const result = validateMeasuredTreeEvidence({
+    file: SPARK_SEED,
+    seed: sparkSeed,
+    measuredCheckpoints: sparkMeasured,
+    treeSource: tree.source,
+  });
+  assert.equal(result.valid, true);
+  assert.equal(result.pointBudget, 'unknown');
+  assert.equal(result.globalOptimality, 'not-claimed');
+});
+
+test('tree evidence rejects a disconnected measured allocation and names seed/checkpoint', () => {
+  assert.throws(() => validateMeasuredTreeEvidence({
+    file: SPARK_SEED,
+    seed: fixtureSeed(),
+    measuredCheckpoints: [fixtureCheckpoint([99])],
+    treeSource: fixtureSource,
+  }), (error) => {
+    assert.ok(error.message.includes(SPARK_SEED));
+    assert.match(error.message, /checkpoint campaign-level-42/);
+    assert.match(error.message, /not connected/);
+    return true;
+  });
+});
+
+test('tree evidence rejects a foreign ascendancy allocation', () => {
+  assert.throws(() => validateMeasuredTreeEvidence({
+    file: SPARK_SEED,
+    seed: fixtureSeed(),
+    measuredCheckpoints: [fixtureCheckpoint([1, 2, 5])],
+    treeSource: fixtureSource,
+  }), (error) => {
+    assert.ok(error.message.includes(SPARK_SEED));
+    assert.match(error.message, /checkpoint campaign-level-42/);
+    assert.match(error.message, /belongs to ascendancy "Stormweaver", not "Chronomancer"/);
+    return true;
+  });
+});
+
+test('tree evidence rejects an unsupported checkpoint kind', () => {
+  assert.throws(() => validateMeasuredTreeEvidence({
+    file: SPARK_SEED,
+    seed: fixtureSeed([{ id: 'campaign-level-42', order: 1, kind: 'authored' }]),
+    measuredCheckpoints: [fixtureCheckpoint([1, 2, 4])],
+    treeSource: fixtureSource,
+  }), /checkpoint campaign-level-42: unsupported kind "authored"/);
+});
+
+test('tree evidence rejects missing and invalid weapon-set assignments', () => {
+  const cases = [
+    [[{ weaponSet: 1, nodeIds: [] }], /weapon set 2 assignment is missing/],
+    [[{ weaponSet: 1, nodeIds: [] }, { weaponSet: 2, nodeIds: [99] }], /assigned node "99" is not included in allocatedNodeIds/],
+  ];
+  for (const [weaponSetAssignments, expected] of cases) {
+    assert.throws(() => validateMeasuredTreeEvidence({
+      file: SPARK_SEED,
+      seed: fixtureSeed(),
+      measuredCheckpoints: [fixtureCheckpoint([1, 2, 4], weaponSetAssignments)],
+      treeSource: fixtureSource,
+    }), (error) => {
+      assert.match(error.message, /checkpoint campaign-level-42/);
+      assert.match(error.message, expected);
+      return true;
+    });
+  }
+});
+
+test('tree evidence requires reviewed evidence for an undeclared node removal', () => {
+  const first = { id: 'campaign-level-42', order: 1, kind: 'campaign' };
+  const second = { id: 'endgame-level-90', order: 2, kind: 'endgame' };
+  assert.throws(() => validateMeasuredTreeEvidence({
+    file: SPARK_SEED,
+    seed: fixtureSeed([first, second]),
+    measuredCheckpoints: [
+      fixtureCheckpoint([1, 2, 3, 4]),
+      fixtureCheckpoint([1, 2, 4]),
+    ],
+    treeSource: fixtureSource,
+  }), (error) => {
+    assert.match(error.message, /checkpoint endgame-level-90/);
+    assert.match(error.message, /previously allocated node "3" removed without reviewed respec evidence/);
+    return true;
+  });
+});
+
+test('tree evidence accepts a removal declared by reviewed respec evidence', () => {
+  const first = { id: 'campaign-level-42', order: 1, kind: 'campaign' };
+  const second = {
+    id: 'endgame-level-90', order: 2, kind: 'endgame',
+    respecEvidence: [{ nodeId: 3, reviewed: true, evidence: 'https://example.test/respec' }],
+  };
+  const result = validateMeasuredTreeEvidence({
+    file: SPARK_SEED,
+    seed: fixtureSeed([first, second]),
+    measuredCheckpoints: [
+      fixtureCheckpoint([1, 2, 3, 4]),
+      fixtureCheckpoint([1, 2, 4]),
+    ],
+    treeSource: fixtureSource,
+  });
+  assert.equal(result.valid, true);
+});
+
+test('tree source fails closed when geometry scope or the committed blob pin does not match', () => {
+  const pinMismatch = loadPoe2TreeSource({
+    approval: approvedContract,
+    contract: {
+      ...treeContract,
+      geometry: { ...treeContract.geometry, blobSha1: '0'.repeat(40) },
+    },
+  });
+  assert.equal(pinMismatch.valid, false);
+  assert.match(pinMismatch.errors.join('\n'), /git blob sha1 .* does not match pinned/);
+
+  const scopeMismatch = buildTreeSourceFromGeometry({
+    game: 'poe2',
+    gameVersion: '0.6.0',
+    pobCommit: treeContract.source.commit,
+    sourceBlobSha1: treeContract.source.blobSha1,
+    classes: [],
+    nodes: [],
+  }, { approval: approvedContract });
+  assert.equal(scopeMismatch.valid, false);
+  assert.match(scopeMismatch.errors.join('\n'), /game version/);
+  assert.match(scopeMismatch.errors.join('\n'), /class table does not match/);
+});
+
+test('draft verification runs passive-tree validation and names the seed/checkpoint', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'poe2-tree-verify-'));
+  try {
+    const seedsDir = join(temp, 'seeds');
+    const inputsDir = join(temp, 'inputs');
+    const reportsDir = join(temp, 'reports');
+    await mkdir(seedsDir);
+    await mkdir(inputsDir);
+    const seed = JSON.parse(await readFile(
+      join(ROOT, 'src/poe2/builds/seeds', SPARK_SEED),
+      'utf8',
+    ));
+    seed.progression = [seed.progression[0]];
+    const step = seed.progression[0];
+    step.expectedNodeIds = [50459];
+    step.expectedWeaponSetAssignments = emptyWeaponSets();
+    step.pobCode = 'disconnected-code';
+    await writeFile(join(seedsDir, SPARK_SEED), JSON.stringify(seed));
+    await writeFile(join(inputsDir, SPARK_SEED), JSON.stringify({
+      checkpoints: [{ id: step.id, pobCode: step.pobCode }],
+    }));
+
+    await assert.rejects(verifyPoe2Seeds({
+      seedsDir,
+      inputsDir,
+      reportsDir,
+      draftsOnly: true,
+      checkCode: () => ({
+        class: 'Sorceress',
+        ascendancy: 'Chronomancer',
+        tree: '0_5',
+        metrics: {},
+        allocatedNodeIds: [50459],
+        weaponSetAssignments: emptyWeaponSets(),
+        gemRequirements: step.expectedGemNames.map((name) => ({ name })),
+        equipmentRequirements: step.expectedEquipmentNames.map((name) => ({ name })),
+        inputSha256: 'a'.repeat(64),
+        exportedCodeSha256: 'b'.repeat(64),
+      }),
+    }), (error) => {
+      assert.ok(error.message.includes(SPARK_SEED));
+      assert.match(error.message, /checkpoint campaign-level-42/);
+      assert.match(error.message, /not connected/);
+      return true;
+    });
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
+test('verifier rejects checkpoint inputs that are not in the authored order', async () => {
+  const temp = await mkdtemp(join(tmpdir(), 'poe2-order-verify-'));
+  try {
+    const seedsDir = join(temp, 'seeds');
+    const inputsDir = join(temp, 'inputs');
+    const reportsDir = join(temp, 'reports');
+    await mkdir(seedsDir);
+    await mkdir(inputsDir);
+    const seedBytes = await readFile(join(ROOT, 'src/poe2/builds/seeds', SPARK_SEED));
+    const inputBytes = await readFile(join(ROOT, 'src/poe2/builds/verification-inputs', SPARK_SEED));
+    await writeFile(join(seedsDir, SPARK_SEED), seedBytes);
+    const input = JSON.parse(inputBytes);
+    input.checkpoints.reverse();
+    await writeFile(join(inputsDir, SPARK_SEED), JSON.stringify(input));
+
+    await assert.rejects(verifyPoe2Seeds({
+      seedsDir,
+      inputsDir,
+      reportsDir,
+      draftsOnly: true,
+      checkCode: () => assert.fail('reordered checkpoints must be rejected before measurement'),
+    }), /checkpoint inputs must cover every authored step exactly once in authored order/);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
 });

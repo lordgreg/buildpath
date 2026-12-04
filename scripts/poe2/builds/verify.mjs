@@ -6,6 +6,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkExportedCode } from '../pob/check-code.mjs';
 import { contract } from '../pob/oracle.mjs';
+import { loadPoe2TreeSource } from '../tree/geometry-source.mjs';
+import { validateProgression } from '../tree/progression.mjs';
 import { evaluatePoe2Gates } from './gates.mjs';
 import { holdPipelineLock } from '../../builds/lock.mjs';
 import { validatePoe2PatchFacts } from './patch-facts.mjs';
@@ -27,6 +29,25 @@ export function matchesAuthoredIdentity(result, seed) {
   return result.class === seed.class &&
     ascendancy === seed.ascendancy &&
     result.tree === '0_5';
+}
+
+// Runs the offline tree/progression validators over the measured checkpoint
+// sequence. `respecEvidence` stays an authored declaration; this does not
+// establish a point budget or live-client legality.
+export function validateMeasuredTreeEvidence({ file, seed, measuredCheckpoints, treeSource }) {
+  const orderedCheckpoints = seed.progression.map((step, index) => ({
+    id: step.id,
+    kind: step.kind,
+    allocatedNodeIds: measuredCheckpoints[index]?.allocatedNodeIds,
+    weaponSetAssignments: measuredCheckpoints[index]?.weaponSetAssignments,
+    respecEvidence: step.respecEvidence,
+  }));
+  const result = validateProgression(
+    { class: seed.class, ascendancy: seed.ascendancy, orderedCheckpoints },
+    treeSource,
+  );
+  if (!result.valid) throw new Error(`${file}: ${result.errors.join('; ')}`);
+  return result;
 }
 
 export async function verifyPoe2Seeds({
@@ -62,6 +83,12 @@ export async function verifyPoe2Seeds({
     return { file, seed };
   }))).filter(({ seed }) => seed.lifecycle === lifecycle).map(({ file }) => file);
   if (files.length === 0) return;
+  const tree = loadPoe2TreeSource({
+    approval: { ...contract.approval, commit: contract.commit },
+  });
+  if (!tree.valid) {
+    throw new Error(`PoE 2 tree geometry does not match the pinned production contract: ${tree.errors.join('; ')}`);
+  }
   await mkdir(reportsDir, { recursive: true });
   for (const file of files) {
     const seedBytes = await readFile(join(seedsDir, file));
@@ -70,11 +97,11 @@ export async function verifyPoe2Seeds({
     const input = JSON.parse(inputBytes);
     if (!Array.isArray(input.checkpoints) || input.checkpoints.length !== seed.progression.length ||
         new Set(input.checkpoints.map((c) => c?.id)).size !== input.checkpoints.length ||
-        seed.progression.some((step) => !input.checkpoints.some((c) => c.id === step.id))) {
-      throw new Error(`${file}: checkpoint inputs must cover every authored step exactly once`);
+        input.checkpoints.some((checkpoint, index) => checkpoint?.id !== seed.progression[index]?.id)) {
+      throw new Error(`${file}: checkpoint inputs must cover every authored step exactly once in authored order`);
     }
     const checkpoints = [];
-    for (const step of seed.progression) {
+    for (const [index, step] of seed.progression.entries()) {
       if ((!draftsOnly && (!Array.isArray(step.gates) || !step.gates.length)) ||
           (draftsOnly && (step.gates?.length ?? 0) > 0) ||
           !Array.isArray(step.expectedNodeIds) || !Array.isArray(step.expectedWeaponSetAssignments)) {
@@ -82,7 +109,11 @@ export async function verifyPoe2Seeds({
           ? `${file}/${step.id}: draft measurement requires no authored gates and complete allocation expectations`
           : `${file}/${step.id}: publication requires authored gates and allocation expectations`);
       }
-      const authored = input.checkpoints.find((c) => c.id === step.id);
+      if (!Number.isInteger(step.order) || step.order < 1 ||
+          (index > 0 && step.order <= seed.progression[index - 1].order)) {
+        throw new Error(`${file}/${step.id}: checkpoint order must increase in the authored sequence`);
+      }
+      const authored = input.checkpoints[index];
       if (typeof step.pobCode !== 'string' || authored.pobCode !== step.pobCode) {
         throw new Error(`${file}/${step.id}: verification code must exactly match the authored progression code`);
       }
@@ -95,12 +126,20 @@ export async function verifyPoe2Seeds({
         : evaluatePoe2Gates(result.metrics, step.gates);
       const gemNames = result.gemRequirements?.map(({ name }) => name).sort();
       const equipmentNames = result.equipmentRequirements?.map(({ name }) => name).sort();
-      if ((!draftsOnly && !gates.passed) ||
-          (Array.isArray(step.expectedGemNames) && stable(gemNames) !== stable([...step.expectedGemNames].sort())) ||
-          (Array.isArray(step.expectedEquipmentNames) && stable(equipmentNames) !== stable([...step.expectedEquipmentNames].sort())) ||
-          stable(result.allocatedNodeIds) !== stable(step.expectedNodeIds) ||
+      if (!draftsOnly && !gates.passed) {
+        throw new Error(`${file}/${step.id}: gate verification failed`);
+      }
+      if (Array.isArray(step.expectedGemNames) &&
+          stable(gemNames) !== stable([...step.expectedGemNames].sort())) {
+        throw new Error(`${file}/${step.id}: measured gem names do not match the authored expectations`);
+      }
+      if (Array.isArray(step.expectedEquipmentNames) &&
+          stable(equipmentNames) !== stable([...step.expectedEquipmentNames].sort())) {
+        throw new Error(`${file}/${step.id}: measured equipment names do not match the authored expectations`);
+      }
+      if (stable(result.allocatedNodeIds) !== stable(step.expectedNodeIds) ||
           stable(result.weaponSetAssignments) !== stable(step.expectedWeaponSetAssignments)) {
-        throw new Error(`${file}/${step.id}: ${draftsOnly ? 'draft identity, gem, equipment, or allocation check' : 'gate, gem, equipment, or allocation verification'} failed`);
+        throw new Error(`${file}/${step.id}: measured passive-tree allocation does not match the authored expectations`);
       }
       checkpoints.push({
         id: step.id, passed: !draftsOnly, pobCode: authored.pobCode,
@@ -111,6 +150,7 @@ export async function verifyPoe2Seeds({
         inputSha256: result.inputSha256, codeSha256: result.exportedCodeSha256,
       });
     }
+    validateMeasuredTreeEvidence({ file, seed, measuredCheckpoints: checkpoints, treeSource: tree.source });
     const oracleFacts = {
       seedSha256: sha256(seedBytes),
       gameVersion: contract.approval.gameVersion,
