@@ -49,6 +49,8 @@ describe('InventoryPanel gear tooltip labels', () => {
     expect(html).not.toContain('Gate-tested target');
     expect(html).toContain('Hubris Circlet');
     expect(html).toContain('+80 to maximum Life');
+    expect(html).toContain('Rare item');
+    expect(html).toContain('Helmet · item level 86 · trade');
   });
 
   it('shows a canonical unique name only when its slot and base match', () => {
@@ -127,6 +129,29 @@ describe('InventoryPanel gear tooltip labels', () => {
 
     expect(html).toContain('Helmet · item level 86');
     expect(html).not.toContain('undefined');
+  });
+
+  it('labels rarity and exact source requirements without fabricating missing data', () => {
+    const html = renderItemTooltip({
+      slot: 'Body Armour',
+      base: "Hexer's Robe",
+      mods: ['+80 to maximum Life'],
+      rarity: 'RARE',
+      ilvl: 42,
+      requirements: 'Level 38, 42 Str, 42 Int',
+    });
+
+    expect(html).toContain('Rare item');
+    expect(html).toContain('Body Armour · item level 42 · requires Level 38, 42 Str, 42 Int');
+    const withoutRequirements = renderItemTooltip({
+      slot: 'Body Armour',
+      base: "Hexer's Robe",
+      mods: [],
+      rarity: 'RARE',
+    });
+    expect(withoutRequirements).toContain('Rare item');
+    expect(withoutRequirements).toContain('Body Armour');
+    expect(withoutRequirements).not.toContain('requires');
   });
 
   it('keeps the PoE 1 sheet structure, flasks and jewels', () => {

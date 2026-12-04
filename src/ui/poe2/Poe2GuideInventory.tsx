@@ -79,6 +79,7 @@ function displayItem(slotName: string, item: Poe2DecodedItem): InventoryDisplayI
     rarity: item.rarity,
     mods: item.modifiers,
     ilvl: item.itemLevel,
+    requirements: item.requirements,
   };
 }
 

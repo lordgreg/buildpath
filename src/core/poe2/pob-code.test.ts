@@ -52,6 +52,7 @@ Item Level: 42
 Hexer Mantle
 Hexer's Robe
 Item Level: 42
+Requirements: Level 38, 42 Str, 42 Int
 +80 to maximum Life
 +24% to Fire Resistance</Item>
     <ItemSet id="1" title="Default">
@@ -97,6 +98,7 @@ describe('PoB2 build code decoder', () => {
       },
       {
         id: '5', rarity: 'RARE', name: "Hexer's Robe", itemLevel: 42,
+        requirements: 'Level 38, 42 Str, 42 Int',
         modifiers: ['+80 to maximum Life', '+24% to Fire Resistance'],
       },
     ]);

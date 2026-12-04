@@ -18,6 +18,13 @@ const RARITY_COLOUR: Record<string, string> = {
   UNIQUE: 'text-[#af6025]',
 };
 
+const RARITY_LABEL: Record<string, string> = {
+  NORMAL: 'Normal',
+  MAGIC: 'Magic',
+  RARE: 'Rare',
+  UNIQUE: 'Unique',
+};
+
 const RARITY_BORDER: Record<string, string> = {
   NORMAL: 'border-[#3f4650]',
   MAGIC: 'border-[#3f4f8f]',
@@ -43,6 +50,8 @@ export interface InventoryDisplayItem {
   implicits?: readonly { mod: string; currency: string }[];
   /** Measured item level, when the source records one. */
   ilvl?: number;
+  /** Exact requirements decoded from the source item text, when present. */
+  requirements?: string;
   /** PoE 1 budget band; absent when the item was decoded, not authored. */
   budget?: string;
   rarity?: string;
@@ -74,6 +83,7 @@ export function ItemTooltipContent({
   const details = [
     slotLabel,
     item.ilvl === undefined ? '' : `item level ${item.ilvl}`,
+    item.requirements ? `requires ${item.requirements}` : '',
     item.budget ?? '',
   ].filter(Boolean);
   return (
@@ -83,6 +93,9 @@ export function ItemTooltipContent({
       </span>
       {uniqueName && <strong className={`block ${colour}`}>{uniqueName}</strong>}
       <span className={`block ${colour}`}>{item.base}</span>
+      <span className={`block ${colour}`}>
+        {RARITY_LABEL[item.rarity ?? 'RARE'] ?? item.rarity ?? 'Rare'} item
+      </span>
       <span className="block text-zinc-500">{details.join(' · ')}</span>
       {item.implicits && item.implicits.length > 0 && (
         <span className="mt-2 block border-t border-ink-700 pt-1.5">
