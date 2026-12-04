@@ -286,10 +286,10 @@ test('production verification blocks unknown game point awards after measuring c
       {
         id: 'known-unascended',
         pointAccounting: {
+          observedLevel: 42,
           gameLegality: 'established',
-          ordinaryPointLegality: { status: 'pass' },
           ascendancyTrialAwards: 'unknown',
-          counts: { ascendancy: 0 },
+          counts: { ordinary: 41, ascendancy: 0, weaponSet1: 0, weaponSet2: 0 },
         },
       },
     ]), []);
@@ -297,12 +297,34 @@ test('production verification blocks unknown game point awards after measuring c
       {
         id: 'weapon-set-unknown',
         pointAccounting: {
-          ordinaryPointLegality: { status: 'pass' },
+          observedLevel: 42,
           gameLegality: 'not-established',
-          counts: { ascendancy: 0, weaponSet1: 1, weaponSet2: 0 },
+          counts: { ordinary: 41, ascendancy: 0, weaponSet1: 1, weaponSet2: 0 },
         },
       },
     ]), ['weapon-set-unknown: weapon-set passive-point legality is not established']);
+    assert.deepEqual(productionLegalityBlockers([
+      {
+        id: 'secondary-ascendancy-unknown',
+        pointAccounting: {
+          observedLevel: 42,
+          gameLegality: 'not-established',
+          counts: { ordinary: 41, ascendancy: 0, secondaryAscendancy: 1 },
+        },
+      },
+      {
+        id: 'modified-point-budget-unknown',
+        pointAccounting: {
+          observedLevel: 42,
+          gameLegality: 'not-established',
+          modifiers: { extraPoints: 1, extraWeaponSetPoints: 0, weaponSetPassivePoints: 0 },
+          counts: { ordinary: 41, ascendancy: 0 },
+        },
+      },
+    ]), [
+      'secondary-ascendancy-unknown: secondary ascendancy trial award timing is not established',
+      'modified-point-budget-unknown: modified passive-point legality is not established',
+    ]);
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

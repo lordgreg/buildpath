@@ -46,48 +46,13 @@
     "secondaryAscendancyCap": 8,
     "levelMax": 100
   },
-  "ordinaryPointRules": {
-    "startingPoints": 0,
-    "pointsPerLevel": 1,
-    "questAwardPoints": 0,
-    "source": "Version-pinned PoB2 quest reward records label every quest point award as Weapon Set Passive Skill Points; ordinary level-up points are level minus one.",
-    "sources": [
-      "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/7d6f530cbdab20389ff8bc6ba97a37ac27f74e41/src/Data/QuestRewards.lua",
-      "https://www.poe2wiki.net/wiki/Passive_skill"
-    ]
-  },
-  "ascendancyTrialRules": {
-    "pointsPerAwardSet": 2,
-    "totalAwardSets": 4,
-    "sources": [
-      "https://www.poe2wiki.net/wiki/Trial_of_the_Sekhemas",
-      "https://www.poe2wiki.net/wiki/Trial_of_Chaos",
-      "https://www.poe2wiki.net/wiki/Ascension_Trials"
-    ],
-    "routes": [
-      { "awardSet": 1, "sekhemasFloor": 1, "chaosTrials": 7 },
-      { "awardSet": 2, "sekhemasFloor": 2, "chaosTrials": 4 },
-      { "awardSet": 3, "sekhemasFloor": 3, "chaosTrials": 10 },
-      { "awardSet": 4, "sekhemasFloor": 4, "chaosTrials": null }
-    ],
-    "minimumKeyAreaLevels": {
-      "sekhemasFloor1": 22,
-      "sekhemasFloor2": 45,
-      "sekhemasFloor3": 60,
-      "sekhemasFloor4": 75,
-      "chaosTrials4": 40,
-      "chaosTrials7": 55,
-      "chaosTrials10": 65
-    },
-    "interpretation": "Award availability requires completing the indicated trial and is not inferred from character level or PoB2 allocation capacity."
-  },
   "interpretation": {
     "countAllocNodesUsedIncludesWeaponSetNodes": true,
     "normalPassivesSubtractsMinimumWeaponSetAllocation": true,
     "questPointsAreWeaponSetPoints": true,
     "extraWeaponSetPointsUsesPassivePointsToWeaponSetPoints": true,
     "weaponSetPassivePointsAffectsEstimateCap": false,
-    "ascendancyTrialAwardScheduleKnown": true,
+    "ascendancyTrialAwardScheduleKnown": false,
     "estimateIsLiveLegalityValidation": false
   }
 }
