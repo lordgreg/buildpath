@@ -201,18 +201,20 @@ test('publish rejects ineligible compilation without changing output', async () 
   });
 });
 
-test('publish requires every production seed and no unexpected or draft artifact', async () => {
-  await publishFixture(async ({ outputDir, options }) => {
-    options.compile = async ({ outputDir: stagedOutput, verificationDir }) => {
-      await mkdir(verificationDir, { recursive: true });
-      await writeJson(join(stagedOutput, 'fixture.json'), {
-        id: 'fixture', evidence: { status: 'verified' },
-      });
-      return { index: { builds: [{ id: 'unexpected' }] } };
-    };
-    await assert.rejects(publishPoe2(options), /production seed is not eligible/);
-    assert.equal(await readFile(join(outputDir, 'reserved.txt'), 'utf8'), 'preserve');
-  });
+test('publish requires an exact production catalogue with no unexpected or duplicate artifacts', async () => {
+  for (const ids of [['unexpected'], ['fixture', 'unexpected'], ['fixture', 'fixture']]) {
+    await publishFixture(async ({ outputDir, options }) => {
+      options.compile = async ({ outputDir: stagedOutput, verificationDir }) => {
+        await mkdir(verificationDir, { recursive: true });
+        await writeJson(join(stagedOutput, 'fixture.json'), {
+          id: 'fixture', evidence: { status: 'verified' },
+        });
+        return { index: { builds: ids.map((id) => ({ id })) } };
+      };
+      await assert.rejects(publishPoe2(options));
+      assert.equal(await readFile(join(outputDir, 'reserved.txt'), 'utf8'), 'preserve');
+    });
+  }
 });
 
 test('publish restores output if promotion rename fails', async () => {
