@@ -195,7 +195,7 @@ describe('compiled build seeds', () => {
       for (const [checkpoint, gate] of Object.entries(full.measurements ?? {})) {
         // The band decides, so a renamed step cannot quietly gain quality.
         const band = bands.get(checkpoint) ?? checkpoint;
-        const endgame = band === 'maps-red' || band === 'pinnacle';
+        const endgame = band === 'maps-red' || band === 'pinnacle' || band === 'level-100';
         const expected = endgame || seed.gemQualityFrom === 'leveling' ? 20 : 0;
         for (const group of gate.gems ?? []) {
           for (const gem of group.gems) {

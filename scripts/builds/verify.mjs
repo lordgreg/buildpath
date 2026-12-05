@@ -63,13 +63,14 @@ function codeStepFor(seed) {
   return red ?? steps.at(-1);
 }
 
-const planStepFor = (seed) => measuredCheckpointsFor(seed).at(-1);
+const planStepFor = (seed) =>
+  measuredCheckpointsFor(seed).filter((step) => !step.treeExtensionNodeIds).at(-1);
 
 function treeIds(metrics) {
   return (metrics.tree?.nodes ?? []).map((node) => node.id).sort((a, b) => a - b);
 }
 
-function makeMeasurement({ checkpoint, metrics, scaled, gear, bracket, groups, unmetAttributes = [] }) {
+function makeMeasurement({ seed, checkpoint, metrics, scaled, gear, bracket, groups, unmetAttributes = [] }) {
   return {
     level: checkpoint.level,
     budget: gear.budget.links
@@ -112,6 +113,9 @@ function makeMeasurement({ checkpoint, metrics, scaled, gear, bracket, groups, u
       })),
     },
     tree: metrics.tree ?? undefined,
+    ...(seed.treeAllocationDeltas
+      ? { ascendancyNodeIds: [...(metrics.ascendancyNodeIds ?? [])].sort((a, b) => a - b) }
+      : {}),
     // The guide shows what the oracle measured against, not a different set. The
     // oracle's item report is the source, so a unique resolved from PoB's data
     // appears with the mods PoB actually applied.
@@ -194,13 +198,17 @@ async function evaluateTree({ seed, checkpointId, checkpoint, plan, nodes, prune
 }
 
 async function evaluateCheckpoint({ seed, checkpointId, checkpoint, plan, xmlOut }) {
+  const extension = checkpoint.treeExtensionNodeIds ?? [];
+  const endpointPlan = extension.length > 0
+    ? { ...plan, endgame: [...new Set([...plan.endgame, ...extension])].sort((a, b) => a - b) }
+    : plan;
   return evaluateTree({
     seed,
     checkpointId,
     checkpoint,
-    plan,
-    nodes: null,
-    pruneTo: Math.max(1, checkpoint.points - 1),
+    plan: endpointPlan,
+    nodes: extension.length > 0 ? endpointPlan.endgame : null,
+    pruneTo: extension.length > 0 ? undefined : Math.max(1, checkpoint.points - 1),
     xmlOut,
   });
 }
@@ -220,6 +228,10 @@ async function verifySeed(seed, attributeExceptions = []) {
   if (!plan.endgame?.length) {
     throw new Error(`${seed.id}: the planner produced no endgame tree`);
   }
+  const finalExtension = measuredCheckpointsFor(seed).at(-1)?.treeExtensionNodeIds ?? [];
+  const endpointPlan = finalExtension.length > 0
+    ? { ...plan, endgame: [...new Set([...plan.endgame, ...finalExtension])].sort((a, b) => a - b) }
+    : plan;
   const report = {};
   const checkpointTrees = {};
   const stepXmls = {};
@@ -258,6 +270,7 @@ async function verifySeed(seed, attributeExceptions = []) {
     }
     checkpointTrees[id] = initial.nodes;
     const entry = makeMeasurement({
+      seed,
       checkpoint,
       metrics,
       scaled,
@@ -292,7 +305,7 @@ async function verifySeed(seed, attributeExceptions = []) {
   return {
     report,
     tree: {
-      endgame: [...plan.endgame].sort((a, b) => a - b),
+      endgame: [...endpointPlan.endgame].sort((a, b) => a - b),
       checkpoints: checkpointTrees,
     },
     status: 'verified',

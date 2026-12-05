@@ -191,8 +191,9 @@ The roots organise navigation. They are not artificial measured checkpoints.
   upgrade or endgame optimization. Use a patch-supported level or acquisition
   condition; never imply that a trade-dependent item arrives automatically at a
   level.
-- End with a realistic min-max / best-in-slot setup. Distinguish aspirational
-  gear from the starter requirements a player must actually have.
+- End with a measured level-100 min-max endpoint using the legal point budget.
+  Distinguish aspirational gear from starter requirements. Level 100 is required,
+  but does not imply global optimality or automatic access to trade items.
 - A step id is authored and stable. Never derive it from a level, trigger, skill
   or item. Moving a trigger must not rename a URL, a PoB code key or an evidence
   reference.
@@ -386,8 +387,8 @@ authorization.
 
 - [ ] PoE 1 scope and patch verified.
 - [ ] Every calculated number traces to a pinned PoB run or `UNMEASURED`.
-- [ ] Three roots with at least five meaningful sub-steps and a final min-max
-  setup.
+- [ ] Three roots with at least five meaningful sub-steps and a measured
+  level-100 final min-max setup using the legal point budget.
 - [ ] Each sub-step is a complete playable snapshot.
 - [ ] Every tree delta is connected, legal, ordered and explicitly unchanged
   where it did not move.

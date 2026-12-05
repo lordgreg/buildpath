@@ -89,8 +89,10 @@ The roots organise navigation; they are not artificial measured checkpoints.
   upgrades and endgame optimization.
 - Use patch-supported level or acquisition conditions. Do not imply that a
   trade-dependent item arrives automatically at a level.
-- End with a realistic min-max / best-in-slot setup and distinguish aspirational
-  gear from starter requirements.
+- End with a measured level-100 min-max endpoint and distinguish aspirational
+  gear from starter requirements. Use the complete legal point budget supported
+  by the pinned game data; level 100 is a required endpoint, not a claim that the
+  exact setup is globally optimal or that every trial/item is acquired.
 - Step ids are authored and stable. Never derive them from a level, trigger,
   skill or item.
 
@@ -257,8 +259,8 @@ label it as editorial.
 ## 6. Completion checklist
 
 - [ ] Game 0.5.0 and PoB2 v0.23.1 scope preserved; no PoE 1 data or commands.
-- [ ] Three roots with at least five meaningful sub-steps and a final min-max
-  setup.
+- [ ] Three roots with at least five meaningful sub-steps and a measured
+  level-100 final min-max setup using the legal point budget.
 - [ ] Each sub-step is a complete playable snapshot.
 - [ ] Every tree delta is connected, legal, ordered and explicitly unchanged
   where it did not move.

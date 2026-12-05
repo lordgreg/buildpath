@@ -11,6 +11,7 @@ import { validateAscendancyAwardOrder, validateProgression } from '../tree/progr
 import { assessOrdinaryPointLegality, createPointAccounting } from '../tree/points.mjs';
 import { holdPipelineLock } from '../../builds/lock.mjs';
 import { validatePoe2PatchFacts } from './patch-facts.mjs';
+import { treeAllocationDelta } from '../../../src/core/builds/tree-route.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
@@ -59,6 +60,36 @@ export function validateMeasuredTreeEvidence({ file, seed, measuredCheckpoints, 
     if (errors.length) throw new Error(`${file}: ${errors.join('; ')}`);
   }
   return result;
+}
+
+function ordinaryAllocationTopology(treeSource, className) {
+  const entries = Object.entries(treeSource.nodes)
+    .filter(([, node]) => !node.ascendancyName)
+    .map(([id, node]) => [Number(id), node]);
+  const ids = new Set(entries.map(([id]) => id));
+  const nodes = entries.map(([id, node]) => ({
+    id,
+    name: node.name ?? '',
+    x: 0,
+    y: 0,
+    notable: node.notable === true,
+    keystone: false,
+  }));
+  const edges = [];
+  const seenEdges = new Set();
+  for (const [id, node] of entries) {
+    for (const connection of node.connections ?? []) {
+      const other = Number(connection.id);
+      if (!ids.has(other) || id === other) continue;
+      const key = `${Math.min(id, other)}:${Math.max(id, other)}`;
+      if (seenEdges.has(key)) continue;
+      seenEdges.add(key);
+      edges.push([id, other]);
+    }
+  }
+  const start = entries.find(([, node]) => node.classesStart?.includes(className))?.[0];
+  if (start === undefined) throw new Error(`No passive-tree start node for ${className}`);
+  return { nodes, edges, start };
 }
 
 // Check independently verifiable point-budget correctness. Unknown trial
@@ -174,6 +205,8 @@ export async function verifyPoe2Seeds({
       throw new Error(`${file}: checkpoint inputs must cover every authored step exactly once in authored order`);
     }
     const checkpoints = [];
+    const allocationTopology = ordinaryAllocationTopology(tree.source, seed.class);
+    let previousOrdinaryNodeIds = [];
     for (const [index, step] of seed.progression.entries()) {
       if (!Array.isArray(step.expectedNodeIds) || !Array.isArray(step.expectedWeaponSetAssignments)) {
         throw new Error(`${file}/${step.id}: measurement requires complete allocation expectations`);
@@ -205,14 +238,31 @@ export async function verifyPoe2Seeds({
           stable(result.weaponSetAssignments) !== stable(step.expectedWeaponSetAssignments)) {
         throw new Error(`${file}/${step.id}: measured passive-tree allocation does not match the authored expectations`);
       }
+      const ordinaryNodeIds = result.allocatedNodeIds
+        .filter((id) => !tree.source.nodes[String(id)]?.ascendancyName)
+        .sort((a, b) => a - b);
+      let allocationDelta;
+      try {
+        allocationDelta = treeAllocationDelta({
+          ...allocationTopology,
+          previous: previousOrdinaryNodeIds,
+          current: ordinaryNodeIds,
+        });
+      } catch (error) {
+        throw new Error(
+          `${file}/checkpoint ${step.id}: ordinary allocation tree is not connected: ${error.message}`,
+        );
+      }
       checkpoints.push({
         id: step.id, pobCode: authored.pobCode,
         allocatedNodeIds: result.allocatedNodeIds,
+        allocationDelta,
         weaponSetAssignments: result.weaponSetAssignments,
         pointAccounting: createPointAccounting(result),
         measurements: result.metrics,
         inputSha256: result.inputSha256, codeSha256: result.exportedCodeSha256,
       });
+      previousOrdinaryNodeIds = ordinaryNodeIds;
     }
     validateMeasuredTreeEvidence({ file, seed, measuredCheckpoints: checkpoints, treeSource: tree.source });
     if (!draftsOnly) {

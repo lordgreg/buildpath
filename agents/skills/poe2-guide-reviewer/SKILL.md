@@ -127,8 +127,9 @@ describe bounded checks as complete game legality.
 - Exactly three roots: Leveling / Campaign, Maps, Endgame.
 - At least five meaningful playable sub-steps excluding roots, normally 8-12
   where useful; no padding.
-- The final step is a realistic min-max setup, and aspirational gear is separated
-  from starter requirements.
+- The final step is a measured level-100 min-max setup with a legal point budget.
+  Aspirational gear is separate from starter requirements; the endpoint does not
+  prove global optimality or acquisition.
 - Every sub-step is a complete snapshot: tree, ascendancy, skills/supports,
   equipment, requirements, resources, PoB2 configuration and measured
   damage/life/defences, transition rationale and next actions.

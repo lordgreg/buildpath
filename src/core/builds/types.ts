@@ -8,7 +8,7 @@ import type {
 } from './ratings.ts';
 import type { Staleness } from './staleness.ts';
 import type { BuildStepRoot } from './steps.ts';
-import type { StepRoute } from './tree-route.ts';
+import type { StepRoute, TreeAllocationDelta } from './tree-route.ts';
 import type { FamilyId } from '../../meta/types.ts';
 
 /** What a build seed compiles to on the site. */
@@ -307,6 +307,8 @@ export interface CheckpointMeasurement {
   gear?: GearItem[];
   gems?: GemGroup[];
   flasks?: FlaskChoice[];
+  /** Exact allocated ascendancy path nodes; excludes the free ascendancy start. */
+  ascendancyNodeIds?: number[];
   metrics: Omit<CheckpointMetrics, 'physicalMaxHit' | 'fireResist' | 'coldResist' | 'lightningResist'> & {
     maxHit: number;
     minionCount?: number;
@@ -375,6 +377,10 @@ export interface BuildTree {
    * can say "go this way first" without the tree's stats or full geometry.
    */
   route?: Record<string, StepRoute>;
+  /** Exact node additions/refunds between measured steps, keyed by stable step id. */
+  allocations?: Record<string, TreeAllocationDelta>;
+  /** Exact allocated ascendancy path nodes by measured step, not the full planned route. */
+  ascendancyAllocations?: Record<string, number[]>;
 }
 
 export interface Build extends BuildIndexEntry {

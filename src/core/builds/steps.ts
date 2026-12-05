@@ -86,6 +86,8 @@ export interface SeedSubStep extends StepDefaults {
   watch?: string;
   /** True when the step gets a pinned PoB measurement. */
   measure?: boolean;
+  /** Explicit additional PoE 1 nodes for a measured level-100 Endgame endpoint. */
+  treeExtensionNodeIds?: number[];
   /** Why this step is editorial only. Required when `measure` is not true. */
   reason?: string;
   trigger?: StepTrigger;
@@ -223,6 +225,16 @@ export function resolveSteps(steps: SeedSteps, options: ResolveStepsOptions): Re
           `${where}: an unmeasured step needs a reason (set measure: true to give it a gate)`,
         );
       }
+      if (step.treeExtensionNodeIds !== undefined) {
+        if (rootId !== 'endgame' || step.level !== 100 || step.measure !== true) {
+          errors.push(`${where}: treeExtensionNodeIds is only valid on a measured level-100 Endgame step`);
+        }
+        if (!Array.isArray(step.treeExtensionNodeIds) || step.treeExtensionNodeIds.length === 0 ||
+            step.treeExtensionNodeIds.some((id) => !Number.isInteger(id) || id < 1) ||
+            new Set(step.treeExtensionNodeIds).size !== step.treeExtensionNodeIds.length) {
+          errors.push(`${where}: treeExtensionNodeIds must be unique positive node ids`);
+        }
+      }
 
       if (step.budget && options.knownBudgets && !options.knownBudgets.includes(step.budget)) {
         errors.push(`${where}: unknown budget "${step.budget}"`);
@@ -352,6 +364,7 @@ export interface ResolvedStep {
   gemLevelCap: number;
   gemQuality: number;
   enemyLevel: number;
+  treeExtensionNodeIds?: number[];
   gems: SkillGroup[];
   flasks: FlaskChoice[];
 }
@@ -391,6 +404,7 @@ export function resolveMeasuredStep(
     gemLevelCap: step.gemLevelCap ?? band.gemLevelCap ?? 20,
     gemQuality: step.gemQuality ?? band.gemQuality ?? 0,
     enemyLevel: step.enemyLevel ?? band.enemyLevel ?? 83,
+    ...(step.treeExtensionNodeIds ? { treeExtensionNodeIds: [...step.treeExtensionNodeIds] } : {}),
     gems: step.gems ?? [],
     flasks: step.flasks ?? [],
   };

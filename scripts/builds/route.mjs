@@ -11,7 +11,7 @@
  * describe the tree the page draws, so the route is dropped rather than
  * invented.
  */
-import { stepRoute } from '../../src/core/builds/tree-route.ts';
+import { stepRoute, treeAllocationDelta } from '../../src/core/builds/tree-route.ts';
 
 /**
  * @param {object} options
@@ -22,14 +22,28 @@ import { stepRoute } from '../../src/core/builds/tree-route.ts';
  * @param {string} [options.treeVersion] version the checkpoints were planned on
  */
 export function withRoute({ tree, measurements, seed, geometry, treeVersion }) {
+  // Migration is opt-in: existing guides retain their accepted tree payload
+  // until their authored allocation sequences are reviewed.
+  if (seed.treeAllocationDeltas !== true) return tree;
   if (!geometry || !measurements) return tree;
   if (treeVersion && geometry.version !== treeVersion) return tree;
   const targets = seed.tree?.targets ?? [];
   const route = {};
+  const allocations = {};
+  const ascendancyAllocations = {};
   let previous = [];
   for (const [stepId, measurement] of Object.entries(measurements)) {
     const current = (measurement.tree?.nodes ?? []).map((node) => node.id);
     if (current.length === 0) continue;
+    ascendancyAllocations[stepId] = [...(measurement.ascendancyNodeIds ?? [])]
+      .sort((a, b) => a - b);
+    allocations[stepId] = treeAllocationDelta({
+      nodes: geometry.nodes,
+      edges: geometry.edges,
+      previous,
+      current,
+      start: measurement.tree?.start,
+    });
     const derived = stepRoute({
       nodes: geometry.nodes,
       edges: geometry.edges,
@@ -40,5 +54,7 @@ export function withRoute({ tree, measurements, seed, geometry, treeVersion }) {
     if (derived.limbs.length > 0) route[stepId] = derived;
     previous = current;
   }
-  return Object.keys(route).length > 0 ? { ...tree, route } : tree;
+  return Object.keys(route).length > 0 || Object.keys(allocations).length > 0
+    ? { ...tree, ...(Object.keys(route).length ? { route } : {}), allocations, ascendancyAllocations }
+    : tree;
 }

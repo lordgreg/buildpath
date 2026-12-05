@@ -191,8 +191,9 @@ Trace the journey through authored steps, not only its endpoints.
   excluding roots, normally 8-12 where useful. Padding is a finding.
 - A sub-step exists for a real unlock, swap, defensive transition or upgrade,
   not an arbitrary level interval.
-- The final step is a realistic min-max setup, and aspirational gear is separate
-  from starter requirements.
+- The final step is a measured level-100 min-max endpoint with the legal point
+  budget. Separate aspirational gear from starter requirements; level 100 does
+  not prove global optimality or acquisition.
 
 ### 6.2 Complete snapshots
 

@@ -342,6 +342,9 @@ function resolveStepPlans(seed) {
     return plans;
   }
   for (const checkpoint of checkpointIds) {
+    // Level 100 is a staged migration: legacy checkpoint-only seeds do not
+    // gain a synthetic endpoint merely because the shared budget is defined.
+    if (checkpoint === 'level-100' && !profile[checkpoint]) continue;
     plans[checkpoint] = planFor(profile, profileId, checkpoint);
   }
   return plans;

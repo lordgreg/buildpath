@@ -1,5 +1,5 @@
 {
-  "version": "da0da2234cc96f66",
+  "version": "f4c72a901bd1e77c",
   "builds": [
     {
       "id": "absolution-guardian",
@@ -418,9 +418,9 @@
       "mainSkill": "Arc",
       "summary": "Arc Elementalist casts one lightning spell and lets the chains do the aiming, then pays for the single target with the tools the ascendancy already owns. Shaper of Storms guarantees the shock, Mastermind of Discord makes the Wave of Conviction exposure stronger, and Elemental Overload keeps its damage bonus up from Arc's own critical strikes. The defence is a large life pool, capped resistances, Saffell's Frame's maximum resistances, Determination armour, Arctic Armour while stationary and the endurance charges from Enduring Cry. Cerberus Limb and Saffell's Frame are the only required uniques, both cheap.",
       "status": "verified",
-      "seedHash": "da419b714a6c",
-      "editorialHash": "a141fe7976feb672",
-      "verifiedAt": "2026-12-05T09:19:51.734Z",
+      "seedHash": "6d1a38098bcb",
+      "editorialHash": "70ccb6c4fb71160b",
+      "verifiedAt": "2026-12-05T15:27:00.894Z",
       "ratings": {
         "tankiness": 8,
         "singleTarget": 8,
@@ -512,7 +512,7 @@
         {
           "id": "leveling-28-38",
           "level": 38,
-          "dps": 2823,
+          "dps": 2982,
           "band": "until-28"
         },
         {
@@ -538,6 +538,12 @@
           "level": 96,
           "dps": 676178,
           "band": "pinnacle"
+        },
+        {
+          "id": "endgame-level-100",
+          "level": 100,
+          "dps": 685361,
+          "band": "level-100"
         }
       ],
       "filter": {
@@ -849,9 +855,9 @@
       "mainSkill": "Boneshatter",
       "summary": "League-start melee build. Boneshatter trades a little life for stacks, so the gear is armour and resistances, the axe is a rare with attack speed, and the ascendancy makes the trauma survivable. Herald of Purity and Vulnerability turn the axe into damage, and no unique is required, which is what a strength build needs on day one of a solo league.",
       "status": "verified",
-      "seedHash": "24ce28845778",
-      "editorialHash": "0e3fccc4d03f8d3d",
-      "verifiedAt": "2026-12-05T09:19:55.506Z",
+      "seedHash": "d1670060137c",
+      "editorialHash": "cd06c5c43ad5cab1",
+      "verifiedAt": "2026-12-05T15:27:04.156Z",
       "ratings": {
         "tankiness": 8,
         "singleTarget": 8,
@@ -979,6 +985,12 @@
           "level": 96,
           "dps": 570538,
           "band": "pinnacle"
+        },
+        {
+          "id": "endgame-level-100",
+          "level": 100,
+          "dps": 580996,
+          "band": "level-100"
         }
       ],
       "filter": {
@@ -2903,7 +2915,7 @@
       "summary": "Storm Burst of Repulsion Crit Totems is a league starter first: Rolling Magma and Holy Flame Totem carry the campaign, Firestorm bridges the gap before the totem swap, and Storm Burst goes on Spell Totem from Act 4. After the campaign the transfigured gem takes over and the trade build adds crit, block, Mind over Matter and four totems. Ashes of the Stars and Anathema are the pinnacle uniques; the Shaper shield is the fourth totem and the block package.",
       "status": "verified",
       "seedHash": "539499634ab0",
-      "editorialHash": "9b33739b4f0d5d37",
+      "editorialHash": "31eb9252688f195f",
       "verifiedAt": "2026-12-05T09:20:10.663Z",
       "ratings": {
         "tankiness": 8,
@@ -3033,7 +3045,7 @@
           "id": "endgame-minmax",
           "level": 100,
           "dps": 372581,
-          "band": "pinnacle"
+          "band": "level-100"
         }
       ],
       "filter": {
