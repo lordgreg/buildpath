@@ -8,6 +8,19 @@
 
 **Permission request status (updated 2026-12-04):** The owner verifies direct written responses from GGG and poe.ninja; the original emails are retained privately by the owner and are not independently verified here. GGG said it could not provide additional information or permissions. This grants no additional artwork permission. The requested artwork use remains unresolved; do not acquire, resize, convert, host, display, or redistribute such artwork. Rasmus at poe.ninja affirmatively approved the specifically requested derived-tier use; see §2. That scoped approval does not clear unrelated GGG assets or other sources. The issue #112 visual-category assessment below records no newly cleared art source and no asset acquisition. ASSET-01 is partially satisfied and remains open.
 
+## Operational policy clarification — official developer resources
+
+This section supersedes earlier precautionary NO-GO decisions **only for compliant local, personal, noncommercial development using official GGG exports**. Earlier source findings remain as historical evidence, not a blanket prohibition on local implementation.
+
+- Official GGG tree exports are the preferred source for tree data and associated graphics. Inspect their pinned releases and applicable terms. Where those terms support personal noncommercial use, permit local acquisition, caching and rendering necessary for that use. Do not assume permission for adaptation or conversion beyond the applicable terms.
+- Implement and test local asset integration without committing restricted artwork, distributing it in PRs, uploading it to CI, or including it in public builds. Use synthetic fixtures in shared tests and neutral production fallbacks.
+- Public embedding, hosting, redistribution and conversion remain separate rights questions. An official export without a standalone LICENSE is not automatically prohibited, nor does official availability establish a blanket public-use grant.
+- Use documented GGG APIs only with applicable authorization, access credentials, rate limits and caching requirements. No undocumented endpoints, scraping, client extraction or authentication bypass. Existing project restrictions on automated API requests remain in force unless separately revised.
+- GGG's response declining additional permissions neither grants new rights nor revokes existing grants. Do not demand individual written permission where existing applicable terms already support the intended operation.
+- Keep poe.ninja derived-tier approval narrowly scoped. Do not extend it to artwork or raw responses.
+- Record source, version, intended operation, applicable terms and remaining uncertainty. Block only the affected operation; continue independent implementation. If local use itself is unsupported, use synthetic fixtures instead.
+- No production artwork enablement until the relevant public-use basis is established and reviewed by the owner. This is a project development policy, not a legal opinion.
+
 ## 1. Official GGG policy and game data
 
 Primary official sources checked:
