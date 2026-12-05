@@ -2,6 +2,13 @@ import { useMemo } from 'react';
 import FilterLootPreview from '../FilterLootPreview.tsx';
 import { getPoe2Registry } from '../../poe2/poe2Registry.ts';
 import type { Poe2Evaluator, StyleFields } from './Poe2ClipboardView.tsx';
+import type { Poe2Rule } from '../../../core/filter/poe2/types.ts';
+
+interface PreviewSample {
+  id: string;
+  label: string;
+  item: { className?: string; baseType?: string };
+}
 
 function color(value: readonly [number, number, number, number] | undefined) {
   return value
@@ -21,30 +28,49 @@ function toCss(style: StyleFields | undefined): React.CSSProperties {
 /** Uses only reviewed PoE 2 registry names; this is not client verification. */
 export default function Poe2CandidatePreview({
   evaluator,
+  rules,
   href,
 }: {
   evaluator: Poe2Evaluator;
+  rules: readonly Poe2Rule[];
   href: string;
 }) {
   const items = useMemo(() => {
     const registry = getPoe2Registry();
-    const samples = [
-      ...registry.classes.map((className) => ({
-        id: `class:${className}`,
-        label: className,
-        item: { className },
-      })),
+    const registrySamples: PreviewSample[] = [
       ...registry.bases.map((baseType) => ({
         id: `base:${baseType}`,
         label: baseType,
         item: { baseType },
       })),
+      ...registry.classes.map((className) => ({
+        id: `class:${className}`,
+        label: className,
+        item: { className },
+      })),
     ];
-    for (let index = samples.length - 1; index > 0; index -= 1) {
-      const swap = Math.floor(Math.random() * (index + 1));
-      [samples[index], samples[swap]] = [samples[swap]!, samples[index]!];
+    const authoredTargets: PreviewSample[] = [];
+    for (const rule of rules) {
+      for (const { condition, value } of rule.conditions) {
+        if (condition === 'Class') {
+          authoredTargets.push({
+            id: `class:${value}`,
+            label: value,
+            item: { className: value },
+          });
+        } else if (condition === 'BaseType') {
+          authoredTargets.push({
+            id: `base:${value}`,
+            label: value,
+            item: { baseType: value },
+          });
+        }
+      }
     }
-    return samples.slice(0, 9).map((sample) => {
+    const samples = [...new Map<string, PreviewSample>(
+      [...authoredTargets, ...registrySamples].map((sample) => [sample.id, sample]),
+    ).values()].slice(0, 9);
+    return samples.map((sample) => {
       const result = evaluator(sample.item);
       return {
         id: sample.id,
@@ -53,7 +79,7 @@ export default function Poe2CandidatePreview({
         style: toCss(result.status === 'matched' ? result.style : undefined),
       };
     });
-  }, [evaluator]);
+  }, [evaluator, rules]);
 
   return (
     <div>

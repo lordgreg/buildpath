@@ -357,6 +357,12 @@ function Poe1Wizard({
   };
 
   const runImportCode = async () => {
+    if (
+      dirty &&
+      !window.confirm('Import this code and discard the current unsaved changes?')
+    ) {
+      return;
+    }
     const error = await importCode(codeInput);
     setCodeInput('');
     setNotice(error ?? 'Imported build code.');
@@ -377,6 +383,13 @@ function Poe1Wizard({
 
   const resetChanges = () => {
     if (!dirty) return;
+    if (
+      !window.confirm(
+        'Discard unsaved changes and restore the last saved filter?',
+      )
+    ) {
+      return;
+    }
     reset();
     importedRef.current = null;
     setNotice('Reverted to the last saved state.');
@@ -488,6 +501,14 @@ function Poe1Wizard({
   }, [filter?.fileName, folder.files, folder.handle]);
 
   const loadBuild = (build: SavedBuild) => {
+    if (
+      dirty &&
+      !window.confirm(
+        `Load ${build.name} and discard the current unsaved changes?`,
+      )
+    ) {
+      return;
+    }
     const loaded = { ...coerceWizardState(build.state), name: build.name };
     const { rules, notices } = shapeRules(build.customRules ?? []);
     load(loaded, rules, [
@@ -515,6 +536,14 @@ function Poe1Wizard({
     }
     if (!isPoe1SelectionHash(file.selection)) {
       setNotice(`${file.name} contains a selection for another or unknown game.`);
+      return;
+    }
+    if (
+      dirty &&
+      !window.confirm(
+        `Load ${file.name} and discard the current unsaved changes?`,
+      )
+    ) {
       return;
     }
     const loaded = parseWizardHash(`#${file.selection}`);
@@ -1188,16 +1217,6 @@ function Poe1Wizard({
                 <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
                   {MODES.find((mode) => mode.id === state.mode)?.label}
                 </span>
-                {(state.mode === 'ascendancy' || state.mode === 'meta') && (
-                  <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                    {family.name}
-                  </span>
-                )}
-                {state.mode === 'meta' && (
-                  <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                    {snapshot.league.name}
-                  </span>
-                )}
                 {state.mode === 'scratch' ? (
                   <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
                     {state.scratchStart === 'hide'
@@ -1214,73 +1233,9 @@ function Poe1Wizard({
                     </span>
                   </>
                 )}
-                <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                  {filter.ruleCount} {filter.ruleCount === 1 ? 'rule' : 'rules'}
-                </span>
-                <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                  {filter.baseTypeCount} base types
-                </span>
-                {customRules.length > 0 && (
-                  <span className="rounded-full border border-gold-400/50 px-2 py-0.5 text-gold-300">
-                    {customRules.length} custom rules
-                  </span>
-                )}
               </div>
 
-              <div className="mt-5 grid gap-2 sm:grid-cols-[1fr_auto]">
-                <button
-                  type="button"
-                  onClick={() => void download()}
-                  disabled={folder.busy}
-                  className="rounded-lg bg-gold-400 px-4 py-2.5 text-sm font-semibold text-ink-950 transition-colors hover:bg-gold-300 disabled:opacity-40"
-                >
-                  {folder.handle ? `Save to ${folder.handle.name}` : 'Download .filter'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void copyCode()}
-                  className="rounded-lg border border-ink-600 bg-ink-900/70 px-4 py-2.5 text-sm text-zinc-200 transition-colors hover:border-ink-500"
-                >
-                  {copied === 'code' ? 'Copied' : 'Copy code'}
-                </button>
-              </div>
               {state.mode !== 'scratch' && <EconomyTierNote />}
-              <div className="mt-2 flex flex-wrap gap-2">
-                <input
-                  aria-label="Paste a build code"
-                  value={codeInput}
-                  onChange={(event) => setCodeInput(event.target.value)}
-                  placeholder="Paste a build code"
-                  className="min-w-0 flex-1 rounded border border-ink-600 bg-ink-800 px-2 py-1.5 text-xs text-zinc-200"
-                />
-                <button
-                  type="button"
-                  onClick={() => void runImportCode()}
-                  className="rounded border border-ink-600 px-3 py-1.5 text-xs text-zinc-300"
-                >
-                  Import code
-                </button>
-              </div>
-              {folder.handle && (
-                <p className="mt-2 text-[10px] text-zinc-600">
-                  Writes into {folder.handle.name}; asks before overwriting and
-                  downloads instead if the folder cannot be written.
-                </p>
-              )}
-              <p className="mt-2 text-[11px] text-zinc-500">
-                One build code carries the whole build, including My rules. Copy
-                it to save or share, and paste it here to restore. The filter
-                text can also be copied from the window below.
-              </p>
-              {notice && (
-                <p className="mt-2 text-[11px] text-amber-300">{notice}</p>
-              )}
-              <p className="mt-3 rounded-lg border border-ink-700 bg-ink-900/60 px-3 py-2 text-[11px] leading-relaxed text-zinc-500">
-                In-game name:{' '}
-                <span className="break-words font-medium text-zinc-200">
-                  {filter.fileName.replace(/\.filter$/, '')}
-                </span>
-              </p>
             </PresetSummaryCard>
 
             <ThemePreview rules={filter.rules} hash={wizardHash(state)} />
@@ -1316,10 +1271,47 @@ function Poe1Wizard({
                 importedRef.current = null;
                 commit(state, customRules);
               }}
+              onDownloaded={() => {
+                importedRef.current = null;
+                commit(state, customRules);
+              }}
               onDeleted={(id) => {
                 if (activeBuildId === id) setActiveBuildId(null);
               }}
-            />
+            >
+              <div className="mt-4 border-t border-ink-700 pt-3">
+                <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">
+                  Share or restore this filter
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => void copyCode()}
+                  className="mt-2 rounded border border-ink-600 bg-ink-900/70 px-3 py-1.5 text-xs text-zinc-200 transition-colors hover:border-ink-500"
+                >
+                  {copied === 'code' ? 'Copied' : 'Copy code'}
+                </button>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <input
+                    aria-label="Paste a build code"
+                    value={codeInput}
+                    onChange={(event) => setCodeInput(event.target.value)}
+                    placeholder="Paste a build code"
+                    className="min-w-0 flex-1 rounded border border-ink-600 bg-ink-800 px-2 py-1.5 text-xs text-zinc-200"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => void runImportCode()}
+                    className="rounded border border-ink-600 px-3 py-1.5 text-xs text-zinc-300"
+                  >
+                    Import code
+                  </button>
+                </div>
+                <p className="mt-2 text-[11px] text-zinc-500">
+                  One build code carries the selection and My rules. Copy it to
+                  save or share, then paste it here to restore.
+                </p>
+              </div>
+            </SaveBuildPanel>
 
             <AdvancedRules
               baseRules={baseFilter.rules}

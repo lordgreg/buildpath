@@ -72,7 +72,8 @@ describe('PoE 2 builder UI', () => {
         }),
       },
     });
-    expect(html).toContain('Local candidate preview; not verified for in-game behavior.');
+    expect(html).toContain('PoE 2 is a local development candidate; production downloads remain disabled.');
+    expect(html).not.toContain('Local candidate preview; not verified for in-game behavior.');
     expect(html).toContain('Open PoE 2 Loot simulator');
     expect(html).not.toContain('Paste clipboard text');
     expect(html).not.toContain('Item Class:');
@@ -87,7 +88,7 @@ describe('PoE 2 builder UI', () => {
         strictness: 'soft',
       },
     });
-    expect(html).toContain('Family preset / Campaign / Soft');
+    expect(html).toContain('Family preset');
     expect(html).toContain('Spear &amp; Shield');
     expect(html).toContain('Wand &amp; Focus');
     expect(html).toContain('aria-pressed="true"');
@@ -114,7 +115,7 @@ describe('PoE 2 builder UI', () => {
     });
 
     expect(host.textContent).toContain('Spear & Shield');
-    expect(host.textContent).toContain('Family preset / Campaign / Soft');
+    expect(host.textContent).toContain('Family preset');
     expect(host.textContent).not.toContain('Nothing is selected yet');
   });
 
@@ -128,7 +129,7 @@ describe('PoE 2 builder UI', () => {
         strictness: 'uber',
       },
     });
-    expect(html).toContain('Mercenary / Endgame / Uber');
+    expect(html).toContain('Mercenary / Ascendancy');
     expect(html).toContain('Crossbow equipment focus.');
     expect(html).toContain('Witchhunter');
   });

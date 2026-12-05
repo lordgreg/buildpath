@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import type { Rule } from '../../core/filter/types.ts';
 import { SITE_NAME } from '../../core/site.ts';
 import { PRESET_VERSION } from '../../meta/index.ts';
@@ -43,7 +44,9 @@ export default function SaveBuildPanel({
   onSaved,
   onUpdated,
   onWritten,
+  onDownloaded,
   onDeleted,
+  children,
 }: {
   state: WizardState;
   customRules?: Rule[];
@@ -63,7 +66,10 @@ export default function SaveBuildPanel({
   onUpdated: (build: SavedBuild) => void;
   /** Called after the .filter file is written to the folder. */
   onWritten: () => void;
+  /** Called after the generated .filter is downloaded. */
+  onDownloaded: () => void;
   onDeleted: (id: string) => void;
+  children?: ReactNode;
 }) {
   const [builds, setBuilds] = useState<SavedBuild[]>(() => listBuilds());
   const [status, setStatus] = useState<string | null>(null);
@@ -214,6 +220,7 @@ export default function SaveBuildPanel({
       <p className="mt-1 break-words text-[10px] text-zinc-600">
         Writes <span className="text-zinc-400">{fileName}</span>
       </p>
+      {children}
 
       {builds.length > 0 && (
         <ul className="mt-3 space-y-1.5">
@@ -443,10 +450,13 @@ export default function SaveBuildPanel({
         <div className="mt-2 flex flex-wrap gap-3">
           <button
             type="button"
-            onClick={() => downloadFilter(fileName, text)}
-            className="text-[10px] text-zinc-500 underline underline-offset-2 hover:text-zinc-300"
+            onClick={() => {
+              downloadFilter(fileName, text);
+              onDownloaded();
+            }}
+            className="hidden rounded-lg bg-gold-400 px-3 py-1.5 text-xs font-semibold text-ink-950 hover:bg-gold-300 lg:inline-flex"
           >
-            Download .filter instead
+            Download .filter
           </button>
           {staleFiles.length > 0 && (
             <button

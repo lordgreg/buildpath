@@ -452,17 +452,11 @@ export function describePoe2Selection(
   state: Poe2CandidateState,
   builds: readonly Poe2BuildFilterOption[] = [],
 ): Poe2SelectionSummary {
-  const phase = catalogue.phases.find((option) => option.id === state.phase)?.name ??
-    (state.phase === 'campaign' ? 'Campaign' : state.phase === 'maps' ? 'Maps' : 'Endgame');
-  const strictness =
-    catalogue.strictness.find((option) => option.id === state.strictness)?.name ??
-    state.strictness;
-
   if (state.mode === 'family') {
     const family = getPoe2Family(catalogue, state.familyId);
     return {
       title: family?.name ?? state.familyId,
-      eyebrow: `Family preset / ${phase} / ${strictness}`,
+      eyebrow: 'Family preset',
       summary:
         family?.summary ??
         'Gear-family focus from the reviewed PoE 2 candidate catalogue.',
@@ -475,7 +469,7 @@ export function describePoe2Selection(
       : undefined;
     return {
       title: ascendancy?.name ?? state.ascendancyId,
-      eyebrow: `${ascendancy?.className ?? 'Ascendancy'} / ${phase} / ${strictness}`,
+      eyebrow: `${ascendancy?.className ?? 'Ascendancy'} / Ascendancy`,
       summary: family
         ? `${family.name} equipment focus.`
         : 'Class-based equipment priorities.',
@@ -486,13 +480,13 @@ export function describePoe2Selection(
     const phaseNotice = build?.phaseNotice?.[state.phase];
     return {
       title: build?.name ?? state.buildId,
-      eyebrow: `Build candidate / ${phase} / ${strictness}`,
+      eyebrow: 'Build candidate',
       summary: [build?.summary, phaseNotice].filter(Boolean).join(' '),
     };
   }
   return {
     title: 'From Scratch',
-    eyebrow: `Custom filter / ${phase} / ${strictness}`,
+    eyebrow: 'Custom filter',
     summary:
       'No preset gear focus. My rules are the only changes on top of the beta priority policy.',
   };

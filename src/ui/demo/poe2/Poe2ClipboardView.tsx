@@ -2,6 +2,7 @@ import type { PreviewItem, MatchResult, ItemRarity } from '../../../core/preview
 import type { Rule } from '../../../core/filter/types.ts';
 import type { Poe2Rule } from '../../../core/filter/poe2/types.ts';
 import type { Poe2Color, Poe2Shape } from '../../../core/filter/poe2/types.ts';
+import { alertSoundName, playAlertCue } from '../alertSound.ts';
 import { parsePoe2ClipboardText, type Poe2ClipboardItem } from '../../../core/demo/poe2/parse-clipboard.ts';
 import { POE2_SIMULATOR_SAMPLES } from '../../../core/demo/poe2/simulator-samples.ts';
 export type {
@@ -169,24 +170,38 @@ function Poe2LootLegend({ rules }: { rules: readonly Poe2Rule[] }) {
   }
   return (
     <section className="mt-6 rounded-xl border border-ink-700 bg-ink-800/40 p-4">
-      <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-300">
-        Candidate style legend
-      </h2>
-      <p className="mt-1 text-[10px] leading-relaxed text-amber-300/80">
-        Style rows summarize the generated candidate only. Their in-game visual,
-        sound and minimap behavior have not been verified.
-      </p>
-      <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-        {[...counts].map(([action, count]) => (
-          <li key={action} className="rounded border border-ink-700 bg-ink-900/60 px-3 py-2">
-            <span className="font-mono text-xs text-zinc-200">{action}</span>
-            <span className="ml-2 text-[10px] text-zinc-500">{count} candidate rules</span>
-          </li>
-        ))}
-        {counts.size === 0 && (
-          <li className="text-xs text-zinc-500">No explicit style arguments in this candidate.</li>
-        )}
-      </ul>
+        <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-300">
+          Candidate style legend
+        </h2>
+        <p className="mt-1 text-[10px] leading-relaxed text-amber-300/80">
+          Style rows summarize the generated candidate only. Their in-game visual,
+          sound and minimap behavior have not been verified. Alert buttons play a
+          local preview cue, not game audio.
+        </p>
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {[...counts].map(([action, count]) => (
+            <li key={action} className="rounded border border-ink-700 bg-ink-900/60 px-3 py-2">
+              <span className="font-mono text-xs text-zinc-200">{action}</span>
+              <span className="ml-2 text-[10px] text-zinc-500">{count} candidate rules</span>
+              {action.startsWith('PlayAlertSound ') && (() => {
+                const sound = Number(action.split(' ')[1]);
+                return Number.isInteger(sound) && (
+                  <button
+                    type="button"
+                    onClick={() => playAlertCue(sound)}
+                    className="ml-2 rounded bg-ink-950 px-1.5 py-0.5 text-[10px] text-gold-300 ring-1 ring-inset ring-ink-600 hover:ring-gold-400"
+                    title="Play the local preview cue; this is not game audio."
+                  >
+                    Preview {alertSoundName(sound)}
+                  </button>
+                );
+              })()}
+            </li>
+          ))}
+          {counts.size === 0 && (
+            <li className="text-xs text-zinc-500">No explicit style arguments in this candidate.</li>
+          )}
+        </ul>
     </section>
   );
 }

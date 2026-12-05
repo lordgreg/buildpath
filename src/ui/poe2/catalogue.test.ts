@@ -166,7 +166,7 @@ describe('PoE 2 catalogue', () => {
         phase: 'campaign',
         strictness: 'soft',
       }),
-    ).toMatchObject({ title: 'Crossbow', eyebrow: 'Family preset / Campaign / Soft' });
+    ).toMatchObject({ title: 'Crossbow', eyebrow: 'Family preset' });
     expect(
       describePoe2Selection(testCatalogue, {
         mode: 'ascendancy',
@@ -175,7 +175,7 @@ describe('PoE 2 catalogue', () => {
         phase: 'endgame',
         strictness: 'uber',
       }).eyebrow,
-    ).toBe('Mercenary / Endgame / Uber');
+    ).toBe('Mercenary / Ascendancy');
     expect(
       describePoe2Selection(testCatalogue, {
         mode: 'from-scratch',

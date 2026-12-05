@@ -3,6 +3,7 @@ import { copyText } from '../download.ts';
 import {
   defaultPoe2State,
   describePoe2Selection,
+  POE2_MODES,
   poe2CatalogueIds,
   poe2BuildIds,
   updatePoe2State,
@@ -11,7 +12,7 @@ import {
   type Poe2StatePatch,
 } from './catalogue.ts';
 import { Poe2Controls } from './Poe2Controls.tsx';
-import { DEFAULT_THEME, THEMES } from '../../core/filter/themes.ts';
+import { DEFAULT_THEME } from '../../core/filter/themes.ts';
 import { POE2_ECONOMY, poe2EconomyFreshness, type Poe2EconomySnapshot } from './economy.ts';
 import { Poe2MyRulesPanel } from './Poe2MyRulesPanel.tsx';
 import {
@@ -206,6 +207,12 @@ export function Poe2Builder({
 
   const clearRules = () => {
     if (!state) return;
+    if (
+      rules.length > 0 &&
+      !window.confirm('Clear all My rules for this selection?')
+    ) {
+      return;
+    }
     clearPoe2Rules(state);
     setRules([]);
     setRuleNotices([]);
@@ -214,6 +221,13 @@ export function Poe2Builder({
 
   const resetChanges = () => {
     if (!dirty) return;
+    if (
+      !window.confirm(
+        'Discard unsaved changes and restore the last saved filter?',
+      )
+    ) {
+      return;
+    }
     setState(committed.state);
     setPendingLeague(committed.state?.league ?? 'current');
     setPendingTheme(committed.state?.theme ?? DEFAULT_THEME);
@@ -268,6 +282,14 @@ export function Poe2Builder({
         setError(result.message);
         return;
       }
+      if (
+        dirty &&
+        !window.confirm(
+          'Import this code and discard the current unsaved changes?',
+        )
+      ) {
+        return;
+      }
       const next = result.payload.state;
       const saved = savePoe2Rules(next, result.payload.customRules ?? []);
       setShareCode('');
@@ -306,6 +328,14 @@ export function Poe2Builder({
   const loadBuild = (build: Poe2SavedBuild) => {
     if (!build.state) {
       setError(build.problem ?? 'This saved build cannot be loaded.');
+      return;
+    }
+    if (
+      dirty &&
+      !window.confirm(
+        `Load ${build.name} and discard the current unsaved changes?`,
+      )
+    ) {
       return;
     }
     const saved = savePoe2Rules(build.state, build.rules);
@@ -410,13 +440,7 @@ export function Poe2Builder({
                 >
                   <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
                     <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                      {state.mode === 'from-scratch' ? 'From scratch' : state.mode}
-                    </span>
-                    <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                      {state.league === 'standard' ? 'Standard' : economy?.league.name ?? 'Current league'}
-                    </span>
-                    <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                      {THEMES.find(({ id }) => id === state.theme)?.label ?? THEMES[0]!.label} theme
+                      {POE2_MODES.find(({ id }) => id === state.mode)?.label ?? state.mode}
                     </span>
                     <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
                       {catalogue.phases.find((phase) => phase.id === state.phase)?.name ?? state.phase}
@@ -424,23 +448,7 @@ export function Poe2Builder({
                     <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
                       {catalogue.strictness.find((strictness) => strictness.id === state.strictness)?.name ?? state.strictness}
                     </span>
-                    <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                      {rules.length} My rules
-                    </span>
-                    {compiled.ok && compiled.metrics && (
-                      <>
-                        <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                          {compiled.metrics.ruleCount} rules
-                        </span>
-                        <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                          {compiled.metrics.baseTypeCount} base types
-                        </span>
-                      </>
-                    )}
                   </div>
-                  <p className="mt-3 text-[11px] text-amber-200/80">
-                    Local candidate preview; not verified for in-game behavior.
-                  </p>
                   {!compiled.ok && (
                     <div role="alert" className="mt-3 space-y-1 text-xs text-red-300">
                       {(compiled.diagnostics ?? []).map((diagnostic) => (
@@ -453,6 +461,7 @@ export function Poe2Builder({
               {state && compiled?.ok && compiled.evaluate && (
                 <Poe2CandidatePreview
                   evaluator={compiled.evaluate}
+                  rules={compiled.rules ?? []}
                   href={`./demo.html${encodePoe2CandidateHash(state)}`}
                 />
               )}
