@@ -28,7 +28,6 @@ describe('shared PoE 2 ascendancy allocation view', () => {
       ascendancy: 'Chronomancer',
       checkpointId: 'later-step',
       fallbackOrder: ['wrong'],
-      fallbackNodeIds: ['wrong'],
     })).toEqual({
       order: ['54194', '10987'],
       allocatedNodeIds: ['54194', '10987', '90001'],
@@ -43,7 +42,6 @@ describe('shared PoE 2 ascendancy allocation view', () => {
       ascendancy: 'Chronomancer',
       checkpointId: 'missing',
       fallbackOrder: ['fallback'],
-      fallbackNodeIds: ['fallback'],
     })).toEqual({
       order: ['54194', '10987'],
       awardAvailability: 'unknown',
@@ -51,16 +49,14 @@ describe('shared PoE 2 ascendancy allocation view', () => {
     });
   });
 
-  it('uses the legacy adapter only when there is no shared contract', () => {
+  it('keeps the allocation neutral when there is no checkpoint-bound shared contract', () => {
     expect(ascendancyAllocationView({
       contract: undefined,
       ascendancy: 'Chronomancer',
       checkpointId: 'later-step',
       fallbackOrder: ['54194'],
-      fallbackNodeIds: [54194, 10987],
     })).toEqual({
       order: ['54194'],
-      allocatedNodeIds: ['54194', '10987'],
       awardAvailability: 'unknown',
       contractMatched: false,
     });

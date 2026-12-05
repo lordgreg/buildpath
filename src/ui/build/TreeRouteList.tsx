@@ -1,5 +1,6 @@
 import type { RouteLimb } from '../../core/builds/tree-route.ts';
-import TreeSprite, { type TreeSpriteFrame } from '../assets/TreeSprite.tsx';
+import TreeNodeIcon from '../assets/TreeNodeIcon.tsx';
+import type { TreeSpriteFrame } from '../assets/TreeSprite.tsx';
 
 /**
  * One colour per direction, in spending order. Deliberately not gold: gold is
@@ -90,7 +91,7 @@ export default function TreeRouteList({
                 onFocus={() => onHover(index)}
                 onBlur={() => onHover(null)}
                 onClick={() => onPin(index)}
-                className={`flex w-full items-center gap-2.5 border-b border-ink-700 px-2.5 py-1.5 text-left last:border-b-0 ${
+                className={`flex min-h-10 w-full items-center gap-2.5 border-b border-ink-700 px-2.5 py-1.5 text-left last:border-b-0 ${
                   active ? 'bg-ink-800/80' : 'hover:bg-ink-800/70'
                 }`}
               >
@@ -101,15 +102,7 @@ export default function TreeRouteList({
                 >
                   {limb.rank}
                 </span>
-                {payoffArt && (
-                  <TreeSprite
-                    frame={payoffArt}
-                    centerX={12}
-                    centerY={12}
-                    displayWidth={24}
-                    displayHeight={24}
-                  />
-                )}
+                <TreeNodeIcon frame={payoffArt} size={32} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[12px] text-zinc-200">
                     {limb.payoff!.name}

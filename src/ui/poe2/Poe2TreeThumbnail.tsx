@@ -17,6 +17,7 @@ import {
   zoomTreeView,
   type Poe2TreeView,
 } from './treeView.ts';
+import { trimConnectionToNodes, TREE_CONNECTION } from '../treeConnectionStyle.ts';
 
 interface TreeNodeGeometry {
   id: string;
@@ -212,7 +213,8 @@ export function Poe2AscendancyPanel({
     });
     return () => { active = false; };
   }, [ascendancy]);
-  const selected = useMemo(() => new Set(selectedNodeIds.map(String)), [selectedNodeIds]);
+  const allocationKnown = selectedNodeIds !== undefined;
+  const selected = useMemo(() => new Set((selectedNodeIds ?? []).map(String)), [selectedNodeIds]);
   // The ascendancy start node carries the ascending class name; it is a route
   // marker, not a spent ascendancy point.
   const start = (nodes ?? []).find((node) =>
@@ -264,15 +266,19 @@ export function Poe2AscendancyPanel({
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h4 className="text-sm font-medium text-gold-200">{ascendancy}</h4>
          <span className="text-[10px] text-zinc-600">
-          {chosen.length} / {pointCap} ascendancy points allocated · pinned{' '}
+          {allocationKnown
+            ? `${chosen.length} / ${pointCap} ascendancy points allocated`
+            : 'Checkpoint allocation unavailable'} · pinned{' '}
           {officialTopology ? 'official PoE 2 export' : 'PoB2 tree'}
         </span>
       </div>
       {start && (
         <p className="mt-1 text-[10px] text-zinc-600">
-          {start.name} is the ascendancy start and is not counted as a spent point. This is the
-          measured PoB2 allocation for checkpoint {checkpointId ?? 'unknown'}; it does not assert
-          that a trial was completed. Award availability is {awardAvailability}.
+          {start.name} is the ascendancy start and is not counted as a spent point.{' '}
+          {allocationKnown
+            ? `These are the measured PoB2 allocations for checkpoint ${checkpointId ?? 'unknown'};`
+            : 'No checkpoint-bound allocation evidence is available; nodes are shown neutrally.'}{' '}
+          This does not assert that a trial was completed. Award availability is {awardAvailability}.
         </p>
       )}
       {orderedChosen.length > 0 && (
@@ -307,20 +313,39 @@ export function Poe2AscendancyPanel({
             const b = nodesById.get(to);
             if (a?.x === null || a?.y === null || b?.x === null || b?.y === null ||
                 a?.x === undefined || a?.y === undefined || b?.x === undefined || b?.y === undefined) return null;
-            const allocatedEdge = routeEdges.has(from < to ? `${from}:${to}` : `${to}:${from}`);
-            return (
+          const allocatedEdge = routeEdges.has(from < to ? `${from}:${to}` : `${to}:${from}`);
+          const line = trimConnectionToNodes(
+            { x: a.x, y: a.y },
+            { x: b.x, y: b.y },
+            a.keystone ? 18 : a.notable ? 13 : 8,
+            b.keystone ? 18 : b.notable ? 13 : 8,
+          );
+          if (!line) return null;
+          return (
+            <g key={`${from}-${to}`} fill="none" vectorEffect="non-scaling-stroke">
+              {allocatedEdge && (
+                <line
+                  x1={line.from.x}
+                  y1={line.from.y}
+                  x2={line.to.x}
+                  y2={line.to.y}
+                  stroke={TREE_CONNECTION.active.casingColor}
+                  strokeWidth={TREE_CONNECTION.active.casingWidth}
+                  vectorEffect="non-scaling-stroke"
+                />
+              )}
               <line
-                key={`${from}-${to}`}
-                x1={a.x}
-                y1={a.y}
-                x2={b.x}
-                y2={b.y}
-                stroke={allocatedEdge ? '#f2c86e' : '#55545a'}
-                strokeOpacity={allocatedEdge ? 1 : 0.58}
-                strokeWidth={Math.max(bounds.maxX - bounds.minX, bounds.maxY - bounds.minY) *
-                  (allocatedEdge ? 0.006 : 0.004)}
+                x1={line.from.x}
+                y1={line.from.y}
+                x2={line.to.x}
+                y2={line.to.y}
+                stroke={allocatedEdge ? TREE_CONNECTION.colors.ascendancyAllocated : TREE_CONNECTION.inactive.color}
+                strokeOpacity={TREE_CONNECTION.inactive.opacity}
+                strokeWidth={allocatedEdge ? TREE_CONNECTION.active.coreWidth : TREE_CONNECTION.inactive.width}
+                vectorEffect="non-scaling-stroke"
               />
-            );
+            </g>
+          );
           })}
           {positionedNodes.map((node) => {
             const allocated = selected.has(node.id) && node.id !== start?.id;
@@ -540,22 +565,37 @@ export default function Poe2TreeThumbnail({
   const width = Math.max(1, maxX - minX);
   const height = Math.max(1, maxY - minY);
   const artworkNodes = useMemo(() => treeArt
-    ? positioned.flatMap((node) => {
+    ? positioned.map((node) => {
       const frame = treeArt(node.id, allocated.has(node.id));
-      return frame ? [{
+      return {
         node,
         frame,
         allocated: allocated.has(node.id),
         radius: Math.max(width, height) *
           (node.keystone ? 0.0028 : node.notable ? 0.0021 : 0.00115),
-      }] : [];
+      };
     })
     : [], [positioned, treeArt, allocated, width, height]);
   const artworkUrls = useMemo(
-    () => [...new Set(artworkNodes.flatMap(({ frame }) =>
-      [frame.href, ...(frame.overlay ? [frame.overlay.href] : [])]))],
+    () => [...new Set(artworkNodes.flatMap(({ frame }) => frame
+      ? [frame.href, ...(frame.overlay ? [frame.overlay.href] : [])]
+      : []))],
     [artworkNodes],
   );
+  const nodeFrameById = useMemo(
+    () => new Map(artworkNodes.map(({ node, frame }) => [node.id, frame])),
+    [artworkNodes],
+  );
+  const nodeRadiusById = useMemo(() => new Map(positioned.map((node) => {
+    const frame = nodeFrameById.get(node.id);
+    const radius = Math.max(width, height) *
+      (node.keystone ? 0.0028 : node.notable ? 0.0021 : 0.00115);
+    const iconDiameter = frame ? Math.max(frame.width, radius * 2.4) : radius * 2;
+    const frameDiameter = frame?.overlay
+      ? iconDiameter * (frame.overlay.width / frame.width)
+      : iconDiameter;
+    return [node.id, Math.max(iconDiameter, frameDiameter) / 2] as const;
+  })), [positioned, nodeFrameById, width, height]);
   const allocatedOrdinary = positioned.filter((node) =>
     allocated.has(node.id) && !(node.classesStart?.length));
   const allocatedNotables = allocatedOrdinary.filter((node) =>
@@ -626,17 +666,58 @@ export default function Poe2TreeThumbnail({
           const b = byId.get(to);
           if (a?.x === null || a?.y === null || b?.x === null || b?.y === null ||
               a?.x === undefined || a?.y === undefined || b?.x === undefined || b?.y === undefined) return null;
+          if (treeArt) return null;
+          const line = trimConnectionToNodes(
+            { x: a.x, y: a.y },
+            { x: b.x, y: b.y },
+            nodeRadiusById.get(from) ?? 0,
+            nodeRadiusById.get(to) ?? 0,
+          );
+          if (!line) return null;
           const currentEdge = allocated.has(from) && allocated.has(to);
           const previousEdge = previous.has(from) && previous.has(to);
-          const edgeColor = currentEdge && (previousNodes === undefined || previousEdge)
-            ? '#d4a84f'
-            : currentEdge
-              ? '#4ade80'
-              : previousEdge
-                ? '#fb7185'
-                : '#3f3f46';
-          return <line key={`${from}-${to}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-            stroke={edgeColor} strokeWidth={Math.max(width, height) * (currentEdge || previousEdge ? 0.0007 : 0.00045)} />;
+          if (!currentEdge && !previousEdge) {
+            return (
+              <line
+                key={`${from}-${to}`}
+                x1={line.from.x}
+                y1={line.from.y}
+                x2={line.to.x}
+                y2={line.to.y}
+                stroke={TREE_CONNECTION.inactive.color}
+                strokeOpacity={TREE_CONNECTION.inactive.opacity}
+                strokeWidth={TREE_CONNECTION.inactive.width}
+                vectorEffect="non-scaling-stroke"
+              />
+            );
+          }
+          const isNew = currentEdge && previousNodes !== undefined && !previousEdge;
+          const color = currentEdge
+            ? isNew ? TREE_CONNECTION.colors.poe2New : TREE_CONNECTION.colors.poe2Allocated
+            : '#fb7185';
+          return (
+            <g key={`${from}-${to}`} fill="none" strokeLinecap="round" vectorEffect="non-scaling-stroke">
+              <line
+                x1={line.from.x}
+                y1={line.from.y}
+                x2={line.to.x}
+                y2={line.to.y}
+                stroke={TREE_CONNECTION.active.casingColor}
+                strokeWidth={TREE_CONNECTION.active.casingWidth}
+                vectorEffect="non-scaling-stroke"
+              />
+              <line
+                x1={line.from.x}
+                y1={line.from.y}
+                x2={line.to.x}
+                y2={line.to.y}
+                stroke={color}
+                strokeOpacity={TREE_CONNECTION.active.opacity}
+                strokeWidth={TREE_CONNECTION.active.coreWidth}
+                vectorEffect="non-scaling-stroke"
+              />
+            </g>
+          );
         })}
         {positioned.map((node) => {
           const isAllocated = allocated.has(node.id);
@@ -677,7 +758,20 @@ export default function Poe2TreeThumbnail({
         })}
       </>
     );
-  }, [geometry, passiveEdges, byId, positioned, allocated, previous, previousNodes, weaponSetByNode, width, height, treeArt]);
+  }, [
+    geometry,
+    passiveEdges,
+    byId,
+    positioned,
+    allocated,
+    previous,
+    previousNodes,
+    weaponSetByNode,
+    width,
+    height,
+    treeArt,
+    nodeRadiusById,
+  ]);
 
   useEffect(() => {
     const canvas = artCanvasRef.current;
@@ -702,7 +796,83 @@ export default function Poe2TreeThumbnail({
         const offsetY = (canvasSize.height - view.h * pixelsPerUnit) / 2;
         const x = (worldX: number) => offsetX + (worldX - view.x) * pixelsPerUnit;
         const y = (worldY: number) => offsetY + (worldY - view.y) * pixelsPerUnit;
+
+        const segmentVisible = (from: { x: number; y: number }, to: { x: number; y: number }) =>
+          Math.max(from.x, to.x) >= 0 && Math.min(from.x, to.x) <= canvasSize.width &&
+          Math.max(from.y, to.y) >= 0 && Math.min(from.y, to.y) <= canvasSize.height;
+        const canvasEdges = passiveEdges.flatMap(([from, to]) => {
+          const a = byId.get(from);
+          const b = byId.get(to);
+          if (a?.x === null || a?.y === null || b?.x === null || b?.y === null ||
+              a?.x === undefined || a?.y === undefined || b?.x === undefined || b?.y === undefined) {
+            return [];
+          }
+          const start = { x: x(a.x), y: y(a.y) };
+          const end = { x: x(b.x), y: y(b.y) };
+          if (!segmentVisible(start, end)) return [];
+          const line = trimConnectionToNodes(
+            start,
+            end,
+            nodeRadiusById.get(from) ?? 0,
+            nodeRadiusById.get(to) ?? 0,
+          );
+          if (!line) return [];
+          const currentEdge = allocated.has(from) && allocated.has(to);
+          const previousEdge = previous.has(from) && previous.has(to);
+          return [{
+            ...line,
+            currentEdge,
+            previousEdge,
+            isNew: currentEdge && previousNodes !== undefined && !previousEdge,
+          }];
+        });
+
+        context.beginPath();
+        for (const edge of canvasEdges) {
+          if (edge.currentEdge || edge.previousEdge) continue;
+          context.moveTo(edge.from.x, edge.from.y);
+          context.lineTo(edge.to.x, edge.to.y);
+        }
+        context.strokeStyle = TREE_CONNECTION.inactive.color;
+        context.globalAlpha = TREE_CONNECTION.inactive.opacity;
+        context.lineWidth = TREE_CONNECTION.inactive.width;
+        context.stroke();
+        context.globalAlpha = 1;
+
+        context.lineCap = 'round';
+        context.lineJoin = 'round';
+        context.beginPath();
+        for (const edge of canvasEdges) {
+          if (!edge.currentEdge && !edge.previousEdge) continue;
+          context.moveTo(edge.from.x, edge.from.y);
+          context.lineTo(edge.to.x, edge.to.y);
+        }
+        context.strokeStyle = TREE_CONNECTION.active.casingColor;
+        context.lineWidth = TREE_CONNECTION.active.casingWidth;
+        context.stroke();
+        for (const kind of ['allocated', 'new', 'refunded'] as const) {
+          context.beginPath();
+          for (const edge of canvasEdges) {
+            const matches = kind === 'allocated'
+              ? edge.currentEdge && !edge.isNew
+              : kind === 'new'
+                ? edge.currentEdge && edge.isNew
+                : !edge.currentEdge && edge.previousEdge;
+            if (!matches) continue;
+            context.moveTo(edge.from.x, edge.from.y);
+            context.lineTo(edge.to.x, edge.to.y);
+          }
+          context.strokeStyle = kind === 'new'
+            ? TREE_CONNECTION.colors.poe2New
+            : kind === 'refunded' ? '#fb7185' : TREE_CONNECTION.colors.poe2Allocated;
+          context.globalAlpha = TREE_CONNECTION.active.opacity;
+          context.lineWidth = TREE_CONNECTION.active.coreWidth;
+          context.stroke();
+        }
+        context.globalAlpha = 1;
+
         for (const { node, frame, allocated: isAllocated, radius } of artworkNodes) {
+          if (!frame) continue;
           const centerX = x(node.x!);
           const centerY = y(node.y!);
           const diameter = Math.max(frame.width, radius * 2.4) * pixelsPerUnit;
@@ -757,7 +927,19 @@ export default function Poe2TreeThumbnail({
         }
       });
     return () => { cancelled = true; };
-  }, [artCanvasRef, artworkNodes, artworkUrls, canvasSize, treeArt, view]);
+  }, [
+    artworkNodes,
+    artworkUrls,
+    allocated,
+    byId,
+    canvasSize,
+    nodeRadiusById,
+    passiveEdges,
+    previous,
+    previousNodes,
+    treeArt,
+    view,
+  ]);
 
   if (!geometry) {
     return (

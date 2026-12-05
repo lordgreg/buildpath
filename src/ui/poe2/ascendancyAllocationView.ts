@@ -21,18 +21,15 @@ export function ascendancyAllocationView({
   ascendancy,
   checkpointId,
   fallbackOrder,
-  fallbackNodeIds,
 }: {
   contract: unknown;
   ascendancy: string | null | undefined;
   checkpointId: string | undefined;
   fallbackOrder: readonly string[] | undefined;
-  fallbackNodeIds: readonly (string | number)[] | undefined;
 }): AscendancyAllocationView {
   if (contract === undefined) {
     return {
       order: fallbackOrder ?? [],
-      allocatedNodeIds: fallbackNodeIds?.map(String),
       awardAvailability: 'unknown',
       contractMatched: false,
     };

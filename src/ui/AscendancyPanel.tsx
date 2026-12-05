@@ -11,6 +11,7 @@ import {
 } from './assets/officialTreeArtwork.ts';
 import type { TreeSpriteFrame } from './assets/TreeSprite.tsx';
 import poe1AscendancyNodeIds from './assets/poe1-ascendancy-node-ids.json';
+import { trimConnectionToNodes, TREE_CONNECTION } from './treeConnectionStyle.ts';
 
 function shortLabel(node: FullAscendancyNode): string {
   if (node.notable) return node.name;
@@ -60,7 +61,6 @@ function OfficialAscendancyGraph({
   const minY = Math.min(...positions.map((node) => node.y));
   const maxY = Math.max(...positions.map((node) => node.y));
   const pad = Math.max(maxX - minX, maxY - minY, 1) * 0.1;
-  const size = Math.max(maxX - minX, maxY - minY, 1);
   return (
     <div className="relative mt-3 overflow-hidden rounded-lg border border-ink-800 bg-ink-950/60">
       <svg
@@ -74,17 +74,37 @@ function OfficialAscendancyGraph({
           const b = bySkill.get(to);
           if (!a || !b) return null;
           const chosen = selectedIds.has(from) && selectedIds.has(to);
+          const line = trimConnectionToNodes(
+            { x: a.x, y: a.y },
+            { x: b.x, y: b.y },
+            a.notable ? 24 : 17,
+            b.notable ? 24 : 17,
+          );
+          if (!line) return null;
           return (
-            <line
-              key={`${from}-${to}`}
-              x1={a.x}
-              y1={a.y}
-              x2={b.x}
-              y2={b.y}
-              stroke={chosen ? '#e5be68' : '#6a6250'}
-              strokeOpacity={chosen ? 1 : 0.55}
-              strokeWidth={size * (chosen ? 0.007 : 0.004)}
-            />
+            <g key={`${from}-${to}`} fill="none" vectorEffect="non-scaling-stroke">
+              {chosen && (
+                <line
+                  x1={line.from.x}
+                  y1={line.from.y}
+                  x2={line.to.x}
+                  y2={line.to.y}
+                  stroke={TREE_CONNECTION.active.casingColor}
+                  strokeWidth={TREE_CONNECTION.active.casingWidth}
+                  vectorEffect="non-scaling-stroke"
+                />
+              )}
+              <line
+                x1={line.from.x}
+                y1={line.from.y}
+                x2={line.to.x}
+                y2={line.to.y}
+                stroke={chosen ? TREE_CONNECTION.colors.ascendancyAllocated : TREE_CONNECTION.inactive.color}
+                strokeOpacity={TREE_CONNECTION.inactive.opacity}
+                strokeWidth={chosen ? TREE_CONNECTION.active.coreWidth : TREE_CONNECTION.inactive.width}
+                vectorEffect="non-scaling-stroke"
+              />
+            </g>
           );
         })}
         {positions.map((node) => {

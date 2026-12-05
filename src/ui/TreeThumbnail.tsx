@@ -21,6 +21,7 @@ import { directionForKey, nextNodeInDirection } from './treeKeyboard.ts';
 import TreeRouteList, { limbColour } from './build/TreeRouteList.tsx';
 import type { TreeSpriteFrame } from './assets/TreeSprite.tsx';
 import type { OfficialPoe1TreeBackground } from './assets/officialTreeArtwork.ts';
+import { trimConnectionToNodes, TREE_CONNECTION } from './treeConnectionStyle.ts';
 
 interface GeometryNode {
   id: number;
@@ -290,67 +291,93 @@ export default function TreeThumbnail({
   const radius = scale > 0 ? radiusPx / scale : 0;
   const notableRadius = radius * 1.5;
   const hitRadius = scale > 0 ? Math.min(HIT_PX, radiusPx * 2.2) / scale : 0;
-  /** With non-scaling-stroke, stroke-width is CSS pixels, not tree units. */
-  const strokeWidth = 1;
+  const strokeWidth = TREE_CONNECTION.inactive.width;
 
   const staticLayer = useMemo(() => {
     if (!geometry || treeArt) return null;
     return (
-      <>
-        <g stroke="#25303d" strokeWidth={strokeWidth} vectorEffect="non-scaling-stroke">
-          {geometry.edges.map(([from, to]) => {
-            const a = points.get(from);
-            const b = points.get(to);
-            if (!a || !b) return null;
-            return <line key={`e${from}-${to}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />;
-          })}
-        </g>
-        <g>
-          {geometry.nodes.map((node) => {
-            const isTaken = taken.has(node.id);
-            const isNotable = takenNotable.has(node.id);
-            const base = isNotable ? notableRadius : node.notable ? notableRadius * 0.9 : radius;
-            const r = isTaken ? base * TAKEN_SCALE : base;
-            return (
-              <g key={`g${node.id}`}>
-                <circle
-                  cx={node.x}
-                  cy={node.y}
-                  r={r}
-                  fill={
-                    progression.get(node.id) === 'new'
-                      ? '#78d6a0'
-                      : isTaken
-                        ? isNotable
-                          ? '#e0c070'
-                          : '#c9b27a'
-                        : node.keystone
-                          ? '#2a2118'
-                          : 'none'
-                  }
-                  stroke={
-                    progression.get(node.id) === 'new'
-                      ? '#b5ffce'
-                      : progression.get(node.id) === 'refunded'
-                        ? '#ff8b8b'
-                        : isTaken
-                          ? '#f0d898'
-                          : node.socket
-                            ? '#4a7fb5'
-                            : node.keystone
-                              ? '#8a6d3b'
-                              : '#3a4a60'
-                  }
-                  strokeWidth={strokeWidth}
-                  vectorEffect="non-scaling-stroke"
-                />
-              </g>
-            );
-          })}
-        </g>
-      </>
+      <g
+        stroke={TREE_CONNECTION.inactive.color}
+        strokeOpacity={TREE_CONNECTION.inactive.opacity}
+        strokeWidth={strokeWidth}
+        vectorEffect="non-scaling-stroke"
+      >
+        {geometry.edges.map(([from, to]) => {
+          const a = points.get(from);
+          const b = points.get(to);
+          if (!a || !b) return null;
+          const fromNode = byId.get(from);
+          const toNode = byId.get(to);
+          const aRadius = fromNode
+            ? Math.max(fromNode.notable ? notableRadius : radius, 2)
+            : 0;
+          const bRadius = toNode
+            ? Math.max(toNode.notable ? notableRadius : radius, 2)
+            : 0;
+          const line = trimConnectionToNodes(a, b, aRadius, bRadius);
+          if (!line) return null;
+          return (
+            <line
+              key={`e${from}-${to}`}
+              x1={line.from.x}
+              y1={line.from.y}
+              x2={line.to.x}
+              y2={line.to.y}
+              vectorEffect="non-scaling-stroke"
+            />
+          );
+        })}
+      </g>
     );
-  }, [geometry, points, taken, takenNotable, progression, radius, notableRadius, strokeWidth, treeArt]);
+  }, [geometry, points, byId, radius, notableRadius, strokeWidth, treeArt]);
+
+  const nodeLayer = useMemo(() => {
+    if (!geometry || treeArt) return null;
+    return (
+      <g>
+        {geometry.nodes.map((node) => {
+          const isTaken = taken.has(node.id);
+          const isNotable = takenNotable.has(node.id);
+          const base = isNotable ? notableRadius : node.notable ? notableRadius * 0.9 : radius;
+          const r = isTaken ? base * TAKEN_SCALE : base;
+          return (
+            <circle
+              key={`g${node.id}`}
+              cx={node.x}
+              cy={node.y}
+              r={r}
+              fill={
+                progression.get(node.id) === 'new'
+                  ? '#78d6a0'
+                  : isTaken
+                    ? isNotable
+                      ? '#e0c070'
+                      : '#c9b27a'
+                    : node.keystone
+                      ? '#2a2118'
+                      : '#0b0d12'
+              }
+              stroke={
+                progression.get(node.id) === 'new'
+                  ? '#b5ffce'
+                  : progression.get(node.id) === 'refunded'
+                    ? '#ff8b8b'
+                    : isTaken
+                      ? '#f0d898'
+                      : node.socket
+                        ? '#4a7fb5'
+                        : node.keystone
+                          ? '#8a6d3b'
+                          : '#3a4a60'
+              }
+              strokeWidth={strokeWidth}
+              vectorEffect="non-scaling-stroke"
+            />
+          );
+        })}
+      </g>
+    );
+  }, [geometry, taken, takenNotable, progression, radius, notableRadius, strokeWidth, treeArt]);
 
   const artworkNodes = useMemo(() => {
     if (!treeArt || !geometry) return [];
@@ -424,9 +451,27 @@ export default function TreeThumbnail({
         }
         context.globalAlpha = 1;
 
+        const nodeRadii = new Map<number, number>();
+        for (const { node, isTaken, isNotable, frame } of artworkNodes) {
+          const base = isNotable
+            ? notableRadius
+            : node.notable
+              ? notableRadius * 0.9
+              : radius;
+          const iconDiameter = frame
+            ? Math.max(frame.width, base * (isTaken ? TAKEN_SCALE : 1) * 2.4) *
+              pixelsPerUnit
+            : base * (isTaken ? TAKEN_SCALE : 1) * 2 * pixelsPerUnit;
+          const frameDiameter = frame?.overlay
+            ? iconDiameter * (frame.overlay.width / frame.width)
+            : iconDiameter;
+          nodeRadii.set(node.id, Math.max(iconDiameter, frameDiameter) / 2);
+        }
+
         context.beginPath();
-        context.strokeStyle = '#25303d';
-        context.lineWidth = strokeWidth;
+        context.strokeStyle = TREE_CONNECTION.inactive.color;
+        context.globalAlpha = TREE_CONNECTION.inactive.opacity;
+        context.lineWidth = TREE_CONNECTION.inactive.width;
         for (const [from, to] of geometry.edges) {
           const a = points.get(from);
           const b = points.get(to);
@@ -436,10 +481,65 @@ export default function TreeThumbnail({
           const bx = x(b.x);
           const by = y(b.y);
           if (!segmentVisible(ax, ay, bx, by)) continue;
-          context.moveTo(ax, ay);
-          context.lineTo(bx, by);
+          const line = trimConnectionToNodes(
+            { x: ax, y: ay },
+            { x: bx, y: by },
+            nodeRadii.get(from) ?? 0,
+            nodeRadii.get(to) ?? 0,
+          );
+          if (!line) continue;
+          context.moveTo(line.from.x, line.from.y);
+          context.lineTo(line.to.x, line.to.y);
         }
         context.stroke();
+        context.globalAlpha = 1;
+
+        const activeEdges = tree.edges.flatMap(([from, to]) => {
+          const a = points.get(from);
+          const b = points.get(to);
+          if (!a || !b) return [];
+          const ax = x(a.x);
+          const ay = y(a.y);
+          const bx = x(b.x);
+          const by = y(b.y);
+          if (!segmentVisible(ax, ay, bx, by)) return [];
+          const line = trimConnectionToNodes(
+            { x: ax, y: ay },
+            { x: bx, y: by },
+            nodeRadii.get(from) ?? 0,
+            nodeRadii.get(to) ?? 0,
+          );
+          return line ? [{
+            ...line,
+            isNew: previousTree !== undefined &&
+              (!previousTaken.has(from) || !previousTaken.has(to)),
+          }] : [];
+        });
+        context.lineCap = 'round';
+        context.lineJoin = 'round';
+        context.beginPath();
+        for (const edge of activeEdges) {
+          context.moveTo(edge.from.x, edge.from.y);
+          context.lineTo(edge.to.x, edge.to.y);
+        }
+        context.strokeStyle = TREE_CONNECTION.active.casingColor;
+        context.lineWidth = TREE_CONNECTION.active.casingWidth;
+        context.stroke();
+        for (const isNew of [false, true]) {
+          context.beginPath();
+          for (const edge of activeEdges) {
+            if (edge.isNew !== isNew) continue;
+            context.moveTo(edge.from.x, edge.from.y);
+            context.lineTo(edge.to.x, edge.to.y);
+          }
+          context.strokeStyle = isNew
+            ? TREE_CONNECTION.colors.poe1New
+            : TREE_CONNECTION.colors.poe1Allocated;
+          context.globalAlpha = TREE_CONNECTION.active.opacity;
+          context.lineWidth = TREE_CONNECTION.active.coreWidth;
+          context.stroke();
+        }
+        context.globalAlpha = 1;
 
         const paintFrame = (
           frame: TreeSpriteFrame,
@@ -530,46 +630,6 @@ export default function TreeThumbnail({
           context.stroke();
         }
 
-        const allocatedEdges: Array<{ ax: number; ay: number; bx: number; by: number; isNew: boolean }> = [];
-        for (const [from, to] of tree.edges) {
-          const a = points.get(from);
-          const b = points.get(to);
-          if (!a || !b) continue;
-          const ax = x(a.x);
-          const ay = y(a.y);
-          const bx = x(b.x);
-          const by = y(b.y);
-          if (!segmentVisible(ax, ay, bx, by)) continue;
-          allocatedEdges.push({
-            ax,
-            ay,
-            bx,
-            by,
-            isNew: previousTree !== undefined &&
-              (!previousTaken.has(from) || !previousTaken.has(to)),
-          });
-        }
-        context.lineCap = 'round';
-        context.lineJoin = 'round';
-        context.beginPath();
-        for (const { ax, ay, bx, by } of allocatedEdges) {
-          context.moveTo(ax, ay);
-          context.lineTo(bx, by);
-        }
-        context.strokeStyle = '#111318';
-        context.lineWidth = 6;
-        context.stroke();
-        for (const isNew of [false, true]) {
-          context.beginPath();
-          for (const edge of allocatedEdges) {
-            if (edge.isNew !== isNew) continue;
-            context.moveTo(edge.ax, edge.ay);
-            context.lineTo(edge.bx, edge.by);
-          }
-          context.strokeStyle = isNew ? '#65d997' : '#f0b94f';
-          context.lineWidth = 3.25;
-          context.stroke();
-        }
       });
 
     return () => { cancelled = true; };
@@ -593,17 +653,71 @@ export default function TreeThumbnail({
 
   const takenLayer = useMemo(() => {
     if (!geometry || treeArt) return null;
+    const activeEdges = tree.edges.flatMap(([from, to]) => {
+      const a = points.get(from);
+      const b = points.get(to);
+      if (!a || !b) return [];
+      const fromNode = byId.get(from);
+      const toNode = byId.get(to);
+      if (!fromNode || !toNode) return [];
+      const fromBase = takenNotable.has(from) || fromNode.notable ? notableRadius : radius;
+      const toBase = takenNotable.has(to) || toNode.notable ? notableRadius : radius;
+      const line = trimConnectionToNodes(
+        a,
+        b,
+        fromBase * TAKEN_SCALE,
+        toBase * TAKEN_SCALE,
+      );
+      return line ? [{
+        ...line,
+        isNew: previousTree !== undefined &&
+          (!previousTaken.has(from) || !previousTaken.has(to)),
+      }] : [];
+    });
     return (
-      <g stroke="#b98a2e" strokeWidth={strokeWidth * 2} vectorEffect="non-scaling-stroke">
-        {tree.edges.map(([from, to]) => {
-          const a = points.get(from);
-          const b = points.get(to);
-          if (!a || !b) return null;
-          return <line key={`t${from}-${to}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />;
-        })}
+      <g
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+        pointerEvents="none"
+      >
+        <g
+          stroke={TREE_CONNECTION.active.casingColor}
+          strokeWidth={TREE_CONNECTION.active.casingWidth}
+        >
+          {activeEdges.map((edge, index) => (
+            <line key={`tc${index}`} x1={edge.from.x} y1={edge.from.y} x2={edge.to.x} y2={edge.to.y}
+              vectorEffect="non-scaling-stroke" />
+          ))}
+        </g>
+        {[false, true].map((isNew) => (
+          <g
+            key={String(isNew)}
+            stroke={isNew ? TREE_CONNECTION.colors.poe1New : TREE_CONNECTION.colors.poe1Allocated}
+            strokeOpacity={TREE_CONNECTION.active.opacity}
+            strokeWidth={TREE_CONNECTION.active.coreWidth}
+          >
+            {activeEdges.filter((edge) => edge.isNew === isNew).map((edge, index) => (
+              <line key={`${isNew}-${index}`} x1={edge.from.x} y1={edge.from.y} x2={edge.to.x} y2={edge.to.y}
+                vectorEffect="non-scaling-stroke" />
+            ))}
+          </g>
+        ))}
       </g>
     );
-  }, [geometry, points, tree, strokeWidth, treeArt]);
+  }, [
+    geometry,
+    points,
+    byId,
+    tree,
+    takenNotable,
+    radius,
+    notableRadius,
+    previousTree,
+    previousTaken,
+    treeArt,
+  ]);
 
   const jewelLayer = useMemo(() => {
     if (!geometry) return null;
@@ -1087,6 +1201,7 @@ export default function TreeThumbnail({
       >
         {staticLayer}
         {takenLayer}
+        {nodeLayer}
         {jewelLayer}
         {pulseLayer}
         {hoverLayer}

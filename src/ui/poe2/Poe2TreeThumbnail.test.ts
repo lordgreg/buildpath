@@ -236,15 +236,13 @@ describe('PoE 2 rendered passive tree interaction', () => {
       positioned.some((node) => node.id === to),
     )!;
     const host = await mountTree({ nodes: edge, previousNodes: [] });
-    const lines = [...host.querySelectorAll('svg line')];
-    const linked = lines.find((line) =>
-      line.getAttribute('x1') === String(positioned.find((node) => node.id === edge[0])!.x) &&
-      line.getAttribute('y1') === String(positioned.find((node) => node.id === edge[0])!.y) &&
-      line.getAttribute('x2') === String(positioned.find((node) => node.id === edge[1])!.x) &&
-      line.getAttribute('y2') === String(positioned.find((node) => node.id === edge[1])!.y),
+    const linked = [...host.querySelectorAll('svg line')].find((line) =>
+      line.getAttribute('stroke') === '#4ade80',
     );
 
-    expect(linked?.getAttribute('stroke')).toBe('#4ade80');
+    expect(linked).toBeDefined();
+    expect(linked?.getAttribute('stroke-width')).toBe('2.4');
+    expect(linked?.getAttribute('vector-effect')).toBe('non-scaling-stroke');
   });
 
   it('exposes zoom, Fit and All controls that update the accessible tree view', async () => {

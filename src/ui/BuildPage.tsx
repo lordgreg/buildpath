@@ -734,14 +734,14 @@ function Poe1BuildPage() {
                   Ascendancy
                 </h3>
                 <p className="mt-1 text-[11px] leading-relaxed text-zinc-600">
-                  The full ascendancy, with every notable and path passive. Gold nodes
-                  are the four this build takes; the lab cards under the circle say when
-                  each one becomes available.
+                  The full ascendancy, with every notable and path passive. This build’s
+                  authored final choices are listed below; checkpoint-specific allocations
+                  are not available in the current evidence, so the topology stays neutral.
                 </p>
                 <div className="mt-3">
                   <AscendancyPanel
                     ascendancyId={build.ascendancyId}
-                    selected={build.ascendancyOrder}
+                    selected={[]}
                   />
                 </div>
               </section>
