@@ -5,7 +5,7 @@
 # Phase: Endgame - Strict
 # League: Covens
 # Presets: d91f91280365
-# Rules: 101 - Base types: 63
+# Rules: 105 - Base types: 63
 # Base data: RePoE 1d825f53356023dee0fbb3ec23d94057da8fe0ac (4f01123d)
 # Generated at https://exilefoundry.app/
 # Not affiliated with or endorsed by Grinding Gear Games.
@@ -644,10 +644,54 @@ Show
 Hide
     Class == "Skill Gems" "Support Gems"
 
-# Gold - stacks of 100+
+# Gold - all stacks in areas 1-10
 Show
     BaseType == "Gold"
-    StackSize >= 100
+    AreaLevel >= 1
+    AreaLevel <= 10
+    SetFontSize 34
+    SetTextColor 217 178 106 255
+    SetBorderColor 217 178 106 255
+    SetBackgroundColor 58 42 0 255
+
+# Gold - stacks of 11+
+Show
+    BaseType == "Gold"
+    AreaLevel >= 11
+    AreaLevel <= 30
+    StackSize >= 11
+    SetFontSize 34
+    SetTextColor 217 178 106 255
+    SetBorderColor 217 178 106 255
+    SetBackgroundColor 58 42 0 255
+
+# Gold - stacks of 21+
+Show
+    BaseType == "Gold"
+    AreaLevel >= 31
+    AreaLevel <= 60
+    StackSize >= 21
+    SetFontSize 34
+    SetTextColor 217 178 106 255
+    SetBorderColor 217 178 106 255
+    SetBackgroundColor 58 42 0 255
+
+# Gold - stacks of 51+
+Show
+    BaseType == "Gold"
+    AreaLevel >= 61
+    AreaLevel <= 75
+    StackSize >= 51
+    SetFontSize 34
+    SetTextColor 217 178 106 255
+    SetBorderColor 217 178 106 255
+    SetBackgroundColor 58 42 0 255
+
+# Gold - stacks of 251+
+Show
+    BaseType == "Gold"
+    AreaLevel >= 76
+    StackSize >= 251
     SetFontSize 34
     SetTextColor 217 178 106 255
     SetBorderColor 217 178 106 255
