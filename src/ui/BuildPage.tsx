@@ -35,6 +35,10 @@ import { APP_VERSION } from '../version.ts';
 import Tooltip from './Tooltip.tsx';
 import BuildGemTooltipFacts from './BuildGemTooltipFacts.tsx';
 import { PageHeading } from './PageHeading.tsx';
+
+export function buildHeaderEyebrow(build: Pick<Build, 'class' | 'mainSkill'>): string {
+  return `${build.class} / ${build.mainSkill}`;
+}
 import Poe2GuidesPage from './poe2/Poe2GuidesPage.tsx';
 import { pageGame } from './siteHeaderNavigation.ts';
 
@@ -291,7 +295,7 @@ function Poe1BuildPage() {
                   </figcaption>
                 </figure>
                 <PageHeading
-                  eyebrow={`${build.class} / {build.mainSkill}`}
+                  eyebrow={buildHeaderEyebrow(build)}
                   title={build.name}
                 />
                 {catalogueEntry?.chips && <BuildChips chips={catalogueEntry.chips} />}
