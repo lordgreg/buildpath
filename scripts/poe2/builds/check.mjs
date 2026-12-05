@@ -65,9 +65,7 @@ export async function checkPoe2Seeds({
         !same(ids, report.checkpoints.map((step) => step.id))) {
       throw new Error(`${file}: checkpoint inputs and report must cover every authored step exactly once`);
     }
-    // Historical reports keep their original status; only new verification
-    // runs emit "measured". Status never certifies performance.
-    if (!['measured', 'pass', 'uncalibrated', 'draft'].includes(report.status) ||
+    if (!['measured', 'draft'].includes(report.status) ||
         report.seedSha256 !== sha256(seedBytes) || report.inputSha256 !== sha256(inputBytes) ||
         report.patchHash !== facts.patchHash ||
         report.gameVersion !== contract.approval.gameVersion || report.pobCommit !== contract.commit) {

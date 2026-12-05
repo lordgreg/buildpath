@@ -15,13 +15,13 @@ export type Poe2ProgressionValidation =
 
 export interface Poe2ProgressionValidationOptions {
   registry: ScopeObligationRegistry;
-  /** PoE 2-owned legality, calibration and playable-state checks. */
+  /** PoE 2-owned legality and playable-state checks. */
   adapter: ProgressionAdapter;
 }
 
 /**
  * Adapts authored PoE 2 states and transitions to the shared progression contract.
- * The PoE 2 adapter is mandatory: this module does not infer legality or calibration.
+ * The PoE 2 adapter is mandatory: this module does not infer game-specific legality.
  */
 function validatePoe2ProgressionInternal(
   value: unknown,

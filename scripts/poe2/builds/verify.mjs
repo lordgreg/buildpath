@@ -61,9 +61,9 @@ export function validateMeasuredTreeEvidence({ file, seed, measuredCheckpoints, 
   return result;
 }
 
-// PoB2's source-derived player-progress estimate is not evidence that the game
-// awarded the points needed by a checkpoint. Do not let passing measurements
-// or gates silently turn that unknown into production eligibility.
+// Check independently verifiable point-budget correctness. Unknown trial
+// acquisition timing remains an explicit player-facing condition, not a
+// performance or publication blocker.
 export function productionLegalityBlockers(checkpoints, seed = null) {
   const blockers = [];
   const hasAscendancyPoints = checkpoints.some((checkpoint) =>
@@ -84,14 +84,6 @@ export function productionLegalityBlockers(checkpoints, seed = null) {
       if (accounting?.gameLegality !== 'established') {
         blockers.push(`${checkpoint.id}: weapon-set passive-point legality is not established`);
       }
-    }
-    if ((accounting?.counts?.secondaryAscendancy ?? 0) > 0 &&
-        accounting?.secondaryAscendancyTrialAwards !== 'established') {
-      blockers.push(`${checkpoint.id}: secondary ascendancy trial award timing is not established`);
-    }
-    if ((accounting?.counts?.ascendancy ?? 0) > 0 &&
-        accounting?.ascendancyTrialAwards !== 'established') {
-      blockers.push(`${checkpoint.id}: ascendancy trial award timing is not established`);
     }
     if ([
       accounting?.modifiers?.extraPoints,

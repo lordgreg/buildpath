@@ -86,12 +86,12 @@ const allSigned = records({
 });
 
 interface BuildSnapshot {
-  gates?: Record<string, { pass: boolean }>;
+  measurements?: Record<string, { metrics: Record<string, number> }>;
   guide?: { summary?: { status?: string } };
   ratingEvidence?: BuildRatingEvidence;
 }
 
-/** Mirrors the callers: guide status and signed claims decide, gates do not. */
+/** Mirrors the callers: guide status and signed claims decide, measurements do not. */
 function publishInput(build: BuildSnapshot): PublishInput {
   return {
     guideStatus: build.guide?.summary?.status,
@@ -128,7 +128,7 @@ describe('publish status', () => {
     ).toBe('verified');
   });
 
-  it('publishes a signed guide whose build has no performance gate results yet', () => {
+  it('publishes a signed guide whose build has no measurements yet', () => {
     expect(
       buildPublishStatus(
         publishInput({
@@ -139,11 +139,11 @@ describe('publish status', () => {
     ).toBe('verified');
   });
 
-  it('publishes a signed guide even when a performance gate failed', () => {
+  it('publishes a signed guide independently of low measured performance', () => {
     expect(
       buildPublishStatus(
         publishInput({
-          gates: { 'maps-red': { pass: false } },
+          measurements: { 'maps-red': { metrics: { dps: 1 } } },
           guide: { summary: { status: 'signed' } },
           ratingEvidence: allSigned,
         }),
@@ -151,12 +151,12 @@ describe('publish status', () => {
     ).toBe('verified');
   });
 
-  it('does not accept gate results as publication input', () => {
+  it('does not accept measurements as publication input', () => {
     const input: PublishInput = {
       guideStatus: 'signed',
       records: allSigned,
-      // @ts-expect-error performance gates are evidence, not publication input
-      gates: { 'maps-red': { pass: false } },
+      // @ts-expect-error performance measurements are evidence, not publication input
+      measurements: { 'maps-red': { metrics: { dps: 1 } } },
     };
     expect(buildPublishStatus(input)).toBe('verified');
   });

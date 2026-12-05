@@ -810,7 +810,7 @@ export function BuildGuide({
               <Poe2StageDamageSummary build={build} />
               {build.evidence.status === 'draft' ? (
                 <p role="status" className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs leading-relaxed text-amber-200">
-                  Uncalibrated draft · local review only · not in the verified catalogue
+                  Draft · local review only · not in the verified catalogue
                 </p>
               ) : (
                 <p className="mt-2 text-[11px] text-zinc-500">

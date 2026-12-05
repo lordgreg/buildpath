@@ -44,6 +44,7 @@ test('legacy booleans and placeholder code cannot publish a build', async () => 
     await mkdir(verificationDir);
     const seed = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
     seed.lifecycle = 'draft';
+    seed.presentation = { ascendancyOrder: ['12', '13'] };
     const seedBytes = `${JSON.stringify(seed, null, 2)}\n`;
     await writeFile(join(seedsDir, `${seed.id}.json`), seedBytes);
     const { createHash } = await import('node:crypto');
@@ -68,6 +69,17 @@ test('legacy booleans and placeholder code cannot publish a build', async () => 
     assert.equal(first.artifacts[0].evidence.status, 'draft');
     assert.deepEqual(first.artifacts[0].evidence.checkpoints, []);
     assert.equal('oracleSha256' in first.artifacts[0].evidence, false);
+    assert.deepEqual(first.artifacts[0].ascendancyAllocation, {
+      version: 1,
+      ascendancy: seed.ascendancy,
+      orderedNodeIds: ['12', '13'],
+      checkpoints: [{
+        id: 'campaign',
+        pointCount: 0,
+        allocatedNodeIds: [],
+        awardAvailability: 'unknown',
+      }],
+    });
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
@@ -296,7 +308,6 @@ test('draft and production seeds coexist without draft verification processing p
     const draft = await readJson('src/poe2/builds/seeds/spark-sorceress-chronomancer-draft.json');
     const production = await readJson('scripts/poe2/builds/fixtures/valid-campaign.json');
     production.progression.forEach((step) => {
-      step.gates = [{ metric: 'life', minimum: 1 }];
       step.expectedNodeIds = [];
       step.expectedWeaponSetAssignments = [];
       step.pobCode = 'placeholder';

@@ -272,71 +272,43 @@ test('draft measurement checks pinned code identity and loadout without evaluati
   }
 });
 
-test('production verification blocks unknown game point awards after measuring checkpoints', async () => {
-  const { temp, seedsDir, inputsDir, reportsDir, checkCode } = await prepareDraftBundle((seed) => {
-    seed.lifecycle = 'production';
-    for (const step of seed.progression) {
-    }
-  });
-  try {
-    await assert.rejects(
-      verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir, checkCode }),
-      /production legality is not established: .*campaign-level-42: ascendancy trial award timing is not established/,
-    );
-    assert.deepEqual(productionLegalityBlockers([
-      {
-        id: 'known-unascended',
-        pointAccounting: {
-          observedLevel: 42,
-          gameLegality: 'established',
-          ascendancyTrialAwards: 'unknown',
-          counts: { ordinary: 41, ascendancy: 0, weaponSet1: 0, weaponSet2: 0 },
-        },
-      },
-    ]), []);
-    assert.deepEqual(productionLegalityBlockers([
-      {
-        id: 'weapon-set-unknown',
-        pointAccounting: {
-          observedLevel: 42,
-          gameLegality: 'not-established',
-          counts: { ordinary: 41, ascendancy: 0, weaponSet1: 1, weaponSet2: 0 },
-        },
-      },
-    ]), ['weapon-set-unknown: weapon-set passive-point legality is not established']);
-    assert.deepEqual(productionLegalityBlockers([
-      {
-        id: 'secondary-ascendancy-unknown',
-        pointAccounting: {
-          observedLevel: 42,
-          gameLegality: 'not-established',
-          counts: { ordinary: 41, ascendancy: 0, secondaryAscendancy: 1 },
-        },
-      },
-      {
-        id: 'modified-point-budget-unknown',
-        pointAccounting: {
-          observedLevel: 42,
-          gameLegality: 'not-established',
-          modifiers: { extraPoints: 1, extraWeaponSetPoints: 0, weaponSetPassivePoints: 0 },
-          counts: { ordinary: 41, ascendancy: 0 },
-        },
-      },
-    ]), [
-      'secondary-ascendancy-unknown: secondary ascendancy trial award timing is not established',
-      'modified-point-budget-unknown: modified passive-point legality is not established',
-    ]);
-    assert.deepEqual(productionLegalityBlockers([{
-      id: 'ascendancy-without-order',
-      pointAccounting: {
-        observedLevel: 3,
-        ascendancyTrialAwards: 'established',
-        counts: { ordinary: 2, ascendancy: 2 },
-      },
-    }]), ['ascendancy award order with major-notable milestones is not established']);
-  } finally {
-    await rm(temp, { recursive: true, force: true });
-  }
+test('unknown trial timing is recorded, not treated as a production legality blocker', () => {
+  const checkpoints = [{
+    id: 'chronomancer-first-award',
+    pointAccounting: {
+      observedLevel: 42,
+      gameLegality: 'not-established',
+      ascendancyTrialAwards: 'unknown',
+      counts: { ordinary: 41, ascendancy: 2, weaponSet1: 0, weaponSet2: 0 },
+    },
+  }];
+  const seed = { presentation: { ascendancyOrder: ['54194', '10987'] } };
+  assert.deepEqual(productionLegalityBlockers(checkpoints, seed), []);
+  assert.deepEqual(productionLegalityBlockers([{
+    id: 'weapon-set-unknown',
+    pointAccounting: {
+      observedLevel: 42,
+      gameLegality: 'not-established',
+      counts: { ordinary: 41, ascendancy: 0, weaponSet1: 1, weaponSet2: 0 },
+    },
+  }]), ['weapon-set-unknown: weapon-set passive-point legality is not established']);
+  assert.deepEqual(productionLegalityBlockers([{
+    id: 'modified-point-budget-unknown',
+    pointAccounting: {
+      observedLevel: 42,
+      gameLegality: 'not-established',
+      modifiers: { extraPoints: 1, extraWeaponSetPoints: 0, weaponSetPassivePoints: 0 },
+      counts: { ordinary: 41, ascendancy: 0 },
+    },
+  }]), ['modified-point-budget-unknown: modified passive-point legality is not established']);
+  assert.deepEqual(productionLegalityBlockers([{
+    id: 'ascendancy-without-order',
+    pointAccounting: {
+      observedLevel: 3,
+      ascendancyTrialAwards: 'established',
+      counts: { ordinary: 2, ascendancy: 2 },
+    },
+  }]), ['ascendancy award order with major-notable milestones is not established']);
 });
 
 test('measured Spark guide tree matches each ordered two-point notable award', () => {

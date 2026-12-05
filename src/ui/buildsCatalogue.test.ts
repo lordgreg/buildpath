@@ -35,7 +35,7 @@ function build(
     class?: BuildIndexEntry['class'];
     medal?: BuildIndexEntry['medal'];
     chips?: BuildChip[];
-    measurements?: BuildStepSummary[];
+    measuredSteps?: BuildStepSummary[];
     verifiedAt?: string;
     name?: string;
   } = {},
@@ -52,7 +52,7 @@ function build(
     seedHash: id,
     medal: options.medal,
     chips: options.chips ?? [{ label: 'SSF', kind: 'ssf' }],
-    measurements: options.measurements,
+    measuredSteps: options.measuredSteps,
     verifiedAt: options.verifiedAt,
   };
 }
@@ -203,21 +203,21 @@ describe('catalogue order', () => {
       name: 'Alpha',
       class: 'Witch',
       medal: 'B',
-      measurements: dpsSteps(20_000),
+      measuredSteps: dpsSteps(20_000),
       verifiedAt: '2026-11-26T18:00:00.000Z',
     }),
     build('b', {
       name: 'Bravo',
       class: 'Templar',
       medal: 'S',
-      measurements: dpsSteps(90_000),
+      measuredSteps: dpsSteps(90_000),
       verifiedAt: '2026-11-26T19:00:00.000Z',
     }),
     build('c', {
       name: 'Charlie',
       class: 'Ranger',
       medal: 'A',
-      measurements: dpsSteps(50_000),
+      measuredSteps: dpsSteps(50_000),
       verifiedAt: '2026-11-26T17:00:00.000Z',
     }),
   ];
@@ -231,7 +231,7 @@ describe('catalogue order', () => {
     expect(sortBuilds(builds, 'dps', 'desc').map((b) => b.id)).toEqual(['b', 'c', 'a']);
     expect(sortBuilds(builds, 'dps', 'asc').map((b) => b.id)).toEqual(['a', 'c', 'b']);
     const noRed = build('d', {
-      measurements: [
+      measuredSteps: [
         { id: 'until-12', level: 12, dps: 90 },
         { id: 'pinnacle', level: 96, dps: 9_000 },
       ],
@@ -241,14 +241,14 @@ describe('catalogue order', () => {
 
   it('finds a checkpoint by band before falling back to a legacy id', () => {
     const migrated = build('e', {
-      measurements: [
+      measuredSteps: [
         { id: 'maps-red', level: 90, dps: 50_000, band: 'maps-red' },
         { id: 'endgame-pinnacle', level: 96, dps: 90_000, band: 'pinnacle' },
       ],
     });
     expect(catalogueStep(migrated, 'pinnacle')?.id).toBe('endgame-pinnacle');
     const legacy = build('f', {
-      measurements: [{ id: 'pinnacle', level: 96, dps: 90_000 }],
+      measuredSteps: [{ id: 'pinnacle', level: 96, dps: 90_000 }],
     });
     expect(catalogueStep(legacy, 'pinnacle')?.id).toBe('pinnacle');
   });

@@ -8,6 +8,7 @@ import { validatePoe2Build } from './validate.mjs';
 import { verifyPoe2Seeds } from './verify.mjs';
 import { holdPipelineLock } from '../../builds/lock.mjs';
 import { validatePoe2PatchFacts } from './patch-facts.mjs';
+import { createPoe2AscendancyAllocationContract } from '../../../src/poe2/builds/ascendancy-allocation.ts';
 import { validHumanEvidence } from './human-evidence.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -212,8 +213,17 @@ export async function compilePoe2Seeds({
           JSON.stringify(checkpoint.weaponSetAssignments) === JSON.stringify(step.expectedWeaponSetAssignments) &&
           checkpoint.codeSha256 === sha256(Buffer.from(checkpoint.pobCode));
       });
+    const ascendancyOrder = seed.presentation?.ascendancyOrder;
+    const ascendancyAllocation = Array.isArray(ascendancyOrder)
+      ? createPoe2AscendancyAllocationContract({
+          ascendancy: seed.ascendancy,
+          orderedNodeIds: ascendancyOrder,
+          checkpoints: report.checkpoints ?? [],
+        })
+      : undefined;
     const artifact = {
       ...seed,
+      ...(ascendancyAllocation ? { ascendancyAllocation } : {}),
       evidence: {
         gameVersion: contract.approval.gameVersion,
         pobVersion: contract.approval.pobVersion,

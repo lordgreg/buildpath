@@ -17,7 +17,6 @@ import { deflateSync, inflateSync } from 'node:zlib';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
-import { evaluateGate as evaluateGatePure } from '../../src/core/builds/gates.ts';
 import { bandFor as bandForPure, resolveMeasuredStep } from '../../src/core/builds/steps.ts';
 import {
   notableTargetPriorities,
@@ -40,7 +39,6 @@ export const budgets = readYaml(resolve(seedsDir, 'gear/budgets.yaml'));
 export const profileDefs = readYaml(resolve(seedsDir, 'gear/profiles.yaml'));
 export const eldritchDefs = readYaml(resolve(seedsDir, 'gear/eldritch.yaml'));
 export const checkpoints = readYaml(resolve(seedsDir, 'config/checkpoints.yaml'));
-export const gates = readYaml(resolve(root, 'scripts/builds/gates.yaml'));
 // Gems the published level-90 builds cannot equip. The verifier fails on any
 // unmet requirement that is not listed here, and on a listed gem that is no
 // longer short, so the list can only shrink. See the file's own comment.
@@ -48,28 +46,6 @@ export const gemAttributeExceptions = readYaml(
   resolve(seedsDir, 'config/gem-attribute-exceptions.yaml'),
 );
 
-/**
- * Hash only the thresholds, never the `calibrated` flag: flipping the flag is
- * the result of a green calibration, not a reason to invalidate its report.
- */
-/**
- * Hash the thresholds and the checkpoint inputs they are measured against.
- * Quality, gem caps, levels and budgets are part of the test condition: moving
- * them changes a must-pass result, so the calibration report must invalidate.
- */
-export function gateThresholdsHash() {
-  return createHash('sha256')
-    .update(
-      JSON.stringify({
-        resistanceFloor: gates.resistanceFloor,
-        checkpoints: gates.checkpoints,
-        profiles: gates.profiles ?? {},
-        checkpointConfig: checkpoints,
-      }),
-    )
-    .digest('hex')
-    .slice(0, 12);
-}
 export const knownBases = new Set(
   JSON.parse(
     readFileSync(resolve(root, 'src/core/data/known-base-types.json'), 'utf8'),
@@ -343,19 +319,6 @@ export async function runOracle(spec, { xmlOut } = {}) {
   writeFileSync(specPath, JSON.stringify(spec, null, 2));
   if (process.env.ORACLE === 'spawn') return runOracleSpawn(specPath, xmlOut);
   return oracleServer().run(`${specPath}\t${xmlOut ?? '-'}`);
-}
-
-export function gateThresholds(checkpoint, profile = 'standard') {
-  // A measured sub-step applies the thresholds of the checkpoint band it sits
-  // in, so adding a step never invents a bar of its own (D37).
-  const band = typeof checkpoint === 'string' ? checkpoint : (checkpoint.band ?? checkpoint.id);
-  const base = gates.checkpoints[band];
-  const overlay = profile === 'standard' ? undefined : gates.profiles?.[profile]?.[band];
-  return overlay ? { ...base, ...overlay } : base;
-}
-
-export function evaluateGate(checkpoint, metrics, profile = 'standard') {
-  return evaluateGatePure(metrics, gateThresholds(checkpoint, profile), 0);
 }
 
 /** PoB drops unparseable item lines silently, so compare against what we wrote. */

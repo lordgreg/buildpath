@@ -182,15 +182,15 @@
         ]
       },
       "endgame-level-90": {
-        "label": "Level 90",
-        "goal": "Complete the remaining trial award sets, then upgrade Spark to level 20 at character level 90 and 157 Intelligence.",
+        "label": "Level 90 min-max",
+        "goal": "Use this aspirational min-max target only after all four trial award sets; upgrade Spark to level 20 at character level 90 and 157 Intelligence.",
       "changes": [
         "With the third award set, add Skill Speed and Area of Effect plus the Quicksand Hourglass notable.",
         "With the fourth, add Area of Effect and the Inevitability notable.",
         "Spend the final ordinary points for 89 total, and upgrade Spark only when both requirements are met."
       ],
       "nextActions": [
-        "Treat the level-90 setup as an aspirational measured snapshot: actual trial rewards, item availability and gem acquisition are not established by PoB2.",
+          "Treat the level-90 setup as an aspirational min-max target, not a starter requirement or proven best-in-slot claim: actual trial rewards, item availability and gem acquisition are not established by PoB2.",
         "For more cast speed and measured Spark damage, the bounded comparison favors Chronomancer; choose Stormweaver instead if its lower modeled mana spend better suits your playstyle. Defensive measurements were identical in that comparison.",
         "For a mana-regeneration upgrade, prioritize a usable wand with mana regeneration; the recorded same-setup comparison improved regeneration without changing measured damage or defense."
       ],

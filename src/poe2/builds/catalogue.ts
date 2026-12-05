@@ -1,4 +1,9 @@
 import type { Poe2ProgressionTransition, Poe2RespecEvidence } from './types.ts';
+import type { Poe2AscendancyAllocationContract } from './ascendancy-allocation.ts';
+export type {
+  Poe2AscendancyAllocationCheckpoint,
+  Poe2AscendancyAllocationContract,
+} from './ascendancy-allocation.ts';
 
 export const POE2_PRODUCTION_VERSION = '0.5.0';
 export const POE2_POB_COMMIT = '7d6f530cbdab20389ff8bc6ba97a37ac27f74e41';
@@ -41,7 +46,7 @@ export interface Poe2Presentation {
   cons?: readonly { text: string; weight?: 1 | 2 | 3 }[];
   playNotes?: { leveling?: string; maps?: string; bossing?: string };
   /** Authored spending order for ascendancy nodes, as PoB2 node ids. */
-  ascendancyOrder?: readonly string[];
+  ascendancyOrder?: Poe2AscendancyAllocationContract['orderedNodeIds'];
   steps?: Readonly<Record<string, {
     label?: string;
     goal?: string;
@@ -66,6 +71,11 @@ export interface Poe2BuildArtifact {
   id: string;
   name: string;
   presentation?: Poe2Presentation;
+  /**
+   * Shared Window 1/Window 2 contract. It is derived from the authored order
+   * and exact checkpoint evidence; it never supplies tree topology.
+   */
+  ascendancyAllocation?: Poe2AscendancyAllocationContract;
   scope?: 'campaign' | 'campaign-to-endgame' | 'endgame' | 'single-state';
   acquisitionMode?: 'league-start' | 'trade' | 'any';
   class: string;

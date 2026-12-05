@@ -75,12 +75,12 @@ afterEach(() => {
 });
 
 describe('PoE 2 checkpoint evidence rendering', () => {
-  it('rejects pre-migration measurements whose exact seed binding is stale', async () => {
+  it('accepts current draft measurements and rejects stale exact seed bindings', async () => {
     const valid = await validateDraftGuideEvidence(
       draftSeed, draftReport, draftInputs, rawDraftSeed, rawDraftReport, rawDraftInputs,
       draftIndex.patchHash,
     );
-    expect(valid).toEqual({ ok: false, reason: 'Draft report does not match the current seed.' });
+    expect(valid.ok).toBe(true);
 
     const stale = await validateDraftGuideEvidence(
       draftSeed,
@@ -99,7 +99,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     );
     expect(wrongPatch).toEqual({
       ok: false,
-      reason: 'Draft report does not match the current seed.',
+      reason: 'Draft report does not match the pinned patch facts or verification inputs.',
     });
 
     const alteredReport = structuredClone(draftReport);
@@ -119,16 +119,17 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     );
     expect(mismatchedInput).toEqual({
       ok: false,
-      reason: 'Draft report does not match the current seed.',
+      reason: 'Draft checkpoint "character-level-1" measurement input does not match its PoB2 code.',
     });
   });
 
-  it('withholds Spark measurements until the migrated seed is remeasured', async () => {
+  it('renders Spark measurements as draft evidence without promoting the seed', async () => {
     const validated = await validateDraftGuideEvidence(
       draftSeed, draftReport, draftInputs, rawDraftSeed, rawDraftReport, rawDraftInputs,
       draftIndex.patchHash,
     );
-    expect(validated).toEqual({ ok: false, reason: 'Draft report does not match the current seed.' });
+    expect(validated.ok).toBe(true);
+    if (validated.ok) expect(validated.build.evidence.status).toBe('draft');
     const catalogue = await selectVerifiedPoe2Builds(
       draftIndex as unknown as Poe2BuildIndex,
       {},

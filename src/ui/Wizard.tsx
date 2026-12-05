@@ -930,7 +930,7 @@ function Poe1Wizard({
                 )}
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   {buildOptions.map((entry) => {
-                    const damage = entry.measurements?.length
+                    const damage = entry.measuredSteps?.length
                       ? `${dpsLabel(catalogueDps(entry))} red-map DPS`
                       : 'not measured';
                     return (

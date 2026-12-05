@@ -162,7 +162,6 @@ export function buildCatalogueIndex(builds) {
       status: build.status,
       seedHash: build.seedHash,
       editorialHash: editorialHashById.get(build.id),
-      ...(build.pipeline ? { calibrated: build.pipeline.calibrated } : {}),
       ...(build.pipeline?.checkedAt ? { verifiedAt: build.pipeline.checkedAt } : {}),
       ...(build.stale ? { stale: build.stale } : {}),
       ...(build.ratings ? { ratings: build.ratings } : {}),
@@ -175,12 +174,12 @@ export function buildCatalogueIndex(builds) {
       chips: chipsFor(build),
       // The catalogue page reads the index only (no per-build fetch), so each
       // measured damage travels with it; no performance verdict is published.
-      ...(build.gates
+      ...(build.measurements
         ? {
-            measurements: Object.entries(build.gates).map(([id, gate]) => ({
+            measuredSteps: Object.entries(build.measurements).map(([id, measurement]) => ({
               id,
-              level: gate.level,
-              dps: gate.metrics.dps,
+              level: measurement.level,
+              dps: measurement.metrics.dps,
               ...(stepBand(build, id) ? { band: stepBand(build, id) } : {}),
             })),
           }
