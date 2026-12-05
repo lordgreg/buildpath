@@ -65,6 +65,16 @@ async function flushPromises() {
   return new Promise((resolve) => setTimeout(resolve, 50));
 }
 
+/** Wait for the asynchronous PoB2 decoder to render, not a fixed CI-dependent delay. */
+async function waitForStageText(host: Element, expected: string) {
+  for (let attempt = 0; attempt < 60 && !host.textContent?.includes(expected); attempt++) {
+    await act(async () => {
+      await flushPromises();
+    });
+  }
+  expect(host.textContent).toContain(expected);
+}
+
 async function sha256(text: string): Promise<string> {
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
@@ -203,7 +213,8 @@ describe('PoE 2 checkpoint evidence rendering', () => {
       await flushPromises();
     });
     const stage = host.querySelector('[aria-labelledby="stage-content-heading"]');
-    expect(stage?.textContent).toContain('Frigid Wand');
+    expect(stage).not.toBeNull();
+    await waitForStageText(stage!, 'Frigid Wand');
     expect(stage?.textContent).toContain('157 required · 172 measured');
     expect(stage?.textContent).toContain('+3 to Level of all Spell Skills');
     expect(stage?.textContent).toContain('Ascendancy fixture');
