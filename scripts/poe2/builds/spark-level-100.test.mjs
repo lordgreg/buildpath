@@ -56,14 +56,16 @@ test('Spark starts at level 9 and models the next gem-level breakpoint at charac
   assert.equal(measuredNext.measurements.hitDps, 16.35);
   assert.equal(assessOrdinaryPointLegality(10, next.state.fields.ordinaryPassivePoints).status, 'pass');
 
+  const utilityGemLevels = { 36: 10, 42: 11, 66: 13, 75: 17, 90: 20, 100: 20 };
   for (const stage of seed.progression.slice(2)) {
     const stageReport = report.checkpoints.find(({ id: stepId }) => stepId === stage.id);
     const stageXml = inflateSync(Buffer.from(stage.pobCode, 'base64url')).toString('utf8');
+    const utilityLevel = utilityGemLevels[stage.state.fields.characterLevel];
     assert.ok(stage.expectedGemNames.includes('Flame Wall'), `${stage.id} includes Flame Wall`);
     assert.ok(stage.expectedGemNames.includes('Arctic Armour'), `${stage.id} includes Arctic Armour`);
     assert.equal(stage.state.fields.spiritReservationsEnabled, true);
-    assert.match(stageXml, /nameSpec="Flame Wall"/);
-    assert.match(stageXml, /nameSpec="Arctic Armour"/);
+    assert.match(stageXml, new RegExp(`nameSpec="Flame Wall" level="${utilityLevel}"`));
+    assert.match(stageXml, new RegExp(`nameSpec="Arctic Armour" level="${utilityLevel}"`));
     assert.equal(stageReport.measurements.spirit, 100);
     assert.equal(stageReport.measurements.unreservedSpirit, 70);
   }

@@ -139,7 +139,8 @@ evidence.
 
 - From level 36, Spark checkpoints include Flame Wall for projectile support and
   Arctic Armour as a defensive Spirit skill. Flame Wall gem levels are capped
-  to the checkpoint's character-level and Intelligence requirements.
+  to the checkpoint's character-level and Intelligence requirements; both
+  utility skills progress at gem levels 10/11/13/17/20.
 - Arctic Armour reserves 30 of the measured 100 Spirit, leaving 70 unreserved.
   The pinned oracle checks actual gem/equipment character levels and attributes;
   PoB2 draft verification passes every authored checkpoint.

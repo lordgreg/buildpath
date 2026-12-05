@@ -220,10 +220,11 @@ the historical source audit above or establish live-client availability.
   Amulet brings Intelligence to 25.
 - From level 36, the measured setup includes Flame Wall as a separate active
   projectile utility and Arctic Armour as a separate defensive skill. Flame
-  Wall's level is bounded by the checkpoint's character-level and Intelligence
-  requirements. Arctic Armour reserves 30 of the modeled 100 Spirit, leaving
-  70 unreserved. Pinned PoB2 verification checks each enabled gem's character
-  level and attributes; unavailable gem acquisition remains conditional.
+  Wall and Arctic Armour progress at gem levels 10/11/13/17/20, bounded by the
+  checkpoint's character-level and Intelligence requirements. Arctic Armour
+  reserves 30 of the modeled 100 Spirit, leaving 70 unreserved. Pinned PoB2
+  verification checks each enabled gem's character level and attributes;
+  unavailable gem acquisition remains conditional.
 - Exact 0.5.0 Uncut Skill Gem reward, vendor, drop, or first-access timing for
   Spark, Flame Wall, or Arctic Armour remains unknown. Until Spark is actually
   offered, use the equipped weapon's basic attack; do not infer availability
