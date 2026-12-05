@@ -20,6 +20,7 @@ import BuildIntroduction from './BuildIntroduction.tsx';
 import SiteHeader from './SiteHeader.tsx';
 import SiteFooter from './SiteFooter.tsx';
 import TreeThumbnail from './TreeThumbnail.tsx';
+import { useOfficialTreeArtwork } from './assets/officialTreeArtwork.ts';
 import WickermanPanel, { wickermanPhase } from './WickermanPanel.tsx';
 import StepPlanPanel from './StepPlanPanel.tsx';
 import FeedbackPanel from './FeedbackPanel.tsx';
@@ -154,6 +155,7 @@ const SECTION_IDS = [
 ] as const;
 
 function Poe1BuildPage() {
+  const treeArt = useOfficialTreeArtwork('poe1-passive');
   const [id, setId] = useState(currentId);
   const [stepOverride, setStepOverride] = useState<string | null>(
     () => hashParam('step'),
@@ -416,6 +418,7 @@ function Poe1BuildPage() {
                       previousTree={gate.pass ? comparisonTree?.tree : undefined}
                       label={measuredStep ? stepRangeLabel(measuredStep) : step}
                       route={build.tree?.route?.[gateKey]}
+                      treeArt={treeArt}
                     />
                   </div>
                 </section>

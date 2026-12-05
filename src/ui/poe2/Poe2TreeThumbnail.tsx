@@ -3,6 +3,7 @@ import Tooltip from '../Tooltip.tsx';
 import { stepRoute, type StepRoute } from '../../core/builds/tree-route.ts';
 import TreeRouteList, { limbColour } from '../build/TreeRouteList.tsx';
 import TreeSprite, { type TreeSpriteFrame } from '../assets/TreeSprite.tsx';
+import { useOfficialTreeArtwork } from '../assets/officialTreeArtwork.ts';
 import {
   fitTreeView,
   panTreeView,
@@ -150,6 +151,7 @@ export function Poe2AscendancyPanel({
   order?: readonly string[];
   pointCap?: number;
 }) {
+  const treeArt = useOfficialTreeArtwork('poe2-passive');
   const [nodes, setNodes] = useState<readonly TreeNodeGeometry[]>();
   const [edges, setEdges] = useState<TreeGeometry['edges']>([]);
   const [loadError, setLoadError] = useState(false);
@@ -265,10 +267,20 @@ export function Poe2AscendancyPanel({
             const allocated = selected.has(node.id) && node.id !== start?.id;
             const size = Math.max(bounds.maxX - bounds.minX, bounds.maxY - bounds.minY) *
               (node.keystone ? 0.018 : node.notable ? 0.014 : 0.009);
+            const art = treeArt?.(node.id, allocated);
             return (
               <g key={node.id}>
+                {art && (
+                  <TreeSprite
+                    frame={art}
+                    centerX={node.x!}
+                    centerY={node.y!}
+                    displayWidth={Math.max(art.width, size * 2.2)}
+                    displayHeight={Math.max(art.height, size * 2.2)}
+                  />
+                )}
                 <circle cx={node.x!} cy={node.y!} r={size}
-                  fill={allocated ? '#d4a84f' : '#52525b'}
+                  fill={art ? 'none' : allocated ? '#d4a84f' : '#52525b'}
                   stroke={allocated ? '#fef3c7' : '#a1a1aa'}
                   strokeWidth={size * 0.25}>
                   <title>{displayName(node)}{node.stats.length ? ` — ${node.stats.join(', ')}` : ''}</title>

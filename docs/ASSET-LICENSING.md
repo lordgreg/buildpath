@@ -85,6 +85,22 @@ PoE 1/Atlas `data.json` embeds absolute `web.poecdn.com` URLs for sprite sheets,
 
 **Local cache and dev route:**
 
+After cloning the three official repositories at the pinned tags above, validate
+and import them with:
+
+```bash
+node scripts/assets/import-official-tree.mjs \
+  --source poe1-passive=/path/to/skilltree-export-3.30.0 \
+  --source poe1-atlas=/path/to/atlastree-export-3.30.0 \
+  --source poe2-passive=/path/to/poe2-skilltree-export-0.5.0
+EXILEFOUNDRY_OFFICIAL_ASSETS=1 npm run dev
+```
+
+Add `--check` to validate the pinned checkouts and current cache without writing.
+The client uses local node/spritesheet metadata only while both Vite development
+and the explicit environment switch are active; production and ordinary local
+development keep the existing neutral node visuals.
+
 ```text
 ${XDG_CACHE_HOME:-$HOME/.cache}/opencode/exilefoundry/official-assets/
   sources/

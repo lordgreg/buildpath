@@ -6,6 +6,7 @@ import {
   type Poe2DecodedGem,
 } from '../../core/poe2/pob-code.ts';
 import Poe2TreeThumbnail, { Poe2AscendancyPanel } from './Poe2TreeThumbnail.tsx';
+import { useOfficialTreeArtwork } from '../assets/officialTreeArtwork.ts';
 import Poe2GuideInventory from './Poe2GuideInventory.tsx';
 import Tooltip from '../Tooltip.tsx';
 import { copyText } from '../download.ts';
@@ -462,6 +463,7 @@ export function Poe2TreeComparison({
   onTreeSettled,
   labels,
 }: Poe2TreeComparisonProps) {
+  const treeArt = useOfficialTreeArtwork('poe2-passive');
   const comparable = checkpoints.filter((checkpoint) =>
     Array.isArray(checkpoint.allocatedNodeIds) && checkpoint.allocatedNodeIds!.length > 0,
   );
@@ -512,6 +514,7 @@ export function Poe2TreeComparison({
                 weaponSetAssignments={second.weaponSetAssignments}
                 label={`${labelFor(first.id)} to ${labelFor(second.id)} passive tree comparison`}
                 onSettled={onTreeSettled}
+                treeArt={treeArt}
               />
             </div>
           )}
@@ -655,6 +658,7 @@ export function Poe2StagePanel({
   ascendancy, ascendancyOrder, inflate, previousNodes, comparing, onToggleComparison,
   comparison, stageLabels, anchorId,
 }: Poe2StagePanelProps) {
+  const treeArt = useOfficialTreeArtwork('poe2-passive');
   const evidenceState = evidenceStateFor(step, checkpoint);
   const evidenceMessage = evidenceState === 'ready' ? null : EVIDENCE_MESSAGES[evidenceState];
   const codesMatch = evidenceState === 'ready';
@@ -781,6 +785,7 @@ export function Poe2StagePanel({
                 weaponSetAssignments={checkpoint?.weaponSetAssignments}
                 label={`${stageLabels?.get(step.id) ?? step.id} passive tree`}
                 onSettled={markTreeSettled}
+                treeArt={treeArt}
               />
             </div>
           ) : (

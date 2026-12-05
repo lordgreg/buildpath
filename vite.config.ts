@@ -119,6 +119,7 @@ export default defineConfig({
     __BUILD_ENV__: JSON.stringify(deployEnv),
     __COMMIT_SHA__: JSON.stringify(commitSha),
   },
+  envPrefix: ['VITE_', 'EXILEFOUNDRY_OFFICIAL_ASSETS'],
   build: {
     rollupOptions: {
       input: Object.fromEntries(
