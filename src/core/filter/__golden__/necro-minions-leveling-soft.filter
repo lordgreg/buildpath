@@ -1243,7 +1243,6 @@ Show
     SetTextColor 27 162 155 255
     SetBorderColor 27 162 155 255
     SetBackgroundColor 6 42 42 255
-    MinimapIcon 0 Cyan Hexagon
 
 # Scrolls - all stacks
 Show
