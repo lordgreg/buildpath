@@ -155,10 +155,10 @@ describe('PoE 2 candidate state', () => {
       phase: 'maps' as const,
       strictness: 'strict' as const,
       league: 'standard' as const,
-      theme: 'blue' as const,
+      theme: 'tokyo-night' as const,
     };
     const hash = encodePoe2CandidateHash(state);
-    expect(hash).toContain('league=standard&theme=blue');
+    expect(hash).toContain('league=standard&theme=tokyo-night');
     expect(validatePoe2CandidateState(state, catalogue)).toEqual(state);
     expect(validatePoe2CandidateState({ ...state, theme: 'violet' }, catalogue)).toBeNull();
   });

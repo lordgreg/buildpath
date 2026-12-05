@@ -4,12 +4,13 @@ import {
   poe2CandidateHeader,
   preparePoe2StarterFilter,
 } from '../../core/filter/poe2/starter.ts';
-import type { Poe2Rule } from '../../core/filter/poe2/types.ts';
+import type { Poe2Rule, Poe2StyleAction } from '../../core/filter/poe2/types.ts';
 import { getPoe2CandidateAppearance } from '../../core/filter/poe2/appearance.ts';
 import { poe2FilterFileName, validatePoe2ArtifactOwnership } from '../../sync/poe2File.ts';
 import { APP_VERSION } from '../../version.ts';
 import type { Poe2Evaluator, StyleFields } from '../demo/poe2/Poe2ClipboardView.tsx';
 import { describePoe2Selection } from './catalogue.ts';
+import { DEFAULT_THEME, themeColors } from '../../core/filter/themes.ts';
 import {
   POE2_LOCAL_CATALOGUE,
   POE2_LOCAL_CATALOGUE_IDS,
@@ -78,14 +79,18 @@ export function compileLocalPoe2Filter(input: {
   ) {
     return failure('The local build-filter fixture is not compatible with this candidate.');
   }
+  const defaultRuleColors = themeColors(state.theme ?? DEFAULT_THEME, 'fallback');
+  const defaultRuleStyles: Poe2StyleAction[] = [
+    { action: 'SetTextColor', values: [...(defaultRuleColors.textColor ?? [255, 255, 255, 255])] as [number, number, number, number] },
+    { action: 'SetBorderColor', values: [...(defaultRuleColors.borderColor ?? [255, 255, 255, 255])] as [number, number, number, number] },
+    { action: 'SetBackgroundColor', values: [...(defaultRuleColors.backgroundColor ?? [0, 0, 0, 255])] as [number, number, number, number] },
+  ];
   const custom: Poe2Rule[] = rules.validRules.map((rule) => ({
     action: 'Show',
     conditions: typeof rule.Class === 'string'
       ? [{ condition: 'Class', operator: '==', value: rule.Class }]
       : [{ condition: 'BaseType', operator: '==', value: rule.BaseType as string }],
-    styles: [...(getPoe2CandidateAppearance(rule.appearance) ?? [
-      { action: 'SetBorderColor', values: [0, 240, 190, 255] },
-    ])],
+    styles: [...(getPoe2CandidateAppearance(rule.appearance) ?? defaultRuleStyles)],
   }));
   const header = poe2CandidateHeader(APP_VERSION, POE2_PRESET_VERSION);
   const prepared = preparePoe2StarterFilter(
@@ -131,6 +136,9 @@ export function compileLocalPoe2Filter(input: {
       if (directive.action === 'MinimapIcon') style.minimapIcon = directive.values;
       if (directive.action === 'SetBorderColor' && directive.values.length === 4) {
         style.borderColor = directive.values;
+      }
+      if (directive.action === 'SetBackgroundColor' && directive.values.length === 4) {
+        style.backgroundColor = directive.values;
       }
       if (directive.action === 'SetTextColor' && directive.values.length === 4) {
         style.textColor = directive.values;

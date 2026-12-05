@@ -1,20 +1,9 @@
 import type { Poe2StyleAction } from './types.ts';
-import type { Poe2Theme } from './types.ts';
-
-export const POE2_CANDIDATE_THEMES = [
-  { id: 'teal', label: 'Teal', borderColor: [0, 240, 190, 255] },
-  { id: 'green', label: 'Green', borderColor: [0, 255, 0, 255] },
-  { id: 'blue', label: 'Blue', borderColor: [0, 0, 255, 255] },
-] as const satisfies readonly {
-  id: Poe2Theme;
-  label: string;
-  borderColor: readonly [number, number, number, number];
-}[];
+import { allThemeStyleColors } from '../themes.ts';
 
 /**
- * Style arguments used by standalone PoE 2 probe fixtures.
- * Applying a probed argument to another rule is still an offline assumption;
- * this list does not imply client matching or production support.
+ * Exact style arguments recorded in standalone PoE 2 probe fixtures.
+ * Applying a probed argument to another rule remains an offline assumption.
  */
 export const POE2_CANDIDATE_APPEARANCES = [
   {
@@ -76,11 +65,25 @@ export const POE2_CANDIDATE_APPEARANCES = [
 export type Poe2CandidateAppearanceId =
   (typeof POE2_CANDIDATE_APPEARANCES)[number]['id'];
 
-export const POE2_CANDIDATE_STYLE_VARIANTS = new Set(
+export const POE2_PROBED_STYLE_VARIANTS = new Set(
   POE2_CANDIDATE_APPEARANCES.flatMap(({ styles }) =>
     styles.map(({ action, values }) => `${action}:${values.join(',')}`),
   ),
 );
+
+/** PoE 1 palette directives for local-only PoE 2 theme rendering. */
+export const POE2_THEME_STYLE_VARIANTS = new Set(
+  allThemeStyleColors().flatMap((color) => {
+    const rgba = [...color] as [number, number, number, number];
+    return (['SetTextColor', 'SetBorderColor', 'SetBackgroundColor'] as const)
+      .map((action) => `${action}:${rgba.join(',')}`);
+  }),
+);
+
+export const POE2_CANDIDATE_STYLE_VARIANTS = new Set([
+  ...POE2_PROBED_STYLE_VARIANTS,
+  ...POE2_THEME_STYLE_VARIANTS,
+]);
 
 export function isPoe2CandidateAppearance(
   value: unknown,

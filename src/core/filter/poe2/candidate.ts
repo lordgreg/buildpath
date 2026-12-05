@@ -12,7 +12,11 @@ import { compilePoe2WithPolicy } from './compiler.ts';
 import { matchPoe2WithPolicy } from './match.ts';
 import { isPoe2RegistryName } from './registry.ts';
 import { validatePoe2TextWithPolicy } from './parser.ts';
-import { POE2_CANDIDATE_STYLE_VARIANTS } from './appearance.ts';
+import {
+  POE2_CANDIDATE_STYLE_VARIANTS,
+  POE2_PROBED_STYLE_VARIANTS,
+  POE2_THEME_STYLE_VARIANTS,
+} from './appearance.ts';
 
 /**
  * Exact forms from the reviewed probe fixtures in `docs/poe2/filter-probes/`.
@@ -146,12 +150,11 @@ function candidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
 
 /**
  * Starter-candidate policy: a narrow offline-only policy for Show-only filters
- * with a single reviewed Class/BaseType condition, teal styles (border/text/font-size 42),
+ * with a single reviewed Class/BaseType condition, shared theme styles or probes,
  * and a required unconditional magenta fallback at the end.
  * This is TEST-ONLY and NOT VERIFIED - not enabled in production.
  */
 function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
-  // Teal color observed in probes: 0,240,190,255
   const MAGENTA_FALLBACK = 'SetBorderColor:255,0,255,255';
 
   const allowedStyles = new Set([
@@ -211,7 +214,7 @@ function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
       // Non-fallback rules: must use only teal styles
       for (const style of rule.styles) {
         if (!candidateStyles.has(exactVariant(style))) {
-          return `Non-fallback rule must use an exact reviewed candidate style; got ${exactVariant(style)}`;
+        return `Non-fallback rule uses an unsupported candidate style; got ${exactVariant(style)}`;
         }
       }
       return null;
@@ -219,7 +222,7 @@ function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
     authorizeStyle(style: Poe2StyleAction) {
       const variant = exactVariant(style);
       if (!allowedStyles.has(variant)) {
-        return `Starter candidate only allows teal border/text, font size 42, and magenta fallback; got ${variant}`;
+        return `Starter candidate only allows shared theme/probed styles, font size 42, and magenta fallback; got ${variant}`;
       }
       return null;
     },
@@ -264,8 +267,10 @@ function starterCandidatePolicy(channel: 'beta' | 'production'): Poe2Policy {
         }
         for (const style of rule.styles) {
           const variant = exactVariant(style);
-          if (candidateStyles.has(variant)) {
+          if (POE2_PROBED_STYLE_VARIANTS.has(variant)) {
             notices.add(`Style ${variant} uses an exact probe argument; its rule combination and target behavior remain unverified.`);
+          } else if (POE2_THEME_STYLE_VARIANTS.has(variant)) {
+            notices.add(`Style ${variant} uses the shared PoE 1 theme palette in this local-only candidate; PoE 2 client behavior is unverified.`);
           } else if (variant === MAGENTA_FALLBACK) {
             notices.add('Style SetBorderColor:255,0,255,255 is the required magenta fallback for the unconditional rule.');
           }

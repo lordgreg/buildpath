@@ -11,6 +11,7 @@ import {
   type Poe2StatePatch,
 } from './catalogue.ts';
 import { Poe2Controls } from './Poe2Controls.tsx';
+import { DEFAULT_THEME, THEMES } from '../../core/filter/themes.ts';
 import { POE2_ECONOMY, poe2EconomyFreshness, type Poe2EconomySnapshot } from './economy.ts';
 import { Poe2MyRulesPanel } from './Poe2MyRulesPanel.tsx';
 import {
@@ -91,7 +92,7 @@ export function Poe2Builder({
   );
   const [pendingMode, setPendingMode] = useState<Poe2CandidateState['mode'] | null>(null);
   const [pendingLeague, setPendingLeague] = useState<Poe2CandidateState['league']>('current');
-  const [pendingTheme, setPendingTheme] = useState<Poe2CandidateState['theme']>('teal');
+  const [pendingTheme, setPendingTheme] = useState<Poe2CandidateState['theme']>(DEFAULT_THEME);
   const [initialLoaded] = useState(() =>
     state ? loadPoe2Rules(state) : { rules: [], notices: [] },
   );
@@ -151,7 +152,7 @@ export function Poe2Builder({
   const applyState = (next: Poe2CandidateState, message?: string) => {
     setState(next);
     setPendingLeague(next.league ?? 'current');
-    setPendingTheme(next.theme ?? 'teal');
+    setPendingTheme(next.theme ?? DEFAULT_THEME);
     setFileName('');
     setPendingMode(null);
     const loaded = loadPoe2Rules(next);
@@ -215,7 +216,7 @@ export function Poe2Builder({
     if (!dirty) return;
     setState(committed.state);
     setPendingLeague(committed.state?.league ?? 'current');
-    setPendingTheme(committed.state?.theme ?? 'teal');
+    setPendingTheme(committed.state?.theme ?? DEFAULT_THEME);
     setRules(committed.rules);
     setFileName(committed.fileName);
     setNotice('Reverted to the last saved filter.');
@@ -415,7 +416,7 @@ export function Poe2Builder({
                       {state.league === 'standard' ? 'Standard' : economy?.league.name ?? 'Current league'}
                     </span>
                     <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                      {state.theme ?? 'teal'} theme
+                      {THEMES.find(({ id }) => id === state.theme)?.label ?? THEMES[0]!.label} theme
                     </span>
                     <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
                       {catalogue.phases.find((phase) => phase.id === state.phase)?.name ?? state.phase}

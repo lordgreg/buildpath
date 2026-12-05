@@ -5,6 +5,7 @@ import {
   type Poe2Phase,
   type Poe2Strictness,
 } from './candidateState.ts';
+import { DEFAULT_THEME } from '../../core/filter/themes.ts';
 
 export interface Poe2FamilyOption {
   id: string;
@@ -375,7 +376,7 @@ export function defaultPoe2State(catalogue: Poe2Catalogue): Poe2CandidateState {
     phase: catalogue.phases[0]?.id ?? 'campaign',
     strictness: catalogue.strictness[0]?.id ?? 'soft',
     league: 'current',
-    theme: 'teal',
+    theme: DEFAULT_THEME,
   };
 }
 

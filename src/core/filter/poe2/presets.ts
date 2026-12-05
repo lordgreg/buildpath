@@ -1,6 +1,7 @@
 import catalogue from '../../../generated/poe2/presets.json';
 import economy from '../../../generated/poe2/economy.json';
 import type { Poe2Filter, Poe2Rule, Poe2StyleAction, Poe2Theme } from './types.ts';
+import { DEFAULT_THEME, themeColors, type ThemeColorRole } from '../themes.ts';
 
 type PresetPhase = 'campaign' | 'maps' | 'endgame';
 type PresetStrictness = 'soft' | 'strict' | 'uber';
@@ -48,32 +49,35 @@ function gearClasses(
 }
 
 function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleAction[] {
-  const campaign = priority === 'quest-items' || priority === 'skill-gem-materials';
-  const mapping = priority === 'waystones' || priority === 'socketables' ||
+  const role: ThemeColorRole =
+    priority === 'gold' ? 'gold'
+      : priority === 'known-currency-bases' ? 'valuable-currency'
+        : priority === 'currency-stack-class' ? 'currency'
+          : priority === 'skill-gem-materials' ? 'gem'
+            : priority === 'socketables' ? 'fragment'
+              : priority === 'waystones' ? 'map'
+                : priority === 'quest-items' ? 'quest'
+                  : priority === 'gear-focus' ? 'equipment'
+                    : 'fallback';
+  const colors = themeColors(selection.theme ?? DEFAULT_THEME, role);
+  const rgba = (color: readonly number[]) =>
+    [...color.slice(0, 3), color[3] ?? 255] as [number, number, number, number];
+  const styles: Poe2StyleAction[] = [
+    { action: 'SetTextColor', values: rgba(colors.textColor ?? [255, 255, 255, 255]) },
+    { action: 'SetBorderColor', values: rgba(colors.borderColor ?? [255, 255, 255, 255]) },
+    { action: 'SetBackgroundColor', values: rgba(colors.backgroundColor ?? [0, 0, 0, 255]) },
+  ];
+  // Strictness controls emphasis only; themes never change matching, sounds,
+  // minimap actions, or font-size semantics.
+  const campaignPriority = priority === 'quest-items' || priority === 'skill-gem-materials';
+  const mappingPriority = priority === 'waystones' || priority === 'socketables' ||
     priority === 'currency-stack-class';
-  const endgame = priority === 'waystones' || priority === 'socketables' ||
+  const endgamePriority = priority === 'waystones' || priority === 'socketables' ||
     priority === 'known-currency-bases';
-  const focus =
-    priority === 'gear-focus' ||
-    (selection.phase === 'campaign' && campaign) ||
-    (selection.phase === 'maps' && mapping) ||
-    (selection.phase === 'endgame' && endgame);
-  if (!focus && priority !== 'known-currency-bases') return [];
-
-  // Use only arguments from the individual target-client style probes.
-  const borderColor =
-    selection.theme === 'green'
-      ? [0, 255, 0, 255] as const
-      : selection.theme === 'blue'
-        ? [0, 0, 255, 255] as const
-        : [0, 240, 190, 255] as const;
-  const styles: Poe2StyleAction[] = [{
-    action: 'SetBorderColor',
-    values: [...borderColor] as [number, number, number, number],
-  }];
-  if (focus && selection.strictness !== 'soft') {
-    styles.push({ action: 'SetTextColor', values: [0, 240, 190, 255] });
-  }
+  const focus = priority === 'gear-focus' ||
+    (selection.phase === 'campaign' && campaignPriority) ||
+    (selection.phase === 'maps' && mappingPriority) ||
+    (selection.phase === 'endgame' && endgamePriority);
   if (focus && selection.strictness === 'uber') {
     styles.push({ action: 'SetFontSize', values: [42] });
   }

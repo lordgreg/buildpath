@@ -102,7 +102,7 @@ describe('PoE 2 catalogue', () => {
       phase: 'campaign',
       strictness: 'soft',
       league: 'current',
-      theme: 'teal',
+      theme: 'rarity',
     });
 
     const family = updatePoe2State(scratch, { mode: 'family' }, testCatalogue);
@@ -112,7 +112,7 @@ describe('PoE 2 catalogue', () => {
       phase: 'campaign',
       strictness: 'soft',
       league: 'current',
-      theme: 'teal',
+      theme: 'rarity',
     });
 
     const ascendancy = updatePoe2State(
@@ -127,7 +127,7 @@ describe('PoE 2 catalogue', () => {
       phase: 'endgame',
       strictness: 'soft',
       league: 'current',
-      theme: 'teal',
+      theme: 'rarity',
     });
 
     expect(
@@ -137,7 +137,7 @@ describe('PoE 2 catalogue', () => {
       phase: 'endgame',
       strictness: 'soft',
       league: 'current',
-      theme: 'teal',
+      theme: 'rarity',
     });
   });
 

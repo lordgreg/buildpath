@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { compileLocalPoe2Filter } from './localCandidate.ts';
+import { themeColors } from '../../core/filter/themes.ts';
 
 const state = { mode: 'from-scratch', phase: 'campaign', strictness: 'soft' } as const;
 
@@ -24,7 +25,11 @@ describe('local PoE 2 filter candidate', () => {
       status: 'matched',
       index: 0,
       action: 'Show',
-      style: { borderColor: [0, 240, 190, 255] },
+      style: {
+        textColor: themeColors('rarity', 'fallback').textColor,
+        borderColor: themeColors('rarity', 'fallback').borderColor,
+        backgroundColor: themeColors('rarity', 'fallback').backgroundColor,
+      },
     });
     expect(compiled.evaluate({ className: 'Waystones' }).status).toBe('incomplete');
   });
@@ -49,6 +54,22 @@ describe('local PoE 2 filter candidate', () => {
       'exilefoundry2-my-favorite-filter.filter',
     );
     expect(compiled.artifact.text).toContain('# Game: poe2');
+  });
+
+  it('updates preset colors per theme while retaining explicit My rule appearance', () => {
+    const outputs = new Set<string>();
+    for (const theme of ['rarity', 'contrast', 'muted', 'catppuccin', 'dracula', 'nord', 'solarized-dark', 'tokyo-night'] as const) {
+      const compiled = compileLocalPoe2Filter({
+        state: { ...state, theme },
+        rules: [{ action: 'Show', BaseType: 'Gold', appearance: 'green-background' }],
+      });
+      expect(compiled.ok, theme).toBe(true);
+      if (!compiled.ok) continue;
+      outputs.add(compiled.artifact.text);
+      expect(compiled.artifact.text).toContain('SetBackgroundColor 0 75 30 255');
+      expect(compiled.artifact.text).toContain('# Game: poe2');
+    }
+    expect(outputs.size).toBe(8);
   });
 
   it('refuses an entire filter when an imported rule is unsupported', () => {

@@ -1,5 +1,6 @@
 import { encodeShare, type SharePayload } from '../../core/share/codec.ts';
 import type { Poe2Theme } from '../../core/filter/poe2/types.ts';
+import { isThemeId } from '../../core/filter/themes.ts';
 import { validatePoe2MyRules } from './poe2Registry.ts';
 
 export type Poe2Phase = 'campaign' | 'maps' | 'endgame';
@@ -59,7 +60,7 @@ export function validatePoe2CandidateState(
     (phase !== 'campaign' && phase !== 'maps' && phase !== 'endgame') ||
     (strictness !== 'soft' && strictness !== 'strict' && strictness !== 'uber') ||
     (league !== undefined && league !== 'current' && league !== 'standard') ||
-    (theme !== undefined && theme !== 'teal' && theme !== 'green' && theme !== 'blue')
+    (theme !== undefined && !isThemeId(theme))
   ) return null;
   const presentation: Pick<Poe2StateBase, 'league' | 'theme'> = {
     ...(league ? { league: league as Poe2League } : {}),

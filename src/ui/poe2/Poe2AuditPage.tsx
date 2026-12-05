@@ -9,9 +9,13 @@ import {
 import { parsePoe2ClipboardText } from '../../core/demo/poe2/parse-clipboard.ts';
 import { POE2_SIMULATOR_SAMPLES } from '../../core/demo/poe2/simulator-samples.ts';
 import type { Poe2Rule } from '../../core/filter/poe2/types.ts';
+import type { ThemeId } from '../../core/filter/themes.ts';
+import { DEFAULT_THEME } from '../../core/filter/themes.ts';
 import SiteHeader from '../SiteHeader.tsx';
 import SiteFooter from '../SiteFooter.tsx';
 import { PageHeading } from '../PageHeading.tsx';
+import { ThemeSelector } from '../ThemeSelector.tsx';
+import type { StyleFields } from '../demo/poe2/Poe2ClipboardView.tsx';
 
 type AuditKind = 'from-scratch' | 'family' | 'ascendancy' | 'build';
 type AuditItem = {
@@ -26,6 +30,7 @@ type AuditCell = {
   index?: number;
   reason: string;
   rule?: Poe2Rule;
+  style?: StyleFields;
 };
 type AuditRow = {
   id: string;
@@ -50,6 +55,12 @@ const ITEMS: AuditItem[] = POE2_SIMULATOR_SAMPLES.flatMap((text, index) =>
       : [],
   ),
 );
+
+function cssColor(color: readonly [number, number, number, number] | undefined) {
+  return color
+    ? `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${color[3] / 255})`
+    : undefined;
+}
 
 function stateOptions(): { kind: AuditKind; label: string; base: Omit<Poe2CandidateState, 'phase' | 'strictness'> }[] {
   if (!POE2_LOCAL_CATALOGUE) return [];
@@ -86,6 +97,7 @@ function outcomeClass(cell: AuditCell) {
 export default function Poe2AuditPage() {
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState<'all' | AuditKind>('all');
+  const [theme, setTheme] = useState<ThemeId>(DEFAULT_THEME);
   const [selection, setSelection] = useState<{ rowId: string; itemId: string } | null>(null);
   const rows = useMemo((): AuditRow[] => {
     const catalogue = POE2_LOCAL_CATALOGUE;
@@ -95,7 +107,7 @@ export default function Poe2AuditPage() {
     return stateOptions().flatMap(({ kind: rowKind, label, base }) =>
       phases.flatMap((phase) =>
         strictness.map((level) => {
-          const state = { ...base, phase: phase.id, strictness: level.id } as Poe2CandidateState;
+          const state = { ...base, phase: phase.id, strictness: level.id, theme } as Poe2CandidateState;
           const compiled = compileLocalPoe2Filter({ state, rules: [] });
           const cells = ITEMS.map((item): AuditCell => {
             if (!compiled.ok || !compiled.evaluate) {
@@ -114,6 +126,7 @@ export default function Poe2AuditPage() {
                     action: result.action,
                     index: result.index,
                     rule: compiled.rules?.[result.index],
+                    style: result.style,
                   }
                 : {}),
               reason: result.status === 'incomplete'
@@ -133,7 +146,7 @@ export default function Poe2AuditPage() {
         }),
       ),
     );
-  }, []);
+  }, [theme]);
   const filtered = rows.filter((row) =>
     (kind === 'all' || row.kind === kind) &&
     row.label.toLowerCase().includes(query.trim().toLowerCase()),
@@ -185,6 +198,13 @@ export default function Poe2AuditPage() {
             <span><i className="mr-1 inline-block size-3 rounded-sm bg-slate-950 ring-1 ring-slate-700" />No candidate match</span>
             <span><i className="mr-1 inline-block size-3 rounded-sm bg-amber-950 ring-1 ring-amber-700" />Incomplete / compile issue</span>
           </div>
+          <div className="mt-5 max-w-3xl">
+            <ThemeSelector
+              theme={theme}
+              onChange={setTheme}
+              id="poe2-audit-theme"
+            />
+          </div>
         </section>
 
         {selected && selectedRow && (
@@ -228,7 +248,16 @@ export default function Poe2AuditPage() {
                       title={`${cell.status}${cell.action ? ` · ${cell.action}` : ''}: ${cell.reason}`}
                       className={`min-h-16 rounded-lg p-2 text-left text-xs text-zinc-200 ${outcomeClass(cell)}`}
                     >
-                      <span className="block font-medium">{cell.item.label}</span>
+                      <span
+                        className="block rounded border px-1.5 py-1 font-medium"
+                        style={{
+                          color: cssColor(cell.style?.textColor),
+                          backgroundColor: cssColor(cell.style?.backgroundColor),
+                          borderColor: cssColor(cell.style?.borderColor),
+                        }}
+                      >
+                        {cell.item.label}
+                      </span>
                       <span className="mt-1 block text-[10px] text-zinc-400">
                         {cell.status === 'matched' ? `${cell.action} · rule #${(cell.index ?? -1) + 1}` : cell.status}
                       </span>

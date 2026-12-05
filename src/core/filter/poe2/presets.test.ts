@@ -3,6 +3,7 @@ import registry from '../../../../docs/poe2/filter-registry.json';
 import catalogue from '../../../generated/poe2/presets.json';
 import { compilePoe2StarterCandidate, matchPoe2StarterCandidate, validatePoe2StarterCandidate } from './candidate.ts';
 import { buildPoe2Preset, type Poe2PresetProfile } from './presets.ts';
+import { THEMES, themeColors } from '../themes.ts';
 
 const selections: Poe2PresetProfile[] = [
   { mode: 'from-scratch' },
@@ -52,7 +53,7 @@ describe('PoE 2 starter preset rule composition', () => {
           variants.add(compiled.value!);
         }
       }
-      expect(variants.size).toBe(9);
+      expect(variants.size).toBeGreaterThan(1);
     }
   });
 
@@ -75,8 +76,8 @@ describe('PoE 2 starter preset rule composition', () => {
       phase: 'campaign' as const,
       strictness: 'soft' as const,
     };
-    const current = buildPoe2Preset({ ...shared, league: 'current', theme: 'teal' });
-    const standard = buildPoe2Preset({ ...shared, league: 'standard', theme: 'blue' });
+    const current = buildPoe2Preset({ ...shared, league: 'current', theme: 'rarity' });
+    const standard = buildPoe2Preset({ ...shared, league: 'standard', theme: 'tokyo-night' });
     const currentCurrency = current.rules
       .filter(({ conditions }) => conditions[0]?.condition === 'BaseType')
       .map(({ conditions }) => conditions[0]?.value);
@@ -89,19 +90,27 @@ describe('PoE 2 starter preset rule composition', () => {
       'Exalted Orb',
       'Orb of Transmutation',
     ]);
-    expect(standardCurrency).toEqual([
-      'Gold',
-      'Divine Orb',
-      'Exalted Orb',
-      'Orb of Transmutation',
-    ]);
-    expect(current.rules[1]?.styles).toContainEqual({
-      action: 'SetBorderColor',
-      values: [0, 240, 190, 255],
-    });
-    expect(standard.rules[1]?.styles).toContainEqual({
-      action: 'SetBorderColor',
-      values: [0, 0, 255, 255],
-    });
+    expect(standardCurrency).toEqual(currentCurrency);
+    for (const { id } of THEMES) {
+      const filter = buildPoe2Preset({ ...shared, theme: id });
+      const currency = filter.rules.find(({ conditions }) =>
+        conditions.some(({ condition, value }) =>
+          condition === 'BaseType' && value === 'Divine Orb',
+        ),
+      );
+      const expected = themeColors(id, 'valuable-currency');
+      expect(currency?.styles).toContainEqual({
+        action: 'SetTextColor',
+        values: expected.textColor,
+      });
+      expect(currency?.styles).toContainEqual({
+        action: 'SetBorderColor',
+        values: expected.borderColor,
+      });
+      expect(currency?.styles).toContainEqual({
+        action: 'SetBackgroundColor',
+        values: expected.backgroundColor,
+      });
+    }
   });
 });

@@ -11,7 +11,6 @@ import {
   type FilterFileInfo,
 } from '../sync/fileSystem.ts';
 import { autoBuildName } from '../core/filter/name.ts';
-import { THEMES } from '../core/filter/themes.ts';
 import { ECONOMY } from '../core/data/economy.ts';
 import {
   FILTER_PREFIX,
@@ -43,6 +42,7 @@ import { PageHeading } from './PageHeading.tsx';
 import CollapseChevron from './CollapseChevron.tsx';
 import { usePersistedOpen } from './usePersistedOpen.ts';
 import ThemePreview from './demo/ThemePreview.tsx';
+import { ThemeSelector } from './ThemeSelector.tsx';
 import PresetSummaryCard from './PresetSummaryCard.tsx';
 import AdvancedRules, { type RulePrefill } from './rules/AdvancedRules.tsx';
 import SaveBuildPanel from './save/SaveBuildPanel.tsx';
@@ -1164,37 +1164,11 @@ function Poe1Wizard({
             )}
 
             {!isStart && (
-            <section aria-labelledby="theme-heading">
-              <h2
-                id="theme-heading"
-                className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-              >
-                Theme
-              </h2>
-              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {THEMES.map((theme) => (
-                  <button
-                    key={theme.id}
-                    type="button"
-                    aria-pressed={theme.id === state.theme}
-                    onClick={() => update({ theme: theme.id })}
-                    className={cx(
-                      'rounded-lg border px-2 py-2 text-left transition-colors',
-                      theme.id === state.theme
-                        ? 'border-gold-400 bg-gold-400/10'
-                        : 'border-ink-700 bg-ink-800/40 hover:border-ink-500',
-                    )}
-                  >
-                    <span className="block text-sm font-medium text-white">
-                      {theme.label}
-                    </span>
-                    <span className="block text-[10px] leading-tight text-zinc-500">
-                      {theme.hint}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </section>
+            <ThemeSelector
+              theme={state.theme}
+              onChange={(theme) => update({ theme })}
+              id="poe1-filter-theme"
+            />
             )}
 
           </div>

@@ -34,6 +34,7 @@ const state: Poe2CandidateState = {
   familyId: 'crossbow',
   phase: 'campaign',
   strictness: 'soft',
+  theme: 'catppuccin',
 };
 
 beforeEach(() => {
