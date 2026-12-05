@@ -19,6 +19,7 @@ import { boundsOf, fitView, focalPoint, focusPoint, panView, zoomView } from './
 import type { View } from './treeView.ts';
 import { directionForKey, nextNodeInDirection } from './treeKeyboard.ts';
 import TreeRouteList, { limbColour } from './build/TreeRouteList.tsx';
+import TreeSprite, { type TreeSpriteFrame } from './assets/TreeSprite.tsx';
 
 interface GeometryNode {
   id: number;
@@ -105,12 +106,15 @@ export default function TreeThumbnail({
   previousTree,
   label,
   route,
+  treeArt,
 }: {
   tree: TreeView;
   previousTree?: TreeView;
   label: string;
   /** Which direction this step's points go in, and in what order (docs/STEPS.md). */
   route?: StepRoute;
+  /** Optional opt-in local tree art; omitted in production and by default. */
+  treeArt?: (nodeId: number, allocated: boolean) => TreeSpriteFrame | undefined;
 }) {
   const [geometry, setGeometry] = useState<Geometry | null>(null);
   const [geometryFailed, setGeometryFailed] = useState(false);
@@ -284,45 +288,50 @@ export default function TreeThumbnail({
             const isNotable = takenNotable.has(node.id);
             const base = isNotable ? notableRadius : node.notable ? notableRadius * 0.9 : radius;
             const r = isTaken ? base * TAKEN_SCALE : base;
+            const art = treeArt?.(node.id, isTaken);
             return (
-              <circle
-                key={`g${node.id}`}
-                cx={node.x}
-                cy={node.y}
-                r={r}
-                fill={
-                  progression.get(node.id) === 'new'
-                    ? '#78d6a0'
-                    : isTaken
-                    ? isNotable
-                      ? '#e0c070'
-                      : '#c9b27a'
-                    : node.keystone
-                      ? '#2a2118'
-                      : 'none'
-                }
-                stroke={
-                  progression.get(node.id) === 'new'
-                    ? '#b5ffce'
-                    : progression.get(node.id) === 'refunded'
-                      ? '#ff8b8b'
-                      : isTaken
-                    ? '#f0d898'
-                    : node.socket
-                      ? '#4a7fb5'
-                      : node.keystone
-                        ? '#8a6d3b'
-                        : '#3a4a60'
-                }
-                strokeWidth={strokeWidth}
-                vectorEffect="non-scaling-stroke"
-              />
+              <g key={`g${node.id}`}>
+                {art && <TreeSprite frame={art} centerX={node.x} centerY={node.y} />}
+                <circle
+                  cx={node.x}
+                  cy={node.y}
+                  r={r}
+                  fill={
+                    art
+                      ? 'none'
+                      : progression.get(node.id) === 'new'
+                        ? '#78d6a0'
+                        : isTaken
+                          ? isNotable
+                            ? '#e0c070'
+                            : '#c9b27a'
+                          : node.keystone
+                            ? '#2a2118'
+                            : 'none'
+                  }
+                  stroke={
+                    progression.get(node.id) === 'new'
+                      ? '#b5ffce'
+                      : progression.get(node.id) === 'refunded'
+                        ? '#ff8b8b'
+                        : isTaken
+                          ? '#f0d898'
+                          : node.socket
+                            ? '#4a7fb5'
+                            : node.keystone
+                              ? '#8a6d3b'
+                              : '#3a4a60'
+                  }
+                  strokeWidth={strokeWidth}
+                  vectorEffect="non-scaling-stroke"
+                />
+              </g>
             );
           })}
         </g>
       </>
     );
-  }, [geometry, points, taken, takenNotable, progression, radius, notableRadius, strokeWidth]);
+  }, [geometry, points, taken, takenNotable, progression, radius, notableRadius, strokeWidth, treeArt]);
 
   const takenLayer = useMemo(() => {
     if (!geometry) return null;

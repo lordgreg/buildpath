@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Tooltip from '../Tooltip.tsx';
 import { stepRoute, type StepRoute } from '../../core/builds/tree-route.ts';
 import TreeRouteList, { limbColour } from '../build/TreeRouteList.tsx';
+import TreeSprite, { type TreeSpriteFrame } from '../assets/TreeSprite.tsx';
 import {
   fitTreeView,
   panTreeView,
@@ -329,12 +330,15 @@ export default function Poe2TreeThumbnail({
   previousNodes,
   weaponSetAssignments,
   onSettled,
+  treeArt,
 }: {
   nodes: readonly string[];
   label: string;
   previousNodes?: readonly string[];
   weaponSetAssignments?: readonly WeaponSetAssignment[];
   onSettled?: () => void;
+  /** Optional opt-in local tree art; omitted in production and by default. */
+  treeArt?: (nodeId: string, allocated: boolean) => TreeSpriteFrame | undefined;
 }) {
   const [geometry, setGeometry] = useState<TreeGeometry>();
   const [loadError, setLoadError] = useState(false);
@@ -529,40 +533,45 @@ export default function Poe2TreeThumbnail({
           return <line key={`${from}-${to}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
             stroke={edgeColor} strokeWidth={Math.max(width, height) * (currentEdge || previousEdge ? 0.0007 : 0.00045)} />;
         })}
-        {positioned.map((node) => (
-          <g key={node.id} data-node-id={node.id}>
-            {(allocated.has(node.id) || previous.has(node.id)) && isAscendancyNode(node) ? (
-              <rect
-                x={node.x! - Math.max(width, height) * 0.0017}
-                y={node.y! - Math.max(width, height) * 0.0017}
-                width={Math.max(width, height) * 0.0034}
-                height={Math.max(width, height) * 0.0034}
-                transform={`rotate(45 ${node.x} ${node.y})`}
-                fill={stageFill(node.id)}
-                stroke={weaponStroke(node.id)}
-                strokeDasharray={weaponDash(node.id)}
-                strokeWidth={Math.max(width, height) * 0.00055}
-              >
-                <title>{describeTreeNode(node, allocated, previous, previousNodes !== undefined, weaponSetByNode)}</title>
-              </rect>
-            ) : (
-              <circle
-                cx={node.x!}
-                cy={node.y!}
-                r={Math.max(width, height) * (node.keystone ? 0.0028 : node.notable ? 0.0021 : 0.00115)}
-                fill={stageFill(node.id)}
-                stroke={weaponStroke(node.id)}
-                strokeDasharray={weaponDash(node.id)}
-                strokeWidth={Math.max(width, height) * 0.0004}
-              >
-                <title>{describeTreeNode(node, allocated, previous, previousNodes !== undefined, weaponSetByNode)}</title>
-              </circle>
-            )}
-          </g>
-        ))}
+        {positioned.map((node) => {
+          const isAllocated = allocated.has(node.id);
+          const art = treeArt?.(node.id, isAllocated);
+          return (
+            <g key={node.id} data-node-id={node.id}>
+              {art && <TreeSprite frame={art} centerX={node.x!} centerY={node.y!} />}
+              {(allocated.has(node.id) || previous.has(node.id)) && isAscendancyNode(node) ? (
+                <rect
+                  x={node.x! - Math.max(width, height) * 0.0017}
+                  y={node.y! - Math.max(width, height) * 0.0017}
+                  width={Math.max(width, height) * 0.0034}
+                  height={Math.max(width, height) * 0.0034}
+                  transform={`rotate(45 ${node.x} ${node.y})`}
+                  fill={art ? 'none' : stageFill(node.id)}
+                  stroke={weaponStroke(node.id)}
+                  strokeDasharray={weaponDash(node.id)}
+                  strokeWidth={Math.max(width, height) * 0.00055}
+                >
+                  <title>{describeTreeNode(node, allocated, previous, previousNodes !== undefined, weaponSetByNode)}</title>
+                </rect>
+              ) : (
+                <circle
+                  cx={node.x!}
+                  cy={node.y!}
+                  r={Math.max(width, height) * (node.keystone ? 0.0028 : node.notable ? 0.0021 : 0.00115)}
+                  fill={art ? 'none' : stageFill(node.id)}
+                  stroke={weaponStroke(node.id)}
+                  strokeDasharray={weaponDash(node.id)}
+                  strokeWidth={Math.max(width, height) * 0.0004}
+                >
+                  <title>{describeTreeNode(node, allocated, previous, previousNodes !== undefined, weaponSetByNode)}</title>
+                </circle>
+              )}
+            </g>
+          );
+        })}
       </>
     );
-  }, [geometry, passiveEdges, byId, positioned, allocated, previous, previousNodes, weaponSetByNode, width, height]);
+  }, [geometry, passiveEdges, byId, positioned, allocated, previous, previousNodes, weaponSetByNode, width, height, treeArt]);
 
   if (!geometry) {
     return (
