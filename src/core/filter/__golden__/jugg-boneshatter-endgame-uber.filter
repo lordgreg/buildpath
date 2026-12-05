@@ -620,7 +620,6 @@ Show
     SetBorderColor 27 162 155 255
     SetBackgroundColor 6 42 42 255
     PlayAlertSound 8 180
-    MinimapIcon 0 Cyan Hexagon
 
 # Gems - below quality or level cutoff
 Hide
