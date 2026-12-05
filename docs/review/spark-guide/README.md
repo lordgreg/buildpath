@@ -136,3 +136,41 @@ were added.
 
 Accepted inventory design and the clearer PoE 2 tree connection lines are
 preserved. POE1-01, POE1-02 and POE1-03 remain separate follow-up work.
+
+## Independent production-readiness review
+
+**Verdict: STOP** — one independent review on 2026-12-05, against master
+`6e5c476647a3b72210205242d33cc3f90376e9fd`. This decision keeps the guide
+draft-only; it is not publication approval.
+
+- **#67 trial award evidence is missing.** The eight PoB2 snapshots show modeled
+  ascendancy allocations, not player-completed trials or award timing. The
+  ordinary-point check from #254 is a separate, source-backed rule: every
+  checkpoint in this report is at or below `level - 1` (35/35 at level 36,
+  41/41 at level 42, 65/65 at level 66, 74/74 at level 75, and 89/89 at level
+  90; the level-1 snapshot is 0/0). This does not establish trial awards,
+  weapon-set awards or complete live-client legality.
+- **#69 patch-specific availability evidence is missing.** Spark/support
+  acquisition timing, exact gear availability, trial access, campaign
+  completion and campaign-to-maps access remain unverified for 0.5.0. The
+  separately extracted RePoE PoE 2 snapshot reports `0.5.5.10`; it is not
+  verified as release-equivalent to the approved `0.5.0` target. PoB2
+  measurement and code round-trip do not prove acquisition.
+- **Eligibility:** no gates or editorial ratings are claimed. Preserve draft
+  exclusion. No human gameplay or live-client validation is claimed.
+
+Main-agent verification on this revision used the pinned PoB2 v0.23.1 runtime
+in scratch directories; both Spark reports were byte-identical to the committed
+reports. `builds:check:poe2`, the full test suite, typecheck, build, and the
+desktop/mobile browser regression passed. The independent reviewer did not
+rerun those checks.
+
+Manual inspection:
+
+```sh
+npm run poe2:builds:drafts
+npm run dev -- --host 127.0.0.1
+```
+
+Open
+[`http://127.0.0.1:5173/poe2-builds.html#build=spark-sorceress-chronomancer-guide-draft`](http://127.0.0.1:5173/poe2-builds.html#build=spark-sorceress-chronomancer-guide-draft).
