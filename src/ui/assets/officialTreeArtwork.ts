@@ -128,6 +128,14 @@ export function buildPoe1TreeArtMap(data: Poe1Export): TreeArtMap {
   return frames;
 }
 
+export function buildPoe1AscendancyPortrait(
+  data: Poe1Export,
+  ascendancyId: string,
+): TreeSpriteFrame | undefined {
+  const name = ascendancyId.charAt(0).toUpperCase() + ascendancyId.slice(1);
+  return poe1Frame(data, 'poe1-passive', 'ascendancy', `Classes${name}`);
+}
+
 function poe2Frame(
   source: GameSource,
   metadata: Poe2Atlas,
@@ -226,4 +234,21 @@ export function useOfficialTreeArtwork(source: GameSource) {
       return allocated ? node?.active ?? node?.inactive : node?.inactive ?? node?.active;
     };
   }, [frames]);
+}
+
+/** Official class portrait from the pinned PoE 1 export, local-dev only. */
+export function useOfficialAscendancyPortrait(ascendancyId: string) {
+  const [frame, setFrame] = useState<TreeSpriteFrame>();
+  useEffect(() => {
+    if (!DEV_ENABLED) return;
+    let active = true;
+    void getJson<Poe1Export>(`${BASE}/poe1-passive/data.json`).then((data) => {
+      const result = buildPoe1AscendancyPortrait(data, ascendancyId);
+      if (active) setFrame(result);
+    }).catch(() => {
+      if (active) setFrame(undefined);
+    });
+    return () => { active = false; };
+  }, [ascendancyId]);
+  return DEV_ENABLED ? frame : undefined;
 }

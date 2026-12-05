@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import type { AscendancyPoint } from '../core/builds/types.ts';
 import { getFullAscendancy, type FullAscendancyNode } from '../meta/ascendancies-full.ts';
 import { LAB_MILESTONES } from './labs.ts';
+import { useOfficialAscendancyPortrait } from './assets/officialTreeArtwork.ts';
 
 function shortLabel(node: FullAscendancyNode): string {
   if (node.notable) return node.name;
@@ -30,6 +31,7 @@ export default function AscendancyPanel({
   selected: AscendancyPoint[];
 }) {
   const ascendancy = getFullAscendancy(ascendancyId);
+  const portrait = useOfficialAscendancyPortrait(ascendancyId);
   if (!ascendancy) {
     return <p className="text-sm text-zinc-500">No ascendancy data for {ascendancyId}.</p>;
   }
@@ -50,6 +52,21 @@ export default function AscendancyPanel({
         <div className="absolute inset-[21%] rounded-full border border-[#2d2a22]" />
         <div className="absolute inset-[34%] rounded-full border border-[#2d2a22]" />
         <div className="absolute inset-0 flex items-center justify-center">
+          {portrait && (
+            <svg
+              className="pointer-events-none absolute inset-[20%] h-[60%] w-[60%] opacity-35"
+              viewBox={`${portrait.x} ${portrait.y} ${portrait.width} ${portrait.height}`}
+              aria-hidden="true"
+            >
+              <image
+                href={portrait.href}
+                x={0}
+                y={0}
+                width={portrait.sheetWidth}
+                height={portrait.sheetHeight}
+              />
+            </svg>
+          )}
           <div className="text-center">
             <p className="text-[9px] uppercase tracking-[0.24em] text-[#8d7a4c]">
               {ascendancy.class}

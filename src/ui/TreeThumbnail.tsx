@@ -291,7 +291,15 @@ export default function TreeThumbnail({
             const art = treeArt?.(node.id, isTaken);
             return (
               <g key={`g${node.id}`}>
-                {art && <TreeSprite frame={art} centerX={node.x} centerY={node.y} />}
+                {art && (
+                  <TreeSprite
+                    frame={art}
+                    centerX={node.x}
+                    centerY={node.y}
+                    displayWidth={Math.max(art.width, r * 2.4)}
+                    displayHeight={Math.max(art.height, r * 2.4)}
+                  />
+                )}
                 <circle
                   cx={node.x}
                   cy={node.y}

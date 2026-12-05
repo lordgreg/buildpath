@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { buildPoe1TreeArtMap, buildPoe2TreeArtMap } from './officialTreeArtwork.ts';
+import {
+  buildPoe1AscendancyPortrait,
+  buildPoe1TreeArtMap,
+  buildPoe2TreeArtMap,
+} from './officialTreeArtwork.ts';
 
 const rect = { x: 2, y: 3, w: 12, h: 13 };
 
@@ -15,6 +19,29 @@ function poe2Sheet(image: string, keys: readonly string[]) {
 }
 
 describe('official tree-art metadata adapters', () => {
+  it('resolves a class portrait by its exact exported key and never by a display name', () => {
+    const data = {
+      nodes: {},
+      sprites: {
+        ascendancy: {
+          '0.5': poe1Sheet('https://web.poecdn.com/image/ascendancy-4.webp', {
+            ClassesElementalist: rect,
+            ClassesSlayer: { x: 30, y: 30, w: 12, h: 13 },
+          }),
+        },
+      },
+    } as unknown as Parameters<typeof buildPoe1AscendancyPortrait>[0];
+
+    expect(buildPoe1AscendancyPortrait(data, 'elementalist')).toMatchObject({
+      href: '/__official-assets/poe1-passive/assets/ascendancy-4.webp',
+      x: 2,
+      y: 3,
+      width: 12,
+      height: 13,
+    });
+    expect(buildPoe1AscendancyPortrait(data, 'unknown-name')).toBeUndefined();
+  });
+
   it('maps PoE 1 active, inactive and mastery frames only to local file routes', () => {
     const icon = 'Art/Skill.png';
     const activeMastery = 'Art/MasteryActive.png';
