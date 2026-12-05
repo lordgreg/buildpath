@@ -14,6 +14,25 @@ This section supersedes conflicting PoE 2 phased delivery and broad calibration 
 - Optional orchestration: only when genuinely useful, split independent tasks with clear file ownership, one integrator and one verification pass. Do not duplicate work or spawn review loops.
 
 
+### Initial PoE 2 catalogue backlog (2026-12-05)
+
+After the first complete guide (#74), expand incrementally using the same generator, reviewer and verification workflow. The following nine candidates are the planned catalogue scope, not verified builds or a release commitment.
+
+| Priority | Build | Class | Ascendancy |
+|---|---|---|---|
+| P0 | Spark (existing pilot) | Sorceress | Existing pilot ascendancy; Stormweaver is a proposed variant |
+| P1 | Ice Shot | Ranger | Deadeye |
+| P1 | Skeletal Minions (Necromancer-style) | Witch | Infernalist (provisional) |
+| P1 | Plants / Entangle | Druid | Oracle |
+| P1 | Grim Pillars Spell Totems | Druid | Oracle |
+| P2 | Oil Grenade Flameblast | Mercenary | Gemling Legionnaire |
+| P2 | Hollow Form | Monk | Martial Artist |
+| P2 | Wild Protector Companions | Huntress | Spirit Walker |
+| P2 | Djinn Minions | Sorceress | Disciple of Varashta |
+
+Editorial research references: [Mobalytics starters](https://mobalytics.gg/poe-2/starter-builds), [Maxroll starter tier list](https://maxroll.gg/poe2/tierlists/league-starter-build-tier-list), [poe.ninja Forbidden Rites](https://poe.ninja/poe2/builds/forbiddenrites). These are manual research leads, not a verified consensus or permission to scrape. Confirm exact skill names, ascendancies, availability and starter viability against the approved target patch before authoring each guide. Keep the existing Spark pilot intact; do not silently change its ascendancy. Keep the two Oracle guides independent. No patch upgrade or production promotion is authorized by this backlog. Fix concrete usability and correctness problems as they arise; do not reopen deferred speculative infrastructure merely to accommodate this list.
+
+
 > Revision 27 records the PoE 2 guide decision (D38, §4.1). Revision 25 removed
 > the completed phase narratives, spike table and revision history; §11
 > summarises that PoE 1 milestone, and §16 records its breadth backlog.
