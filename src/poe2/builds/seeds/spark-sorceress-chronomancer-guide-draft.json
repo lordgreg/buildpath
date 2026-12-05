@@ -54,21 +54,21 @@
       }
     ],
     "playNotes": {
-      "leveling": "Use the skill the client actually grants. Switch to Spark only when an Uncut Skill Gem offers it and the gem meets its character-level and Intelligence requirements. Spend passive points as they are awarded.",
+      "leveling": "Use the equipped weapon’s basic attack until a Tier 1 Uncut Skill Gem offers a suitable spell. Spark is a Tier 1 Sorceress gem and can be selected early, but exact 0.5.0 campaign timing is unconfirmed. At character level 9, the guide models Spark gem level 3; at character level 10 it models gem level 4. Respect each gem level’s separate character-level and Intelligence requirements. From the level-36 setup onward, the conditional configuration includes Flame Wall for Spark projectiles and Arctic Armour for defense; Arctic Armour reserves 30 Spirit. If either gem is unavailable, keep the skill actually granted and do not assume the reservation.",
       "maps": "Carry usable campaign gear into maps and replace one slot at a time. Keep Spark at the highest level your Intelligence supports; do not wait for the modeled rares.",
       "bossing": "Chronomancer cooldown recovery and cast speed are the modeled boss tools. No rotation, uptime or damage claim is made beyond the pinned PoB2 measurements."
     },
     "steps": {
       "character-level-1": {
-        "label": "Start",
-        "goal": "Level with the skill the client grants. Do not assume Spark or either support gem is available.",
+        "label": "Start · through level 9",
+        "goal": "Progress through character level 9 with the earned eight ordinary points; use Spark only if a Tier 1 Uncut Skill Gem has offered it.",
         "changes": [
-          "No passive points are spent and no gear is required.",
-          "The Spark setup in the calculator is a planning snapshot, not the starting character."
+          "The calculator models Spark gem level 3 at character level 9; this is a conditional skill scenario, not a guaranteed quest reward.",
+          "Until Spark is actually offered, use the equipped weapon’s basic attack; no later passive, support, or equipment is assumed."
         ],
         "nextActions": [
-          "Use the granted skill and supports until an Uncut Skill Gem actually offers Spark.",
-          "At character level 10, use the conditional Spark level-1 snapshot only if the gem has been offered; otherwise continue with the actual granted skill."
+          "At character level 10, raise Spark to gem level 4 only if its level and Intelligence requirements are met.",
+          "Keep the tree connected and spend only the eight ordinary points earned by level 9."
         ],
         "gearPriorities": [
           "Weapon: any wand or weapon you can equip",
@@ -80,11 +80,14 @@
         "goal": "Switch to Spark only when an Uncut Skill Gem offers it, at character level 36 and 65 Intelligence for gem level 10.",
         "changes": [
           "Use Spark and any support gems the client has actually granted.",
-          "Spend the 35 ordinary points available at level 36 along the connected route."
+          "Spend the 35 ordinary points available at level 36 along the connected route.",
+          "Use Flame Wall to empower Spark projectiles if you have the gem; the modeled skill level follows this checkpoint’s character requirement.",
+          "Enable Arctic Armour if available: it reserves 30 Spirit and adds an Energy Shield recovery layer."
         ],
         "nextActions": [
           "Keep Intelligence at or above the Spark gem's displayed requirement and use only supports that the client has granted.",
-          "Continue into the level-42 pre-trial tree; do not allocate Chronomancer points until a trial reward grants them."
+          "Continue into the level-42 pre-trial tree; do not allocate Chronomancer points until a trial reward grants them.",
+          "Keep the 30-Spirit Arctic Armour reservation only while the character has enough Spirit and the skill is available."
         ],
         "gearPriorities": [
           "Wand: +levels to Spell Skills",
@@ -97,11 +100,14 @@
         "goal": "Finish the level-42 ordinary tree. Do not spend Chronomancer points before a trial awards them.",
         "changes": [
           "Spend the 41 ordinary points available at level 42.",
-          "No Chronomancer points are allocated in this saved state."
+          "No Chronomancer points are allocated in this saved state.",
+          "Use Flame Wall to empower Spark projectiles if you have the gem; the modeled skill level follows this checkpoint’s character requirement.",
+          "Enable Arctic Armour if available: it reserves 30 Spirit and adds an Energy Shield recovery layer."
         ],
         "nextActions": [
           "Prioritize a usable wand, life and elemental resistances while completing campaign content.",
-          "After the first eligible trial actually awards two points, allocate Cast Speed and Now and Again as the next saved tree."
+          "After the first eligible trial actually awards two points, allocate Cast Speed and Now and Again as the next saved tree.",
+          "Keep the 30-Spirit Arctic Armour reservation only while the character has enough Spirit and the skill is available."
         ],
         "trial": "No ascendancy points yet. Complete a qualifying Ascension Trial before using the next saved state.",
         "gearPriorities": [
@@ -115,11 +121,14 @@
         "goal": "After the first two-point Ascension Trial award set, take Cast Speed and the major notable Now and Again.",
         "changes": [
           "Add Cast Speed and Now and Again; the notable is the pair’s major pickup.",
-          "Keep the same 41 ordinary points and Spark setup."
+          "Keep the same 41 ordinary points and Spark setup.",
+          "Use Flame Wall to empower Spark projectiles if you have the gem; the modeled skill level follows this checkpoint’s character requirement.",
+          "Enable Arctic Armour if available: it reserves 30 Spirit and adds an Energy Shield recovery layer."
         ],
         "nextActions": [
           "Use only the first two awarded Chronomancer points; if the trial is unavailable, keep the pre-trial tree.",
-          "Before the next tree transition, confirm the second two-point award and retain enough Intelligence for the equipped Spark level."
+          "Before the next tree transition, confirm the second two-point award and retain enough Intelligence for the equipped Spark level.",
+          "Keep the 30-Spirit Arctic Armour reservation only while the character has enough Spirit and the skill is available."
         ],
         "trial": "The committed route table lists Sekhemas floor 1 or seven Trial of Chaos rounds. Confirm the trial is available in 0.5.0 before allocating.",
         "gearPriorities": [
@@ -133,11 +142,14 @@
         "goal": "After the second two-point award set, add Buff Expiry Rate and the major notable Phased Form.",
         "changes": [
           "Add Buff Expiry Rate with the Phased Form notable.",
-          "The ordinary tree stays unchanged; no refund is needed."
+          "The ordinary tree stays unchanged; no refund is needed.",
+          "Use Flame Wall to empower Spark projectiles if you have the gem; the modeled skill level follows this checkpoint’s character requirement.",
+          "Enable Arctic Armour if available: it reserves 30 Spirit and adds an Energy Shield recovery layer."
         ],
         "nextActions": [
           "Keep campaign gear that supplies life, elemental resistances and Spark's Intelligence requirement.",
-          "At the level-66 maps handoff, allocate the next connected ordinary route only as points are earned; retain ascendancy nodes only if both trial sets were awarded."
+          "At the level-66 maps handoff, allocate the next connected ordinary route only as points are earned; retain ascendancy nodes only if both trial sets were awarded.",
+          "Keep the 30-Spirit Arctic Armour reservation only while the character has enough Spirit and the skill is available."
         ],
         "trial": "The committed route table lists Sekhemas floor 2 or four Trial of Chaos rounds. The level-42 scenario is not evidence that either was completed.",
         "gearPriorities": [
@@ -151,11 +163,14 @@
         "goal": "Spend all 65 level-based ordinary points and carry usable campaign gear into maps.",
         "changes": [
           "Add cast speed, mana sustain, Energy Shield and lightning penetration nodes.",
-          "Keep the four Chronomancer points only if both award sets were completed."
+          "Keep the four Chronomancer points only if both award sets were completed.",
+          "Use Flame Wall to empower Spark projectiles if you have the gem; the modeled skill level follows this checkpoint’s character requirement.",
+          "Enable Arctic Armour if available: it reserves 30 Spirit and adds an Energy Shield recovery layer."
         ],
         "nextActions": [
           "Patch life and elemental resistances with found gear before raising map difficulty; prioritize a wand with spell levels and cast speed when available.",
-          "Move to endgame bases only when their level and attribute requirements are met, and do not assume trade-dependent items."
+          "Move to endgame bases only when their level and attribute requirements are met, and do not assume trade-dependent items.",
+          "Keep the 30-Spirit Arctic Armour reservation only while the character has enough Spirit and the skill is available."
         ],
         "gearPriorities": [
           "Wand: +levels to Spell Skills and cast speed",
@@ -168,11 +183,14 @@
         "goal": "Move into endgame bases only when level and Intelligence requirements are met; keep Spark at level 10.",
         "changes": [
           "Spend the 74 ordinary points available at level 75.",
-          "Add lightning penetration, Overload, attributes and Energy Shield recoup."
+          "Add lightning penetration, Overload, attributes and Energy Shield recoup.",
+          "Use Flame Wall to empower Spark projectiles if you have the gem; the modeled skill level follows this checkpoint’s character requirement.",
+          "Enable Arctic Armour if available: it reserves 30 Spirit and adds an Energy Shield recovery layer."
         ],
         "nextActions": [
           "Keep Spark at a level the character can equip, and maintain life, elemental resistances and enough Intelligence for that gem level.",
-          "At level 90 and 157 Intelligence, consider Spark level 20; allocate later trial nodes only after each corresponding reward set is received."
+          "At level 90 and 157 Intelligence, consider Spark level 20; allocate later trial nodes only after each corresponding reward set is received.",
+          "Keep the 30-Spirit Arctic Armour reservation only while the character has enough Spirit and the skill is available."
         ],
         "gearPriorities": [
           "Vaal Gloves: level 75 and 94 Intelligence",
@@ -187,12 +205,15 @@
         "changes": [
           "With the third award set, add Skill Speed and Area of Effect plus the Quicksand Hourglass notable.",
           "With the fourth, add Area of Effect and the Inevitability notable.",
-          "Spend the final ordinary points for 89 total, and upgrade Spark only when both requirements are met."
+          "Spend the final ordinary points for 89 total, and upgrade Spark only when both requirements are met.",
+          "Use Flame Wall to empower Spark projectiles if you have the gem; the modeled skill level follows this checkpoint’s character requirement.",
+          "Enable Arctic Armour if available: it reserves 30 Spirit and adds an Energy Shield recovery layer."
         ],
         "nextActions": [
           "Treat the level-90 setup as an aspirational min-max target, not a starter requirement or proven best-in-slot claim: actual trial rewards, item availability and gem acquisition are not established by PoB2.",
           "For more cast speed and measured Spark damage, the bounded comparison favors Chronomancer; choose Stormweaver instead if its lower modeled mana spend better suits your playstyle. Defensive measurements were identical in that comparison.",
-          "For a mana-regeneration upgrade, prioritize a usable wand with mana regeneration; the recorded same-setup comparison improved regeneration without changing measured damage or defense."
+          "For a mana-regeneration upgrade, prioritize a usable wand with mana regeneration; the recorded same-setup comparison improved regeneration without changing measured damage or defense.",
+          "Keep the 30-Spirit Arctic Armour reservation only while the character has enough Spirit and the skill is available."
         ],
         "trial": "The committed route table lists Sekhemas floor 4 for the final award set. Actual completion remains player-specific.",
         "gearPriorities": [
@@ -206,12 +227,15 @@
         "goal": "At level 100, consider the complete 99-point tree and all four Chronomancer award sets; the endpoint is aspirational, not a prerequisite.",
         "changes": [
           "Add the ten-point route through Flow State, Skill Speed, Cast Speed, Elemental Damage, Energy Shield and faster Energy Shield Recharge.",
-          "Keep the measured level-90 equipment and Spark level 20 so the PoB2 comparison isolates the tree extension."
+          "Keep the measured level-90 equipment and Spark level 20 so the PoB2 comparison isolates the tree extension.",
+          "Use Flame Wall to empower Spark projectiles if you have the gem; the modeled skill level follows this checkpoint’s character requirement.",
+          "Enable Arctic Armour if available: it reserves 30 Spirit and adds an Energy Shield recovery layer."
         ],
         "nextActions": [
           "Compare this measured extension with your current tree and respec cost before changing allocations.",
           "Keep Spark at a level supported by your Intelligence; replace gear only when a real item improves the setup without losing required attributes or resistances.",
-          "Treat all trial points and modeled rare items as conditional; the code does not establish their acquisition."
+          "Treat all trial points and modeled rare items as conditional; the code does not establish their acquisition.",
+          "Keep the 30-Spirit Arctic Armour reservation only while the character has enough Spirit and the skill is available."
         ],
         "trial": "Use the eight Chronomancer points only after all four two-point Ascension Trial award sets have actually been received.",
         "gearPriorities": [
@@ -221,18 +245,18 @@
         ]
       },
       "campaign-level-10": {
-        "label": "Early campaign · level 10",
-        "goal": "Use only skills actually granted. Treat Spark level 1 as conditional until an Uncut Skill Gem offers it.",
+        "label": "Spark gem-level breakpoint · level 10",
+        "goal": "At character level 10, move from Spark gem level 3 to level 4 if Spark and a suitable Intelligence source are available.",
         "changes": [
-          "The measured snapshot spends 9 ordinary points, with no supports, equipment, Spirit reservation or Chronomancer points.",
-          "If Spark has not been offered, retain the skill the client grants; the PoB2 snapshot does not claim acquisition."
+          "Allocate the ninth level-based ordinary point.",
+          "Spark gem level 4 requires character level 10 and 21 Intelligence in pinned PoB2; the measured plain Lapis Amulet supplies the requirement, but finding it is not guaranteed."
         ],
         "nextActions": [
-          "Spend passive points only as awarded and keep any route connected.",
-          "Use the actual granted skill until Spark is offered; at character level 36, require 65 Intelligence before using Spark level 10."
+          "If you do not have Spark, keep using the basic weapon attack and take this gem-level upgrade when eligible.",
+          "Continue using the actual supports and equipment you have; the measured snapshot assumes none."
         ],
         "gearPriorities": [
-          "Use currently equippable found gear; no item is required by this snapshot."
+          "Amulet: use a found Lapis Amulet or other gear that brings Intelligence to 21; otherwise keep Spark at a lower eligible gem level."
         ]
       }
     },
@@ -361,27 +385,32 @@
       "id": "character-level-1",
       "order": 1,
       "kind": "campaign",
-      "trigger": "Character creation — level 1; use the skill the client actually grants",
+      "trigger": "Character level 9 — initial Start snapshot, before the next level-based gem breakpoint",
       "phase": "leveling",
       "state": {
         "fields": {
-          "characterLevel": 1,
+          "characterLevel": 9,
           "mainSkill": "Spark",
-          "sparkGemLevel": 1,
-          "supports": [
-            "Rapid Casting I",
-            "Controlled Destruction"
-          ],
-          "ordinaryPassivePoints": 0,
+          "sparkGemLevel": 3,
+          "supports": [],
+          "ordinaryPassivePoints": 8,
           "chronomancerPoints": 0,
           "weaponSetPassivePointsSpent": 0,
           "spiritReservationsEnabled": false,
           "equipmentProfile": "empty-start-scenario"
         }
       },
-      "description": "The PoB2 code is a conditional Spark snapshot, not the character's proven starting setup. The exact 0.5.0 starter skill and first Spark/support Uncut Skill Gem sources are unknown. Level with the skill and supports actually granted; switch to Spark only when an Uncut Skill Gem offers it and the gem meets its character-level and Intelligence requirements. The code assumes Spark level 1 with both measured supports and no equipment. The start has zero ordinary and zero ascendancy allocations.",
+      "description": "This level-9 PoB2 snapshot models Spark gem level 3 (its pinned character-level requirement is 6) with eight level-based ordinary points, no supports and no equipment. Spark is a Sorceress Tier 1 gem, but exact 0.5.0 Uncut Skill Gem timing is not established. Switch when a Tier 1 Uncut Skill Gem actually offers it; until then use the equipped weapon’s basic attack. The level-10 gem transition is described separately.",
       "expectedNodeIds": [
+        1755,
+        4739,
+        18845,
         22147,
+        29695,
+        30346,
+        41965,
+        43736,
+        44871,
         54447
       ],
       "expectedWeaponSetAssignments": [
@@ -394,11 +423,11 @@
           "weaponSet": 2
         }
       ],
-      "pobCode": "eJxlU02T2jAMvfMrPDp3G0LZoYeYnV1KGWa6LdPQXjvCEeDBsamt0PLvO3Y-lu1eEutZ0nuSpeLhb23EhXzQzkrI349BkFWu0vYg4cf2891HeJiPig3y8dv-qdEm3kzmIyGKZImLpj_PriIJ2-_LJQhlMISvWJOE0nlFnkIAoY7oUTH5L3Qh89iwa2P2aAKBYPQH4p-9jPGvHESN2pZOnYhX3jVnCTkIDIpstXihWBy9s65Gq8iDMDF5dMySwPKkjQkCFesLJaMkjtfzoreErm6AxPn44r5Ao0Ii_u8iYWRxZ6iSwL4hmBcrqoVyjU0U4oJeo-V1JaE8oz-BsFhTeSY1AINc8btBo_kqYQwiRIIhbGPwGktryVbG7dDkHaU4UB0dn4mxQsZszVSHbBU_SeaK6o7qtdZsXrQO_b8k7o8htS5l6joXz0PjOqPrm2DNhiR8oj02hlPiFJqSbD1R3_1Udw4Rjy9zJiWsqyhImEzy6ezd_XQ6nYFgT3QzBvfdPMUqZ_3ZMnmLpsNuRiIik_hWgclfl_s9KQ4SumnIopx0Wji714dOWWv09bXyBmwYj7U9NyxsU-_IS7j7MG6fU4KnoAPH-duQRcPXli2leR00HWLIUn1Ni_DGObBPm_fk4tbcuK9Dgjr_IhsktrW15nxUZG829R907UJ-",
+      "pobCode": "eJxlU9tu2zAMfe9XCHx25zi24wSwU7RZFwTYpZi7vQ6qzKRCZSmT6Gz5-0Hypen6YotHJA95RJY3f1vFTmidNLqC5MMMGGphGqkPFfx4_HS9hJv1VfnA6fnb_q6Tyt_M11eMlcFiJ4l_vpgGK3j8fn8PTCju3FfeYgW1sQItOgdMPHPLBaH9jCdUtx2ZPmbPlUNgxO0B6edYxuxXAqzlUtdGvCBtremOFSTAuBOom80rxebZGm1argVaYMonr2AFcSiwfpFKOcYFyRMGo0byedblaDHZXACB8_bVfcOVcIH4v4uAoeZPCpsKyHYI63KLLROm04GCnbiVXNOuqaA-cvsCTPMW6yOKCRjKTYH97riSdK5gBsx5ginsQfGzb60n2yrzxFUyULIDtt7xCxJvOPF4R9i6eOs_ocwttgPV21rjddk7jP8aaTy6IF3INCjnz5NwgzHoxkiSwgo-4p53ikLiEBqSPFrEUf3QdwIe9y9zRMG0adCrW-R5lBXpKkqWyyyP5vMkK6L5arHKo3SWZosoS1aLPMrSIl1EWbYskijPsqwARhbxYmjyYfq8JsV41oRWczVgFwPkkbl_WUdoz_f7PQpyFQyzE_viw2lj9F4ehj56Y1Sjb2bCpmHa6WNHTHftE9oKrtNZ__gVWHTSkZ_WB9Rc0blnC2neBmVTDGpsz2Ft3jk7smFP74zfsQv3nQvQ4F_GU4l9b725virjd3v9D4tqS8I",
       "expectedGemNames": [
         "Spark"
       ],
-      "notes": "UNVERIFIED: starting skill, Spark/support acquisition timing, character attributes and legal point schedule are not source-proven. No secondary skill is assumed.",
+      "notes": "Conditional Spark scenario; basic weapon attack is the practical fallback before the gem is available. Spark gem level 3 requires character level 6 and 14 Intelligence in pinned PoB2. No quest/drop timing is claimed.",
       "expectedEquipmentNames": [],
       "expectedSupports": []
     },
@@ -406,22 +435,22 @@
       "id": "campaign-level-10",
       "order": 2,
       "kind": "campaign",
-      "trigger": "Character level 10 — early campaign setup; continue with a granted skill unless Spark has been offered",
+      "trigger": "Character level 10 — Spark gem level 4 becomes character-level eligible",
       "phase": "leveling",
       "state": {
         "fields": {
           "characterLevel": 10,
           "mainSkill": "Spark",
-          "sparkGemLevel": 1,
+          "sparkGemLevel": 4,
           "supports": [],
           "ordinaryPassivePoints": 9,
           "chronomancerPoints": 0,
           "weaponSetPassivePointsSpent": 0,
           "spiritReservationsEnabled": false,
-          "equipmentProfile": "empty-start-scenario"
+          "equipmentProfile": "early-lapis-amulet-scenario"
         }
       },
-      "description": "This level-10 PoB2 scenario measures Spark level 1 with nine level-based ordinary points, no supports and no equipment. Spark acquisition is not established: if an Uncut Skill Gem has not offered it, keep using the skill actually granted. No quest reward, equipment drop or ascendancy trial is assumed.",
+      "description": "This level-10 PoB2 snapshot upgrades Spark from gem level 3 to gem level 4 at its pinned character-level requirement. It spends nine level-based ordinary points and equips a plain Lapis Amulet so the modeled character meets gem level 4’s 21 Intelligence requirement. The gem transition and amulet are conditional on having chosen Spark from a Tier 1 Uncut Skill Gem and found the base; otherwise keep the basic weapon attack or a lower eligible Spark gem level.",
       "expectedNodeIds": [
         1755,
         2254,
@@ -435,13 +464,15 @@
         44871,
         54447
       ],
-      "pobCode": "eJxlU01v2zAMvfdXCDy7c5zIcQJYKdqsCwKsWzB3uw6qzKRCZSmT5Gz594Xkj6brxRafSD7yiSxv_jWKnNA6aTSD7NMECGphaqkPDH4-frlewM3qqtxx__x9f9dKFW6mqytCymiRk8S_D6ZGBo8_7u-BCMWd-8YbZFAZK9Cic0DEM7dceLRf8YTqtvWmi9lz5RCI5_aA_tdQxuR3BqThUldGvKDfWNMeGWRAuBOo6_UbxfrZGm0argVaICokZ5BNII0VVi9SKUe48PKE0ajQh0SrcrCIrC-ASHr75r7mSrjI_N9FxFDzJ4U1A29bhFW5wYYI0-pIQU7cSq79tmZQHbl9AaJ5g9URxQgM9QL503Il_ZnBBIgLBGPYTvFz6K0j2yjzxFXWU5IDNsHxAT2vuefp1mPj0k34xDI32PRU72tNV2XnMPwr9MPRRelipl65cB6F641eN-KlV8jgM-55q3xMHENjkkeLOKgf-84g4OFljiiINjUGdYs8T6bTnCa0mC2TbLGgwc5okUyX82WezCYzOk9otpznCZ0Vs3lC6aLIkpxSWgDxFvFidPJ-BoMwxXDWHq3mqscuxigg0_C8zqM93-_3KLxj0A9QGjqIp7XRe3nom-mMQZKuoxEbJ2qrj60num2e0DK4nk26CWBg0Unnw8zuUHPlzx1bTPM-iI4xqLE5x-X54Oy8jdt6Z8KmXbhvXYR6_zIdS-x668zVVZl-2O5XBQpM4Q==",
+      "pobCode": "eJxlVE1v2zAMvedXCDy7c5zYcTLYKdKsCwI0bVF3uw6qzaRCZSmT6Gz594Pkj6brxSZpku_xiXJ2_beW7ITGCq1yiL6MgaEqdSXUIYcfz9-v5nC9HGWPnF4f9jeNkO7LZDliLPMeOwn8s9MV5vD8dHsLrJTc2nteYw6FNiUatBZY-coNLwnNHZ5QrhrSbc2eS4vAiJsD0s-exvhXBKzmQhW6fEPaGN0cc4iAcVuiqtbvEOtXo5WuuSrRAJOueQ7RGELPsHgTUlrGSxIn9E6B5Bots95joroIeNDVe_qay9J65P8--Bgq_iKxyoFMg7DMNlizUjfKQ7ATN4Ir2lY5FEdu3oApXmNxxHIIdHxjYL8bLgWdcxgDsw5gKHuU_Oxma8E2Ur9wGXWQ7IC1S9wh8YoTD7eEtQ037uFpbrDuoD5yDZdZm9C_C6TetF4636lTztmDcM7pRXviRtD5K7t_eNqt7kZ3_CgsW9WNRBplnkyb_64zI0ESc_iGe95IcrpLTV6ZHNpKYILasSLPs2vQWS27Z4PYH6sXNAIXd0d-xJIpXaE7tjRJgskkiYM4nS6CaD6PnR_FaTBZzBZJMB1P41kQR4tZEsTTdDoL4nieRkESx3EKjAzixU4m3XI7amlvK0KjuOxiF_vpIhO3N5bQnG_3eyzJ5tBtZugm8NZaq704dMO0Tq91O9EQG1Z1q44NMdXUL2hyuJqOoRPQoBWW3GV4RMUlnVs03-ZjUTzUoML67G_lp2RLxv8GbrS7whfpW-tDXX4WDhTb2Vp3OcrCT7-Nf5PnaU8",
       "expectedGemNames": [
         "Spark"
       ],
       "expectedSupports": [],
-      "expectedEquipmentNames": [],
-      "notes": "Conditional PoB2 measurement only; the character-level-10 Spark offer is unverified. Ordinary point count is 9; ascendancy and weapon-set points are 0.",
+      "expectedEquipmentNames": [
+        "Lapis Amulet"
+      ],
+      "notes": "Pinned PoB2 requires character level 10 and 21 Intelligence for Spark gem level 4; the plain Lapis Amulet scenario supplies the needed Intelligence. Tier 1 gem selection and item acquisition remain conditional.",
       "expectedWeaponSetAssignments": [
         {
           "nodeIds": [],
@@ -471,11 +502,11 @@
           "ordinaryPassivePoints": 35,
           "chronomancerPoints": 0,
           "weaponSetPassivePointsSpent": 0,
-          "spiritReservationsEnabled": false,
+          "spiritReservationsEnabled": true,
           "equipmentProfile": "campaign-level-42-items-as-scenario"
         }
       },
-      "description": "Pinned PoB2 records level 36 and 65 Intelligence as the Spark level-10 requirements; it does not identify when Spark is granted. The tree spends all 35 ordinary points available by the level-based rule and is a connected calculator allocation, not proof of quest completion. Keep the actual starter skill until Spark is offered by an Uncut Skill Gem; only switch when the gem and Intelligence requirements are met. Supports and modeled rare gear remain conditional.",
+      "description": "Pinned PoB2 records level 36 and 65 Intelligence as the Spark level-10 requirements; it does not identify when Spark is granted. The tree spends all 35 ordinary points available by the level-based rule and is a connected calculator allocation, not proof of quest completion. Keep the actual starter skill until Spark is offered by an Uncut Skill Gem; only switch when the gem and Intelligence requirements are met. Supports and modeled rare gear remain conditional. The measured setup also includes Flame Wall as a conditional projectile-damage utility and Arctic Armour as a 30-Spirit defensive reservation. Both skill gems are modeled only when actually available; Spirit remains within the measured 100-point budget.",
       "expectedNodeIds": [
         1755,
         1826,
@@ -525,13 +556,15 @@
           "weaponSet": 2
         }
       ],
-      "pobCode": "eJy9V21v2zYQ_u5fQRAo9mHsLFKvLuwUjpu6BtKtsLP248BIZ5sIRWoklcX_fhAlv0R2gSbD-kXg3XO8e-7EE0_j90-lRI9grNBqgulvAUagcl0ItZngP-8-vs3w-6vB-At32z_W17WQDcKuBgiNvYQeBfzzWRcwwXfLmxuMcsmt_Z2XMMErbXIwYC1G-ZYbnjswt_AIclo73e5Zc2kBI8fNBtzXPY3gL4pRyYVa6fwB3NzouppgihG3Oahidgwx2xqtdMlVDgYj2Tif4DDBQ89w9SCktIjnTjyCF1bgGkcNusdX4JAojtq93hOYHrfOuMytZ9EDvA4Uv5dQTLAzNRw8ITSeQ4lyXSsfFz1yI7hyi2KCVxU3DxgpXsKqgvyg6JKgAUZ_11wKt5vgACPbhDrs-yL5rsm4DTuX-p5L2gVHGygbw8_geMEdHy4clHY4bx6e8BzKLtZz1sMfob3klShm3DqhNqu6qrRxp0l4GHU4WhzT-V42rYtTr6_OrXU1h3Jqcq7gDspKvyrHmVbOaCmh-ADWmTp3QqsLyR7t0Inhj-Z8Mcp_T_6i2--WYdweia4hhvuO8O3TStavfaiuk5r1vpE84PsnwldLboTbvUPL6fJmsBLVVqvmFHzjquiLfpv_GLxDERv8SpHTrYz0GnEp0aqC5ukpDGj8BgmVG-AWCvSZK46WsAEFhjfpoSV3MPb1OGFEe4xueSUsmpa1BPdc6LNhQUNnoRxIKTagchiEwSsYsH5NeFVthQG0FGrTk_ocYs-h5E-irEt0K9ZwmVf2Cl5hj9eyvt-1LI6rn8kn7vH5BE9gms1OQiv8YtFS38MZq-wSq-hNo_zoSwtWWNfcDwf9TMvikv5WbLbOn9AjeMY06TGdS61L9FVYvoHBN5E_gEF3ghv-EqaXIr80jTOmaY_ph9o-oLnhthoslDMi5w7QXOpHsC_h-pLqfS-HM65Zj-vUbtGdAd58NuQDWklRVWBexPN_efuj_jnlEtBMm2JwKxQodA3y_GPyE1_8cZZBTjgJE_wB1ryWDl-NV1I7f3dNcNPfiGIkXHuhMDw8x9kRD3v4N-CVVqceop5F-1094rSHX-tih6am1LU5GsU9o08gy1MnSQ9vD-8RT8-CaHcCZ30Y5InzUYMOuyJ2q_bquzMA-xnSX_vH-bGCHCldQDMXpnFMaMYSwlgckZBFjIQZC0nEgpBEaTgiSZIlZBRlMaEBHTFCaZIyQsM0GREaR0FGaJZFMWGMRilhLKQRYSwZUcJYxihhozhghI2SUUzCIIwSEiZhwEg4CsKURDRMGYnoKIlJxNIwIVHon1GW0oZAkJIoC8KAxJRmEYmjKEpJHGdBSuKE0YTEoyRMSBIkWUwSGrAUI2cATsbyuJvv22p3a-XAKC473cmI3h4tVHLrwOxu1mvInZ3gbjgfNnX1q5lWa7HpStwKz-f0g25_rY8XqqodUnV5D2aC34YB7l6qOfTFF1Bcut3JqPN8U3TYAwrKnW_YM2PrjP8TutbNX8yJ-cJ61XA_OB0otrm14tVgPDz7c_oXZsVC2Q",
+      "pobCode": "eJy9V1tv2zYUfvevIAgUexg7i9TVhZ3CcVPXQLoVdtY8Dox0bBOhSI2isvrfD6JkW5EdtM6wvgg8F57zfUeHt_H7b7lET2BKodUE0988jEClOhNqM8F_3n18m-D3V4PxF263f6yvKyFrC7saIDR2EnoS8M9nncEE3y1vbjBKJS_L33kOE7zSJgUDZYlRuuWGpxbMLTyBnFZWN3PWXJaAkeVmA_brHob3F8Uo50KtdPoIdm50VUwwxYiXKahsdkwx2xqtdM5VCgYjWQefYD_CQ4dw9SikLBFPrXgCJ6zA1oFq696-AotEdtTu9Q7A9Dh1xmVaOhQ9g9OB4g8Ssgm2poJDJITGc8hRqivl8qInbgRXdpFN8Krg5hEjxXNYFZAeFC0J6mH0d8WlsLsJ9jAq61SHeV8k39WMm7RzqR-4pG1ytIG8dvwMlmfc8uHCQl4O5_XHAZ5D3uZ6jnr4I7CXvBDZjJdWqM2qKgptbJeEM6PWjhZHOi-xaUJ0o76aWxNqDvnUpFzBHeSFfhXHmVbWaCkh-wClNVVqhVZnyB79UMfxRzmfzfLfyZ8N-2IZxk1LdBdEv5dfrtNHyXO451J2i-KUqNF-r5cPAfa0f6B1O0n7nPZkLuUxNakV6dTkujJdKo0e7Q3fY9MNcwGh59lf5DTc71Zua2uk0o1dzHaXq8f7Tc4Z3N4W4KslN8Lu3qHldHkzWIliq1W9Qu-5yvqim-Y26ncoYINfKbK6kZFeIy4lWhVQfx2EAQ3fIKFSA7yEDH3miqMlbECB4XXroSW3MHbEO4hoD9EtL0SJpnklwT4X-miYV8NZKAtSig2oFAa-9woErF8TXhRbYQAthdr0pD6G0GHI-TeRVzm6FWs4jyt5BS6_h2tZPewaFMfRz8QT9vB8gm9g6slWQiP8UqKlfoATVMk5VMGbWvnRlRZKUdr67D7oZ1pm5_S3YrO1rkOPxhOkUQ_pXGqdo6-i5BsY3Iv0EQy6E9zwS5Cey3wpjROkcQ_ph6p8RHPDy2KwUNaIlFtAc6mfoLwE6yXVe4nDCdakh3VabtGdAV5vG_IRraQoCjAX4fxf_v6o36dcApppkw1uhQKFrkGebiY_8ccf75nICithgj_AmlfS4qvxSmrrzp0Jrtc3ohgJ25wcrD4D-nZ2tPs9-z3wQqtuhKDn0eyrRzvt2a91tjuceXunsOf0CWTeDRL17E3zHu3xSRJtO-akbwbZCT5y52BbxHbUHH13BmB_v3dH9vFuX0CKlM6gvrPHYUhowiLCWBgQnwWM-AnzScA8nwSxPyJRlERkFCQhoR4dMUJpFDNC_TgaERoGXkJokgQhYYwGMWHMpwFhLBpRwljCKGGj0GOEjaJRSHzPDyLiR77HiD_y_JgE1I8ZCegoCknAYj8ige--QRLTGoAXkyDxfI-ElCYBCYMgiEkYJl5MwojRiISjyI9I5EVJSCLqsRgjawA6T6awfXs11W7HyoJRXLa6zvOpaS2U89KC2d2s15DacoLbh9OwrqsbzbRai01b4kZ4_oY66PbH-nihisoiVeUPYCb4re_h9qeaw7r4AopLu-tcQ59PCg5zQEG-cwv2xLm0xr1Sr3X9wuy4L0qnav3HwwPEhlsjXg3Gw5NX7b8WY8_7",
       "expectedGemNames": [
-        "Spark",
+        "Controlled Destruction",
+        "Flame Wall",
+        "Arctic Armour",
         "Rapid Casting I",
-        "Controlled Destruction"
+        "Spark"
       ],
-      "notes": "UNVERIFIED: first Spark/support acquisition, campaign item availability and the player’s trial completion. Its 35 ordinary allocations equal the confirmed level-36 budget; do not infer availability from PoB2.",
+      "notes": "UNVERIFIED: first Spark/support acquisition, campaign item availability and the player’s trial completion. Its 35 ordinary allocations equal the confirmed level-36 budget; do not infer availability from PoB2. Flame Wall level-appropriate Flame Wall and Arctic Armour level 10 meet pinned PoB2 character-level requirements at this checkpoint; Arctic Armour reserves 30 of 100 Spirit. Skill-gem acquisition is conditional.",
       "expectedEquipmentNames": [
         "Lapis Amulet, Lapis Amulet",
         "Sapphire Ring, Sapphire Ring",
@@ -541,6 +574,10 @@
         "Gloom Visage, Wicker Tiara",
         "Dusk Grasp, Intricate Gloves",
         "Ash Tread, Silk Slippers"
+      ],
+      "expectedSupports": [
+        "Rapid Casting I",
+        "Controlled Destruction"
       ]
     },
     {
@@ -561,11 +598,11 @@
           "ordinaryPassivePoints": 41,
           "chronomancerPoints": 0,
           "weaponSetPassivePointsSpent": 0,
-          "spiritReservationsEnabled": false,
+          "spiritReservationsEnabled": true,
           "equipmentProfile": "campaign-scenario"
         }
       },
-      "description": "Level-42 scenario with all 41 level-based ordinary points allocated and no Chronomancer reward set yet. The pinned tree is a calculator route, not a claim that the character completed quests or acquired its modeled gems and items. Compare with the next snapshot only after the game awards the first two-point Ascension Trial reward set.",
+      "description": "Level-42 scenario with all 41 level-based ordinary points allocated and no Chronomancer reward set yet. The pinned tree is a calculator route, not a claim that the character completed quests or acquired its modeled gems and items. Compare with the next snapshot only after the game awards the first two-point Ascension Trial reward set. The measured setup also includes Flame Wall as a conditional projectile-damage utility and Arctic Armour as a 30-Spirit defensive reservation. Both skill gems are modeled only when actually available; Spirit remains within the measured 100-point budget.",
       "expectedNodeIds": [
         1755,
         1826,
@@ -621,13 +658,15 @@
           "weaponSet": 2
         }
       ],
-      "pobCode": "eJy9V21v2zYQ_u5fQRAo9mHsLFLvhZ3CcVPXQLoVdtZ-HBjpbBOhSI2ksvjfD6L8FtkFmgzrF4F3z_HuOZJHnkbvnyqJHsFYodUY098CjEAVuhRqPcZ_3n18m-H3V4PRF-42f6yuGyFbhF0NEBp5CT0K-OezLmGM7xY3NxgVklv7O69gjJfaFGDAWoyKDTe8cGBu4RHkpHG6m7Pi0gJGjps1uK97GsFfFKOKC7XUxQO4mdFNPcYUI24LUOX0GGK6MVrpiqsCDEaydT7GEcNDz3D5IKS0iBdOPIIXluBaRy26x5fgkCiP2r3eE5gcp065LKxn0QO8DhS_l1COsTMNHDwhNJpBhQrdKB8XPXIjuHLzcoyXNTcPGClewbKG4qDYJUEDjP5uuBRuO8YBRrYNdZj3RfJtm3EXdib1PZd0FxytoWoNP4PjJXd8OHdQ2eGs_XjCM6h2sZ6zHv4I7QWvRTnl1gm1XjZ1rY07TcLDaIej-TGd72XTuTj1-urcOlczqCam4AruoKr1q3KcauWMlhLKD2CdaQontLqQ7NEOnRj-aM4Xo_z35C-6_e4yjLojsSuI4b4ifPl0kvVjH2pXSe14X0ge8PUT4asFN8Jt36HFZHEzWIp6o1V7Cr5xVfZFP81fBu9QxAa_UuR0JyO9QlxKtKyh_XoKAxq_QUIVBriFEn3miqMFrEGB4W16aMEdjPx6nDCiPUa3vBYWTapGgnsu9NmwoKUzVw6kFGtQBQzC4BUMWH9NeF1vhAG0EGrdk_ocYs-h4k-iaip0K1ZwmVf2Cl5hj9eiud92LI6jn8kn7vH5BE9g2slOQif8YtFC38MZq-wSq-hNq_zolxassK59Hw76qZblJf2tWG-cP6FH8Ixp0mM6k1pX6KuwfA2Db6J4AIPuBDf8JUwvRX5pGmdM0x7TD419QDPDbT2YK2dEwR2gmdSPYF_C9SWr970czrhmPa4Tu0F3Bnh7bcgHtJSirsG8iOf_svt5_5xyCWiqTTm4FQoUugZ5fpn8xI0_9jLICSdhjD_AijfS4avRUmrn364xbusbUYyE6x6Utl86w9kRD3v4N-C1Vqceop5Fd68ecdrDr3W5RRNT6cYcjeKe0SeQ1amTpId3h_eIp2dBtDuBsz4M8sR53qLD3SLuRt3Td2cA9j2kf_aP_WMNBVK6hLYvTOOY0IwlhLE4IiwNGQkZjUnIIkbCjIUkYkFIojTMSZJkCcmjLCY0oDkjlCYpIzRMk5zQOAoyQpM0DwjNsigmjNEoJYyFNCKMJTkljGWMEpbHASMsT_KYhEEYJSQM4jgmYRIGjIR5EKYkomHKSETzJCYRS8OERKH_RllKWzJBSqIsCAMSU5pFJI6iKCVxnAUpiRNGExLnSZiQJEiymCQ0YClJWNRq4jAPMXIG4KRxj3d_AN1-7MbKgVFc7nQnTXx3-FDFrQOzvVmtoHB2jHft-7BdeT-aarUS690mdMLzTv6g2z_8o7mqG4dUU92DGeO3YYB3224OlfMFFJdue9IMPZ8UHeaAgmrrS_rM2Drj_5Wudfufc2I-t1413LdWB4pdbp14NRgNz_6t_gVgx0mP",
+      "pobCode": "eJy9V1tv2zYUfvevIAgUexg7i9S9sFM4buoaSLfCzprHgZGObSIUqVFUWv_7QZQviuxgdYb1ReC58JzvOyIPydH774VET2AqodUY0988jEBlOhdqPcZ_3n18m-D3V4PRF243f6yuayEbC7saIDRyEnoS8O2zzmGM7xY3NxhlklfV77yAMV5qk4GBqsIo23DDMwvmFp5ATmqr2zkrLivAyHKzBvt1D8P7i2JUcKGWOnsEOzO6LseYYsSrDFQ-PaaYboxWuuAqA4ORbIKPccDw0CFcPgopK8QzK57ACUuwTaDGurcvwSKRH7V7vQMwOU6dcplVDkXP4HSg-IOEfIytqeEQCaHRDAqU6Vq5vOiJG8GVnedjvCy5ecRI8QKWJWQHxY4E9TD6u-ZS2O0YexhVTarDvC-SbxvGbdqZ1A9c0l1ytIaicfwMlufc8uHcQlENZ83HAZ5Bscv1HPXwR2AveCnyKa-sUOtlXZba2C4JZ0Y7O5of6bzEpg3Rjfpqbm2oGRQTk3EFd1CU-lUcp1pZo6WE_ANU1tSZFVqdIXv0Qx3HH-V8Nst_J3827ItlGLVLorsh-mv55Tp9lLyAey5ltyhOiVrtvhAvVeIQYE_7B5ZuJ2mf057MpTwmJrMim5hC16ZLpdWjveHfdmY3zAWEnmd_kdNw361ca2ulyo1dzF2Xa8b7JucMrrcF-GrBjbDbd2gxWdwMlqLcaNXs0Huu8r7oprlG_Q4FbPArRVa3MtIrxKVEyxKar4MwoOEbJFRmgFeQo89ccbSANSgwvFl6aMEtjBzxDiLaQ3TLS1GhSVFLsM-FPhrmNXDmyoKUYg0qg4HvvQIB69eEl-VGGEALodY9qY8hdBgK_l0UdYFuxQrO40pegcvv4VrUD9sWxXH0M_GEPTyf4DuYZrKV0Aq_VGihH-AEVXIOVfCmUX50pYVKVLY5uw_6qZb5Of2tWG-sW6FH4wnSqId0JrUu0FdR8TUM7kX2CAbdCW74JUjPZb6UxgnSuIf0Q109opnhVTmYK2tExi2gmdRPUF2C9ZLqvcThBGvSwzqpNujOAG_ahnxESynKEsxFOP-Xv5_21ymXgKba5INboUCha5CnzeQn_vjjPRNZYSWM8QdY8VpafDVaSm3duTPGzf5GFCNh25Ojucue2NnR7vfs98BLrboRgp5H21ePdtqzX-t8ezjz9k5hz-kTyKIbJOrZ28V7tMcnSbTtmJO-GWQneOrOwV0Rd6P26LszAPv7vTuyj3f7EjKkdA7NnT0OQ0ITFhHGwoCw2GfEZzQkPgsY8RPmk4B5PgliPyVRlEQkDZKQUI-mjFAaxYxQP45SQsPASwiN4tQjNEmCkDBGg5gw5tOAMBallDCWMEpYGnqMsDRKQ-J7fhAR3wvDkPiR7zHip54fk4D6MSMBTaOQBCz2IxL47hskMW3AeDEJEs_3SEhpEpAwCIKYhGHixSSMGI1ImEZ-RCIvSkISUY_FJGJBown91MfIGoDOoyrcvc7a_7EbKwtGcbnTdR5Y7eJDBa8smO3NagWZrcZ497QaNpV3o6lWK7He_YRWeP7KOuj2B_9orsraIlUXD2DG-K3v4d1vN4ed8wUUl3bbuag-nxQc5oCCYuu29IlzZY17x17r5g3acZ9XTrXzHw0PEFturXg1GA1P3r3_ANXt1rI",
       "expectedGemNames": [
-        "Spark",
+        "Controlled Destruction",
+        "Flame Wall",
+        "Arctic Armour",
         "Rapid Casting I",
-        "Controlled Destruction"
+        "Spark"
       ],
-      "notes": "PoB2 scenario only. Point legality, support availability and exact item acquisition are unknown. Secondary skill: none prescribed.",
+      "notes": "PoB2 scenario only. Point legality, support availability and exact item acquisition are unknown. Secondary skill: none prescribed. Flame Wall level-appropriate Flame Wall and Arctic Armour level 10 meet pinned PoB2 character-level requirements at this checkpoint; Arctic Armour reserves 30 of 100 Spirit. Skill-gem acquisition is conditional.",
       "expectedEquipmentNames": [
         "Lapis Amulet, Lapis Amulet",
         "Sapphire Ring, Sapphire Ring",
@@ -637,6 +676,10 @@
         "Gloom Visage, Wicker Tiara",
         "Dusk Grasp, Intricate Gloves",
         "Ash Tread, Silk Slippers"
+      ],
+      "expectedSupports": [
+        "Rapid Casting I",
+        "Controlled Destruction"
       ]
     },
     {
@@ -657,11 +700,11 @@
           "ordinaryPassivePoints": 41,
           "chronomancerPoints": 2,
           "weaponSetPassivePointsSpent": 0,
-          "spiritReservationsEnabled": false,
+          "spiritReservationsEnabled": true,
           "equipmentProfile": "campaign-scenario"
         }
       },
-      "description": "Event-based snapshot after the first two-point Ascension Trial reward set. The committed trial-route table lists Sekhemas floor 1 (minimum key area level 22) or seven Trial of Chaos rounds (minimum area level 55) for this set. It retains the 41-point ordinary tree and adds Cast Speed and the Now and Again notable after the client awards both points. These source records do not establish 0.5.0 route availability or completion at character level 42.",
+      "description": "Event-based snapshot after the first two-point Ascension Trial reward set. The committed trial-route table lists Sekhemas floor 1 (minimum key area level 22) or seven Trial of Chaos rounds (minimum area level 55) for this set. It retains the 41-point ordinary tree and adds Cast Speed and the Now and Again notable after the client awards both points. These source records do not establish 0.5.0 route availability or completion at character level 42. The measured setup also includes Flame Wall as a conditional projectile-damage utility and Arctic Armour as a 30-Spirit defensive reservation. Both skill gems are modeled only when actually available; Spirit remains within the measured 100-point budget.",
       "expectedNodeIds": [
         1755,
         1826,
@@ -719,13 +762,15 @@
           "weaponSet": 2
         }
       ],
-      "pobCode": "eJy9V21vGykQ_u5fgZCq-3D0vLDvlZ3KSVPXUtqr7Fz78UR2xw4KC3vApvW_Py27fsnalZqcrl8QMw_MPAMMDJO33yuJHsFYodUU0z8CjEAVuhRqM8V_3b5_neG3F6PJZ-7u_1xfNkK2CLsYITTxEnoU8O2jLmGKb5fX1xgVklv7iVcwxSttCjBgLUbFPTe8cGBu4BHkrHG6m7Pm0gJGjpsNuC87GsHfFKOKC7XSxQO4udFNPcUUI24LUOXVwcUnrQAj2Rqd4ojhsWe2ehBSWsQLJx7BCytwrYEW3eErcEiUB-1O7x3PDlOvuCys9z4AvA4Uv5NQTrEzDewtITSZQ4UK3SjvFz1yI7hyi3KKVzU3DxgpXsGqhmKv6IOgAUb_NFwKt53iACPbutrP-yz5FszO7VzqOy5p7xxtoGoHfgTHS-74eOGgsuN523jCc6h6X09Zj3-G9pLXorzi1gm1WTV1rY07DsLDqMfR4hDOj6LpTBxbfXFsnak5VDNTcAW3UNX6RTFeaeWMlhLKd2CdaQontDoT7GEcOhr4szGf9fLfgz9r9ofLMOmORJ8Q411G-PTpJOv73lWfSW1_l0ge8PkT4YslN8Jt36DlbHk9Won6Xqv2FHzlqhyKfpq_BN6giI1-p8jpTkZ6jbiUaFVD23oKIxq_QkIVBriFEn3kiqMlbECB4W14aMkdTPx6HDGiA0Y3vBYWzapGgnsqDNmwoKWzUA6kFBtQBYzC4AUM2HBNeF3fCwNoKdRmIA05xJ5Dxb-LqqnQjVjDeV7ZC3iFA17L5m7bsTj0fiWfeMDnA3wH0052EjrhN4uW-g5OWGXnWEWvWuV7v7RghXW8ZbbTX2lZntPfiM298yf0AJ4wTQZM51LrCn0Rlm9g9FUUD2DQreCGP4fpOc_PDeOEaTpg-q6xD2huuK1HC-WMKLgDNJf6EexzuD5n9X4UwwnXbMB1Zu_RrQHeXhvyAa2kqGswz-L5v-x-PjynXAK60qYc3QgFCl2CPL1MfuHGH2oZ5ISTMMXvYM0b6fDFZCW182_XFLf5jShGwnUPSlsvneDsgIcD_CvwWqtjC9FgRHevHnA6wC91uUUzU-nGHAbFg0EfQFbHRpIB3h3eA56eONHuCM6GMMgj43mLjvtF7Hvd03drAHY1pH_2D_VjDQVSuoS2LkzjmNCMJYSxOCIsDRkJGY1JyCJGwoyFJGJBSKI0zEmSZAnJoywmNKA5IzTIs5RQmqSM0DBNckLjKMgITdI8IDTLopgwRqOUMBbSiDCW5JQwljFKWB4HjLA8yWMSBmGUkDCI45iESRgwEuZBmJKIhikjEc2TmEQsDRMShb6NspS2lIKURFkQBiSmNItIHNG8baMoJXGcBSmJE0YTEudJmJAkSLKYJDRgKUlY1GriMA8xcgbgqHiP-19Atzd9Xzkwisted1TIdwcRVdw6MNvr9RoKZ6e4L-XH7S743pVWa7HpN6QTnlb1e92uCJgsVN04pJrqDswUvw4D3B8Bs8-iz6C4dNujwujppGg_BxRUW5_eJ4OtM_6_dKnbv87R8IX1qvGuzNpT7GLrxIvRZHzyv_oXg-JIqA",
+      "pobCode": "eJy9V1tv2zYUfvevIAgUexg7i9S9sFM4aeoaSLvCzprHgZGOHSIUqVFUVv_7QZRsK7KD1RnWF4LnwnO-jzy8Td5_LyR6AlMJraaY_uZhBCrTuVCbKf7j9uPbBL-_GE2-cvvw-_qyFrKxsIsRQhMnoScBf3_WOUzx7fL6GqNM8qr6wguY4pU2GRioKoyyB254ZsHcwBPIWW11O2bNZQUYWW42YL_tYHh_UowKLtRKZ49g50bX5RRTjHiVgcqvDim-aAUYySboFAcMjx2y1aOQskI8s-IJnLAC2wRorDv7CiwS-UG707vEs8PQKy6zymUfGJwOFL-XkE-xNTXsIyE0mUOBMl0rlxc9cSO4sot8ilclN48YKV7AqoRsr-hIUA-jv2ouhd1OsYdR1aTaj_sq-RbMLu1c6nsuaZccbaBoHD-D5Tm3fLywUFTjedM4wHMoulzPUY9_BPaSlyK_4pUVarOqy1Ib2yfhzKizo8WBzkts2hD9qK_m1oaaQzEzGVdwC0WpX8XxSitrtJSQf4DKmjqzQqsTZA9-qOf4o5xPZvnv5E-GfXEaJm1J9DfEsJZfnqePkhdwx6XsT4pTola7m4iXZmIfYEf7B0q3l3TIaUfmXB4zk1mRzUyha9On0urRzvBvO7Mf5gxCz7O_yGm8O63c0dZKleu7mN0p1_R3h5wzuLMtwBdLboTdvkPL2fJ6tBLlg1bNDr3jKh-Kbpg7oN-hgI1-pcjqVkZ6jbiUaFVC0zoIIxq-QUJlBngFOfrMFUdL2IACw5vSQ0tuYeKI9xDRAaIbXooKzYpagn0uDNEwr4GzUBakFBtQGYx87xUI2HBOeFk-CANoKdRmIA0xhA5Dwb-Loi7QjVjDaVzJK3D5A1zL-n7bojj0fiaecIDnE3wH0wy2Elrhlwot9T0coUpOoQreNMqPbmqhEpXlDbKd_krL_JT-RmwerKvQg_EIaTRAOpdaF-ibqPgGRnciewSDbgU3_BykpzKfS-MIaTxA-qGuHtHc8KocLZQ1IuMW0FzqJ6jOwXrO7L3E4QhrMsA6qx7QrQHeHBvyEa2kKEswZ-H8X1Y_HdYpl4CutMlHN0KBQpcgjw-Tn7jwh3cmssJKmOIPsOa1tPhispLauntnipv9jShGwrY3R_OWPbKzg90f2O-Al1r1IwQDj_ZcPdjpwH6p8-3-zts5hQOnTyCLfpBoYG-L92CPj5Jo2zMnQzPIXvDU3YPdJHa99uq7NQC79727sg9v-xIypHQOzZs9DkNCExYRxsKAsNhnxGc0JD4LGPET5pOAeT4JYj8lUZREJA2SkFCPpoxQL01iQmkUM0L9OEoJDQMvITSKU4_QJAlCwhgNYsKYTwPCWJRSwljCKGFp6DHC0igNie_5QUR8LwxD4ke-x4ifen5MAurHjAQ0jUISsNiPSOC7Nkhi2kDyYhIknu-RkNIkIGFA06YNgpiEYeLFJIwYjUiYRn5EIi9KQhJRj8UkYkGjCf3Ux8gagN7HKux-aO3adH1lwSguO13vk9UWIip4ZcFsr9dryGw1xd03a9ysgutdabUWm25BWuH5j2uv2z0CJgtV1hapurgHM8VvfQ93JWD2u-grKC7ttvdofT4o2I8BBcXWbe8j58oa95e91M0_tOe-qJyq85-M9xBbbq14MZqMj_6-_wBDptXL",
       "expectedGemNames": [
-        "Spark",
+        "Controlled Destruction",
+        "Flame Wall",
+        "Arctic Armour",
         "Rapid Casting I",
-        "Controlled Destruction"
+        "Spark"
       ],
-      "notes": "Requires the first two-point Ascension Trial reward set before applying Cast Speed and the Now and Again notable. Route/area-level facts follow scripts/poe2/tree/points.mjs; 0.5.0 availability and player completion remain unverified.",
+      "notes": "Requires the first two-point Ascension Trial reward set before applying Cast Speed and the Now and Again notable. Route/area-level facts follow scripts/poe2/tree/points.mjs; 0.5.0 availability and player completion remain unverified. Flame Wall level-appropriate Flame Wall and Arctic Armour level 10 meet pinned PoB2 character-level requirements at this checkpoint; Arctic Armour reserves 30 of 100 Spirit. Skill-gem acquisition is conditional.",
       "expectedEquipmentNames": [
         "Lapis Amulet, Lapis Amulet",
         "Sapphire Ring, Sapphire Ring",
@@ -735,6 +780,10 @@
         "Gloom Visage, Wicker Tiara",
         "Dusk Grasp, Intricate Gloves",
         "Ash Tread, Silk Slippers"
+      ],
+      "expectedSupports": [
+        "Rapid Casting I",
+        "Controlled Destruction"
       ]
     },
     {
@@ -755,11 +804,11 @@
           "ordinaryPassivePoints": 41,
           "chronomancerPoints": 4,
           "weaponSetPassivePointsSpent": 0,
-          "spiritReservationsEnabled": false,
+          "spiritReservationsEnabled": true,
           "equipmentProfile": "campaign-scenario"
         }
       },
-      "description": "Level-42 scenario after the second two-point Ascension Trial reward set. The committed trial-route table lists Sekhemas floor 2 (minimum key area level 45) or four Trial of Chaos rounds (minimum area level 40) for this set; the level-42 character scenario is not evidence that either route was available or completed. The tree retains the same 41 ordinary points as the previous level-42 snapshot and adds Buff Expiry Rate and the Phased Form notable, for four points total. Keep every allocation conditional on actual in-game awards.",
+      "description": "Level-42 scenario after the second two-point Ascension Trial reward set. The committed trial-route table lists Sekhemas floor 2 (minimum key area level 45) or four Trial of Chaos rounds (minimum area level 40) for this set; the level-42 character scenario is not evidence that either route was available or completed. The tree retains the same 41 ordinary points as the previous level-42 snapshot and adds Buff Expiry Rate and the Phased Form notable, for four points total. Keep every allocation conditional on actual in-game awards. The measured setup also includes Flame Wall as a conditional projectile-damage utility and Arctic Armour as a 30-Spirit defensive reservation. Both skill gems are modeled only when actually available; Spirit remains within the measured 100-point budget.",
       "expectedNodeIds": [
         1755,
         1826,
@@ -819,12 +868,14 @@
           "weaponSet": 2
         }
       ],
-      "notes": "Pinned PoB2 measurement only. Does not establish gameplay quality, item availability, acquisition, or trial completion. Attributes (Str/Dex/Int): 7/7/95. Life/ES: 1107/353. Mana regen/spend: 50.8/29.34; mana cost/unreserved: 15.44/388. Hit DPS: 127.015; EHP: 4006.3500046938; physical max hit: 2086; elemental resistances: 75/75/75%. Ascendancy nodes selected: 54194, 10987, 18678, 28153 (4 modeled points; Now and Again and Phased Form notables). Skills/supports and checkpoint equipment are encoded in the exact PoB2 code. Equipment profile SHA-256: 090d19938cdf05f8e910f7f0b864c741be97cb1aa2efc3651cd1eebe48d3d733. Equipment: weaponSet1MainHand: Siphoning Wand, rare [+1 to Level of all Spell Skills; 15% increased Mana Regeneration Rate]; amulet: Lapis Amulet, rare [+20 to Intelligence; 30% increased Mana Regeneration Rate]; ring1: Sapphire Ring, rare [+50 to maximum Life; +20 to Intelligence; 38% increased Mana Regeneration Rate]; ring2: Ruby Ring, rare [+50 to maximum Life; +20 to Intelligence; 38% increased Mana Regeneration Rate]; bodyArmour: Hexer's Robe, rare [+80 to maximum Life; +24% to Fire Resistance; +24% to Cold Resistance; +24% to Lightning Resistance]; helmet: Wicker Tiara, rare [+80 to maximum Life; +24% to Fire Resistance; +24% to Cold Resistance; +24% to Lightning Resistance]; gloves: Intricate Gloves, rare [+80 to maximum Life; +24% to Fire Resistance; +24% to Cold Resistance; +24% to Lightning Resistance]; boots: Silk Slippers, rare [+80 to maximum Life; +24% to Fire Resistance; +24% to Cold Resistance; +24% to Lightning Resistance]; belt: Linen Belt, rare [+80 to maximum Life; +24% to Fire Resistance; +24% to Cold Resistance; +24% to Lightning Resistance]. Skill socket: Spark (level 10), Rapid Casting I, Controlled Destruction.",
-      "pobCode": "eJy9V21vGykQ_u5fgZCq-3D0vMC-VnYqJ01dS2mvsnPtxxPZHTsoLOwBm9b__rQvfsnalZqcrl8QMw_MPAMMDJO330uFHsE6afQU0z8CjEDnppB6M8V_3b5_neK3F6PJZ-Hv_1xf1lI1CLsYITRpJfQo4dtHU8AU3y6vrzHKlXDukyhhilfG5mDBOYzye2FF7sHewCOoWe1NN2ctlAOMvLAb8F92NIK_KUalkHpl8gfwc2vqaoopRsLloIurg4tPRgNGqjE6xSHD45bZ6kEq5ZDIvXyEVliBbww06A5fgUeyOGh3-tbx7DD1Sqjctd4HQKsDLe4UFFPsbQ17SwhN5lCi3NS69YsehZVC-0UxxatK2AeMtChhVUG-V_RB0ACjf2qhpN9OcYCRa1zt531WYgt253auzJ1QtHeONlA2Az-CF4XwYrzwULrxvGlawnMoe19PWY9_hvZSVLK4Es5LvVnVVWWsPw6ihVGPo8UhnB9F05k4tvri2DpTcyhnNhcabqGszItivDLaW6MUFO_AeVvnXhp9JtjDOHQ08GdjPuvlvwd_1uwPl2HSHYk-Ica7jGjTp5Nc229d9ZnU9HeJ1AJt_oT4Yims9Ns3aDlbXo9Wsro3ujkFX4UuhmI7rb0E3qCQjX6nyJtORmaNhFJoVUHTthRGNHqFpM4tCAcF-ii0QEvYgAYrmvDQUniYtOtxxIgOGN2ISjo0K2sF_qkwZMOChs5Ce1BKbkDnMOLBCxiw4ZqIqrqXFtBS6s1AGnKIWg6l-C7LukQ3cg3neaUv4MUHvJb13bZjcej9Sj7RgM8H-A62mewVdMJvDi3NHZywSs-xCl81yvft0oKTzouG2U5_ZVRxTn8jN_e-PaEH8IRpPGA6V8aU6It0YgOjrzJ_AItupbDiOUzPeX5uGCdMkwHTd7V7QHMrXDVaaG9lLjyguTKP4J7D9Tmr96MYTrimA64zd49uLYjm2lAPaKVkVYF9Fs__Zfez4TkVCtCVscXoRmrQ6BLU6WXyCzf-UMsgL72CKX4Ha1Erjy8mK2V8-3ZNcZPfiGIkffegNPXSCc4OOB_gX0FURh9bCAcjunv1gNMBfmmKLZrZ0tT2MCgaDPoAqjw2Eg_w7vAe8OTEifFHcDqEQR0Zzxp03C9i3-uevlsLsKsh22f_UD9WkCNtCmjqwiSKCE1ZTBiLQsISzghnNCKchYzwlHESsoCTMOEZieM0JlmYRoQGNGOEBlmaEErjhBHKkzgjNAqDlNA4yQJC0zhJCU3TMCKM0TAhjHEaEsbijBLGUkYJS2nECcuigBGWxVlEeMDDmPAgiiLCYx4wwrOAJySkPGEkpFkckZAlPCYhb9swTWhDL0hImAY8IBGlaUiikGZNG4YJiaI0SEgUMxqTKIt5TOIgTiMS04AlJGZho4l4xjHyFuCokI_6H0G3T31fe7BaqF53VNR3hxKVwnmw2-v1GnLvprgv68fNjrS9K6PXctNvTic8rfD3ul1BMFnoqvZI1-Ud2Cl-zQPcHwe7z6jPoIXy26Mi6emkcD8HNJTbNtVPBjtv27_TpWn-PUfDF65VjXcl155iF1snXowm45O_1r85LEsR",
+      "notes": "Pinned PoB2 measurement only. Does not establish gameplay quality, item availability, acquisition, or trial completion. Attributes (Str/Dex/Int): 7/7/95. Life/ES: 1107/353. Mana regen/spend: 50.8/29.34; mana cost/unreserved: 15.44/388. Hit DPS: 127.015; EHP: 4006.3500046938; physical max hit: 2086; elemental resistances: 75/75/75%. Ascendancy nodes selected: 54194, 10987, 18678, 28153 (4 modeled points; Now and Again and Phased Form notables). Skills/supports and checkpoint equipment are encoded in the exact PoB2 code. Equipment profile SHA-256: 090d19938cdf05f8e910f7f0b864c741be97cb1aa2efc3651cd1eebe48d3d733. Equipment: weaponSet1MainHand: Siphoning Wand, rare [+1 to Level of all Spell Skills; 15% increased Mana Regeneration Rate]; amulet: Lapis Amulet, rare [+20 to Intelligence; 30% increased Mana Regeneration Rate]; ring1: Sapphire Ring, rare [+50 to maximum Life; +20 to Intelligence; 38% increased Mana Regeneration Rate]; ring2: Ruby Ring, rare [+50 to maximum Life; +20 to Intelligence; 38% increased Mana Regeneration Rate]; bodyArmour: Hexer's Robe, rare [+80 to maximum Life; +24% to Fire Resistance; +24% to Cold Resistance; +24% to Lightning Resistance]; helmet: Wicker Tiara, rare [+80 to maximum Life; +24% to Fire Resistance; +24% to Cold Resistance; +24% to Lightning Resistance]; gloves: Intricate Gloves, rare [+80 to maximum Life; +24% to Fire Resistance; +24% to Cold Resistance; +24% to Lightning Resistance]; boots: Silk Slippers, rare [+80 to maximum Life; +24% to Fire Resistance; +24% to Cold Resistance; +24% to Lightning Resistance]; belt: Linen Belt, rare [+80 to maximum Life; +24% to Fire Resistance; +24% to Cold Resistance; +24% to Lightning Resistance]. Skill socket: Spark (level 10), Rapid Casting I, Controlled Destruction. Flame Wall level-appropriate Flame Wall and Arctic Armour level 10 meet pinned PoB2 character-level requirements at this checkpoint; Arctic Armour reserves 30 of 100 Spirit. Skill-gem acquisition is conditional.",
+      "pobCode": "eJy9V1tv2zYUfvevIAgUexg7i9S9sFM4aeoaSLvCzprHgZGOHSIUqVFUVv_7QZRsK7KD1RnWF4LnwnO-jzy8Td5_LyR6AlMJraaY_uZhBCrTuVCbKf7j9uPbBL-_GE2-cvvw-_qyFrKxsIsRQhMnoScBf3_WOUzx7fL6GqNM8qr6wguY4pU2GRioKoyyB254ZsHcwBPIWW11O2bNZQUYWW42YL_tYHh_UowKLtRKZ49g50bX5RRTjHiVgcqvDim-aAUYySboFAcMjx2y1aOQskI8s-IJnLAC2wRorDv7CiwS-UG707vEs8PQKy6zymUfGJwOFL-XkE-xNTXsIyE0mUOBMl0rlxc9cSO4sot8ilclN48YKV7AqoRsr-hIUA-jv2ouhd1OsYdR1aTaj_sq-RbMLu1c6nsuaZccbaBoHD-D5Tm3fLywUFTjedM4wHMoulzPUY9_BPaSlyK_4pUVarOqy1Ib2yfhzKizo8WBzkts2hD9qK_m1oaaQzEzGVdwC0WpX8XxSitrtJSQf4DKmjqzQqsTZA9-qOf4o5xPZvnv5E-GfXEaJm1J9DfEsJZfnqePkhdwx6XsT4pTola7m4iXZmIfYEf7B0q3l3TIaUfmXB4zk1mRzUyha9On0urRzvBvO7Mf5gxCz7O_yGm8O63c0dZKleu7mN0p1_R3h5wzuLMtwBdLboTdvkPL2fJ6tBLlg1bNDr3jKh-Kbpg7oN-hgI1-pcjqVkZ6jbiUaFVC0zoIIxq-QUJlBngFOfrMFUdL2IACw5vSQ0tuYeKI9xDRAaIbXooKzYpagn0uDNEwr4GzUBakFBtQGYx87xUI2HBOeFk-CANoKdRmIA0xhA5Dwb-Loi7QjVjDaVzJK3D5A1zL-n7bojj0fiaecIDnE3wH0wy2Elrhlwot9T0coUpOoQreNMqPbmqhEpXlDbKd_krL_JT-RmwerKvQg_EIaTRAOpdaF-ibqPgGRnciewSDbgU3_BykpzKfS-MIaTxA-qGuHtHc8KocLZQ1IuMW0FzqJ6jOwXrO7L3E4QhrMsA6qx7QrQHeHBvyEa2kKEswZ-H8X1Y_HdYpl4CutMlHN0KBQpcgjw-Tn7jwh3cmssJKmOIPsOa1tPhispLauntnipv9jShGwrY3R_OWPbKzg90f2O-Al1r1IwQDj_ZcPdjpwH6p8-3-zts5hQOnTyCLfpBoYG-L92CPj5Jo2zMnQzPIXvDU3YPdJHa99uq7NQC79727sg9v-xIypHQOzZs9DkNCExYRxsKAsNhnxGc0JD4LGPET5pOAeT4JYj8lUZREJA2SkFCPpoxQL01iQmkUM0L9OEoJDQMvITSKU4_QJIoTQpMkCAljNIgJYz4NCGNRSgljCaOEJTT0CUtDjxGWRmlIfM8PIuJ7YRgSP_I9RvzU82MSUD9mJKBpFJKAxX5EAt-1QRLTBp4XkyDxfI-ElCYBCQOaNm0QxCQMEy8mYcRoRMI08iMSeVESkoh6LCYRCxpN6Kc-RtYA9D5ZYfdba9ep6ysLRnHZ6XofrrYoUcErC2Z7vV5DZqsp7r5c42ZFXO9Kq7XYdIvTCs9_X3vd7kEwWaiytkjVxT2YKX7re7grB7PfUV9BcWm3vQfs80HBfgwoKLZuqx85V9a4f-2lbv6kPfdF5VSd_2S8h9hya8WL0WR89A_-B5bu2DQ",
       "expectedGemNames": [
-        "Spark",
+        "Controlled Destruction",
+        "Flame Wall",
+        "Arctic Armour",
         "Rapid Casting I",
-        "Controlled Destruction"
+        "Spark"
       ],
       "expectedEquipmentNames": [
         "Lapis Amulet, Lapis Amulet",
@@ -835,6 +886,10 @@
         "Gloom Visage, Wicker Tiara",
         "Dusk Grasp, Intricate Gloves",
         "Ash Tread, Silk Slippers"
+      ],
+      "expectedSupports": [
+        "Rapid Casting I",
+        "Controlled Destruction"
       ]
     },
     {
@@ -855,11 +910,11 @@
           "ordinaryPassivePoints": 65,
           "chronomancerPoints": 4,
           "weaponSetPassivePointsSpent": 0,
-          "spiritReservationsEnabled": false,
+          "spiritReservationsEnabled": true,
           "equipmentProfile": "campaign-scenario-retained"
         }
       },
-      "description": "The connected tree now spends all 65 ordinary points available by the level-based rule, adding cast speed, mana sustain, energy shield, projectile chance, and lightning penetration. Carry usable campaign gear; level 66 is only the measurement scenario, not a campaign-completion or map-unlock claim. Keep the level-10 Spark gem unless the actual gem and Intelligence requirements support an upgrade.",
+      "description": "The connected tree now spends all 65 ordinary points available by the level-based rule, adding cast speed, mana sustain, energy shield, projectile chance, and lightning penetration. Carry usable campaign gear; level 66 is only the measurement scenario, not a campaign-completion or map-unlock claim. Keep the level-10 Spark gem unless the actual gem and Intelligence requirements support an upgrade. The measured setup also includes Flame Wall as a conditional projectile-damage utility and Arctic Armour as a 30-Spirit defensive reservation. Both skill gems are modeled only when actually available; Spirit remains within the measured 100-point budget.",
       "expectedNodeIds": [
         1603,
         1755,
@@ -943,13 +998,15 @@
           "weaponSet": 2
         }
       ],
-      "pobCode": "eJy9V99v2zYQfvdfQRAo9jB2Fn9KKuwUSZq6AdKusLP2cWDks0OEIjWKSuv_fpBkx46cAk2G9YXg3UfefUfdUbzJ2--lRfcQauPdFNM_EozAFX5p3HqK_7p-_zrDb09Gk8863v65OmuMbRF2MkJo0kno3sC3j34JU3w9v7jAqLC6rj_pEqZ44UMBAeoao-JWB11ECFdwD_a0ib7fs9K2BoyiDmuIX3Y0kr8pRqU2buGLO4iz4JtqiilGui7ALc_3Lj55BxjZ1ugUK4XHHbPFnbG2RrqI5h46YQGxNdCiO3wBEZnlXrvTd45P91vPtS3qzvsA6HTg9I2F5RTH0MCDJYQmMyhR4RvX-UX3Ohjt4uVyiheVDncYOV3CooLiQbENgiYY_dNoa-JmihOM6tbVw77PVm8g7NzOrL_Rlm6dozWU7cKPEPVSRz2-jFDW41k7dIRnUG59PWY9_hnac12Z5bmuo3HrRVNVPsTDIDoYbXF0uQ_nR9H0Jg6tvji23tQMytNQaAfXUFb-RTGeexeDtxaW76COoSmi8e6JYPfr0MHCn435SS__Pfgnzf7wGCZ9SmwLYryriK58eqnu5p2rbSW1810hdUBXPwKfzHUwcfMGzU_nF6OFqW69a7Pgq3bLodht6y6BN0iw0e8URd_LyK-QthYtKmjHjsKIylfIuCKArmGJPmqn0RzW4CDoNjw01xEm3XkcMKIDRle6MjU6LRsL8bEwZMOSls6li2CtWYMrYMSTFzBgwzPRVXVrAqC5ceuBNOQgOw6l_m7KpkRXZgVP88pewIsPeM2bm03PYj_7lXzkgM8H-A6h3Rwt9MJvNZr7GzhilT3FSrxqle-7o4Xa1FG3zHb6c2-XT-mvzPo2dhm6B4-YqgHTmfW-RF9Mrdcw-mqKOwjo2uign8P0Kc_PDeOIaTpg-q6p79As6LoaXboYTKEjoJn191A_h-tzTu9HMRxxzQZcT-tbdB1At9eGvUMLa6oKwrN4_i9fPx_mqbaAzn1Yjq6MA4fOwB5fJr_ww-_fMiiaaGGK38FKNzbik8nC-tj9u6a4rW9EMTKx_6EwPD7G2R7nA_wr6Mq7QwtisKK_V_c4HeBnfrlBp6H0TdgvkoNFH8CWh0bUAO-Td4-nR058PICzIQz2wHjeouPtIW5n_a_vOgDs3pDdb3__fqygQM4voX0XqoQTmkpJaMYUYUwKwoRQhKWcEc6oJJwJRnjGOBGJzIlgCSci5TlRKlMkFYkkmVQ5yUUmSS5pQmhCc0ZokmcpoVSljFCeiqwdVU6oFElGqFK5JFSleUJoptKM0CwTkjBGRUoY41S0o8wJYyqnhLGMUcKklClhMmMpYRmVnLBcJoywvLXG8lRxwhMuFOGJlJJwmsuEcMWTNgTOM8IzRQXhecJTwnPRRkUTlhNBecqIoLmSRLCUKyJ4N4ospUSohIs26iQlIlVcEpElPCEiT4QiktJMEMlZkhIpaC6IFEKkREomKJFStnqZtaNiVBGZK66ISlQmiaIJS4miOVNEMdHqJc85RjEAHLQUctub9BmznbsIwWm71R20F315oFLXEcLmYrWCItZTvG0wxm1udLNz71ZmvU2TXnjcazzodk-TyaWrmohcU95AmOLXPMHbxAwPtf0ZnLZxc_Bce7xJPOwBB-Wmu3SOFtcxdF3cmW87sIPll3WnGu8efw8U-9h68WQ0GR91ff8Coidmhw",
+      "pobCode": "eJy9V21v2zYQ_u5fQQgo9mHsLL5KKuwUSZq6AdKusLPm48DIZ4cIRWoUldX_fpDkF0VOsCbD-kXg3ZF3z3M6HsnJ---FQQ_gK-3sNCK_xRECm7ultutp9Mf1x7dp9P5kNPmqwt3vq7Nam8ZCT0YITVoJPWj4-7NbwjS6nl9cRCg3qqq-qAKm0cL5HDxUVYTyO-VVHsBfwQOY0zq4bs1KmQoiFJRfQ_i2gxH_SSJUKG0XLr-HMPOuLqcRiZCqcrDL80OIL85ChEzjdBpJGY1bZIt7bUyFVB70A7TCAkLjoLHu7AsISC8P2p2-DXx6WHquTF610QeGVgdW3RpYTqPga9h7QmgygwLlrrZtXPSgvFY2XC6n0aJU_j5CVhWwKCHfK7YkSByhv2pldNhMozhCVRNqv-6rURvwu7Az426VIdvgaA1FM_EzBLVUQY0vAxTVeNZ8WsAzKLaxHqMe_wjsuSr18lxVQdv1oi5L50OfRGtGWzu6PNB5jk3nou_11dw6VzMoTn2uLFxDUbpXcTx3NnhnDCw_QBV8nQft7BNkD_NQb-KPcn4yyn8n_6TbZ9Mw6UqivyGGtfx8nj4aVcCNMqaflFaJOu0uEeyZTOwd7Gj_QOn2gg457ci8lMepz4POT33hat-n0unRzvBvO7Pv5gWEHkd_ltN4163a1tZJVTtufW67XDPeNbnW0PY2Hp3Mlddh8w7NT-cXo4Uu75xtduiNssuh2C5rG_Q7xOnoV4KC62TkVkgZgxYlNN8WwoiIN0jb3IOqYIk-K6vQHNZgwaum9NBcBZi0xHuIyADRlSp1hU6L2kB4LAzR0LiBc2kDGKPXYHMYsfgVCOgwJ6os77QHNNd2PZCGGESLoVDfdVEX6Eqv4Glc6StwsQGueX276VAcRj8Tjxjg-QTfwTeLg4FO-KVCc3cLR6jSp1DxN43yY5taqHQVVINspz93ZvmU_kqv70JboQfjEVI5QDozzhXom67UGkY3Or8Hj6618uolSJ-K_FIaR0iTAdIPdXWPZl5V5ejSBq9zFQDNjHuA6iVYX5K95zgcYU0HWE-rO3TtQTVtw9yjhdFlCf5FOP-Xv58N61QZQOfOL0dX2oJFZ2COm8lP_PGHeyYKOhiYRh9gpWoTopPJwrjQnjvTqNnfiERIh-7koM0ZMLTTg50N7DegSmf7HvhgRtdXD3YysJ-55WZ_5u0micGkT2CKvhM5sHfFe7AnR0Fc6JnToRlMz3nWnoPbJG5H3dF37QF29_v2yD7c7UvIkXVLaO7sMmaYJEJgklKJKRUcU84lpgmjmFEiMKOcYpZShnksMsxpzDBPWIalTCVOeCxwKmSGM54KnAkSYxKTjGISZ2mCCZEJxYQlPG2-MsNE8DjFRMpMYCKTLMYklUmKSZpygSklPMGUMsKbr8gwpTIjmNKUEkyFEAmmIqUJpikRDNNMxBTTrPFGs0QyzGLGJWaxEAIzkokYM8nihgJjKWapJByzLGYJZhlvWJGYZpgTllDMSSYF5jRhEnPWfnmaEMxlzHjDOk4wTyQTmKcxizHPYi6xICTlWDAaJ1hwknEsOOcJFoJygoUQjV6kzVdSIrHIJJNYxjIVWJKYJliSjEosKW_0gmUsQsED9J57Yvtu7CpmO7YBvFVmq-s9_brtgQpVBfCbi9UK8lBNo-3jb9zURjs6d3al19sy6YTH78C9bnc1mVzasg7I1sUt-Gn0lsXRtjD9fm9_BatM2PSu0o8X8f0asFBs2qZzNLkKvn1hn7nmddybflm1qu38yXgPsePWiSejyfjoRf4POcrzrA",
       "expectedGemNames": [
-        "Spark",
+        "Controlled Destruction",
+        "Flame Wall",
+        "Arctic Armour",
         "Rapid Casting I",
-        "Controlled Destruction"
+        "Spark"
       ],
-      "notes": "The 65 ordinary allocations follow the one-point-per-level-after-level-1 rule documented by the #254 sources. Campaign completion/map unlock timing, trial awards/completion and gear acquisition remain unverified; campaign scenario gear is carried solely for measurement.",
+      "notes": "The 65 ordinary allocations follow the one-point-per-level-after-level-1 rule documented by the #254 sources. Campaign completion/map unlock timing, trial awards/completion and gear acquisition remain unverified; campaign scenario gear is carried solely for measurement. Flame Wall level-appropriate Flame Wall and Arctic Armour level 10 meet pinned PoB2 character-level requirements at this checkpoint; Arctic Armour reserves 30 of 100 Spirit. Skill-gem acquisition is conditional.",
       "expectedEquipmentNames": [
         "Lapis Amulet, Lapis Amulet",
         "Sapphire Ring, Sapphire Ring",
@@ -959,6 +1016,10 @@
         "Gloom Visage, Wicker Tiara",
         "Dusk Grasp, Intricate Gloves",
         "Ash Tread, Silk Slippers"
+      ],
+      "expectedSupports": [
+        "Rapid Casting I",
+        "Controlled Destruction"
       ]
     },
     {
@@ -979,11 +1040,11 @@
           "ordinaryPassivePoints": 74,
           "chronomancerPoints": 4,
           "weaponSetPassivePointsSpent": 0,
-          "spiritReservationsEnabled": false,
+          "spiritReservationsEnabled": true,
           "equipmentProfile": "endgame-gear-scenario"
         }
       },
-      "description": "After the second two-point trial award set, this level-75 scenario adds nine ordinary allocations to the carried level-66 tree, spending all 74 level-based ordinary points. The resulting route adds lightning penetration, Overload, attribute support, and Energy Shield recoup. Spark stays level 10 because level 20 requires character level 90. Modeled rares are not a shopping list; use found items that meet actual requirements.",
+      "description": "After the second two-point trial award set, this level-75 scenario adds nine ordinary allocations to the carried level-66 tree, spending all 74 level-based ordinary points. The resulting route adds lightning penetration, Overload, attribute support, and Energy Shield recoup. Spark stays level 10 because level 20 requires character level 90. Modeled rares are not a shopping list; use found items that meet actual requirements. The measured setup also includes Flame Wall as a conditional projectile-damage utility and Arctic Armour as a 30-Spirit defensive reservation. Both skill gems are modeled only when actually available; Spirit remains within the measured 100-point budget.",
       "expectedNodeIds": [
         1603,
         1755,
@@ -1076,13 +1137,15 @@
           "weaponSet": 2
         }
       ],
-      "pobCode": "eJy1V9tu4zYQffdXEAL2qWzNu8SFnSLJZt0A2XZhp7uPBSNNHCIUpVJU2vx9QcmOHTvBXtq-EOQccs4ZksPL7Oe_a4ceIHS28fOM_kQyBL5sKuvX8-z36_c_FtnPJ5PZRxPvfrs9661LCDuZIDQbWujBwl8fmgrm2fXy4iJDpTNd96upYZ6tmlBCgK7LUHlngikjhCt4AHfax2Ycc2tcBxmKJqwhftrKIH_QDNXG-lVT3kNchKZv5xnNkOlK8NX5juLXxkOGXHI6z3KZTQdlq3vrXIdMGe0DDI0VxOQgoVt8BRHZamfd2gfi093Qc-PKbmA_AAYbeHPjoJpnMfTw5Amh2QJqVDa9H3jRgwnW-HhZzbNVa8J9hrypYdVC-WTYBEFJhv7sjbPxcZ6RDHWJ6mncR2ceIWxpF665MY5uyNEa6tTxA0RTmWimlxHqbrpIxSB4AfWG67nq6dfIXprWVuemi9avV33bNiHuBzHAaIOjy104r0Uzutj3-t2xja4WUJ-G0ni4hrptvivG88bH0DgH1TvoYujLaBv_QrC7fmiv49fG_CLLvw_-RbevTsNs3BKbhJhuM2JIn7HVDfWBapNJqb5NpAEY8kdkJ0sTbHx8i5any4vJ-2DXtkKfja-e1YcBQ_q_Rbme_MBRbMY2am6RcQ6tWkjlQD4R8g2yvgxgOqjQB-MNWsIaPASTAkNLE2HyAx-8XPoIztk1-BJmw-zs6aM7fR9OF5fnkyvT2g6d1r2D-LxxJPHL3tlB9CvTtnc2AFpavz5ofdn9RH5F1Eca-IGGZX_zODLuav8Xtzzg_mS6mMZGB5OVdfdo2dzAETvVMtHX5m9b9zW6srdpLeWbZHw_zBd0tosmydrazxtXvWS_suu76NOpswOPZKoDmQvXNHU6rv7sYfLZlvcQ0LU1wRxLFeRVqS9Rf2scR1LzA6nv-u4eLYLp2sknYxxauOYBum_S-S1T95r-I53Fgc7T7g5dBzDVuO4rZ9sWwrcJ_V_WXr-0Rc-bUE2urAePzsAdpz5Vr-_Q_3rZdy8RFG10MM_ewa3pXcxOZivXxOHmmWefwbSNRzRDNo4Xgsimz3qMx9gOpwd4Ogn2x7OXcLbD-QF-1lSP6DTUTR92neRBp1_A1fsi1AE-7t8dnh-RNHEPLg5hcHvOdUKnm0nc1MaL6zoAbF-Aw6W9e_21UCLfVJBedYpwTHMpMS2YwoxJgZkQCrOcM8wZlZgzwTAvGMeCSI0FIxyLnGusVKFwLojEhVQaa1FIrCUlmBKqGaZEylTqIseUKiJSmTNMeS6KVCqNqRSkwFQpLTFVuSaYFiovMC0KITFjVOSYMU5FKqXGjClNMWMFo5hJKXPMZMFyzAoqOWZaEoaZTt6YzhXHnHChMCdSSsyplgRzxUkKh_MC80JRgbkmPMdcixQhJUxjQXnOsKBaSSxYzhUWfChFkVMsFOEizQDJscgVl1gUhBMsNBEKC80YwZLSQmDJGcmx5FoRLAXVAkshRI6lZIJiKWVCZZFKRYTEUjGqsCw401jqtDJSK66wIqqQWFHCcqwo1QorqpnCiomEskJQrCTXPEMxAOx9I-TmPzLus03dRwjeuI1t70sxpgSqTRchPF7c3kIZu3m2-VRM044aaueNv7XrzeYaG8__F0-27QNkdunbPiLf1zcQ5tmPimSb7RyeToSP4I2Lj3tPtOeD9NMY8FA_DmfVUecuhuHndtakX9de98tuME23D74niWNsY_NkMpse_fT-AQmnWhA",
+      "pobCode": "eJy1V9tu2zgQffdXEAL6VO6Gd4mFncJNW2-AtFvY2fZxwUgThwh1KUVlm79fUPJFsRO06W5fCHIOOXMONRqS09ffSofuwLe2rmYJ_Z0kCKq8Lmy1niV_Xb7_LUten06mn0y4-fP6TWddRNjpBKFpP0J3Fv75UBcwSy6X794lKHembT-aEmbJqvY5eGjbBOU3xps8gL-AO3DzLtTDmmvjWkhQMH4N4fOWBvmbJqg0tlrV-S2Eha-7ZpbQBJk2h6o424f4WFeQIBedzpJUJic9s9Wtda5FJg_2DvrBCkJ0ENEtvoKAbLG3bu194Pl-6ZlxedtHPwB6G1TmykExS4LvYOcJoekCSpTXXdXHRXfGW1OF82KWrBrjbxNUmRJWDeQ7w0YEJQn62hlnw_0sIQlqY6jduk_O3IPfhl24-so4ugmO1lDGiR8gmMIEc3IeoGxPFrHpCS-g3MR6yPrkR2gvTWOLM9MGW61XXdPUPoxF9DDa4Oh8L-cpNYOLsdef1ja4WkA597mp4BLKpv4pjWd1FXztHBRvoQ2-y4Otq0fE7ueh0cQf1fxolP8u_lG3T27DdEiJ8Q9xmMtP79N7Z0r4Ypwbb0pvRIN1uxHpEzuxc7CV_QOpOwp6qGkr5rk65j4PNp_7su78WMpgR1vge3_m2M0zBD2M_qSmk2216kvbMGr7fu9zU-Vif1vkeqCvbSI5XRpvw_0rtJwv303ee7u2BfpiquJBv1_Ql-ZXKNWTlxyFehij-hoZ59Cqgdj2wSdCvkC2yj2YFgr0wVQGLWENFXgTkw4tTYDJS957Oa8COGfXUOUw7bdhxI_u-X2YL87PJhemsS2al52D8HBwRPH73tmB-pVpmhvrAS1ttT4Yfd_9RP6A6iMO_IDDsru6HyLue78qtjyI_dm0Ia4NDiYr627Rsr6Co-hUyxi-NN9s2ZXowl7HbylfROP7fr-gtW0wkdbWfla74jH7hV3fhCqeCHvwiKY6oLlwdV3Go-RrB5MvNr8Fjy6t8eaYqiBPUn0s9HN1HFFND6i-7dpbtPCmbSafjXFo4eo7aJ_F8zlb9xT_I57ZAc95e4MuPZhi-O4rZ5sG_POI_pJvrx9L0bPaF5MLW0GF3oA7_vWpejpD_-_Pvr8lomCDg1nyFq5N50JyOl25OvSnxiz5AqapK0QTZMNQ-UWs4aMZQxnb4_QAj5VgvJ49hrM9zg_wN3VxvzuxtpPkwaQ_wJVjEuoAH_J3j6dHQeowgrNDGNzIue5Psc0mbnrDwXXpAba38_7A3d_MG8hRVRcQb9yKcExTKTHNmMKMSYGZEAqzlDPMGZWYM8EwzxjHgkiNBSMci5RrrFSmcCqIxJlUGmuRSawlJZgSqhmmRMrY6izFlCoiYpsyTHkqstgqjakUJMNUKS0xVakmmGYqzTDNMiExY1SkmDFORWylxowpTTFjGaOYSSlTzGTGUswyKjlmWhKGmY7emE4Vx5xwoTAnUkrMqZYEc8VJlMN5hnmmqMBcE55irkVUSAnTWFCeMiyoVhILlnKFBe9bkaUUC0W4iDtAUixSxSUWGeEEC02EwkIzRrCkNBNYckZSLLlWBEtBtcBSCJFiKZmgWEoZUZnFVhEhsVSMKiwzzjSWOn4ZqRVXWBGVSawoYSlWlGqFFdVMYcVERFkmKFaSa56g4AFGTzy5eSsOebbpVwF8ZdzGNnruDb8EKk0bwN-_u76GPLSzZPPgO4kZ1ffO6urarjfJNQwevv12tu0FZHpeNV1AVVdegZ8lvymSbNLZ7yrCJ6iMC_ej6_PDRXq3Bioo7_tadTS5Db5_Vb-p44t4NP287U2b-dOTHcVB2zA8nUxPjl7h_wIwpec5",
       "expectedGemNames": [
-        "Spark",
+        "Controlled Destruction",
+        "Flame Wall",
+        "Arctic Armour",
         "Rapid Casting I",
-        "Controlled Destruction"
+        "Spark"
       ],
-      "notes": "The 74 ordinary allocations follow the one-point-per-level-after-level-1 rule documented by the #254 sources. Requires the second two-point trial reward set before applying four Chronomancer points. Exact rare bases/modifier combinations and endgame availability remain unverified.",
+      "notes": "The 74 ordinary allocations follow the one-point-per-level-after-level-1 rule documented by the #254 sources. Requires the second two-point trial reward set before applying four Chronomancer points. Exact rare bases/modifier combinations and endgame availability remain unverified. Flame Wall level-appropriate Flame Wall and Arctic Armour level 10 meet pinned PoB2 character-level requirements at this checkpoint; Arctic Armour reserves 30 of 100 Spirit. Skill-gem acquisition is conditional.",
       "expectedEquipmentNames": [
         "Lapis Amulet",
         "Sapphire Ring, Sapphire Ring",
@@ -1092,6 +1155,10 @@
         "Gloom Casque, Wicker Tiara",
         "Dusk Grasp, Vaal Gloves",
         "Ash Tread, Silk Slippers"
+      ],
+      "expectedSupports": [
+        "Rapid Casting I",
+        "Controlled Destruction"
       ]
     },
     {
@@ -1112,11 +1179,11 @@
           "ordinaryPassivePoints": 89,
           "chronomancerPoints": 8,
           "weaponSetPassivePointsSpent": 0,
-          "spiritReservationsEnabled": false,
+          "spiritReservationsEnabled": true,
           "equipmentProfile": "endgame-scenario"
         }
       },
-      "description": "Level-90 endpoint after all four two-point trial award sets, including the Sekhemas floor-4 route (minimum key area level 75) listed for the final set. The connected tree spends 89 ordinary and models eight Chronomancer points. Spark level 20 requires level 90 and 157 Intelligence; this code measures 172. The eight points include Now and Again, Phased Form, Quicksand Hourglass and Inevitability; every two-point set reaches a major notable. Inevitable Agony comes from Chronomancer node 42035. Actual trial completion and equipment availability are unverified.",
+      "description": "Level-90 endpoint after all four two-point trial award sets, including the Sekhemas floor-4 route (minimum key area level 75) listed for the final set. The connected tree spends 89 ordinary and models eight Chronomancer points. Spark level 20 requires level 90 and 157 Intelligence; this code measures 172. The eight points include Now and Again, Phased Form, Quicksand Hourglass and Inevitability; every two-point set reaches a major notable. Inevitable Agony comes from Chronomancer node 42035. Actual trial completion and equipment availability are unverified. The measured setup also includes Flame Wall as a conditional projectile-damage utility and Arctic Armour as a 30-Spirit defensive reservation. Both skill gems are modeled only when actually available; Spirit remains within the measured 100-point budget.",
       "expectedNodeIds": [
         144,
         1603,
@@ -1228,13 +1295,15 @@
           "weaponSet": 2
         }
       ],
-      "notes": "Pinned PoB2 measurement only. Does not establish gameplay quality, item availability, acquisition, or trial completion. Attributes (Str/Dex/Int): 7/12/172. Life/ES: 2027/474. Mana regen/spend: 123.4/93.028229255774; mana cost/unreserved: 44.910179640719/716. Hit DPS: 1081.2857142857; EHP: 6775.2943604198; physical max hit: 3573; elemental resistances: 75/75/75%. Allocations: 89 ordinary points (level-based maximum at level 90), plus eight modeled Chronomancer points after all four trial reward sets. Skills/supports and checkpoint equipment are encoded in the exact PoB2 code. Equipment profile SHA-256: 090d19938cdf05f8e910f7f0b864c741be97cb1aa2efc3651cd1eebe48d3d733. Equipment: weaponSet1MainHand: Frigid Wand, rare [+3 to Level of all Spell Skills; 45% increased Mana Regeneration Rate; +33 to Intelligence]; amulet: Lapis Amulet, magic [+33 to Intelligence]; ring1: Sapphire Ring, rare [+33 to Intelligence; 55% increased Mana Regeneration Rate]; ring2: Ruby Ring, rare [+33 to Intelligence; 55% increased Mana Regeneration Rate]; bodyArmour: Silk Robe, rare [+195 to maximum Life; +35% to Fire Resistance; +35% to Cold Resistance; +35% to Lightning Resistance]; helmet: Wicker Tiara, rare [+140 to maximum Life; +35% to Fire Resistance; +35% to Cold Resistance; +35% to Lightning Resistance]; gloves: Vaal Gloves, rare [+140 to maximum Life; +35% to Fire Resistance; +35% to Cold Resistance; +35% to Lightning Resistance]; boots: Silk Slippers, rare [+140 to maximum Life; +35% to Fire Resistance; +35% to Cold Resistance; +35% to Lightning Resistance]; belt: Linen Belt, rare [+165 to maximum Life; +35% to Fire Resistance; +35% to Cold Resistance; +35% to Lightning Resistance]. Skill socket: Spark (level 20), Rapid Casting I, Controlled Destruction. Inevitable Agony is granted by Chronomancer node 42035 (Inevitability), not socketed as a support.",
-      "pobCode": "eJy1V9tu4zYQffdXEAL2qdOad4kLO0WSzboBsu3CTncfC0aaOEKoSykqbf6-oGTHjp1gL21fCHLOcM4ZikORs5__rhx5QN-VTT1P2E80IVjnTVHW63ny-_X7H7Pk55PJ7KMNd7_dnvWliwg_mRAyG0bkocS_PjQFzpPr5cVFQnJnu-5XW-E8WTU-R49dl5D8znqbB_RX-IDutA_NOOfWug4TEqxfY_i0lUH_YAmpbFmvmvwew8I3fTtPWEJsl2NdnO8ofm1qTIiLQeeJocl0ULa6L53riM1D-YDDYIUhBojoFl9hIGWxs27tA_Hpbuq5dXk3sB8Agw1re-OwmCfB9_gUiZDZAiuSN3098JIH60tbh8tinqxa6-8TUtsKVy3mT4ZNEpwm5M_eujI8zhOakC5SPc376Owj-i3twjU31rENOVljFR0_YLCFDXZ6GbDqpovYDIIXWG24nquefo3spW3L4tx2oazXq75tGx_2kxhgssHJ5VM67LVsxhD7Ub87tzHUAqtTn9sar7Fqm-_K8bypg2-cw-IddsH3eSib-oVkd35kz_Frc36R5d8n_2LYV5dhNm6JTUFMtxUxlM846ob-QLWppNjfFtIADPUjk5Ol9WV4fEuWp8uLyXtfrsuCfLZ18aw_TBjK_y1JzeQHQUIzjklzS6xzZNVibAfyiVRvSFnnHm2HBflga0uWuMYavY2JkaUNOPlBDFEu64DOlWusc5wNq7Onj-30fThdXJ5PrmxbduS06h2G54MjiV-Ozg-yX9m2vSs9kmVZrw9GXw4_UV-R9ZEGcaBh2d88joy73v_FrQ64P9kuxLnB4WRVunuybG7wiJ0ZFekr-3dZ9RW5Km_jt1RvovH9sF7YlV2wUdbWft644iX7Vbm-C3U8dXbgkUx9IHPhmqaKx9WfPU4-l_k9enJdWm-PpUr6qtSXqL81jyOp6YHUd313Txbedu3kk7WOLFzzgN036fyWpXtN_5HO7EDnaXdHrj3aYvzuK1e2LfpvE_q_fHvz0hY9b3wxuSprrMkZuuPSZ_r1Hfpff_bdTYSEMjicJ-_w1vYuJCezlWvC8OeZJ5_Rtk1NWELKMP4QZDJ95jEeYzucHeDxJNifz1_C-Q4XB_hZUzySU181vd85qQOnX9BV-yL0AT7u3x2eHpE0YQ_ODmF0e8FNRKebRdz0xh_XtUfc3gCHn_bu9tdiTuqmwHirkxKYpgJYqhSwjGvgXEngUmrgqeAgOFMguOQgMi5AUmVAcipApsKA1pmGVFIFmdIGjMwUGMUoMMoMB0aVim0qGDBqshQY01TGNuXARCqz2GoDTGqVAVOSZsC0NgqYTg0Fluk0A5ZlUgFnaVTFmUyBc8FkbJUBzrVhwHnGGXDJOAUudfRRSsU24ylwrUwGPGNKADeRhRtFOXATubhJtQBBhdQgqFIKBMuyDAQzioLgKWUgpKAUhExZCkILGhdEiAxEppkEYahIQRgZ14hRbkAykXKQzGg1LFhsU6FBCsYzkCJqlmKwyCxlIDUVMq4qTUGmOvpnVFCQhkoN0nBOQVHODCjGMgmKUyVACU5TUMJoCkoyI0FJKVNQiksGSqmIqiy2mkoFSnOmQaWMUVCZ4AaUid9fGS00aKozBZpRnoJmzGjQzHANmjNlQHMZfXgmGWgljEhI8Ih7zxa1ef-M-3rTrwP62rqNbe8JM5YgqWwX0D9e3N5iHrp5snnETOMOHnrnTX1brjebeRw8f8882bYXntll3faB1H11g36e_Khpsikf_3QCfcTauvC4dyV8Psk8zcEaq8fhbDxy7oIfXopnTXzl7blfdoNpur1gPkkccxuHJ5PZ9Ohl-Q_SbnAd",
+      "notes": "Pinned PoB2 measurement only. Does not establish gameplay quality, item availability, acquisition, or trial completion. Attributes (Str/Dex/Int): 7/12/172. Life/ES: 2027/474. Mana regen/spend: 123.4/93.028229255774; mana cost/unreserved: 44.910179640719/716. Hit DPS: 1081.2857142857; EHP: 6775.2943604198; physical max hit: 3573; elemental resistances: 75/75/75%. Allocations: 89 ordinary points (level-based maximum at level 90), plus eight modeled Chronomancer points after all four trial reward sets. Skills/supports and checkpoint equipment are encoded in the exact PoB2 code. Equipment profile SHA-256: 090d19938cdf05f8e910f7f0b864c741be97cb1aa2efc3651cd1eebe48d3d733. Equipment: weaponSet1MainHand: Frigid Wand, rare [+3 to Level of all Spell Skills; 45% increased Mana Regeneration Rate; +33 to Intelligence]; amulet: Lapis Amulet, magic [+33 to Intelligence]; ring1: Sapphire Ring, rare [+33 to Intelligence; 55% increased Mana Regeneration Rate]; ring2: Ruby Ring, rare [+33 to Intelligence; 55% increased Mana Regeneration Rate]; bodyArmour: Silk Robe, rare [+195 to maximum Life; +35% to Fire Resistance; +35% to Cold Resistance; +35% to Lightning Resistance]; helmet: Wicker Tiara, rare [+140 to maximum Life; +35% to Fire Resistance; +35% to Cold Resistance; +35% to Lightning Resistance]; gloves: Vaal Gloves, rare [+140 to maximum Life; +35% to Fire Resistance; +35% to Cold Resistance; +35% to Lightning Resistance]; boots: Silk Slippers, rare [+140 to maximum Life; +35% to Fire Resistance; +35% to Cold Resistance; +35% to Lightning Resistance]; belt: Linen Belt, rare [+165 to maximum Life; +35% to Fire Resistance; +35% to Cold Resistance; +35% to Lightning Resistance]. Skill socket: Spark (level 20), Rapid Casting I, Controlled Destruction. Inevitable Agony is granted by Chronomancer node 42035 (Inevitability), not socketed as a support. Flame Wall level-appropriate Flame Wall and Arctic Armour level 10 meet pinned PoB2 character-level requirements at this checkpoint; Arctic Armour reserves 30 of 100 Spirit. Skill-gem acquisition is conditional.",
+      "pobCode": "eJy1V9tu4zYQffdXEAL61GnDu8TCTuHN7roBsu3CTncfC0aaOEIoyaWodPP3BSVfFDvBbnp5IciZ4Zwzo9GQnP78pXLkAX1bNvUsYT_ShGCdN0VZr2fJ79fvf8iSn88n04823P12-6YrXdTw8wkh035FHkr860NT4Cy5Xr57l5Dc2bb91VY4S1aNz9Fj2yYkv7Pe5gH9FT6gm3ehGfbcWtdiQoL1awyfdjToHywhlS3rVZPfY1j4ptvMEpYQ2-ZYFxcHiF-bGhPiotNZYmhy1jNb3ZfOtcTmoXzAfrHCEB1E7U6_wkDK4iDdyXvg-WHrhXV526MfKXoZ1vbGYTFLgu9w74mQ6QIrkjdd3eOSB-tLW4fLYpasNtbfJ6S2Fa42mO8F2yA4TcifnXVleJwlNCFthNrv--jsI_od7MI1N9axLThZYxUNP2CwhQ327DJg1Z4t4tATXmC1xXrK-uxbaC_tpiwubBvKer3qNpvGh3EQvZps9eRyHw57KZrBxdjrP45tcLXAau5zW-M1VpvmH8V40dTBN85h8Rbb4Ls8lE39TLAHOzIy_NaYn0X598E_6_bFNEyHkhj_EMe1_HKe3jtb4Wfr3DgpvZAM0q_V8t7BLuxvKN0R6HFMu2BeG8fc56HM575qOj8OZZCTnWL3WV-KZuzmFQE9RX8xprNdt-pb27Bq-3nvc9vl4nzX5HpF39tkcr60vgyPP5HlfPlu8t6X67Ign21dPJn3G_rW_BNJzeR7QUIzrElzS6xzZLXBOPbgE6m-I2Wde7QtFuSDrS1Z4hpr9DYWHVnagJPvRe_lsg7oXLnGOsdpn4YRP3bg92G-uLyYXNlN2ZJ51TkMTxcnFL_unR9Fv7KbzV3pkSzLen20-rr7ifqGqE84iCMOy-7mcUA8zP4vbHWE_cm2Ie4NDier0t2TZXODJ-jMqAhf2S9l1VXkqryN31J9F4Xv-3xhW7bBRlo7-UXjiufkV-X6LtTxRDgoT2jqI5oL1zRVPEr-7HDyuczv0ZPr0np7SlXSF6k-B_3aOE6opkdU33btPVl4224mn6x1ZOGaB2xfxfM1qXuJ_wnP7IjnvL0j1x5tMXz3lSs3G_SvI_q_fHvzXIleNL6YXJU11uQNutNfn-mXK_S__uyHWyIJZXA4S97ire1cSM6nK9eE_tSYJZ_RbpqasISUYej8MvbwkcXQxg56dqSPnWC8nz-n5we9ONK_aYrH_Ym1M1JHRr-gq8Yk9JF-qN-DPj0BacJInR2r0Y2cm_4U2yZxOxsOrmuPuLud9wfu4Wa-wZzUTYHxxi0lME0FsFQpYBnXwLmSwKXUwFPBQXCmQHDJQWRcgKTKgORUgEyFAa0zDamkCjKlDRiZKTCKUWCUGQ6MKhXHVDBg1GQpMKapjGPKgYlUZnHUBpjUKgOmJM2AaW0UMJ0aCizTaQYsy6QCztLIijOZAueCyTgqA5xrw4DzjDPgknEKXOpoo5SKY8ZT4FqZDHjGlABuIgo3inLgJmJxk2oBggqpQVClFAiWZRkIZhQFwVPKQEhBKQiZshSEFjQmRIgMRKaZBGGoSEEYGXPEKDcgmUg5SGa06hMWx1RokILxDKSInKXoJTJLGUhNhYxZpSnIVEf7jAoK0lCpQRrOKSjKmQHFWCZBcaoEKMFpCkoYTUFJZiQoKWUKSnHJQCkVtSqLo6ZSgdKcaVApYxRUJrgBZeL3V0YLDZrqTIFmlKegGTMaNDNcg-ZMGdBcRhueSQZaCSMSEjzi6Emptm_Toa638zqgr63bykbPy-EXJJVtA_rHd7e3mId2lmwfmGexgvvZRVPfluttMQ-Lp2_NvWx34Zle1psukLqrbtDPkh80Tba_j993oI9YWxceR9f1p5vMfg_WWD32vfHEuA2-f8W_aeILfGR-2fairf30bE9xiG1Ynk-mZyev_r8BdOf9QA",
       "expectedGemNames": [
-        "Spark",
-        "Rapid Casting I",
         "Controlled Destruction",
-        "Inevitable Agony"
+        "Flame Wall",
+        "Arctic Armour",
+        "Inevitable Agony",
+        "Rapid Casting I",
+        "Spark"
       ],
       "expectedEquipmentNames": [
         "Lapis Amulet",
@@ -1245,6 +1314,10 @@
         "Gloom Casque, Wicker Tiara",
         "Dusk Grasp, Vaal Gloves",
         "Ash Tread, Silk Slippers"
+      ],
+      "expectedSupports": [
+        "Rapid Casting I",
+        "Controlled Destruction"
       ]
     },
     {
@@ -1265,11 +1338,11 @@
           "ordinaryPassivePoints": 99,
           "chronomancerPoints": 8,
           "weaponSetPassivePointsSpent": 0,
-          "spiritReservationsEnabled": false,
+          "spiritReservationsEnabled": true,
           "equipmentProfile": "endgame-scenario"
         }
       },
-      "description": "Level-100 aspirational optimization snapshot. It uses 99 ordinary points, all eight Chronomancer points, Spark level 20 and the prior endgame equipment profile. The ten-point tree extension adds Skill Speed, Flow State, Cast Speed, Elemental Damage, Energy Shield and faster Energy Shield Recharge. This pinned PoB2 comparison is not proof of trial completion, item acquisition, or a globally optimal/best-in-slot setup.",
+      "description": "Level-100 aspirational optimization snapshot. It uses 99 ordinary points, all eight Chronomancer points, Spark level 20 and the prior endgame equipment profile. The ten-point tree extension adds Skill Speed, Flow State, Cast Speed, Elemental Damage, Energy Shield and faster Energy Shield Recharge. This pinned PoB2 comparison is not proof of trial completion, item acquisition, or a globally optimal/best-in-slot setup. The measured setup also includes Flame Wall as a conditional projectile-damage utility and Arctic Armour as a 30-Spirit defensive reservation. Both skill gems are modeled only when actually available; Spirit remains within the measured 100-point budget.",
       "expectedNodeIds": [
         144,
         1543,
@@ -1391,13 +1464,15 @@
           "weaponSet": 2
         }
       ],
-      "notes": "Pinned PoB2 level-100 scenario. Retains the prior endgame gear and skill setup to isolate the additional ordinary tree points. Modeled Chronomancer awards and gear acquisition remain player-specific; compare this result with the level-90 snapshot before adopting it.",
-      "pobCode": "eJy1V9tu4zYQffdXEAL61GnNu8jCTpHN7roBsu3CTncfC0aaOEIoyaWotPn7gpIdO3aC7vbyQpBzhnPOkBqKnP34Z-3JA4auapt5xr6nGcGmaMuqWc-zX6_ff2eyH88ms48u3v1y-6avfEL42YSQ2TAiDxX-8aEtcZ5dL9-9y0jhXdf97GqcZ6s2FBiw6zJS3LngiojhCh_Qn_exHefcOt9hRqILa4yfdjLobywjtauaVVvcY1yEtt_MM5YR1xXYlBd7ip_bBjPiU9B5xijNpoO01X3lfUdcEasHHAYrjClCQnf4CiOpyr11Zx-Yz_dTL5wvuoH-CBhs2Lgbj-U8i6HHp0iEzBZYk6Ltm4GXPLhQuSZelvNstXHhPiONq3G1weLJsM2C04z83jtfxcd5RjPSJaqneR-9e8Swo1349sZ5tiUna6yT4weMrnTRTS8j1t10kZpB8ALrLddz1dMvkb10m6q8cF2smvWq32zaEA-TGGCyxcnlflNey2YMcRj1H-c2hlpgfR4K1-A11pv2H-V40TYxtN5j-Ra7GPoiVm3zQrJ7P3Lg-KU5v8jy75N_MeyryzAbP4ltQUx3FTGUzzjqhv5Ata2k1N8V0gAM9SOzs6ULVXz8gSzPl-8m70O1rkry2TXls_4wYaj_H0huJ98KEttxTNpb4rwnqw2mdiCfSPUNqZoioOuwJB9c48gS19hgcCkxsnQRJ9-KIcplE9H7ao1NgbNhdQ70sb2-D-eLy4vJldtUHTmve4_x-eBE4t9H50fZr9xmc1cFJMuqWR-N_j78RH1B1icaxJGGZX_zODLue_8Xtzri_uS6mOZGj5NV5e_Jsr3BE3ZmVaKv3Z9V3dfkqrpNe6m-Scb3w3phV3XRJVk7-0Xry5fsV9X6Ljbp1NmDJzL1kcyFb9s6HVe_9zj5XBX3GMh15YI7lSrpq1Jfov7aPE6k5kdS3_bdPVkE120mn5zzZOHbB-y-SufXLN1r-k90miOd590duQ7oynHfV77abDB8ndD_Ze_tS5_oRRvKyVXVYEPeoD8tfaZf_0L_623f30RIrKLHefYWb13vY3Y2W_k2Dn-eefYZ3aZtCMtIFccfgsymzzzGY2yPsyM8nQSH8_lLON_j4gh_05aP5DzUbR_2TurI6Sf09aEIfYSP3-8ez09I2ngAm2MY_UFwm9DpdhG3vfHHdR0QdzfA4ae9v_1tsCBNW2K61UkJTFMBLFcKmOEaOFcSuJQaeC44CM4UCC45CMMFSKosSE4FyFxY0NpoyCVVYJS2YKVRYBWjwCizHBhVKrW5YMCoNTkwpqlMbc6BiVya1GoLTGplgClJDTCtrQKmc0uBGZ0bYMZIBZzlSRVnMgfOBZOpVRY415YB54Yz4JJxClzq5KOUSq3hOXCtrAFumBLAbWLhVlEO3CYubnMtQFAhNQiqlALBjDEgmFUUBM8pAyEFpSBkznIQWtC0IEIYEEYzCcJSkYOwMq0Ro9yCZCLnIJnValiw1OZCgxSMG5AiaZZisEiTM5CaCplWleYgc538DRUUpKVSg7ScU1CUMwuKMSNBcaoEKMFpDkpYTUFJZiUoKWUOSnHJQCmVUGVSq6lUoDRnGlTOGAVlBLegbNp_ZbXQoKk2CjSjPAfNmNWgmeUaNGfKguYy-XAjGWglrAAmc65ASC4ECK6kAk25oKC0FclOlQFlRa7TzopkoBpkLk1GYkA8ePGo7dNprIhtv4kYGue3toPXz1i8pHZdxPD47vYWi9jNs-3zZ5q-_aF30Ta31XpbBuPg-Uvoyba7Ks0um00fSdPXNxjm2XeaZtvCC09n10dsnI-PB5fJ55Ps0xxssH4cTtUT5y6G4ZH5pk0PxAP3y24wTXdX0yeJY27j8Gwym548Sv8CKHZ7vA==",
+      "notes": "Pinned PoB2 level-100 scenario. Retains the prior endgame gear and skill setup to isolate the additional ordinary tree points. Modeled Chronomancer awards and gear acquisition remain player-specific; compare this result with the level-90 snapshot before adopting it. Flame Wall level-appropriate Flame Wall and Arctic Armour level 10 meet pinned PoB2 character-level requirements at this checkpoint; Arctic Armour reserves 30 of 100 Spirit. Skill-gem acquisition is conditional.",
+      "pobCode": "eJy1WNtu4zYQffdXEAL61GnDu8jCTuHN7roBsu3CTncfC0aeOEIoyaXodPP3BSVfFDvBbnp5IciZ4ZwzQ2pIavzzl8qTBwxt2dSTjP1IM4J10SzLejXJfr9-_4PJfj4fjT-6ePfb7ZtN6ZOGn48IGXcj8lDiXx-aJU6y6_m7dxkpvGvbX12Fk2zRhAIDtm1GijsXXBExXOED-ukmNv2cW-dbzEh0YYXx044G_YNlpHJlvWiKe4yz0GzWk4xlxLUF1suLA8SvTY0Z8cnpJGOUZmcdtcV96X1LXBHLB-wGC4zJQ9Lu9AuMpFwepDt5hzw9TL1wvmg7-CNFJ8Pa3XhcTrIYNrj3RMh4hhUpmk3d4ZIHF0pXx8vlJFusXbjPSO0qXKyx2Au2UXCakT83zpfxcZLRjLQJaj_vo3ePGHawM9_cOM-24GSFVTL8gNEtXXRnlxGr9myWmo7wDKst1lPWZ99Ce-7W5fLCtbGsV4vNet2EOAyiU5OtnlweFuWlaHoXQ6__OLbe1QyraShcjddYrZt_FONFU8fQeI_Lt9jGsCli2dTPBHuwIwPDb435WZR_H_yzbl9Mw7jfEsMP4ngvv5yn995V-Nl5P0xKJyS99Gt7ee9gF_Y3bN0B6HFMu2BeG8c0FLEspqFqNmEYSi8nO8W-vrwQzdDNKwJ6iv5iTGe7atWVtn7Udv3O57bKpf6uyHWKrrbJ7HzuQhkffyLz6fzd6H0oV-WSfHb18km_m9DV5p9IbkffCxKbfkyaW-K8J4s1prYDH0n1HSnrIqBrcUk-uNqROa6wxuDSpiNzF3H0vei8XNYRvS9XWBc47tIw4McO_D5MZ5cXoyu3LlsyrTYe49PBCcWve-dH0S_cen1XBiTzsl4djb7ufqS-IeoTDuKIw3xz89gjHnr_F7Y6wv7k2pjmRo-jRenvyby5wRN0ZlWCr9yXstpU5Kq8TWupvkvC912-sC3b6BKtnfyi8cvn5Ffl6i7W6UQ4KE9o6iOaM980VTpK_tzg6HNZ3GMg16UL7pSqpC9SfQ76tXGcUM2PqL7dtPdkFly7Hn1yzpOZbx6wfRXP16TuJf4nPM0Rz2l7R64DumW_7gtfrtcYXkf0f1l7-9wWvWjCcnRV1liTN-hPP32mX96h__WyH26JJJbR4yR7i7du42N2Pl74JnanxiT7jG7d1IRlpIx95Zephg8s-jJ20LMjfaoEw_n8OT0_6MWR_k2zfNyfWDsjdWT0C_pqSEIf6fv9e9DnJyBNHKjNsRr9wLntTrFtEre9_uC6Doi723l34B5u5mssSN0sMd24pQSmqQCWKwXMcA2cKwlcSg08FxwEZwoElxyE4QIkVRYkpwJkLixobTTkkiowSluw0iiwilFglFkOjCqV2lwwYNSaHBjTVKY258BELk1qtQUmtTLAlKQGmNZWAdO5pcCMzg0wY6QCzvLEijOZA-eCydQqC5xry4BzwxlwyTgFLnWyUUql1vAcuFbWADdMCeA2oXCrKAduExa3uRYgqJAaBFVKgWDGGBDMKgqC55SBkIJSEDJnOQgtaEqIEAaE0UyCsFTkIKxMOWKUW5BM5Bwks1p1CUttLjRIwbgBKRJnKTqJNDkDqamQKas0B5nrZG-ooCAtlRqk5ZyCopxZUIwZCYpTJUAJTnNQwmoKSjIrQUkpc1CKSwZKqaRVJrWaSgVKc6ZB5YxRUEZwC8qm9VdWCw2aaqNAM8pz0IxZDZpZrkFzpixoLpMNN5KBVsIKYDLnCoTkQoDgSirQlAsKSluR5FQZUFbkOq2sSAKqQebSZCQGxMFrVG2ftf0Xse3XEUPt_FY2eJn2Hy-pXBsxPL67vcUitpNs-zQ9S3u_61009W252n4G_eDpK3Uv212Vxpf1ehNJvaluMEyyHzTNth9e2Neuj1g7Hx8HF_2nk-x-DtZYPXZV9cS4jaH7AfCmSY_3gfll24m29uOzPcU-tn54Phqfnfww-BsHHQju",
       "expectedGemNames": [
-        "Spark",
-        "Rapid Casting I",
         "Controlled Destruction",
-        "Inevitable Agony"
+        "Flame Wall",
+        "Arctic Armour",
+        "Inevitable Agony",
+        "Rapid Casting I",
+        "Spark"
       ],
       "expectedEquipmentNames": [
         "Ash Tread, Silk Slippers",
@@ -1408,6 +1483,10 @@
         "Ruby Ring, Ruby Ring",
         "Sapphire Ring, Sapphire Ring",
         "Vast Mantle, Silk Robe"
+      ],
+      "expectedSupports": [
+        "Rapid Casting I",
+        "Controlled Destruction"
       ]
     }
   ],

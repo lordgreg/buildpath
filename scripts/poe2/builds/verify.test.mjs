@@ -12,12 +12,43 @@ import {
   matchesAuthoredIdentity,
   productionLegalityBlockers,
   validateMeasuredTreeEvidence,
+  validateMeasuredCharacterRequirements,
   validateMeasuredSkillSupports,
   verifyPoe2Seeds,
 } from './verify.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../../..', import.meta.url)));
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
+
+test('PoE 2 verification rejects gem and equipment level or attribute shortfalls', () => {
+  const args = {
+    file: 'spark.json',
+    step: { id: 'level-10' },
+    level: 10,
+    metrics: { strength: 7, dexterity: 7, intelligence: 15, unreservedSpirit: 100 },
+    gemRequirements: [
+      { name: 'Spark', str: 0, dex: 0, int: 21, requiredLevel: 10, support: false },
+    ],
+    equipmentRequirements: [
+      { name: 'Lapis Amulet', str: 0, dex: 0, int: 0, level: 8 },
+    ],
+  };
+  assert.throws(
+    () => validateMeasuredCharacterRequirements(args),
+    /Spark requires 21 intelligence; character has 15/,
+  );
+  assert.throws(
+    () => validateMeasuredCharacterRequirements({ ...args, level: 9, metrics: { ...args.metrics, intelligence: 25 } }),
+    /Spark requires character level 10; character is level 9/,
+  );
+  assert.throws(
+    () => validateMeasuredCharacterRequirements({ ...args, metrics: { ...args.metrics, intelligence: 25 }, equipmentRequirements: [{ ...args.equipmentRequirements[0], int: 26 }] }),
+    /Lapis Amulet requires 26 intelligence; character has 25/,
+  );
+  assert.doesNotThrow(
+    () => validateMeasuredCharacterRequirements({ ...args, metrics: { ...args.metrics, intelligence: 25 } }),
+  );
+});
 const LIFECYCLE_SEED_PATH = join(ROOT, 'src/poe2/builds/seeds/spark-sorceress-chronomancer-draft.json');
 const LIFECYCLE_INPUT_PATH = join(ROOT, 'src/poe2/builds/verification-inputs/spark-sorceress-chronomancer-draft.json');
 const EVIDENCE_SIDECAR_PATH = join(ROOT, 'src/poe2/builds/experiments/spark-sorceress-corrected-candidate-evidence.json');

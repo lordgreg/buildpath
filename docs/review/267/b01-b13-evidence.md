@@ -1,4 +1,4 @@
-# Build Generation v3 owner acceptance evidence (B01–B08)
+# Build Generation v3 owner acceptance evidence (B01–B13)
 
 This records implementation evidence for the owner-supplied acceptance
 checklist on #267. It is not a publication approval or a replacement
@@ -9,15 +9,17 @@ evidence.
 
 **Status: Pass with acquisition uncertainty explicitly retained.**
 
-- Spark has a level-1 starting snapshot and a new level-10 campaign snapshot,
-  followed by the level-36 Spark level-10 scenario.
-- At level 10 the pinned PoB2 report records 9 ordinary points, 0 ascendancy
-  points, and 0 weapon-set points. The tree is connected and uses exactly the
-  nine ordinary points available under the pinned level-based rule.
-- The level-10 Spark gem is conditional: acquisition at that level is
-  unverified. The guide says to keep using the actually granted skill unless
-  an Uncut Skill Gem has offered Spark. The level-36 setup separately records
-  the character-level and Intelligence requirements for Spark level 10.
+- The first measured snapshot is level 9: Spark gem level 3, 8 ordinary points,
+  no supports, and no equipment. The level-10 snapshot advances to Spark gem
+  level 4, 9 ordinary points, and a plain Lapis Amulet.
+- Pinned PoB2 requires character level 6 / 14 Intelligence for Spark level 3
+  and character level 10 / 21 Intelligence for level 4. The measured level-10
+  character has 25 Intelligence. Both trees are connected and use only earned
+  ordinary points.
+- Neither snapshot claims a guaranteed Spark gem or Lapis Amulet. Until Spark
+  is offered, the player-facing fallback is the equipped weapon's basic attack;
+  keep Spark at a lower eligible level if Intelligence is short.
+- The level-36 setup separately measures Spark level 10 and its requirements.
 - Evidence: `src/poe2/builds/seeds/spark-sorceress-chronomancer-guide-draft.json`,
   `src/poe2/builds/verification-inputs/spark-sorceress-chronomancer-guide-draft.json`,
   `src/poe2/builds/verification/spark-sorceress-chronomancer-guide-draft.json`,
@@ -28,7 +30,8 @@ evidence.
 **Status: Pass for the Spark reference draft.**
 
 - The guide retains the Leveling / Campaign, Maps, and Endgame roots. The
-  added early-campaign snapshot brings the draft to ten authored checkpoints;
+  opening snapshots now cover levels 9 and 10; the draft has ten authored
+  checkpoints overall.
   the browser regression checks every authored checkpoint in sequence.
 - The steps represent actual skill, trial, mapping, gear-requirement, and
   endgame transitions rather than extra measured ROOT checkpoints.
@@ -116,7 +119,68 @@ evidence.
 - Evidence: draft compilation output, opt-in seed fields, PR #269 draft state,
   and the repository's existing publication controls.
 
+## B09 — Spark acquisition research and fallback
+
+**Status: Pass with source uncertainty retained.**
+
+- The bounded source check confirms Spark and Flame Wall are Tier 1 Sorceress
+  gems in the current PoE2DB listing, and pinned PoB2 records their gem-level
+  requirements. Neither source establishes a specific campaign reward/drop
+  time for 0.5.0.
+- Guidance is conditional on the actual Uncut Skill Gem offer. It does not
+  claim an exact reward, unlock quest, or acquisition level; weapon basic attack
+  remains the practical early fallback.
+- Evidence: `docs/poe2/spark-skill-equipment-progression.md`, pinned
+  `.cache/poe2-spike/upstream/src/Data/Skills/act_int.lua`, and Spark seed notes.
+
+## B10 — Spark skills, requirements, and Spirit
+
+**Status: Pass for measured modeled configurations; acquisition remains conditional.**
+
+- From level 36, Spark checkpoints include Flame Wall for projectile support and
+  Arctic Armour as a defensive Spirit skill. Flame Wall gem levels are capped
+  to the checkpoint's character-level and Intelligence requirements.
+- Arctic Armour reserves 30 of the measured 100 Spirit, leaving 70 unreserved.
+  The pinned oracle checks actual gem/equipment character levels and attributes;
+  PoB2 draft verification passes every authored checkpoint.
+- Supports stay bound to Spark. The early level-9/10 snapshots intentionally
+  have no supports. No unsupported or Dexterity-short Ghost Dance is included.
+
+## B11 — Arc and Boneshatter preservation
+
+**Status: Pass; no authored content changes in this correction pass.**
+
+- The existing PoE1 Arc Elementalist and Boneshatter Juggernaut seeds,
+  checkpoint evidence, skill presentation, and level-100 endpoints remain
+  unchanged. The pinned PoB verification remeasured both as part of the full
+  25-build run.
+- Level-100 evidence remains Arc: 685,361 DPS / 7,378 life / 56,629 EHP;
+  Boneshatter: 580,996 DPS / 7,912 life / 46,765 EHP.
+
+## B12 — Desktop/mobile progression review
+
+**Status: Pass for the local reference draft; owner review remains required.**
+
+- `node scripts/browser/spark-guide.mjs` covered all ten selected steps at
+  1365×900 and 375×812, including tree and viewport behavior. Both viewports
+  completed 149 requests with zero console, page, or network errors.
+- Refreshed screenshots are in `docs/review/spark-guide/`. This is not owner
+  acceptance and does not authorize catalogue expansion.
+
+## B13 — Issue handoff and release boundary
+
+**Status: Pass; issue handoff comments are posted, while project states remain unchanged.**
+
+- PR #270 remains a separate Window 1 renderer/topology change. No renderer or
+  asset files were changed, and this work does not assume its merge.
+- Handoff comments were posted on #67, #69, #74, #229, and #267. Their project
+  states remain In Progress; #258 remains Backlog.
+- Spark remains draft-only. No guide was published, no PR was merged, and no
+  release was created.
+
 ## Outstanding validation
 
-- The local verification matrix is complete. Push the follow-up to draft PR
-  #269 and wait for CI. Keep the PR draft and do not merge or publish.
+- The post-change `npm test`, `npm run typecheck`, `npm run build`, pinned
+  PoB/PoB2 checks, and desktop/mobile regression passed locally. Push the
+  follow-up to draft PR #269 and wait for CI. Keep the PR draft; do not merge
+  or publish.

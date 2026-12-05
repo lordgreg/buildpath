@@ -159,6 +159,36 @@ export function validateMeasuredSkillSupports({ file, step, seed, gemRequirement
   }
 }
 
+export function validateMeasuredCharacterRequirements({
+  file = 'PoE 2 build',
+  step,
+  level,
+  metrics,
+  gemRequirements = [],
+  equipmentRequirements = [],
+}) {
+  const check = ({ name, str = 0, dex = 0, int = 0, requiredLevel = 0, level: itemLevel = 0 }) => {
+    if (requiredLevel > level || itemLevel > level) {
+      const required = Math.max(requiredLevel, itemLevel);
+      throw new Error(
+        `${file}/${step.id}: ${name} requires character level ${required}; character is level ${level}`,
+      );
+    }
+    for (const [attribute, required, actual] of [
+      ['strength', str, metrics.strength],
+      ['dexterity', dex, metrics.dexterity],
+      ['intelligence', int, metrics.intelligence],
+    ]) {
+      if (required > actual) {
+        throw new Error(
+          `${file}/${step.id}: ${name} requires ${required} ${attribute}; character has ${actual}`,
+        );
+      }
+    }
+  };
+  for (const requirement of [...gemRequirements, ...equipmentRequirements]) check(requirement);
+}
+
 export async function verifyPoe2Seeds({
   seedsDir = resolve(ROOT, 'src/poe2/builds/seeds'),
   inputsDir = resolve(ROOT, 'src/poe2/builds/verification-inputs'),
@@ -238,6 +268,14 @@ export async function verifyPoe2Seeds({
         throw new Error(`${file}/${step.id}: measured gem names do not match the authored expectations`);
       }
       validateMeasuredSkillSupports({ file, step, seed, gemRequirements: result.gemRequirements ?? [] });
+      validateMeasuredCharacterRequirements({
+        file,
+        step,
+        level: result.level,
+        metrics: result.metrics,
+        gemRequirements: result.gemRequirements ?? [],
+        equipmentRequirements: result.equipmentRequirements ?? [],
+      });
       if (Array.isArray(step.expectedEquipmentNames) &&
           stable(equipmentNames) !== stable([...step.expectedEquipmentNames].sort())) {
         throw new Error(`${file}/${step.id}: measured equipment names do not match the authored expectations`);

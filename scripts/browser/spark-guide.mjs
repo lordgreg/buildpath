@@ -115,16 +115,20 @@ const stages = report.checkpoints.map((checkpoint) => {
   const activeSkillSet = [...skillsMatch[2].matchAll(/<SkillSet\b([^>]*)>([\s\S]*?)<\/SkillSet>/g)]
     .find(([, attributes]) => /\bid="([^"]+)"/.exec(attributes)?.[1] === activeSkillSetId);
   assert(activeSkillSet, `PoB2 code has no active skill set for ${checkpoint.id}`);
-  const gems = [...activeSkillSet[2].matchAll(/<Skill\b([^>]*)>([\s\S]*?)<\/Skill>/g)]
-    .flatMap(([, skillAttributes, skillXml]) => {
-      if (/\benabled="false"/.test(skillAttributes)) return [];
-      return [...skillXml.matchAll(/<Gem\b([^>]*?)\/?>/g)].flatMap(([, attributes]) => {
-        const name = /\bnameSpec="([^"]+)"/.exec(attributes)?.[1];
-        const level = /\blevel="(\d+)"/.exec(attributes)?.[1];
-        const enabled = /\benabled="([^"]+)"/.exec(attributes)?.[1];
-        return name && level && enabled !== 'false' ? [{ name, level }] : [];
-      });
-    });
+   const gems = [...activeSkillSet[2].matchAll(/<Skill\b([^>]*)>([\s\S]*?)<\/Skill>/g)]
+     .flatMap(([, skillAttributes, skillXml], groupIndex) => {
+       if (/\benabled="false"/.test(skillAttributes)) return [];
+       const gemTags = [...skillXml.matchAll(/<Gem\b([^>]*?)\/?>/g)];
+       const mainIndex = Number(/\bmainActiveSkill="(\d+)"/.exec(skillAttributes)?.[1] ?? '1');
+       return gemTags.flatMap(([, attributes], index) => {
+         const name = /\bnameSpec="([^"]+)"/.exec(attributes)?.[1];
+         const level = /\blevel="(\d+)"/.exec(attributes)?.[1];
+         const enabled = /\benabled="([^"]+)"/.exec(attributes)?.[1];
+         return name && level && enabled !== 'false'
+           ? [{ name, level, role: index + 1 === mainIndex ? 'main' : 'support', group: groupIndex + 1 }]
+           : [];
+       });
+     });
   assert(gems.length > 0, `PoB2 code has no enabled gems for ${checkpoint.id}`);
   const itemXml = xml.match(/<Items\b[^>]*>([\s\S]*?)<\/Items>/)?.[0] ?? '';
   assert(itemXml, `PoB2 code has no item set for ${checkpoint.id}`);
@@ -163,8 +167,8 @@ const stages = report.checkpoints.map((checkpoint) => {
     label: presentation.label ?? step.trigger.replace(/^Level (\d+) modeled checkpoint$/i, 'Lv $1'),
     characterLevel: step.state.fields.characterLevel,
     skillLevel: Number(spark.level),
-    mainGems: gems.filter(({ name }) => name === 'Spark'),
-    supports: gems.filter(({ name }) => name !== 'Spark').map(({ name, level }) => ({ name, level })),
+     mainGems: gems.filter(({ role }) => role === 'main'),
+     supports: gems.filter(({ role }) => role === 'support'),
     equipment,
     nodeIds: checkpoint.allocatedNodeIds.map(String).sort(),
     ordinaryPoints: checkpoint.pointAccounting.counts.ordinary,
@@ -279,8 +283,14 @@ async function assertStage(page, stage, index) {
   assert(mainGem, `No main gem expectation for ${stage.id}`);
   const mainEntry = skillSection.getByText(mainGem.name, { exact: true }).first();
   await mainEntry.waitFor({ state: 'visible' });
-  assert((await mainEntry.locator('xpath=..').innerText()).includes(`Main skill · L${mainGem.level}`),
-    `Main gem level/role differs from PoB2 code at ${stage.id}`);
+   assert((await mainEntry.locator('xpath=..').innerText()).includes(`Main skill · L${mainGem.level}`),
+     `Main gem level/role differs from PoB2 code at ${stage.id}`);
+   for (const utility of stage.mainGems.filter(({ name }) => name !== mainGem.name)) {
+     const utilityEntry = skillSection.getByText(utility.name, { exact: true }).first();
+     await utilityEntry.waitFor({ state: 'visible' });
+     assert((await utilityEntry.locator('xpath=..').innerText()).includes(`Main skill · L${utility.level}`),
+       `${utility.name} role/level differs from PoB2 code at ${stage.id}`);
+   }
   for (const support of stage.supports) {
     const supportName = skillSection.getByText(support.name, { exact: true }).first();
     await supportName.waitFor({ state: 'visible' });
