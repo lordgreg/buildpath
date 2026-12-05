@@ -86,8 +86,10 @@ export function buildTreeSourceFromGeometry(geometry, {
         continue;
       }
       nodes[node.id] = {
+        name: typeof node.name === 'string' ? node.name : null,
         classesStart: Array.isArray(node.classesStart) ? node.classesStart : [],
         ascendancyName: typeof node.ascendancyName === 'string' ? node.ascendancyName : null,
+        notable: node.notable === true,
         connections: (Array.isArray(node.connections) ? node.connections : []).map((id) => ({ id })),
       };
     }

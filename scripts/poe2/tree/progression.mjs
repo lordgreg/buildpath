@@ -116,3 +116,61 @@ export function validateProgression(progression, source) {
     checkpoints,
   };
 }
+
+// Validate the authored order at each two-point ascendancy award. This is
+// separate from whole-tree connectivity: a legal final tree can still hide an
+// unusable intermediate award that spends both points before reaching a notable.
+export function validateAscendancyAwardOrder({
+  className,
+  ascendancy,
+  orderedNodeIds,
+  measuredCheckpoints,
+}, source) {
+  const errors = [];
+  if (!Array.isArray(orderedNodeIds) || orderedNodeIds.length % 2 !== 0) {
+    return ['ascendancy order must contain complete two-point award pairs'];
+  }
+  const order = orderedNodeIds.map((id) => String(id));
+  if (new Set(order).size !== order.length) errors.push('ascendancy order contains duplicate node IDs');
+  for (const [index, nodeId] of order.entries()) {
+    const node = source?.nodes?.[nodeId];
+    if (!node) {
+      errors.push(`ascendancy order node "${nodeId}" is not in the pinned tree`);
+    } else if (node.ascendancyName !== ascendancy) {
+      errors.push(`ascendancy order node "${nodeId}" does not belong to "${ascendancy}"`);
+    }
+    if (index % 2 === 1 && node?.notable !== true) {
+      errors.push(`ascendancy award ${Math.floor(index / 2) + 1} does not reach a major notable`);
+    }
+  }
+
+  for (const checkpoint of measuredCheckpoints ?? []) {
+    const count = checkpoint?.pointAccounting?.counts?.ascendancy;
+    if (!Number.isSafeInteger(count) || count < 0 || count % 2 !== 0 || count > order.length) {
+      errors.push(`${checkpoint?.id ?? 'checkpoint'}: ascendancy points do not match complete authored award pairs`);
+      continue;
+    }
+    const expected = new Set(order.slice(0, count));
+    const actual = new Set((checkpoint.allocatedNodeIds ?? [])
+      .map(String)
+      .filter((id) => source?.nodes?.[id]?.ascendancyName === ascendancy &&
+        source?.nodes?.[id]?.name !== ascendancy));
+    if (actual.size !== expected.size || [...expected].some((id) => !actual.has(id))) {
+      errors.push(`${checkpoint.id}: measured ascendancy allocation does not match the ordered award prefix`);
+    }
+
+    // Test each awarded prefix as its own connected playable tree, omitting
+    // later ascendancy picks while retaining the checkpoint's ordinary tree.
+    for (let prefixLength = 2; prefixLength <= count; prefixLength += 2) {
+      const prefix = new Set(order.slice(0, prefixLength));
+      const nodes = (checkpoint.allocatedNodeIds ?? []).map(String).filter((id) =>
+        source?.nodes?.[id]?.ascendancyName !== ascendancy ||
+        source?.nodes?.[id]?.name === ascendancy || prefix.has(id));
+      const route = validateAllocation({ class: className, ascendancy, nodes }, source);
+      if (!route.valid) {
+        errors.push(`${checkpoint.id}: ascendancy award ${prefixLength / 2} has an illegal intermediate route (${route.errors.join('; ')})`);
+      }
+    }
+  }
+  return errors;
+}

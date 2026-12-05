@@ -97,6 +97,11 @@ Progression (`scripts/poe2/tree/progression.mjs`):
 - Preserves authored order. A node removed between adjacent checkpoints needs
   corresponding `respecEvidence` on the later checkpoint with `nodeId` and
   `reviewed: true`.
+- When a seed supplies its player-facing ascendancy order, checks each
+  two-point pair ends on a pinned major notable, every measured allocation is
+  the matching prefix, and each awarded prefix is connected in the pinned
+  topology. Production verification blocks ascendancy allocations without
+  that order. This validates route structure, not whether a trial was completed.
 - Reports point budget as `unknown` and makes no global-optimality claim.
 
 Verifier integration (`scripts/poe2/builds/verify.mjs`):
@@ -104,6 +109,8 @@ Verifier integration (`scripts/poe2/builds/verify.mjs`):
 - Rebuilds the tree source view from the pinned committed geometry, then runs
   `validateProgression` over the oracle-returned allocations and weapon-set
   assignments for every measured checkpoint, in authored order.
+- Preserves pinned node names and notable flags in the offline source view so
+  the same measured tree validates every authored two-point ascendancy award.
 - The pinned PoB2 probe reports enabled gem levels and their level
   requirements, and rejects gems above the checkpoint character level. It also
   reports whether each resolved support applies to an active skill in its
@@ -291,9 +298,10 @@ not proof that the live client grants the respec, and the verifier still reports
 - Verifier integration tests: `node --test scripts/poe2/builds/verify.test.mjs`
   cover the committed Spark draft progression, disconnected allocation, foreign
   ascendancy, missing/invalid weapon-set assignment, undeclared and declared
-  node removal, geometry blob/scope pin mismatch, authored-order enforcement and
-  a small injected source view. Pinned oracle integration tests also cover gem
-  level gates, support applicability and required Spirit outputs.
+  node removal, geometry blob/scope pin mismatch, authored-order enforcement,
+  per-award major notable routing and a small injected source view. Pinned oracle
+  integration tests also cover gem level gates, support applicability and
+  required Spirit outputs.
 - Rendering evidence: `node --test scripts/poe2/tree/render-evidence.test.mjs`
   includes a bounded 2,000-node synthetic topology fixture; it does not measure
   or establish algorithmic complexity.

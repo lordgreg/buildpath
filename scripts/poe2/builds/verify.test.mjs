@@ -74,6 +74,9 @@ async function prepareDraftBundle(mutateSeed) {
 const SPARK_SEED = 'spark-sorceress-chronomancer-draft.json';
 const sparkSeed = JSON.parse(await readFile(join(ROOT, 'src/poe2/builds/seeds', SPARK_SEED), 'utf8'));
 const sparkReport = JSON.parse(await readFile(join(ROOT, 'src/poe2/builds/verification', SPARK_SEED), 'utf8'));
+const SPARK_GUIDE_SEED = 'spark-sorceress-chronomancer-guide-draft.json';
+const sparkGuideSeed = JSON.parse(await readFile(join(ROOT, 'src/poe2/builds/seeds', SPARK_GUIDE_SEED), 'utf8'));
+const sparkGuideReport = JSON.parse(await readFile(join(ROOT, 'src/poe2/builds/verification', SPARK_GUIDE_SEED), 'utf8'));
 const sparkMeasured = sparkReport.checkpoints.map(({ allocatedNodeIds, weaponSetAssignments }) => ({
   allocatedNodeIds,
   weaponSetAssignments,
@@ -280,7 +283,7 @@ test('production verification blocks unknown game point awards after measuring c
   try {
     await assert.rejects(
       verifyPoe2Seeds({ seedsDir, inputsDir, reportsDir, checkCode }),
-      /production legality is not established: campaign-level-42: ascendancy trial award timing is not established/,
+      /production legality is not established: .*campaign-level-42: ascendancy trial award timing is not established/,
     );
     assert.deepEqual(productionLegalityBlockers([
       {
@@ -325,9 +328,40 @@ test('production verification blocks unknown game point awards after measuring c
       'secondary-ascendancy-unknown: secondary ascendancy trial award timing is not established',
       'modified-point-budget-unknown: modified passive-point legality is not established',
     ]);
+    assert.deepEqual(productionLegalityBlockers([{
+      id: 'ascendancy-without-order',
+      pointAccounting: {
+        observedLevel: 3,
+        ascendancyTrialAwards: 'established',
+        counts: { ordinary: 2, ascendancy: 2 },
+      },
+    }]), ['ascendancy award order with major-notable milestones is not established']);
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
+});
+
+test('measured Spark guide tree matches each ordered two-point notable award', () => {
+  const measured = sparkGuideReport.checkpoints;
+  assert.doesNotThrow(() => validateMeasuredTreeEvidence({
+    file: SPARK_GUIDE_SEED,
+    seed: sparkGuideSeed,
+    measuredCheckpoints: measured,
+    treeSource: tree.source,
+  }));
+  const invalidOrder = {
+    ...sparkGuideSeed,
+    presentation: {
+      ...sparkGuideSeed.presentation,
+      ascendancyOrder: ['10987', '54194', ...sparkGuideSeed.presentation.ascendancyOrder.slice(2)],
+    },
+  };
+  assert.throws(() => validateMeasuredTreeEvidence({
+    file: SPARK_GUIDE_SEED,
+    seed: invalidOrder,
+    measuredCheckpoints: measured,
+    treeSource: tree.source,
+  }), /award 1 does not reach a major notable/);
 });
 
 test('measured Spark supports must resolve and apply to the authored active skill', () => {
