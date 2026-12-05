@@ -136,16 +136,14 @@ export function Poe2Builder({
   const change = (patch: Poe2StatePatch) => {
     if (!state) {
       if (patch.mode) {
-        setPendingMode(patch.mode);
-        if (patch.mode === 'from-scratch') {
-          const next = updatePoe2State(
-            defaultPoe2State(catalogue),
-            { mode: 'from-scratch' },
-            catalogue,
-            buildProfiles,
-          );
-          if (next) applyState(next);
-        }
+        const next = updatePoe2State(
+          defaultPoe2State(catalogue),
+          patch,
+          catalogue,
+          buildProfiles,
+        );
+        if (next) applyState(next);
+        else setPendingMode(patch.mode);
         return;
       }
       if (!pendingMode) return;

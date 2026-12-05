@@ -1,5 +1,8 @@
-import { describe, expect, it } from 'vitest';
+// @vitest-environment happy-dom
+import { act } from 'react';
+import { afterEach, describe, expect, it } from 'vitest';
 import { createElement } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Poe2Builder } from './Poe2Builder.tsx';
 import { testCatalogue } from './catalogueFixture.ts';
@@ -15,6 +18,8 @@ const economy: Poe2EconomySnapshot = {
   tiers: { currency: { 'Divine Orb': 1, 'Exalted Orb': 3 } },
 };
 const now = Date.parse('2026-12-02T00:50:02.599Z');
+const mounted: Array<{ host: HTMLDivElement; root: Root }> = [];
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
 
 function render(extra: Record<string, unknown> = {}): string {
   return renderToStaticMarkup(
@@ -29,6 +34,13 @@ function render(extra: Record<string, unknown> = {}): string {
 }
 
 describe('PoE 2 builder UI', () => {
+  afterEach(() => {
+    for (const { host, root } of mounted.splice(0)) {
+      act(() => root.unmount());
+      host.remove();
+    }
+  });
+
   it('starts without an active selection or generated filter', () => {
     const html = render();
     expect(html).toContain('Path of Exile 2');
@@ -79,6 +91,30 @@ describe('PoE 2 builder UI', () => {
     expect(html).toContain('Wand &amp; Focus');
     expect(html).toContain('aria-pressed="true"');
     expect(html).toContain('Crossbows.');
+  });
+
+  it('applies the catalogue default immediately when a mode is selected', async () => {
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    mounted.push({ host, root });
+    await act(async () => {
+      root.render(createElement(Poe2Builder, {
+        catalogue: testCatalogue,
+        economy,
+        now,
+        compile: { compile: () => ({ ok: false, diagnostics: [] }) },
+      }));
+    });
+
+    await act(async () => {
+      [...host.querySelectorAll<HTMLButtonElement>('[role="tab"]')]
+        .find((button) => button.textContent?.toLowerCase().includes('family'))?.click();
+    });
+
+    expect(host.textContent).toContain('Spear & Shield');
+    expect(host.textContent).toContain('Family preset / Campaign / Soft');
+    expect(host.textContent).not.toContain('Nothing is selected yet');
   });
 
   it('shows ascendancy profiles with their descriptive beta warning', () => {
