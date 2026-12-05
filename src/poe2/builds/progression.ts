@@ -62,7 +62,7 @@ function validatePoe2ProgressionInternal(
       order: step.order,
       phase: step.phase!,
       state: step.state!,
-      measurementRequired: !!(step.gates?.length || step.pobCode),
+      measurementRequired: !!step.pobCode,
       obligations: (options.registry.scopes[seed.scope!] ?? [])
         .filter((obligation) =>
           obligation.phase === step.phase &&

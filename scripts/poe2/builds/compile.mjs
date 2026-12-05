@@ -84,7 +84,7 @@ export function isEligibleVerification(report, seedHash, seed, patchHash, inputH
     checkpoints: report.checkpoints,
   };
   const expectedOracleHash = facts ? sha256(Buffer.from(JSON.stringify(facts))) : '';
-  return Boolean(report?.status === 'pass' &&
+  return Boolean(report?.status === 'measured' &&
     report.gameVersion === contract.approval.gameVersion &&
     report.pobCommit === contract.commit &&
     report.patchHash === patchHash &&
@@ -106,12 +106,9 @@ export function isEligibleVerification(report, seedHash, seed, patchHash, inputH
     report.checkpoints.every((checkpoint) => {
       if (stepIds.has(checkpoint?.id)) return false;
       stepIds.add(checkpoint?.id);
-      return checkpoint?.passed === true &&
-      Array.isArray(checkpoint.allocatedNodeIds) &&
+      return Array.isArray(checkpoint.allocatedNodeIds) &&
       Array.isArray(checkpoint.weaponSetAssignments) &&
       checkpoint.measurements && typeof checkpoint.measurements === 'object' &&
-      Array.isArray(checkpoint.gateChecks) && checkpoint.gateChecks.length > 0 &&
-      checkpoint?.passed === true &&
       typeof checkpoint.pobCode === 'string' &&
       /^[A-Za-z0-9_-]+={0,2}$/.test(checkpoint.pobCode) &&
       /^[a-f0-9]{64}$/.test(checkpoint.inputSha256) &&
@@ -206,20 +203,7 @@ export async function compilePoe2Seeds({
       report.checkpoints.every((checkpoint) => {
       const step = seed.progression.find(({ id }) => id === checkpoint.id);
       if (!step) return false;
-      const gateChecks = Array.isArray(checkpoint.gateChecks) ? checkpoint.gateChecks : [];
-      const measurements = checkpoint.measurements;
-      if (!measurements || gateChecks.length !== step.gates?.length ||
-          gateChecks.some((check, index) => {
-            const requirement = step.gates[index];
-            const actual = measurements[requirement.metric];
-            return check.metric !== requirement.metric ||
-              check.minimum !== requirement.minimum ||
-              !Number.isFinite(actual) ||
-              check.actual !== actual ||
-              check.passed !== (actual >= requirement.minimum);
-          })) return false;
       return checkpoint.id === step.id &&
-          Array.isArray(step.gates) && step.gates.length > 0 &&
           Array.isArray(step.expectedNodeIds) &&
           Array.isArray(step.expectedWeaponSetAssignments) &&
           typeof step.pobCode === 'string' &&

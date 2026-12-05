@@ -244,13 +244,12 @@ if (comparatorErrors.length > 0) {
   process.exit(1);
 }
 
-// Publication is a property of the current gates + guide + signed claims, not a
+// Publication is a property of the guide + signed claims, not a
 // status copied from an older compile. A draft high-score claim becomes verified
 // when it is signed and the seed is compiled again.
 for (const build of builds) {
   if (build.status === 'rejected') continue;
   build.status = buildPublishStatus({
-    gates: build.gates,
     guideStatus: build.guide?.summary?.status,
     records: build.ratingEvidence,
   });

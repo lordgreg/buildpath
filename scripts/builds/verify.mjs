@@ -644,7 +644,6 @@ for (const file of files) {
   build.ratingEvidence = records;
   build.medal = medalFor(build.ratings);
   build.status = buildPublishStatus({
-    gates: build.gates,
     guideStatus: build.guide?.summary?.status,
     records: build.ratingEvidence,
   });

@@ -143,7 +143,6 @@ test('verification rejects checkpoint code that differs from the authored step c
     await mkdir(inputsDir);
     const seed = JSON.parse(await readFile(join(ROOT, 'scripts/poe2/builds/fixtures/valid-campaign.json'), 'utf8'));
     for (const step of seed.progression) {
-      step.gates = [{ metric: 'life', category: 'survivability', minimum: 1 }];
       step.expectedNodeIds = [1];
       step.expectedWeaponSetAssignments = [
         { weaponSet: 1, nodeIds: [] },
@@ -262,11 +261,11 @@ test('draft measurement checks pinned code identity and loadout without evaluati
       },
     ]);
     assert.match(report.checkpoints[0].pointAccounting.sourceModelSha256, /^[a-f0-9]{64}$/);
-    assert.deepEqual(report.checkpoints.map(({ passed, draftMeasured, gateChecks }) => ({
-      passed, draftMeasured, gateChecks,
+    assert.deepEqual(report.checkpoints.map(({ id, measurements }) => ({
+      id, measured: Object.keys(measurements).length > 0,
     })), [
-      { passed: false, draftMeasured: true, gateChecks: [] },
-      { passed: false, draftMeasured: true, gateChecks: [] },
+      { id: 'campaign-level-42', measured: true },
+      { id: 'endgame-level-90', measured: true },
     ]);
   } finally {
     await rm(temp, { recursive: true, force: true });
@@ -277,7 +276,6 @@ test('production verification blocks unknown game point awards after measuring c
   const { temp, seedsDir, inputsDir, reportsDir, checkCode } = await prepareDraftBundle((seed) => {
     seed.lifecycle = 'production';
     for (const step of seed.progression) {
-      step.gates = [{ metric: 'life', category: 'survivability', minimum: 1 }];
     }
   });
   try {

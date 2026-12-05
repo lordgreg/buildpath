@@ -9,7 +9,6 @@ import { contract } from '../pob/oracle.mjs';
 import { loadPoe2TreeSource } from '../tree/geometry-source.mjs';
 import { validateAscendancyAwardOrder, validateProgression } from '../tree/progression.mjs';
 import { assessOrdinaryPointLegality, createPointAccounting } from '../tree/points.mjs';
-import { evaluatePoe2Gates } from './gates.mjs';
 import { holdPipelineLock } from '../../builds/lock.mjs';
 import { validatePoe2PatchFacts } from './patch-facts.mjs';
 
@@ -184,12 +183,8 @@ export async function verifyPoe2Seeds({
     }
     const checkpoints = [];
     for (const [index, step] of seed.progression.entries()) {
-      if ((!draftsOnly && (!Array.isArray(step.gates) || !step.gates.length)) ||
-          (draftsOnly && (step.gates?.length ?? 0) > 0) ||
-          !Array.isArray(step.expectedNodeIds) || !Array.isArray(step.expectedWeaponSetAssignments)) {
-        throw new Error(draftsOnly
-          ? `${file}/${step.id}: draft measurement requires no authored gates and complete allocation expectations`
-          : `${file}/${step.id}: publication requires authored gates and allocation expectations`);
+      if (!Array.isArray(step.expectedNodeIds) || !Array.isArray(step.expectedWeaponSetAssignments)) {
+        throw new Error(`${file}/${step.id}: measurement requires complete allocation expectations`);
       }
       if (!Number.isInteger(step.order) || step.order < 1 ||
           (index > 0 && step.order <= seed.progression[index - 1].order)) {
@@ -203,14 +198,8 @@ export async function verifyPoe2Seeds({
       if (!matchesAuthoredIdentity(result, seed)) {
         throw new Error(`${file}/${step.id}: PoB2 code class, ascendancy, or tree mismatch`);
       }
-      const gates = draftsOnly
-        ? { passed: false, checks: [] }
-        : evaluatePoe2Gates(result.metrics, step.gates);
       const gemNames = result.gemRequirements?.map(({ name }) => name).sort();
       const equipmentNames = result.equipmentRequirements?.map(({ name }) => name).sort();
-      if (!draftsOnly && !gates.passed) {
-        throw new Error(`${file}/${step.id}: gate verification failed`);
-      }
       if (Array.isArray(step.expectedGemNames) &&
           stable(gemNames) !== stable([...step.expectedGemNames].sort())) {
         throw new Error(`${file}/${step.id}: measured gem names do not match the authored expectations`);
@@ -225,12 +214,11 @@ export async function verifyPoe2Seeds({
         throw new Error(`${file}/${step.id}: measured passive-tree allocation does not match the authored expectations`);
       }
       checkpoints.push({
-        id: step.id, passed: !draftsOnly, pobCode: authored.pobCode,
-        ...(draftsOnly ? { draftMeasured: true } : {}),
+        id: step.id, pobCode: authored.pobCode,
         allocatedNodeIds: result.allocatedNodeIds,
         weaponSetAssignments: result.weaponSetAssignments,
         pointAccounting: createPointAccounting(result),
-        measurements: result.metrics, gateChecks: draftsOnly ? [] : gates.checks,
+        measurements: result.metrics,
         inputSha256: result.inputSha256, codeSha256: result.exportedCodeSha256,
       });
     }
@@ -251,7 +239,7 @@ export async function verifyPoe2Seeds({
     };
     const oracleSha256 = sha256(stable(oracleFacts));
     const report = {
-      ...oracleFacts, status: draftsOnly ? 'draft' : 'pass', oracleSha256,
+      ...oracleFacts, status: draftsOnly ? 'draft' : 'measured', oracleSha256,
       review: null,
       ratings: [],
     };
@@ -264,7 +252,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const draftsOnly = process.argv.includes('--drafts');
   verifyPoe2Seeds({ draftsOnly }).then(() => console.log(
     draftsOnly
-      ? 'PoE 2 draft checkpoint measurements complete; no gates were evaluated.'
+      ? 'PoE 2 draft checkpoint measurements complete.'
       : 'PoE 2 checkpoint verification complete.',
   ))
     .catch((error) => { console.error(error.message); process.exitCode = 1; });
