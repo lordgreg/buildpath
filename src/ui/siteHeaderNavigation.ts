@@ -29,7 +29,7 @@ export function gameSelectionDestination(
   }
 
   if (poe2Candidate && active === 'filter') {
-    return './filter.html#game=poe2';
+    return './poe2-filter.html#game=poe2';
   }
   if (poe2Candidate && active === 'demo') {
     return './demo.html#game=poe2';
@@ -46,7 +46,9 @@ export function sharedNavHref(
     return game === 'poe2' ? './builds.html?game=poe2' : './';
   }
   if (game === 'poe2' && !poe2Candidate) return null;
-  return `./filter.html${game === 'poe2' ? '#game=poe2' : ''}`;
+  return game === 'poe2'
+    ? './poe2-filter.html#game=poe2'
+    : './filter.html';
 }
 
 export function filterToolHref(
@@ -57,6 +59,11 @@ export function filterToolHref(
   if (tool === 'tests') return game === 'poe1' ? './tests.html' : null;
   if (game === 'poe2' && !poe2Candidate) return null;
 
-  const page = tool === 'filter' ? 'filter.html' : 'demo.html';
+  const page =
+    tool === 'filter'
+      ? game === 'poe2'
+        ? 'poe2-filter.html'
+        : 'filter.html'
+      : 'demo.html';
   return `./${page}${game === 'poe2' ? '#game=poe2' : ''}`;
 }

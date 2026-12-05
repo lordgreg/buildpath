@@ -21,6 +21,9 @@ export interface StyleFields {
   borderColor?: readonly [number, number, number, number];
   backgroundColor?: readonly [number, number, number, number];
   fontSize?: number;
+  alertSound?: readonly [number, number];
+  effect?: string;
+  minimapIcon?: readonly [number, string, string];
 }
 
 /**
@@ -58,17 +61,34 @@ function StyleChip({ style }: { style: StyleFields | undefined }) {
   const displayFontSize = `${Math.min(fontSizeValue, 16)}px`;
 
   return (
-    <span
-      className="inline-flex items-center gap-1.5 rounded border px-2 py-1 font-mono"
-      style={{
-        fontSize: displayFontSize,
-        color: textColor,
-        borderColor,
-        backgroundColor: bgColor,
-      }}
-      title={`text: ${textColor}, border: ${borderColor}, bg: ${bgColor}, size: ${fontSizeValue}px`}
-    >
-      Aa
+    <span className="inline-flex flex-wrap items-center gap-1.5">
+      <span
+        className="inline-flex items-center gap-1.5 rounded border px-2 py-1 font-mono"
+        style={{
+          fontSize: displayFontSize,
+          color: textColor,
+          borderColor,
+          backgroundColor: bgColor,
+        }}
+        title={`text: ${textColor}, border: ${borderColor}, bg: ${bgColor}, size: ${fontSizeValue}px`}
+      >
+        Aa
+      </span>
+      {style.alertSound && (
+        <span className="rounded border border-ink-600 px-1.5 py-1 text-[10px] text-zinc-300">
+          Sound {style.alertSound[0]} · {style.alertSound[1]}
+        </span>
+      )}
+      {style.effect && (
+        <span className="rounded border border-ink-600 px-1.5 py-1 text-[10px] text-zinc-300">
+          Effect: {style.effect}
+        </span>
+      )}
+      {style.minimapIcon && (
+        <span className="rounded border border-ink-600 px-1.5 py-1 text-[10px] text-zinc-300">
+          Map: {style.minimapIcon[1]} {style.minimapIcon[2]} · size {style.minimapIcon[0]}
+        </span>
+      )}
     </span>
   );
 }
@@ -150,9 +170,12 @@ function EvaluationResult({ result }: { result: Poe2EvaluationResult | null }) {
  */
 export default function Poe2ClipboardView({
   evaluator,
+  embedded = false,
 }: {
   /** Optional evaluator callback for rule matching. Takes parsed Poe2ClipboardItem directly. */
   evaluator?: Poe2Evaluator;
+  /** Render the clipboard matcher inside the filter builder. */
+  embedded?: boolean;
 }) {
   const [text, setText] = useState('');
   const [results, setResults] = useState<Poe2ClipboardResult[]>([]);
@@ -202,24 +225,35 @@ export default function Poe2ClipboardView({
   }, [results, evaluator]);
 
   return (
-    <div className="min-h-dvh">
-      <SiteHeader active="demo" game="poe2" />
-      <div className="mx-auto flex max-w-4xl flex-col px-4 py-6 sm:px-8 sm:py-10">
-        <header className="mb-6">
-          <PageHeading
-            eyebrow="PoE 2 Clipboard Preview"
-            title="Paste item clipboard text"
-            description={
-              <>
-                Paste the full item text from Path of Exile 2 (Ctrl+C on an item).
-                The parser extracts class, rarity, base type, and tier where evidenced.
-                <strong> Text is not retained after parsing.</strong>
-              </>
-            }
-          />
-        </header>
+    <div className={embedded ? '' : 'min-h-dvh'}>
+      {!embedded && <SiteHeader active="demo" game="poe2" />}
+      <div className={embedded ? '' : 'mx-auto flex max-w-4xl flex-col px-4 py-6 sm:px-8 sm:py-10'}>
+        {!embedded && (
+          <header className="mb-6">
+            <PageHeading
+              eyebrow="PoE 2 Clipboard Preview"
+              title="Paste item clipboard text"
+              description={
+                <>
+                  Paste the full item text from Path of Exile 2 (Ctrl+C on an item).
+                  The parser extracts class, rarity, base type, and tier where evidenced.
+                  <strong> Text is not retained after parsing.</strong>
+                </>
+              }
+            />
+          </header>
+        )}
 
-        <section className="mb-6 rounded-xl border border-ink-700 bg-ink-800/40 p-4">
+        <section className="rounded-xl border border-ink-700 bg-ink-800/40 p-4">
+          {embedded && (
+            <div className="mb-3">
+              <h3 className="text-sm font-semibold text-zinc-200">Offline preview</h3>
+              <p className="mt-1 text-[11px] leading-relaxed text-amber-300">
+                Simulates the compiled candidate rules against parsed clipboard
+                fields. It is not proof of client syntax acceptance or in-game matching.
+              </p>
+            </div>
+          )}
           <label htmlFor="clipboard-input" className="sr-only">
             Clipboard text
           </label>
@@ -356,7 +390,7 @@ export default function Poe2ClipboardView({
           and ignored. Unusable items are never evaluated.
         </p>
       </div>
-      <SiteFooter />
+      {!embedded && <SiteFooter />}
     </div>
   );
 }

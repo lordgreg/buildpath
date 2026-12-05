@@ -153,7 +153,7 @@ try {
       }
       return { fileName: result.artifact.fileName, text: result.artifact.text };
     }, candidateUrl.hash);
-    await page.getByRole('button', { name: 'Compile filter' }).click();
+    await page.getByRole('button', { name: 'Generate candidate filter' }).click();
     await page.getByText('Compiled the PoE 2 beta filter.').waitFor();
 
     const downloadPromise = page.waitForEvent('download');
@@ -203,7 +203,7 @@ try {
       throw new Error(`Keyboard focus did not reach "${name}"`);
     }
 
-    await tabTo('Compile filter');
+    await tabTo('Generate candidate filter');
     await failOnBrowserError(keyboardWatch, keyboardPage.keyboard.press('Enter'));
     await failOnBrowserError(
       keyboardWatch,

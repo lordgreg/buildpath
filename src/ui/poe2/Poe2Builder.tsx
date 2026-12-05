@@ -5,8 +5,10 @@ import {
   defaultPoe2State,
   describePoe2Selection,
   poe2CatalogueIds,
+  poe2BuildIds,
   updatePoe2State,
   type Poe2Catalogue,
+  type Poe2BuildFilterOption,
   type Poe2StatePatch,
 } from './catalogue.ts';
 import { Poe2Controls } from './Poe2Controls.tsx';
@@ -34,6 +36,7 @@ import Poe2SavePanel from '../save/Poe2SavePanel.tsx';
 import SiteHeader from '../SiteHeader.tsx';
 import { PageHeading } from '../PageHeading.tsx';
 import type { Poe2CompileResult, Poe2ExportAdapter } from './export.ts';
+import Poe2ClipboardView from '../demo/poe2/Poe2ClipboardView.tsx';
 
 const BETA_NOTICE = getPoe2BetaNotice();
 
@@ -49,15 +52,21 @@ export interface Poe2BuilderProps {
   /** Deterministic clock for the economy freshness notice in tests. */
   now?: number;
   onStateChange?: (state: Poe2CandidateState) => void;
+  /** Development-only guide/build fixtures; never loaded from production catalogues. */
+  buildProfiles?: readonly Poe2BuildFilterOption[];
 }
 
 function initialSelection(
   catalogue: Poe2Catalogue,
   initialState: Poe2CandidateState | undefined,
+  builds: readonly Poe2BuildFilterOption[],
 ): Poe2CandidateState {
   if (
     initialState &&
-    validatePoe2CandidateState(initialState, poe2CatalogueIds(catalogue))
+    validatePoe2CandidateState(initialState, {
+      ...poe2CatalogueIds(catalogue),
+      builds: poe2BuildIds(builds),
+    })
   ) {
     return initialState;
   }
@@ -73,10 +82,14 @@ export function Poe2Builder({
   initialRules,
   now,
   onStateChange,
+  buildProfiles = [],
 }: Poe2BuilderProps) {
-  const ids = useMemo(() => poe2CatalogueIds(catalogue), [catalogue]);
+  const ids = useMemo(
+    () => ({ ...poe2CatalogueIds(catalogue), builds: poe2BuildIds(buildProfiles) }),
+    [catalogue, buildProfiles],
+  );
   const [state, setState] = useState<Poe2CandidateState>(() =>
-    initialSelection(catalogue, initialState),
+    initialSelection(catalogue, initialState, buildProfiles),
   );
   const [initialLoaded] = useState(() => loadPoe2Rules(state));
   const [rules, setRules] = useState<readonly Record<string, unknown>[]>(
@@ -97,7 +110,7 @@ export function Poe2Builder({
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [compiled, setCompiled] = useState<Poe2CompileResult | null>(null);
-  const summary = describePoe2Selection(catalogue, state);
+  const summary = describePoe2Selection(catalogue, state, buildProfiles);
   const modeLabel =
     POE2_MODES.find((mode) => mode.id === state.mode)?.label ?? state.mode;
 
@@ -113,7 +126,7 @@ export function Poe2Builder({
   };
 
   const change = (patch: Poe2StatePatch) => {
-    const next = updatePoe2State(state, patch, catalogue);
+    const next = updatePoe2State(state, patch, catalogue, buildProfiles);
     if (!next) {
       setError('That selection combination is not supported by the PoE 2 beta.');
       return;
@@ -269,7 +282,7 @@ export function Poe2Builder({
               </>
             }
             title="Filter builder"
-            description="Pick a PoE 2 family, ascendancy profile or From Scratch selection, then choose the phase and strictness. This beta validates the selection and My rules. Compile runs the game-specific beta compiler; diagnostics and notices are shown here."
+            description="Create an explicitly unverified local PoE 2 filter candidate. Choose a general gear focus, phase and emphasis, add reviewed classes or bases, inspect the offline preview, then download the candidate for later client testing."
           />
         </header>
 
@@ -307,7 +320,12 @@ export function Poe2Builder({
                 </div>
               </section>
 
-              <Poe2Controls catalogue={catalogue} state={state} onChange={change} />
+              <Poe2Controls
+                catalogue={catalogue}
+                state={state}
+                onChange={change}
+                builds={buildProfiles}
+              />
             </div>
 
             <div className="min-w-0 space-y-5">
@@ -343,7 +361,7 @@ export function Poe2Builder({
                   disabled={busy}
                   onClick={compileFilter}
                 >
-                  Compile filter
+                  Generate candidate filter
                 </button>
                 {compiled && !compiled.ok && (
                   <div role="alert" className="mt-3 space-y-1 text-xs text-red-300">
@@ -371,6 +389,9 @@ export function Poe2Builder({
                     : 'Compile the PoE 2 filter before downloading or writing it.'
                 }
               />
+              {compiled?.ok && compiled.evaluate && (
+                <Poe2ClipboardView evaluator={compiled.evaluate} embedded />
+              )}
             </div>
           </div>
 

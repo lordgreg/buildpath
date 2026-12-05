@@ -76,6 +76,7 @@ import { Poe2Builder } from './poe2/Poe2Builder.tsx';
 import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
 import {
   POE2_LOCAL_CATALOGUE,
+  POE2_LOCAL_BUILDS,
   POE2_LOCAL_CATALOGUE_IDS,
   POE2_PRESET_VERSION,
   compileLocalPoe2Filter,
@@ -1463,6 +1464,7 @@ export default function Wizard() {
       <Poe2Builder
         key={route.hash}
         catalogue={POE2_LOCAL_CATALOGUE}
+        buildProfiles={POE2_LOCAL_BUILDS}
         initialState={route.state}
         presetVersion={POE2_PRESET_VERSION}
         compile={{ compile: compileLocalPoe2Filter }}

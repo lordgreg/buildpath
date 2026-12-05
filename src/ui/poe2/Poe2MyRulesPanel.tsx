@@ -1,10 +1,15 @@
 import { useState } from 'react';
 import { getPoe2Registry, validatePoe2MyRule } from './poe2Registry.ts';
+import {
+  POE2_CANDIDATE_APPEARANCES,
+  type Poe2CandidateAppearanceId,
+} from '../../core/filter/poe2/appearance.ts';
 
 export interface Poe2MyRule extends Record<string, unknown> {
   action: 'Show';
   Class?: string;
   BaseType?: string;
+  appearance?: Poe2CandidateAppearanceId;
 }
 
 export interface Poe2MyRulesPanelProps {
@@ -29,6 +34,7 @@ function RuleEditor({
     initialRule?.Class ? 'Class' : 'BaseType',
   );
   const [value, setValue] = useState(initialRule?.Class ?? initialRule?.BaseType ?? '');
+  const [appearance, setAppearance] = useState(initialRule?.appearance ?? '');
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = (event: React.FormEvent) => {
@@ -41,6 +47,7 @@ function RuleEditor({
     } else {
       rule.BaseType = value.trim();
     }
+    if (appearance) rule.appearance = appearance as Poe2CandidateAppearanceId;
 
     const validation = validatePoe2MyRule(rule);
     if (!validation.ok) {
@@ -68,6 +75,26 @@ function RuleEditor({
           <option value="BaseType">BaseType</option>
         </select>
       </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <label htmlFor="poe2-rule-appearance" className="text-[11px] text-zinc-400">
+          Candidate style
+        </label>
+        <select
+          id="poe2-rule-appearance"
+          value={appearance}
+          onChange={(event) => setAppearance(event.target.value)}
+          className="flex-1 min-w-[180px] rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs text-zinc-200"
+        >
+          <option value="">Default priority style</option>
+          {POE2_CANDIDATE_APPEARANCES.map(({ id, label }) => (
+            <option key={id} value={id}>{label}</option>
+          ))}
+        </select>
+      </div>
+      <p className="text-[10px] leading-relaxed text-amber-300/80">
+        Style arguments occur in probe fixtures. Their use on this item rule,
+        visual result, sound and minimap behavior are not client-verified.
+      </p>
       <div className="flex flex-wrap items-center gap-2">
         <label className="text-[11px] text-zinc-400">Value</label>
         <select
@@ -124,7 +151,13 @@ function RuleItem({
 }) {
   const className = rule.Class as string | undefined;
   const baseType = rule.BaseType as string | undefined;
-  const label = className ? `Class: "${className}"` : baseType ? `BaseType: "${baseType}"` : 'Invalid rule';
+  const appearance = POE2_CANDIDATE_APPEARANCES.find(
+    ({ id }) => id === rule.appearance,
+  )?.label;
+  const label = [
+    className ? `Class: "${className}"` : baseType ? `BaseType: "${baseType}"` : 'Invalid rule',
+    appearance,
+  ].filter(Boolean).join(' · ');
 
   return (
     <li className="flex flex-wrap items-center gap-2 rounded bg-ink-900/60 px-2 py-1.5">
@@ -220,7 +253,8 @@ export function Poe2MyRulesPanel({
         Only <code className="font-mono text-zinc-300">Show</code> rules with a single{' '}
         <code className="font-mono text-zinc-300">Class</code> or{' '}
         <code className="font-mono text-zinc-300">BaseType</code> from the reviewed PoE 2 registry
-        are supported. Other conditions are not validated for PoE 2.
+        are available. Styling uses only exact probe arguments and remains an
+        unverified candidate when applied to a new condition.
       </p>
       {notices.map((notice) => (
         <p key={notice} className="mt-2 text-[11px] text-amber-300">

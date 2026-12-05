@@ -2,6 +2,7 @@ import {
   POE2_MODES,
   getPoe2Ascendancy,
   getPoe2Family,
+  type Poe2BuildFilterOption,
   type Poe2Catalogue,
   type Poe2StatePatch,
 } from './catalogue.ts';
@@ -60,10 +61,12 @@ export function Poe2Controls({
   catalogue,
   state,
   onChange,
+  builds = [],
 }: {
   catalogue: Poe2Catalogue;
   state: Poe2CandidateState;
   onChange: (patch: Poe2StatePatch) => void;
+  builds?: readonly Poe2BuildFilterOption[];
 }) {
   const groups = classGroups(catalogue);
   return (
@@ -159,6 +162,37 @@ export function Poe2Controls({
               <span className="text-zinc-300">
                 {getPoe2Family(catalogue, state.familyId)?.name ?? state.familyId}
               </span>
+            </p>
+          )}
+        </section>
+      )}
+
+      {state.mode === 'build' && (
+        <section aria-labelledby="poe2-build-heading">
+          <h2
+            id="poe2-build-heading"
+            className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+          >
+            Development build profile
+          </h2>
+          <p className="mt-2 text-xs leading-relaxed text-amber-300">
+            These profiles are local development fixtures. Draft guide data is
+            not exposed through production catalogues.
+          </p>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {builds.map((build) => (
+              <OptionButton
+                key={build.id}
+                selected={state.buildId === build.id}
+                onClick={() => onChange({ buildId: build.id })}
+                title={build.name}
+                subtitle={build.summary}
+              />
+            ))}
+          </div>
+          {builds.length === 0 && (
+            <p className="mt-2 text-xs text-zinc-500">
+              No local build-filter fixture is available.
             </p>
           )}
         </section>

@@ -48,11 +48,11 @@ describe('PoE 2 builder UI', () => {
       initialState: {
         mode: 'family',
         familyId: 'crossbow',
-        phase: 'leveling',
+        phase: 'campaign',
         strictness: 'soft',
       },
     });
-    expect(html).toContain('Family preset / Leveling / Soft');
+    expect(html).toContain('Family preset / Campaign / Soft');
     expect(html).toContain('Spear &amp; Shield');
     expect(html).toContain('Wand &amp; Focus');
     expect(html).toContain('aria-pressed="true"');
@@ -76,12 +76,12 @@ describe('PoE 2 builder UI', () => {
 
   it('compiles only through the supplied adapter and saves validated artifacts', () => {
     const html = render();
-    expect(html).toContain('Compile filter');
+    expect(html).toContain('Generate candidate filter');
     expect(html).toContain(
       'Compile the PoE 2 filter before downloading or writing it.',
     );
     const rejected = render({ compile: { compile: () => ({ ok: false }) } });
-    expect(rejected).toContain('Compile filter');
+    expect(rejected).toContain('Generate candidate filter');
   });
 
   it('does not offer a PoE 2 guide link and states that none are published', () => {
