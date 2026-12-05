@@ -49,8 +49,8 @@ Status vocabulary:
 | C19 | Pin/game isolation/licensing, unverified PoE2 production exclusion, no production download/publish, preserve #233/#234 | **FAIL** — production preview exclusion was previously checked; explicit #233/#234 regressions and full game/pin isolation evidence are still outstanding. |
 | C20 | Verify running server identity, exact routes, real rendered components/interactions, viewport parity, all browser flows and requested screenshot coverage | **FAIL** — builder routes rendered at 1365px and 390px; selected mode and download control worked with no page errors or horizontal overflow. Paired captures are in `/tmp/opencode/exilefoundry-poe2-filter-v3/`; the full interaction matrix remains incomplete. |
 | C21 | Full tests, typecheck, build, diff check, focused compiler/matcher tests, browser regressions, production exclusion checks | **FAIL** — current `npm test` (including 202 Node tests), `npm run typecheck`, `npm run build`, `git diff --check`, and focused UI tests pass. Full browser/audio/navigation and #233/#234 regressions remain. |
-| C22 | Update PR description with implementation summary and checklist; monitor CI; preserve draft/no merge/publish/release | **FAIL** — PR description links the checklist; PR remains draft. Current uncommitted changes have not been pushed and CI for the resulting head has not run. |
-| C23 | Keep checklist current, preserve prior commits, commit/push completed work, leave verified dev server running, provide direct builder/simulator URLs | **FAIL** — prior implementation commits remain pushed and Vite runs at `127.0.0.1:5175`; this acceptance update is uncommitted. Builder: `http://127.0.0.1:5175/poe2-filter.html#game=poe2`; simulator: `http://127.0.0.1:5175/demo.html#game=poe2`. |
+| C22 | Update PR description with implementation summary and checklist; monitor CI; preserve draft/no merge/publish/release | **PASS** — PR description links the checklist; PR remains draft and both `check` and `validate` passed for head `3549c2862343e170dc6046f24640f3063779c4ae`. No merge, publication or release was performed. |
+| C23 | Keep checklist current, preserve prior commits, commit/push completed work, leave verified dev server running, provide direct builder/simulator URLs | **PASS** — acceptance changes are pushed at `3549c2862343e170dc6046f24640f3063779c4ae`; Vite runs at `127.0.0.1:5175`. Builder: `http://127.0.0.1:5175/poe2-filter.html#game=poe2`; simulator: `http://127.0.0.1:5175/demo.html#game=poe2`. |
 
 ## Superseding decisions recorded
 
@@ -87,8 +87,8 @@ Status vocabulary:
   evidence, not proof of client-valid PoE 2 syntax or full interaction acceptance.
 - GitHub reports issue #259 as **In progress** in its existing Exile Foundry
   Project item; no duplicate item or status change was needed. PR #268 remains
-  draft. CI is green for pushed head `20567db`; it must rerun after these local
-  acceptance changes are pushed.
+  draft. CI `check` and `validate` both passed after push at head
+  `3549c2862343e170dc6046f24640f3063779c4ae`.
 - The task worktree is
   `/home/gregor/.cache/opencode/worktrees/exilefoundry/issue-259-poe2-filter-v3`.
 - In-progress implementation adds shared league/theme/install/legend presentation,
