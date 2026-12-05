@@ -392,9 +392,9 @@ export default function LootSimulator({
 
         {selected && selectedIndex >= 0 && (() => {
           const { x, y } = positions[selectedIndex] ?? { x: 50, y: 50 };
-          const base = baseTypes.find(
-            (entry) => entry.name === selected.item.baseType,
-          );
+          const base = game === 'poe1'
+            ? baseTypes.find((entry) => entry.name === selected.item.baseType)
+            : undefined;
           const requirements = base?.requirements ?? {};
           const requirementLabels = [
             requirements.str ? `${requirements.str} Str` : null,
