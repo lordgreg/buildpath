@@ -1,6 +1,14 @@
 # OpenCode execution prompts — reset v2
 
-Use each prompt in its own OpenCode window when its actual dependencies permit. Retained PR reconciliation first; do not duplicate active work.
+The approved overnight section below supersedes older scheduling prompts; historical prompts are retained for context. Do not duplicate completed work.
+
+## Approved overnight execution (2026-12-05)
+
+- Window 1: #69 game data/lifecycle → #112 permitted assets → #122 asset UI (P0) → #135 tree visuals (P1). Own extractors, refresh workflows, registry and asset UI. Preserve #255 tooltips and #251 viewport/performance. Rights per operation; no unauthorized artwork or automated GGG API calls.
+- Window 2: #67 essential validation → #74 Spark Chronomancer release candidate → #258 eight additional drafts in PLAN-BUILDS.md priority order. Own validators, PoB2, skills, seeds and guide evidence. #70/#71 completed; reuse them. Critical unknowns block production; draft work continues independently. No patch upgrade or broad calibration.
+- Window 3: #233 gem icons → #234 gold thresholds → #259 general/build-specific filters and dedicated PoE2 filter page (P0). Own filter engine/presets/UI; Spark first, later guides as available. PoE1 visual/interaction parity, supported PoE2 controls, navigation, customization, preview, download, desktop/mobile. Preserve PoE1 and draft exclusion; client verification required for PoE2 gold rollout.
+- All windows: fresh sessions, separate worktrees from current origin/master, autonomous execution, existing Luna/DeepSeek Flash smart routing, one independent review where required, focused PRs with explicit dependencies, full tests/typecheck/production build and specialist verification, monitor CI and fix material failures. Continue independent work after blockers; no merge or publication overnight. Coordinate shared files, do not overwrite other work. Stop when backlog exhausted.
+- #69/#67 are production prerequisites, not draft blockers. Assets are not a filter prerequisite. Keep #258/#259 under #151; #112/#122/#135 under #111. Preserve existing issue priorities and release safeguards.
 
 ## PR #221
 
