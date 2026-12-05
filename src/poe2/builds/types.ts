@@ -91,6 +91,8 @@ export type Poe2ProgressionStep = {
   state?: Poe2ProgressionState;
   expectedNodeIds?: number[];
   expectedGemNames?: string[];
+  /** Exact support subset measured at this checkpoint, if it differs from the seed default. */
+  expectedSupports?: string[];
   expectedEquipmentNames?: string[];
   expectedWeaponSetAssignments?: Array<{ weaponSet: 1 | 2; nodeIds: number[] }>;
   respecEvidence?: Poe2RespecEvidence[];

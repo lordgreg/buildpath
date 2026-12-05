@@ -113,6 +113,7 @@
           "state": { "$ref": "#/$defs/progressionState" },
           "expectedNodeIds": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "uniqueItems": true },
           "expectedGemNames": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+          "expectedSupports": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
           "expectedEquipmentNames": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
           "expectedWeaponSetAssignments": {
             "type": "array", "minItems": 2, "maxItems": 2,

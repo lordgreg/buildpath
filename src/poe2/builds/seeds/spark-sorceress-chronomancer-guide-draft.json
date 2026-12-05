@@ -68,7 +68,7 @@
         ],
         "nextActions": [
           "Use the granted skill and supports until an Uncut Skill Gem actually offers Spark.",
-          "At character level 36, check that you have 65 Intelligence before using Spark level 10; otherwise keep the current skill and build attributes with found gear."
+          "At character level 10, use the conditional Spark level-1 snapshot only if the gem has been offered; otherwise continue with the actual granted skill."
         ],
         "gearPriorities": [
           "Weapon: any wand or weapon you can equip",
@@ -84,7 +84,7 @@
         ],
         "nextActions": [
           "Keep Intelligence at or above the Spark gem's displayed requirement and use only supports that the client has granted.",
-          "Continue with the level-42 ordinary tree; do not allocate Chronomancer points until a trial reward grants them."
+          "Continue into the level-42 pre-trial tree; do not allocate Chronomancer points until a trial reward grants them."
         ],
         "gearPriorities": [
           "Wand: +levels to Spell Skills",
@@ -218,6 +218,21 @@
           "Preserve +levels to Spell Skills and sufficient Intelligence for Spark 20.",
           "Keep elemental resistances capped; the measured profile leaves chaos resistance unsolved.",
           "Upgrade one slot at a time and remeasure rather than assuming this level-79 profile is best-in-slot."
+        ]
+      },
+      "campaign-level-10": {
+        "label": "Early campaign · level 10",
+        "goal": "Use only skills actually granted. Treat Spark level 1 as conditional until an Uncut Skill Gem offers it.",
+        "changes": [
+          "The measured snapshot spends 9 ordinary points, with no supports, equipment, Spirit reservation or Chronomancer points.",
+          "If Spark has not been offered, retain the skill the client grants; the PoB2 snapshot does not claim acquisition."
+        ],
+        "nextActions": [
+          "Spend passive points only as awarded and keep any route connected.",
+          "Use the actual granted skill until Spark is offered; at character level 36, require 65 Intelligence before using Spark level 10."
+        ],
+        "gearPriorities": [
+          "Use currently equippable found gear; no item is required by this snapshot."
         ]
       }
     },
@@ -379,18 +394,68 @@
           "weaponSet": 2
         }
       ],
-      "pobCode": "eJylVMtu2zAQvOcrCJ6bynYdpAfRQeKkhoGmNSK312JNrW0ifKjkyq3_viD1iNIYfV4s7nJ3Z0bybH713Wh2QB-Us4KPX484QytdqexO8E_rd-dv-dXsLF8B7T9ub2ql481kdsZYniJ2UPjt3pUo-Prh7o4zqSGED2BQ8MJ5iR5D4EzuwYMk9O_xgPq6Jtf0bEEH5IzA75A-dzRGX8acGVC2cPIRaeFdXQk-5gyCRFvOnyDme--sM2Ales50HB4Ls0SweFRaBwaS1AFTUCDF61neRUyVg0TCvH4qn4OWIQH_dJFyaGGjsRScfI18li_QMOlqmyDYAbwCS8tS8KIC_8iZBYNFhbJP9HTZ1xq0oqPgI85CBOjbVhqOUVoDttBuA3rcQrIdmlh4jwQlEGRLQhOyRfxJNBdoWqjnXLNfkH2ASpVzCKTsrqirynkaUk_XrL1ny9-LaEYMp_6zpGbUAs21l2BxjaZyfyNt7ix5pzWWtxjI15KUsyc0PtWxQeGfSj2J8v-aT449ob758t2zQOqOIXkizW4tEc-9I9qgNQQjRRoFv8Ut1JrS4NSahqw9Ymer9MbGPOaj5SqUzLoSg-CTyXh6-epiOp1eckYeceDvi3ZRRN2X3dkSegu6zQ28HjOTaMJA6I932y1KCoK3Ns8inXSaO7tVu5ZZE3T6Gnp9rvf90lY1MVubDXrBz9-Mmj-C4B6DChQXywotaDo2aGnM86Zp34MWzTFtuBfFgXxaqTcursNB-TKkVFufZz3FRlsTzs7y7MUK_gE7quux",
+      "pobCode": "eJxlU02T2jAMvfMrPDp3G0LZoYeYnV1KGWa6LdPQXjvCEeDBsamt0PLvO3Y-lu1eEutZ0nuSpeLhb23EhXzQzkrI349BkFWu0vYg4cf2891HeJiPig3y8dv-qdEm3kzmIyGKZImLpj_PriIJ2-_LJQhlMISvWJOE0nlFnkIAoY7oUTH5L3Qh89iwa2P2aAKBYPQH4p-9jPGvHESN2pZOnYhX3jVnCTkIDIpstXihWBy9s65Gq8iDMDF5dMySwPKkjQkCFesLJaMkjtfzoreErm6AxPn44r5Ao0Ii_u8iYWRxZ6iSwL4hmBcrqoVyjU0U4oJeo-V1JaE8oz-BsFhTeSY1AINc8btBo_kqYQwiRIIhbGPwGktryVbG7dDkHaU4UB0dn4mxQsZszVSHbBU_SeaK6o7qtdZsXrQO_b8k7o8htS5l6joXz0PjOqPrm2DNhiR8oj02hlPiFJqSbD1R3_1Udw4Rjy9zJiWsqyhImEzy6ezd_XQ6nYFgT3QzBvfdPMUqZ_3ZMnmLpsNuRiIik_hWgclfl_s9KQ4SumnIopx0Wji714dOWWv09bXyBmwYj7U9NyxsU-_IS7j7MG6fU4KnoAPH-duQRcPXli2leR00HWLIUn1Ni_DGObBPm_fk4tbcuK9Dgjr_IhsktrW15nxUZG829R907UJ-",
       "expectedGemNames": [
-        "Spark",
-        "Rapid Casting I",
-        "Controlled Destruction"
+        "Spark"
       ],
       "notes": "UNVERIFIED: starting skill, Spark/support acquisition timing, character attributes and legal point schedule are not source-proven. No secondary skill is assumed.",
-      "expectedEquipmentNames": []
+      "expectedEquipmentNames": [],
+      "expectedSupports": []
+    },
+    {
+      "id": "campaign-level-10",
+      "order": 2,
+      "kind": "campaign",
+      "trigger": "Character level 10 — early campaign setup; continue with a granted skill unless Spark has been offered",
+      "phase": "leveling",
+      "state": {
+        "fields": {
+          "characterLevel": 10,
+          "mainSkill": "Spark",
+          "sparkGemLevel": 1,
+          "supports": [],
+          "ordinaryPassivePoints": 9,
+          "chronomancerPoints": 0,
+          "weaponSetPassivePointsSpent": 0,
+          "spiritReservationsEnabled": false,
+          "equipmentProfile": "empty-start-scenario"
+        }
+      },
+      "description": "This level-10 PoB2 scenario measures Spark level 1 with nine level-based ordinary points, no supports and no equipment. Spark acquisition is not established: if an Uncut Skill Gem has not offered it, keep using the skill actually granted. No quest reward, equipment drop or ascendancy trial is assumed.",
+      "expectedNodeIds": [
+        1755,
+        2254,
+        4739,
+        18845,
+        22147,
+        29695,
+        30346,
+        41965,
+        43736,
+        44871,
+        54447
+      ],
+      "pobCode": "eJxlU01v2zAMvfdXCDy7c5zIcQJYKdqsCwKsWzB3uw6qzKRCZSmT5Gz594Xkj6brxRafSD7yiSxv_jWKnNA6aTSD7NMECGphaqkPDH4-frlewM3qqtxx__x9f9dKFW6mqytCymiRk8S_D6ZGBo8_7u-BCMWd-8YbZFAZK9Cic0DEM7dceLRf8YTqtvWmi9lz5RCI5_aA_tdQxuR3BqThUldGvKDfWNMeGWRAuBOo6_UbxfrZGm0argVaICokZ5BNII0VVi9SKUe48PKE0ajQh0SrcrCIrC-ASHr75r7mSrjI_N9FxFDzJ4U1A29bhFW5wYYI0-pIQU7cSq79tmZQHbl9AaJ5g9URxQgM9QL503Il_ZnBBIgLBGPYTvFz6K0j2yjzxFXWU5IDNsHxAT2vuefp1mPj0k34xDI32PRU72tNV2XnMPwr9MPRRelipl65cB6F641eN-KlV8jgM-55q3xMHENjkkeLOKgf-84g4OFljiiINjUGdYs8T6bTnCa0mC2TbLGgwc5okUyX82WezCYzOk9otpznCZ0Vs3lC6aLIkpxSWgDxFvFidPJ-BoMwxXDWHq3mqscuxigg0_C8zqM93-_3KLxj0A9QGjqIp7XRe3nom-mMQZKuoxEbJ2qrj60num2e0DK4nk26CWBg0Unnw8zuUHPlzx1bTPM-iI4xqLE5x-X54Oy8jdt6Z8KmXbhvXYR6_zIdS-x668zVVZl-2O5XBQpM4Q==",
+      "expectedGemNames": [
+        "Spark"
+      ],
+      "expectedSupports": [],
+      "expectedEquipmentNames": [],
+      "notes": "Conditional PoB2 measurement only; the character-level-10 Spark offer is unverified. Ordinary point count is 9; ascendancy and weapon-set points are 0.",
+      "expectedWeaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ]
     },
     {
       "id": "spark-level-10-unlock",
-      "order": 2,
+      "order": 3,
       "kind": "campaign",
       "trigger": "Character level 36 — pinned PoB2 requirement for Spark level 10; acquisition remains unknown",
       "phase": "leveling",
@@ -480,7 +545,7 @@
     },
     {
       "id": "ordinary-tree-before-ascendancy",
-      "order": 3,
+      "order": 4,
       "kind": "campaign",
       "trigger": "Level-42 ordinary-tree scenario, before completing an Ascension Trial reward set",
       "phase": "leveling",
@@ -576,7 +641,7 @@
     },
     {
       "id": "chronomancer-first-point",
-      "order": 4,
+      "order": 5,
       "kind": "campaign",
       "trigger": "After completing an eligible first Ascension Trial and receiving its two Chronomancer points",
       "phase": "leveling",
@@ -674,7 +739,7 @@
     },
     {
       "id": "campaign-level-42",
-      "order": 5,
+      "order": 6,
       "kind": "campaign",
       "trigger": "After the second two-point Ascension Trial reward set; level 42 is only the measurement scenario",
       "phase": "leveling",
@@ -774,7 +839,7 @@
     },
     {
       "id": "campaign-to-maps-level-66",
-      "order": 6,
+      "order": 7,
       "kind": "campaign",
       "trigger": "Level-66 campaign-to-maps handoff scenario; spend the 65 level-based ordinary points only as awarded",
       "phase": "maps",
@@ -898,7 +963,7 @@
     },
     {
       "id": "endgame-gear-requirements-level-75",
-      "order": 7,
+      "order": 8,
       "kind": "endgame",
       "trigger": "After the second two-point Ascension Trial reward set, and when level 75 and 94 Intelligence are met for the modeled Vaal Gloves base",
       "phase": "endgame",
@@ -1031,7 +1096,7 @@
     },
     {
       "id": "endgame-level-90",
-      "order": 8,
+      "order": 9,
       "kind": "endgame",
       "trigger": "After all four two-point Ascension Trial reward sets; level 90 and 157 Intelligence are required for Spark level 20",
       "phase": "endgame",
@@ -1184,7 +1249,7 @@
     },
     {
       "id": "endgame-level-100",
-      "order": 9,
+      "order": 10,
       "kind": "endgame",
       "trigger": "At character level 100, after spending the remaining ordinary points and only after all four two-point Chronomancer award sets",
       "phase": "endgame",
@@ -1348,17 +1413,50 @@
   ],
   "transitions": [
     {
-      "id": "character-level-1-to-spark-level-10-unlock",
+      "id": "character-level-1-to-campaign-level-10",
       "from": "character-level-1",
+      "to": "campaign-level-10",
+      "required": true,
+      "actions": [
+        {
+          "id": "advance-character-level-1-to-campaign-level-10",
+          "changes": [
+            "Keep the skill actually granted by the game; Spark level 1 in the measurement is conditional on receiving an Uncut Skill Gem that offers it.",
+            "Allocate no more than the 9 ordinary points available at character level 10; do not assume a quest point or trial award."
+          ],
+          "preconditions": [
+            "The character has reached level 10 and has earned the 9 level-based ordinary points."
+          ],
+          "postconditions": [
+            "Ascendancy and weapon-set points remain at zero; use only currently obtained skills and equipment."
+          ],
+          "evidence": "unsupported",
+          "availability": {
+            "classification": "D",
+            "source": "docs/poe2/guides/spark-sorceress-chronomancer-draft.md#evidence-status",
+            "gameVersion": "0.5.0",
+            "mode": "league-start",
+            "claim": "The point budget and PoB2 configuration are measured, but Spark gem acquisition at level 10 is unverified; use the actual granted skill as fallback.",
+            "prerequisites": [
+              "Use the Spark scenario only if an Uncut Skill Gem has actually offered Spark."
+            ]
+          },
+          "atomicity": "playable"
+        }
+      ]
+    },
+    {
+      "id": "campaign-level-10-to-spark-level-10-unlock",
+      "from": "campaign-level-10",
       "to": "spark-level-10-unlock",
       "required": true,
       "actions": [
         {
-          "id": "advance-character-level-1-to-spark-level-10-unlock",
+          "id": "advance-campaign-level-10-to-spark-level-10-unlock",
           "changes": [
-            "Use a skill actually granted by the game until Spark is obtainable; switch to Spark only after receiving an Uncut Skill Gem that offers it.",
-            "Spend passive points only when awarded; follow connected nodes toward the displayed tree and do not copy the full later allocation early.",
-            "Use a usable wand and found armour with practical life/resistance/attribute upgrades; exact rare names and rolls in the measurement are not required."
+            "Use Spark only if an Uncut Skill Gem has offered it; otherwise continue using the skill actually granted.",
+            "Upgrade to Spark level 10 only at character level 36 and when Intelligence is at least 65.",
+            "Spend ordinary points as awarded, follow the connected route and retain only supports/items actually obtained."
           ],
           "preconditions": [
             "All listed skills, supports, passive points, ascendancy points and replacement items are actually available to the character.",

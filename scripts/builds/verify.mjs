@@ -420,7 +420,19 @@ for (const file of files) {
   const unchanged = JSON.stringify(build.measurements) === JSON.stringify(report);
   build.measurements = report;
   build.tree = withRoute({
-    tree,
+    // The oracle returns the measured tree, not the existing player-facing
+    // route. Until a seed opts into the reviewed allocation-delta migration,
+    // keep the route already attached to its generated artifact.
+    tree: seed.treeAllocationDeltas === true
+      ? tree
+      : {
+          ...tree,
+          ...(build.tree?.route ? { route: build.tree.route } : {}),
+          ...(build.tree?.allocations ? { allocations: build.tree.allocations } : {}),
+          ...(build.tree?.ascendancyAllocations
+            ? { ascendancyAllocations: build.tree.ascendancyAllocations }
+            : {}),
+        },
     measurements: report,
     seed,
     geometry: treeGeometry,

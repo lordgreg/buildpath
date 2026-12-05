@@ -34,6 +34,10 @@ const checkpointConfig = parse(
   readFileSync(resolve(seedsDir, 'config/checkpoints.yaml'), 'utf8'),
 ).checkpoints ?? {};
 const checkpointIds = Object.keys(checkpointConfig);
+const checkpointBandsFor = (seed) =>
+  checkpointIds
+    .filter((id) => id !== 'level-100' || seed.treeAllocationDeltas === true)
+    .map((id) => ({ id, ...checkpointConfig[id] }));
 const visceraByName = new Map((viscera.items ?? []).map((item) => [item.name, item]));
 const WICKERMAN_STEPS = ['leveling', 'maps', 'bossing'];
 const WICKERMAN_SLOTS = ['head', 'torso', 'upperLimb', 'lowerLimb'];
@@ -333,7 +337,7 @@ function resolveStepPlans(seed) {
   const plans = {};
   if (seed.steps) {
     for (const root of Object.values(seed.steps)) {
-      const bands = checkpointIds.map((id) => ({ id, ...checkpointConfig[id] }));
+      const bands = checkpointBandsFor(seed);
       for (const step of root.sub ?? []) {
         const key = profile[step.id] ? step.id : bandFor(step.level, bands).id;
         plans[step.id] = planFor(profile, profileId, key);
@@ -441,7 +445,7 @@ export function compileSeedFields(seed, file = seed.id) {
       ? resolveSteps(seed.steps, {
           requiredLevel: gemLevel1,
           knownBudgets: Object.keys(budgets),
-          bands: checkpointIds.map((id) => ({ id, ...checkpointConfig[id] })),
+          bands: checkpointBandsFor(seed),
         })
       : null;
     if (steps?.errors.length) throw new Error(steps.errors.join('\n  '));

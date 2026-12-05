@@ -1,13 +1,13 @@
 {
-  "seedSha256": "480fd4b50f5fa29e654c50b70aa5b3dc4c877deda1700a47a2d7767115599bc3",
+  "seedSha256": "055dece88ba401b126a3f2be0e8ae2da82bad2c0e064b60e9612b321c2ff6e22",
   "gameVersion": "0.5.0",
   "pobCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
   "patchHash": "846e6b9bd3176da6864c0abf5e74259cb6108f194b388ba52fa361e246c35aa7",
-  "inputSha256": "a1455f80a6ed5cd39121d6bd2cae862d49950bbabf6d17e2dd79d74366ae8ce4",
+  "inputSha256": "7665d5bf756c222a26e9dce7b5292a80100842668809125ba5ebf613c0cc4460",
   "checkpoints": [
     {
       "id": "character-level-1",
-      "pobCode": "eJylVMtu2zAQvOcrCJ6bynYdpAfRQeKkhoGmNSK312JNrW0ifKjkyq3_viD1iNIYfV4s7nJ3Z0bybH713Wh2QB-Us4KPX484QytdqexO8E_rd-dv-dXsLF8B7T9ub2ql481kdsZYniJ2UPjt3pUo-Prh7o4zqSGED2BQ8MJ5iR5D4EzuwYMk9O_xgPq6Jtf0bEEH5IzA75A-dzRGX8acGVC2cPIRaeFdXQk-5gyCRFvOnyDme--sM2Ales50HB4Ls0SweFRaBwaS1AFTUCDF61neRUyVg0TCvH4qn4OWIQH_dJFyaGGjsRScfI18li_QMOlqmyDYAbwCS8tS8KIC_8iZBYNFhbJP9HTZ1xq0oqPgI85CBOjbVhqOUVoDttBuA3rcQrIdmlh4jwQlEGRLQhOyRfxJNBdoWqjnXLNfkH2ASpVzCKTsrqirynkaUk_XrL1ny9-LaEYMp_6zpGbUAs21l2BxjaZyfyNt7ix5pzWWtxjI15KUsyc0PtWxQeGfSj2J8v-aT449ob758t2zQOqOIXkizW4tEc-9I9qgNQQjRRoFv8Ut1JrS4NSahqw9Ymer9MbGPOaj5SqUzLoSg-CTyXh6-epiOp1eckYeceDvi3ZRRN2X3dkSegu6zQ28HjOTaMJA6I932y1KCoK3Ns8inXSaO7tVu5ZZE3T6Gnp9rvf90lY1MVubDXrBz9-Mmj-C4B6DChQXywotaDo2aGnM86Zp34MWzTFtuBfFgXxaqTcursNB-TKkVFufZz3FRlsTzs7y7MUK_gE7quux",
+      "pobCode": "eJxlU02T2jAMvfMrPDp3G0LZoYeYnV1KGWa6LdPQXjvCEeDBsamt0PLvO3Y-lu1eEutZ0nuSpeLhb23EhXzQzkrI349BkFWu0vYg4cf2891HeJiPig3y8dv-qdEm3kzmIyGKZImLpj_PriIJ2-_LJQhlMISvWJOE0nlFnkIAoY7oUTH5L3Qh89iwa2P2aAKBYPQH4p-9jPGvHESN2pZOnYhX3jVnCTkIDIpstXihWBy9s65Gq8iDMDF5dMySwPKkjQkCFesLJaMkjtfzoreErm6AxPn44r5Ao0Ii_u8iYWRxZ6iSwL4hmBcrqoVyjU0U4oJeo-V1JaE8oz-BsFhTeSY1AINc8btBo_kqYQwiRIIhbGPwGktryVbG7dDkHaU4UB0dn4mxQsZszVSHbBU_SeaK6o7qtdZsXrQO_b8k7o8htS5l6joXz0PjOqPrm2DNhiR8oj02hlPiFJqSbD1R3_1Udw4Rjy9zJiWsqyhImEzy6ezd_XQ6nYFgT3QzBvfdPMUqZ_3ZMnmLpsNuRiIik_hWgclfl_s9KQ4SumnIopx0Wji714dOWWv09bXyBmwYj7U9NyxsU-_IS7j7MG6fU4KnoAPH-duQRcPXli2leR00HWLIUn1Ni_DGObBPm_fk4tbcuK9Dgjr_IhsktrW15nxUZG829R907UJ-",
       "allocatedNodeIds": [
         22147,
         54447
@@ -72,22 +72,133 @@
         "ehp": 56.352179891093,
         "energyShield": 0,
         "fireResist": -20,
-        "hitDps": 8.05,
+        "hitDps": 5.995,
         "intelligence": 15,
         "life": 65,
         "lightningResist": -20,
         "manaCost": 5,
         "manaRegen": 2.7,
-        "manaSpendRate": 8.2142857142857,
+        "manaSpendRate": 7.1428571428571,
         "manaUnreserved": 67,
         "physicalMaxHit": 65,
-        "speed": 1.6428571428571,
+        "speed": 1.4285714285714,
         "spirit": 100,
         "strength": 7,
         "unreservedSpirit": 100
       },
-      "inputSha256": "3cdcd8a5e68b5e00319c1084ee09b09ec9c5d9fe76f292592cd1e389e4909878",
-      "codeSha256": "2bfcf3ba145644d32a1730ed98eb2877953ae36c37db3ca06317b246547c3b7b"
+      "inputSha256": "9b793b865aadaa37386254bae28ae562db3dd725648af1107f2aa41ba44d7f1b",
+      "codeSha256": "9d4f5a40500a32a076f90d304e63439c7076cac500b654a15b3f9cee8e38d184"
+    },
+    {
+      "id": "campaign-level-10",
+      "pobCode": "eJxlU01v2zAMvfdXCDy7c5zIcQJYKdqsCwKsWzB3uw6qzKRCZSmT5Gz594Xkj6brxRafSD7yiSxv_jWKnNA6aTSD7NMECGphaqkPDH4-frlewM3qqtxx__x9f9dKFW6mqytCymiRk8S_D6ZGBo8_7u-BCMWd-8YbZFAZK9Cic0DEM7dceLRf8YTqtvWmi9lz5RCI5_aA_tdQxuR3BqThUldGvKDfWNMeGWRAuBOo6_UbxfrZGm0argVaICokZ5BNII0VVi9SKUe48PKE0ajQh0SrcrCIrC-ASHr75r7mSrjI_N9FxFDzJ4U1A29bhFW5wYYI0-pIQU7cSq79tmZQHbl9AaJ5g9URxQgM9QL503Il_ZnBBIgLBGPYTvFz6K0j2yjzxFXWU5IDNsHxAT2vuefp1mPj0k34xDI32PRU72tNV2XnMPwr9MPRRelipl65cB6F641eN-KlV8jgM-55q3xMHENjkkeLOKgf-84g4OFljiiINjUGdYs8T6bTnCa0mC2TbLGgwc5okUyX82WezCYzOk9otpznCZ0Vs3lC6aLIkpxSWgDxFvFidPJ-BoMwxXDWHq3mqscuxigg0_C8zqM93-_3KLxj0A9QGjqIp7XRe3nom-mMQZKuoxEbJ2qrj60num2e0DK4nk26CWBg0Unnw8zuUHPlzx1bTPM-iI4xqLE5x-X54Oy8jdt6Z8KmXbhvXYR6_zIdS-x668zVVZl-2O5XBQpM4Q==",
+      "allocatedNodeIds": [
+        1755,
+        2254,
+        4739,
+        18845,
+        22147,
+        29695,
+        30346,
+        41965,
+        43736,
+        44871,
+        54447
+      ],
+      "allocationDelta": {
+        "retainedNodeIds": [
+          54447
+        ],
+        "addedNodeIds": [
+          1755,
+          2254,
+          4739,
+          18845,
+          29695,
+          30346,
+          41965,
+          43736,
+          44871
+        ],
+        "allocationOrder": [
+          4739,
+          18845,
+          1755,
+          41965,
+          44871,
+          30346,
+          29695,
+          43736,
+          2254
+        ],
+        "refundedNodeIds": [],
+        "refundOrder": []
+      },
+      "weaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "pointAccounting": {
+        "status": "estimated",
+        "model": "pob2-estimate-player-progress",
+        "sourceCommit": "7d6f530cbdab20389ff8bc6ba97a37ac27f74e41",
+        "sourceModelSha256": "1d32d1a16b02f89588b311578f60f5e49786c488531fb7481ce2cce640439d10",
+        "counts": {
+          "used": 9,
+          "ordinary": 9,
+          "ascendancy": 0,
+          "secondaryAscendancy": 0,
+          "jewelSockets": 0,
+          "weaponSet1": 0,
+          "weaponSet2": 0
+        },
+        "observedLevel": 10,
+        "modifiers": {
+          "extraPoints": 0,
+          "extraWeaponSetPoints": 0,
+          "weaponSetPassivePoints": 0
+        },
+        "estimate": {
+          "requiredLevel": 10,
+          "act": 1,
+          "normalPassives": 9,
+          "usedMax": 123,
+          "weaponSetCap": 24,
+          "ascendancyCap": 8,
+          "secondaryAscendancyCap": 8
+        },
+        "gameLegality": "not-established",
+        "ascendancyTrialAwards": "unknown"
+      },
+      "measurements": {
+        "chaosResist": 0,
+        "coldResist": -20,
+        "dexterity": 7,
+        "ehp": 166.45566983215,
+        "energyShield": 26,
+        "fireResist": -20,
+        "hitDps": 8.175,
+        "intelligence": 25,
+        "life": 179,
+        "lightningResist": -20,
+        "manaCost": 5,
+        "manaRegen": 5,
+        "manaSpendRate": 7.1428571428571,
+        "manaUnreserved": 126,
+        "physicalMaxHit": 205,
+        "speed": 1.4285714285714,
+        "spirit": 100,
+        "strength": 7,
+        "unreservedSpirit": 100
+      },
+      "inputSha256": "5ae921d4c737c1d6a602bba35acf7063d3fffea6f06895173fb2f579ea4a03d0",
+      "codeSha256": "f1351724c941ecedf6541b515d5b0ad8b16a8d3a314b0607270360ce1da3b9ee"
     },
     {
       "id": "spark-level-10-unlock",
@@ -133,36 +244,36 @@
       ],
       "allocationDelta": {
         "retainedNodeIds": [
+          1755,
+          2254,
+          4739,
+          18845,
+          29695,
+          30346,
+          41965,
+          43736,
+          44871,
           54447
         ],
         "addedNodeIds": [
-          1755,
           1826,
-          2254,
           3242,
           3823,
           4203,
-          4739,
           6686,
           9485,
           10192,
           11672,
           13769,
           15408,
-          18845,
           22314,
           22691,
           22821,
           29502,
-          29695,
-          30346,
           36302,
           39037,
           41372,
-          41965,
           42736,
-          43736,
-          44871,
           47307,
           48030,
           51184,
@@ -173,15 +284,6 @@
           61027
         ],
         "allocationOrder": [
-          4739,
-          18845,
-          1755,
-          41965,
-          44871,
-          30346,
-          29695,
-          43736,
-          2254,
           13769,
           15408,
           47307,
@@ -1858,7 +1960,7 @@
     }
   ],
   "status": "draft",
-  "oracleSha256": "2d35fdaea780cf7718637a98d6a9ac06b73e9eaf3bbbcb3ac6e57f71c8802265",
+  "oracleSha256": "c9109727e3ee0b9527647d3c1e8385963ed281c8497de6f00c3ae6d8ac2de62f",
   "review": null,
   "ratings": []
 }

@@ -354,6 +354,21 @@ test('measured Spark supports must resolve and apply to the authored active skil
     file: SPARK_SEED, step, seed: sparkSeed,
     gemRequirements: gemRequirements.filter(({ name }) => name !== 'Rapid Casting I'),
   }), /measured support gems do not match the authored skills/);
+  assert.doesNotThrow(() => validateMeasuredSkillSupports({
+    file: SPARK_SEED,
+    step: { ...step, expectedSupports: [] },
+    seed: sparkSeed,
+    gemRequirements: [{ name: 'Spark', support: false }],
+  }));
+  assert.throws(() => validateMeasuredSkillSupports({
+    file: SPARK_SEED,
+    step: { ...step, expectedSupports: ['Not an authored support'] },
+    seed: sparkSeed,
+    gemRequirements: [
+      { name: 'Spark', support: false },
+      { name: 'Not an authored support', support: true, compatibleSkills: ['Spark'] },
+    ],
+  }), /is not declared for an authored skill/);
 });
 
 test('draft verification rejects a missing recorded boot equipment requirement', async () => {

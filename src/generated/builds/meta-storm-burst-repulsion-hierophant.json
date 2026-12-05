@@ -2816,7 +2816,7 @@
           ],
           "root": "endgame",
           "from": 97,
-          "band": "level-100"
+          "band": "pinnacle"
         }
       ]
     }
@@ -12785,38 +12785,43 @@
     },
     "endgame-minmax": {
       "goals": [
-        "Use the measured level-100 tree as an aspirational min-max snapshot; keep only allocations you can legally refund and afford.",
-        "Retain the pinnacle gear priorities and improve the rare slots only when the replacement keeps requirements and resistances covered."
+        "Equip Ashes of the Stars and Anathema, then cap chaos resistance.",
+        "Add the curse brand and keep the totems refreshed through every immunity phase."
       ],
       "lookFor": [
         {
-          "slot": "Weapon",
+          "slot": "Amulet",
           "mods": [
-            "+1 to Level of Lightning Skill Gems",
-            "Spell damage",
-            "Cast speed",
-            "Critical strike multiplier"
+            "Ashes of the Stars"
           ],
-          "note": "Compare a replacement against the measured totem setup before changing it."
+          "note": "Duration is the damage multiplier."
         },
         {
-          "slot": "Jewellery",
+          "slot": "Ring",
           "mods": [
-            "Life",
-            "Chaos resistance",
-            "Attributes"
+            "Anathema"
           ],
-          "note": "Preserve Anathema and Ashes unless a measured alternative is better."
+          "note": "Opens the extra curse package."
+        },
+        {
+          "slot": "Shield",
+          "mods": [
+            "+1 to maximum number of Summoned Totems",
+            "Chance to Block",
+            "Spell block",
+            "Life"
+          ],
+          "note": "The canonical Shaper shield."
         }
       ],
       "crafting": [
         {
-          "slot": "Jewellery",
+          "slot": "Amulet",
           "mods": [
             "Chaos resistance",
             "Attributes"
           ],
-          "note": "Craft whichever requirement or resistance is still missing."
+          "note": "Bench chaos resistance if the flask is not enough."
         }
       ]
     }

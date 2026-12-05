@@ -5,12 +5,51 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { loadPoe2TreeSource } from '../tree/geometry-source.mjs';
 import { validateAllocation } from '../tree/validate.mjs';
+import { assessOrdinaryPointLegality } from '../tree/points.mjs';
 import { contract } from '../pob/oracle.mjs';
 
 const root = resolve(import.meta.dirname, '../../..');
 const id = 'spark-sorceress-chronomancer-guide-draft';
 const readJson = (relative) => JSON.parse(readFileSync(resolve(root, relative), 'utf8'));
 const sha256 = (value) => createHash('sha256').update(value).digest('hex');
+
+test('Spark includes a level-10 early-campaign snapshot with the legal earned-point budget', () => {
+  const seed = readJson(`src/poe2/builds/seeds/${id}.json`);
+  const inputs = readJson(`src/poe2/builds/verification-inputs/${id}.json`);
+  const report = readJson(`src/poe2/builds/verification/${id}.json`);
+  const step = seed.progression.find(({ id: stepId }) => stepId === 'campaign-level-10');
+  const measured = report.checkpoints.find(({ id: stepId }) => stepId === step.id);
+  const input = inputs.checkpoints.find(({ id: stepId }) => stepId === step.id);
+  const tree = loadPoe2TreeSource({
+    approval: { ...contract.approval, commit: contract.commit },
+  });
+
+  assert.equal(step.state.fields.characterLevel, 10);
+  assert.equal(step.state.fields.sparkGemLevel, 1);
+  assert.equal(step.state.fields.ordinaryPassivePoints, 9);
+  assert.equal(step.state.fields.chronomancerPoints, 0);
+  assert.equal(step.state.fields.weaponSetPassivePointsSpent, 0);
+  assert.deepEqual(step.expectedSupports, []);
+  assert.deepEqual(step.expectedGemNames, ['Spark']);
+  assert.deepEqual(step.expectedEquipmentNames, []);
+  assert.equal(step.pobCode, input.pobCode);
+  assert.equal(step.pobCode, measured.pobCode);
+  assert.deepEqual(measured.allocatedNodeIds, step.expectedNodeIds);
+  assert.equal(measured.pointAccounting.counts.ordinary, 9);
+  assert.equal(measured.pointAccounting.counts.ascendancy, 0);
+  assert.equal(measured.pointAccounting.counts.weaponSet1, 0);
+  assert.equal(measured.pointAccounting.counts.weaponSet2, 0);
+  assert.equal(measured.measurements.life, 179);
+  assert.equal(assessOrdinaryPointLegality(10, measured.pointAccounting.counts.ordinary).status, 'pass');
+  assert.match(step.description, /Spark acquisition is not established/);
+
+  const topology = validateAllocation({
+    class: seed.class,
+    ascendancy: seed.ascendancy,
+    nodes: step.expectedNodeIds.map(String),
+  }, tree.source);
+  assert.equal(topology.valid, true, topology.errors.join('; '));
+});
 
 test('Spark draft ends with an exact, legal, measured level-100 setup', () => {
   const seedPath = `src/poe2/builds/seeds/${id}.json`;

@@ -181,19 +181,19 @@ const stages = report.checkpoints.map((checkpoint) => {
 });
 
 assert.equal(seed.id, buildId);
-assert.equal(stages.length, 9, 'The browser proof covers exactly the authored nine checkpoints.');
+assert.equal(stages.length, 10, 'The browser proof covers all ten authored checkpoints.');
 assert.deepEqual(
   stages.map(({ id }) => id),
   seed.progression.map(({ id }) => id),
   'Every progression checkpoint has measured browser evidence.',
 );
 assert.equal(draftCompilation.id, buildId);
-assert.equal(draftCompilation.progression.length, 9);
+assert.equal(draftCompilation.progression.length, 10);
   assert.equal(draftCompilation.evidence?.status, 'draft');
 assert.deepEqual(draftCompilation.evidence?.checkpoints, [],
   'Draft compilation must not promote or synthesize checkpoint evidence.');
 assert.equal(report.status, 'draft');
-assert.equal(report.checkpoints.length, 9);
+assert.equal(report.checkpoints.length, 10);
 for (const [index, stage] of stages.entries()) {
   const expected = seed.progression[index].state.fields;
   assert.equal(stage.ordinaryPoints, expected.ordinaryPassivePoints,

@@ -129,24 +129,32 @@ export function productionLegalityBlockers(checkpoints, seed = null) {
 }
 
 export function validateMeasuredSkillSupports({ file, step, seed, gemRequirements }) {
-  const expectedSupports = seed.skills.flatMap(({ supports }) => supports).sort();
+  const expectedSupports = (step.expectedSupports ??
+    seed.skills.flatMap(({ supports }) => supports)).sort();
   const measuredSupports = gemRequirements.filter(({ support }) => support).map(({ name }) => name).sort();
   if (stable(measuredSupports) !== stable(expectedSupports)) {
     throw new Error(`${file}/${step.id}: measured support gems do not match the authored skills`);
   }
+  const supportedSkills = new Map(
+    seed.skills.flatMap((skill) => skill.supports.map((support) => [support, skill.name])),
+  );
   for (const skill of seed.skills) {
     if (!gemRequirements.some(({ name, support }) => name === skill.name && support === false)) {
       throw new Error(`${file}/${step.id}: authored skill "${skill.name}" was not measured as an active gem`);
     }
-    for (const supportName of skill.supports) {
-      const support = gemRequirements.find(({ name, support: isSupport }) =>
-        name === supportName && isSupport === true);
-      if (!support) {
-        throw new Error(`${file}/${step.id}: authored support "${supportName}" was not measured`);
-      }
-      if (!support.compatibleSkills?.includes(skill.name)) {
-        throw new Error(`${file}/${step.id}: support "${supportName}" does not apply to authored skill "${skill.name}"`);
-      }
+  }
+  for (const supportName of expectedSupports) {
+    const skillName = supportedSkills.get(supportName);
+    if (!skillName) {
+      throw new Error(`${file}/${step.id}: support "${supportName}" is not declared for an authored skill`);
+    }
+    const support = gemRequirements.find(({ name, support: isSupport }) =>
+      name === supportName && isSupport === true);
+    if (!support) {
+      throw new Error(`${file}/${step.id}: authored support "${supportName}" was not measured`);
+    }
+    if (!support.compatibleSkills?.includes(skillName)) {
+      throw new Error(`${file}/${step.id}: support "${supportName}" does not apply to authored skill "${skillName}"`);
     }
   }
 }

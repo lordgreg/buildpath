@@ -369,11 +369,13 @@ export function bracketFor(seed, level) {
  * The checkpoint bands, as the pure step resolver reads them: `checkpoints.yaml`
  * is the only source of the budgets, points and labs a step inherits.
  */
-function checkpointBands() {
-  return Object.entries(checkpoints.checkpoints).map(([id, checkpoint]) => ({
-    id,
-    ...checkpoint,
-  }));
+function checkpointBands(seed) {
+  return Object.entries(checkpoints.checkpoints)
+    .filter(([id]) => id !== 'level-100' || seed.treeAllocationDeltas === true)
+    .map(([id, checkpoint]) => ({
+      id,
+      ...checkpoint,
+    }));
 }
 
 /**
@@ -420,7 +422,7 @@ export function measuredCheckpointsFor(seed) {
       };
     });
   }
-  const bands = checkpointBands();
+  const bands = checkpointBands(seed);
   return allSteps(seed.steps)
     .filter((step) => step.measure === true)
     .map((step) => resolveMeasuredStep(step, bands));
