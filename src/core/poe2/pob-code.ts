@@ -19,6 +19,8 @@ export interface Poe2DecodedGem {
   role: 'main' | 'support';
   /** 1-based `<Skill>` group index inside the active skill set. */
   group: number;
+  /** PoB2 metadata path, used only to look up verified gem colour metadata. */
+  gemId?: string;
 }
 
 export interface Poe2DecodedItem {
@@ -117,16 +119,23 @@ function openTags(xml: string, tag: string): string[] {
   return matches;
 }
 
-/** All complete `tag ... </tag>` element bodies (non-greedy). */
+/** All complete paired elements and self-closing elements, with empty bodies. */
 function elements(xml: string, tag: string): Array<{ id: string | undefined; body: string; tag: string }> {
-  const regex = new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'gi');
+  const regex = new RegExp(
+    `<${tag}\\b[^>]*?(?:\\/\\s*>|>([\\s\\S]*?)<\\/${tag}\\s*>)`,
+    'gi',
+  );
   const out: Array<{ id: string | undefined; body: string; tag: string }> = [];
   let match: RegExpExecArray | null;
   // eslint-disable-next-line no-cond-assign
   while ((match = regex.exec(xml))) {
-    const tagMatch = xml.slice(match.index, match.index + match[0].length);
-    const idMatch = tagMatch.match(/\bid="([^"]*)"/i);
-    out.push({ id: idMatch ? idMatch[1] : undefined, body: match[1], tag: tagMatch.slice(0, tagMatch.indexOf('>') + 1) });
+    const openingTag = match[0].slice(0, match[0].indexOf('>') + 1);
+    const idMatch = openingTag.match(/\bid="([^"]*)"/i);
+    out.push({
+      id: idMatch ? idMatch[1] : undefined,
+      body: /\/\s*>$/.test(openingTag) ? '' : match[1] ?? '',
+      tag: openingTag,
+    });
   }
   return out;
 }
@@ -269,6 +278,7 @@ function decodeXml(xml: string): Poe2DecodedBuild {
         enabled: groupEnabled && (attribute(tag, 'enabled') ?? 'true') === 'true',
         role: index + 1 === mainActiveSkill ? 'main' : 'support',
         group: groupIndex + 1,
+        ...(attribute(tag, 'gemId') ? { gemId: attribute(tag, 'gemId') } : {}),
       });
     }
   }

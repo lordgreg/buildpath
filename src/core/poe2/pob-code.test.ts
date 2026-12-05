@@ -81,8 +81,8 @@ describe('PoB2 build code decoder', () => {
     expect(build.classId).toBe('7');
 
     expect(build.skills).toEqual([
-      { name: 'Spark', level: 10, quality: 0, enabled: true, role: 'main', group: 1 },
-      { name: 'Rapid Casting I', level: 1, quality: 0, enabled: true, role: 'support', group: 1 },
+      { name: 'Spark', level: 10, quality: 0, enabled: true, role: 'main', group: 1, gemId: 'Metadata/Items/Gems/SkillGemSpark' },
+      { name: 'Rapid Casting I', level: 1, quality: 0, enabled: true, role: 'support', group: 1, gemId: 'Metadata/Items/Gems/SupportGemArcaneTempo' },
       { name: 'Disabled Test Skill', level: 5, quality: 0, enabled: false, role: 'main', group: 2 },
     ]);
     expect(build.skills.some((skill) => skill.name === 'Inactive Skill Set Gem')).toBe(false);
@@ -152,6 +152,16 @@ describe('PoB2 build code decoder', () => {
     const xml = buildXml.replace('activeItemSet="1"', 'activeItemSet="2"');
     const build = await decodePoe2BuildCode(compressXml(xml));
     expect(build.slots).toEqual([{ name: 'Weapon 1', itemId: '4' }]);
+  });
+
+  it('decodes an active self-closing empty item set as an unequipped character', async () => {
+    const xml = buildXml.replace(
+      /<Items activeItemSet="1">[\s\S]*?<\/Items>/,
+      '<Items activeItemSet="1"><ItemSet id="1" title="Default"/></Items>',
+    );
+    const build = await decodePoe2BuildCode(compressXml(xml));
+    expect(build.items).toEqual([]);
+    expect(build.slots).toEqual([]);
   });
 
   it('fails closed on an empty code', async () => {

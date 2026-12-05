@@ -2,8 +2,8 @@
 
 Status: **implemented offline validation and verifier integration** for issue
 [#67](https://github.com/lordgreg/exilefoundry/issues/67) (partial; the
-owner-approved route-comparison alternative is documented below; legal
-available-point and reward/trial-timing evidence remains outstanding).
+owner-approved route-comparison alternative is documented below; player trial
+completion and patch-specific trial availability remain outstanding).
 
 This slice adds a bounded, offline passive-tree topology validator. It validates
 the exact tree embedded in the pinned production PoB2 source and a proposed
@@ -11,7 +11,9 @@ allocation against it. This keeps tree inputs aligned with the measurement
 oracle. The build verifier now runs the authored progression helper over every
 measured checkpoint, including draft measurements, so measured allocations,
 weapon-set assignments, checkpoint order/kind and declared respec evidence are
-checked together. It does not establish a point budget or live-client legality.
+checked together. The separate #254 point rules assess the level-based ordinary
+budget and record trial reward routes; neither establishes player trial
+completion or complete live-client legality.
 
 ## Pinned source contract
 
@@ -135,7 +137,9 @@ path). No test, script default or library entry point performs network access.
 The following are explicitly **not** validated by this slice and must not be
 claimed from its output:
 
-- Live/game-pool point budgets (still reported as unknown).
+- Player-specific quest/trial completion and complete live-client legality.
+  Merged #254 adds the source-backed ordinary rule of one point per character
+  level after level 1; `assessOrdinaryPointLegality` checks that level budget.
 - The pinned PoB2 point model now records `CountAllocNodes` counts separately:
   its `used` count includes weapon-set allocations, while global ordinary spend
   is derived by subtracting both weapon-set counts. PoB2's
@@ -146,9 +150,11 @@ claimed from its output:
   establish available ordinary points at a level.
 - The pinned 0.5.0 quest data has twelve two-point weapon-set rewards (24 total)
   and no ordinary-point quest rows. PoB2 models an ascendancy cap of eight but
-  does not provide an ascendancy-trial award schedule. These source facts do
-  not establish quest completion, trial completion, extra-point legality or
-  live-client behavior. See
+  does not itself provide an ascendancy-trial award schedule. Merged #254
+  records the ordinary level budget and four two-point trial routes in
+  `scripts/poe2/tree/points.mjs`; neither source establishes player completion,
+  patch-specific trial availability, extra-point legality or live-client
+  behavior. See
   [`pob2-point-model.json`](../../src/poe2/builds/experiments/pob2-point-model.json).
 - After the candidate correction in #235, the pinned oracle was rerun against
   both corrected Spark Chronomancer checkpoint codes. Both loaded without

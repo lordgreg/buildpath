@@ -1,0 +1,1396 @@
+{
+  "schemaVersion": 1,
+  "game": "poe2",
+  "gameVersion": "0.5.0",
+  "id": "spark-sorceress-chronomancer-guide-draft",
+  "name": "Spark Sorceress · Chronomancer (Guide Draft)",
+  "presentation": {
+    "summary": "A ranged lightning Sorceress built around Spark, cast speed and projectile scaling, with Chronomancer cooldown tools for later fights. The route and gear are modeled with PoB2; gem sources and item availability are not verified for 0.5.0.",
+    "overview": "Spark is a lightning projectile spell. Damage comes from gem level, cast speed, additional projectiles and lightning penetration, so the tree spends its later points there. The first part of the guide is deliberately conditional: level with the skill the client grants, then switch to Spark only when an Uncut Skill Gem offers it and its level and Intelligence requirements are met. Chronomancer points are spent only after Ascension Trial awards, and the guide shows which saved state to use after each two-point award set.",
+    "tags": [
+      {
+        "kind": "playstyle",
+        "label": "Spell caster"
+      },
+      {
+        "kind": "playstyle",
+        "label": "Lightning"
+      },
+      {
+        "kind": "playstyle",
+        "label": "Projectiles"
+      },
+      {
+        "kind": "defence",
+        "label": "Energy Shield"
+      }
+    ],
+    "pros": [
+      {
+        "text": "Spark is a ranged lightning projectile spell, so the route can scale one skill with cast speed, projectile count and lightning penetration.",
+        "weight": 3
+      },
+      {
+        "text": "Chronomancer supplies cooldown recovery, cast speed and area tools from the pinned tree.",
+        "weight": 2
+      },
+      {
+        "text": "The passive route spends every level-based ordinary point on spell damage, mana sustain and Energy Shield.",
+        "weight": 1
+      }
+    ],
+    "cons": [
+      {
+        "text": "Spark depends on keeping the gem level and its Intelligence requirement current; the level-90 code needs 157 Intelligence.",
+        "weight": 3
+      },
+      {
+        "text": "The first Spark and support gem sources, and the modeled rare items, are not confirmed for 0.5.0.",
+        "weight": 3
+      },
+      {
+        "text": "Defence leans on Energy Shield and capped elemental resistances; chaos resistance is not solved by the modeled gear.",
+        "weight": 2
+      }
+    ],
+    "playNotes": {
+      "leveling": "Use the skill the client actually grants. Switch to Spark only when an Uncut Skill Gem offers it and the gem meets its character-level and Intelligence requirements. Spend passive points as they are awarded.",
+      "maps": "Carry usable campaign gear into maps and replace one slot at a time. Keep Spark at the highest level your Intelligence supports; do not wait for the modeled rares.",
+      "bossing": "Chronomancer cooldown recovery and cast speed are the modeled boss tools. No rotation, uptime or damage claim is made beyond the pinned PoB2 measurements."
+    },
+    "steps": {
+      "character-level-1": {
+        "label": "Start",
+        "goal": "Level with the skill the client grants. Do not assume Spark or either support gem is available.",
+        "changes": [
+          "No passive points are spent and no gear is required.",
+          "The Spark setup in the calculator is a planning snapshot, not the starting character."
+        ],
+        "gearPriorities": [
+          "Weapon: any wand or weapon you can equip",
+          "Armour: found pieces with life or resistances"
+        ]
+      },
+      "spark-level-10-unlock": {
+        "label": "Spark 10 gate",
+        "goal": "Switch to Spark only when an Uncut Skill Gem offers it, at character level 36 and 65 Intelligence for gem level 10.",
+        "changes": [
+          "Use Spark and any support gems the client has actually granted.",
+          "Spend the 35 ordinary points available at level 36 along the connected route."
+        ],
+        "gearPriorities": [
+          "Wand: +levels to Spell Skills",
+          "Amulet and rings: Intelligence for gem level 10 (65)",
+          "Armour: maximum Life and elemental resistances"
+        ]
+      },
+      "ordinary-tree-before-ascendancy": {
+        "label": "Pre-trial tree",
+        "goal": "Finish the level-42 ordinary tree. Do not spend Chronomancer points before a trial awards them.",
+        "changes": [
+          "Spend the 41 ordinary points available at level 42.",
+          "No Chronomancer points are allocated in this saved state."
+        ],
+        "trial": "No ascendancy points yet. Complete a qualifying Ascension Trial before using the next saved state.",
+        "gearPriorities": [
+          "Wand: +levels to Spell Skills",
+          "Amulet and rings: Intelligence and mana regeneration",
+          "Armour: maximum Life and elemental resistances"
+        ]
+      },
+      "chronomancer-first-point": {
+        "label": "First trial",
+        "goal": "After the first two-point Ascension Trial award set, take Cast Speed and the major notable Now and Again.",
+        "changes": [
+          "Add Cast Speed and Now and Again; the notable is the pair’s major pickup.",
+          "Keep the same 41 ordinary points and Spark setup."
+        ],
+        "trial": "The committed route table lists Sekhemas floor 1 or seven Trial of Chaos rounds. Confirm the trial is available in 0.5.0 before allocating.",
+        "gearPriorities": [
+          "No ascendancy-specific item is required",
+          "Wand and jewellery: keep meeting the Spark Intelligence requirement",
+          "Armour: maximum Life and elemental resistances"
+        ]
+      },
+      "campaign-level-42": {
+        "label": "Second trial",
+        "goal": "After the second two-point award set, add Buff Expiry Rate and the major notable Phased Form.",
+        "changes": [
+          "Add Buff Expiry Rate with the Phased Form notable.",
+          "The ordinary tree stays unchanged; no refund is needed."
+        ],
+        "trial": "The committed route table lists Sekhemas floor 2 or four Trial of Chaos rounds. The level-42 scenario is not evidence that either was completed.",
+        "gearPriorities": [
+          "Wand: +levels to Spell Skills",
+          "Amulet and rings: Intelligence and mana regeneration",
+          "Armour: maximum Life and elemental resistances"
+        ]
+      },
+      "campaign-to-maps-level-66": {
+        "label": "Maps handoff",
+        "goal": "Spend all 65 level-based ordinary points and carry usable campaign gear into maps.",
+        "changes": [
+          "Add cast speed, mana sustain, Energy Shield and lightning penetration nodes.",
+          "Keep the four Chronomancer points only if both award sets were completed."
+        ],
+        "gearPriorities": [
+          "Wand: +levels to Spell Skills and cast speed",
+          "Amulet and rings: Intelligence and mana regeneration",
+          "Armour and belt: maximum Life and elemental resistances"
+        ]
+      },
+      "endgame-gear-requirements-level-75": {
+        "label": "Endgame gear",
+        "goal": "Move into endgame bases only when level and Intelligence requirements are met; keep Spark at level 10.",
+        "changes": [
+          "Spend the 74 ordinary points available at level 75.",
+          "Add lightning penetration, Overload, attributes and Energy Shield recoup."
+        ],
+        "gearPriorities": [
+          "Vaal Gloves: level 75 and 94 Intelligence",
+          "Frigid Wand: +levels to Spell Skills, mana regeneration and Intelligence",
+          "Amulet and rings: Intelligence and mana regeneration",
+          "Body armour, helmet, boots and belt: maximum Life and elemental resistances"
+        ]
+      },
+      "endgame-level-90": {
+        "label": "Level 90",
+        "goal": "Complete the remaining trial award sets, then upgrade Spark to level 20 at character level 90 and 157 Intelligence.",
+        "changes": [
+          "With the third award set, add Skill Speed and Area of Effect plus the Quicksand Hourglass notable.",
+          "With the fourth, add Area of Effect and the Inevitability notable.",
+          "Spend the final ordinary points for 89 total, and upgrade Spark only when both requirements are met."
+        ],
+        "trial": "The committed route table lists Sekhemas floor 4 for the final award set. Actual completion remains player-specific.",
+        "gearPriorities": [
+          "Wand: +3 to Level of all Spell Skills and Intelligence",
+          "Amulet and rings: Intelligence to reach 157",
+          "Armour and belt: maximum Life and capped elemental resistances"
+        ]
+      }
+    },
+    "changelog": [
+      {
+        "date": "2026-12-05",
+        "season": "draft",
+        "seasonName": "Draft",
+        "notes": [
+          "Reorganized player-facing steps, short labels and allocation order for acceptance review.",
+          "Added authored pros, cons, overview and gear priorities; no ratings or gates were added.",
+          "Ascendancy route now reaches a major notable with every two-point award: Now and Again, Phased Form, Quicksand Hourglass and Inevitability."
+        ]
+      }
+    ],
+    "ascendancyOrder": [
+      "54194",
+      "10987",
+      "18678",
+      "28153",
+      "43128",
+      "10731",
+      "50219",
+      "42035"
+    ]
+  },
+  "scope": "campaign-to-endgame",
+  "acquisitionMode": "league-start",
+  "class": "Sorceress",
+  "ascendancy": "Chronomancer",
+  "spirit": {
+    "enabled": false
+  },
+  "charms": [],
+  "weaponSets": [
+    {
+      "set": 1,
+      "mainHand": "Checkpoint-specific rare wand: Siphoning Wand (campaign) / Frigid Wand (endgame)",
+      "offHand": null
+    }
+  ],
+  "skills": [
+    {
+      "name": "Spark",
+      "supports": [
+        "Rapid Casting I",
+        "Controlled Destruction"
+      ],
+      "weaponSet": 1,
+      "notes": "Both supports appear in all calculator profiles to keep the authored group stable, but acquisition at any checkpoint is unverified; use only supports actually obtained. No second campaign active skill is prescribed because version-matched acquisition/usage evidence is unavailable. At the final tree, Inevitable Agony is granted by Chronomancer node 42035, not socketed."
+    }
+  ],
+  "equipment": [
+    {
+      "slot": "weaponSet1MainHand",
+      "item": "Siphoning Wand, rare (+1 to Level of all Spell Skills; 15% increased Mana Regeneration Rate) / Frigid Wand, rare (+3 to Level of all Spell Skills; 45% increased Mana Regeneration Rate; +33 to Intelligence)",
+      "notes": "Campaign / endgame modeled rare items respectively. Pinned ModItem.lua classifies the spell-level and Mana Regeneration modifiers as suffixes; the endgame rare wand carries three suffixes, which is legal for a rare item. Availability and acquisition are not asserted."
+    },
+    {
+      "slot": "amulet",
+      "item": "Lapis Amulet, rare (+20 to Intelligence; 30% increased Mana Regeneration Rate) / Lapis Amulet, magic (+33 to Intelligence)",
+      "notes": "Campaign / endgame modeled items respectively. The endgame explicit Intelligence roll uses the pinned +31-33 cap. Availability and acquisition are not asserted."
+    },
+    {
+      "slot": "ring1",
+      "item": "Sapphire Ring, rare (+50 to maximum Life; +20 to Intelligence; 38% increased Mana Regeneration Rate) / Sapphire Ring, rare (+33 to Intelligence; 55% increased Mana Regeneration Rate)",
+      "notes": "Campaign / endgame modeled items respectively. The endgame explicit Intelligence roll uses the pinned +31-33 cap. Availability and acquisition are not asserted."
+    },
+    {
+      "slot": "ring2",
+      "item": "Ruby Ring, rare (+50 to maximum Life; +20 to Intelligence; 38% increased Mana Regeneration Rate) / Ruby Ring, rare (+33 to Intelligence; 55% increased Mana Regeneration Rate)",
+      "notes": "Campaign / endgame modeled items respectively. The endgame explicit Intelligence roll uses the pinned +31-33 cap. Availability and acquisition are not asserted."
+    },
+    {
+      "slot": "bodyArmour",
+      "item": "Hexer Mantle (Hexer's Robe), rare (+80 to maximum Life; +24% to Fire, Cold and Lightning Resistance) / Vast Mantle (Silk Robe), rare (+195 to maximum Life; +35% to Fire, Cold and Lightning Resistance)",
+      "notes": "Campaign item level 42 / endgame item level 79. One life prefix and three resistance suffixes are legal for a rare item. Availability and acquisition are not asserted."
+    },
+    {
+      "slot": "helmet",
+      "item": "Gloom Visage (Wicker Tiara), rare (+80 to maximum Life; +24% to Fire, Cold and Lightning Resistance) / Gloom Casque (Wicker Tiara), rare (+140 to maximum Life; +35% to Fire, Cold and Lightning Resistance)",
+      "notes": "Campaign item level 42 / endgame item level 79. One life prefix and three resistance suffixes are legal for a rare item. Availability and acquisition are not asserted."
+    },
+    {
+      "slot": "gloves",
+      "item": "Dusk Grasp (Intricate Gloves), rare (+80 to maximum Life; +24% to Fire, Cold and Lightning Resistance) / Dusk Grasp (Vaal Gloves), rare (+140 to maximum Life; +35% to Fire, Cold and Lightning Resistance)",
+      "notes": "Campaign base Intricate Gloves (pinned level 33, 42 Intelligence, 27 Energy Shield) and endgame base Vaal Gloves (pinned level 75, 94 Intelligence, 51 Energy Shield) replace the unresolved Satin Gloves base. One life prefix and three resistance suffixes are legal for a rare item. Availability and acquisition are not asserted."
+    },
+    {
+      "slot": "boots",
+      "item": "Ash Tread (Silk Slippers), rare (+80 to maximum Life; +24% to Fire, Cold and Lightning Resistance) / Ash Tread (Silk Slippers), rare (+140 to maximum Life; +35% to Fire, Cold and Lightning Resistance)",
+      "notes": "Campaign item level 42 / endgame item level 79. One life prefix and three resistance suffixes are legal for a rare item. Availability and acquisition are not asserted."
+    },
+    {
+      "slot": "belt",
+      "item": "Hale Cord (Linen Belt), rare (+80 to maximum Life; +24% to Fire, Cold and Lightning Resistance) / Vast Cord (Linen Belt), rare (+165 to maximum Life; +35% to Fire, Cold and Lightning Resistance)",
+      "notes": "Campaign item level 42 / endgame item level 79. One life prefix and three resistance suffixes are legal for a rare item. Availability and acquisition are not asserted."
+    }
+  ],
+  "requirements": {
+    "attributes": [
+      {
+        "attribute": "intelligence",
+        "amount": 65,
+        "appliesTo": "Spark level 10",
+        "notes": "Pinned PoB2 gem requirement. This Intelligence floor remains applicable at every checkpoint that uses Spark level 10; measured Intelligence varies with the scenario."
+      },
+      {
+        "attribute": "intelligence",
+        "amount": 157,
+        "appliesTo": "Spark level 20 at endgame level 90",
+        "notes": "Pinned PoB2 gem requirement; measured character Intelligence is 172. Capped explicit ring and amulet Intelligence rolls alone measure 139 (154 with the Lapis Amulet implicit) and fail this requirement; the corrected rare wand adds a pinned-legal +33 Intelligence suffix."
+      }
+    ],
+    "resources": []
+  },
+  "progression": [
+    {
+      "id": "character-level-1",
+      "order": 1,
+      "kind": "campaign",
+      "trigger": "Character creation — level 1; use the skill the client actually grants",
+      "phase": "campaign-entry",
+      "state": {
+        "fields": {
+          "characterLevel": 1,
+          "mainSkill": "Spark",
+          "sparkGemLevel": 1,
+          "supports": [
+            "Rapid Casting I",
+            "Controlled Destruction"
+          ],
+          "ordinaryPassivePoints": 0,
+          "chronomancerPoints": 0,
+          "weaponSetPassivePointsSpent": 0,
+          "spiritReservationsEnabled": false,
+          "equipmentProfile": "empty-start-scenario"
+        }
+      },
+      "description": "The PoB2 code is a conditional Spark snapshot, not the character's proven starting setup. The exact 0.5.0 starter skill and first Spark/support Uncut Skill Gem sources are unknown. Level with the skill and supports actually granted; switch to Spark only when an Uncut Skill Gem offers it and the gem meets its character-level and Intelligence requirements. The code assumes Spark level 1 with both measured supports and no equipment. The start has zero ordinary and zero ascendancy allocations.",
+      "expectedNodeIds": [
+        22147,
+        54447
+      ],
+      "expectedWeaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "pobCode": "eJylVMtu2zAQvOcrCJ6bynYdpAfRQeKkhoGmNSK312JNrW0ifKjkyq3_viD1iNIYfV4s7nJ3Z0bybH713Wh2QB-Us4KPX484QytdqexO8E_rd-dv-dXsLF8B7T9ub2ql481kdsZYniJ2UPjt3pUo-Prh7o4zqSGED2BQ8MJ5iR5D4EzuwYMk9O_xgPq6Jtf0bEEH5IzA75A-dzRGX8acGVC2cPIRaeFdXQk-5gyCRFvOnyDme--sM2Ales50HB4Ls0SweFRaBwaS1AFTUCDF61neRUyVg0TCvH4qn4OWIQH_dJFyaGGjsRScfI18li_QMOlqmyDYAbwCS8tS8KIC_8iZBYNFhbJP9HTZ1xq0oqPgI85CBOjbVhqOUVoDttBuA3rcQrIdmlh4jwQlEGRLQhOyRfxJNBdoWqjnXLNfkH2ASpVzCKTsrqirynkaUk_XrL1ny9-LaEYMp_6zpGbUAs21l2BxjaZyfyNt7ix5pzWWtxjI15KUsyc0PtWxQeGfSj2J8v-aT449ob758t2zQOqOIXkizW4tEc-9I9qgNQQjRRoFv8Ut1JrS4NSahqw9Ymer9MbGPOaj5SqUzLoSg-CTyXh6-epiOp1eckYeceDvi3ZRRN2X3dkSegu6zQ28HjOTaMJA6I932y1KCoK3Ns8inXSaO7tVu5ZZE3T6Gnp9rvf90lY1MVubDXrBz9-Mmj-C4B6DChQXywotaDo2aGnM86Zp34MWzTFtuBfFgXxaqTcursNB-TKkVFufZz3FRlsTzs7y7MUK_gE7quux",
+      "expectedGemNames": [
+        "Spark",
+        "Rapid Casting I",
+        "Controlled Destruction"
+      ],
+      "notes": "UNVERIFIED: starting skill, Spark/support acquisition timing, character attributes and legal point schedule are not source-proven. No secondary skill is assumed.",
+      "expectedEquipmentNames": []
+    },
+    {
+      "id": "spark-level-10-unlock",
+      "order": 2,
+      "kind": "campaign",
+      "trigger": "Character level 36 — pinned PoB2 requirement for Spark level 10; acquisition remains unknown",
+      "phase": "campaign",
+      "state": {
+        "fields": {
+          "characterLevel": 36,
+          "mainSkill": "Spark",
+          "sparkGemLevel": 10,
+          "supports": [
+            "Rapid Casting I",
+            "Controlled Destruction"
+          ],
+          "ordinaryPassivePoints": 35,
+          "chronomancerPoints": 0,
+          "weaponSetPassivePointsSpent": 0,
+          "spiritReservationsEnabled": false,
+          "equipmentProfile": "campaign-level-42-items-as-scenario"
+        }
+      },
+      "description": "Pinned PoB2 records level 36 and 65 Intelligence as the Spark level-10 requirements; it does not identify when Spark is granted. The tree spends all 35 ordinary points available by the level-based rule and is a connected calculator allocation, not proof of quest completion. Keep the actual starter skill until Spark is offered by an Uncut Skill Gem; only switch when the gem and Intelligence requirements are met. Supports and modeled rare gear remain conditional.",
+      "expectedNodeIds": [
+        1755,
+        1826,
+        2254,
+        3242,
+        3823,
+        4203,
+        4739,
+        6686,
+        9485,
+        10192,
+        11672,
+        13769,
+        15408,
+        18845,
+        22147,
+        22314,
+        22691,
+        22821,
+        29502,
+        29695,
+        30346,
+        36302,
+        39037,
+        41372,
+        41965,
+        42736,
+        43736,
+        44871,
+        47307,
+        48030,
+        51184,
+        54447,
+        55807,
+        56216,
+        59636,
+        60685,
+        61027
+      ],
+      "expectedWeaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "pobCode": "eJy9V21v2zYQ_u5fQRAo9mHsLFKvLuwUjpu6BtKtsLP248BIZ5sIRWoklcX_fhAlv0R2gSbD-kXg3XO8e-7EE0_j90-lRI9grNBqgulvAUagcl0ItZngP-8-vs3w-6vB-At32z_W17WQDcKuBgiNvYQeBfzzWRcwwXfLmxuMcsmt_Z2XMMErbXIwYC1G-ZYbnjswt_AIclo73e5Zc2kBI8fNBtzXPY3gL4pRyYVa6fwB3NzouppgihG3Oahidgwx2xqtdMlVDgYj2Tif4DDBQ89w9SCktIjnTjyCF1bgGkcNusdX4JAojtq93hOYHrfOuMytZ9EDvA4Uv5dQTLAzNRw8ITSeQ4lyXSsfFz1yI7hyi2KCVxU3DxgpXsKqgvyg6JKgAUZ_11wKt5vgACPbhDrs-yL5rsm4DTuX-p5L2gVHGygbw8_geMEdHy4clHY4bx6e8BzKLtZz1sMfob3klShm3DqhNqu6qrRxp0l4GHU4WhzT-V42rYtTr6_OrXU1h3Jqcq7gDspKvyrHmVbOaCmh-ADWmTp3QqsLyR7t0Inhj-Z8Mcp_T_6i2--WYdweia4hhvuO8O3TStavfaiuk5r1vpE84PsnwldLboTbvUPL6fJmsBLVVqvmFHzjquiLfpv_GLxDERv8SpHTrYz0GnEp0aqC5ukpDGj8BgmVG-AWCvSZK46WsAEFhjfpoSV3MPb1OGFEe4xueSUsmpa1BPdc6LNhQUNnoRxIKTagchiEwSsYsH5NeFVthQG0FGrTk_ocYs-h5E-irEt0K9ZwmVf2Cl5hj9eyvt-1LI6rn8kn7vH5BE9gms1OQiv8YtFS38MZq-wSq-hNo_zoSwtWWNfcDwf9TMvikv5WbLbOn9AjeMY06TGdS61L9FVYvoHBN5E_gEF3ghv-EqaXIr80jTOmaY_ph9o-oLnhthoslDMi5w7QXOpHsC_h-pLqfS-HM65Zj-vUbtGdAd58NuQDWklRVWBexPN_efuj_jnlEtBMm2JwKxQodA3y_GPyE1_8cZZBTjgJE_wB1ryWDl-NV1I7f3dNcNPfiGIkXHuhMDw8x9kRD3v4N-CVVqceop5F-1094rSHX-tih6am1LU5GsU9o08gy1MnSQ9vD-8RT8-CaHcCZ30Y5InzUYMOuyJ2q_bquzMA-xnSX_vH-bGCHCldQDMXpnFMaMYSwlgckZBFjIQZC0nEgpBEaTgiSZIlZBRlMaEBHTFCaZIyQsM0GREaR0FGaJZFMWGMRilhLKQRYSwZUcJYxihhozhghI2SUUzCIIwSEiZhwEg4CsKURDRMGYnoKIlJxNIwIVHon1GW0oZAkJIoC8KAxJRmEYmjKEpJHGdBSuKE0YTEoyRMSBIkWUwSGrAUI2cATsbyuJvv22p3a-XAKC473cmI3h4tVHLrwOxu1mvInZ3gbjgfNnX1q5lWa7HpStwKz-f0g25_rY8XqqodUnV5D2aC34YB7l6qOfTFF1Bcut3JqPN8U3TYAwrKnW_YM2PrjP8TutbNX8yJ-cJ61XA_OB0otrm14tVgPDz7c_oXZsVC2Q",
+      "expectedGemNames": [
+        "Spark",
+        "Rapid Casting I",
+        "Controlled Destruction"
+      ],
+      "notes": "UNVERIFIED: first Spark/support acquisition, campaign item availability and the player’s trial completion. Its 35 ordinary allocations equal the confirmed level-36 budget; do not infer availability from PoB2.",
+      "expectedEquipmentNames": [
+        "Lapis Amulet, Lapis Amulet",
+        "Sapphire Ring, Sapphire Ring",
+        "Ruby Ring, Ruby Ring",
+        "Siphoning Wand, Siphoning Wand",
+        "Hexer Mantle, Hexer's Robe",
+        "Gloom Visage, Wicker Tiara",
+        "Dusk Grasp, Intricate Gloves",
+        "Ash Tread, Silk Slippers"
+      ]
+    },
+    {
+      "id": "ordinary-tree-before-ascendancy",
+      "order": 3,
+      "kind": "campaign",
+      "trigger": "Level-42 ordinary-tree scenario, before completing an Ascension Trial reward set",
+      "phase": "campaign-endpoint",
+      "state": {
+        "fields": {
+          "characterLevel": 42,
+          "mainSkill": "Spark",
+          "sparkGemLevel": 10,
+          "supports": [
+            "Rapid Casting I",
+            "Controlled Destruction"
+          ],
+          "ordinaryPassivePoints": 41,
+          "chronomancerPoints": 0,
+          "weaponSetPassivePointsSpent": 0,
+          "spiritReservationsEnabled": false,
+          "equipmentProfile": "campaign-scenario"
+        }
+      },
+      "description": "Level-42 scenario with all 41 level-based ordinary points allocated and no Chronomancer reward set yet. The pinned tree is a calculator route, not a claim that the character completed quests or acquired its modeled gems and items. Compare with the next snapshot only after the game awards the first two-point Ascension Trial reward set.",
+      "expectedNodeIds": [
+        1755,
+        1826,
+        2254,
+        2732,
+        3215,
+        3242,
+        3823,
+        4203,
+        4739,
+        6686,
+        9485,
+        10192,
+        11672,
+        13769,
+        15408,
+        16790,
+        18845,
+        22147,
+        22314,
+        22691,
+        22821,
+        29502,
+        29695,
+        30346,
+        30555,
+        36302,
+        39037,
+        41372,
+        41965,
+        42736,
+        43736,
+        44871,
+        47307,
+        48030,
+        51184,
+        54447,
+        55807,
+        56216,
+        59636,
+        60685,
+        61027,
+        62436,
+        65393
+      ],
+      "expectedWeaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "pobCode": "eJy9V21v2zYQ_u5fQRAo9mHsLFLvhZ3CcVPXQLoVdtZ-HBjpbBOhSI2ksvjfD6L8FtkFmgzrF4F3z_HuOZJHnkbvnyqJHsFYodUY098CjEAVuhRqPcZ_3n18m-H3V4PRF-42f6yuGyFbhF0NEBp5CT0K-OezLmGM7xY3NxgVklv7O69gjJfaFGDAWoyKDTe8cGBu4RHkpHG6m7Pi0gJGjps1uK97GsFfFKOKC7XUxQO4mdFNPcYUI24LUOX0GGK6MVrpiqsCDEaydT7GEcNDz3D5IKS0iBdOPIIXluBaRy26x5fgkCiP2r3eE5gcp065LKxn0QO8DhS_l1COsTMNHDwhNJpBhQrdKB8XPXIjuHLzcoyXNTcPGClewbKG4qDYJUEDjP5uuBRuO8YBRrYNdZj3RfJtm3EXdib1PZd0FxytoWoNP4PjJXd8OHdQ2eGs_XjCM6h2sZ6zHv4I7QWvRTnl1gm1XjZ1rY07TcLDaIej-TGd72XTuTj1-urcOlczqCam4AruoKr1q3KcauWMlhLKD2CdaQontLqQ7NEOnRj-aM4Xo_z35C-6_e4yjLojsSuI4b4ifPl0kvVjH2pXSe14X0ge8PUT4asFN8Jt36HFZHEzWIp6o1V7Cr5xVfZFP81fBu9QxAa_UuR0JyO9QlxKtKyh_XoKAxq_QUIVBriFEn3miqMFrEGB4W16aMEdjPx6nDCiPUa3vBYWTapGgnsu9NmwoKUzVw6kFGtQBQzC4BUMWH9NeF1vhAG0EGrdk_ocYs-h4k-iaip0K1ZwmVf2Cl5hj9eiud92LI6jn8kn7vH5BE9g2slOQif8YtFC38MZq-wSq-hNq_zolxassK59Hw76qZblJf2tWG-cP6FH8Ixp0mM6k1pX6KuwfA2Db6J4AIPuBDf8JUwvRX5pGmdM0x7TD419QDPDbT2YK2dEwR2gmdSPYF_C9SWr970czrhmPa4Tu0F3Bnh7bcgHtJSirsG8iOf_svt5_5xyCWiqTTm4FQoUugZ5fpn8xI0_9jLICSdhjD_AijfS4avRUmrn364xbusbUYyE6x6Utl86w9kRD3v4N-C1Vqceop5Fd68ecdrDr3W5RRNT6cYcjeKe0SeQ1amTpId3h_eIp2dBtDuBsz4M8sR53qLD3SLuRt3Td2cA9j2kf_aP_WMNBVK6hLYvTOOY0IwlhLE4IiwNGQkZjUnIIkbCjIUkYkFIojTMSZJkCcmjLCY0oDkjlCYpIzRMk5zQOAoyQpM0DwjNsigmjNEoJYyFNCKMJTkljGWMEpbHASMsT_KYhEEYJSQM4jgmYRIGjIR5EKYkomHKSETzJCYRS8OERKH_RllKWzJBSqIsCAMSU5pFJI6iKCVxnAUpiRNGExLnSZiQJEiymCQ0YClJWNRq4jAPMXIG4KRxj3d_AN1-7MbKgVFc7nQnTXx3-FDFrQOzvVmtoHB2jHft-7BdeT-aarUS690mdMLzTv6g2z_8o7mqG4dUU92DGeO3YYB3224OlfMFFJdue9IMPZ8UHeaAgmrrS_rM2Drj_5Wudfufc2I-t1413LdWB4pdbp14NRgNz_6t_gVgx0mP",
+      "expectedGemNames": [
+        "Spark",
+        "Rapid Casting I",
+        "Controlled Destruction"
+      ],
+      "notes": "PoB2 scenario only. Point legality, support availability and exact item acquisition are unknown. Secondary skill: none prescribed.",
+      "expectedEquipmentNames": [
+        "Lapis Amulet, Lapis Amulet",
+        "Sapphire Ring, Sapphire Ring",
+        "Ruby Ring, Ruby Ring",
+        "Siphoning Wand, Siphoning Wand",
+        "Hexer Mantle, Hexer's Robe",
+        "Gloom Visage, Wicker Tiara",
+        "Dusk Grasp, Intricate Gloves",
+        "Ash Tread, Silk Slippers"
+      ]
+    },
+    {
+      "id": "chronomancer-first-point",
+      "order": 4,
+      "kind": "campaign",
+      "trigger": "After completing an eligible first Ascension Trial and receiving its two Chronomancer points",
+      "phase": "campaign",
+      "state": {
+        "fields": {
+          "characterLevel": 42,
+          "mainSkill": "Spark",
+          "sparkGemLevel": 10,
+          "supports": [
+            "Rapid Casting I",
+            "Controlled Destruction"
+          ],
+          "ordinaryPassivePoints": 41,
+          "chronomancerPoints": 2,
+          "weaponSetPassivePointsSpent": 0,
+          "spiritReservationsEnabled": false,
+          "equipmentProfile": "campaign-scenario"
+        }
+      },
+      "description": "Event-based snapshot after the first two-point Ascension Trial reward set. The committed trial-route table lists Sekhemas floor 1 (minimum key area level 22) or seven Trial of Chaos rounds (minimum area level 55) for this set. It retains the 41-point ordinary tree and adds Cast Speed and the Now and Again notable after the client awards both points. These source records do not establish 0.5.0 route availability or completion at character level 42.",
+      "expectedNodeIds": [
+        1755,
+        1826,
+        2254,
+        2732,
+        3215,
+        3242,
+        3823,
+        4203,
+        4739,
+        6686,
+        9485,
+        10192,
+        10987,
+        11672,
+        13769,
+        15408,
+        16790,
+        18845,
+        22147,
+        22314,
+        22691,
+        22821,
+        29502,
+        29695,
+        30346,
+        30555,
+        36302,
+        39037,
+        41372,
+        41965,
+        42736,
+        43736,
+        44871,
+        47307,
+        48030,
+        51184,
+        54194,
+        54447,
+        55807,
+        56216,
+        59636,
+        60685,
+        61027,
+        62436,
+        65393
+      ],
+      "expectedWeaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "pobCode": "eJy9V21vGykQ_u5fgZCq-3D0vLDvlZ3KSVPXUtqr7Fz78UR2xw4KC3vApvW_Py27fsnalZqcrl8QMw_MPAMMDJO33yuJHsFYodUU0z8CjEAVuhRqM8V_3b5_neG3F6PJZ-7u_1xfNkK2CLsYITTxEnoU8O2jLmGKb5fX1xgVklv7iVcwxSttCjBgLUbFPTe8cGBu4BHkrHG6m7Pm0gJGjpsNuC87GsHfFKOKC7XSxQO4udFNPcUUI24LUOXVwcUnrQAj2Rqd4ojhsWe2ehBSWsQLJx7BCytwrYEW3eErcEiUB-1O7x3PDlOvuCys9z4AvA4Uv5NQTrEzDewtITSZQ4UK3SjvFz1yI7hyi3KKVzU3DxgpXsGqhmKv6IOgAUb_NFwKt53iACPbutrP-yz5FszO7VzqOy5p7xxtoGoHfgTHS-74eOGgsuN523jCc6h6X09Zj3-G9pLXorzi1gm1WTV1rY07DsLDqMfR4hDOj6LpTBxbfXFsnak5VDNTcAW3UNX6RTFeaeWMlhLKd2CdaQontDoT7GEcOhr4szGf9fLfgz9r9ofLMOmORJ8Q411G-PTpJOv73lWfSW1_l0ge8PkT4YslN8Jt36DlbHk9Won6Xqv2FHzlqhyKfpq_BN6giI1-p8jpTkZ6jbiUaFVD23oKIxq_QkIVBriFEn3kiqMlbECB4W14aMkdTPx6HDGiA0Y3vBYWzapGgnsqDNmwoKWzUA6kFBtQBYzC4AUM2HBNeF3fCwNoKdRmIA05xJ5Dxb-LqqnQjVjDeV7ZC3iFA17L5m7bsTj0fiWfeMDnA3wH0052EjrhN4uW-g5OWGXnWEWvWuV7v7RghXW8ZbbTX2lZntPfiM298yf0AJ4wTQZM51LrCn0Rlm9g9FUUD2DQreCGP4fpOc_PDeOEaTpg-q6xD2huuK1HC-WMKLgDNJf6EexzuD5n9X4UwwnXbMB1Zu_RrQHeXhvyAa2kqGswz-L5v-x-PjynXAK60qYc3QgFCl2CPL1MfuHGH2oZ5ISTMMXvYM0b6fDFZCW182_XFLf5jShGwnUPSlsvneDsgIcD_CvwWqtjC9FgRHevHnA6wC91uUUzU-nGHAbFg0EfQFbHRpIB3h3eA56eONHuCM6GMMgj43mLjvtF7Hvd03drAHY1pH_2D_VjDQVSuoS2LkzjmNCMJYSxOCIsDRkJGY1JyCJGwoyFJGJBSKI0zEmSZAnJoywmNKA5IzTIs5RQmqSM0DBNckLjKMgITdI8IDTLopgwRqOUMBbSiDCW5JQwljFKWB4HjLA8yWMSBmGUkDCI45iESRgwEuZBmJKIhikjEc2TmEQsDRMShb6NspS2lIKURFkQBiSmNItIHNG8baMoJXGcBSmJE0YTEudJmJAkSLKYJDRgKUlY1GriMA8xcgbgqHiP-19Atzd9Xzkwisted1TIdwcRVdw6MNvr9RoKZ6e4L-XH7S743pVWa7HpN6QTnlb1e92uCJgsVN04pJrqDswUvw4D3B8Bs8-iz6C4dNujwujppGg_BxRUW5_eJ4OtM_6_dKnbv87R8IX1qvGuzNpT7GLrxIvRZHzyv_oXg-JIqA",
+      "expectedGemNames": [
+        "Spark",
+        "Rapid Casting I",
+        "Controlled Destruction"
+      ],
+      "notes": "Requires the first two-point Ascension Trial reward set before applying Cast Speed and the Now and Again notable. Route/area-level facts follow scripts/poe2/tree/points.mjs; 0.5.0 availability and player completion remain unverified.",
+      "expectedEquipmentNames": [
+        "Lapis Amulet, Lapis Amulet",
+        "Sapphire Ring, Sapphire Ring",
+        "Ruby Ring, Ruby Ring",
+        "Siphoning Wand, Siphoning Wand",
+        "Hexer Mantle, Hexer's Robe",
+        "Gloom Visage, Wicker Tiara",
+        "Dusk Grasp, Intricate Gloves",
+        "Ash Tread, Silk Slippers"
+      ]
+    },
+    {
+      "id": "campaign-level-42",
+      "order": 5,
+      "kind": "campaign",
+      "trigger": "After the second two-point Ascension Trial reward set; level 42 is only the measurement scenario",
+      "phase": "campaign-endpoint",
+      "state": {
+        "fields": {
+          "characterLevel": 42,
+          "mainSkill": "Spark",
+          "sparkGemLevel": 10,
+          "supports": [
+            "Rapid Casting I",
+            "Controlled Destruction"
+          ],
+          "ordinaryPassivePoints": 41,
+          "chronomancerPoints": 4,
+          "weaponSetPassivePointsSpent": 0,
+          "spiritReservationsEnabled": false,
+          "equipmentProfile": "campaign-scenario"
+        }
+      },
+      "description": "Level-42 scenario after the second two-point Ascension Trial reward set. The committed trial-route table lists Sekhemas floor 2 (minimum key area level 45) or four Trial of Chaos rounds (minimum area level 40) for this set; the level-42 character scenario is not evidence that either route was available or completed. The tree retains the same 41 ordinary points as the previous level-42 snapshot and adds Buff Expiry Rate and the Phased Form notable, for four points total. Keep every allocation conditional on actual in-game awards.",
+      "expectedNodeIds": [
+        1755,
+        1826,
+        2254,
+        2732,
+        3215,
+        3242,
+        3823,
+        4203,
+        4739,
+        6686,
+        9485,
+        10192,
+        10987,
+        11672,
+        13769,
+        15408,
+        16790,
+        18678,
+        18845,
+        22147,
+        22314,
+        22691,
+        22821,
+        28153,
+        29502,
+        29695,
+        30346,
+        30555,
+        36302,
+        39037,
+        41372,
+        41965,
+        42736,
+        43736,
+        44871,
+        47307,
+        48030,
+        51184,
+        54194,
+        54447,
+        55807,
+        56216,
+        59636,
+        60685,
+        61027,
+        62436,
+        65393
+      ],
+      "expectedWeaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "notes": "Pinned PoB2 measurement only. Does not establish gameplay quality, item availability, acquisition, or trial completion. Attributes (Str/Dex/Int): 7/7/95. Life/ES: 1107/330. Mana regen/spend: 42.4/30; mana cost/unreserved: 16.030534351145/369. Hit DPS: 127.015; EHP: 4006.3500046938; physical max hit: 2086; elemental resistances: 75/75/75%. Ascendancy nodes selected: 54194, 10987, 18678, 28153 (4 modeled points; Now and Again and Phased Form notables). Skills/supports and checkpoint equipment are encoded in the exact PoB2 code. Equipment profile SHA-256: 090d19938cdf05f8e910f7f0b864c741be97cb1aa2efc3651cd1eebe48d3d733. Equipment: weaponSet1MainHand: Siphoning Wand, rare [+1 to Level of all Spell Skills; 15% increased Mana Regeneration Rate]; amulet: Lapis Amulet, rare [+20 to Intelligence; 30% increased Mana Regeneration Rate]; ring1: Sapphire Ring, rare [+50 to maximum Life; +20 to Intelligence; 38% increased Mana Regeneration Rate]; ring2: Ruby Ring, rare [+50 to maximum Life; +20 to Intelligence; 38% increased Mana Regeneration Rate]; bodyArmour: Hexer's Robe, rare [+80 to maximum Life; +24% to Fire Resistance; +24% to Cold Resistance; +24% to Lightning Resistance]; helmet: Wicker Tiara, rare [+80 to maximum Life; +24% to Fire Resistance; +24% to Cold Resistance; +24% to Lightning Resistance]; gloves: Intricate Gloves, rare [+80 to maximum Life; +24% to Fire Resistance; +24% to Cold Resistance; +24% to Lightning Resistance]; boots: Silk Slippers, rare [+80 to maximum Life; +24% to Fire Resistance; +24% to Cold Resistance; +24% to Lightning Resistance]; belt: Linen Belt, rare [+80 to maximum Life; +24% to Fire Resistance; +24% to Cold Resistance; +24% to Lightning Resistance]. Skill socket: Spark (level 10), Rapid Casting I, Controlled Destruction.",
+      "pobCode": "eJy9V21vGykQ_u5fgZCq-3D0vMC-VnYqJ01dS2mvsnPtxxPZHTsoLOwBm9b__rQvfsnalZqcrl8QMw_MPAMMDJO330uFHsE6afQU0z8CjEDnppB6M8V_3b5_neK3F6PJZ-Hv_1xf1lI1CLsYITRpJfQo4dtHU8AU3y6vrzHKlXDukyhhilfG5mDBOYzye2FF7sHewCOoWe1NN2ctlAOMvLAb8F92NIK_KUalkHpl8gfwc2vqaoopRsLloIurg4tPRgNGqjE6xSHD45bZ6kEq5ZDIvXyEVliBbww06A5fgUeyOGh3-tbx7DD1Sqjctd4HQKsDLe4UFFPsbQ17SwhN5lCi3NS69YsehZVC-0UxxatK2AeMtChhVUG-V_RB0ACjf2qhpN9OcYCRa1zt531WYgt253auzJ1QtHeONlA2Az-CF4XwYrzwULrxvGlawnMoe19PWY9_hvZSVLK4Es5LvVnVVWWsPw6ihVGPo8UhnB9F05k4tvri2DpTcyhnNhcabqGszItivDLaW6MUFO_AeVvnXhp9JtjDOHQ08GdjPuvlvwd_1uwPl2HSHYk-Ica7jGjTp5Nc229d9ZnU9HeJ1AJt_oT4Yims9Ns3aDlbXo9Wsro3ujkFX4UuhmI7rb0E3qCQjX6nyJtORmaNhFJoVUHTthRGNHqFpM4tCAcF-ii0QEvYgAYrmvDQUniYtOtxxIgOGN2ISjo0K2sF_qkwZMOChs5Ce1BKbkDnMOLBCxiw4ZqIqrqXFtBS6s1AGnKIWg6l-C7LukQ3cg3neaUv4MUHvJb13bZjcej9Sj7RgM8H-A62mewVdMJvDi3NHZywSs-xCl81yvft0oKTzouG2U5_ZVRxTn8jN_e-PaEH8IRpPGA6V8aU6It0YgOjrzJ_AItupbDiOUzPeX5uGCdMkwHTd7V7QHMrXDVaaG9lLjyguTKP4J7D9Tmr96MYTrimA64zd49uLYjm2lAPaKVkVYF9Fs__Zfez4TkVCtCVscXoRmrQ6BLU6WXyCzf-UMsgL72CKX4Ha1Erjy8mK2V8-3ZNcZPfiGIkffegNPXSCc4OOB_gX0FURh9bCAcjunv1gNMBfmmKLZrZ0tT2MCgaDPoAqjw2Eg_w7vAe8OTEifFHcDqEQR0Zzxp03C9i3-uevlsLsKsh22f_UD9WkCNtCmjqwiSKCE1ZTBiLQsISzghnNCKchYzwlHESsoCTMOEZieM0JlmYRoQGNGOEBlmaEErjhBHKkzgjNAqDlNA4yQJC0zhJCU3TMCKM0TAhjHEaEsbijBLGUkYJS2nECcuigBGWxVlEeMDDmPAgiiLCYx4wwrOAJySkPGEkpFkckZAlPCYhb9swTWhDL0hImAY8IBGlaUiikGZNG4YJiaI0SEgUMxqTKIt5TOIgTiMS04AlJGZho4l4xjHyFuCokI_6H0G3T31fe7BaqF53VNR3hxKVwnmw2-v1GnLvprgv68fNjrS9K6PXctNvTic8rfD3ul1BMFnoqvZI1-Ud2Cl-zQPcHwe7z6jPoIXy26Mi6emkcD8HNJTbNtVPBjtv27_TpWn-PUfDF65VjXcl155iF1snXowm45O_1r85LEsR",
+      "expectedGemNames": [
+        "Spark",
+        "Rapid Casting I",
+        "Controlled Destruction"
+      ],
+      "expectedEquipmentNames": [
+        "Lapis Amulet, Lapis Amulet",
+        "Sapphire Ring, Sapphire Ring",
+        "Ruby Ring, Ruby Ring",
+        "Siphoning Wand, Siphoning Wand",
+        "Hexer Mantle, Hexer's Robe",
+        "Gloom Visage, Wicker Tiara",
+        "Dusk Grasp, Intricate Gloves",
+        "Ash Tread, Silk Slippers"
+      ]
+    },
+    {
+      "id": "campaign-to-maps-level-66",
+      "order": 6,
+      "kind": "campaign",
+      "trigger": "Level-66 campaign-to-maps handoff scenario; spend the 65 level-based ordinary points only as awarded",
+      "phase": "campaign-endgame-handoff",
+      "state": {
+        "fields": {
+          "characterLevel": 66,
+          "mainSkill": "Spark",
+          "sparkGemLevel": 10,
+          "supports": [
+            "Rapid Casting I",
+            "Controlled Destruction"
+          ],
+          "ordinaryPassivePoints": 65,
+          "chronomancerPoints": 4,
+          "weaponSetPassivePointsSpent": 0,
+          "spiritReservationsEnabled": false,
+          "equipmentProfile": "campaign-scenario-retained"
+        }
+      },
+      "description": "The connected tree now spends all 65 ordinary points available by the level-based rule, adding cast speed, mana sustain, energy shield, projectile chance, and lightning penetration. Carry usable campaign gear; level 66 is only the measurement scenario, not a campaign-completion or map-unlock claim. Keep the level-10 Spark gem unless the actual gem and Intelligence requirements support an upgrade.",
+      "expectedNodeIds": [
+        1603,
+        1755,
+        1826,
+        2254,
+        2446,
+        2732,
+        3215,
+        3242,
+        3823,
+        4059,
+        4203,
+        4739,
+        6686,
+        7405,
+        8569,
+        9485,
+        9510,
+        10192,
+        10987,
+        11672,
+        13748,
+        13769,
+        15408,
+        16695,
+        16790,
+        18678,
+        18845,
+        22147,
+        22314,
+        22359,
+        22691,
+        22821,
+        25557,
+        25827,
+        28153,
+        29502,
+        29695,
+        29763,
+        30346,
+        30555,
+        31950,
+        36302,
+        38338,
+        38614,
+        39037,
+        39423,
+        41029,
+        41372,
+        41965,
+        42736,
+        43736,
+        44871,
+        46034,
+        47307,
+        47635,
+        48030,
+        49046,
+        51184,
+        53207,
+        54194,
+        54447,
+        55241,
+        55507,
+        55807,
+        56216,
+        59636,
+        60685,
+        61027,
+        61926,
+        62436,
+        65393
+      ],
+      "expectedWeaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "pobCode": "eJy9V99v2zYQfvdfQRAo9jB2Fn9KKuwUSZq6AdKusLP2cWDks0OEIjWKSuv_fpBkx46cAk2G9YXg3UfefUfdUbzJ2--lRfcQauPdFNM_EozAFX5p3HqK_7p-_zrDb09Gk8863v65OmuMbRF2MkJo0kno3sC3j34JU3w9v7jAqLC6rj_pEqZ44UMBAeoao-JWB11ECFdwD_a0ib7fs9K2BoyiDmuIX3Y0kr8pRqU2buGLO4iz4JtqiilGui7ALc_3Lj55BxjZ1ugUK4XHHbPFnbG2RrqI5h46YQGxNdCiO3wBEZnlXrvTd45P91vPtS3qzvsA6HTg9I2F5RTH0MCDJYQmMyhR4RvX-UX3Ohjt4uVyiheVDncYOV3CooLiQbENgiYY_dNoa-JmihOM6tbVw77PVm8g7NzOrL_Rlm6dozWU7cKPEPVSRz2-jFDW41k7dIRnUG59PWY9_hnac12Z5bmuo3HrRVNVPsTDIDoYbXF0uQ_nR9H0Jg6tvji23tQMytNQaAfXUFb-RTGeexeDtxaW76COoSmi8e6JYPfr0MHCn435SS__Pfgnzf7wGCZ9SmwLYryriK58eqnu5p2rbSW1810hdUBXPwKfzHUwcfMGzU_nF6OFqW69a7Pgq3bLodht6y6BN0iw0e8URd_LyK-QthYtKmjHjsKIylfIuCKArmGJPmqn0RzW4CDoNjw01xEm3XkcMKIDRle6MjU6LRsL8bEwZMOSls6li2CtWYMrYMSTFzBgwzPRVXVrAqC5ceuBNOQgOw6l_m7KpkRXZgVP88pewIsPeM2bm03PYj_7lXzkgM8H-A6h3Rwt9MJvNZr7GzhilT3FSrxqle-7o4Xa1FG3zHb6c2-XT-mvzPo2dhm6B4-YqgHTmfW-RF9Mrdcw-mqKOwjo2uign8P0Kc_PDeOIaTpg-q6p79As6LoaXboYTKEjoJn191A_h-tzTu9HMRxxzQZcT-tbdB1At9eGvUMLa6oKwrN4_i9fPx_mqbaAzn1Yjq6MA4fOwB5fJr_ww-_fMiiaaGGK38FKNzbik8nC-tj9u6a4rW9EMTKx_6EwPD7G2R7nA_wr6Mq7QwtisKK_V_c4HeBnfrlBp6H0TdgvkoNFH8CWh0bUAO-Td4-nR058PICzIQz2wHjeouPtIW5n_a_vOgDs3pDdb3__fqygQM4voX0XqoQTmkpJaMYUYUwKwoRQhKWcEc6oJJwJRnjGOBGJzIlgCSci5TlRKlMkFYkkmVQ5yUUmSS5pQmhCc0ZokmcpoVSljFCeiqwdVU6oFElGqFK5JFSleUJoptKM0CwTkjBGRUoY41S0o8wJYyqnhLGMUcKklClhMmMpYRmVnLBcJoywvLXG8lRxwhMuFOGJlJJwmsuEcMWTNgTOM8IzRQXhecJTwnPRRkUTlhNBecqIoLmSRLCUKyJ4N4ospUSohIs26iQlIlVcEpElPCEiT4QiktJMEMlZkhIpaC6IFEKkREomKJFStnqZtaNiVBGZK66ISlQmiaIJS4miOVNEMdHqJc85RjEAHLQUctub9BmznbsIwWm71R20F315oFLXEcLmYrWCItZTvG0wxm1udLNz71ZmvU2TXnjcazzodk-TyaWrmohcU95AmOLXPMHbxAwPtf0ZnLZxc_Bce7xJPOwBB-Wmu3SOFtcxdF3cmW87sIPll3WnGu8efw8U-9h68WQ0GR91ff8Coidmhw",
+      "expectedGemNames": [
+        "Spark",
+        "Rapid Casting I",
+        "Controlled Destruction"
+      ],
+      "notes": "The 65 ordinary allocations follow the one-point-per-level-after-level-1 rule documented by the #254 sources. Campaign completion/map unlock timing, trial awards/completion and gear acquisition remain unverified; campaign scenario gear is carried solely for measurement.",
+      "expectedEquipmentNames": [
+        "Lapis Amulet, Lapis Amulet",
+        "Sapphire Ring, Sapphire Ring",
+        "Ruby Ring, Ruby Ring",
+        "Siphoning Wand, Siphoning Wand",
+        "Hexer Mantle, Hexer's Robe",
+        "Gloom Visage, Wicker Tiara",
+        "Dusk Grasp, Intricate Gloves",
+        "Ash Tread, Silk Slippers"
+      ]
+    },
+    {
+      "id": "endgame-gear-requirements-level-75",
+      "order": 7,
+      "kind": "endgame",
+      "trigger": "After the second two-point Ascension Trial reward set, and when level 75 and 94 Intelligence are met for the modeled Vaal Gloves base",
+      "phase": "endgame-entry",
+      "state": {
+        "fields": {
+          "characterLevel": 75,
+          "mainSkill": "Spark",
+          "sparkGemLevel": 10,
+          "supports": [
+            "Rapid Casting I",
+            "Controlled Destruction"
+          ],
+          "ordinaryPassivePoints": 74,
+          "chronomancerPoints": 4,
+          "weaponSetPassivePointsSpent": 0,
+          "spiritReservationsEnabled": false,
+          "equipmentProfile": "endgame-gear-scenario"
+        }
+      },
+      "description": "After the second two-point trial award set, this level-75 scenario adds nine ordinary allocations to the carried level-66 tree, spending all 74 level-based ordinary points. The resulting route adds lightning penetration, Overload, attribute support, and Energy Shield recoup. Spark stays level 10 because level 20 requires character level 90. Modeled rares are not a shopping list; use found items that meet actual requirements.",
+      "expectedNodeIds": [
+        1603,
+        1755,
+        1826,
+        2254,
+        2446,
+        2732,
+        3215,
+        3242,
+        3823,
+        4059,
+        4203,
+        4739,
+        6686,
+        7405,
+        8569,
+        9485,
+        9510,
+        10192,
+        10552,
+        10987,
+        11604,
+        11672,
+        13748,
+        13769,
+        15408,
+        16695,
+        16790,
+        18678,
+        18845,
+        22147,
+        22314,
+        22359,
+        22691,
+        22821,
+        25557,
+        25827,
+        28153,
+        29502,
+        29695,
+        29763,
+        30346,
+        30555,
+        31950,
+        36302,
+        38338,
+        38614,
+        39037,
+        39423,
+        41029,
+        41372,
+        41965,
+        42736,
+        43736,
+        44871,
+        46034,
+        47307,
+        47635,
+        48030,
+        49046,
+        49220,
+        51184,
+        53207,
+        53960,
+        54194,
+        54447,
+        55241,
+        55507,
+        55807,
+        56045,
+        56216,
+        58329,
+        59603,
+        59636,
+        60685,
+        61027,
+        61196,
+        61926,
+        62436,
+        62841,
+        65393
+      ],
+      "expectedWeaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "pobCode": "eJy1V9tu4zYQffdXEAL2qWzNu8SFnSLJZt0A2XZhp7uPBSNNHCIUpVJU2vx9QcmOHTvBXtq-EOQccs4ZksPL7Oe_a4ceIHS28fOM_kQyBL5sKuvX8-z36_c_FtnPJ5PZRxPvfrs9661LCDuZIDQbWujBwl8fmgrm2fXy4iJDpTNd96upYZ6tmlBCgK7LUHlngikjhCt4AHfax2Ycc2tcBxmKJqwhftrKIH_QDNXG-lVT3kNchKZv5xnNkOlK8NX5juLXxkOGXHI6z3KZTQdlq3vrXIdMGe0DDI0VxOQgoVt8BRHZamfd2gfi093Qc-PKbmA_AAYbeHPjoJpnMfTw5Amh2QJqVDa9H3jRgwnW-HhZzbNVa8J9hrypYdVC-WTYBEFJhv7sjbPxcZ6RDHWJ6mncR2ceIWxpF665MY5uyNEa6tTxA0RTmWimlxHqbrpIxSB4AfWG67nq6dfIXprWVuemi9avV33bNiHuBzHAaIOjy104r0Uzutj3-t2xja4WUJ-G0ni4hrptvivG88bH0DgH1TvoYujLaBv_QrC7fmiv49fG_CLLvw_-RbevTsNs3BKbhJhuM2JIn7HVDfWBapNJqb5NpAEY8kdkJ0sTbHx8i5any4vJ-2DXtkKfja-e1YcBQ_q_Rbme_MBRbMY2am6RcQ6tWkjlQD4R8g2yvgxgOqjQB-MNWsIaPASTAkNLE2HyAx-8XPoIztk1-BJmw-zs6aM7fR9OF5fnkyvT2g6d1r2D-LxxJPHL3tlB9CvTtnc2AFpavz5ofdn9RH5F1Eca-IGGZX_zODLuav8Xtzzg_mS6mMZGB5OVdfdo2dzAETvVMtHX5m9b9zW6srdpLeWbZHw_zBd0tosmydrazxtXvWS_suu76NOpswOPZKoDmQvXNHU6rv7sYfLZlvcQ0LU1wRxLFeRVqS9Rf2scR1LzA6nv-u4eLYLp2sknYxxauOYBum_S-S1T95r-I53Fgc7T7g5dBzDVuO4rZ9sWwrcJ_V_WXr-0Rc-bUE2urAePzsAdpz5Vr-_Q_3rZdy8RFG10MM_ewa3pXcxOZivXxOHmmWefwbSNRzRDNo4Xgsimz3qMx9gOpwd4Ogn2x7OXcLbD-QF-1lSP6DTUTR92neRBp1_A1fsi1AE-7t8dnh-RNHEPLg5hcHvOdUKnm0nc1MaL6zoAbF-Aw6W9e_21UCLfVJBedYpwTHMpMS2YwoxJgZkQCrOcM8wZlZgzwTAvGMeCSI0FIxyLnGusVKFwLojEhVQaa1FIrCUlmBKqGaZEylTqIseUKiJSmTNMeS6KVCqNqRSkwFQpLTFVuSaYFiovMC0KITFjVOSYMU5FKqXGjClNMWMFo5hJKXPMZMFyzAoqOWZaEoaZTt6YzhXHnHChMCdSSsyplgRzxUkKh_MC80JRgbkmPMdcixQhJUxjQXnOsKBaSSxYzhUWfChFkVMsFOEizQDJscgVl1gUhBMsNBEKC80YwZLSQmDJGcmx5FoRLAXVAkshRI6lZIJiKWVCZZFKRYTEUjGqsCw401jqtDJSK66wIqqQWFHCcqwo1QorqpnCiomEskJQrCTXPEMxAOx9I-TmPzLus03dRwjeuI1t70sxpgSqTRchPF7c3kIZu3m2-VRM044aaueNv7XrzeYaG8__F0-27QNkdunbPiLf1zcQ5tmPimSb7RyeToSP4I2Lj3tPtOeD9NMY8FA_DmfVUecuhuHndtakX9de98tuME23D74niWNsY_NkMpse_fT-AQmnWhA",
+      "expectedGemNames": [
+        "Spark",
+        "Rapid Casting I",
+        "Controlled Destruction"
+      ],
+      "notes": "The 74 ordinary allocations follow the one-point-per-level-after-level-1 rule documented by the #254 sources. Requires the second two-point trial reward set before applying four Chronomancer points. Exact rare bases/modifier combinations and endgame availability remain unverified.",
+      "expectedEquipmentNames": [
+        "Lapis Amulet",
+        "Sapphire Ring, Sapphire Ring",
+        "Ruby Ring, Ruby Ring",
+        "Frigid Wand, Frigid Wand",
+        "Vast Mantle, Silk Robe",
+        "Gloom Casque, Wicker Tiara",
+        "Dusk Grasp, Vaal Gloves",
+        "Ash Tread, Silk Slippers"
+      ]
+    },
+    {
+      "id": "endgame-level-90",
+      "order": 8,
+      "kind": "endgame",
+      "trigger": "After all four two-point Ascension Trial reward sets; level 90 and 157 Intelligence are required for Spark level 20",
+      "phase": "endgame-endpoint",
+      "state": {
+        "fields": {
+          "characterLevel": 90,
+          "mainSkill": "Spark",
+          "sparkGemLevel": 20,
+          "supports": [
+            "Rapid Casting I",
+            "Controlled Destruction"
+          ],
+          "ordinaryPassivePoints": 89,
+          "chronomancerPoints": 8,
+          "weaponSetPassivePointsSpent": 0,
+          "spiritReservationsEnabled": false,
+          "equipmentProfile": "endgame-scenario"
+        }
+      },
+      "description": "Level-90 endpoint after all four two-point trial award sets, including the Sekhemas floor-4 route (minimum key area level 75) listed for the final set. The connected tree spends 89 ordinary and models eight Chronomancer points. Spark level 20 requires level 90 and 157 Intelligence; this code measures 172. The eight points include Now and Again, Phased Form, Quicksand Hourglass and Inevitability; every two-point set reaches a major notable. Inevitable Agony comes from Chronomancer node 42035. Actual trial completion and equipment availability are unverified.",
+      "expectedNodeIds": [
+        144,
+        1603,
+        1755,
+        1826,
+        2254,
+        2446,
+        2732,
+        3215,
+        3242,
+        3823,
+        4059,
+        4203,
+        4739,
+        6686,
+        7405,
+        8569,
+        9485,
+        9510,
+        10192,
+        10552,
+        10731,
+        10987,
+        11604,
+        11672,
+        13748,
+        13769,
+        14658,
+        15408,
+        16695,
+        16790,
+        18678,
+        18845,
+        21746,
+        22147,
+        22314,
+        22359,
+        22691,
+        22821,
+        24120,
+        24647,
+        25557,
+        25827,
+        26598,
+        28153,
+        29408,
+        29502,
+        29695,
+        29763,
+        30346,
+        30555,
+        31888,
+        31950,
+        32701,
+        34300,
+        34717,
+        36302,
+        38338,
+        38614,
+        39037,
+        39423,
+        41029,
+        41372,
+        41965,
+        42035,
+        42736,
+        43128,
+        43691,
+        43736,
+        44871,
+        46034,
+        47307,
+        47635,
+        48030,
+        49046,
+        49220,
+        50219,
+        51184,
+        52053,
+        53207,
+        53960,
+        54194,
+        54447,
+        55241,
+        55507,
+        55807,
+        56045,
+        56216,
+        57110,
+        58329,
+        59603,
+        59636,
+        60685,
+        61027,
+        61196,
+        61926,
+        62159,
+        62436,
+        62841,
+        65393
+      ],
+      "expectedWeaponSetAssignments": [
+        {
+          "nodeIds": [],
+          "weaponSet": 1
+        },
+        {
+          "nodeIds": [],
+          "weaponSet": 2
+        }
+      ],
+      "notes": "Pinned PoB2 measurement only. Does not establish gameplay quality, item availability, acquisition, or trial completion. Attributes (Str/Dex/Int): 7/12/172. Life/ES: 2027/474. Mana regen/spend: 123.4/93.028229255774; mana cost/unreserved: 44.910179640719/716. Hit DPS: 1081.2857142857; EHP: 6775.2943604198; physical max hit: 3573; elemental resistances: 75/75/75%. Allocations: 89 ordinary points (level-based maximum at level 90), plus eight modeled Chronomancer points after all four trial reward sets. Skills/supports and checkpoint equipment are encoded in the exact PoB2 code. Equipment profile SHA-256: 090d19938cdf05f8e910f7f0b864c741be97cb1aa2efc3651cd1eebe48d3d733. Equipment: weaponSet1MainHand: Frigid Wand, rare [+3 to Level of all Spell Skills; 45% increased Mana Regeneration Rate; +33 to Intelligence]; amulet: Lapis Amulet, magic [+33 to Intelligence]; ring1: Sapphire Ring, rare [+33 to Intelligence; 55% increased Mana Regeneration Rate]; ring2: Ruby Ring, rare [+33 to Intelligence; 55% increased Mana Regeneration Rate]; bodyArmour: Silk Robe, rare [+195 to maximum Life; +35% to Fire Resistance; +35% to Cold Resistance; +35% to Lightning Resistance]; helmet: Wicker Tiara, rare [+140 to maximum Life; +35% to Fire Resistance; +35% to Cold Resistance; +35% to Lightning Resistance]; gloves: Vaal Gloves, rare [+140 to maximum Life; +35% to Fire Resistance; +35% to Cold Resistance; +35% to Lightning Resistance]; boots: Silk Slippers, rare [+140 to maximum Life; +35% to Fire Resistance; +35% to Cold Resistance; +35% to Lightning Resistance]; belt: Linen Belt, rare [+165 to maximum Life; +35% to Fire Resistance; +35% to Cold Resistance; +35% to Lightning Resistance]. Skill socket: Spark (level 20), Rapid Casting I, Controlled Destruction. Inevitable Agony is granted by Chronomancer node 42035 (Inevitability), not socketed as a support.",
+      "pobCode": "eJy1V9tu4zYQffdXEAL2qdOad4kLO0WSzboBsu3CTncfC0aaOEKoSykqbf6-oGTHjp1gL21fCHLOcM4ZikORs5__rhx5QN-VTT1P2E80IVjnTVHW63ny-_X7H7Pk55PJ7KMNd7_dnvWliwg_mRAyG0bkocS_PjQFzpPr5cVFQnJnu-5XW-E8WTU-R49dl5D8znqbB_RX-IDutA_NOOfWug4TEqxfY_i0lUH_YAmpbFmvmvwew8I3fTtPWEJsl2NdnO8ofm1qTIiLQeeJocl0ULa6L53riM1D-YDDYIUhBojoFl9hIGWxs27tA_Hpbuq5dXk3sB8Agw1re-OwmCfB9_gUiZDZAiuSN3098JIH60tbh8tinqxa6-8TUtsKVy3mT4ZNEpwm5M_eujI8zhOakC5SPc376Owj-i3twjU31rENOVljFR0_YLCFDXZ6GbDqpovYDIIXWG24nquefo3spW3L4tx2oazXq75tGx_2kxhgssHJ5VM67LVsxhD7Ub87tzHUAqtTn9sar7Fqm-_K8bypg2-cw-IddsH3eSib-oVkd35kz_Frc36R5d8n_2LYV5dhNm6JTUFMtxUxlM846ob-QLWppNjfFtIADPUjk5Ol9WV4fEuWp8uLyXtfrsuCfLZ18aw_TBjK_y1JzeQHQUIzjklzS6xzZNVibAfyiVRvSFnnHm2HBflga0uWuMYavY2JkaUNOPlBDFEu64DOlWusc5wNq7Onj-30fThdXJ5PrmxbduS06h2G54MjiV-Ozg-yX9m2vSs9kmVZrw9GXw4_UV-R9ZEGcaBh2d88joy73v_FrQ64P9kuxLnB4WRVunuybG7wiJ0ZFekr-3dZ9RW5Km_jt1RvovH9sF7YlV2wUdbWft644iX7Vbm-C3U8dXbgkUx9IHPhmqaKx9WfPU4-l_k9enJdWm-PpUr6qtSXqL81jyOp6YHUd313Txbedu3kk7WOLFzzgN036fyWpXtN_5HO7EDnaXdHrj3aYvzuK1e2LfpvE_q_fHvz0hY9b3wxuSprrMkZuuPSZ_r1Hfpff_bdTYSEMjicJ-_w1vYuJCezlWvC8OeZJ5_Rtk1NWELKMP4QZDJ95jEeYzucHeDxJNifz1_C-Q4XB_hZUzySU181vd85qQOnX9BV-yL0AT7u3x2eHpE0YQ_ODmF0e8FNRKebRdz0xh_XtUfc3gCHn_bu9tdiTuqmwHirkxKYpgJYqhSwjGvgXEngUmrgqeAgOFMguOQgMi5AUmVAcipApsKA1pmGVFIFmdIGjMwUGMUoMMoMB0aVim0qGDBqshQY01TGNuXARCqz2GoDTGqVAVOSZsC0NgqYTg0Fluk0A5ZlUgFnaVTFmUyBc8FkbJUBzrVhwHnGGXDJOAUudfRRSsU24ylwrUwGPGNKADeRhRtFOXATubhJtQBBhdQgqFIKBMuyDAQzioLgKWUgpKAUhExZCkILGhdEiAxEppkEYahIQRgZ14hRbkAykXKQzGg1LFhsU6FBCsYzkCJqlmKwyCxlIDUVMq4qTUGmOvpnVFCQhkoN0nBOQVHODCjGMgmKUyVACU5TUMJoCkoyI0FJKVNQiksGSqmIqiy2mkoFSnOmQaWMUVCZ4AaUid9fGS00aKozBZpRnoJmzGjQzHANmjNlQHMZfXgmGWgljEhI8Ih7zxa1ef-M-3rTrwP62rqNbe8JM5YgqWwX0D9e3N5iHrp5snnETOMOHnrnTX1brjebeRw8f8882bYXntll3faB1H11g36e_Khpsikf_3QCfcTauvC4dyV8Psk8zcEaq8fhbDxy7oIfXopnTXzl7blfdoNpur1gPkkccxuHJ5PZ9Ohl-Q_SbnAd",
+      "expectedGemNames": [
+        "Spark",
+        "Rapid Casting I",
+        "Controlled Destruction",
+        "Inevitable Agony"
+      ],
+      "expectedEquipmentNames": [
+        "Lapis Amulet",
+        "Sapphire Ring, Sapphire Ring",
+        "Ruby Ring, Ruby Ring",
+        "Frigid Wand, Frigid Wand",
+        "Vast Mantle, Silk Robe",
+        "Gloom Casque, Wicker Tiara",
+        "Dusk Grasp, Vaal Gloves",
+        "Ash Tread, Silk Slippers"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "character-level-1-to-spark-level-10-unlock",
+      "from": "character-level-1",
+      "to": "spark-level-10-unlock",
+      "required": true,
+      "actions": [
+        {
+          "id": "advance-character-level-1-to-spark-level-10-unlock",
+          "changes": [
+            "Use a skill actually granted by the game until Spark is obtainable; switch to Spark only after receiving an Uncut Skill Gem that offers it.",
+            "Spend passive points only when awarded; follow connected nodes toward the displayed tree and do not copy the full later allocation early.",
+            "Use a usable wand and found armour with practical life/resistance/attribute upgrades; exact rare names and rolls in the measurement are not required."
+          ],
+          "preconditions": [
+            "All listed skills, supports, passive points, ascendancy points and replacement items are actually available to the character.",
+            "Spark gem level and the character’s Intelligence meet the pinned PoB2 requirements before upgrading the gem."
+          ],
+          "postconditions": [
+            "The resulting setup uses only currently obtained skills/items and only points awarded in-game.",
+            "The checkpoint’s PoB2 scenario is not treated as a gameplay or availability claim."
+          ],
+          "evidence": "unsupported",
+          "availability": {
+            "classification": "D",
+            "source": "docs/poe2/guides/spark-sorceress-chronomancer-draft.md#evidence-status",
+            "gameVersion": "0.5.0",
+            "mode": "league-start",
+            "claim": "PoB2 measures the authored scenario. Ordinary points follow the sourced level-based budget; the character’s actual gem/item availability, campaign timing, and completion of the required Ascension Trial sets are not established.",
+            "prerequisites": [
+              "Check actual in-game gem, item, level, attribute and point availability before applying changes."
+            ]
+          },
+          "atomicity": "playable"
+        }
+      ]
+    },
+    {
+      "id": "spark-level-10-unlock-to-ordinary-tree-before-ascendancy",
+      "from": "spark-level-10-unlock",
+      "to": "ordinary-tree-before-ascendancy",
+      "required": true,
+      "actions": [
+        {
+          "id": "advance-spark-level-10-unlock-to-ordinary-tree-before-ascendancy",
+          "changes": [
+            "Keep Spark as the main skill and retain only supports you actually have and can equip.",
+            "Spend passive points only when awarded; follow connected nodes toward the displayed tree and do not copy the full later allocation early.",
+            "Use a usable wand and found armour with practical life/resistance/attribute upgrades; exact rare names and rolls in the measurement are not required."
+          ],
+          "preconditions": [
+            "All listed skills, supports, passive points, ascendancy points and replacement items are actually available to the character.",
+            "Spark gem level and the character’s Intelligence meet the pinned PoB2 requirements before upgrading the gem."
+          ],
+          "postconditions": [
+            "The resulting setup uses only currently obtained skills/items and only points awarded in-game.",
+            "The checkpoint’s PoB2 scenario is not treated as a gameplay or availability claim."
+          ],
+          "evidence": "unsupported",
+          "availability": {
+            "classification": "D",
+            "source": "docs/poe2/guides/spark-sorceress-chronomancer-draft.md#evidence-status",
+            "gameVersion": "0.5.0",
+            "mode": "league-start",
+            "claim": "PoB2 measures the authored scenario. Ordinary points follow the sourced level-based budget; the character’s actual gem/item availability, campaign timing, and completion of the required Ascension Trial sets are not established.",
+            "prerequisites": [
+              "Check actual in-game gem, item, level, attribute and point availability before applying changes."
+            ]
+          },
+          "atomicity": "playable"
+        }
+      ]
+    },
+    {
+      "id": "ordinary-tree-before-ascendancy-to-chronomancer-first-point",
+      "from": "ordinary-tree-before-ascendancy",
+      "to": "chronomancer-first-point",
+      "required": true,
+      "actions": [
+        {
+          "id": "advance-ordinary-tree-before-ascendancy-to-chronomancer-first-point",
+          "changes": [
+            "Keep Spark as the main skill and retain only supports you actually have and can equip.",
+            "Allocate Chronomancer nodes only after the game has visibly awarded the corresponding ascendancy points; do not infer trial awards from this PoB2 scenario.",
+            "Use a usable wand and found armour with practical life/resistance/attribute upgrades; exact rare names and rolls in the measurement are not required.",
+            "Complete a qualifying first Ascension Trial reward set before spending Chronomancer points: Sekhemas floor 1 or seven Trial of Chaos rounds, as recorded in scripts/poe2/tree/points.mjs.",
+            "Spend the first award set on Cast Speed and the Now and Again notable only after the client awards both points.",
+            "Do not spend the pair on minor passives alone: Now and Again is the pair’s major notable."
+          ],
+          "preconditions": [
+            "All listed skills, supports, passive points, ascendancy points and replacement items are actually available to the character.",
+            "Spark gem level and the character’s Intelligence meet the pinned PoB2 requirements before upgrading the gem.",
+            "Do not infer a trial award or point grant from character level or the PoB2 snapshot."
+          ],
+          "postconditions": [
+            "The resulting setup uses only currently obtained skills/items and only points awarded in-game.",
+            "The checkpoint’s PoB2 scenario is not treated as a gameplay or availability claim."
+          ],
+          "evidence": "unsupported",
+          "availability": {
+            "classification": "D",
+            "source": "docs/poe2/guides/spark-sorceress-chronomancer-draft.md#evidence-status",
+            "gameVersion": "0.5.0",
+            "mode": "league-start",
+            "claim": "PoB2 measures the authored scenario. Ordinary points follow the sourced level-based budget; the character’s actual gem/item availability, campaign timing, and completion of the required Ascension Trial sets are not established.",
+            "prerequisites": [
+              "Check actual in-game gem, item, level, attribute and point availability before applying changes."
+            ]
+          },
+          "atomicity": "playable"
+        }
+      ]
+    },
+    {
+      "id": "chronomancer-first-point-to-campaign-level-42",
+      "from": "chronomancer-first-point",
+      "to": "campaign-level-42",
+      "required": true,
+      "actions": [
+        {
+          "id": "advance-chronomancer-first-point-to-campaign-level-42",
+          "changes": [
+            "Keep Spark as the main skill and retain only supports you actually have and can equip.",
+            "Allocate Chronomancer nodes only after the game has visibly awarded the corresponding ascendancy points; do not infer trial awards from this PoB2 scenario.",
+            "Use a usable wand and found armour with practical life/resistance/attribute upgrades; exact rare names and rolls in the measurement are not required.",
+            "Complete the next eligible two-point Ascension Trial reward set. The source table lists Sekhemas floor 2 or four Trial of Chaos rounds; use this level-42 scenario only if the game actually awarded four points.",
+            "Spend the second award set on Buff Expiry Rate and the Phased Form notable only after those points are awarded.",
+            "Each two-point set reaches a major notable; do not stop on the minor passive."
+          ],
+          "preconditions": [
+            "All listed skills, supports, passive points, ascendancy points and replacement items are actually available to the character.",
+            "Spark gem level and the character’s Intelligence meet the pinned PoB2 requirements before upgrading the gem.",
+            "Do not infer a trial award or point grant from character level or the PoB2 snapshot."
+          ],
+          "postconditions": [
+            "The resulting setup uses only currently obtained skills/items and only points awarded in-game.",
+            "The checkpoint’s PoB2 scenario is not treated as a gameplay or availability claim."
+          ],
+          "evidence": "unsupported",
+          "availability": {
+            "classification": "D",
+            "source": "docs/poe2/guides/spark-sorceress-chronomancer-draft.md#evidence-status",
+            "gameVersion": "0.5.0",
+            "mode": "league-start",
+            "claim": "PoB2 measures the authored scenario. Ordinary points follow the sourced level-based budget; the character’s actual gem/item availability, campaign timing, and completion of the required Ascension Trial sets are not established.",
+            "prerequisites": [
+              "Check actual in-game gem, item, level, attribute and point availability before applying changes."
+            ]
+          },
+          "atomicity": "playable"
+        }
+      ]
+    },
+    {
+      "id": "campaign-level-42-to-campaign-to-maps-level-66",
+      "from": "campaign-level-42",
+      "to": "campaign-to-maps-level-66",
+      "required": true,
+      "actions": [
+        {
+          "id": "advance-campaign-level-42-to-campaign-to-maps-level-66",
+          "changes": [
+            "Keep Spark as the main skill and retain only supports you actually have and can equip.",
+            "Spend passive points only when awarded; follow connected nodes toward the displayed tree and do not copy the full later allocation early.",
+            "Use a usable wand and found armour with practical life/resistance/attribute upgrades; exact rare names and rolls in the measurement are not required."
+          ],
+          "preconditions": [
+            "All listed skills, supports, passive points, ascendancy points and replacement items are actually available to the character.",
+            "Spark gem level and the character’s Intelligence meet the pinned PoB2 requirements before upgrading the gem."
+          ],
+          "postconditions": [
+            "The resulting setup uses only currently obtained skills/items and only points awarded in-game.",
+            "The checkpoint’s PoB2 scenario is not treated as a gameplay or availability claim."
+          ],
+          "evidence": "unsupported",
+          "availability": {
+            "classification": "D",
+            "source": "docs/poe2/guides/spark-sorceress-chronomancer-draft.md#evidence-status",
+            "gameVersion": "0.5.0",
+            "mode": "league-start",
+            "claim": "PoB2 measures the authored scenario. Ordinary points follow the sourced level-based budget; the character’s actual gem/item availability, campaign timing, and completion of the required Ascension Trial sets are not established.",
+            "prerequisites": [
+              "Check actual in-game gem, item, level, attribute and point availability before applying changes."
+            ]
+          },
+          "atomicity": "playable"
+        }
+      ]
+    },
+    {
+      "id": "campaign-to-maps-level-66-to-endgame-gear-requirements-level-75",
+      "from": "campaign-to-maps-level-66",
+      "to": "endgame-gear-requirements-level-75",
+      "required": true,
+      "actions": [
+        {
+          "id": "advance-campaign-to-maps-level-66-to-endgame-gear-requirements-level-75",
+          "changes": [
+            "Keep Spark as the main skill and retain only supports you actually have and can equip.",
+            "Spend passive points only when awarded; follow connected nodes toward the displayed tree and do not copy the full later allocation early.",
+            "Replace campaign items with found/otherwise obtainable gear only when the character meets each base and attribute requirement; keep existing usable items if the modeled rare is unavailable.",
+            "Retain the four Chronomancer points only if both two-point reward sets were actually completed and awarded; the level-75 gear scenario does not grant trial points."
+          ],
+          "preconditions": [
+            "All listed skills, supports, passive points, ascendancy points and replacement items are actually available to the character.",
+            "Spark gem level and the character’s Intelligence meet the pinned PoB2 requirements before upgrading the gem.",
+            "Do not infer a trial award or point grant from character level or the PoB2 snapshot."
+          ],
+          "postconditions": [
+            "The resulting setup uses only currently obtained skills/items and only points awarded in-game.",
+            "The checkpoint’s PoB2 scenario is not treated as a gameplay or availability claim."
+          ],
+          "evidence": "unsupported",
+          "availability": {
+            "classification": "D",
+            "source": "docs/poe2/guides/spark-sorceress-chronomancer-draft.md#evidence-status",
+            "gameVersion": "0.5.0",
+            "mode": "league-start",
+            "claim": "PoB2 measures the authored scenario. Ordinary points follow the sourced level-based budget; the character’s actual gem/item availability, campaign timing, and completion of the required Ascension Trial sets are not established.",
+            "prerequisites": [
+              "Check actual in-game gem, item, level, attribute and point availability before applying changes."
+            ]
+          },
+          "atomicity": "playable"
+        }
+      ]
+    },
+    {
+      "id": "endgame-gear-requirements-level-75-to-endgame-level-90",
+      "from": "endgame-gear-requirements-level-75",
+      "to": "endgame-level-90",
+      "required": true,
+      "actions": [
+        {
+          "id": "advance-endgame-gear-requirements-level-75-to-endgame-level-90",
+          "changes": [
+            "Keep Spark as the main skill and retain only supports you actually have and can equip.",
+            "Spend passive points only when awarded; follow connected nodes toward the displayed tree and do not copy the full later allocation early.",
+            "Use a usable wand and found armour with practical life/resistance/attribute upgrades; exact rare names and rolls in the measurement are not required.",
+            "Complete all four two-point Ascension Trial reward sets before using the eight-point Chronomancer tree; the committed source table lists Sekhemas floor 4 for the final set.",
+            "Upgrade Spark only at character level 90 and at 157 Intelligence or more.",
+            "Use the third award set on Skill Speed/Area of Effect plus Quicksand Hourglass, and the fourth on Area of Effect plus Inevitability."
+          ],
+          "preconditions": [
+            "All listed skills, supports, passive points, ascendancy points and replacement items are actually available to the character.",
+            "Spark gem level and the character’s Intelligence meet the pinned PoB2 requirements before upgrading the gem.",
+            "Do not infer a trial award or point grant from character level or the PoB2 snapshot."
+          ],
+          "postconditions": [
+            "The resulting setup uses only currently obtained skills/items and only points awarded in-game.",
+            "The checkpoint’s PoB2 scenario is not treated as a gameplay or availability claim."
+          ],
+          "evidence": "unsupported",
+          "availability": {
+            "classification": "D",
+            "source": "docs/poe2/guides/spark-sorceress-chronomancer-draft.md#evidence-status",
+            "gameVersion": "0.5.0",
+            "mode": "league-start",
+            "claim": "PoB2 measures the authored scenario. Ordinary points follow the sourced level-based budget; the character’s actual gem/item availability, campaign timing, and completion of the required Ascension Trial sets are not established.",
+            "prerequisites": [
+              "Check actual in-game gem, item, level, attribute and point availability before applying changes."
+            ]
+          },
+          "atomicity": "playable"
+        }
+      ]
+    }
+  ],
+  "lifecycle": "draft"
+}

@@ -7,6 +7,7 @@ import {
   poe2CatalogueClasses,
   poe2CatalogueDirectionLabel,
   poe2CatalogueDps,
+  poe2CatalogueTags,
   sortPoe2Builds,
 } from './catalogueControls.ts';
 
@@ -98,6 +99,18 @@ describe('PoE 2 catalogue controls', () => {
       },
     };
     expect(poe2CatalogueDps(noMeasurement)).toBe(0);
+  });
+
+  it('filters by authored playstyle tags and never invents one', () => {
+    const tagged = {
+      ...builds[0]!,
+      presentation: { tags: [{ kind: 'playstyle', label: 'Lightning' }] },
+    };
+    expect(poe2CatalogueTags([tagged])).toEqual(['Lightning']);
+    expect(poe2CatalogueTags(builds)).toEqual([]);
+    expect(filterPoe2Builds([tagged, builds[1]!], { classes: [], tags: ['Lightning'] })
+      .map((entry) => entry.id)).toEqual([tagged.id]);
+    expect(filterPoe2Builds([tagged], { classes: [], tags: [] })).toHaveLength(1);
   });
 
   it('reports the default state and its direction wording', () => {

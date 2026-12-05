@@ -183,3 +183,25 @@ The experiment JSON is pure data and requires no runtime. To re-run the
 underlying PoB2 measurements the pinned PoB2 checkout, LuaJIT, and `lua-utf8`
 runtime would be needed (the Docker/PoB2 slot is owned by the coordinator and
 was not used here).
+
+## Reconciliation after merged #254 and #255
+
+The dated source-audit tables above are retained as historical evidence. The
+ordinary-point conclusion is superseded by merged PR #254: the committed
+`scripts/poe2/tree/points.mjs` records the source-backed rule of one ordinary
+point per character level after level 1, with no ordinary quest-point bonus.
+The Spark guide now allocates exactly 0/35/41/41/41/65/74/89 ordinary points at
+levels 1/36/42/42/42/66/75/90. These allocations pass the existing point
+assessment and remain separate from PoB2's minimum-level estimate.
+
+The same #254 source table records four Chronomancer trial reward sets worth
+two points each and their Sekhemas/Chaos trial routes. The guide now places its
+2-, 4- and 8-point snapshots after the corresponding award sets. This does not
+prove that a route is available in game version 0.5.0 or that a character
+completed it; the snapshots remain conditional.
+
+Merged PR #255 makes the shared guide inventory display item rarity and exact
+requirements only when the decoded PoB2 item text supplies them. The Spark
+inputs remain unchanged in this respect: no requirement strings were invented
+for their modeled items. The #69 RePoE base-requirement audit remains an export
+fact, not a 0.5.0 drop/acquisition claim.

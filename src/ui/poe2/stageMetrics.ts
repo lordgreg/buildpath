@@ -6,12 +6,55 @@ export interface Poe2MeasuredStage {
   dps: number;
 }
 
+export type Poe2GuideRootId = 'campaign' | 'maps' | 'endgame';
+
 /**
  * PoE 1-style short stage label. Authored triggers that do not match the
- * standard checkpoint wording keep their own text verbatim.
+ * standard checkpoint wording keep their own text.
  */
 export function poe2StageLabel(trigger: string): string {
   return trigger.replace(/^Level (\d+) modeled checkpoint$/i, 'Lv $1');
+}
+
+/** The authored short label, so both step selectors show the same text. */
+export function poe2StepLabel(
+  build: Poe2BuildArtifact,
+  step: { id: string; trigger: string },
+): string {
+  return build.presentation?.steps?.[step.id]?.label ?? poe2StageLabel(step.trigger);
+}
+
+/**
+ * Player-facing roots: campaign, maps and endgame. The authored phase decides
+ * the group; kind is only a fallback for seeds without a phase.
+ */
+export function poe2GuideRoots(build: Poe2BuildArtifact): {
+  id: Poe2GuideRootId;
+  label: string;
+  steps: { id: string; label: string }[];
+}[] {
+  const order: Poe2GuideRootId[] = ['campaign', 'maps', 'endgame'];
+  const label: Record<Poe2GuideRootId, string> = {
+    campaign: 'Campaign',
+    maps: 'Maps',
+    endgame: 'Endgame',
+  };
+  const grouped = new Map<Poe2GuideRootId, { id: string; label: string }[]>();
+  for (const step of [...build.progression].sort((a, b) => a.order - b.order)) {
+    const phase = (step as { phase?: string }).phase;
+    const root: Poe2GuideRootId = phase === 'campaign-endgame-handoff'
+      ? 'maps'
+      : phase?.startsWith('endgame') || step.kind === 'endgame'
+        ? 'endgame'
+        : 'campaign';
+    const entries = grouped.get(root) ?? [];
+    entries.push({ id: step.id, label: poe2StepLabel(build, step) });
+    grouped.set(root, entries);
+  }
+  return order.flatMap((id) => {
+    const steps = grouped.get(id);
+    return steps?.length ? [{ id, label: label[id], steps }] : [];
+  });
 }
 
 /**
@@ -32,4 +75,27 @@ export function measuredPoe2Stages(build: Poe2BuildArtifact): Poe2MeasuredStage[
       if (!Number.isFinite(dps)) return [];
       return [{ id: step.id, label: poe2StageLabel(step.trigger), dps: dps! }];
     });
+}
+
+/**
+ * Two concise phase metrics for the catalogue and guide header, matching the
+ * PoE 1 "red maps / pinnacle" line. Only measured, code-matched stages count;
+ * no rating, tier or comparable DPS is invented.
+ */
+export function poe2PhaseMetrics(
+  build: Poe2BuildArtifact,
+): { id: string; label: 'Campaign' | 'Endgame'; dps: number }[] {
+  const stages = measuredPoe2Stages(build);
+  const byId = new Map(stages.map((stage) => [stage.id, stage]));
+  const ordered = [...build.progression].sort((a, b) => a.order - b.order);
+  const campaign = [...ordered].reverse().find((step) =>
+    step.kind === 'campaign' &&
+    (step as { phase?: string }).phase !== 'campaign-endgame-handoff' &&
+    byId.has(step.id));
+  const endgame = [...ordered].reverse().find((step) => step.kind === 'endgame' && byId.has(step.id));
+  return [
+    campaign && { id: campaign.id, label: 'Campaign' as const, dps: byId.get(campaign.id)!.dps },
+    endgame && { id: endgame.id, label: 'Endgame' as const, dps: byId.get(endgame.id)!.dps },
+  ].filter((metric): metric is { id: string; label: 'Campaign' | 'Endgame'; dps: number } =>
+    Boolean(metric));
 }

@@ -43,6 +43,7 @@ export default function TreeRouteList({
   pinned,
   onHover,
   onPin,
+  showSingle = false,
 }: {
   limbs: readonly RouteLimb[];
   /** Points the step adds in total, for the heading. */
@@ -51,10 +52,12 @@ export default function TreeRouteList({
   pinned: number | null;
   onHover: (index: number | null) => void;
   onPin: (index: number) => void;
+  /** PoE 2 has no per-step prose, so one named direction is still listed. */
+  showSingle?: boolean;
 }) {
   const named = limbs.filter((limb) => limb.payoff !== null);
   const loose = limbs.filter((limb) => limb.payoff === null);
-  if (named.length < 2) return null;
+  if (named.length === 0 || (named.length < 2 && !showSingle)) return null;
   const loosePoints = loose.reduce((sum, limb) => sum + limb.points, 0);
 
   return (

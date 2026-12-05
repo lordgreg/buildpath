@@ -67,6 +67,19 @@ references only. Never copy PoE 1 data, scripts, gates, thresholds or artifacts.
    Never imply that endpoint measurements validate the route. If existing
    capabilities cannot establish legality or availability, mark that part
    unknown and keep the result a draft.
+   **Ascendancy progression (mandatory).** Treat every two-point ascendancy
+   award as one meaningful upgrade: reach at least one major ascendancy notable
+   with each two-point reward. The expected milestones are 2 points → first
+   major notable, 4 → second, 6 → third, 8 → fourth. Never spend an entire
+   two-point reward on two minor/path passives without reaching a major notable.
+   Choose notables from the build's actual requirements and intended playstyle.
+   Verify branch connectivity, point availability and the resulting allocation
+   with the pinned tree data and the existing progression/verifier tooling. If
+   the pinned topology makes the pattern impossible, record the concrete
+   exception and evidence; never invent an illegal route. Reflect the order,
+   notables and point totals in the guide, seed, PoB codes and report. Do not
+   add a separate ascendancy validator.
+
 5. **Author the structured seed.** Reuse the canonical schema and typed
    progression model. Prefer authored `scope`, `acquisitionMode`, checkpoint
    states and transitions where the seed is in that model. Keep IDs stable;

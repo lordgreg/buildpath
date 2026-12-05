@@ -184,6 +184,29 @@ describe('passiveNodeClassification', () => {
 });
 
 describe('PoE 2 rendered passive tree interaction', () => {
+  it('keeps the zoomed viewport when the selected checkpoint allocation changes', async () => {
+    const host = await mountTree({ nodes: [first!.id] });
+    const root = mounted.at(-1)!.root;
+    const beforeZoom = host.querySelector('svg[role="group"]')?.getAttribute('viewBox');
+    expect(beforeZoom).toBeTruthy();
+    act(() => {
+      (host.querySelector('button[aria-label="Zoom in"]') as HTMLButtonElement).click();
+    });
+    const zoomed = host.querySelector('svg[role="group"]')?.getAttribute('viewBox');
+    expect(zoomed).not.toBe(beforeZoom);
+
+    await act(async () => {
+      root.render(createElement(Poe2TreeThumbnail, {
+        label: 'tree fixture',
+        nodes: [first!.id, second!.id, third!.id],
+        previousNodes: [first!.id],
+      }));
+    });
+    expect(host.querySelector('svg[role="group"]')?.getAttribute('viewBox')).toBe(zoomed);
+    expect(host.querySelector('svg[role="group"]')?.getAttribute('aria-label'))
+      .toContain('3 allocated passive nodes');
+  });
+
   it('renders pinned Chronomancer nodes and marks the checkpoint selection', async () => {
     const host = document.createElement('div');
     document.body.append(host);
@@ -204,7 +227,7 @@ describe('PoE 2 rendered passive tree interaction', () => {
     expect(host.querySelector('svg[aria-label="Chronomancer ascendancy node connections"]')).not.toBeNull();
     expect(host.querySelectorAll('svg[aria-label="Chronomancer ascendancy node connections"] line').length).toBeGreaterThan(0);
     expect(host.querySelector('[data-node-id="1579"]')?.getAttribute('data-selected')).toBe('true');
-    expect(host.textContent).toContain('1 selected node');
+    expect(host.textContent).toContain('1 / 8 ascendancy points allocated');
   });
 
   it('colors the connected allocation path and distinguishes newly allocated links', async () => {
