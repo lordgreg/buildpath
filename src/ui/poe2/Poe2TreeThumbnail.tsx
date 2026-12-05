@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Tooltip from '../Tooltip.tsx';
 import { stepRoute, type StepRoute } from '../../core/builds/tree-route.ts';
 import TreeRouteList, { limbColour } from '../build/TreeRouteList.tsx';
@@ -10,6 +10,7 @@ import {
   useOfficialTreeArtwork,
 } from '../assets/officialTreeArtwork.ts';
 import {
+  centerTreeView,
   fitTreeView,
   panTreeView,
   treeBounds,
@@ -604,6 +605,21 @@ export default function Poe2TreeThumbnail({
     () => positioned.filter((node) => allocated.has(node.id) || previous.has(node.id)),
     [positioned, allocated, previous],
   );
+  /**
+   * A numbered route entry names its payoff by its numeric tree id; the pinned
+   * PoE 2 geometry keys nodes by string, so resolve that exact string id.
+   * Centring keeps the zoom, marks the node and scrolls the map into view
+   * without touching the checkpoint allocation or the selected step.
+   */
+  const focusRouteNode = useCallback((nodeId: number) => {
+    const node = byId.get(String(nodeId));
+    if (!node || node.x === null || node.y === null || !full) return;
+    setView((current) => current
+      ? centerTreeView({ x: node.x!, y: node.y! }, current, full)
+      : current);
+    setActiveNode(node.id);
+    svgRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+  }, [byId, full]);
   const active = positioned.find((node) => node.id === activeNode);
   const tooltipContent = active ? (
     <div>
@@ -1063,6 +1079,7 @@ export default function Poe2TreeThumbnail({
             stroke="#ffffff"
             strokeWidth={Math.max(width, height) * 0.00055}
             pointerEvents="none"
+            data-focus-node={active.id}
           />
         )}
         </svg>
@@ -1149,6 +1166,7 @@ export default function Poe2TreeThumbnail({
             pinned={routePinned}
             onHover={setRouteHovered}
             onPin={(index) => setRoutePinned((current) => current === index ? null : index)}
+            onFocusNode={focusRouteNode}
             showSingle
             treeArt={treeArt
               ? (nodeId, allocated) => treeArt(String(nodeId), allocated)

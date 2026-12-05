@@ -33,7 +33,9 @@ function detail(limb: RouteLimb): string {
  *
  * Hover isolates a limb on the map, click pins it; the rows are one joined list
  * with no gap between them, so moving the pointer from row to row never crosses
- * a band where nothing is selected.
+ * a band where nothing is selected. Clicking a row also brings its payoff node
+ * into view, which is why each row is a real button: touch and keyboard get the
+ * same action as the pointer.
  *
  * A step that only grows one named direction is not a choice, so this renders
  * nothing: the ordinary step text already says what that one path is.
@@ -45,6 +47,7 @@ export default function TreeRouteList({
   pinned,
   onHover,
   onPin,
+  onFocusNode,
   showSingle = false,
   treeArt,
 }: {
@@ -55,6 +58,8 @@ export default function TreeRouteList({
   pinned: number | null;
   onHover: (index: number | null) => void;
   onPin: (index: number) => void;
+  /** Bring the limb's payoff node into view without changing the step or zoom. */
+  onFocusNode?: (nodeId: number) => void;
   /** PoE 2 has no per-step prose, so one named direction is still listed. */
   showSingle?: boolean;
   /** Optional game-scoped artwork resolved by the payoff's exact node ID. */
@@ -72,7 +77,7 @@ export default function TreeRouteList({
       </p>
       <p className="mt-0.5 text-[11px] leading-relaxed text-zinc-600">
         The numbers on the tree follow the same order. Hover a line to isolate that
-        direction; click to pin it.
+        direction; click to pin it and bring its notable into view.
       </p>
       <ol className="mt-2 overflow-hidden rounded-md border border-ink-700">
         {named.map((limb) => {
@@ -90,7 +95,10 @@ export default function TreeRouteList({
                 onMouseLeave={() => onHover(null)}
                 onFocus={() => onHover(index)}
                 onBlur={() => onHover(null)}
-                onClick={() => onPin(index)}
+                onClick={() => {
+                  onPin(index);
+                  if (limb.payoff) onFocusNode?.(limb.payoff.id);
+                }}
                 className={`flex min-h-10 w-full items-center gap-2.5 border-b border-ink-700 px-2.5 py-1.5 text-left last:border-b-0 ${
                   active ? 'bg-ink-800/80' : 'hover:bg-ink-800/70'
                 }`}

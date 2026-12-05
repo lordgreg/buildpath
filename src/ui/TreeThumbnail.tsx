@@ -15,7 +15,7 @@ import type {
 import type { TreeView } from '../core/builds/types.ts';
 import { treeProgression } from './treeProgression.ts';
 import type { StepRoute } from '../core/builds/tree-route.ts';
-import { boundsOf, fitView, focalPoint, focusPoint, panView, zoomView } from './treeView.ts';
+import { boundsOf, centerView, fitView, focalPoint, focusPoint, panView, zoomView } from './treeView.ts';
 import type { View } from './treeView.ts';
 import { directionForKey, nextNodeInDirection } from './treeKeyboard.ts';
 import TreeRouteList, { limbColour } from './build/TreeRouteList.tsx';
@@ -269,6 +269,23 @@ export default function TreeThumbnail({
       setPulseNode(nodeId);
     },
     [points, full, hideTooltip],
+  );
+
+  /**
+   * A numbered route entry resolves to its payoff's exact node id. Centring
+   * keeps the zoom the reader chose, pulses the node and scrolls the map back
+   * into view; the step, its allocation and the URL are never touched.
+   */
+  const focusRouteNode = useCallback(
+    (nodeId: number) => {
+      const point = points.get(nodeId);
+      if (!point || !full) return;
+      hideTooltip();
+      setView((current) => (current ? centerView(point, current, full) : current));
+      setPulseNode(nodeId);
+      svg?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+    },
+    [points, full, hideTooltip, svg],
   );
 
   useEffect(() => {
@@ -763,6 +780,7 @@ export default function TreeThumbnail({
           stroke="#f3e6bd"
           strokeWidth={strokeWidth * 1.8}
           vectorEffect="non-scaling-stroke"
+          data-focus-node={pulseNode}
         >
           <animate
             attributeName="r"
@@ -1388,6 +1406,7 @@ export default function TreeThumbnail({
           pinned={pinnedLimb}
           onHover={setHoveredLimb}
           onPin={(index) => setPinnedLimb((current) => (current === index ? null : index))}
+          onFocusNode={focusRouteNode}
           treeArt={treeArt}
         />
       )}
