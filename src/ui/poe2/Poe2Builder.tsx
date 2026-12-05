@@ -17,6 +17,7 @@ import { getPoe2BetaNotice } from './beta.ts';
 import {
   validatePoe2CandidateState,
   encodePoe2CandidateShare,
+  encodePoe2CandidateHash,
   type Poe2CandidateState,
 } from './candidateState.ts';
 import { POE2_ECONOMY } from './economy.ts';
@@ -37,7 +38,7 @@ import SiteHeader from '../SiteHeader.tsx';
 import { PageHeading } from '../PageHeading.tsx';
 import type { Poe2ExportAdapter } from './export.ts';
 import CollapseChevron from '../CollapseChevron.tsx';
-import Poe2ClipboardView from '../demo/poe2/Poe2ClipboardView.tsx';
+import Poe2CandidatePreview from '../demo/poe2/Poe2CandidatePreview.tsx';
 
 const BETA_NOTICE = getPoe2BetaNotice();
 
@@ -379,13 +380,13 @@ export function Poe2Builder({
                       </div>
                     </Poe2SavePanel>
                   )}
-                  {compiled.ok && compiled.evaluate && (
-                    <div className="mt-5">
-                      <h3 className="mb-2 text-sm font-semibold text-zinc-200">Preview this filter</h3>
-                      <Poe2ClipboardView evaluator={compiled.evaluate} embedded />
-                    </div>
-                  )}
                 </PresetSummaryCard>
+              )}
+              {state && compiled?.ok && compiled.evaluate && (
+                <Poe2CandidatePreview
+                  evaluator={compiled.evaluate}
+                  href={`./demo.html${encodePoe2CandidateHash(state)}`}
+                />
               )}
               {state && (
                 <>
@@ -395,6 +396,8 @@ export function Poe2Builder({
                     notices={ruleNotices}
                     onChange={handleRulesChange}
                     onClear={clearRules}
+                    presetRules={compiled?.ok ? compiled.presetRules : undefined}
+                    evaluate={compiled?.ok ? compiled.evaluate : undefined}
                   />
                 </>
               )}

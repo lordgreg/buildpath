@@ -41,5 +41,6 @@ export function preparePoe2StarterFilter(
     notices: compiled.notices,
     evaluate: (item: unknown) => matchPoe2StarterCandidate(filter, item),
     rules: filter.rules,
+    presetRules: preset.rules,
   };
 }

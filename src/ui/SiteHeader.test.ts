@@ -44,7 +44,8 @@ describe('site header game selection', () => {
       './poe2-filter.html#game=poe2',
     );
     expect(sharedNavHref('filter', 'poe2', false)).toBeNull();
-    expect(filterToolHref('tests', 'poe2', true)).toBeNull();
+    expect(filterToolHref('tests', 'poe2', true)).toBe('./tests.html#game=poe2');
+    expect(filterToolHref('tests', 'poe2', false)).toBeNull();
     expect(filterToolHref('demo', 'poe2', false)).toBeNull();
   });
 

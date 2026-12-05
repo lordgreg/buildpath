@@ -1,4 +1,3 @@
-import generated from '../../generated/poe2/presets.json';
 import sparkDraft from '../../poe2/builds/seeds/spark-sorceress-chronomancer-draft.json';
 import {
   POE2_CANDIDATE_FORMAT_VERSION,
@@ -10,16 +9,15 @@ import { getPoe2CandidateAppearance } from '../../core/filter/poe2/appearance.ts
 import { poe2FilterFileName, validatePoe2ArtifactOwnership } from '../../sync/poe2File.ts';
 import { APP_VERSION } from '../../version.ts';
 import type { Poe2Evaluator, StyleFields } from '../demo/poe2/Poe2ClipboardView.tsx';
+import { describePoe2Selection } from './catalogue.ts';
 import {
-  describePoe2Selection,
-  poe2CatalogueIds,
-  toPoe2Catalogue,
-} from './catalogue.ts';
+  POE2_LOCAL_CATALOGUE,
+  POE2_LOCAL_CATALOGUE_IDS,
+  POE2_PRESET_VERSION,
+} from './localCatalogue.ts';
 import { validatePoe2CandidateState, type Poe2CandidateState } from './candidateState.ts';
 import { getPoe2Registry, validatePoe2MyRules } from './poe2Registry.ts';
 
-const adapted = toPoe2Catalogue(generated);
-export const POE2_LOCAL_CATALOGUE = adapted.ok ? adapted.catalogue : null;
 const sparkSkill = sparkDraft.skills.find(({ name }) => name === 'Spark');
 const mainHand = sparkDraft.equipment.find(
   ({ slot }) => slot === 'weaponSet1MainHand',
@@ -55,13 +53,7 @@ export const POE2_LOCAL_BUILD_FOCUS = {
   },
 } as const;
 
-export const POE2_LOCAL_CATALOGUE_IDS = POE2_LOCAL_CATALOGUE
-  ? {
-      ...poe2CatalogueIds(POE2_LOCAL_CATALOGUE),
-      builds: POE2_LOCAL_BUILDS.map(({ id }) => id),
-    }
-  : undefined;
-export const POE2_PRESET_VERSION = generated.version;
+export { POE2_LOCAL_CATALOGUE, POE2_LOCAL_CATALOGUE_IDS, POE2_PRESET_VERSION };
 
 function failure(message: string) {
   return { ok: false as const, diagnostics: [{ line: 0, message }] };
@@ -157,5 +149,7 @@ export function compileLocalPoe2Filter(input: {
     notices: prepared.notices,
     evaluate,
     metrics: { ruleCount: prepared.rules.length, baseTypeCount },
+    presetRules: prepared.presetRules,
+    rules: prepared.rules,
   };
 }

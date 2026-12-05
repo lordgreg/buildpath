@@ -1,24 +1,18 @@
+import { lazy, Suspense } from 'react';
 import SiteFooter from '../SiteFooter.tsx';
 import SiteHeader from '../SiteHeader.tsx';
 import { PageHeading } from '../PageHeading.tsx';
-import {
-  POE2_LOCAL_CATALOGUE,
-  POE2_LOCAL_BUILDS,
-  POE2_PRESET_VERSION,
-  compileLocalPoe2Filter,
-} from './localCandidate.ts';
-import { Poe2Builder } from './Poe2Builder.tsx';
 import { POE2_LOCAL_CANDIDATE } from './availability.ts';
 
+const candidateModule = '/src/ui/poe2/Poe2FilterCandidate.tsx';
+const CandidatePage = lazy(() => import(/* @vite-ignore */ candidateModule));
+
 export default function Poe2FilterPage() {
-  if (POE2_LOCAL_CANDIDATE && POE2_LOCAL_CATALOGUE) {
+  if (POE2_LOCAL_CANDIDATE) {
     return (
-      <Poe2Builder
-        catalogue={POE2_LOCAL_CATALOGUE}
-        buildProfiles={POE2_LOCAL_BUILDS}
-        presetVersion={POE2_PRESET_VERSION}
-        compile={{ compile: compileLocalPoe2Filter }}
-      />
+      <Suspense fallback={<main className="min-h-dvh bg-ink-950" aria-busy="true" />}>
+        <CandidatePage />
+      </Suspense>
     );
   }
 

@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Poe2Builder } from './Poe2Builder.tsx';
 import { testCatalogue } from './catalogueFixture.ts';
 import type { Poe2EconomySnapshot } from './economy.ts';
+import { defaultPoe2State } from './catalogue.ts';
 
 const economy: Poe2EconomySnapshot = {
   schemaVersion: 1,
@@ -45,6 +46,23 @@ describe('PoE 2 builder UI', () => {
     expect(html).not.toContain('assumed rather than verified');
     expect(html).not.toContain('not production-enabled');
     expect(html).not.toContain('build.html');
+  });
+
+  it('keeps clipboard parsing on the simulator and shows the visual preview below the selected summary', () => {
+    const html = render({
+      initialState: defaultPoe2State(testCatalogue),
+      compile: {
+        compile: () => ({
+          ok: true,
+          evaluate: () => ({ status: 'no-match', reason: 'No offline candidate rule matched.' }),
+          metrics: { ruleCount: 2, baseTypeCount: 1 },
+        }),
+      },
+    });
+    expect(html).toContain('Candidate preview uses reviewed registry examples');
+    expect(html).toContain('Open PoE 2 Loot simulator');
+    expect(html).not.toContain('Paste clipboard text');
+    expect(html).not.toContain('Item Class:');
   });
 
   it('renders the catalogue controls and marks the active selection', () => {

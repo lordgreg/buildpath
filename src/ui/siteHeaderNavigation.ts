@@ -56,7 +56,13 @@ export function filterToolHref(
   game: GameId,
   poe2Candidate: boolean,
 ): string | null {
-  if (tool === 'tests') return game === 'poe1' ? './tests.html' : null;
+  if (tool === 'tests') {
+    return game === 'poe1'
+      ? './tests.html'
+      : poe2Candidate
+        ? './tests.html#game=poe2'
+        : null;
+  }
   if (game === 'poe2' && !poe2Candidate) return null;
 
   const page =

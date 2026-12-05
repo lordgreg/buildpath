@@ -22,7 +22,7 @@ describe('dedicated PoE 2 filter page', () => {
   it('renders the empty shared builder only when the local candidate flag is enabled', async () => {
     vi.stubEnv('VITE_POE2_BETA_CANDIDATE', '1');
     vi.resetModules();
-    const { default: Poe2FilterPage } = await import('./Poe2FilterPage.tsx');
+    const { default: Poe2FilterPage } = await import('./Poe2FilterCandidate.tsx');
     const html = renderToStaticMarkup(createElement(Poe2FilterPage));
 
     expect(html).toContain('Nothing is selected yet');

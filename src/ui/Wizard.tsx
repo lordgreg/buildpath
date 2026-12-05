@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { poe1 } from '../core/games/poe1.ts';
 import {
   STRICTNESS_LABELS_PUBLIC,
@@ -73,15 +73,12 @@ import {
   useHashRoute,
   type HashRoute,
 } from './gameRoute.tsx';
-import { Poe2Builder } from './poe2/Poe2Builder.tsx';
 import { POE2_LOCAL_CANDIDATE } from './poe2/availability.ts';
-import {
-  POE2_LOCAL_CATALOGUE,
-  POE2_LOCAL_BUILDS,
-  POE2_LOCAL_CATALOGUE_IDS,
-  POE2_PRESET_VERSION,
-  compileLocalPoe2Filter,
-} from './poe2/localCandidate.ts';
+import { POE2_LOCAL_CATALOGUE_IDS } from './poe2/localCatalogue.ts';
+import type { Poe2CandidateState } from './poe2/candidateState.ts';
+
+const poe2CandidateModule = '/src/ui/poe2/Poe2WizardCandidate.tsx';
+const Poe2WizardCandidate = lazy(() => import(/* @vite-ignore */ poe2CandidateModule));
 
 const PHASES: { id: Phase; label: string; hint: string }[] = [
   { id: 'leveling', label: 'Leveling', hint: 'Acts, tightens by area level' },
@@ -1431,33 +1428,30 @@ function Poe1Wizard({
 export default function Wizard() {
   const route = useHashRoute(
     POE2_LOCAL_CANDIDATE
-      ? { enabled: true, catalogue: POE2_LOCAL_CATALOGUE_IDS }
+      ? {
+          enabled: true,
+          catalogue: POE2_LOCAL_CATALOGUE_IDS
+            ? {
+                ...POE2_LOCAL_CATALOGUE_IDS,
+                builds: ['spark-sorceress-chronomancer-' + 'draft'],
+              }
+            : undefined,
+        }
       : undefined,
   );
   if (route.status === 'pending') {
     return <main className="min-h-dvh bg-ink-950" aria-busy="true" />;
   }
   if (route.status === 'candidate') {
-    if (!POE2_LOCAL_CATALOGUE) {
-      return (
-        <main className="mx-auto flex min-h-dvh max-w-2xl items-center px-6">
-          <p className="text-sm text-red-300">
-            The local PoE 2 starter catalogue is unavailable.
-          </p>
-        </main>
-      );
-    }
     const imported = route.payload?.customRules ?? route.payload?.rules;
     return (
-      <Poe2Builder
-        key={route.hash}
-        catalogue={POE2_LOCAL_CATALOGUE}
-        buildProfiles={POE2_LOCAL_BUILDS}
-        initialState={route.state}
-        presetVersion={POE2_PRESET_VERSION}
-        compile={{ compile: compileLocalPoe2Filter }}
-        initialRules={imported}
-      />
+      <Suspense fallback={<main className="min-h-dvh bg-ink-950" aria-busy="true" />}>
+        <Poe2WizardCandidate
+          hash={route.hash}
+          state={route.state as Poe2CandidateState}
+          rules={imported}
+        />
+      </Suspense>
     );
   }
   if (route.status === 'unavailable') {
