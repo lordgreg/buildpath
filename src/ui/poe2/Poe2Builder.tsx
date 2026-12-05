@@ -29,7 +29,9 @@ import {
   savePoe2Build,
   type Poe2SavedBuild,
 } from './savedBuilds.ts';
-import Poe2SavePanel from '../save/Poe2SavePanel.tsx';
+import Poe2SavePanel, {
+  downloadValidatedPoe2Artifact,
+} from '../save/Poe2SavePanel.tsx';
 import { Poe2SharePanel } from './Poe2SharePanel.tsx';
 import {
   Poe2SavedBuildList,
@@ -407,35 +409,57 @@ export function Poe2Builder({
                   title={summary.title}
                   description={summary.summary}
                 >
-                  <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
-                    <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                      {POE2_MODES.find(({ id }) => id === state.mode)?.label ?? state.mode}
-                    </span>
-                    <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                      {catalogue.phases.find((phase) => phase.id === state.phase)?.name ?? state.phase}
-                    </span>
-                    <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                      {catalogue.strictness.find((strictness) => strictness.id === state.strictness)?.name ?? state.strictness}
-                    </span>
-                    <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                      {compiled.metrics?.ruleCount ?? compiled.rules?.length ?? 0}{' '}
-                      rules
-                    </span>
-                    <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
-                      {compiled.metrics?.baseTypeCount ?? 0} base types
-                    </span>
-                    {rules.length > 0 && (
-                      <span className="rounded-full border border-gold-400/50 px-2 py-0.5 text-gold-300">
-                        {rules.length} My rules
-                      </span>
-                    )}
-                  </div>
-                  {!compiled.ok && (
-                    <div role="alert" className="mt-3 space-y-1 text-xs text-red-300">
-                      {(compiled.diagnostics ?? []).map((diagnostic) => (
-                        <p key={`${diagnostic.line}:${diagnostic.message}`}>{diagnostic.message}</p>
-                      ))}
-                    </div>
+                  {compiled?.ok && compiled.artifact && (
+                    <>
+                      <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
+                        <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
+                          {POE2_MODES.find(({ id }) => id === state.mode)?.label ?? state.mode}
+                        </span>
+                        <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
+                          {catalogue.phases.find((phase) => phase.id === state.phase)?.name ?? state.phase}
+                        </span>
+                        <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
+                          {catalogue.strictness.find((strictness) => strictness.id === state.strictness)?.name ?? state.strictness}
+                        </span>
+                        <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
+                          {compiled.metrics?.ruleCount ?? compiled.rules?.length ?? 0}{' '}
+                          rules
+                        </span>
+                        <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
+                          {compiled.metrics?.baseTypeCount ?? 0} base types
+                        </span>
+                        {rules.length > 0 && (
+                          <span className="rounded-full border border-gold-400/50 px-2 py-0.5 text-gold-300">
+                            {rules.length} My rules
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-3 break-all text-[11px] text-zinc-500">
+                        In-game filter name:{' '}
+                        <span className="text-zinc-300">
+                          {compiled.artifact.fileName}
+                        </span>
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const result = downloadValidatedPoe2Artifact(compiled.artifact!);
+                          setNotice(result.message);
+                          if (result.ok) commitCurrent();
+                        }}
+                        className="mt-3 rounded-lg bg-gold-400 px-3 py-2 text-xs font-semibold text-ink-950 transition-colors hover:bg-gold-300"
+                      >
+                        Download .filter
+                      </button>
+                      <Poe2SharePanel
+                        embedded
+                        code={shareCode}
+                        onCodeChange={setShareCode}
+                        onCopy={() => void copyShare()}
+                        onImport={() => void importShare()}
+                        busy={busy}
+                      />
+                    </>
                   )}
                 </PresetSummaryCard>
               )}
@@ -454,21 +478,12 @@ export function Poe2Builder({
                 dirty={dirty}
                 artifact={compiled.artifact}
                 onWritten={commitCurrent}
-                onDownloaded={commitCurrent}
               >
                 <Poe2SavedBuildsPanel
                   name={buildName}
                   onNameChange={setBuildName}
                   onSave={saveBuild}
                   fileName={compiled.artifact.fileName}
-                />
-                <Poe2SharePanel
-                  embedded
-                  code={shareCode}
-                  onCodeChange={setShareCode}
-                  onCopy={() => void copyShare()}
-                  onImport={() => void importShare()}
-                  busy={busy}
                 />
                 <Poe2SavedBuildList
                   builds={builds}

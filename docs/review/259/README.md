@@ -19,40 +19,38 @@ directions, this checklist records the new requirement.
 
 Status vocabulary:
 
-- **Verified** — implemented and exercised in the browser or by the specified
-  independent test.
-- **Partial** — some behavior exists; the complete acceptance criterion is not
-  met or evidence is incomplete.
-- **Not implemented** — no adequate implementation/evidence found.
-- **Blocked** — a named external dependency prevents completion.
+- **PASS** — the listed acceptance point has implementation and evidence.
+- **FAIL** — it is incomplete or failed the acceptance point.
+- **BLOCKED** — a named external dependency or missing source prevents a safe
+  completion. Do not treat this as a pass.
 
 ## Consolidated acceptance checklist
 
-| ID | Requirement | Initial status / evidence |
+| ID | Requirement | Status / evidence |
 |---|---|---|
-| C01 | Shared page header, title, filename, layout, and responsive structure; remove separate PoE2 filename input | **Partial** — both use `FilterPageHeader`; PoE2 shows a generated filename rather than an editable filename box. Desktop/mobile builder screenshots captured; full shared layout parity remains incomplete. |
-| C02 | Empty fresh/reset state; mode-triggered defaults; only functional family/ascendancy/meta/verified modes | **Partial** — candidate selection applies defaults; supported mode/catalogue completeness and truthful verified-vs-draft distinction need audit. |
-| C03 | Authoritative PoE2 families and pinned ascendancies; meaningful, distinct rules/priorities; remove DPS from verified selection cards in both games | **Not implemented** — current local PoE2 catalogue is a small fixture and does not establish the requested full catalogue. |
-| C04 | Shared league selector and correct game leagues; preserve stale-data behavior; remove ordinary economy diagnostics | **Partial** — new shared `LeagueSelector.tsx` is used by both pages with matching dimensions, padding and chevron; PoE2 snapshot diagnostics were removed. Runtime interaction and stale-data behavior still need browser checks. |
-| C05 | Shared eight themes, hidden until selected, names only, actual generated styling, persistence and custom-rule overrides | **Partial** — shared `ThemeSelector` now displays names/selection only and PoE2 hides it before a selection. Eight-theme parity is committed; theme persistence, emitted output and custom-rule overrides still need browser verification. |
-| C06 | Shared summary and truthful concise status; relevant counters/download/copy/import/name; no save/folder card or repeated disclaimer in summary | **Partial** — PoE2 summary now includes rules/base counts and one download area; name/copy/import are ordered above folder controls. The summary implementations are still separate. |
-| C07 | Inline and dedicated previews render the same compiled filter/match/style result with diverse representative items | **Partial** — PoE2 inline preview now uses the simulator's parsed sample pool, evaluator conversion, `lootLabelStyle`, and shared label class; unit test confirms shared results/styles. Diverse sample coverage and browser parity remain to verify. |
-| C08 | One shared Save build/folder UI with ordered hierarchy, game-isolated persistence, share/import, save/restore, folder and download | **Partial** — both now use `SaveBuildFields`; PoE2 hierarchy is build name/save, share/import, restore list, then folder/download. Folder panels and saved-build persistence remain game-specific. |
-| C09 | Dirty indicators, navigation cancellation, beforeunload, save/restore clearing, and real dialog testing | **Partial** — browser exercised dirty reset, save, and restore; restore opened the expected confirmation, and successful save cleared dirty state. Navigation cancellation, reload, tab close, and import still need tests. |
-| C10 | Advanced rules collapsed by default/reset; shared disclosure and two-column responsive layout | **Partial** — both use `AdvancedRulesShell`; PoE2 defaults closed, places My rules/test left and locked rules right, and reset keys collapse both panels. Browser expansion was checked; responsive stacking and reset-to-collapsed still need verification. |
-| C11 | Shared capability-based rule editor with game-valid fields, chips/templates, style controls, validation and locked-rule inspection | **Not implemented** — PoE2 editor remains a restricted independent implementation. |
-| C12 | Development-only PoE2 compiler, presets and matcher with meaningful authoritative pinned-data differences; never production-enabled | **Partial** — isolated local candidate compiler exists, but only a small fixture is covered. Production isolation must be retained. |
-| C13 | Clipboard-based Test an item using actual selected filter, matcher, style, visibility, area context and honest unsupported-data feedback | **Partial** — PoE2 pasted-item match is present and manually exercised for one class rule; broader clipboard formats and shared UX are incomplete. |
-| C14 | Shared expandable generated source with filename/counts/copy; bytes identical to download | **Partial** — generated source is shown in PoE2; equality and shared presentation are unverified. |
-| C15 | Shared install instructions with correct game-specific paths, game name and Steam app ID | **Partial** — `InstallInstructions.tsx` is shared by both builders; PoE2 injects application ID 2694490 and game-specific Windows/Linux path constants. Unit coverage passes; OS-specific client paths are not live-client verified. |
-| C16 | Shared simulator layout/components and expanded, diverse, meaningful PoE2 item pool with visible/hidden outcomes | **Partial** — PoE2 uses shared `LootSimulator`; nine clipboard/build-evidenced sample labels are visible in builder and simulator. Matcher tests pass. Current starter rules show all nine, so hidden outcomes remain unavailable. |
-| C17 | Shared rule-derived legend, minimap/style entries, sound/voice preview and configured alert playback on item click | **Partial** — PoE2 now uses shared rule-derived `SoundLegend`; simulator screenshot shows the adapted legend and nine labels. Unit tests cover legend data; browser playback/settings behavior is not verified. |
-| C18 | Shared attractive Behaviour audit with real matcher outcomes, representative samples, search/filter/inspection | **Partial** — PoE2 audit exists; full feature parity and broad sample correctness need review. |
-| C19 | Pin/game isolation/licensing, unverified PoE2 production exclusion, no production download/publish, preserve #233/#234 | **Partial** — production preview returns “Filter candidate unavailable” and “Behaviour audit unavailable”; dev-only candidate controls remain excluded. Game/pin isolation and #233/#234 regression checks still need explicit coverage. |
-| C20 | Verify running server identity, exact routes, real rendered components/interactions, viewport parity, all browser flows and requested screenshot coverage | **Partial** — verified server PID 3894906 runs Vite from this worktree on `127.0.0.1:5175`; exercised builder, simulator and PoE2 audit routes at desktop/mobile sizes. Captures are in `/tmp/opencode/exilefoundry-poe2-filter-v3/`; full required interaction matrix remains incomplete. |
-| C21 | Full tests, typecheck, build, diff check, focused compiler/matcher tests, browser regressions, production exclusion checks | **Partial** — `npm test` passed (1,813 Vitest tests plus 202 Node tests), `npm run typecheck`, `npm run build`, `git diff --check`, focused simulator fixture tests, and production-preview candidate-exclusion checks passed. Full navigation/import/audio and #233/#234 regressions remain. |
-| C22 | Update PR description with implementation summary and checklist; monitor CI; preserve draft/no merge/publish/release | **Partial** — PR description now links this checklist and summarizes tests, caveats and remaining acceptance work. PR remains open/draft; CI `validate` is queued. |
-| C23 | Keep checklist current, preserve prior commits, commit/push completed work, leave verified dev server running, provide direct builder/simulator URLs | **Verified** — commits `837de4b`, `739923a`, and `40750bf` are pushed; PR head is `40750bfd9ba062df17f95d433d15857bce5d0052`. Dev server remains on `127.0.0.1:5175`. Builder: `http://127.0.0.1:5175/poe2-filter.html#game=poe2`; simulator: `http://127.0.0.1:5175/demo.html#game=poe2`. |
+| C01 | Shared page header, title, filename, layout, and responsive structure; remove separate PoE2 filename input | **FAIL** — both use `FilterPageHeader`; PoE2 filename is generated (no separate filename field). Matched selected-state captures exist at desktop/mobile, but page layouts are not yet parity-verified. |
+| C02 | Empty fresh/reset state; mode-triggered defaults; only functional family/ascendancy/meta/verified modes | **FAIL** — fresh state is empty and candidate selection applies defaults, but PoE2 catalogue completeness and mode coverage are not established. |
+| C03 | Authoritative PoE2 families and pinned ascendancies; meaningful, distinct rules/priorities; remove DPS from verified selection cards in both games | **BLOCKED** — local families are gear-focus only; three ascendancy records cite unverified community sources. No authoritative, release-equivalent 0.5.0 catalogue/evidence supports requested coverage. |
+| C04 | Shared league selector and correct game leagues; preserve stale-data behavior; remove ordinary economy diagnostics | **FAIL** — shared selector and game-specific league labels are present; stale-data interaction has not been browser-verified. |
+| C05 | Shared eight themes, hidden until selected, names only, actual generated styling, persistence and custom-rule overrides | **FAIL** — shared name-only selector is present and hidden before selection; persistence, emitted theme output, and custom-rule override behavior lack end-to-end evidence. |
+| C06 | Shared summary and truthful concise status; relevant counters/download/copy/import/name; no save/folder card or repeated disclaimer in summary | **PASS** — shared `PresetSummaryCard` presents PoE2 counts, generated filename, one ownership-validated download, and share/import controls; save/folder UI is outside it. Rendered in matched selected-state screenshots. |
+| C07 | Inline and dedicated previews render the same compiled filter/match/style result with diverse representative items | **FAIL** — PoE2 inline preview uses the simulator sample pool and shared label styling; representative coverage and inline-vs-dedicated browser equivalence remain unverified. |
+| C08 | One shared Save build/folder UI with ordered hierarchy, game-isolated persistence, share/import, save/restore, folder and download | **FAIL** — `SaveBuildPanelShell` and `SaveBuildFields` are shared; game storage/folder adapters remain separate, and all flows have not been browser-tested. |
+| C09 | Dirty indicators, navigation cancellation, beforeunload, save/restore clearing, and real dialog testing | **FAIL** — prior browser run exercised dirty reset/save and restore confirmation; navigation cancellation, reload/tab close, and import flows remain unverified. |
+| C10 | Advanced rules collapsed by default/reset; shared disclosure and two-column responsive layout | **FAIL** — shared shell, default-closed/reset behavior and two-column desktop structure exist; responsive stack/reset interaction lacks current browser evidence. Locked preset inspection is now open by default inside the collapsed parent. |
+| C11 | Shared capability-based rule editor with game-valid fields, chips/templates, style controls, validation and locked-rule inspection | **FAIL** — PoE2 still has an independent restricted editor; shared shell/row actions alone do not satisfy shared editor parity. |
+| C12 | Development-only PoE2 compiler, presets and matcher with meaningful authoritative pinned-data differences; never production-enabled | **BLOCKED** — local candidate compiler is isolated, but candidate evidence does not establish authoritative, 0.5.0 client-valid differences. Production isolation remains required. |
+| C13 | Clipboard-based Test an item using actual selected filter, matcher, style, visibility, area context and honest unsupported-data feedback | **FAIL** — documented English clipboard parsing and candidate matching exist; broad formats and full shared UX/visibility/area behavior are not established. |
+| C14 | Shared expandable generated source with filename/counts/copy; bytes identical to download | **FAIL** — source preview is present and download uses the validated artifact; shared presentation and exact browser-level source/download byte comparison remain unverified. |
+| C15 | Shared install instructions with correct game-specific paths, game name and Steam app ID | **BLOCKED** — shared component and PoE 2 app ID/path hints are implemented and unit-covered; actual OS-specific client paths require live-client confirmation. |
+| C16 | Shared simulator layout/components and expanded, diverse, meaningful PoE2 item pool with visible/hidden outcomes | **BLOCKED** — shared simulator uses nine local sample labels, but current candidate rules show all nine. Hidden/match outcomes require verified rule semantics and data. |
+| C17 | Shared rule-derived legend, minimap/style entries, sound/voice preview and configured alert playback on item click | **FAIL** — shared rule-derived legend is rendered and unit-covered; actual audio/settings playback flow remains unverified in browser. |
+| C18 | Shared attractive Behaviour audit with real matcher outcomes, representative samples, search/filter/inspection | **FAIL** — PoE2 audit exists; full parity and representative matcher coverage are not verified. |
+| C19 | Pin/game isolation/licensing, unverified PoE2 production exclusion, no production download/publish, preserve #233/#234 | **FAIL** — production preview exclusion was previously checked; explicit #233/#234 regressions and full game/pin isolation evidence are still outstanding. |
+| C20 | Verify running server identity, exact routes, real rendered components/interactions, viewport parity, all browser flows and requested screenshot coverage | **FAIL** — builder routes rendered at 1365px and 390px; selected mode and download control worked with no page errors or horizontal overflow. Paired captures are in `/tmp/opencode/exilefoundry-poe2-filter-v3/`; the full interaction matrix remains incomplete. |
+| C21 | Full tests, typecheck, build, diff check, focused compiler/matcher tests, browser regressions, production exclusion checks | **FAIL** — current `npm test` (including 202 Node tests), `npm run typecheck`, `npm run build`, `git diff --check`, and focused UI tests pass. Full browser/audio/navigation and #233/#234 regressions remain. |
+| C22 | Update PR description with implementation summary and checklist; monitor CI; preserve draft/no merge/publish/release | **FAIL** — PR description links the checklist; PR remains draft. Current uncommitted changes have not been pushed and CI for the resulting head has not run. |
+| C23 | Keep checklist current, preserve prior commits, commit/push completed work, leave verified dev server running, provide direct builder/simulator URLs | **FAIL** — prior implementation commits remain pushed and Vite runs at `127.0.0.1:5175`; this acceptance update is uncommitted. Builder: `http://127.0.0.1:5175/poe2-filter.html#game=poe2`; simulator: `http://127.0.0.1:5175/demo.html#game=poe2`. |
 
 ## Superseding decisions recorded
 
@@ -83,6 +81,14 @@ Status vocabulary:
   PoE 1 builder and simulator rendered at mobile width without horizontal
   overflow or page errors. Production preview showed both PoE 2 candidate routes
   unavailable as intended.
+- Latest matched selected-state builder captures at 1365px and 390px are
+  `acceptance-side-by-side-desktop.png` and
+  `acceptance-side-by-side-mobile.png` in that directory. They are comparison
+  evidence, not proof of client-valid PoE 2 syntax or full interaction acceptance.
+- GitHub reports issue #259 as **In progress** in its existing Exile Foundry
+  Project item; no duplicate item or status change was needed. PR #268 remains
+  draft. CI is green for pushed head `20567db`; it must rerun after these local
+  acceptance changes are pushed.
 - The task worktree is
   `/home/gregor/.cache/opencode/worktrees/exilefoundry/issue-259-poe2-filter-v3`.
 - In-progress implementation adds shared league/theme/install/legend presentation,

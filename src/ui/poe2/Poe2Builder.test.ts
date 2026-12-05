@@ -136,7 +136,7 @@ describe('PoE 2 builder UI', () => {
     expect(html).toContain('Witchhunter');
   });
 
-  it('orders the selected summary, preview, full-width save, rules, and generated filter', () => {
+  it('puts download and share controls in the right preset card above the preview', () => {
     const html = render({
       initialState: {
         mode: 'family',
@@ -149,18 +149,22 @@ describe('PoE 2 builder UI', () => {
 
     const summary = html.indexOf('Crossbow');
     const preview = html.indexOf('Open PoE 2 Loot simulator');
-    const save = html.indexOf('Save build and filters folder');
-    const buildName = html.indexOf('aria-label="Build name"');
+    const download = html.indexOf('Download .filter');
     const share = html.indexOf('Copy PoE 2 code');
+    const filename = html.indexOf('In-game filter name');
+    const buildName = html.indexOf('aria-label="Build name"');
+    const save = html.indexOf('Save build and filters folder');
     const folder = html.indexOf('Filters folder');
     const rules = html.indexOf('Advanced rules');
     const generated = html.indexOf('Generated filter');
     expect(summary).toBeGreaterThan(-1);
+    expect(download).toBeGreaterThan(summary);
+    expect(share).toBeGreaterThan(download);
+    expect(filename).toBeGreaterThan(summary);
     expect(preview).toBeGreaterThan(summary);
     expect(save).toBeGreaterThan(preview);
     expect(buildName).toBeGreaterThan(save);
-    expect(share).toBeGreaterThan(buildName);
-    expect(folder).toBeGreaterThan(share);
+    expect(folder).toBeGreaterThan(buildName);
     expect(rules).toBeGreaterThan(save);
     expect(generated).toBeGreaterThan(rules);
     expect(html).toContain('exilefoundry2-crossbow-campaign-soft.filter');
@@ -168,6 +172,7 @@ describe('PoE 2 builder UI', () => {
     expect(html).not.toContain('Saved PoE 2 builds');
     expect(html).not.toContain('Candidate verification details');
     expect(html).not.toContain('does not infer a build from rolled mods');
+    expect(html.match(/Download \.filter/g)).toHaveLength(1);
   });
 
   it('keeps PoE 2 guide routes out of the builder', () => {

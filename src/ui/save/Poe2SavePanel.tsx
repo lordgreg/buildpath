@@ -15,6 +15,7 @@ import {
 } from '../../sync/poe2File.ts';
 import { copyText, downloadFilter } from '../download.ts';
 import { usePoe2FiltersFolder } from './usePoe2FiltersFolder.ts';
+import { SaveBuildPanelShell } from './SaveBuildPanelShell.tsx';
 
 export interface Poe2SavePanelProps {
   /** Produced by the PoE 2 compiler once it has validated the artifact. */
@@ -24,9 +25,29 @@ export interface Poe2SavePanelProps {
   unavailableNote?: string;
   /** Called after a successful folder write. */
   onWritten?: () => void;
-  /** Called after a validated artifact is downloaded. */
-  onDownloaded?: () => void;
   children?: ReactNode;
+}
+
+export function downloadValidatedPoe2Artifact(
+  artifact: ValidatedPoe2Artifact,
+): { ok: boolean; message: string } {
+  const checked = validatePoe2ArtifactOwnership({
+    compiled: artifact.compiled,
+    game: artifact.game,
+    fileName: artifact.fileName,
+    text: artifact.text,
+    appVersion: artifact.appVersion,
+    presetVersion: artifact.presetVersion,
+    formatVersion: artifact.formatVersion,
+  });
+  if (!checked.ok) {
+    return {
+      ok: false,
+      message: `Refused to download ${artifact.fileName}: file validation failed (${checked.reason}).`,
+    };
+  }
+  downloadFilter(checked.artifact.fileName, checked.artifact.text);
+  return { ok: true, message: `Downloaded ${checked.artifact.fileName}.` };
 }
 
 /**
@@ -39,7 +60,6 @@ export default function Poe2SavePanel({
   dirty = false,
   unavailableNote,
   onWritten,
-  onDownloaded,
   children,
 }: Poe2SavePanelProps) {
   const folder = usePoe2FiltersFolder();
@@ -64,26 +84,6 @@ export default function Poe2SavePanel({
               ? `${folder.handle.name} - read/write`
               : folder.handle.name;
 
-  const download = () => {
-    if (!artifact) return;
-    const checked = validatePoe2ArtifactOwnership({
-      compiled: artifact.compiled,
-      game: artifact.game,
-      fileName: artifact.fileName,
-      text: artifact.text,
-      appVersion: artifact.appVersion,
-      presetVersion: artifact.presetVersion,
-      formatVersion: artifact.formatVersion,
-    });
-    if (!checked.ok) {
-      setStatus(`Refused to download ${artifact.fileName}: file validation failed (${checked.reason}).`);
-      return;
-    }
-    downloadFilter(checked.artifact.fileName, checked.artifact.text);
-    setStatus(`Downloaded ${checked.artifact.fileName}.`);
-    onDownloaded?.();
-  };
-
   const write = async () => {
     if (!artifact) return;
     const result = await folder.write(artifact);
@@ -103,18 +103,7 @@ export default function Poe2SavePanel({
   };
 
   return (
-    <details
-      open
-      className="rounded-xl border border-ink-700 bg-ink-800/40 p-4 text-sm"
-    >
-      <summary className="flex cursor-pointer items-center gap-2 text-zinc-200">
-        Save build and filters folder
-        {dirty && (
-          <span className="rounded bg-amber-500/15 px-2 py-0.5 text-[10px] uppercase tracking-wide text-amber-300">
-            unsaved changes
-          </span>
-        )}
-      </summary>
+    <SaveBuildPanelShell dirty={dirty}>
 
       {children}
 
@@ -240,13 +229,6 @@ export default function Poe2SavePanel({
             <div className="mt-2 flex flex-wrap gap-2">
               <button
                 type="button"
-                onClick={download}
-                className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-300"
-              >
-                Download .filter
-              </button>
-              <button
-                type="button"
                 onClick={() => void write()}
                 disabled={!folder.handle || folder.busy}
                 className="rounded border border-ink-600 px-2 py-1 text-[11px] text-zinc-300 disabled:opacity-40"
@@ -313,6 +295,6 @@ export default function Poe2SavePanel({
         <p className="mt-3 text-xs text-zinc-400">{folder.status}</p>
       )}
       {status && <p className="mt-1 text-xs text-zinc-400">{status}</p>}
-    </details>
+    </SaveBuildPanelShell>
   );
 }

@@ -492,7 +492,7 @@ export function Poe2MyRulesPanel({
         </div>
         <div className="min-w-0">
       <section className="mt-5 border-t border-ink-700 pt-4">
-        <details>
+        <details open>
           <summary className="cursor-pointer text-[11px] uppercase tracking-[0.16em] text-zinc-500">
             Locked preset ({presetRules.length})
           </summary>

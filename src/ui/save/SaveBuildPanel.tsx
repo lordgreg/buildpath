@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Rule } from '../../core/filter/types.ts';
 import { SaveBuildFields } from './SaveBuildFields.tsx';
+import { SaveBuildPanelShell } from './SaveBuildPanelShell.tsx';
 import { SITE_NAME } from '../../core/site.ts';
 import { PRESET_VERSION } from '../../meta/index.ts';
 import {
@@ -176,19 +177,7 @@ export default function SaveBuildPanel({
   };
 
   return (
-    <details
-      open
-      className="rounded-xl border border-ink-700 bg-ink-800/40 p-4 text-sm"
-    >
-      <summary className="flex cursor-pointer items-center gap-2 text-zinc-200">
-        Save build and filters folder
-        {dirty && (
-          <span className="rounded bg-amber-500/15 px-2 py-0.5 text-[10px] uppercase tracking-wide text-amber-300">
-            unsaved changes
-          </span>
-        )}
-      </summary>
-
+    <SaveBuildPanelShell dirty={dirty}>
       <SaveBuildFields
         name={nameDraft}
         placeholder={`${autoName} (auto)`}
@@ -540,6 +529,6 @@ export default function SaveBuildPanel({
         <p className="mt-3 text-xs text-zinc-400">{folder.status}</p>
       )}
       {status && <p className="mt-1 text-xs text-zinc-400">{status}</p>}
-    </details>
+    </SaveBuildPanelShell>
   );
 }
