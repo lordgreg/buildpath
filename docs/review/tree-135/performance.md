@@ -119,3 +119,29 @@ All artwork remains local-development-only. The ID map and rendering code are
 safe to commit; restricted export files, sprites, and visual-review captures
 remain outside the repository. Public artwork use still requires the separate
 source/operation rights review in #112.
+
+## Window 1 final pass
+
+- **A17 — sizing:** the PoE 2 renderer now uses the pinned export crop dimensions
+  for node icons and their matching frame overlays. The outer frame dimension
+  also determines the node radius used for connection clipping and pointer
+  targets, so art and interaction geometry scale together. Synthetic sizing
+  tests cover small nodes, notables, keystones and the neutral fallback. Local
+  restricted-art browser captures remain outside the repository at
+  `$HOME/.cache/opencode/exilefoundry/visual-review/window1-2026-12-05-local-art/`.
+- **A18 — route focus:** numbered route entries focus their exact payoff node
+  without changing the selected checkpoint or zoom. Desktop/mobile browser
+  smoke tests passed at 1365×900 and 375×812; focused component tests cover
+  keyboard activation and both game renderers.
+- **A19 — adjacency:** a read-only comparison of the pinned PoB2 geometry with
+  the locally cached official 0.5.0 export found eight edges whose two endpoint
+  IDs exist in both sources but are not adjacent in the official export. There
+  are also fallback-only endpoint IDs, so the comparison does not certify every
+  fallback edge. No edge or authored allocation was changed: publishing
+  topology derived from the local-only export is outside the approved use, and
+  the source-version discrepancy needs owner review before a safe correction.
+  Treat A19 as **unresolved**, not as a completed validation.
+
+The browser smoke updated the neutral PoE 1/PoE 2 screenshots above; no
+restricted artwork is stored in this repository. A production build completed
+without an official-assets route or export files in `dist/`.

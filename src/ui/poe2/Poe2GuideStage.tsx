@@ -701,6 +701,7 @@ export function Poe2StagePanel({
     ascendancy,
     checkpointId: checkpoint?.id,
     fallbackOrder: ascendancyOrder,
+    fallbackNodeIds: checkpoint?.allocatedNodeIds,
   });
   const treeLevel = checkpoint?.pointAccounting?.observedLevel ?? decoded?.level;
   const showComparison = Boolean(comparing && comparison);

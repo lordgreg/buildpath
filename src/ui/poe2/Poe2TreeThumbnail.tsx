@@ -19,6 +19,7 @@ import {
   type Poe2TreeView,
 } from './treeView.ts';
 import { trimConnectionToNodes, TREE_CONNECTION } from '../treeConnectionStyle.ts';
+import { poe2NodeArtworkSize } from './nodeArtworkSize.ts';
 
 interface TreeNodeGeometry {
   id: string;
@@ -591,11 +592,7 @@ export default function Poe2TreeThumbnail({
     const frame = nodeFrameById.get(node.id);
     const radius = Math.max(width, height) *
       (node.keystone ? 0.0028 : node.notable ? 0.0021 : 0.00115);
-    const iconDiameter = frame ? Math.max(frame.width, radius * 2.4) : radius * 2;
-    const frameDiameter = frame?.overlay
-      ? iconDiameter * (frame.overlay.width / frame.width)
-      : iconDiameter;
-    return [node.id, Math.max(iconDiameter, frameDiameter) / 2] as const;
+    return [node.id, poe2NodeArtworkSize(frame, radius).radius] as const;
   })), [positioned, nodeFrameById, width, height]);
   const allocatedOrdinary = positioned.filter((node) =>
     allocated.has(node.id) && !(node.classesStart?.length));
@@ -738,8 +735,9 @@ export default function Poe2TreeThumbnail({
         {positioned.map((node) => {
           const isAllocated = allocated.has(node.id);
           const art = treeArt?.(node.id, isAllocated);
-          const radius = Math.max(width, height) *
+          const fallbackRadius = Math.max(width, height) *
             (node.keystone ? 0.0028 : node.notable ? 0.0021 : 0.00115);
+          const radius = nodeRadiusById.get(node.id) ?? fallbackRadius;
           return (
             <g key={node.id} data-node-id={node.id}>
               {(allocated.has(node.id) || previous.has(node.id)) && isAscendancyNode(node) ? (
@@ -752,7 +750,8 @@ export default function Poe2TreeThumbnail({
                   fill={art ? 'none' : stageFill(node.id)}
                   stroke={weaponStroke(node.id)}
                   strokeDasharray={weaponDash(node.id)}
-                  strokeWidth={Math.max(width, height) * 0.00055}
+                  strokeWidth={1.5}
+                  vectorEffect="non-scaling-stroke"
                 >
                   <title>{describeTreeNode(node, allocated, previous, previousNodes !== undefined, weaponSetByNode)}</title>
                 </rect>
@@ -764,7 +763,8 @@ export default function Poe2TreeThumbnail({
                   fill={art ? 'none' : stageFill(node.id)}
                   stroke={weaponStroke(node.id)}
                   strokeDasharray={weaponDash(node.id)}
-                  strokeWidth={Math.max(width, height) * 0.0004}
+                  strokeWidth={1.5}
+                  vectorEffect="non-scaling-stroke"
                 >
                   <title>{describeTreeNode(node, allocated, previous, previousNodes !== undefined, weaponSetByNode)}</title>
                 </circle>
@@ -891,7 +891,7 @@ export default function Poe2TreeThumbnail({
           if (!frame) continue;
           const centerX = x(node.x!);
           const centerY = y(node.y!);
-          const diameter = Math.max(frame.width, radius * 2.4) * pixelsPerUnit;
+          const diameter = poe2NodeArtworkSize(frame, radius).iconDiameter * pixelsPerUnit;
           if (centerX + diameter / 2 < 0 || centerX - diameter / 2 > canvasSize.width ||
               centerY + diameter / 2 < 0 || centerY - diameter / 2 > canvasSize.height) continue;
           const drawCrop = (
@@ -950,6 +950,7 @@ export default function Poe2TreeThumbnail({
     byId,
     canvasSize,
     nodeRadiusById,
+    poe2NodeArtworkSize,
     passiveEdges,
     previous,
     previousNodes,
