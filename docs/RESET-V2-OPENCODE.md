@@ -1,5 +1,15 @@
 # OpenCode execution prompts — reset v2
 
+## Current execution — Build Generation v3 (2026-12-05)
+
+Supersedes all previous window schedules. #266, #261 and #262 merged; #233/#234 closed, remaining PoE2 client checks transferred to #259.
+
+- Window 1: #69 remaining data/extraction → #112 official local assets under #265 → #122 authentic integration → #135 tree artwork/performance. Own asset registry, extractors and visual renderer; coordinate shared files with Window 2. Public artwork rights separate from local development; no restricted assets in repository, CI or production.
+- Window 2: #267 cross-game runtime migration and #67 essential correctness → #74 Spark v3 reference → owner visual/usability acceptance → #229 existing PoE1 migration → #258 eight approved PoE2 candidates in PLAN-BUILDS.md order. Own schemas, build verification, skills, step navigation, notes and ordered allocation data. No performance GATEs or replacement certification. Three ROOT phases, at least five meaningful substeps, complete snapshots, ordered tree progression, final min-max. Pause catalogue migration/expansion at Spark acceptance, not independent work.
+- Window 3: #259 general/build-specific filters and dedicated PoE2 page. Preserve merged #261/#262; isolated explicitly unverified local candidates permitted, production exact-probe restrictions retained. Actual client verification before PoE2 gold rollout.
+- Fresh sessions, separate worktrees, latest master, existing Luna/DeepSeek Flash routing, autonomous execution, focused PRs, full tests/typecheck/build, relevant browser/oracle checks and CI monitoring. No merge or publication. Continue independent work when blocked; report concrete limitations. Preserve pinned patch and licensing policy.
+
+
 ## Build Generation v3 — binding policy (2026-12-05)
 
 Applies to PoE1 and PoE2. This owner-approved policy supersedes every conflicting GATE, calibrated floor, gate grade, GO/FIX/STOP review and publication requirement in earlier sections and historical plans.
