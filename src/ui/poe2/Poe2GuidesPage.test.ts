@@ -66,7 +66,7 @@ async function flushPromises() {
 }
 
 /** Wait for the asynchronous PoB2 decoder to render, not a fixed CI-dependent delay. */
-async function waitForStageText(host: HTMLElement, expected: string) {
+async function waitForStageText(host: Element, expected: string) {
   for (let attempt = 0; attempt < 60 && !host.textContent?.includes(expected); attempt++) {
     await act(async () => {
       await flushPromises();
