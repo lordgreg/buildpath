@@ -522,6 +522,7 @@ export default function AdvancedRules({
   focusIndex,
   prefill,
   onChange,
+  resetKey,
 }: {
   baseRules: Rule[];
   customRules: Rule[];
@@ -529,6 +530,7 @@ export default function AdvancedRules({
   focusIndex?: number;
   prefill?: RulePrefill;
   onChange: (rules: Rule[]) => void;
+  resetKey?: number;
 }) {
   const [draft, setDraft] = useState<Draft>(() => ({
     ...EMPTY_DRAFT,
@@ -538,6 +540,7 @@ export default function AdvancedRules({
     ...(prefill?.ilvlMin ? { ilvlMin: prefill.ilvlMin } : {}),
   }));
   const [open, setOpen] = usePersistedOpen('advanced-rules-open');
+  const previousResetKey = useRef(resetKey);
   const [search, setSearch] = useState('');
   const [message, setMessage] = useState<string | null>(null);
   const [testText, setTestText] = useState('');
@@ -552,6 +555,13 @@ export default function AdvancedRules({
   );
   const editorRef = useRef<HTMLDivElement>(null);
   const sectionRefs = useRef<Record<string, HTMLDetailsElement | null>>({});
+
+  useEffect(() => {
+    if (previousResetKey.current !== resetKey) {
+      previousResetKey.current = resetKey;
+      setOpen(false);
+    }
+  }, [resetKey, setOpen]);
 
   const scratch = baseRules.some((rule) => rule.id === 'scratch-base');
   const locked = groupRules(

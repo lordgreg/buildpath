@@ -8,6 +8,7 @@ import {
 } from './catalogue.ts';
 import type { Poe2CandidateState } from './candidateState.ts';
 import { ThemeSelector } from '../ThemeSelector.tsx';
+import { LeagueSelector } from '../LeagueSelector.tsx';
 import type { ThemeId } from '../../core/filter/themes.ts';
 
 function cx(...parts: (string | false | undefined)[]): string {
@@ -68,7 +69,6 @@ export function Poe2Controls({
   league = 'current',
   theme = state?.theme ?? 'rarity',
   leagueName = 'Current league',
-  leagueInfo = 'Currency ordering uses the current league snapshot only.',
 }: {
   catalogue: Poe2Catalogue;
   state: Poe2CandidateState | null;
@@ -78,32 +78,23 @@ export function Poe2Controls({
   league?: Poe2CandidateState['league'];
   theme?: ThemeId;
   leagueName?: string;
-  leagueInfo?: string;
 }) {
   const groups = classGroups(catalogue);
   const mode = state?.mode ?? pendingMode;
   return (
     <div className="space-y-7">
-      <section aria-labelledby="poe2-league-heading">
-        <h2
-          id="poe2-league-heading"
-          className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-        >
-          League
-        </h2>
-        <select
-          aria-label="League"
-          value={league}
-          onChange={(event) =>
-            onChange({ league: event.target.value as 'current' | 'standard' })
-          }
-          className="mt-3 w-44 rounded-lg border border-ink-600 bg-ink-800 px-3 py-2 text-sm text-zinc-100 outline-none focus:border-gold-400"
-        >
-          <option value="current">{leagueName}</option>
-          <option value="standard">Standard</option>
-        </select>
-        <p className="mt-2 text-[10px] text-zinc-600">{leagueInfo}</p>
-      </section>
+      <LeagueSelector
+        id="poe2-league"
+        value={league}
+        options={[
+          { id: 'current', name: leagueName },
+          { id: 'standard', name: 'Standard' },
+        ]}
+        onChange={(nextLeague) =>
+          onChange({ league: nextLeague as 'current' | 'standard' })
+        }
+        note="The current league is preselected; Standard is the fallback."
+      />
 
       <section aria-label="Selection mode">
         <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
@@ -298,11 +289,13 @@ export function Poe2Controls({
         </div>
       </section>}
 
-      <ThemeSelector
-        theme={theme ?? 'rarity'}
-        onChange={(nextTheme) => onChange({ theme: nextTheme })}
-        id="poe2-filter-theme"
-      />
+      {state && (
+        <ThemeSelector
+          theme={theme ?? 'rarity'}
+          onChange={(nextTheme) => onChange({ theme: nextTheme })}
+          id="poe2-filter-theme"
+        />
+      )}
 
       {state?.mode === 'ascendancy' && getPoe2Ascendancy(catalogue, state.ascendancyId) && (
         <p className="text-[11px] text-zinc-600">

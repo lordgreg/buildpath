@@ -11,7 +11,7 @@ import {
   playAlertFeedback,
   stopAlertVoice,
 } from './alertSound.ts';
-import { lootLabelStyle, RARITY_COLOR } from './lootLabel.ts';
+import { lootLabelStyle, LOOT_LABEL_CLASS, RARITY_COLOR } from './lootLabel.ts';
 import SoundLegend from './SoundLegend.tsx';
 import SiteHeader from '../SiteHeader.tsx';
 import SiteFooter from '../SiteFooter.tsx';
@@ -365,7 +365,8 @@ export default function LootSimulator({
               style={labelStyle}
               title={`${item.name} - ${game === 'poe2' ? result.shown ? 'candidate match' : 'no candidate match' : result.shown ? 'shown' : 'hidden'}: ${result.reason} - click for the preview cue`}
               className={cx(
-                'demo-label absolute max-w-[min(18rem,70vw)] -translate-x-1/2 -translate-y-1/2 truncate rounded-sm border px-3 py-1 font-serif leading-tight shadow-[0_2px_8px_rgba(0,0,0,0.65)]',
+                'demo-label absolute -translate-x-1/2 -translate-y-1/2',
+                LOOT_LABEL_CLASS,
                 result.shown ? 'opacity-100' : 'border-dashed opacity-35 grayscale',
                 addedIds.includes(item.id) && 'ring-2 ring-gold-400',
               )}

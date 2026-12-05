@@ -13,7 +13,7 @@ import {
 } from './catalogue.ts';
 import { Poe2Controls } from './Poe2Controls.tsx';
 import { DEFAULT_THEME } from '../../core/filter/themes.ts';
-import { POE2_ECONOMY, poe2EconomyFreshness, type Poe2EconomySnapshot } from './economy.ts';
+import { POE2_ECONOMY, type Poe2EconomySnapshot } from './economy.ts';
 import { Poe2MyRulesPanel } from './Poe2MyRulesPanel.tsx';
 import {
   validatePoe2CandidateState,
@@ -31,14 +31,19 @@ import {
 } from './savedBuilds.ts';
 import Poe2SavePanel from '../save/Poe2SavePanel.tsx';
 import { Poe2SharePanel } from './Poe2SharePanel.tsx';
-import { Poe2SavedBuildsPanel } from './Poe2SavedBuildsPanel.tsx';
+import {
+  Poe2SavedBuildList,
+  Poe2SavedBuildsPanel,
+} from './Poe2SavedBuildsPanel.tsx';
 import PresetSummaryCard from '../PresetSummaryCard.tsx';
 import SiteHeader from '../SiteHeader.tsx';
-import { PageHeading } from '../PageHeading.tsx';
+import { FilterPageHeader } from '../FilterPageHeader.tsx';
 import type { Poe2ExportAdapter } from './export.ts';
-import CollapseChevron from '../CollapseChevron.tsx';
 import Poe2CandidatePreview from '../demo/poe2/Poe2CandidatePreview.tsx';
 import FilterPreview from '../FilterPreview.tsx';
+import { APP_VERSION } from '../../version.ts';
+import { detectPlatform } from '../../sync/platform.ts';
+import { InstallInstructions } from '../InstallInstructions.tsx';
 
 export interface Poe2BuilderProps {
   catalogue: Poe2Catalogue;
@@ -80,7 +85,6 @@ export function Poe2Builder({
   presetVersion,
   compile,
   initialRules,
-  now,
   onStateChange,
   buildProfiles = [],
 }: Poe2BuilderProps) {
@@ -100,11 +104,9 @@ export function Poe2Builder({
   const [rules, setRules] = useState<readonly Record<string, unknown>[]>(
     initialRules && initialRules.length > 0 ? initialRules : initialLoaded.rules,
   );
-  const [fileName, setFileName] = useState('');
   const [committed, setCommitted] = useState(() => ({
     state,
     rules: initialRules && initialRules.length > 0 ? initialRules : initialLoaded.rules,
-    fileName: '',
   }));
   const [ruleNotices, setRuleNotices] = useState<readonly string[]>(
     initialRules && initialRules.length > 0
@@ -118,6 +120,7 @@ export function Poe2Builder({
   const [shareCode, setShareCode] = useState('');
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [advancedResetKey, setAdvancedResetKey] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const compiled = useMemo(
@@ -125,19 +128,18 @@ export function Poe2Builder({
       ? compile.compile({
           state,
           rules,
-          ...(fileName.trim() ? { fileName: fileName.trim() } : {}),
         })
       : null,
-    [compile, fileName, rules, state],
+    [compile, rules, state],
   );
   const summary = state
     ? describePoe2Selection(catalogue, state, buildProfiles)
     : null;
   const dirty = state !== null &&
-    JSON.stringify({ state, rules, fileName }) !== JSON.stringify(committed);
+    JSON.stringify({ state, rules }) !== JSON.stringify(committed);
 
   const commitCurrent = () => {
-    setCommitted({ state, rules, fileName });
+    setCommitted({ state, rules });
   };
 
   useEffect(() => {
@@ -154,7 +156,6 @@ export function Poe2Builder({
     setState(next);
     setPendingLeague(next.league ?? 'current');
     setPendingTheme(next.theme ?? DEFAULT_THEME);
-    setFileName('');
     setPendingMode(null);
     const loaded = loadPoe2Rules(next);
     setRules(loaded.rules);
@@ -232,8 +233,8 @@ export function Poe2Builder({
     setPendingLeague(committed.state?.league ?? 'current');
     setPendingTheme(committed.state?.theme ?? DEFAULT_THEME);
     setRules(committed.rules);
-    setFileName(committed.fileName);
     setNotice('Reverted to the last saved filter.');
+    setAdvancedResetKey((key) => key + 1);
     setError(null);
   };
 
@@ -355,59 +356,32 @@ export function Poe2Builder({
     <div className="min-h-dvh">
       <SiteHeader active="filter" game="poe2" />
       <div className="mx-auto flex max-w-6xl flex-col px-5 py-8 pb-28 sm:px-8 sm:py-12 lg:pb-12">
-        <header>
-          <PageHeading
-            eyebrow={
-              <>
-                Path of Exile 2{' '}
-                <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] normal-case tracking-normal text-amber-300">
-                  beta
-                </span>
-              </>
+        <div>
+          <FilterPageHeader
+            game="poe2"
+            version={APP_VERSION}
+            beta
+            dirty={dirty}
+            onReset={resetChanges}
+            description={
+              state
+                ? 'Pick a build one way, tune the phase and strictness, then inspect exactly what the filter will show.'
+                : 'Pick how you want to build a filter, then tune the phase, strictness and theme.'
             }
-            title="Filter builder"
-            description="Choose a filter focus, preview the result, then customize and save your filter."
           />
-          {dirty && (
-            <div className="mt-2 flex flex-wrap items-center gap-3 text-[11px]">
-              <span className="text-amber-300">Unsaved changes</span>
-              <button
-                type="button"
-                onClick={resetChanges}
-                className="text-zinc-400 underline underline-offset-2 hover:text-zinc-200"
-              >
-                Reset changes
-              </button>
-            </div>
+          {state && compiled?.ok && compiled.artifact && (
+            <p className="mt-2 max-w-xl text-[11px] text-zinc-600">
+              Editing{' '}
+              <code className="break-words rounded bg-ink-900/70 px-1.5 py-0.5 text-zinc-400">
+                {compiled.artifact.fileName}
+              </code>
+            </p>
           )}
-        </header>
+        </div>
 
         <main className="mt-6 flex-1 space-y-5">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
             <div className="min-w-0 space-y-5">
-              {state && compiled?.ok && compiled.artifact && (
-                <section aria-labelledby="poe2-filter-filename-label">
-                  <label
-                    id="poe2-filter-filename-label"
-                    htmlFor="poe2-filter-filename"
-                    className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
-                  >
-                    Editing filename
-                  </label>
-                  <input
-                    id="poe2-filter-filename"
-                    aria-label="Editing filename"
-                    value={
-                      fileName ||
-                      compiled.artifact.fileName
-                        .replace(/^exilefoundry2-/, '')
-                        .replace(/\.filter$/, '')
-                    }
-                    onChange={(event) => setFileName(event.target.value)}
-                    className="mt-2 block w-full rounded-lg border border-ink-600 bg-ink-800 px-3 py-2 text-sm text-zinc-100 outline-none focus:border-gold-400"
-                  />
-                </section>
-              )}
               <Poe2Controls
                 catalogue={catalogue}
                 state={state}
@@ -417,11 +391,6 @@ export function Poe2Builder({
                 league={state?.league ?? pendingLeague}
                 theme={state?.theme ?? pendingTheme}
                 leagueName={economy?.league.name ?? 'Current league'}
-                leagueInfo={
-                  economy
-                    ? `${economy.league.name} currency snapshot, ${poe2EconomyFreshness(economy, now).ageLabel}${poe2EconomyFreshness(economy, now).stale ? ' (stale)' : ''}. Standard uses authored order.`
-                    : 'No currency snapshot is available; authored order is used.'
-                }
               />
               {!state && (
                 <p className="rounded-lg border border-ink-700 bg-ink-900/40 px-3 py-2 text-xs leading-relaxed text-zinc-500">
@@ -448,6 +417,18 @@ export function Poe2Builder({
                     <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
                       {catalogue.strictness.find((strictness) => strictness.id === state.strictness)?.name ?? state.strictness}
                     </span>
+                    <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
+                      {compiled.metrics?.ruleCount ?? compiled.rules?.length ?? 0}{' '}
+                      rules
+                    </span>
+                    <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
+                      {compiled.metrics?.baseTypeCount ?? 0} base types
+                    </span>
+                    {rules.length > 0 && (
+                      <span className="rounded-full border border-gold-400/50 px-2 py-0.5 text-gold-300">
+                        {rules.length} My rules
+                      </span>
+                    )}
                   </div>
                   {!compiled.ok && (
                     <div role="alert" className="mt-3 space-y-1 text-xs text-red-300">
@@ -461,7 +442,6 @@ export function Poe2Builder({
               {state && compiled?.ok && compiled.evaluate && (
                 <Poe2CandidatePreview
                   evaluator={compiled.evaluate}
-                  rules={compiled.rules ?? []}
                   href={`./demo.html${encodePoe2CandidateHash(state)}`}
                 />
               )}
@@ -471,30 +451,33 @@ export function Poe2Builder({
           {state && compiled?.ok && compiled.artifact && (
             <>
               <Poe2SavePanel
+                dirty={dirty}
                 artifact={compiled.artifact}
                 onWritten={commitCurrent}
                 onDownloaded={commitCurrent}
               >
-                <div className="mt-4 grid gap-4 lg:grid-cols-2">
-                  <Poe2SharePanel
-                    embedded
-                    code={shareCode}
-                    onCodeChange={setShareCode}
-                    onCopy={() => void copyShare()}
-                    onImport={() => void importShare()}
-                    busy={busy}
-                  />
-                  <Poe2SavedBuildsPanel
-                    builds={builds}
-                    name={buildName}
-                    onNameChange={setBuildName}
-                    onSave={saveBuild}
-                    onLoad={loadBuild}
-                    onDelete={removeBuild}
-                  />
-                </div>
+                <Poe2SavedBuildsPanel
+                  name={buildName}
+                  onNameChange={setBuildName}
+                  onSave={saveBuild}
+                  fileName={compiled.artifact.fileName}
+                />
+                <Poe2SharePanel
+                  embedded
+                  code={shareCode}
+                  onCodeChange={setShareCode}
+                  onCopy={() => void copyShare()}
+                  onImport={() => void importShare()}
+                  busy={busy}
+                />
+                <Poe2SavedBuildList
+                  builds={builds}
+                  onLoad={loadBuild}
+                  onDelete={removeBuild}
+                />
               </Poe2SavePanel>
               <Poe2MyRulesPanel
+                resetKey={advancedResetKey}
                 rules={rules}
                 notices={ruleNotices}
                 onChange={handleRulesChange}
@@ -513,17 +496,11 @@ export function Poe2Builder({
             </>
           )}
 
-          <details className="rounded-xl border border-ink-700 bg-ink-800/40 p-4 text-sm">
-            <summary className="flex cursor-pointer items-center gap-2 text-zinc-200">
-              <CollapseChevron open={false} />
-              How to install
-            </summary>
-            <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-xs leading-relaxed text-zinc-400">
-              <li>Download the candidate file.</li>
-              <li>Place it in the Path of Exile 2 filter folder.</li>
-              <li>Choose it in the game&apos;s Options → UI → Item Filter menu.</li>
-            </ol>
-          </details>
+          <InstallInstructions
+            game="poe2"
+            platform={detectPlatform()}
+            fileName={compiled?.ok ? compiled.artifact?.fileName : undefined}
+          />
 
           {notice && (
             <p role="status" className="text-[11px] text-amber-300">

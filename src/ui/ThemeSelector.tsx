@@ -1,4 +1,4 @@
-import { THEMES, themePreviewColors, type ThemeId } from '../core/filter/themes.ts';
+import { THEMES, type ThemeId } from '../core/filter/themes.ts';
 
 export function ThemeSelector({
   theme,
@@ -44,20 +44,6 @@ export function ThemeSelector({
                 >
                   <span className="text-[10px] leading-none">✓</span>
                 </span>
-              </span>
-              <span className="mt-1 flex gap-1" aria-label={`${option.label} palette preview`}>
-                {themePreviewColors(option.id).map((color, index) => (
-                  <span
-                    key={index}
-                    className="h-2 flex-1 rounded-sm border border-white/10"
-                    style={{
-                      backgroundColor: `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${(color[3] ?? 255) / 255})`,
-                    }}
-                  />
-                ))}
-              </span>
-              <span className="mt-1 block text-[10px] leading-tight text-zinc-500">
-                {option.hint}
               </span>
             </button>
           );

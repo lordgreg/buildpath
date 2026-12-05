@@ -19,6 +19,7 @@ import { usePoe2FiltersFolder } from './usePoe2FiltersFolder.ts';
 export interface Poe2SavePanelProps {
   /** Produced by the PoE 2 compiler once it has validated the artifact. */
   artifact: ValidatedPoe2Artifact | null;
+  dirty?: boolean;
   /** Explains why no validated artifact exists yet. */
   unavailableNote?: string;
   /** Called after a successful folder write. */
@@ -35,6 +36,7 @@ export interface Poe2SavePanelProps {
  */
 export default function Poe2SavePanel({
   artifact,
+  dirty = false,
   unavailableNote,
   onWritten,
   onDownloaded,
@@ -107,11 +109,24 @@ export default function Poe2SavePanel({
     >
       <summary className="flex cursor-pointer items-center gap-2 text-zinc-200">
         Save build and filters folder
-        <span className="rounded-full border border-ink-600 px-2 py-0.5 text-[10px] text-zinc-500">
-          {connection}
-        </span>
+        {dirty && (
+          <span className="rounded bg-amber-500/15 px-2 py-0.5 text-[10px] uppercase tracking-wide text-amber-300">
+            unsaved changes
+          </span>
+        )}
       </summary>
 
+      {children}
+
+      <div className="mt-4 border-t border-ink-700 pt-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-600">
+            Filters folder
+          </h3>
+          <span className="rounded-full border border-ink-600 px-2 py-0.5 text-[10px] text-zinc-600">
+            {connection}
+          </span>
+        </div>
       <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">
         The folder Path of Exile 2 reads for{' '}
         <code className="rounded bg-ink-900 px-1 text-zinc-300">.filter</code>{' '}
@@ -169,8 +184,6 @@ export default function Poe2SavePanel({
         )}
       </div>
 
-      {children}
-
       {!folder.supported && (
         <div className="mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] leading-relaxed text-amber-200">
           <p>
@@ -219,7 +232,7 @@ export default function Poe2SavePanel({
         {artifact ? (
           <>
             <p className="text-[11px] text-zinc-500">
-              Validated file:{' '}
+              Generated file:{' '}
               <span className="break-all text-zinc-300">
                 {artifact.fileName}
               </span>
@@ -295,6 +308,7 @@ export default function Poe2SavePanel({
         </div>
       )}
 
+      </div>
       {folder.status && (
         <p className="mt-3 text-xs text-zinc-400">{folder.status}</p>
       )}

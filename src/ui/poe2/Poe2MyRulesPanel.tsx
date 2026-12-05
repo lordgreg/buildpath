@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { getPoe2Registry, validatePoe2MyRule, validatePoe2MyRules } from './poe2Registry.ts';
 import type { Poe2Rule } from '../../core/filter/poe2/types.ts';
 import AdvancedRulesShell from '../rules/AdvancedRulesShell.tsx';
@@ -22,6 +22,7 @@ export interface Poe2MyRulesPanelProps {
   onClear: () => void;
   presetRules?: readonly Poe2Rule[];
   evaluate?: Poe2Evaluator;
+  resetKey?: number;
 }
 
 function RuleEditor({
@@ -188,15 +189,24 @@ export function Poe2MyRulesPanel({
   onClear,
   presetRules = [],
   evaluate,
+  resetKey,
 }: Poe2MyRulesPanelProps) {
   const registry = getPoe2Registry();
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
   const [adding, setAdding] = useState(false);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
+  const previousResetKey = useRef(resetKey);
   const [presetQuery, setPresetQuery] = useState('');
   const [testText, setTestText] = useState('');
   const [testResult, setTestResult] = useState<string | null>(null);
   const [validationNotice, setValidationNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (previousResetKey.current !== resetKey) {
+      previousResetKey.current = resetKey;
+      setOpen(false);
+    }
+  }, [resetKey]);
 
   const commitRules = (next: readonly Record<string, unknown>[]) => {
     const validation = validatePoe2MyRules(next);
@@ -349,6 +359,8 @@ export function Poe2MyRulesPanel({
           {warning}
         </p>
       ))}
+      <div className="mt-4 grid gap-6 lg:grid-cols-2">
+        <div className="min-w-0 space-y-4">
       <section className="mt-4">
         <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">
           Quick chips
@@ -477,6 +489,8 @@ export function Poe2MyRulesPanel({
         </div>
         {testResult && <p role="status" className="mt-2 text-xs text-zinc-300">{testResult}</p>}
       </section>
+        </div>
+        <div className="min-w-0">
       <section className="mt-5 border-t border-ink-700 pt-4">
         <details>
           <summary className="cursor-pointer text-[11px] uppercase tracking-[0.16em] text-zinc-500">
@@ -504,6 +518,8 @@ export function Poe2MyRulesPanel({
           </ul>
         </details>
       </section>
+        </div>
+      </div>
     </AdvancedRulesShell>
   );
 }

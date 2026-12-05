@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { Rule } from '../../core/filter/types.ts';
+import { SaveBuildFields } from './SaveBuildFields.tsx';
 import { SITE_NAME } from '../../core/site.ts';
 import { PRESET_VERSION } from '../../meta/index.ts';
 import {
@@ -188,38 +189,17 @@ export default function SaveBuildPanel({
         )}
       </summary>
 
-      <div className="mt-3 flex flex-wrap gap-2">
-        <input
-          type="text"
-          aria-label="Build name"
-          value={nameDraft}
-          onChange={(event) => setNameDraft(event.target.value)}
-          onBlur={commitName}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter') {
-              commitName();
-              event.currentTarget.blur();
-            }
-          }}
-          placeholder={`${autoName} (auto)`}
-          className="min-w-0 flex-1 rounded border border-ink-600 bg-ink-800 px-2 py-1.5 text-xs text-zinc-200"
-        />
-        <button
-          type="button"
-          onClick={() => void save()}
-          disabled={busy || folder.busy}
-          className="rounded bg-gold-400 px-3 py-1.5 text-xs font-semibold text-ink-950 disabled:opacity-40"
-        >
-          {busy ? 'Saving…' : activeBuildId ? 'Save as copy' : 'Save build'}
-        </button>
-      </div>
-      <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">
-        Saves the selection and any advanced rules locally. Leave the name empty
-        to use <span className="text-zinc-400">{autoName}</span>.
-      </p>
-      <p className="mt-1 break-words text-[10px] text-zinc-600">
-        Writes <span className="text-zinc-400">{fileName}</span>
-      </p>
+      <SaveBuildFields
+        name={nameDraft}
+        placeholder={`${autoName} (auto)`}
+        onNameChange={setNameDraft}
+        onNameCommit={commitName}
+        onSave={() => void save()}
+        busy={busy || folder.busy}
+        buttonLabel={busy ? 'Saving…' : activeBuildId ? 'Save as copy' : 'Save build'}
+        description={<>Saves the selection and any advanced rules locally. Leave the name empty to use <span className="text-zinc-400">{autoName}</span>.</>}
+        fileName={fileName}
+      />
       {children}
 
       {builds.length > 0 && (

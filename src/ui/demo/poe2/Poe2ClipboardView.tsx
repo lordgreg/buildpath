@@ -2,9 +2,10 @@ import type { PreviewItem, MatchResult, ItemRarity } from '../../../core/preview
 import type { Rule } from '../../../core/filter/types.ts';
 import type { Poe2Rule } from '../../../core/filter/poe2/types.ts';
 import type { Poe2Color, Poe2Shape } from '../../../core/filter/poe2/types.ts';
-import { alertSoundName, playAlertCue } from '../alertSound.ts';
 import { parsePoe2ClipboardText, type Poe2ClipboardItem } from '../../../core/demo/poe2/parse-clipboard.ts';
 import { POE2_SIMULATOR_SAMPLES } from '../../../core/demo/poe2/simulator-samples.ts';
+import SoundLegend from '../SoundLegend.tsx';
+import type { LegendGroup, LegendRow } from '../soundLegend.ts';
 export type {
   Poe2ClipboardResult,
   Poe2ClipboardItem,
@@ -48,7 +49,7 @@ function toPreviewItem(
   };
 }
 
-const SAMPLE_ITEMS: PreviewItem[] = POE2_SIMULATOR_SAMPLES.flatMap((text, index) =>
+export const POE2_SIMULATOR_PREVIEW_ITEMS: PreviewItem[] = POE2_SIMULATOR_SAMPLES.flatMap((text, index) =>
   parsePoe2ClipboardText(text)
     .filter(({ usable }) => usable)
     .flatMap(({ item }) => {
@@ -57,7 +58,7 @@ const SAMPLE_ITEMS: PreviewItem[] = POE2_SIMULATOR_SAMPLES.flatMap((text, index)
     }),
 );
 
-function asPoe2Item(item: PreviewItem): Poe2ClipboardItem {
+export function toPoe2ClipboardItem(item: PreviewItem): Poe2ClipboardItem {
   return {
     className: item.itemClass,
     rarity: item.rarity,
@@ -87,11 +88,11 @@ function asStyle(fields: StyleFields | undefined): Rule['style'] {
   };
 }
 
-function toMatchResult(
+export function poe2PreviewMatchResult(
   evaluator: Poe2Evaluator,
   item: PreviewItem,
 ): MatchResult {
-  const result = evaluator(asPoe2Item(item));
+  const result = evaluator(toPoe2ClipboardItem(item));
   if (result.status !== 'matched') {
     return {
       shown: false,
@@ -152,56 +153,51 @@ export default function Poe2ClipboardView({
       label={label}
       fileName={fileName}
       builderHash={builderHash.replace(/^#/, '')}
-      sampleItems={SAMPLE_ITEMS}
+      sampleItems={POE2_SIMULATOR_PREVIEW_ITEMS}
       parseText={parseText}
-      evaluate={evaluator ? (item) => toMatchResult(evaluator, item) : undefined}
+      evaluate={evaluator ? (item) => poe2PreviewMatchResult(evaluator, item) : undefined}
       ruleDescription={(index) => ruleSummary(rules[index])}
-      legend={<Poe2LootLegend rules={rules} />}
+      legend={<Poe2RuleLegend rules={rules} />}
     />
   );
 }
 
-function Poe2LootLegend({ rules }: { rules: readonly Poe2Rule[] }) {
-  const actionStyles = rules.flatMap(({ styles }) => styles);
-  const counts = new Map<string, number>();
-  for (const style of actionStyles) {
-    const key = `${style.action} ${style.values.join(' ')}`;
-    counts.set(key, (counts.get(key) ?? 0) + 1);
-  }
-  return (
-    <section className="mt-6 rounded-xl border border-ink-700 bg-ink-800/40 p-4">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-300">
-          Candidate style legend
-        </h2>
-        <p className="mt-1 text-[10px] leading-relaxed text-amber-300/80">
-          Style rows summarize the generated candidate only. Their in-game visual,
-          sound and minimap behavior have not been verified. Alert buttons play a
-          local preview cue, not game audio.
-        </p>
-        <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {[...counts].map(([action, count]) => (
-            <li key={action} className="rounded border border-ink-700 bg-ink-900/60 px-3 py-2">
-              <span className="font-mono text-xs text-zinc-200">{action}</span>
-              <span className="ml-2 text-[10px] text-zinc-500">{count} candidate rules</span>
-              {action.startsWith('PlayAlertSound ') && (() => {
-                const sound = Number(action.split(' ')[1]);
-                return Number.isInteger(sound) && (
-                  <button
-                    type="button"
-                    onClick={() => playAlertCue(sound)}
-                    className="ml-2 rounded bg-ink-950 px-1.5 py-0.5 text-[10px] text-gold-300 ring-1 ring-inset ring-ink-600 hover:ring-gold-400"
-                    title="Play the local preview cue; this is not game audio."
-                  >
-                    Preview {alertSoundName(sound)}
-                  </button>
-                );
-              })()}
-            </li>
-          ))}
-          {counts.size === 0 && (
-            <li className="text-xs text-zinc-500">No explicit style arguments in this candidate.</li>
-          )}
-        </ul>
-    </section>
-  );
+function Poe2RuleLegend({ rules }: { rules: readonly Poe2Rule[] }) {
+  const rows: LegendRow[] = rules.flatMap((rule, index) => {
+    const iconStyle = rule.styles.find((style) => style.action === 'MinimapIcon');
+    const soundStyle = rule.styles.find((style) => style.action === 'PlayAlertSound');
+    const effectStyle = rule.styles.find((style) => style.action === 'PlayEffect');
+    if (!iconStyle && !soundStyle && !effectStyle) return [];
+    const conditions = rule.conditions
+      .map(({ condition, operator, value }) => `${condition} ${operator} ${value}`)
+      .join(' AND ');
+    const icons = iconStyle && iconStyle.values[0] !== 0
+      ? [{
+          size: iconStyle.values[0] as 1 | 2,
+          color: iconStyle.values[1] as LegendRow['icons'][number]['color'],
+          shape: iconStyle.values[2] as LegendRow['icons'][number]['shape'],
+        }]
+      : [];
+    const sounds = soundStyle ? [soundStyle.values[0] as number] : [];
+    const details = [
+      effectStyle ? `Effect: ${effectStyle.values[0]}` : null,
+      soundStyle ? `Alert ${soundStyle.values[0]} at volume ${soundStyle.values[1]}` : null,
+      iconStyle
+        ? iconStyle.values[0] === 0
+          ? 'No minimap icon'
+          : `Minimap ${iconStyle.values[0]} ${iconStyle.values[1]} ${iconStyle.values[2]}`
+        : null,
+    ].filter(Boolean);
+    return [{
+      id: `poe2-rule-${index}`,
+      title: `${rule.action}${conditions ? ` · ${conditions}` : ' · catch-all'}`,
+      detail: details.join('; '),
+      icons,
+      sounds,
+    }];
+  });
+  const groups: LegendGroup[] = rows.length > 0
+    ? [{ title: 'PoE 2 filter rules', rows }]
+    : [];
+  return <SoundLegend groups={groups} />;
 }

@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { LOOT_LABEL_CLASS } from './lootLabel.ts';
 
 export interface FilterLootPreviewItem {
   id: string;
@@ -45,7 +46,8 @@ export default function FilterLootPreview({
             <span
               key={item.id}
               className={[
-                'absolute max-w-[8.5rem] -translate-x-1/2 -translate-y-1/2 truncate rounded-sm border px-3 py-1 font-serif leading-tight shadow-[0_2px_8px_rgba(0,0,0,0.65)]',
+                'absolute -translate-x-1/2 -translate-y-1/2',
+                LOOT_LABEL_CLASS,
                 item.shown ? 'opacity-100' : 'border-dashed opacity-35 grayscale',
               ].join(' ')}
               style={{ left: `${x}%`, top: `${y}%`, ...item.style }}
