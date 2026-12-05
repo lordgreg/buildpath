@@ -18,13 +18,12 @@ export type BuildStatus = 'draft' | 'verified' | 'rejected' | 'stale';
  * The list entry `builds.html` and the builder read. Everything here is small:
  * the detailed build lives in its own JSON file (see `Build`).
  */
-/** One checkpoint's result, small enough to ship in the catalogue index. */
+/** One measured build step, small enough to ship in the catalogue index. */
 export interface BuildStepSummary {
   id: string;
-  pass: boolean;
   level: number;
   dps: number;
-  /** Checkpoint band the step inherits, so the catalogue never matches on id. */
+  /** Progression band the step belongs to, when applicable. */
   band?: string;
 }
 
@@ -116,8 +115,8 @@ export interface BuildIndexEntry {
   status: BuildStatus;
   /** Hash of the seed it was compiled from; changes when the seed changes. */
   seedHash: string;
-  /** Gate results per checkpoint, so `builds.html` needs only the index. */
-  gateSteps?: BuildStepSummary[];
+  /** Measured damage per step, so `builds.html` needs only the index. */
+  measurements?: BuildStepSummary[];
   /** Differentiators for the catalogue: SSF, playstyle, measured defence. */
   chips?: BuildChip[];
   /** Editorial 1–10 ratings and the derived medal. */

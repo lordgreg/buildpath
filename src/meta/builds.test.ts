@@ -306,14 +306,14 @@ describe('compiled build seeds', () => {
     }
   });
 
-  it('ships each checkpoint result in the index for the catalogue page', () => {
+  it('ships each measured checkpoint in the index for the catalogue page', () => {
     // `builds.html` must not fetch three detail files to draw three cards.
     const committed = JSON.parse(
       readFileSync(resolve(root, 'src/generated/builds/index.json'), 'utf8'),
     ) as {
       builds: {
         id: string;
-        gateSteps?: { id: string; pass: boolean; level: number; dps: number }[];
+        measurements?: { id: string; level: number; dps: number }[];
       }[];
     };
     for (const entry of committed.builds) {
@@ -324,16 +324,15 @@ describe('compiled build seeds', () => {
         gates?: Record<string, { pass: boolean; level: number; metrics: { dps: number } }>;
       };
       if (!full.gates) {
-        expect(entry.gateSteps, entry.id).toBeUndefined();
+        expect(entry.measurements, entry.id).toBeUndefined();
         continue;
       }
       // The band travels with the index step so the catalogue never matches on
       // a seed-chosen id.
       const bands = new Map(stepsOf(full).map((step) => [step.id, step.band]));
-      expect(entry.gateSteps, entry.id).toEqual(
+      expect(entry.measurements, entry.id).toEqual(
         Object.entries(full.gates).map(([id, gate]) => ({
           id,
-          pass: gate.pass,
           level: gate.level,
           dps: gate.metrics.dps,
           ...(bands.get(id) ? { band: bands.get(id) } : {}),
@@ -1086,30 +1085,7 @@ describe('catalogue chips', () => {
       const labels = entry.chips?.map((chip) => chip.label) ?? [];
       expect(new Set(labels).size, entry.id).toBe(labels.length);
 
-      const build = JSON.parse(
-        readFileSync(resolve(root, `src/generated/builds/${entry.id}.json`), 'utf8'),
-      ) as {
-        steps?: { sub: TestStep[] }[];
-        gates?: Record<
-          string,
-          { pass: boolean; metrics: { maxHit: number; ehp: number; chaosResist: number } }
-        >;
-      };
-      const gateForBand = (band: string) =>
-        build.gates?.[band] ??
-        build.gates?.[
-          stepsOf(build).find((step) => step.measure && step.band === band)?.id ?? ''
-        ];
-      const red = gateForBand('maps-red');
-      const pinnacle = gateForBand('pinnacle');
-      const measuredHc =
-        Boolean(red?.pass && pinnacle?.pass) &&
-        red!.metrics.maxHit >= 10000 &&
-        pinnacle!.metrics.maxHit >= 10000 &&
-        red!.metrics.ehp >= 25000 &&
-        pinnacle!.metrics.ehp >= 30000 &&
-        pinnacle!.metrics.chaosResist >= 75;
-      expect(labels.includes('Hardcore'), `${entry.id} Hardcore`).toBe(measuredHc);
+      expect(labels.includes('Hardcore'), `${entry.id} has no threshold-derived claim`).toBe(false);
       // A legacy high single-target number is carried, not proven: only a
       // signed REVIEWED/VERIFIED record may advertise a Boss killer.
       const opinion = entry.ratingSummary?.singleTarget;

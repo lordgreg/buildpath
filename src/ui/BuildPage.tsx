@@ -298,12 +298,12 @@ function Poe1BuildPage() {
                 {(red || pinnacle) && (
                   <p className="mt-2 text-[11px] text-zinc-500">
                     red maps{' '}
-                    <span className={red?.pass ? 'text-zinc-200' : 'text-rose-300'}>
+                    <span className="text-zinc-200">
                       {red ? `${dps(red.dps)} DPS` : 'not measured'}
                     </span>
                     <span className="mx-1.5 text-zinc-700">·</span>
                     pinnacle{' '}
-                    <span className={pinnacle?.pass ? 'text-zinc-200' : 'text-rose-300'}>
+                    <span className="text-zinc-200">
                       {pinnacle ? `${dps(pinnacle.dps)} DPS` : 'not measured'}
                     </span>
                   </p>
