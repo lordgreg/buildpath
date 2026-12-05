@@ -297,9 +297,8 @@ if (!leagueOpen) {
 // snapshot. `buildCatalogueIndex` owns that computation.
 const index = buildCatalogueIndex(builds);
 
-// The calibration report, the published PoB links and the no-flask validation
-// are evidence, not generated build files: compiling a seed must not delete
-// them. Their own runs own them.
+// Historical calibration/no-flask reports and the published PoB links are
+// evidence, not generated build files: compiling a seed must not delete them.
 const preserved = new Map();
 for (const name of ['calibration.json', 'pob-links.json', 'validation/no-flasks.json']) {
   const path = resolve(outDir, name);

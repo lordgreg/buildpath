@@ -9,7 +9,7 @@
  * claim declares. Editing any of them invalidates the stamp, so the next
  * `builds:build` fails until the axis is reviewed and signed again.
  *
- * Facts resolve against the committed build JSON, because gates and metrics
+ * Facts resolve against the committed build JSON, because measurements and metrics
  * only exist there. Run `npm run builds:build` first when the seed changed.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';

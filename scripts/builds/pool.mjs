@@ -156,11 +156,8 @@ await Promise.all(
   }),
 );
 
-// `verify` writes every report itself; the sharded tasks (`no-flasks`,
-// `calibrate`) need one merge pass before the committed report is whole again.
-// A failed task means its shard is missing, so merging would publish a report
-// that silently omits a build: keep the previous report and let the non-zero
-// exit speak.
+// The pooled `check` task has no merge step; keep the conditional for task
+// definitions that explicitly declare one.
 if (task.after && (task.alwaysAfter || !onlyBuild)) {
   if (failures.length > 0) {
     console.error('pool: merge skipped because a task failed');
