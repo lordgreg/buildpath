@@ -114,5 +114,25 @@ site uses a sized placeholder instead of restricted Path of Exile 2 artwork.
 | GEM-02 | FIXED | Committed colour metadata derived from pinned `Gems.lua`; neutral fallback for unknown gems and a unit test for both paths. |
 | POB-01 | BLOCKED | No published PoB2 paste exists and publishing is outside this draft. The guide offers the exact measured code and states that no external link is available; no URL is fabricated. |
 
+## Ascendancy progression policy
+
+Every two-point Chronomancer award now reaches a major notable:
+
+| Points | Award set | Notable |
+|---:|---|---|
+| 2 | 54194 Cast Speed + 10987 | Now and Again |
+| 4 | 18678 Buff Expiry Rate + 28153 | Phased Form |
+| 6 | 43128 Skill Speed/AoE + 10731 | Quicksand Hourglass |
+| 8 | 50219 Area of Effect + 42035 | Inevitability |
+
+The pinned geometry connects the ascendancy start to each small passive and
+each small passive to its notable, so every pair is a legal two-point branch.
+The focused `ascendancy-progression.test.ts` asserts this order, connectivity
+and the per-checkpoint totals using the committed tree geometry. PoB2
+remeasured all affected states: the first trial rises to 127.015 hit DPS, the
+four-point campaign state raises EHP to 4,006.35, and the level-90 eight-point
+state raises EHP to 6,775.29 with 3,573 physical max hit. No gates or ratings
+were added.
+
 Accepted inventory design and the clearer PoE 2 tree connection lines are
 preserved. POE1-01, POE1-02 and POE1-03 remain separate follow-up work.

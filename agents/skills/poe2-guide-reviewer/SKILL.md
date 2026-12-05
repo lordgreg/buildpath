@@ -74,7 +74,17 @@ verification inputs/report and cited source evidence together.
    and all required metrics. Compare the guide and authored state to the exact
    measured input/report. Fail closed on missing, stale, unresolved or
    mismatched evidence.
-4. **Trace the whole route.** For every checkpoint and transition, verify
+4. **Check ascendancy allocation order.** For every two-point ascendancy
+   reward, require the recorded allocation to reach at least one major
+   ascendancy notable: 2 points → first notable, 4 → second, 6 → third, 8 →
+   fourth. Flag any set spent entirely on minor/path passives as **FIX**; use
+   **STOP** when the claimed order is illegal or unsupported. Verify
+   connectivity, point availability and the order against the pinned tree data
+   and existing progression/verifier tooling. Accept a documented topology
+   exception only with concrete pinned evidence, never an invented route.
+   Check that the guide, ascendancy display, seed, PoB codes and report agree.
+
+5. **Trace the whole route.** For every checkpoint and transition, verify
    stable IDs, predecessor/successor, ordered actions, prerequisites, timing,
    mandatory/optional status, intermediate states, respecs, fallbacks and
    evidence. A valid endpoint does not prove a playable route. Check that
@@ -82,14 +92,14 @@ verification inputs/report and cited source evidence together.
    points are available when claimed. Use the existing progression contract
    and specialized PoE 2 adapter; do not describe bounded checks as complete
    game legality.
-5. **Audit guide claims.** Confirm instructions are actionable and consistent
+6. **Audit guide claims.** Confirm instructions are actionable and consistent
    with the structured artifact. Equipment has a realistic stated acquisition
    mode and fallback or is clearly an assumption. Unknown acquisition,
    quest/vendor timing, point awards, resource behavior or intermediate
    legality that is necessary to play is a blocker, not an implied pass.
    Ratings need their own evidence and human sign-off; do not let ratings
    alter gates or grades.
-6. **Return one decision.** Use the report format below. Do not invent
+7. **Return one decision.** Use the report format below. Do not invent
    replacement numbers or add thresholds. Keep the candidate a draft when a
    hard requirement is not established.
 

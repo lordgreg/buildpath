@@ -127,9 +127,10 @@ code stay available for verification when diagnostics are explicitly enabled.
 
 - **Main/supports:** same modeled Spark 10 group; supports remain conditional
   on actual acquisition.
-- **Tree change:** after the first two-point award set, add **1579 — Cooldown
-  Recovery Rate** and **18678 — Buff Expiry Rate** to the 41-point ordinary
-  tree. The committed route table
+- **Tree change:** after the first two-point award set, add **54194 — Cast
+  Speed** and the major notable **10987 — Now and Again** to the 41-point
+  ordinary tree. Now and Again is the first major ascendancy pickup. The
+  committed route table
   lists Sekhemas floor 1 or seven Trial of Chaos rounds; its minimum area-level
   facts do not prove that either route is available/completed in 0.5.0.
 - **Gear/alternatives:** retain your usable campaign gear. The code repeats the
@@ -137,31 +138,33 @@ code stay available for verification when diagnostics are explicitly enabled.
 - **Requirements/resources:** same modeled 7/7/95 attributes, 1,107 Life,
   353 ES, 75% elemental resistances and 100 unreserved Spirit.
 - **Do:** remain unascended until an eligible trial is completed and the client
-  visibly awards both points. Allocate only the two nodes those points permit.
-  If this trial evidence is missing, skip this model state.
-- **PoB2:** Spark hit DPS 121.285; modeled EHP 2,809.22. This event snapshot
-  differs from checkpoint 3 by two modeled ascendancy allocations; it is not
-  evidence of a particular player's trial completion.
+  visibly awards both points. Spend them on Cast Speed and Now and Again; if
+  this trial evidence is missing, skip this model state.
+- **PoB2:** Spark hit DPS 127.015; modeled EHP 2,809.22. This event snapshot
+  differs from checkpoint 3 by two modeled ascendancy allocations, including a
+  major notable; it is not evidence of a particular player's trial completion.
 
 ### 5. Campaign snapshot — level 42 (`campaign-level-42`)
 
 - **Main/supports:** Spark 10 + Rapid Casting I + Controlled Destruction.
-- **Tree change:** after the second two-point award set, add **43128 — Skill
-  Speed and Area of Effect** and **54194 — Cast Speed**. The committed route
-  table lists Sekhemas floor 2 or four Trial of Chaos rounds for this set.
+- **Tree change:** after the second two-point award set, add **18678 — Buff
+  Expiry Rate** and the major notable **28153 — Phased Form**. Phased Form is
+  the second major ascendancy pickup and the main defensive gain in the
+  campaign. The committed route table lists Sekhemas floor 2 or four Trial of
+  Chaos rounds for this set.
   The level-42 character level is only a calculator scenario, not trial
   availability evidence.
 - **Gear:** the same campaign scenario rares as checkpoint 3. Realistic
   fallback: keep found gear and replace one slot at a time; don't chase those
   names, capped affixes or exact rolls.
 - **Requirements/resources:** Intelligence 95 vs 65 required; Life/ES
-  1,107/353; elemental resistances 75/75/75; mana regeneration/spend 50.8/30.22;
+  1,107/353; elemental resistances 75/75/75; mana regeneration/spend 50.8/29.34;
   Spirit 100 unreserved.
 - **Do:** only copy the measured tree portions actually unlocked in your game.
   Leave unearned ascendancy nodes unallocated; if the point count differs, use
   the client state, not this modeled snapshot.
-- **PoB2:** Spark hit DPS 130.835; modeled EHP 2,809.22; physical maximum hit
-  1,460.
+- **PoB2:** Spark hit DPS 127.015; modeled EHP 4,006.35; physical maximum hit
+  2,086.
 
 ### 6. Campaign-to-maps handoff — level-66 scenario
 (`campaign-to-maps-level-66`)
@@ -170,21 +173,22 @@ code stay available for verification when diagnostics are explicitly enabled.
   No secondary skill is assumed.
 - **Tree change:** spend all 65 ordinary points available by the level-based
   rule. The added connected route covers cast speed, mana sustain, energy
-  shield, projectile chance and lightning penetration; retain four modeled
-  Chronomancer points only if both trial award sets were actually completed.
+  shield, projectile chance and lightning penetration; retain the four modeled
+  Chronomancer points (Now and Again and Phased Form) only if both trial award
+  sets were actually completed.
 - **Gear:** retain campaign gear if it is still usable. Replace items only when
   found and their level/attribute requirements are met. There is no exact
   mapping kit in evidence.
 - **Requirements/resources:** modeled 7/7/95 attributes; Spark 10 needs 65.
   Life/ES 1,409/353; elemental resistances 75/75/75; mana regeneration/spend
-  63.8/30.22; Spirit 100 unreserved.
+  63.8/29.34; Spirit 100 unreserved.
 - **Do:** finish the campaign and enter maps according to what the client
   actually unlocks. Level 66 is only this checkpoint's PoB2 input; no source
   confirms a campaign completion level or first-map requirement. If the
   transition is not yet available, continue the campaign using the prior
   usable setup.
-- **PoB2:** Spark hit DPS 232.9; modeled EHP 3,418.37; physical maximum hit
-  1,762. This is a carried-gear scenario, not a mapping-safety claim.
+- **PoB2:** Spark hit DPS 226.1; modeled EHP 4,788.95; physical maximum hit
+  2,517. This is a carried-gear scenario, not a mapping-safety claim.
 
 ### 7. Endgame base requirement — level 75 and 94 Intelligence
 (`endgame-gear-requirements-level-75`)
@@ -193,8 +197,9 @@ code stay available for verification when diagnostics are explicitly enabled.
   character is below Spark level 20's level-90 gate.
 - **Tree change:** spend all 74 ordinary points available by the level-based
   rule, adding lightning penetration, Overload, attribute support and Energy
-  Shield recoup to the level-66 tree. Keep the four-point ascendancy state only
-  after the second two-point trial award set.
+  Shield recoup to the level-66 tree. Keep the four-point ascendancy state
+  (Now and Again and Phased Form) only after the second two-point trial award
+  set.
 - **Gear:** scenario uses the level-75 Vaal Gloves base and high-roll rares,
   including a Frigid Wand, Intelligence jewellery and Life/resistance armour.
   These are not realistic guaranteed drops. Use any found item meeting its
@@ -203,13 +208,13 @@ code stay available for verification when diagnostics are explicitly enabled.
 - **Requirements/resources:** Vaal Gloves base requires level 75 and 94
   Intelligence in the available export; the modeled character has 172
   Intelligence. Spark 10 needs 65. Life/ES 1,817/474; resistances 75/75/75;
-  mana regeneration/spend 96.7/41.12; Spirit 100 unreserved.
+  mana regeneration/spend 96.7/39.99; Spirit 100 unreserved.
 - **Do:** change one slot at a time. Preserve enough Intelligence for your
   current Spark level and use actual resistances/survival as your check. Do not
   infer that the level-79 item-level profile or any modifier combination is
   obtainable.
-- **PoB2:** Spark hit DPS 322.107; modeled EHP 4,190.26; physical maximum hit
-  2,291.
+- **PoB2:** Spark hit DPS 313.221; modeled EHP 6,170.30; physical maximum hit
+  3,273.
 
 ### 8. Spark level-20 endgame — level 90 (`endgame-level-90`)
 
@@ -218,9 +223,11 @@ code stay available for verification when diagnostics are explicitly enabled.
   gameplay rotation is prescribed.
 - **Tree change:** extend the nested allocation without removing nodes: 89
   ordinary points (the level-based budget at level 90) and eight Chronomancer
-  points after all four two-point trial award sets. The committed source table
-  lists Sekhemas floor 4 for the final award set. Actual completion remains
-  unverified.
+  points after all four two-point trial award sets. The third award set adds
+  Skill Speed/Area of Effect and **Quicksand Hourglass**; the fourth adds Area
+  of Effect and **Inevitability**. Each pair reaches a major notable. The
+  committed source table lists Sekhemas floor 4 for the final award set. Actual
+  completion remains unverified.
 - **Gear:** the exact profile is a strong measurement scenario, not a shopping
   list. Frigid Wand (+3 spell levels, mana regeneration and Intelligence) and
   rare Life/resistance armour/jewellery are illustrative. Use usable found
@@ -231,8 +238,8 @@ code stay available for verification when diagnostics are explicitly enabled.
 - **Do:** make the level-20 gem change only after both requirements are met.
   If Intelligence is short, keep the lower Spark level and replace one
   available item at a time.
-- **PoB2:** Spark hit DPS 1,081.29; modeled EHP 4,613.75; physical maximum hit
-  2,501.
+- **PoB2:** Spark hit DPS 1,081.29; modeled EHP 6,775.29; physical maximum hit
+  3,573.
 
 All measurements above are exact pinned PoB2 outputs for the attached code and
 configuration. They are not gameplay results, thresholds, or proof that

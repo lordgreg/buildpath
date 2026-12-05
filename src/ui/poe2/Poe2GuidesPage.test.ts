@@ -212,7 +212,7 @@ describe('PoE 2 checkpoint evidence rendering', () => {
     expect(stage?.querySelectorAll('[data-tree-label]')).toHaveLength(1);
     expect(stage?.querySelector('[data-tree-label]')?.getAttribute('data-tree-label'))
       .toBe('Level 90 passive tree');
-    expect(stage?.querySelector('[data-tree-label]')?.getAttribute('data-tree-previous')).toContain('1579');
+    expect(stage?.querySelector('[data-tree-label]')?.getAttribute('data-tree-previous')).toContain('10987');
 
     const compareButton = [...stage!.querySelectorAll('button')]
       .find((button) => button.textContent === 'Compare passive tree stages');

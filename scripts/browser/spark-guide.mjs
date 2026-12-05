@@ -394,6 +394,18 @@ async function assertStage(page, stage, index) {
   ).evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-node-id')).sort());
   assert.deepEqual(selectedAscendancyIds, stage.ascendancyNodeIds,
     `Highlighted ascendancy nodes do not match report evidence for ${stage.id}`);
+  const awardOrder = seed.presentation.ascendancyOrder;
+  for (let point = 0; point < stage.ascendancyPoints; point += 2) {
+    const majorId = awardOrder[point + 1];
+    assert(geometryById.get(majorId)?.notable,
+      `Ascendancy pair at ${point + 2} points does not end on a major notable`);
+    const card = page.locator(
+      `[data-ascendancy="Chronomancer"] li[data-node-id="${majorId}"][data-selected="true"]`,
+    );
+    await card.waitFor({ state: 'visible' });
+    assert((await card.innerText()).includes('NOTABLE'),
+      `Ascendancy display does not mark ${majorId} as the notable at ${stage.id}`);
+  }
 
   const thisStep = page.locator('#this-step');
   for (const change of stage.presentation.changes ?? []) {
