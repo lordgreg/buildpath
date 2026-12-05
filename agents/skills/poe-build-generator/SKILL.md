@@ -1,7 +1,23 @@
 ---
 name: poe-build-generator
-description: Generate gate-validated, PoB-measured Path of Exile 1 build plans (ExileFoundry-compatible Markdown plus a machine-readable blueprint) from an archetype, class, ascendancy or playstyle such as "melee + bleed + juggernaut". Covers ascendancy choice, 3 main skills per phase (leveling, maps, pinnacle), supports, 3 passive tree routes, gem and gear swap steps, per-step gates and a 1-10 script-computed grade with a review and improvement loop; in the ExileFoundry repository it also applies the five editorial gameplay-rating axes and their evidence/sign-off contract. Use to create a new plan or to review and improve a step of an existing one. Not for Path of Exile 2, live trade pricing, or single-item evaluation.
+description: Generate practical progression guides using PoB measurements and bounded comparative optimization; no performance gates.
 ---
+
+
+## Build Generation v3 — binding policy (2026-12-05)
+
+Applies to PoE1 and PoE2. This owner-approved policy supersedes every conflicting GATE, calibrated floor, gate grade, GO/FIX/STOP review and publication requirement in earlier sections and historical plans.
+
+- Measure to improve, not to block. Remove performance/progression GATEs and gate-derived scores from active generation, review, compilation and UI. Preserve historical evidence; migrate existing guide advice into prioritized "What to work on next" recommendations.
+- PoB/PoB2 measure actual configurations and compare promising alternative passive routes, supports and equipment at comparable levels, budgets and settings. Select based on intended playstyle, damage (appropriate DPS/DoT/minion metric), life and relevant defenses, cost and usability. Bound experiments to useful alternatives; no exhaustive optimization or mandatory numeric floors.
+- Each meaningful step explains next allocations, skill/support upgrades, attributes, gear priorities, resistances and ascendancy trials. Recommendations are not prerequisites for advancing. Explain actual equip/use prerequisites separately.
+- Retain technical correctness: valid codes, legal connected allocations and point budgets, compatible skills/supports, actual requirements, Spirit/reservation, exact evidence binding, game/patch isolation and honest measurements. Correct demonstrably impossible configurations; mark unknown acquisition facts and offer alternatives. Never fabricate evidence.
+- Review independently once: prioritized concrete correctness findings, optimization suggestions, practical progression and editorial ratings with evidence and uncertainty. No blanket GO/FIX/STOP based on performance or incomplete acquisition research. Fix material errors and remeasure affected configurations.
+- Development and human acceptance may proceed with explicitly labeled uncertainty. Preserve draft isolation, explicit owner publication authorization, licensing, patch pinning and artifact integrity; do not silently publish existing drafts. Publication is not conditional on arbitrary performance floors or exhaustive evidence of every acquisition detail.
+- PoE2 remains 0.5.0 / PoB2 v0.23.1. Preserve Spark Chronomancer and #257 catalogue, major notable per two-point award where legal, accepted UI and viewport behavior.
+- Migration must cover both games' schemas, compiler/verification, scoring, skills, generated data, UI and tests. Do not merely rename gates or add a replacement certification framework. Keep compatibility only as needed for migration; preserve original historical reports. No unrelated asset/filter changes.
+- Until runtime migration is complete, legacy gate enforcement may still exist in code. Do not bypass it by fabricating passing results; complete migration before resuming catalogue generation.
+
 
 # POE Build Generator
 
