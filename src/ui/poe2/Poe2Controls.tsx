@@ -7,6 +7,7 @@ import {
   type Poe2StatePatch,
 } from './catalogue.ts';
 import type { Poe2CandidateState } from './candidateState.ts';
+import { POE2_CANDIDATE_THEMES } from '../../core/filter/poe2/appearance.ts';
 
 function cx(...parts: (string | false | undefined)[]): string {
   return parts.filter(Boolean).join(' ');
@@ -63,17 +64,46 @@ export function Poe2Controls({
   onChange,
   builds = [],
   pendingMode = null,
+  league = 'current',
+  theme = state?.theme ?? 'teal',
+  leagueName = 'Current league',
+  leagueInfo = 'Currency ordering uses the current league snapshot only.',
 }: {
   catalogue: Poe2Catalogue;
   state: Poe2CandidateState | null;
   onChange: (patch: Poe2StatePatch) => void;
   builds?: readonly Poe2BuildFilterOption[];
   pendingMode?: Poe2CandidateState['mode'] | null;
+  league?: Poe2CandidateState['league'];
+  theme?: Poe2CandidateState['theme'];
+  leagueName?: string;
+  leagueInfo?: string;
 }) {
   const groups = classGroups(catalogue);
   const mode = state?.mode ?? pendingMode;
   return (
     <div className="space-y-7">
+      <section aria-labelledby="poe2-league-heading">
+        <h2
+          id="poe2-league-heading"
+          className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+        >
+          League
+        </h2>
+        <select
+          aria-label="League"
+          value={league}
+          onChange={(event) =>
+            onChange({ league: event.target.value as 'current' | 'standard' })
+          }
+          className="mt-3 w-44 rounded-lg border border-ink-600 bg-ink-800 px-3 py-2 text-sm text-zinc-100 outline-none focus:border-gold-400"
+        >
+          <option value="current">{leagueName}</option>
+          <option value="standard">Standard</option>
+        </select>
+        <p className="mt-2 text-[10px] text-zinc-600">{leagueInfo}</p>
+      </section>
+
       <section aria-label="Selection mode">
         <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
           Selection
@@ -132,10 +162,6 @@ export function Poe2Controls({
           >
             1. Ascendancy
           </h2>
-          <p className="mt-2 text-xs leading-relaxed text-zinc-500">
-            These profiles are descriptive beta candidates. Ascendancy
-            availability on the target client is not verified.
-          </p>
           {[...groups.entries()].map(([className, entries]) => (
             <div key={className} className="mt-4">
               <h3 className="mb-2 text-[11px] uppercase tracking-[0.18em] text-zinc-600">
@@ -270,6 +296,42 @@ export function Poe2Controls({
           ))}
         </div>
       </section>}
+
+      <section aria-labelledby="poe2-theme-heading">
+        <h2
+          id="poe2-theme-heading"
+          className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
+        >
+          Theme
+        </h2>
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          {POE2_CANDIDATE_THEMES.map((themeOption) => (
+            <button
+              key={themeOption.id}
+              type="button"
+              aria-pressed={theme === themeOption.id}
+              onClick={() => onChange({ theme: themeOption.id })}
+              className={cx(
+                'rounded-lg border px-3 py-2 text-left text-sm transition-colors',
+                theme === themeOption.id
+                  ? 'border-gold-400 bg-gold-400/10 text-white'
+                  : 'border-ink-700 bg-ink-800/40 text-zinc-300 hover:border-ink-500',
+              )}
+            >
+              <span className="flex items-center gap-2">
+                <span
+                  className="size-3 rounded-full border border-white/30"
+                  style={{ backgroundColor: `rgba(${themeOption.borderColor.join(',')})` }}
+                />
+                {themeOption.label}
+              </span>
+            </button>
+          ))}
+        </div>
+        <p className="mt-2 text-[10px] text-zinc-600">
+          Changes the preset border color using a reviewed probe value.
+        </p>
+      </section>
 
       {state?.mode === 'ascendancy' && getPoe2Ascendancy(catalogue, state.ascendancyId) && (
         <p className="text-[11px] text-zinc-600">

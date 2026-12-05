@@ -8,6 +8,7 @@ import { Poe2Builder } from './Poe2Builder.tsx';
 import { testCatalogue } from './catalogueFixture.ts';
 import type { Poe2EconomySnapshot } from './economy.ts';
 import { defaultPoe2State } from './catalogue.ts';
+import { compileLocalPoe2Filter } from './localCandidate.ts';
 
 const economy: Poe2EconomySnapshot = {
   schemaVersion: 1,
@@ -47,7 +48,7 @@ describe('PoE 2 builder UI', () => {
     expect(html).toContain('beta');
     expect(html).toContain('Nothing is selected yet');
     expect(html).not.toContain('From Scratch / Campaign / Soft');
-    expect(html).not.toContain('Forbidden Rites');
+    expect(html).toContain('aria-label="League"');
     expect(html).not.toContain('Generate candidate filter');
     expect(html).toContain('How to install');
   });
@@ -71,7 +72,7 @@ describe('PoE 2 builder UI', () => {
         }),
       },
     });
-    expect(html).toContain('Candidate preview uses reviewed registry examples');
+    expect(html).toContain('Local candidate preview; not verified for in-game behavior.');
     expect(html).toContain('Open PoE 2 Loot simulator');
     expect(html).not.toContain('Paste clipboard text');
     expect(html).not.toContain('Item Class:');
@@ -128,8 +129,34 @@ describe('PoE 2 builder UI', () => {
       },
     });
     expect(html).toContain('Mercenary / Endgame / Uber');
-    expect(html).toContain('Ascendancy availability on the target client is not verified');
+    expect(html).toContain('Crossbow equipment focus.');
     expect(html).toContain('Witchhunter');
+  });
+
+  it('orders the selected summary, preview, full-width save, rules, and generated filter', () => {
+    const html = render({
+      initialState: {
+        mode: 'family',
+        familyId: 'crossbow',
+        phase: 'campaign',
+        strictness: 'soft',
+      },
+      compile: { compile: compileLocalPoe2Filter },
+    });
+
+    const summary = html.indexOf('Crossbow');
+    const preview = html.indexOf('Open PoE 2 Loot simulator');
+    const save = html.indexOf('Save build and filters folder');
+    const rules = html.indexOf('Advanced rules');
+    const generated = html.indexOf('Generated filter');
+    expect(summary).toBeGreaterThan(-1);
+    expect(preview).toBeGreaterThan(summary);
+    expect(save).toBeGreaterThan(preview);
+    expect(rules).toBeGreaterThan(save);
+    expect(generated).toBeGreaterThan(rules);
+    expect(html).toContain('Editing filename');
+    expect(html).not.toContain('Candidate verification details');
+    expect(html).not.toContain('does not infer a build from rolled mods');
   });
 
   it('keeps PoE 2 guide routes out of the builder', () => {

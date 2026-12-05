@@ -1,6 +1,6 @@
 import catalogue from '../../../generated/poe2/presets.json';
 import economy from '../../../generated/poe2/economy.json';
-import type { Poe2Filter, Poe2Rule, Poe2StyleAction } from './types.ts';
+import type { Poe2Filter, Poe2Rule, Poe2StyleAction, Poe2Theme } from './types.ts';
 
 type PresetPhase = 'campaign' | 'maps' | 'endgame';
 type PresetStrictness = 'soft' | 'strict' | 'uber';
@@ -14,6 +14,8 @@ export type Poe2PresetProfile =
 export type Poe2PresetSelection = Poe2PresetProfile & {
   phase: PresetPhase;
   strictness: PresetStrictness;
+  league?: 'current' | 'standard';
+  theme?: Poe2Theme;
 };
 
 export interface Poe2BuildFilterFocus {
@@ -59,7 +61,16 @@ function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleA
   if (!focus && priority !== 'known-currency-bases') return [];
 
   // Use only arguments from the individual target-client style probes.
-  const styles: Poe2StyleAction[] = [{ action: 'SetBorderColor', values: [0, 240, 190, 255] }];
+  const borderColor =
+    selection.theme === 'green'
+      ? [0, 255, 0, 255] as const
+      : selection.theme === 'blue'
+        ? [0, 0, 255, 255] as const
+        : [0, 240, 190, 255] as const;
+  const styles: Poe2StyleAction[] = [{
+    action: 'SetBorderColor',
+    values: [...borderColor] as [number, number, number, number],
+  }];
   if (focus && selection.strictness !== 'soft') {
     styles.push({ action: 'SetTextColor', values: [0, 240, 190, 255] });
   }
@@ -72,9 +83,9 @@ function stylesFor(priority: string, selection: Poe2PresetSelection): Poe2StyleA
 function orderedBaseTypes(priority: {
   id: string;
   condition?: { baseTypes?: readonly string[] };
-}): string[] {
+}, selection: Poe2PresetSelection): string[] {
   const names = [...(priority.condition?.baseTypes ?? [])];
-  if (priority.id !== 'known-currency-bases') return names;
+  if (priority.id !== 'known-currency-bases' || selection.league === 'standard') return names;
   const tiers = economy.tiers.currency as Record<string, number>;
   return names
     .map((name, index) => ({ name, index, tier: tiers[name] }))
@@ -102,7 +113,7 @@ export function buildPoe2Preset(
   const rules: Poe2Rule[] = [];
   for (const priority of catalogue.visibility.priorities) {
     const classes = priority.familySpecific ? equipment : priority.condition?.classes ?? [];
-    const baseTypes = orderedBaseTypes(priority);
+    const baseTypes = orderedBaseTypes(priority, selection);
     for (const [condition, names] of [
       ['BaseType', baseTypes],
       ['Class', classes],

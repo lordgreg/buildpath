@@ -1,4 +1,15 @@
 import type { Poe2StyleAction } from './types.ts';
+import type { Poe2Theme } from './types.ts';
+
+export const POE2_CANDIDATE_THEMES = [
+  { id: 'teal', label: 'Teal', borderColor: [0, 240, 190, 255] },
+  { id: 'green', label: 'Green', borderColor: [0, 255, 0, 255] },
+  { id: 'blue', label: 'Blue', borderColor: [0, 0, 255, 255] },
+] as const satisfies readonly {
+  id: Poe2Theme;
+  label: string;
+  borderColor: readonly [number, number, number, number];
+}[];
 
 /**
  * Style arguments used by standalone PoE 2 probe fixtures.

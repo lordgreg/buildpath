@@ -147,4 +147,19 @@ describe('PoE 2 candidate state', () => {
     expect(poe2SelectionKey({ mode: 'from-scratch', phase: 'campaign', strictness: 'soft' }))
       .toBe('poe2:from-scratch:from-scratch:campaign:soft');
   });
+
+  it('round-trips explicit league and theme choices in local share state', () => {
+    const state = {
+      mode: 'family' as const,
+      familyId: 'crossbow',
+      phase: 'maps' as const,
+      strictness: 'strict' as const,
+      league: 'standard' as const,
+      theme: 'blue' as const,
+    };
+    const hash = encodePoe2CandidateHash(state);
+    expect(hash).toContain('league=standard&theme=blue');
+    expect(validatePoe2CandidateState(state, catalogue)).toEqual(state);
+    expect(validatePoe2CandidateState({ ...state, theme: 'violet' }, catalogue)).toBeNull();
+  });
 });

@@ -56,6 +56,8 @@ export interface Poe2StatePatch {
   buildId?: string;
   phase?: Poe2Phase;
   strictness?: Poe2Strictness;
+  league?: Poe2CandidateState['league'];
+  theme?: Poe2CandidateState['theme'];
 }
 
 export interface Poe2SelectionSummary {
@@ -68,12 +70,12 @@ export const POE2_MODES = [
   {
     id: 'family',
     label: 'By family',
-    hint: 'Gear focus only; it does not infer a build from rolled mods.',
+    hint: 'Prioritize a weapon and gear family.',
   },
   {
     id: 'ascendancy',
     label: 'By ascendancy',
-    hint: 'Descriptive beta profile; availability is not target-verified.',
+    hint: 'Start from a class profile.',
   },
   {
     id: 'build',
@@ -372,6 +374,8 @@ export function defaultPoe2State(catalogue: Poe2Catalogue): Poe2CandidateState {
     mode: 'from-scratch',
     phase: catalogue.phases[0]?.id ?? 'campaign',
     strictness: catalogue.strictness[0]?.id ?? 'soft',
+    league: 'current',
+    theme: 'teal',
   };
 }
 
@@ -388,17 +392,23 @@ export function updatePoe2State(
   const mode = patch.mode ?? current.mode;
   const phase = patch.phase ?? current.phase;
   const strictness = patch.strictness ?? current.strictness;
+  const league = patch.league ?? current.league;
+  const theme = patch.theme ?? current.theme;
+  const selectionStyle = {
+    ...(league ? { league } : {}),
+    ...(theme ? { theme } : {}),
+  };
 
   let candidate: Record<string, unknown>;
   if (mode === 'from-scratch') {
-    candidate = { mode, phase, strictness };
+    candidate = { mode, phase, strictness, ...selectionStyle };
   } else if (mode === 'family') {
     const familyId =
       patch.familyId ??
       (current.mode === 'family' && getPoe2Family(catalogue, current.familyId)
         ? current.familyId
         : catalogue.families[0]?.id);
-    candidate = { mode, familyId, phase, strictness };
+    candidate = { mode, familyId, phase, strictness, ...selectionStyle };
   } else if (mode === 'ascendancy') {
     const ascendancyId =
       patch.ascendancyId ??
@@ -419,6 +429,7 @@ export function updatePoe2State(
       ...(familyId ? { familyId } : {}),
       phase,
       strictness,
+      ...selectionStyle,
     };
   } else {
     const buildId =
@@ -426,7 +437,7 @@ export function updatePoe2State(
       (current.mode === 'build' && builds.some(({ id }) => id === current.buildId)
         ? current.buildId
         : builds[0]?.id);
-    candidate = { mode, buildId, phase, strictness };
+    candidate = { mode, buildId, phase, strictness, ...selectionStyle };
   }
 
   return validatePoe2CandidateState(candidate, {
@@ -465,8 +476,8 @@ export function describePoe2Selection(
       title: ascendancy?.name ?? state.ascendancyId,
       eyebrow: `${ascendancy?.className ?? 'Ascendancy'} / ${phase} / ${strictness}`,
       summary: family
-        ? `${family.name} focus. Ascendancy availability is not target-verified.`
-        : 'Descriptive beta profile. Ascendancy availability is not target-verified.',
+        ? `${family.name} equipment focus.`
+        : 'Class-based equipment priorities.',
     };
   }
   if (state.mode === 'build') {

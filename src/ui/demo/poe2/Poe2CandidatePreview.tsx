@@ -14,7 +14,7 @@ function toCss(style: StyleFields | undefined): React.CSSProperties {
     color: color(style?.textColor) ?? '#f0d98a',
     backgroundColor: color(style?.backgroundColor) ?? 'rgba(2, 3, 6, 0.92)',
     borderColor: color(style?.borderColor) ?? '#d6ae52',
-    fontSize: `${Math.min(18, Math.max(11, style?.fontSize ?? 13))}px`,
+    fontSize: `${Math.min(28, Math.max(12, style?.fontSize ?? 13))}px`,
   };
 }
 
@@ -29,18 +29,22 @@ export default function Poe2CandidatePreview({
   const items = useMemo(() => {
     const registry = getPoe2Registry();
     const samples = [
-      ...registry.classes.slice(0, 5).map((className) => ({
+      ...registry.classes.map((className) => ({
         id: `class:${className}`,
         label: className,
         item: { className },
       })),
-      ...registry.bases.slice(0, 4).map((baseType) => ({
+      ...registry.bases.map((baseType) => ({
         id: `base:${baseType}`,
         label: baseType,
         item: { baseType },
       })),
     ];
-    return samples.map((sample) => {
+    for (let index = samples.length - 1; index > 0; index -= 1) {
+      const swap = Math.floor(Math.random() * (index + 1));
+      [samples[index], samples[swap]] = [samples[swap]!, samples[index]!];
+    }
+    return samples.slice(0, 9).map((sample) => {
       const result = evaluator(sample.item);
       return {
         id: sample.id,
@@ -53,10 +57,6 @@ export default function Poe2CandidatePreview({
 
   return (
     <div>
-      <p className="mb-2 text-[10px] text-amber-300/80">
-        Candidate preview uses reviewed registry examples and offline matching;
-        game-client behavior is not verified.
-      </p>
       <FilterLootPreview items={items} href={href} gameName="PoE 2" />
     </div>
   );

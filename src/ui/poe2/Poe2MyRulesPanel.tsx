@@ -9,6 +9,7 @@ import {
   type Poe2MyRule,
 } from './poe2RulesModel.ts';
 import type { Poe2Evaluator } from '../demo/poe2/Poe2ClipboardView.tsx';
+import { parsePoe2ClipboardText } from '../../core/demo/poe2/parse-clipboard.ts';
 import {
   POE2_CANDIDATE_APPEARANCES,
   type Poe2CandidateAppearanceId,
@@ -193,8 +194,7 @@ export function Poe2MyRulesPanel({
   const [adding, setAdding] = useState(false);
   const [open, setOpen] = useState(true);
   const [presetQuery, setPresetQuery] = useState('');
-  const [testClass, setTestClass] = useState(registry.classes[0] ?? '');
-  const [testBase, setTestBase] = useState('');
+  const [testText, setTestText] = useState('');
   const [testResult, setTestResult] = useState<string | null>(null);
   const [validationNotice, setValidationNotice] = useState<string | null>(null);
 
@@ -282,6 +282,40 @@ export function Poe2MyRulesPanel({
     commitRules(next);
   };
 
+  const quickRules = [
+    { label: 'Currency', rule: { action: 'Show', Class: 'Stackable Currency' } },
+    { label: 'Skill gems', rule: { action: 'Show', Class: 'Uncut Skill Gems' } },
+    { label: 'Support gems', rule: { action: 'Show', Class: 'Uncut Support Gems' } },
+    { label: 'Waystones', rule: { action: 'Show', Class: 'Waystones' } },
+    { label: 'Gold', rule: { action: 'Show', BaseType: 'Gold' } },
+    { label: 'Divine Orb', rule: { action: 'Show', BaseType: 'Divine Orb' } },
+  ].filter(({ rule }) =>
+    validatePoe2MyRule(rule).ok &&
+    !rules.some((existing) => poe2RuleSignature(existing) === poe2RuleSignature(rule)),
+  );
+  const templates = presetRules
+    .map((rule) => ({ rule, converted: poe2PresetRuleToMyRule(rule) }))
+    .filter((entry) => entry.converted.ok)
+    .slice(0, 6);
+
+  const resultLabel = (result: ReturnType<Poe2Evaluator>) =>
+    result.status === 'matched'
+      ? `${result.action} by candidate rule #${result.index + 1}`
+      : result.status === 'incomplete'
+        ? `Incomplete: ${result.missing.join(', ')}`
+        : `No candidate rule matched: ${result.reason}`;
+
+  const testPastedItem = () => {
+    if (!evaluate) return;
+    const parsed = parsePoe2ClipboardText(testText);
+    const candidate = parsed.find(({ usable }) => usable);
+    if (!candidate) {
+      setTestResult(parsed.flatMap(({ diagnostics }) => diagnostics.map(({ message }) => message)).join(' ') || 'No usable item found.');
+      return;
+    }
+    setTestResult(resultLabel(evaluate(candidate.item)));
+  };
+
   const handleClear = () => {
     onClear();
     setEditingIndex(null);
@@ -315,6 +349,51 @@ export function Poe2MyRulesPanel({
           {warning}
         </p>
       ))}
+      <section className="mt-4">
+        <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">
+          Quick chips
+        </h3>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {quickRules.map(({ label, rule }) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => commitRules([...rules, rule])}
+              className="rounded-full border border-ink-600 px-2.5 py-1 text-[10px] text-zinc-300 hover:border-gold-400/60 hover:text-white"
+            >
+              + {label}
+            </button>
+          ))}
+          {quickRules.length === 0 && (
+            <span className="text-[10px] text-zinc-600">All quick rules are already added.</span>
+          )}
+        </div>
+      </section>
+      {templates.length > 0 && (
+        <section className="mt-4">
+          <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">
+            Templates
+          </h3>
+          <div className="mt-2 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
+            {templates.map(({ rule, converted }, index) => {
+              if (!converted.ok) return null;
+              const label = rule.conditions
+                .map(({ condition, value }) => `${condition}: ${value}`)
+                .join(' · ') || 'Unconditional';
+              return (
+                <button
+                  key={`${index}:${label}`}
+                  type="button"
+                  onClick={() => copyPreset(rule)}
+                  className="rounded border border-ink-700 bg-ink-900/40 px-2 py-1.5 text-left text-[10px] text-zinc-400 hover:border-ink-500 hover:text-zinc-200"
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
       <h3 className="mt-4 text-[11px] uppercase tracking-[0.16em] text-zinc-500">
         My rules ({rules.length})
       </h3>
@@ -374,40 +453,40 @@ export function Poe2MyRulesPanel({
         </>
       )}
       <section className="mt-5 border-t border-ink-700 pt-4">
-        <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">
-          Test a reviewed item
-        </h3>
+        <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">Test an item</h3>
         <p className="mt-1 text-[10px] text-zinc-600">
-          Uses the offline candidate matcher, not clipboard text or game-client behavior.
+          Paste an item copied from the game to test the local candidate rules.
         </p>
-        <div className="mt-2 flex flex-wrap gap-2">
-          <select aria-label="Test item class" value={testClass} onChange={(event) => setTestClass(event.target.value)} className="min-w-36 rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs text-zinc-200">
-            {registry.classes.map((name) => <option key={name}>{name}</option>)}
-          </select>
-          <select aria-label="Test item base type" value={testBase} onChange={(event) => setTestBase(event.target.value)} className="min-w-36 rounded border border-ink-600 bg-ink-800 px-2 py-1 text-xs text-zinc-200">
-            <option value="">Class only</option>
-            {registry.bases.map((name) => <option key={name}>{name}</option>)}
-          </select>
-          <button type="button" disabled={!evaluate} onClick={() => {
-            if (!evaluate) return;
-            const result = evaluate({ className: testClass, ...(testBase ? { baseType: testBase } : {}) });
-            setTestResult(result.status === 'matched'
-              ? `${result.action} by candidate rule #${result.index + 1}`
-              : result.status === 'incomplete'
-                ? `Incomplete: ${result.missing.join(', ')}`
-                : `No candidate rule matched: ${result.reason}`);
-          }} className="rounded border border-ink-600 px-2 py-1 text-xs text-zinc-200 disabled:opacity-40">
-            Test item
+        <textarea
+          aria-label="Paste PoE 2 item text"
+          value={testText}
+          onChange={(event) => setTestText(event.target.value)}
+          placeholder="Paste item text"
+          className="mt-2 h-24 w-full rounded border border-ink-600 bg-ink-950 p-2 font-mono text-[10px] text-zinc-300"
+        />
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            disabled={!evaluate || !testText.trim()}
+            onClick={testPastedItem}
+            className="rounded border border-ink-600 px-2 py-1 text-xs text-zinc-200 disabled:opacity-40"
+          >
+            Test pasted item
           </button>
+          <span className="text-[10px] text-zinc-600">Parser supports documented English clipboard blocks.</span>
         </div>
         {testResult && <p role="status" className="mt-2 text-xs text-zinc-300">{testResult}</p>}
       </section>
       <section className="mt-5 border-t border-ink-700 pt-4">
-        <h3 className="text-[11px] uppercase tracking-[0.16em] text-zinc-500">
-          Locked preset ({presetRules.length})
-        </h3>
-        <input aria-label="Search preset rules" value={presetQuery} onChange={(event) => setPresetQuery(event.target.value)} placeholder="Search preset rules" className="mt-2 w-full rounded border border-ink-600 bg-ink-900 px-2 py-1.5 text-xs text-zinc-200" />
-        <ul className="mt-2 max-h-64 space-y-1 overflow-auto">
+        <details>
+          <summary className="cursor-pointer text-[11px] uppercase tracking-[0.16em] text-zinc-500">
+            Locked preset ({presetRules.length})
+          </summary>
+          <p className="mt-2 text-[10px] text-zinc-600">
+            Read-only rules from the selected PoE 2 preset. Copy adds only exact, supported rules to My rules.
+          </p>
+          <input aria-label="Search preset rules" value={presetQuery} onChange={(event) => setPresetQuery(event.target.value)} placeholder="Search preset rules" className="mt-2 w-full rounded border border-ink-600 bg-ink-900 px-2 py-1.5 text-xs text-zinc-200" />
+          <ul className="mt-2 max-h-64 space-y-1 overflow-auto">
           {matchingPreset.map(({ rule, index }) => {
             const converted = poe2PresetRuleToMyRule(rule);
             const condition = rule.conditions.map(({ condition, value }) => `${condition}: ${value}`).join(' · ') || 'Unconditional rule';
@@ -422,7 +501,8 @@ export function Poe2MyRulesPanel({
               </li>
             );
           })}
-        </ul>
+          </ul>
+        </details>
       </section>
     </AdvancedRulesShell>
   );

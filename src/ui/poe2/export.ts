@@ -11,6 +11,8 @@ export interface Poe2Diagnostic {
 export interface Poe2CompileInput {
   state: Poe2CandidateState;
   rules: readonly Record<string, unknown>[];
+  /** Optional user-edited filename stem; the adapter still validates ownership. */
+  fileName?: string;
 }
 
 export interface Poe2CompileResult {

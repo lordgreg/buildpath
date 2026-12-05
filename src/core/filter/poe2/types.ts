@@ -6,6 +6,7 @@ export type Poe2Color =
 export type Poe2Shape =
   | 'Circle' | 'Diamond' | 'Hexagon' | 'Square' | 'Star'
   | 'Triangle' | 'Kite' | 'Moon' | 'Pentagon'
+export type Poe2Theme = 'teal' | 'green' | 'blue';
 
 export type Poe2Condition =
   | { condition: 'Class' | 'BaseType'; operator: '=='; value: string }

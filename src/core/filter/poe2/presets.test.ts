@@ -68,4 +68,40 @@ describe('PoE 2 starter preset rule composition', () => {
     expect(() => buildPoe2Preset({ ...settings, mode: 'ascendancy', ascendancyId: 'unknown' }))
       .toThrow('Unknown PoE 2 ascendancy');
   });
+
+  it('uses only the selected league economy order and applies the selected theme', () => {
+    const shared = {
+      mode: 'from-scratch' as const,
+      phase: 'campaign' as const,
+      strictness: 'soft' as const,
+    };
+    const current = buildPoe2Preset({ ...shared, league: 'current', theme: 'teal' });
+    const standard = buildPoe2Preset({ ...shared, league: 'standard', theme: 'blue' });
+    const currentCurrency = current.rules
+      .filter(({ conditions }) => conditions[0]?.condition === 'BaseType')
+      .map(({ conditions }) => conditions[0]?.value);
+    const standardCurrency = standard.rules
+      .filter(({ conditions }) => conditions[0]?.condition === 'BaseType')
+      .map(({ conditions }) => conditions[0]?.value);
+    expect(currentCurrency).toEqual([
+      'Gold',
+      'Divine Orb',
+      'Exalted Orb',
+      'Orb of Transmutation',
+    ]);
+    expect(standardCurrency).toEqual([
+      'Gold',
+      'Divine Orb',
+      'Exalted Orb',
+      'Orb of Transmutation',
+    ]);
+    expect(current.rules[1]?.styles).toContainEqual({
+      action: 'SetBorderColor',
+      values: [0, 240, 190, 255],
+    });
+    expect(standard.rules[1]?.styles).toContainEqual({
+      action: 'SetBorderColor',
+      values: [0, 0, 255, 255],
+    });
+  });
 });

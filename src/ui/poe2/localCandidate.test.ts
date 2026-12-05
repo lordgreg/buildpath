@@ -37,6 +37,20 @@ describe('local PoE 2 filter candidate', () => {
     expect(compiled.presetRules?.at(-1)?.conditions).toEqual([]);
   });
 
+  it('sanitizes an edited filename while preserving PoE 2 artifact ownership', () => {
+    const compiled = compileLocalPoe2Filter({
+      state,
+      rules: [],
+      fileName: 'My Favorite Filter',
+    });
+    expect(compiled.ok).toBe(true);
+    if (!compiled.ok) return;
+    expect(compiled.artifact.fileName).toBe(
+      'exilefoundry2-my-favorite-filter.filter',
+    );
+    expect(compiled.artifact.text).toContain('# Game: poe2');
+  });
+
   it('refuses an entire filter when an imported rule is unsupported', () => {
     expect(compileLocalPoe2Filter({
       state,

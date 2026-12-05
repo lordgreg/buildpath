@@ -1,12 +1,16 @@
 import { encodeShare, type SharePayload } from '../../core/share/codec.ts';
+import type { Poe2Theme } from '../../core/filter/poe2/types.ts';
 import { validatePoe2MyRules } from './poe2Registry.ts';
 
 export type Poe2Phase = 'campaign' | 'maps' | 'endgame';
 export type Poe2Strictness = 'soft' | 'strict' | 'uber';
+export type Poe2League = 'current' | 'standard';
 
 interface Poe2StateBase {
   phase: Poe2Phase;
   strictness: Poe2Strictness;
+  league?: Poe2League;
+  theme?: Poe2Theme;
 }
 
 export type Poe2CandidateState =
@@ -49,25 +53,33 @@ export function validatePoe2CandidateState(
   if (!isRecord(value)) return null;
   const { mode, strictness } = value;
   const phase = value.phase === 'leveling' ? 'campaign' : value.phase;
+  const league = value.league;
+  const theme = value.theme;
   if (
     (phase !== 'campaign' && phase !== 'maps' && phase !== 'endgame') ||
-    (strictness !== 'soft' && strictness !== 'strict' && strictness !== 'uber')
+    (strictness !== 'soft' && strictness !== 'strict' && strictness !== 'uber') ||
+    (league !== undefined && league !== 'current' && league !== 'standard') ||
+    (theme !== undefined && theme !== 'teal' && theme !== 'green' && theme !== 'blue')
   ) return null;
+  const presentation: Pick<Poe2StateBase, 'league' | 'theme'> = {
+    ...(league ? { league: league as Poe2League } : {}),
+    ...(theme ? { theme: theme as Poe2Theme } : {}),
+  };
 
-  if (mode === 'from-scratch' && hasOnlyKeys(value, ['mode', 'phase', 'strictness'])) {
-    return { mode, phase, strictness };
+  if (mode === 'from-scratch' && hasOnlyKeys(value, ['mode', 'phase', 'strictness', 'league', 'theme'])) {
+    return { mode, phase, strictness, ...presentation };
   }
   if (
     mode === 'family' &&
-    hasOnlyKeys(value, ['mode', 'familyId', 'phase', 'strictness']) &&
+    hasOnlyKeys(value, ['mode', 'familyId', 'phase', 'strictness', 'league', 'theme']) &&
     typeof value.familyId === 'string' &&
     catalogue.families.includes(value.familyId)
   ) {
-    return { mode, familyId: value.familyId, phase, strictness };
+    return { mode, familyId: value.familyId, phase, strictness, ...presentation };
   }
   if (
     mode === 'ascendancy' &&
-    hasOnlyKeys(value, ['mode', 'ascendancyId', 'familyId', 'phase', 'strictness']) &&
+    hasOnlyKeys(value, ['mode', 'ascendancyId', 'familyId', 'phase', 'strictness', 'league', 'theme']) &&
     typeof value.ascendancyId === 'string' &&
     catalogue.ascendancies.includes(value.ascendancyId) &&
     (value.familyId === undefined ||
@@ -79,15 +91,16 @@ export function validatePoe2CandidateState(
       ...(typeof value.familyId === 'string' ? { familyId: value.familyId } : {}),
       phase,
       strictness,
+      ...presentation,
     };
   }
   if (
     mode === 'build' &&
-    hasOnlyKeys(value, ['mode', 'buildId', 'phase', 'strictness']) &&
+    hasOnlyKeys(value, ['mode', 'buildId', 'phase', 'strictness', 'league', 'theme']) &&
     typeof value.buildId === 'string' &&
     (catalogue.builds ?? []).includes(value.buildId)
   ) {
-    return { mode, buildId: value.buildId, phase, strictness };
+    return { mode, buildId: value.buildId, phase, strictness, ...presentation };
   }
   return null;
 }
@@ -195,6 +208,8 @@ export function encodePoe2CandidateHash(state: Poe2CandidateState): string {
   if (state.mode === 'build') params.set('build', state.buildId);
   params.set('phase', state.phase);
   params.set('strictness', state.strictness);
+  if (state.league) params.set('league', state.league);
+  if (state.theme) params.set('theme', state.theme);
   return `#${params.toString()}`;
 }
 

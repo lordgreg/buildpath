@@ -34,12 +34,13 @@ describe('PoE 2 shared advanced rules panel', () => {
     expect(html).toContain('Advanced rules');
     expect(html).toContain('My rules (1)');
     expect(html).toContain('Crossbows');
-    expect(html).toContain('Test a reviewed item');
+    expect(html).toContain('Test pasted item');
+    expect(html).toContain('Quick chips');
+    expect(html).toContain('Templates');
     expect(html).toContain('Locked preset (2)');
     expect(html).toContain('Search preset rules');
     expect(html).toContain('Legacy notice');
     expect(html).not.toContain('Paste clipboard text');
-    expect(html).not.toContain('Quick chips');
     expect(html).not.toContain('Rarity');
   });
 

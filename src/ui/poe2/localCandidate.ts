@@ -62,6 +62,7 @@ function failure(message: string) {
 export function compileLocalPoe2Filter(input: {
   state: Poe2CandidateState;
   rules: readonly Record<string, unknown>[];
+  fileName?: string;
 }) {
   if (!POE2_LOCAL_CATALOGUE || !POE2_LOCAL_CATALOGUE_IDS) {
     return failure('The PoE 2 starter catalogue could not be loaded.');
@@ -106,7 +107,9 @@ export function compileLocalPoe2Filter(input: {
     appVersion: APP_VERSION,
     formatVersion: POE2_CANDIDATE_FORMAT_VERSION,
     presetVersion: POE2_PRESET_VERSION,
-    fileName: poe2FilterFileName(`${title}-${state.phase}-${state.strictness}`),
+    fileName: poe2FilterFileName(
+      input.fileName?.trim() || `${title}-${state.phase}-${state.strictness}`,
+    ),
     text: prepared.text,
   });
   if (!artifact.ok) return failure(`PoE 2 file validation failed: ${artifact.reason}.`);

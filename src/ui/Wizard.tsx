@@ -79,6 +79,16 @@ import type { Poe2CandidateState } from './poe2/candidateState.ts';
 
 const poe2CandidateModule = '/src/ui/poe2/Poe2WizardCandidate.tsx';
 const Poe2WizardCandidate = lazy(() => import(/* @vite-ignore */ poe2CandidateModule));
+const POE2_CANDIDATE_ROUTE_OPTIONS =
+  POE2_LOCAL_CANDIDATE && POE2_LOCAL_CATALOGUE_IDS
+    ? {
+        enabled: true,
+        catalogue: {
+          ...POE2_LOCAL_CATALOGUE_IDS,
+          builds: ['spark-sorceress-chronomancer-draft'],
+        },
+      }
+    : undefined;
 
 const PHASES: { id: Phase; label: string; hint: string }[] = [
   { id: 'leveling', label: 'Leveling', hint: 'Acts, tightens by area level' },
@@ -1426,19 +1436,7 @@ function Poe1Wizard({
 }
 
 export default function Wizard() {
-  const route = useHashRoute(
-    POE2_LOCAL_CANDIDATE
-      ? {
-          enabled: true,
-          catalogue: POE2_LOCAL_CATALOGUE_IDS
-            ? {
-                ...POE2_LOCAL_CATALOGUE_IDS,
-                builds: ['spark-sorceress-chronomancer-' + 'draft'],
-              }
-            : undefined,
-        }
-      : undefined,
-  );
+  const route = useHashRoute(POE2_CANDIDATE_ROUTE_OPTIONS);
   if (route.status === 'pending') {
     return <main className="min-h-dvh bg-ink-950" aria-busy="true" />;
   }

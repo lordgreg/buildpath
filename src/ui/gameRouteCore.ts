@@ -101,7 +101,7 @@ function directPoe2State(
     !values.has('phase') ||
     !values.has('strictness') ||
     (mode === 'build' ? !values.has('build') : values.has('build')) ||
-    ['skill', 'league', 'theme', 'scratchStart', 'archetype']
+    ['skill', 'scratchStart', 'archetype']
       .some((key) => values.has(key))
   ) return { present: true, invalid: true };
   const state: Record<string, unknown> = {
@@ -109,6 +109,8 @@ function directPoe2State(
     phase: values.get('phase'),
     strictness: values.get('strictness'),
   };
+  if (values.has('league')) state.league = values.get('league');
+  if (values.has('theme')) state.theme = values.get('theme');
   if (values.has('family') || values.has('familyId')) {
     state.familyId = values.get('family') ?? values.get('familyId');
   }

@@ -101,6 +101,8 @@ describe('PoE 2 catalogue', () => {
       mode: 'from-scratch',
       phase: 'campaign',
       strictness: 'soft',
+      league: 'current',
+      theme: 'teal',
     });
 
     const family = updatePoe2State(scratch, { mode: 'family' }, testCatalogue);
@@ -109,6 +111,8 @@ describe('PoE 2 catalogue', () => {
       familyId: 'spear-shield',
       phase: 'campaign',
       strictness: 'soft',
+      league: 'current',
+      theme: 'teal',
     });
 
     const ascendancy = updatePoe2State(
@@ -122,6 +126,8 @@ describe('PoE 2 catalogue', () => {
       familyId: 'crossbow',
       phase: 'endgame',
       strictness: 'soft',
+      league: 'current',
+      theme: 'teal',
     });
 
     expect(
@@ -130,6 +136,8 @@ describe('PoE 2 catalogue', () => {
       mode: 'from-scratch',
       phase: 'endgame',
       strictness: 'soft',
+      league: 'current',
+      theme: 'teal',
     });
   });
 

@@ -23,6 +23,8 @@ export interface Poe2SavePanelProps {
   unavailableNote?: string;
   /** Called after a successful folder write. */
   onWritten?: () => void;
+  /** Called after a validated artifact is downloaded. */
+  onDownloaded?: () => void;
   children?: ReactNode;
 }
 
@@ -35,6 +37,7 @@ export default function Poe2SavePanel({
   artifact,
   unavailableNote,
   onWritten,
+  onDownloaded,
   children,
 }: Poe2SavePanelProps) {
   const folder = usePoe2FiltersFolder();
@@ -76,6 +79,7 @@ export default function Poe2SavePanel({
     }
     downloadFilter(checked.artifact.fileName, checked.artifact.text);
     setStatus(`Downloaded ${checked.artifact.fileName}.`);
+    onDownloaded?.();
   };
 
   const write = async () => {
@@ -109,11 +113,7 @@ export default function Poe2SavePanel({
       </summary>
 
       <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">
-        This unverified candidate is isolated from production filter generation.
-        Test downloaded files in the local development workflow only.
-      </p>
-      <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">
-        Target: the folder Path of Exile 2 reads for{' '}
+        The folder Path of Exile 2 reads for{' '}
         <code className="rounded bg-ink-900 px-1 text-zinc-300">.filter</code>{' '}
         files. The browser learns only the folder name, not its full path, so
         use the game&apos;s Open Folder button to confirm the real location.
