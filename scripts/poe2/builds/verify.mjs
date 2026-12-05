@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { checkExportedCode } from '../pob/check-code.mjs';
 import { contract } from '../pob/oracle.mjs';
 import { loadPoe2TreeSource } from '../tree/geometry-source.mjs';
-import { validateProgression } from '../tree/progression.mjs';
+import { validateAscendancyAwardOrder, validateProgression } from '../tree/progression.mjs';
 import { assessOrdinaryPointLegality, createPointAccounting } from '../tree/points.mjs';
 import { evaluatePoe2Gates } from './gates.mjs';
 import { holdPipelineLock } from '../../builds/lock.mjs';
@@ -42,20 +42,36 @@ export function validateMeasuredTreeEvidence({ file, seed, measuredCheckpoints, 
     allocatedNodeIds: measuredCheckpoints[index]?.allocatedNodeIds,
     weaponSetAssignments: measuredCheckpoints[index]?.weaponSetAssignments,
     respecEvidence: step.respecEvidence,
+    pointAccounting: measuredCheckpoints[index]?.pointAccounting,
   }));
   const result = validateProgression(
     { class: seed.class, ascendancy: seed.ascendancy, orderedCheckpoints },
     treeSource,
   );
   if (!result.valid) throw new Error(`${file}: ${result.errors.join('; ')}`);
+  const ascendancyOrder = seed.presentation?.ascendancyOrder;
+  if (Array.isArray(ascendancyOrder)) {
+    const errors = validateAscendancyAwardOrder({
+      className: seed.class,
+      ascendancy: seed.ascendancy,
+      orderedNodeIds: ascendancyOrder,
+      measuredCheckpoints,
+    }, treeSource);
+    if (errors.length) throw new Error(`${file}: ${errors.join('; ')}`);
+  }
   return result;
 }
 
 // PoB2's source-derived player-progress estimate is not evidence that the game
 // awarded the points needed by a checkpoint. Do not let passing measurements
 // or gates silently turn that unknown into production eligibility.
-export function productionLegalityBlockers(checkpoints) {
+export function productionLegalityBlockers(checkpoints, seed = null) {
   const blockers = [];
+  const hasAscendancyPoints = checkpoints.some((checkpoint) =>
+    (checkpoint.pointAccounting?.counts?.ascendancy ?? 0) > 0);
+  if (hasAscendancyPoints && !Array.isArray(seed?.presentation?.ascendancyOrder)) {
+    blockers.push('ascendancy award order with major-notable milestones is not established');
+  }
   for (const checkpoint of checkpoints) {
     const accounting = checkpoint.pointAccounting;
     if (assessOrdinaryPointLegality(
@@ -220,7 +236,7 @@ export async function verifyPoe2Seeds({
     }
     validateMeasuredTreeEvidence({ file, seed, measuredCheckpoints: checkpoints, treeSource: tree.source });
     if (!draftsOnly) {
-      const blockers = productionLegalityBlockers(checkpoints);
+      const blockers = productionLegalityBlockers(checkpoints, seed);
       if (blockers.length) {
         throw new Error(`${file}: production legality is not established: ${blockers.join('; ')}`);
       }

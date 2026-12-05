@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateProgression } from './progression.mjs';
+import { validateAscendancyAwardOrder, validateProgression } from './progression.mjs';
 import { validateSourceStructure, contract } from './validate.mjs';
 
 const dir = dirname(fileURLToPath(import.meta.url));
@@ -141,4 +141,56 @@ test('rejects duplicate checkpoint IDs and unsupported checkpoint kinds', () => 
   ]), source);
   assert.equal(unsupportedKind.valid, false);
   assert.match(unsupportedKind.errors.join('\n'), /checkpoint early: unsupported kind "authored"/);
+});
+
+test('requires a major ascendancy notable in every authored two-point award', () => {
+  const awardSource = {
+    ...source,
+    nodes: {
+      ...source.nodes,
+      20: { ...source.nodes['20'], ascendancyName: 'Abyssal Lich', notable: false },
+      40: { ...source.nodes['40'], ascendancyName: 'Abyssal Lich', notable: true },
+    },
+    ascendancyPicksByClass: new Map([['Witch', new Map([['Witch3b', new Set(['20', '40'])]])]]),
+  };
+  const measuredCheckpoints = [{
+    id: 'four-points',
+    allocatedNodeIds: ['10', '20', '40'],
+    pointAccounting: { counts: { ascendancy: 2 } },
+  }];
+  assert.deepEqual(validateAscendancyAwardOrder({
+    className: 'Witch',
+    ascendancy: 'Abyssal Lich',
+    orderedNodeIds: ['20', '40'],
+    measuredCheckpoints,
+  }, awardSource), []);
+  assert.match(validateAscendancyAwardOrder({
+    className: 'Witch',
+    ascendancy: 'Abyssal Lich',
+    orderedNodeIds: ['40', '20'],
+    measuredCheckpoints,
+  }, awardSource).join('\n'), /award 1 does not reach a major notable/);
+});
+
+test('rejects an ascendancy checkpoint that does not match an ordered award prefix', () => {
+  const awardSource = {
+    ...source,
+    nodes: {
+      ...source.nodes,
+      20: { ...source.nodes['20'], ascendancyName: 'Abyssal Lich', notable: false },
+      40: { ...source.nodes['40'], ascendancyName: 'Abyssal Lich', notable: true },
+    },
+    ascendancyPicksByClass: new Map([['Witch', new Map([['Witch3b', new Set(['20', '40'])]])]]),
+  };
+  const result = validateAscendancyAwardOrder({
+    className: 'Witch',
+    ascendancy: 'Abyssal Lich',
+    orderedNodeIds: ['20', '40'],
+    measuredCheckpoints: [{
+      id: 'four-points',
+      allocatedNodeIds: ['10', '20'],
+      pointAccounting: { counts: { ascendancy: 2 } },
+    }],
+  }, awardSource);
+  assert.match(result.join('\n'), /does not match the ordered award prefix/);
 });
