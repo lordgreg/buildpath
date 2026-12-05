@@ -208,21 +208,38 @@ export function currencyRules(preset: Preset, phase: Phase): Rule[] {
     });
   }
 
-  // Gold is auto-collected, so hiding a pile only removes the ground label.
-  // Show piles at or above the preset threshold; hide the rest. RePoE does not
-  // ship gold, so "Gold" is a reviewed entry in base-types-extra.json.
-  rules.push({
-    action: 'Show',
-    comment: `Gold - stacks of ${preset.currency.goldMinStack}+`,
-    baseTypes: ['Gold'],
-    stackSize: { min: preset.currency.goldMinStack },
-    styleKind: 'gold',
-    style: {
-      textColor: COLORS.gold,
-      borderColor: COLORS.gold,
-      fontSize: 34,
-    },
-  });
+  // AreaLevel is the only supported way to express these tiers. Do not use
+  // character level: returning to a lower-level area keeps its lower threshold.
+  // RePoE does not ship gold, so "Gold" is reviewed in base-types-extra.json.
+  const goldTiers: {
+    areaLevel: { min: number; max?: number };
+    minStack?: number;
+  }[] = [
+    { areaLevel: { min: 1, max: 10 } },
+    { areaLevel: { min: 11, max: 30 }, minStack: 11 },
+    { areaLevel: { min: 31, max: 60 }, minStack: 21 },
+    { areaLevel: { min: 61, max: 75 }, minStack: 51 },
+    { areaLevel: { min: 76 }, minStack: 251 },
+  ];
+  for (const { areaLevel, minStack } of goldTiers) {
+    rules.push({
+      action: 'Show',
+      comment:
+        minStack === undefined
+          ? 'Gold - all stacks in areas 1-10'
+          : `Gold - stacks of ${minStack}+`,
+      baseTypes: ['Gold'],
+      areaLevel,
+      ...(minStack === undefined ? {} : { stackSize: { min: minStack } }),
+      styleKind: 'gold',
+      style: {
+        textColor: COLORS.gold,
+        borderColor: COLORS.gold,
+        fontSize: 34,
+      },
+    });
+  }
+  // Keep the Gold-only fallback before generic currency and catch-all rules.
   rules.push({
     action: 'Hide',
     comment: 'Gold - small stacks',
