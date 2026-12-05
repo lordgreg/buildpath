@@ -43,6 +43,7 @@ import { PageHeading } from './PageHeading.tsx';
 import CollapseChevron from './CollapseChevron.tsx';
 import { usePersistedOpen } from './usePersistedOpen.ts';
 import ThemePreview from './demo/ThemePreview.tsx';
+import PresetSummaryCard from './PresetSummaryCard.tsx';
 import AdvancedRules, { type RulePrefill } from './rules/AdvancedRules.tsx';
 import SaveBuildPanel from './save/SaveBuildPanel.tsx';
 import ResumePanel from './save/ResumePanel.tsx';
@@ -1193,27 +1194,14 @@ function Poe1Wizard({
 
           {filter && (
           <div className="min-w-0 space-y-6">
-            <section className="relative isolate overflow-hidden rounded-xl border border-gold-400/25 bg-ink-800/70 p-5">
-              {state.mode === 'build' && buildEntry?.status === 'verified' && (
-                <>
-                  <img
-                    src={`${import.meta.env.BASE_URL}builds/${buildEntry.id}.webp`}
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    decoding="async"
-                    className="pointer-events-none absolute inset-0 -z-10 h-full w-full select-none object-cover object-center opacity-25"
-                  />
-                  <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-ink-950/90 via-ink-950/70 to-ink-950/40" />
-                </>
-              )}
-              <p className="text-[11px] uppercase tracking-[0.2em] text-gold-400">
-                {eyebrow}
-              </p>
-              <h2 className="mt-1 text-2xl font-semibold text-white">{title}</h2>
-              <p className="mt-1 text-sm leading-relaxed text-zinc-400">
-                {filter.archetype.summary}
-              </p>
+            <PresetSummaryCard
+              eyebrow={eyebrow}
+              title={title}
+              description={filter.archetype.summary}
+              backgroundImage={state.mode === 'build' && buildEntry?.status === 'verified'
+                ? `${import.meta.env.BASE_URL}builds/${buildEntry.id}.webp`
+                : undefined}
+            >
 
               <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
                 <span className="rounded-full border border-ink-600 px-2 py-0.5 text-zinc-300">
@@ -1312,7 +1300,7 @@ function Poe1Wizard({
                   {filter.fileName.replace(/\.filter$/, '')}
                 </span>
               </p>
-            </section>
+            </PresetSummaryCard>
 
             <ThemePreview rules={filter.rules} hash={wizardHash(state)} />
           </div>

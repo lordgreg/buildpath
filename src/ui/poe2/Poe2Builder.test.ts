@@ -28,18 +28,22 @@ function render(extra: Record<string, unknown> = {}): string {
 }
 
 describe('PoE 2 builder UI', () => {
-  it('shows the beta notice, honest guide state and economy freshness', () => {
+  it('starts without an active selection or generated filter', () => {
     const html = render();
     expect(html).toContain('Path of Exile 2');
     expect(html).toContain('beta');
-    expect(html).toContain('assumed rather than verified');
-    expect(html).toContain('not production-enabled');
-    expect(html).toContain('Path of Exile 2 guides are not available');
-    expect(html).toContain('Forbidden Rites');
-    expect(html).toContain('Currency tiers from poe.ninja');
-    expect(html).toContain('PoE 1 economy data is separate and unchanged');
-    expect(html).toContain('linked-sockets');
-    expect(html).toContain('socket-group');
+    expect(html).toContain('Nothing is selected yet');
+    expect(html).not.toContain('From Scratch / Campaign / Soft');
+    expect(html).not.toContain('Forbidden Rites');
+    expect(html).not.toContain('Generate candidate filter');
+    expect(html).toContain('How to install');
+  });
+
+  it('shows verification details only in expandable technical information', () => {
+    const html = render();
+    expect(html).toContain('beta');
+    expect(html).not.toContain('assumed rather than verified');
+    expect(html).not.toContain('not production-enabled');
     expect(html).not.toContain('build.html');
   });
 
@@ -74,19 +78,9 @@ describe('PoE 2 builder UI', () => {
     expect(html).toContain('Witchhunter');
   });
 
-  it('compiles only through the supplied adapter and saves validated artifacts', () => {
+  it('keeps PoE 2 guide routes out of the builder', () => {
     const html = render();
-    expect(html).toContain('Generate candidate filter');
-    expect(html).toContain(
-      'Compile the PoE 2 filter before downloading or writing it.',
-    );
-    const rejected = render({ compile: { compile: () => ({ ok: false }) } });
-    expect(rejected).toContain('Generate candidate filter');
-  });
-
-  it('does not offer a PoE 2 guide link and states that none are published', () => {
-    const html = render();
-    expect(html).toContain('No PoE 2 guides are published');
+    expect(html).toContain('Path of Exile 2');
     expect(html).not.toContain('build.html');
   });
 });

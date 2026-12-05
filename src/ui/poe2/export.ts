@@ -20,6 +20,8 @@ export interface Poe2CompileResult {
   notices?: readonly string[];
   /** Offline match simulator; never evidence of the game's in-client behavior. */
   evaluate?: Poe2Evaluator;
+  /** Counts derived from the validated candidate rules, when the adapter knows them. */
+  metrics?: { ruleCount: number; baseTypeCount: number };
 }
 
 /**

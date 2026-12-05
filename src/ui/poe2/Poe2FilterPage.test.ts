@@ -19,14 +19,15 @@ describe('dedicated PoE 2 filter page', () => {
     expect(html).not.toContain('Compile filter');
   });
 
-  it('renders the shared builder only when the local candidate flag is enabled', async () => {
+  it('renders the empty shared builder only when the local candidate flag is enabled', async () => {
     vi.stubEnv('VITE_POE2_BETA_CANDIDATE', '1');
     vi.resetModules();
     const { default: Poe2FilterPage } = await import('./Poe2FilterPage.tsx');
     const html = renderToStaticMarkup(createElement(Poe2FilterPage));
 
-    expect(html).toContain('Generate candidate filter');
+    expect(html).toContain('Nothing is selected yet');
+    expect(html).not.toContain('Generate candidate filter');
     expect(html).toContain('Path of Exile 2');
-    expect(html).toContain('not production-enabled');
+    expect(html).toContain('How to install');
   });
 });

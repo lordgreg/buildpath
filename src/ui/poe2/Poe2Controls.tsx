@@ -62,13 +62,16 @@ export function Poe2Controls({
   state,
   onChange,
   builds = [],
+  pendingMode = null,
 }: {
   catalogue: Poe2Catalogue;
-  state: Poe2CandidateState;
+  state: Poe2CandidateState | null;
   onChange: (patch: Poe2StatePatch) => void;
   builds?: readonly Poe2BuildFilterOption[];
+  pendingMode?: Poe2CandidateState['mode'] | null;
 }) {
   const groups = classGroups(catalogue);
+  const mode = state?.mode ?? pendingMode;
   return (
     <div className="space-y-7">
       <section aria-label="Selection mode">
@@ -76,30 +79,30 @@ export function Poe2Controls({
           Selection
         </h2>
         <div className="mt-3 grid gap-2 sm:grid-cols-3" role="tablist">
-          {POE2_MODES.map((mode) => (
+          {POE2_MODES.map((selectionMode) => (
             <button
-              key={mode.id}
+              key={selectionMode.id}
               type="button"
               role="tab"
-              aria-selected={state.mode === mode.id}
-              onClick={() => onChange({ mode: mode.id })}
+              aria-selected={state?.mode === selectionMode.id}
+              onClick={() => onChange({ mode: selectionMode.id })}
               className={cx(
                 'rounded-lg border px-3 py-2.5 text-left transition-colors',
-                state.mode === mode.id
+                mode === selectionMode.id
                   ? 'border-gold-400 bg-gold-400/10'
                   : 'border-ink-700 bg-ink-800/40 hover:border-ink-500',
               )}
             >
-              <span className="block text-sm font-medium text-white">{mode.label}</span>
+              <span className="block text-sm font-medium text-white">{selectionMode.label}</span>
               <span className="mt-0.5 block text-[11px] leading-tight text-zinc-500">
-                {mode.hint}
+                {selectionMode.hint}
               </span>
             </button>
           ))}
         </div>
       </section>
 
-      {state.mode === 'family' && (
+      {mode === 'family' && (
         <section aria-labelledby="poe2-family-heading">
           <h2
             id="poe2-family-heading"
@@ -111,7 +114,7 @@ export function Poe2Controls({
             {catalogue.families.map((family) => (
               <OptionButton
                 key={family.id}
-                selected={family.id === state.familyId}
+                selected={family.id === (state?.mode === 'family' ? state.familyId : undefined)}
                 onClick={() => onChange({ familyId: family.id })}
                 title={family.name}
                 subtitle={family.summary}
@@ -121,7 +124,7 @@ export function Poe2Controls({
         </section>
       )}
 
-      {state.mode === 'ascendancy' && (
+      {mode === 'ascendancy' && (
         <section aria-labelledby="poe2-ascendancy-heading">
           <h2
             id="poe2-ascendancy-heading"
@@ -143,7 +146,7 @@ export function Poe2Controls({
                   <OptionButton
                     key={ascendancy.id}
                     compact
-                    selected={ascendancy.id === state.ascendancyId}
+                    selected={ascendancy.id === (state?.mode === 'ascendancy' ? state.ascendancyId : undefined)}
                     onClick={() => onChange({ ascendancyId: ascendancy.id })}
                     title={ascendancy.name}
                     subtitle={
@@ -156,7 +159,7 @@ export function Poe2Controls({
               </div>
             </div>
           ))}
-          {state.familyId && (
+          {state?.mode === 'ascendancy' && state.familyId && (
             <p className="mt-3 text-xs text-zinc-500">
               Gear focus:{' '}
               <span className="text-zinc-300">
@@ -167,7 +170,7 @@ export function Poe2Controls({
         </section>
       )}
 
-      {state.mode === 'build' && (
+      {mode === 'build' && (
         <section aria-labelledby="poe2-build-heading">
           <h2
             id="poe2-build-heading"
@@ -183,7 +186,7 @@ export function Poe2Controls({
             {builds.map((build) => (
               <OptionButton
                 key={build.id}
-                selected={state.buildId === build.id}
+                selected={state?.mode === 'build' && state.buildId === build.id}
                 onClick={() => onChange({ buildId: build.id })}
                 title={build.name}
                 subtitle={build.summary}
@@ -198,7 +201,7 @@ export function Poe2Controls({
         </section>
       )}
 
-      {state.mode === 'from-scratch' && (
+      {mode === 'from-scratch' && (
         <section aria-labelledby="poe2-scratch-heading">
           <h2
             id="poe2-scratch-heading"
@@ -214,7 +217,7 @@ export function Poe2Controls({
         </section>
       )}
 
-      <section aria-labelledby="poe2-phase-heading">
+      {state && <section aria-labelledby="poe2-phase-heading">
         <h2
           id="poe2-phase-heading"
           className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
@@ -239,9 +242,9 @@ export function Poe2Controls({
             </button>
           ))}
         </div>
-      </section>
+      </section>}
 
-      <section aria-labelledby="poe2-strictness-heading">
+      {state && <section aria-labelledby="poe2-strictness-heading">
         <h2
           id="poe2-strictness-heading"
           className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500"
@@ -266,9 +269,9 @@ export function Poe2Controls({
             </button>
           ))}
         </div>
-      </section>
+      </section>}
 
-      {state.mode === 'ascendancy' && getPoe2Ascendancy(catalogue, state.ascendancyId) && (
+      {state?.mode === 'ascendancy' && getPoe2Ascendancy(catalogue, state.ascendancyId) && (
         <p className="text-[11px] text-zinc-600">
           Strictness changes presentation priority only. It does not add
           unverified thresholds or hide rules.

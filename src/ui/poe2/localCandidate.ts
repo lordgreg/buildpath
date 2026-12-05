@@ -144,5 +144,18 @@ export function compileLocalPoe2Filter(input: {
     return { status: 'matched', action, index: ruleIndex, style };
   };
 
-  return { ok: true as const, artifact: artifact.artifact, notices: prepared.notices, evaluate };
+  const baseTypeCount = new Set(
+    prepared.rules.flatMap((rule) =>
+      rule.conditions
+        .filter(({ condition }) => condition === 'BaseType')
+        .map(({ value }) => value),
+    ),
+  ).size;
+  return {
+    ok: true as const,
+    artifact: artifact.artifact,
+    notices: prepared.notices,
+    evaluate,
+    metrics: { ruleCount: prepared.rules.length, baseTypeCount },
+  };
 }

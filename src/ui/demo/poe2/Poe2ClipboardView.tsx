@@ -142,10 +142,13 @@ function EvaluationResult({ result }: { result: Poe2EvaluationResult | null }) {
       return (
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
-            <span className="text-zinc-500">Hidden (default)</span>
+            <span className="text-zinc-500">No candidate rule matched</span>
             <span className="text-zinc-600">no rule matched</span>
           </div>
-          <p className="text-xs text-zinc-400">{result.reason}</p>
+          <p className="text-xs text-zinc-400">
+            {result.reason} This offline result does not claim how the game
+            client will display the item.
+          </p>
           <div className="flex items-center gap-2">
             <span className="text-zinc-600 text-xs">Style:</span>
             <StyleChip style={undefined} />
