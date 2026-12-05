@@ -6,6 +6,7 @@ import {
   type Poe2DecodedGem,
 } from '../../core/poe2/pob-code.ts';
 import Poe2TreeThumbnail, { Poe2AscendancyPanel } from './Poe2TreeThumbnail.tsx';
+import { ascendancyAllocationView } from './ascendancyAllocationView.ts';
 import { useOfficialTreeArtwork } from '../assets/officialTreeArtwork.ts';
 import Poe2GuideInventory from './Poe2GuideInventory.tsx';
 import Tooltip from '../Tooltip.tsx';
@@ -100,6 +101,8 @@ interface Poe2StagePanelProps {
   requirements?: Poe2BuildArtifact['requirements'];
   ascendancy?: string | null;
   ascendancyOrder?: readonly string[];
+  /** Shared Window 1/Window 2 contract; parsed as unknown to avoid duplicating its type. */
+  ascendancyAllocation?: unknown;
   inflate?: Inflate;
   comparing?: boolean;
   onToggleComparison?: () => void;
@@ -655,7 +658,7 @@ function ThisStep({
  */
 export function Poe2StagePanel({
   step, presentationStep, transition, progression = [step], checkpoint, requirements,
-  ascendancy, ascendancyOrder, inflate, previousNodes, comparing, onToggleComparison,
+  ascendancy, ascendancyOrder, ascendancyAllocation, inflate, previousNodes, comparing, onToggleComparison,
   comparison, stageLabels, anchorId,
 }: Poe2StagePanelProps) {
   const treeArt = useOfficialTreeArtwork('poe2-passive');
@@ -693,6 +696,13 @@ export function Poe2StagePanel({
   // decoded state. That keeps the same tree component mounted while a step's
   // code decodes, so its zoom and pan survive the switch (as in PoE 1).
   const treeNodes = evidenceState === 'ready' ? checkpoint?.allocatedNodeIds : undefined;
+  const allocationView = ascendancyAllocationView({
+    contract: ascendancyAllocation,
+    ascendancy,
+    checkpointId: checkpoint?.id,
+    fallbackOrder: ascendancyOrder,
+    fallbackNodeIds: checkpoint?.allocatedNodeIds,
+  });
   const treeLevel = checkpoint?.pointAccounting?.observedLevel ?? decoded?.level;
   const showComparison = Boolean(comparing && comparison);
   const hasTree = showComparison || Boolean(treeNodes?.length);
@@ -840,8 +850,10 @@ export function Poe2StagePanel({
               <div className="mt-3">
                 <Poe2AscendancyPanel
                   ascendancy={ascendancy}
-                  selectedNodeIds={checkpoint?.allocatedNodeIds}
-                  order={ascendancyOrder}
+                  checkpointId={checkpoint?.id}
+                  selectedNodeIds={allocationView.allocatedNodeIds}
+                  order={allocationView.order}
+                  awardAvailability={allocationView.awardAvailability}
                   pointCap={POE2_ASCENDANCY_POINT_CAP}
                 />
               </div>
