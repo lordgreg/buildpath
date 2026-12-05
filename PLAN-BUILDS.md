@@ -5,7 +5,7 @@
 This section supersedes conflicting PoE 2 phased delivery and broad calibration requirements below; existing PoE 1 calibrated gates, completed work, and release safeguards remain unchanged.
 
 - KISS: reuse existing shared UI, game adapters, extractors, workflows, schemas and validators. Implement the smallest complete slice tied to its issue. Do not create a separate skill-document validator or speculative framework.
-- Remaining work: #71 shared website/navigation, #69 game data/lifecycle, #70 generator/reviewer, #67 essential correctness, #74 one complete first guide; #112 permitted assets, #122 asset UI, #135 tree visuals/performance. Website/filter work need not wait for guide publication.
+- Completed: #70 generator/reviewer and #71 shared website/navigation. Remaining: #69 game data/lifecycle, #67 essential correctness, #74 first production guide, #258 catalogue expansion, #259 filters/page, #112 permitted assets, #122 asset UI, #135 tree visuals/performance, #233/#234 filter fixes.
 - Pin PoE 2 to 0.5.0 / PoB2 v0.23.1 until explicit new patch approval and validation. Spark is a local development fixture, never automatically promoted.
 - Use meaningful major checkpoints and transition instructions, stable IDs, exact PoB inputs/measurements, realistic level, gear, gem/support, attributes, Spirit, tree connectivity, ordinary/ascendancy/weapon-set/quest points and respec evidence. Critical unknowns block production. No invented metrics or availability. Broad threshold calibration and comparative route experiments are deferred (#68); do not weaken existing hard verification, signing or publication gates.
 - One independent guide review with GO/FIX/STOP; fix material findings and recheck affected evidence, not repetitive review cycles. Keep rating policy and editorial ratings separate from measured facts.
@@ -13,10 +13,18 @@ This section supersedes conflicting PoE 2 phased delivery and broad calibration 
 - Use only source-specific permitted assets; retain licensing gate and provenance. No game resource extraction or competitor scraping.
 - Optional orchestration: only when genuinely useful, split independent tasks with clear file ownership, one integrator and one verification pass. Do not duplicate work or spawn review loops.
 
+## Approved overnight execution (2026-12-05)
+
+- Window 1: #69 game data/lifecycle → #112 permitted assets → #122 asset UI (P0) → #135 tree visuals (P1). Own extractors, refresh workflows, registry and asset UI. Preserve #255 tooltips and #251 viewport/performance. Rights per operation; no unauthorized artwork or automated GGG API calls.
+- Window 2: #67 essential validation → #74 Spark Chronomancer release candidate → #258 eight additional drafts in PLAN-BUILDS.md priority order. Own validators, PoB2, skills, seeds and guide evidence. #70/#71 completed; reuse them. Critical unknowns block production; draft work continues independently. No patch upgrade or broad calibration.
+- Window 3: #233 gem icons → #234 gold thresholds → #259 general/build-specific filters and dedicated PoE2 filter page (P0). Own filter engine/presets/UI; Spark first, later guides as available. PoE1 visual/interaction parity, supported PoE2 controls, navigation, customization, preview, download, desktop/mobile. Preserve PoE1 and draft exclusion; client verification required for PoE2 gold rollout.
+- All windows: fresh sessions, separate worktrees from current origin/master, autonomous execution, existing Luna/DeepSeek Flash smart routing, one independent review where required, focused PRs with explicit dependencies, full tests/typecheck/production build and specialist verification, monitor CI and fix material failures. Continue independent work after blockers; no merge or publication overnight. Coordinate shared files, do not overwrite other work. Stop when backlog exhausted.
+- #69/#67 are production prerequisites, not draft blockers. Assets are not a filter prerequisite. Keep #258/#259 under #151; #112/#122/#135 under #111. Preserve existing issue priorities and release safeguards.
+
 
 ### Initial PoE 2 catalogue backlog (2026-12-05)
 
-After the first complete guide (#74), expand incrementally using the same generator, reviewer and verification workflow. The following nine candidates are the planned catalogue scope, not verified builds or a release commitment.
+Prioritize first-guide readiness (#74), then expand incrementally under #258 using the same generator, reviewer and verification workflow. If production is blocked, continue independent drafts without promotion. The following nine candidates are the planned catalogue scope, not verified builds or a release commitment.
 
 | Priority | Build | Class | Ascendancy |
 |---|---|---|---|
